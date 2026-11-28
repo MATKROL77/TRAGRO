@@ -6,15 +6,14 @@
  *   El PerformanceMonitor de drei asume render continuo y, con render a demanda,
  *   tomaría cada pausa como una caída: por eso en ese modo se usa este monitor.
  * - Render continuo (la ruta con el camión circulando): PerformanceMonitor de drei.
- * - Resolución: tope por nivel; en el nivel bajo, además, baja un poco mientras la
- *   cámara se mueve (como AdaptiveDpr de drei) y vuelve al quedarse quieta. En los
- *   otros niveles no, porque cada cambio de resolución realoca los buffers del
- *   postprocesado (un tirón al empezar y al terminar cada gesto).
+ * - Resolución: tope por nivel y piso de DPR 1 en todos (por debajo se ve borroso).
+ * - Nunca baja la calidad con la pestaña oculta o sin foco (el navegador limita los cuadros
+ *   y la medición no sirve) ni en los 2 s siguientes a un cambio de escena.
  */
 import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { PerformanceMonitor } from '@react-three/drei';
-import { stepTier, tierSettings, type Tier } from './tiers';
+import { MIN_DPR, stepTier, tierSettings, type Tier } from './tiers';
 
 export interface AdaptiveQualityProps {
   tier: Tier;
@@ -30,9 +29,17 @@ export interface AdaptiveQualityProps {
   /** fps por debajo de los cuales se baja un nivel, y por encima de los cuales se sube. */
   lowFps?: number;
   highFps?: number;
+  /** Cambia con la escena: durante los 2 s siguientes no se mide. */
+  sceneKey?: string;
 }
 
-export function AdaptiveQuality({ tier, onChange, locked = false, continuous = false, isActive, onResolution, lowFps = 27, highFps = 57 }: AdaptiveQualityProps) {
+/** ¿Tiene sentido medir ahora? Pestaña visible y en primer plano. */
+export function canMeasure(): boolean {
+  if (typeof document === 'undefined') return true;
+  return document.visibilityState === 'visible' && (typeof document.hasFocus !== 'function' || document.hasFocus());
+}
+
+export function AdaptiveQuality({ tier, onChange, locked = false, continuous = false, isActive, onResolution, lowFps = 27, highFps = 57, sceneKey = '' }: AdaptiveQualityProps) {
   const setDpr = useThree((s) => s.setDpr);
   const size = useThree((s) => s.size);
   const invalidate = useThree((s) => s.invalidate);
@@ -43,7 +50,7 @@ export function AdaptiveQuality({ tier, onChange, locked = false, continuous = f
   useEffect(() => {
     const device = window.devicePixelRatio || 1;
     const k = tier === 'baja' && moving ? st.movingDpr : 1;
-    setDpr(Math.min(device, st.dprMax) * k);
+    setDpr(Math.max(MIN_DPR, Math.min(device, st.dprMax) * k));
     const id = requestAnimationFrame(() => {
       onResolution?.();
       invalidate();
@@ -54,9 +61,23 @@ export function AdaptiveQuality({ tier, onChange, locked = false, continuous = f
 
   // Monitor por ráfagas (render a demanda).
   const perf = useRef({ run: 0, sum: 0, slow: 0, fast: 0, raises: 0 });
+  // Cambio de escena: 2 s sin medir (descarga, primeras compilaciones, fundido).
+  const sceneAt = useRef(performance.now());
+  useEffect(() => {
+    sceneAt.current = performance.now();
+    perf.current.run = 0;
+    perf.current.sum = 0;
+  }, [sceneKey]);
+  const measurable = () => canMeasure() && performance.now() - sceneAt.current > 2000;
+
   useFrame((_, rawDt) => {
     if (continuous || locked) return;
     const p = perf.current;
+    if (!measurable()) {
+      p.run = 0;
+      p.sum = 0;
+      return;
+    }
     if (!isActive() && rawDt > 0.25) {
       p.run = 0;
       p.sum = 0;
@@ -90,5 +111,16 @@ export function AdaptiveQuality({ tier, onChange, locked = false, continuous = f
   });
 
   if (!continuous || locked) return null;
-  return <PerformanceMonitor ms={400} iterations={8} flipflops={3} bounds={() => [lowFps + 3, highFps]} onDecline={() => onChange(stepTier(tier, -1))} onIncline={() => onChange(stepTier(tier, 1))} onFallback={() => onChange('baja')} />;
+  return (
+    <PerformanceMonitor
+      key={sceneKey}
+      ms={400}
+      iterations={8}
+      flipflops={3}
+      bounds={() => [lowFps + 3, highFps]}
+      onDecline={() => measurable() && onChange(stepTier(tier, -1))}
+      onIncline={() => measurable() && onChange(stepTier(tier, 1))}
+      onFallback={() => measurable() && onChange('baja')}
+    />
+  );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useI18n } from '@/i18n';
 import { useStore } from '@/state/store';
 import { PRESETS } from '@/three/camera';
@@ -43,6 +43,42 @@ export function toggleViewerFullscreen(): void {
   else void stage.requestFullscreen?.().catch(() => undefined);
 }
 
+/**
+ * La barra entra siempre en una fila: si no alcanza el ancho, se compacta por escalones
+ * (1: rótulos secundarios como íconos; 2: lona y eje al menú ···; 3: captura y pantalla
+ * completa al menú; 4: Manejar al menú). Se mide antes de pintar (sin parpadeo).
+ */
+const MAX_COMPACT = 4;
+function useCompactLevel(ref: React.RefObject<HTMLDivElement>, deps: unknown[]): number {
+  const [level, setLevel] = useState(0);
+  const [epoch, setEpoch] = useState(0);
+  useEffect(() => {
+    const el = ref.current?.parentElement;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    let w = el.clientWidth;
+    const ro = new ResizeObserver(() => {
+      if (Math.abs(el.clientWidth - w) < 2) return;
+      w = el.clientWidth;
+      setLevel(0);
+      setEpoch((e) => e + 1);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+  // Cambia el contenido (otra escena, otro tipo, otro idioma): se vuelve a medir desde 0.
+  useLayoutEffect(() => {
+    setLevel(0);
+    setEpoch((e) => e + 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (el.scrollWidth > el.clientWidth + 1 && level < MAX_COMPACT) setLevel(level + 1);
+  }, [level, epoch, ref]);
+  return level;
+}
+
 /** Barra única arriba al centro del visor: cámaras | escenario | acción principal y animaciones | más, captura y pantalla completa. */
 export function ViewerToolbar() {
   const { t } = useI18n();
@@ -73,9 +109,16 @@ export function ViewerToolbar() {
   const lifted = (anim.elevado ?? 1) > 0.5;
   const actionLabel = t(actionLabelKey(cfg.tipo, cfg.sel.variante === 'sider'));
   const tarpLabel = tarpOpen ? t('visor.accion.lonaCerrar') : t('visor.accion.lona');
+  const { lang } = useI18n();
+  const barRef = useRef<HTMLDivElement>(null);
+  const level = useCompactLevel(barRef, [ruta, hasTarp, hasLift, lang, vState === 'DETENIDO' && ui.vehiculoQuieto, busy]);
+  const animsInMenu = level >= 2;
+  const toolsInMenu = level >= 3;
+  const driveInMenu = level >= 4;
+  const closeMore = () => more.setOpen(false);
 
   return (
-    <div className="topbar" role="toolbar" aria-label={t('visor.camaras')}>
+    <div ref={barRef} className={`topbar ${level >= 1 ? 'is-compact' : ''}`} role="toolbar" aria-label={t('visor.camaras')} data-compact={level}>
       <div className="pop-anchor" ref={cams.ref}>
         <button type="button" className="tb-btn" aria-haspopup="menu" aria-expanded={cams.open} onClick={() => { cams.setOpen(!cams.open); more.setOpen(false); }} data-testid="tb-camaras">
           <Icon name="camara" size={18} />
@@ -134,19 +177,19 @@ export function ViewerToolbar() {
           <span className="tb-label">{t('visor.ruta.arrancar')}</span>
         </button>
       ) : null}
-      {ruta ? (
+      {ruta && !driveInMenu ? (
         <button type="button" className={`tb-btn ${ui.manejar ? 'is-sel' : ''}`} aria-pressed={ui.manejar} title={t('visor.ruta.manejarAyuda')} onClick={() => setUi({ manejar: !ui.manejar })} data-testid="tb-manejar">
           <Icon name="eje" size={16} />
           <span className="tb-label">{t('visor.ruta.manejar')}</span>
         </button>
       ) : null}
-      {hasTarp && !ruta ? (
+      {hasTarp && !ruta && !animsInMenu ? (
         <button type="button" className={`tb-btn tb-icon ${tarpOpen ? 'is-sel' : ''}`} aria-pressed={tarpOpen} aria-label={tarpLabel} title={tarpLabel} onClick={() => toggleAnim('lona')} data-testid="tb-lona">
           <Icon name="lona" size={18} />
           <span className="tb-label tb-label-wide">{tarpLabel}</span>
         </button>
       ) : null}
-      {hasLift && !ruta ? (
+      {hasLift && !ruta && !animsInMenu ? (
         <button type="button" className={`tb-btn tb-icon ${lifted ? 'is-sel' : ''}`} aria-pressed={lifted} aria-label={t('visor.accion.eje')} title={t('visor.accion.eje')} onClick={() => toggleAnim('elevado')} data-testid="tb-eje">
           <Icon name="eje" size={18} />
           <span className="tb-label tb-label-wide">{t('visor.accion.eje')}</span>
@@ -159,6 +202,36 @@ export function ViewerToolbar() {
         </button>
         {more.open ? (
           <div className="popover pop-down pop-right" role="menu">
+            {ruta && driveInMenu ? (
+              <button type="button" role="menuitemcheckbox" aria-checked={ui.manejar} className={ui.manejar ? 'is-on' : ''} onClick={() => { setUi({ manejar: !ui.manejar }); closeMore(); }} data-testid="tb-manejar">
+                <Icon name="eje" size={16} />
+                {t('visor.ruta.manejar')}
+              </button>
+            ) : null}
+            {hasTarp && !ruta && animsInMenu ? (
+              <button type="button" role="menuitemcheckbox" aria-checked={tarpOpen} className={tarpOpen ? 'is-on' : ''} onClick={() => { toggleAnim('lona'); closeMore(); }} data-testid="tb-lona">
+                <Icon name="lona" size={16} />
+                {tarpLabel}
+              </button>
+            ) : null}
+            {hasLift && !ruta && animsInMenu ? (
+              <button type="button" role="menuitemcheckbox" aria-checked={lifted} className={lifted ? 'is-on' : ''} onClick={() => { toggleAnim('elevado'); closeMore(); }} data-testid="tb-eje">
+                <Icon name="eje" size={16} />
+                {t('visor.accion.eje')}
+              </button>
+            ) : null}
+            {toolsInMenu ? (
+              <>
+                <button type="button" role="menuitem" className="hide-sm" onClick={() => { closeMore(); void downloadCapture(); }} data-testid="tb-captura">
+                  <Icon name="imagen" size={16} />
+                  {t('visor.captura')}
+                </button>
+                <button type="button" role="menuitem" className="hide-sm" onClick={() => { closeMore(); toggleViewerFullscreen(); }} data-testid="tb-pantalla">
+                  <Icon name="pantalla" size={16} />
+                  {full ? t('visor.salirPantallaCompleta') : t('visor.pantallaCompleta')}
+                </button>
+              </>
+            ) : null}
             <button type="button" role="menuitemcheckbox" aria-checked={ui.tractor} disabled={ruta} className={ui.tractor ? 'is-on' : ''} onClick={() => setUi({ tractor: !ui.tractor })} data-testid="tb-tractor">
               <Icon name="camion" size={16} />
               {t('visor.accion.tractor')}
@@ -180,12 +253,16 @@ export function ViewerToolbar() {
           </div>
         ) : null}
       </div>
+      {toolsInMenu ? null : (
+      <>
       <button type="button" className="tb-btn tb-icon hide-sm" aria-label={t('visor.captura')} title={t('visor.captura')} onClick={() => void downloadCapture()} data-testid="tb-captura">
         <Icon name="imagen" size={18} />
       </button>
       <button type="button" className={`tb-btn tb-icon hide-sm ${full ? 'is-sel' : ''}`} aria-pressed={full} aria-label={full ? t('visor.salirPantallaCompleta') : t('visor.pantallaCompleta')} title={full ? t('visor.salirPantallaCompleta') : t('visor.pantallaCompleta')} onClick={toggleViewerFullscreen} data-testid="tb-pantalla">
         <Icon name="pantalla" size={18} />
       </button>
+      </>
+      )}
     </div>
   );
 }

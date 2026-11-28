@@ -53,7 +53,7 @@ export interface UiState {
   cargandoEntorno: boolean;
 }
 
-export type ModalId = null | 'resumen' | 'cotizar' | 'comparar' | 'compartir' | 'atajos' | 'tecnico';
+export type ModalId = null | 'resumen' | 'cotizar' | 'comparar' | 'compartir' | 'atajos' | 'tecnico' | 'creditos';
 
 export interface AppNotice extends Notice {
   key: number;
@@ -114,7 +114,8 @@ const initialUi: UiState = {
   manejar: false,
   refinando: null,
   tractor: false,
-  hotspots: true,
+  // Puntos de interés: apagados por defecto (se prenden desde "···", modo explorar).
+  hotspots: false,
   autoFoco: true,
   preciosOcultos: false,
   vendedor: false,

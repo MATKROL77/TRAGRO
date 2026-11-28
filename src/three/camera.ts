@@ -60,23 +60,44 @@ export interface Framing {
   margin?: number;
   /** Con tractor enganchado el conjunto es más largo hacia adelante. */
   tractor?: boolean;
-  /** Desplazamiento vertical del encuadre (fracción de media pantalla). */
+  /** Desplazamiento vertical del encuadre (fracción de media pantalla; + baja el equipo). */
   shift?: number;
+  /** Fracción de la altura tapada abajo por la barra del visor: el equipo se encuadra por encima. */
+  bottomInset?: number;
+}
+
+/**
+ * Franjas del visor tapadas por la interfaz (barra de herramientas abajo, tarjeta de precio
+ * arriba a la izquierda), como fracción de la altura. Sin DOM (pruebas, capturas): 0.
+ */
+export function viewerInsets(): { bottom: number; top: number } {
+  if (typeof document === 'undefined') return { bottom: 0, top: 0 };
+  const stage = document.querySelector('.stage')?.getBoundingClientRect();
+  if (!stage || stage.height < 10) return { bottom: 0, top: 0 };
+  const bar = document.querySelector('.stage .topbar')?.getBoundingClientRect();
+  const price = document.querySelector('.stage .price-float')?.getBoundingClientRect();
+  const bottom = bar && bar.height > 0 ? Math.max(0, stage.bottom - bar.top + 8) / stage.height : 0;
+  // La tarjeta de precio tapa solo la izquierda: cuenta la mitad.
+  const top = price && price.height > 0 && price.top < stage.top + stage.height / 2 ? (Math.max(0, price.bottom - stage.top) / stage.height) * 0.5 : 0;
+  return { bottom: Math.min(0.3, bottom), top: Math.min(0.2, top) };
 }
 
 export function poseFor(id: string, model: TrailerModel, f: Framing): Pose {
   const L = model.layout;
   const margin = f.margin ?? 0.84;
-  const tanV = Math.tan(THREE.MathUtils.degToRad(f.fov / 2)) * margin;
-  const tanH = tanV * f.aspect;
+  const inset = Math.max(0, f.bottomInset ?? 0);
+  const tanFull = Math.tan(THREE.MathUtils.degToRad(f.fov / 2)) * margin;
+  const tanH = tanFull * f.aspect;
+  // La franja tapada no cuenta para encuadrar el alto.
+  const tanV = tanFull * (1 - inset);
   const frontX = L.frontX + L.frontExtra + (f.tractor ? 4.6 : 0);
   const min = new THREE.Vector3(L.rearX - 0.1, 0, -L.W / 2);
   const max = new THREE.Vector3(frontX, Math.max(L.totalHeight, f.tractor ? 3.6 : 0), L.W / 2);
   const center = new THREE.Vector3((min.x + max.x) / 2, max.y * 0.46, 0);
   const fit = (dir: THREE.Vector3, target = center): Pose => {
     const d = fitDistance(dir, target, min, max, tanH, tanV);
-    // La barra de herramientas tapa la franja superior: el equipo se encuadra un poco más abajo.
-    const lift = d * Math.tan(THREE.MathUtils.degToRad(f.fov / 2)) * (f.shift ?? 0.09);
+    // Centro del área visible: por encima de la barra de abajo (y algo más abajo si arriba hay interfaz).
+    const lift = d * Math.tan(THREE.MathUtils.degToRad(f.fov / 2)) * ((f.shift ?? 0) - inset);
     const t = target.clone();
     t.y += lift;
     const p = target.clone().addScaledVector(dir.clone().normalize(), d);

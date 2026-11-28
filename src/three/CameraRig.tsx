@@ -5,7 +5,7 @@ import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitImpl } from 'three-stdlib';
 import { useStore } from '@/state/store';
 import { markActive } from './activity';
-import { keepOutBox, poseFor, STEP_PRESET, type Pose } from './camera';
+import { viewerInsets, keepOutBox, poseFor, STEP_PRESET, type Pose } from './camera';
 import { currentModel } from './TrailerObject';
 import { loadingPose, matchesLoadingImage } from '@/ui/loadingMatch';
 
@@ -53,7 +53,10 @@ export function CameraRig() {
     invalidate();
   };
 
-  const framing = () => ({ aspect, fov: FOV, tractor: useStore.getState().ui.tractor });
+  const framing = () => {
+    const ins = viewerInsets();
+    return { aspect, fov: FOV, tractor: useStore.getState().ui.tractor, bottomInset: ins.bottom, shift: ins.top };
+  };
 
   // Encuadre inicial (cuando el modelo ya existe) y presets.
   const preset = useStore((s) => s.camera);

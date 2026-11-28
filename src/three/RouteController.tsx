@@ -21,6 +21,7 @@ import { materialLibrary } from './materialsLib';
 import { ROAD, routeScene, routeUniforms } from './Route';
 import { animState, currentModel, snapAnim } from './TrailerObject';
 import { currentTractor } from './Tractor';
+import { viewerInsets } from './camera';
 import { onVehicleRequest, routeVisits, vehicleClock, vehicleDebug } from './vehicleBus';
 import { markActive } from './activity';
 
@@ -45,6 +46,14 @@ export default function RouteController() {
   const machine = useRef<ActionMachine | null>(null);
   const cam = useRef({ dragging: false, releasedAt: -1e9, time: 0, init: false });
   const km = useRef({ lap: -1 });
+  // Franjas tapadas por la interfaz (barra de abajo): se leen del DOM dos veces por segundo.
+  const insets = useRef({ bottom: 0, top: 0 });
+  useEffect(() => {
+    const read = () => (insets.current = viewerInsets());
+    read();
+    const id = window.setInterval(read, 500);
+    return () => window.clearInterval(id);
+  }, []);
 
   const lib = materialLibrary();
 
@@ -83,6 +92,8 @@ export default function RouteController() {
           const s = useStore.getState();
           const tolva = s.config.tipo === 'tolva';
           if (c === 'frenar') {
+            // Manejando: se sueltan los controles sin retomar el crucero y frena a la banquina.
+            if (k.isManual) k.setManual(null, false);
             k.moveTo('shoulder');
             k.brakeToStop();
           } else if (c === 'abrir') {
@@ -220,13 +231,14 @@ export default function RouteController() {
     const dt = vehicleClock.paused ? 0 : Math.min(rawDt, 0.1) * vehicleClock.scale;
     cam.current.time += dt;
 
-    // Modo manual: con alguna tecla o el joystick manda el usuario; 2 s sin tocar nada → piloto automático.
+    // Modo manual: con alguna tecla o el joystick manda el usuario; 5 s sin tocar nada → piloto automático.
     if (st.ui.manejar && (m.state === 'CIRCULANDO' || m.state === 'ARRANCANDO')) {
       const i = driveInput;
       const touching = Math.abs(i.throttle) > 0.05 || Math.abs(i.steer) > 0.05;
       if (touching) i.idle = 0;
       else i.idle += dt;
-      k.setManual(i.idle < 2 ? { throttle: i.throttle, steer: i.steer } : null);
+      // 5 s sin tocar nada → piloto automático.
+      k.setManual(i.idle < 5 ? { throttle: i.throttle, steer: i.steer } : null);
     } else if (k.isManual) k.setManual(null);
 
     const a = animState.current;
@@ -303,11 +315,35 @@ export default function RouteController() {
         const sa = Math.sin(p.psiTrailer);
         return out.set(cx + ca * v[0] - sa * v[2], v[1], cz + sa * v[0] + ca * v[2]);
       };
-      rot(preset.target, _t);
-      rot(preset.pos, _v);
-      // Visor angosto (panel abierto o celular): la cámara se aleja para que entre el conjunto.
-      const fit = THREE.MathUtils.clamp(1.7 / ((camera as THREE.PerspectiveCamera).aspect || 1.7), 1, 2.4);
-      if (fit > 1) _v.sub(_t).multiplyScalar(fit).add(_t);
+      const pc = camera as THREE.PerspectiveCamera;
+      const aspect = pc.aspect || 1.7;
+      if (st.ui.rutaCam === 'lateral') {
+        // Lateral (y "Tu marca"): distancia calculada para que entre el semi completo, con margen,
+        // según el campo de visión y la proporción del visor, por encima de la barra de abajo.
+        const xc = (L.frontX + L.rearX) / 2;
+        const ccx = p.kingpin.x - Math.cos(p.psiTrailer) * (kx - xc);
+        const ccz = p.kingpin.z - Math.sin(p.psiTrailer) * (kx - xc);
+        const tanV = Math.tan(THREE.MathUtils.degToRad(pc.fov / 2));
+        const inset = insets.current.bottom;
+        const halfL = (L.frontX - L.rearX) / 2 + 1.4;
+        const halfH = L.totalHeight * 0.5 + 0.5;
+        const d = Math.max(halfL / (tanV * aspect), halfH / (tanV * (1 - inset))) + L.W / 2;
+        const ty = L.totalHeight * 0.48 - d * tanV * inset;
+        const ca = Math.cos(p.psiTrailer);
+        const sa = Math.sin(p.psiTrailer);
+        _t.set(ccx, ty, ccz);
+        // A la izquierda del semi (z negativa en su marco), apenas por encima de la mitad.
+        _v.set(ccx + sa * d, ty + 0.35, ccz - ca * d);
+        // Lo que queda entre la cámara y el semi (alambrado, postes, cultivo) no se dibuja.
+        routeUniforms.uClear.value.set(Math.min(camera.position.z, _v.z) - 3, ccz - L.W / 2 - 0.9);
+      } else {
+        routeUniforms.uClear.value.set(1e9, 1e9);
+        rot(preset.target, _t);
+        rot(preset.pos, _v);
+        // Visor angosto (panel abierto o celular): la cámara se aleja para que entre el conjunto.
+        const fit = THREE.MathUtils.clamp(1.7 / aspect, 1, 2.4);
+        if (fit > 1) _v.sub(_t).multiplyScalar(fit).add(_t);
+      }
       const free = cam.current.dragging || cam.current.time - cam.current.releasedAt < 1.5;
       if (!cam.current.init) {
         camera.position.copy(_v);

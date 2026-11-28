@@ -441,7 +441,7 @@ interface Built {
 }
 
 /** El camión queda en el origen y se mueve el mundo: estos uniforms llevan el recorrido. */
-export const routeUniforms = { uTravel: { value: new THREE.Vector2(0, ROAD.z(0)) } };
+export const routeUniforms = { uTravel: { value: new THREE.Vector2(0, ROAD.z(0)) }, uClear: { value: new THREE.Vector2(1e9, 1e9) } };
 
 let built: Built | null = null;
 let preparing: Promise<Built> | null = null;

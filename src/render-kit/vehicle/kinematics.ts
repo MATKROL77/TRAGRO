@@ -205,9 +205,10 @@ export class TruckKinematics {
 
   /**
    * Control manual (modelo de bicicleta para el tractor; el semi sigue con el modelo de
-   * remolque). Con `null` vuelve el piloto automático: retoma el carril y la velocidad.
+   * remolque). Con `null` vuelve el piloto automático: retoma el carril y la velocidad
+   * (salvo `resume = false`).
    */
-  setManual(input: { throttle: number; steer: number } | null): void {
+  setManual(input: { throttle: number; steer: number } | null, resume = true): void {
     if (input && !this.manual) {
       this.brakePlan = null;
       this.pendingStop = false;
@@ -217,8 +218,14 @@ export class TruckKinematics {
     if (!input && this.manual) {
       this.latPsi = this.relHeading;
       this.relHeading = 0;
-      this.moveTo('lane');
-      this.setTargetSpeed(this.opt.cruise);
+      // Al soltar los controles vuelve al carril y a la velocidad de crucero; con resume=false
+      // (p. ej. "Ver en acción" mientras se maneja) queda a cargo del pedido que siga.
+      this.lateralFrom = this.lateralTo = this.lateral;
+      this.lateralT = 1;
+      if (resume) {
+        this.moveTo('lane');
+        this.setTargetSpeed(this.opt.cruise);
+      }
     }
     this.manual = input;
   }

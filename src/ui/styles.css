@@ -305,7 +305,7 @@ textarea.input { padding: 10px 12px; min-height: 84px; resize: vertical; }
 
 /* ---------- Capas sobre el visor ---------- */
 /* Barra única abajo (centrada en el espacio libre a la izquierda de Comparar): cámaras | escenario | acción | más, captura, pantalla completa */
-.topbar { position: absolute; bottom: 14px; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: calc(100% - 200px); transform: translateX(-80px); z-index: 12; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px; padding: 5px; background: var(--vidrio); border-radius: 18px; box-shadow: 0 6px 24px rgba(27, 39, 71, 0.12), 0 1px 0 rgba(255, 255, 255, 0.8) inset; }
+.topbar { position: absolute; bottom: 14px; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: calc(100% - 200px); transform: translateX(-80px); z-index: 12; display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 2px; padding: 5px; background: var(--vidrio); border-radius: 18px; box-shadow: 0 6px 24px rgba(27, 39, 71, 0.12), 0 1px 0 rgba(255, 255, 255, 0.8) inset; }
 .tb-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 12px; background: transparent; color: var(--texto); font-weight: 600; font-size: 13.5px; white-space: nowrap; }
 .tb-btn:hover { background: #ebe6dd; }
 .tb-btn.is-sel { background: #e6e1d8; }
@@ -316,6 +316,9 @@ textarea.input { padding: 10px 12px; min-height: 84px; resize: vertical; }
 .tb-scenes { display: flex; gap: 2px; }
 .tb-sep { width: 1px; height: 22px; background: var(--borde); margin: 0 4px; flex: none; }
 .tb-label-wide { display: none; }
+/* Barra compacta (no entra en una fila): los rótulos secundarios quedan solo para lectores de pantalla. */
+.topbar.is-compact .tb-label:not(.tb-primary .tb-label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.topbar.is-compact .tb-scenes .tb-btn { padding: 0 9px; }
 @media (min-width: 1800px) { .tb-label-wide { display: inline; } }
 .tb-btn.is-loading { position: relative; overflow: hidden; }
 .tb-btn.is-loading::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 40%; background: var(--acento); border-radius: 2px; animation: cargando 1s ease-in-out infinite alternate; }
@@ -360,9 +363,9 @@ kbd { display: inline-grid; place-items: center; min-width: 1.6em; padding: 0.05
 .hint:hover .hint-pop, .hint:focus-visible .hint-pop { opacity: 1; transform: translateX(-50%); }
 
 /* Puntos de interés: anillo fino */
-.hotspot { width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 0; padding: 0; background: transparent; display: grid; place-items: center; position: relative; }
+.hotspot { width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; border: 0; padding: 0; background: transparent; display: grid; place-items: center; position: relative; }
 .hotspot::before { content: ''; position: absolute; inset: -7px; }
-.hotspot i { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2.5px solid var(--acento); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); transition: transform 0.15s, background 0.15s; }
+.hotspot i { width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--acento); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); transition: transform 0.15s, background 0.15s; }
 /* Con mouse, los puntos aparecen solo al pasar por el visor: el render queda limpio. */
 @media (hover: hover) {
   .stage:not(:hover) .hotspot:not(.is-on) { opacity: 0 !important; pointer-events: none !important; }
@@ -426,12 +429,6 @@ kbd { display: inline-grid; place-items: center; min-width: 1.6em; padding: 0.05
 @media (max-width: 1180px) {
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .demo-badge { display: none; }
-}
-/* Visor angosto en escritorio (panel derecho abierto): la barra no se parte en dos renglones.
-   Los rótulos secundarios quedan solo para lectores de pantalla. */
-@media (min-width: 1101px) and (max-width: 1500px) {
-  .topbar .tb-label:not(.tb-primary .tb-label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .tb-scenes .tb-btn { padding: 0 9px; }
 }
 @media (max-width: 1100px) {
   .topbar { transform: none; max-width: calc(100% - 24px); bottom: 74px; }
@@ -696,3 +693,10 @@ kbd { display: inline-grid; place-items: center; min-width: 1.6em; padding: 0.05
 /* Captura refinada en curso. */
 .refine-progress { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 13; width: min(280px, calc(100% - 28px)); padding: 9px 12px; border-radius: 12px; background: var(--sup); box-shadow: var(--sombra); font-size: 12.5px; font-weight: 600; color: var(--texto2); }
 .refine-progress .progress { margin-top: 6px; }
+
+/* Créditos */
+.credits-intro { margin: 0 0 10px; color: var(--texto-2, #555); font-size: 13.5px; }
+.credits-scroll { max-height: min(60vh, 520px); overflow: auto; }
+.tabla.credits th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+.tabla.credits td { font-size: 13px; vertical-align: top; }
+.tabla.credits a { color: var(--acento); }

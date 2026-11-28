@@ -277,7 +277,23 @@ function Bridge({ overlay }: { overlay: React.RefObject<HTMLCanvasElement> }) {
         st.advance(st.clock.elapsedTime + dt);
       }, __frameloop: (m: 'always' | 'demand' | 'never') => get().setFrameloop(m), __canvas: () => get().gl.domElement });
     if (DEBUG || BENCH) (window as unknown as { __progKeys: unknown }).__progKeys = () => (get().gl.info.programs ?? []).map((pr) => `${pr.name}|${pr.cacheKey}`);
-    (window as unknown as { __viewer: unknown }).__viewer = { stats: () => ({ ...get().gl.info.memory, ...lastInfo.current, fps: fps.current.value, frames: fps.current.total, programs: get().gl.info.programs?.length ?? 0, buildMs: buildTimes.slice(), modelTriangles: currentModel.value?.stats.triangles ?? 0, modelMeshes: currentModel.value?.stats.meshes ?? 0, modelKey: currentModel.value?.key ?? '', worker: { ...workerStats } }), camera: () => { const c = get().controls as unknown as OrbitImpl | null; return { position: get().camera.position.toArray(), target: c?.target.toArray(), autoRotate: c?.autoRotate ?? false, autoRotateSpeed: c?.autoRotateSpeed ?? 0, enabled: c?.enabled ?? false }; } };
+    (window as unknown as { __viewer: unknown }).__viewer = { stats: () => ({ ...get().gl.info.memory, ...lastInfo.current, fps: fps.current.value, frames: fps.current.total, programs: get().gl.info.programs?.length ?? 0, buildMs: buildTimes.slice(), modelTriangles: currentModel.value?.stats.triangles ?? 0, modelMeshes: currentModel.value?.stats.meshes ?? 0, modelKey: currentModel.value?.key ?? '', worker: { ...workerStats } }), camera: () => { const c = get().controls as unknown as OrbitImpl | null; return { position: get().camera.position.toArray(), target: c?.target.toArray(), autoRotate: c?.autoRotate ?? false, autoRotateSpeed: c?.autoRotateSpeed ?? 0, enabled: c?.enabled ?? false }; },
+      // Rectángulo del semi en pantalla (coordenadas normalizadas -1..1, y hacia arriba): para comprobar encuadres.
+      screenBox: () => {
+        const root = currentModel.value?.root;
+        if (!root) return null;
+        const box = new THREE.Box3().setFromObject(root);
+        const cam = get().camera;
+        cam.updateMatrixWorld();
+        const v = new THREE.Vector3();
+        const r = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity };
+        for (let i = 0; i < 8; i++) {
+          v.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(cam);
+          r.minX = Math.min(r.minX, v.x); r.maxX = Math.max(r.maxX, v.x); r.minY = Math.min(r.minY, v.y); r.maxY = Math.max(r.maxY, v.y);
+        }
+        return r;
+      },
+      dpr: () => get().gl.getPixelRatio() };
     return () => registerViewer(null);
   }, [overlay]);
   return null;
@@ -289,6 +305,7 @@ function Quality() {
   const locked = useStore((s) => s.ui.calidadFija);
   // En la ruta el camión circula: render continuo, PerformanceMonitor de drei.
   const continuous = useStore((s) => s.ui.env === 'ruta' && s.ui.vehiculo !== 'DETENIDO' && s.ui.vehiculo !== 'ABIERTO');
+  const env = useStore((s) => s.ui.env);
   const size = useThree((s) => s.size);
   useEffect(() => {
     if (useStore.getState().ui.calidadFija) return;
@@ -307,6 +324,7 @@ function Quality() {
       continuous={continuous}
       onChange={(t) => useStore.getState().setUi({ calidad: t })}
       isActive={isActive}
+      sceneKey={env}
       onResolution={() => composerRef.current?.setSize(size.width, size.height)}
     />
   );
@@ -348,7 +366,7 @@ export function Viewer() {
         shadows={{ type: THREE.PCFSoftShadowMap }}
         dpr={[1, mobile ? 1.75 : 2]}
         frameloop="demand"
-        performance={{ min: 0.75, max: 1, debounce: 400 }}
+        performance={{ min: 1, max: 1, debounce: 400 }}
         gl={{ antialias: false, powerPreference: 'high-performance', toneMapping: THREE.NoToneMapping, stencil: false, alpha: false }}
         camera={{ fov: FOV, near: 0.25, far: 900, position: [12, 4.2, 12.5] }}
         onCreated={({ gl }) => gl.setClearColor('#e3ddd3')}

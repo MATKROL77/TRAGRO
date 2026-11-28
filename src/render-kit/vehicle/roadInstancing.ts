@@ -14,6 +14,11 @@ import type { RoadPath } from './road';
 
 export interface RoadUniforms {
   uTravel: { value: THREE.Vector2 };
+  /**
+   * Franja lateral despejada [zMin, zMax]: las instancias cuya posición lateral cae adentro
+   * no se dibujan (p. ej. el alambrado entre una cámara lateral y el vehículo). Fuera de uso: (1e9, 1e9).
+   */
+  uClear?: { value: THREE.Vector2 };
 }
 
 export interface RoadItem {
@@ -45,10 +50,13 @@ function vertexPatch(road: RoadPath, start: number, length: number, withNormal: 
     }`;
   const move = `{
       vec3 rp = transformed * aRoad.w;
-      transformed = vec3(rfC * rp.x - rfS * rp.z, rp.y, rfS * rp.x + rfC * rp.z) + vec3(rfLx, 0.0, roadZ(rfWx) - uTravel.y + aRoad.y);
+      float rfZ = roadZ(rfWx) - uTravel.y + aRoad.y;
+      transformed = vec3(rfC * rp.x - rfS * rp.z, rp.y, rfS * rp.x + rfC * rp.z) + vec3(rfLx, 0.0, rfZ);
+      // Franja despejada: la instancia se colapsa (no se dibuja ni da sombra).
+      if (rfZ > uClear.x && rfZ < uClear.y) transformed = vec3(0.0, -1000.0, 0.0);
     }`;
   return (shader) => {
-    let v = shader.vertexShader.replace('#include <common>', `#include <common>\nattribute vec4 aRoad;\nuniform vec2 uTravel;\n${road.glsl()}\nfloat rfLx; float rfWx; float rfC; float rfS;`);
+    let v = shader.vertexShader.replace('#include <common>', `#include <common>\nattribute vec4 aRoad;\nuniform vec2 uTravel;\nuniform vec2 uClear;\n${road.glsl()}\nfloat rfLx; float rfWx; float rfC; float rfS;`);
     if (withNormal) {
       v = v.replace('#include <beginnormal_vertex>', `${place}\n#include <beginnormal_vertex>\nobjectNormal = vec3(rfC * objectNormal.x - rfS * objectNormal.z, objectNormal.y, rfS * objectNormal.x + rfC * objectNormal.z);`);
       v = v.replace('#include <begin_vertex>', `#include <begin_vertex>\n${move}`);

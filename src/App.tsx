@@ -16,6 +16,7 @@ import { Notices } from './ui/Notices';
 import { PriceHead } from './ui/PriceHead';
 import { Button, Modal } from './ui/primitives';
 import { ShortcutsModal } from './ui/ShortcutsModal';
+import { CreditsModal } from './ui/CreditsModal';
 import { StepsPanel } from './ui/StepsPanel';
 import { TechTab } from './ui/TechPanel';
 import { useShortcuts } from './ui/useShortcuts';
@@ -233,6 +234,7 @@ export function App() {
           </Modal>
         ) : null}
         <ShortcutsModal />
+        <CreditsModal />
         <Suspense fallback={null}>
           {modal === 'resumen' ? <SummaryModal /> : null}
           {modal === 'cotizar' ? <LeadModal /> : null}

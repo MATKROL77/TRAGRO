@@ -118,6 +118,10 @@ export function Header() {
                 <Icon name="teclado" size={16} />
                 {t('top.atajos')}
               </button>
+              <button type="button" role="menuitem" onClick={item(() => setUi({ modal: 'creditos' }))} data-testid="menu-creditos">
+                <Icon name="info" size={16} />
+                {t('top.creditos')}
+              </button>
             </div>
           ) : null}
         </div>
