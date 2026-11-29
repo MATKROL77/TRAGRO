@@ -34,10 +34,13 @@ export function buildRunningGear(asm: Assembly, L: Layout, frameBottomY: number,
     return (seed / 2147483647) * Math.PI * 2;
   };
 
+  // Solo el eje elevable se mueve: los demás comparten un nodo fijo (cada material se dibuja una
+  // vez para todos esos ejes, no una vez por eje: menos llamadas de dibujo).
+  if (L.axles.some((a) => !a.lifted)) asm.node('axlesFixed', 'root', [0, 0, 0]);
   L.axles.forEach((axle, i) => {
     const x = axle.x;
-    const node = `axle${i}`;
-    asm.node(node, 'root', [0, 0, 0]);
+    const node = axle.lifted ? `axle${i}` : 'axlesFixed';
+    if (axle.lifted) asm.node(node, 'root', [0, 0, 0]);
     asm.node(`bellows${i}`, node, [0, BELLOWS_BASE_Y, 0]);
 
     // --- Eje, frenos ----------------------------------------------------------

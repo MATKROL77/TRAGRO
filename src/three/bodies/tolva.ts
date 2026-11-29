@@ -272,6 +272,7 @@ export function buildTolva(ctx: BuildCtx): void {
   const m4 = new THREE.Matrix4();
   const hide = new THREE.Matrix4().makeScale(0, 0, 0);
   for (let i = 0; i < total; i++) grains.setMatrixAt(i, hide);
+  grains.visible = false;
   asm.attach(grains, 'root');
   // Chorro: cinta en cruz (se ve desde cualquier lado), del ancho de la boca abierta.
   const streamGeo = new THREE.BufferGeometry();
@@ -439,5 +440,7 @@ export function buildTolva(ctx: BuildCtx): void {
     dust.visible = cargoFx.dust && dustAge.some((v) => v >= 0);
     (dustGeo.attributes.position as THREE.BufferAttribute).needsUpdate = true;
     grains.instanceMatrix.needsUpdate = true;
+    // Sin granos en el aire no se dibuja (ni cuenta triángulos).
+    grains.visible = alive > 0;
   });
 }

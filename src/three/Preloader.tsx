@@ -13,7 +13,7 @@ import { compileMaterials, warmScene } from '@/render-kit/precompile/compile';
 import { idleQueue, saveData } from '@/render-kit/scheduling/idle';
 import { materialLibrary } from './materialsLib';
 import { tierSettings } from '@/render-kit/quality/tiers';
-import { tractorMaterials } from './parts/tractor';
+import { cabGlassIsHigh, setCabGlassQuality, tractorMaterials } from './parts/tractor';
 import { prepareWheelDetail } from './parts/wheels';
 import { isActive } from './activity';
 
@@ -47,6 +47,12 @@ export function Preloader() {
       async () => {
         if (cancelled) return;
         const n = await compileMaterials(gl, camera, scene, [...Object.values(materialLibrary().mats), ...tractorMaterials()]);
+        // El vidrio de la cabina cambia de variante (con o sin transmisión) al entrar o salir de la
+        // ruta y con la calidad: se compilan las dos para que el cambio no traiga compilaciones.
+        const glassHigh = cabGlassIsHigh();
+        setCabGlassQuality(!glassHigh);
+        await compileMaterials(gl, camera, scene, tractorMaterials());
+        setCabGlassQuality(glassHigh);
         // Ruedas de detalle bajo (para cuando la cámara se aleja) listas de antemano.
         prepareWheelDetail();
         log(`shaders del equipo: ${n} programas nuevos`);

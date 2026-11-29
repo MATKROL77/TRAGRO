@@ -3,6 +3,7 @@ import type * as THREE from 'three';
 import { useThree } from '@react-three/fiber';
 import { useStore, type EnvId } from '@/state/store';
 import { setCargoDust, setCargoScene } from './cargoFx';
+import { tierSettings } from '@/render-kit/quality/tiers';
 import { Studio } from './Studio';
 import { viewer } from './viewerApi';
 import { isSceneReady, onSceneReady } from './sceneReady';
@@ -18,7 +19,7 @@ async function loadScene(id: Outdoor, gl: THREE.WebGLRenderer, camera: THREE.Cam
     return mod.default;
   }
   const mod = await import('./Route');
-  await mod.prepareRoute(gl, camera);
+  await mod.prepareRoute(gl, camera, tierSettings(useStore.getState().ui.calidad).vegetation);
   return mod.default;
 }
 

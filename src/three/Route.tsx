@@ -21,6 +21,7 @@ import { whenIdle } from '@/render-kit/scheduling/idle';
 import { markSceneReady } from './sceneReady';
 import { useStore } from '@/state/store';
 import { tierSettings } from '@/render-kit/quality/tiers';
+import { applyShadowBudget } from '@/render-kit/quality/shadowBudget';
 
 /** Recorrido de la ruta (compartido con el controlador del camión). */
 export const ROAD = new RoadPath();
@@ -212,7 +213,9 @@ function buildFence(haze: HazeUniforms): THREE.Object3D[] {
     m.customDepthMaterial = depth;
     return m;
   };
-  return [mk(postGeo, wood, posts, [-300, 600], 'post', true), mk(rodGeo, rodWood, rods.filter((r) => r.u < 300), [-150, 300], 'rod', true), mk(wireGeo, wire, spans, [-300, 600], 'wire', false)];
+  const rodMesh = mk(rodGeo, rodWood, rods.filter((r) => r.u < 300), [-150, 300], 'rod', true);
+  rodMesh.name = 'varillas';
+  return [mk(postGeo, wood, posts, [-300, 600], 'post', true), rodMesh, mk(wireGeo, wire, spans, [-300, 600], 'wire', false)];
 }
 
 /** Línea de postes de madera con cruceta y cables (un vano cada 60 m), del lado izquierdo, lejos. */
@@ -267,8 +270,12 @@ function buildPoles(haze: HazeUniforms): THREE.Object3D[] {
   return [poleMesh, cableMesh];
 }
 
-/** Cultivo junto al alambrado (soja en hileras o rastrojo), con densidad según la calidad. */
-function buildCrops(haze: HazeUniforms, density: number): THREE.Object3D[] {
+/**
+ * Cultivo junto al alambrado (soja en hileras o rastrojo). Se arma con la densidad máxima y el
+ * nivel de calidad elige cuántas instancias se dibujan (`instanceCount`): cambiar de nivel no
+ * regenera ni compila nada. Las instancias están mezcladas al azar: tomar las primeras N raleá parejo.
+ */
+function buildCrops(haze: HazeUniforms): { objects: THREE.Object3D[]; setDensity: (d: number) => void } {
   const rand = rng(31);
   // Mata de soja: tres "hojas" (octaedros achatados) en una sola geometría liviana.
   const leaves: THREE.BufferGeometry[] = [];
@@ -284,7 +291,7 @@ function buildCrops(haze: HazeUniforms, density: number): THREE.Object3D[] {
   const stubble = withHaze(new THREE.MeshStandardMaterial({ color: '#a8935c', roughness: 0.95 }), haze, 'rastrojo');
   const stubbleGeo = new THREE.ConeGeometry(0.05, 0.28, 4, 1, true);
   stubbleGeo.translate(0, 0.14, 0);
-  const n = Math.round(7000 * density);
+  const n = 7000;
   const soy: RoadItem[] = [];
   const stub: RoadItem[] = [];
   for (let i = 0; i < n; i++) {
@@ -306,7 +313,12 @@ function buildCrops(haze: HazeUniforms, density: number): THREE.Object3D[] {
     o.frustumCulled = false;
     o.receiveShadow = true;
   }
-  return [soyMesh, stubMesh];
+  const setDensity = (d: number) => {
+    const k = Math.max(0.05, Math.min(1, d));
+    (soyMesh.geometry as THREE.InstancedBufferGeometry).instanceCount = Math.round(soy.length * k);
+    (stubMesh.geometry as THREE.InstancedBufferGeometry).instanceCount = Math.round(stub.length * k);
+  };
+  return { objects: [soyMesh, stubMesh], setDensity };
 }
 
 /** Mojón kilométrico (hormigón blanco con número) y cartel de velocidad máxima, en 3D. */
@@ -438,6 +450,7 @@ interface Built {
   sun: THREE.DirectionalLight;
   trees: { uTreeShift: { value: THREE.Vector2 } };
   roadside: ReturnType<typeof buildRoadside>;
+  setVegetation: (d: number) => void;
 }
 
 /** El camión queda en el origen y se mueve el mundo: estos uniforms llevan el recorrido. */
@@ -464,11 +477,13 @@ function buildRoute(a: Assets, vegetation: number): Built {
 
   const trees = buildTreeLines(haze);
   const roadside = buildRoadside(haze);
-  group.add(sky, ground, ...buildFence(haze), ...buildPoles(haze), ...buildCrops(haze, vegetation), ...trees.objects, ...roadside.objects);
+  const crops = buildCrops(haze);
+  crops.setDensity(vegetation);
+  group.add(sky, ground, ...buildFence(haze), ...buildPoles(haze), ...crops.objects, ...trees.objects, ...roadside.objects);
   // Sombras ajustadas al conjunto (18 m) alrededor del origen, donde siempre está el camión.
   const sun = createSunLights(group, [4, 0, 1.8], [16, 11]);
   group.visible = false;
-  return { group, env: a.env, sun, trees: trees.uniforms, roadside };
+  return { group, env: a.env, sun, trees: trees.uniforms, roadside, setVegetation: crops.setDensity };
 }
 
 /** Acceso para el controlador del camión (mueve el mundo, cartel y mojón). */
@@ -512,6 +527,18 @@ export default function Route({ visible }: { visible: boolean }) {
   const invalidate = useThree((s) => s.invalidate);
   const b = built;
   const shadowSize = useStore((st) => tierSettings(st.ui.calidad).shadowMapSize);
+  // Densidad de cultivo según el nivel de calidad (sin regenerar nada).
+  const vegetation = useStore((st) => tierSettings(st.ui.calidad).vegetation);
+  useLayoutEffect(() => {
+    if (!b) return;
+    b.setVegetation(vegetation);
+    // En calidad baja las varillas del alambrado (finas, muchas) no proyectan sombra.
+    const rods = b.group.getObjectByName('varillas');
+    if (rods) rods.castShadow = vegetation > 0.3;
+    // Mojón y cartel: en baja, sin sombra (son chicos; cada uno es una llamada más en la pasada de sombra).
+    for (const o of b.roadside.objects) applyShadowBudget(o, vegetation > 0.3 ? 0 : 5);
+    invalidate();
+  }, [b, vegetation, invalidate]);
   useLayoutEffect(() => {
     if (!b || b.sun.shadow.mapSize.x === shadowSize) return;
     b.sun.shadow.mapSize.set(shadowSize, shadowSize);

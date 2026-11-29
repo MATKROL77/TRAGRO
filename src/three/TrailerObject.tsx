@@ -14,6 +14,7 @@ import { buildTrailer, geometryKey, type ModelBuffers, type TrailerModel } from 
 import { requestBuffers, warmUpBuilder } from './modelBuilder';
 import { viewer } from './viewerApi';
 import { buildStats } from '@/render-kit/debug/frameStats';
+import { applyShadowBudget } from '@/render-kit/quality/shadowBudget';
 
 /** Modelo actual (para cámaras, hotspots y capturas). */
 export const currentModel: { value: TrailerModel | null } = { value: null };
@@ -215,13 +216,32 @@ export function TrailerObject() {
   // Nivel de detalle de ruedas (semi y tractor) según la distancia de la cámara, con histéresis.
   const camera = useThree((s) => s.camera);
   const detail = useRef<'high' | 'low'>('high');
+  const tractorSeen = useRef<unknown>(null);
+  const shadowSeen = useRef('');
   useFrame(() => {
     const d = camera.position.distanceTo(model.root.position);
-    const next = detail.current === 'high' ? (d > 34 ? 'low' : 'high') : d < 27 ? 'high' : 'low';
+    // En la ruta la cámara sigue al camión de lejos: detalle bajo salvo que se acerque mucho.
+    const ruta = useStore.getState().ui.env === 'ruta';
+    const [far, near] = ruta ? [10, 7] : [34, 27];
+    const next = detail.current === 'high' ? (d > far ? 'low' : 'high') : d < near ? 'high' : 'low';
+    // El tractor se arma aparte: si cambió, recibe el nivel actual.
+    const tr = currentTractor.value;
+    if (tr && tr !== tractorSeen.current) {
+      tractorSeen.current = tr;
+      tr.setWheelDetail(detail.current);
+    }
+    // Sombras: en la ruta con calidad baja solo las piezas grandes (menos llamadas y triángulos).
+    const shadowKey = `${ruta && useStore.getState().ui.calidad === 'baja' ? 1 : 0}|${model.key}|${tr?.root.uuid ?? ''}`;
+    if (shadowKey !== shadowSeen.current) {
+      shadowSeen.current = shadowKey;
+      const min = shadowKey.startsWith('1') ? 1.1 : 0;
+      applyShadowBudget(model.root, min);
+      if (tr) applyShadowBudget(tr.root, min);
+    }
     if (next === detail.current) return;
     detail.current = next;
     model.setWheelDetail(next);
-    currentTractor.value?.setWheelDetail(next);
+    tr?.setWheelDetail(next);
   });
   useEffect(() => {
     model.setWheelDetail(detail.current);

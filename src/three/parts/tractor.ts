@@ -44,6 +44,10 @@ export interface TractorModel {
  * (se ve el interior); en medio y bajo, vidrio transparente común (la transmisión agrega
  * una pasada de render de la escena).
  */
+export function cabGlassIsHigh(): boolean {
+  return cabMaterials().glass.transmission > 0;
+}
+
 export function setCabGlassQuality(high: boolean): void {
   const { glass } = cabMaterials();
   const want = high ? 1 : 0;

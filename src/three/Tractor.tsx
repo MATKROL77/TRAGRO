@@ -86,8 +86,9 @@ export function Tractor() {
     };
   }, [model]);
 
-  // Vidrio físico con transmisión solo en calidad alta.
-  const high = useStore((s) => s.ui.calidad === 'alta');
+  // Vidrio físico con transmisión solo en calidad alta y fuera de la ruta: la transmisión vuelve a
+  // dibujar toda la escena opaca (en la ruta, cientos de miles de triángulos más por cuadro).
+  const high = useStore((s) => s.ui.calidad === 'alta' && s.ui.env !== 'ruta');
   useEffect(() => {
     setCabGlassQuality(high);
     invalidate();

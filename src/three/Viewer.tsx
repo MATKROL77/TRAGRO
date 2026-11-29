@@ -293,7 +293,22 @@ function Bridge({ overlay }: { overlay: React.RefObject<HTMLCanvasElement> }) {
         }
         return r;
       },
-      dpr: () => get().gl.getPixelRatio() };
+      dpr: () => get().gl.getPixelRatio(),
+      // Desglose de lo visible: triángulos (con instancias) y si da sombra (la pasada de sombra los vuelve a dibujar).
+      breakdown: () => {
+        const rows: { name: string; tri: number; inst: number; shadow: boolean; type: string }[] = [];
+        get().scene.traverseVisible((o) => {
+          const m = o as THREE.Mesh;
+          if (!m.isMesh && !(o as THREE.Points).isPoints) return;
+          const g = m.geometry as THREE.BufferGeometry & { instanceCount?: number };
+          const n = g.index ? g.index.count : g.attributes.position?.count ?? 0;
+          const inst = (m as unknown as THREE.InstancedMesh).isInstancedMesh ? (m as unknown as THREE.InstancedMesh).count : g.instanceCount ?? 1;
+          let path = o.name || o.type;
+          for (let q = o.parent; q && path.length < 60; q = q.parent) if (q.name) path = q.name + '/' + path;
+          rows.push({ name: path, tri: Math.round((n / 3) * (Number.isFinite(inst) ? inst : 1)), inst: Number.isFinite(inst) ? inst : 1, shadow: m.castShadow, type: o.type });
+        });
+        return rows.sort((a, b) => b.tri - a.tri);
+      } };
     return () => registerViewer(null);
   }, [overlay]);
   return null;
