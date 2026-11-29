@@ -6,7 +6,9 @@ import { Exposure, type ExposureEffect } from '@/render-kit/post/Exposure';
 import { tierSettings } from '@/render-kit/quality/tiers';
 import { composerRef } from './composerRef';
 import { FrameCrossfade, frameCrossfade } from '@/render-kit/transition/FrameCrossfade';
-import { ProgressiveRefine, refineControl } from '@/render-kit/refine/ProgressiveRefine';
+import { ProgressiveRefine, refineControl, refineState } from '@/render-kit/refine/ProgressiveRefine';
+import { PathTraceRefine } from '@/render-kit/refine/PathTraceRefine';
+import { studioPTMaterialSignature, studioPTSignature, studioPTSource } from './ptSource';
 import { isActive } from './activity';
 import type { OrbitControls as OrbitImpl } from 'three-stdlib';
 import { useThree } from '@react-three/fiber';
@@ -21,6 +23,9 @@ import { useThree } from '@react-three/fiber';
  * lava los colores RAL). Los parámetros no cambian con la escena: si cambiaran, el AO se
  * recrearía y compilaría sus shaders justo al cambiar de escena (un tirón).
  */
+/** Celulares y tablets: sin path tracing (opción B). */
+const MOBILE = typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 900px), (pointer: coarse)').matches;
+
 /** Exposición calibrada por escena (se aplica por uniform: no recompila nada). */
 export const SCENE_EXPOSURE: Record<string, number> = { estudio: 1, exterior: 1.02, ruta: 1.02 };
 
@@ -33,7 +38,28 @@ export default function Effects() {
     if (exposure.current) exposure.current.exposure = SCENE_EXPOSURE[env] ?? 1;
   }, [env]);
   // Cualquier cambio de estado (configuración, colores, escena, modelo nuevo) corta el refinado.
-  useEffect(() => useStore.subscribe(() => refineControl.poke()), []);
+  useEffect(
+    () =>
+      useStore.subscribe((s, prev) => {
+        // Cambios que no tocan la imagen (progreso de la captura) no cortan el refinado.
+        const changed = [
+          s.config !== prev.config && 'config',
+          s.anim !== prev.anim && 'anim',
+          s.camera !== prev.camera && 'cámara',
+          s.modelVersion !== prev.modelVersion && 'modelo',
+          s.ui.env !== prev.ui.env && 'escena',
+          s.ui.tractor !== prev.ui.tractor && 'tractor',
+          s.ui.luces !== prev.ui.luces && 'luces',
+          s.ui.calidad !== prev.ui.calidad && 'calidad',
+          s.activeHotspot !== prev.activeHotspot && 'punto',
+          s.ui.modal !== prev.ui.modal && 'modal',
+        ].filter(Boolean);
+        if (!changed.length) return;
+        refineControl.poke();
+        refineState.lastCut = `cambio de ${changed.join(', ')}`;
+      }),
+    [],
+  );
   // Refinado al quedarse quieto: en la ruta, solo con el camión detenido; profundidad de campo solo en el estudio.
   const refine = tierSettings(calidad).refine;
   const vehiculo = useStore((s) => s.ui.vehiculo);
@@ -41,10 +67,17 @@ export default function Effects() {
   const stopped = env !== 'ruta' || vehiculo === 'DETENIDO' || vehiculo === 'ABIERTO';
   const controls = useThree((s) => s.controls) as unknown as OrbitImpl | null;
   const settings = { ...refine, aperture: env === 'estudio' ? refine.aperture : 0 };
+  // Opción A: path tracing en calidad alta de escritorio, en el estudio (el predio y la ruta usan
+  // pisos y objetos que ubica un shader, que el path tracer no ejecuta). Opción B (acumulación con
+  // sombras suaves, antialiasing temporal y AO) en los demás casos.
+  const scene = useThree((s) => s.scene);
+  const pathTrace = calidad === 'alta' && env === 'estudio' && !MOBILE;
+  const busy = () => isActive() || frameCrossfade.active || !!useStore.getState().ui.cargandoEntorno;
   return (
     <>
       <FrameCrossfade />
-      <ProgressiveRefine enabled={stopped && !modal} settings={settings} isBusy={() => isActive() || frameCrossfade.active || !!useStore.getState().ui.cargandoEntorno} focus={() => controls?.target ?? null} />
+      <ProgressiveRefine enabled={stopped && !modal && !pathTrace} settings={settings} isBusy={busy} focus={() => controls?.target ?? null} />
+      <PathTraceRefine enabled={pathTrace && !modal} isBusy={busy} source={() => studioPTSource(scene)} signature={studioPTSignature} materialSignature={studioPTMaterialSignature} getComposer={() => composerRef.current} maxSamples={400} />
       <EffectComposer
         ref={(c) => {
           composerRef.current = c as ComposerImpl | null;

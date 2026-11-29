@@ -33,11 +33,36 @@ export interface ProgressiveRefineProps {
   priority?: number;
 }
 
-/** Estado global: las capturas lo suspenden mientras dibujan las suyas. */
-export const refineState = { suspended: false, progress: 0, refining: false };
+/**
+ * Estado global del refinado: las capturas lo suspenden mientras dibujan las suyas; el panel de
+ * ?debug=1 muestra el modo y las muestras.
+ */
+export const refineState = {
+  suspended: false,
+  progress: 0,
+  refining: false,
+  mode: 'tiempo real' as 'tiempo real' | 'acumulación' | 'path tracing',
+  samples: 0,
+  target: 0,
+  /** Detalle: "cargando módulo", "armando escena", "compilando"... */
+  note: '',
+  /** Por qué se cortó el último refinado (depuración). */
+  lastCut: '',
+};
 
 /** La app avisa que algo cambió (configuración, colores, escena): se corta y se espera otra vez. */
-export const refineControl = { poke: () => undefined as void };
+export const refineControl = {
+  listeners: new Set<() => void>(),
+  poke(): void {
+    for (const l of refineControl.listeners) l();
+  },
+};
+
+/** Igualdad de matrices con tolerancia (los controles de órbita recalculan la cámara con redondeos). */
+export function sameMatrix(a: THREE.Matrix4, b: THREE.Matrix4, eps = 1e-6): boolean {
+  for (let i = 0; i < 16; i++) if (Math.abs(a.elements[i] - b.elements[i]) > eps) return false;
+  return true;
+}
 
 export function ProgressiveRefine({ enabled, settings, isBusy, focus, idleMs = 800, priority = 3 }: ProgressiveRefineProps) {
   const gl = useThree((s) => s.gl);
@@ -53,8 +78,9 @@ export function ProgressiveRefine({ enabled, settings, isBusy, focus, idleMs = 8
     return () => acc.dispose();
   }, [acc, gl]);
 
-  const stop = () => {
+  const stop = (why = '') => {
     const s = st.current;
+    if (why && (s.refining || s.done)) refineState.lastCut = why;
     s.restore?.();
     s.restore = null;
     if (s.refining) invalidate();
@@ -64,6 +90,8 @@ export function ProgressiveRefine({ enabled, settings, isBusy, focus, idleMs = 8
     s.lastChange = performance.now();
     refineState.refining = false;
     refineState.progress = 0;
+    refineState.mode = 'tiempo real';
+    refineState.samples = 0;
     acc.reset();
   };
 
@@ -75,7 +103,7 @@ export function ProgressiveRefine({ enabled, settings, isBusy, focus, idleMs = 8
       st.current.lastChange = performance.now();
       if (st.current.refining) invalidate();
     };
-    refineControl.poke = poke;
+    refineControl.listeners.add(poke);
     el.addEventListener('pointerdown', poke);
     el.addEventListener('wheel', poke, { passive: true });
     window.addEventListener('keydown', poke);
@@ -83,7 +111,7 @@ export function ProgressiveRefine({ enabled, settings, isBusy, focus, idleMs = 8
       el.removeEventListener('pointerdown', poke);
       el.removeEventListener('wheel', poke);
       window.removeEventListener('keydown', poke);
-      refineControl.poke = () => undefined;
+      refineControl.listeners.delete(poke);
     };
   }, [gl, invalidate]);
 
@@ -95,7 +123,8 @@ export function ProgressiveRefine({ enabled, settings, isBusy, focus, idleMs = 8
     }
     const id = window.setInterval(() => {
       const s = st.current;
-      if (s.refining || refineState.suspended || isBusy() || document.hidden) return;
+      // Ya convergido: se queda así hasta que algo cambie (antes volvía a empezar de cero).
+      if (s.refining || s.done || refineState.suspended || isBusy() || document.hidden) return;
       if (performance.now() - s.lastChange < idleMs) return;
       s.refining = true;
       s.i = 0;
@@ -113,11 +142,12 @@ export function ProgressiveRefine({ enabled, settings, isBusy, focus, idleMs = 8
   // Antes del cuadro: ¿algo cambió? Si no, jitter de la muestra que toca.
   useFrame(() => {
     const s = st.current;
-    const moved = !s.lastMatrix.equals(camera.matrixWorld);
+    const moved = !sameMatrix(s.lastMatrix, camera.matrixWorld);
     s.lastMatrix.copy(camera.matrixWorld);
     if (s.stop || moved || isBusy() || refineState.suspended) {
+      const why = s.stop ? 'interacción o cambio' : moved ? 'cámara' : refineState.suspended ? 'captura' : 'ocupado';
       s.stop = false;
-      if (s.refining || moved) stop();
+      if (s.refining || moved) stop(why);
       return;
     }
     if (!s.refining) return;
@@ -131,22 +161,25 @@ export function ProgressiveRefine({ enabled, settings, isBusy, focus, idleMs = 8
     const s = st.current;
     // Ya convergió y nada cambió: cualquier cuadro extra (temporizadores) vuelve a mostrar el promedio.
     if (!s.refining && s.done) {
-      if (camera.matrixWorld.equals(s.startMatrix) && camera.projectionMatrix.equals(s.startProj)) acc.present(gl);
-      else stop();
+      if (sameMatrix(camera.matrixWorld, s.startMatrix) && sameMatrix(camera.projectionMatrix, s.startProj)) acc.present(gl);
+      else stop('cámara (tras converger)');
       return;
     }
     if (!s.refining || !s.restore) return;
     s.restore();
     s.restore = null;
     // Otro sistema movió la cámara en este cuadro (después del chequeo previo): no se suma.
-    if (!camera.matrixWorld.equals(s.startMatrix) || !camera.projectionMatrix.equals(s.startProj)) {
-      stop();
+    if (!sameMatrix(camera.matrixWorld, s.startMatrix) || !sameMatrix(camera.projectionMatrix, s.startProj)) {
+      stop('cámara (durante la muestra)');
       return;
     }
     acc.add(gl);
     acc.present(gl);
     s.i++;
     refineState.progress = s.i / settings.samples;
+    refineState.mode = 'acumulación';
+    refineState.samples = s.i;
+    refineState.target = settings.samples;
     // La matriz de la cámara quedó como antes del jitter: no cuenta como movimiento.
     s.lastMatrix.copy(camera.matrixWorld);
     if (s.i < settings.samples) invalidate();

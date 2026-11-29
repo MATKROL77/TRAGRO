@@ -50,7 +50,87 @@ function normalize(g: THREE.BufferGeometry): THREE.BufferGeometry {
     g = ng;
   }
   g.morphAttributes = {};
-  return g;
+  return subdivideLarge(g);
+}
+
+/**
+ * Parte los triángulos grandes (más de ~0,08 m²) por la arista más larga hasta que queden
+ * chicos: la oclusión ambiental por vértice necesita vértices adentro de las caras grandes (si
+ * no, la de los bordes se interpolaría sobre toda la cara). Los triángulos largos y finos (caños,
+ * hilos) no se tocan.
+ */
+function subdivideLarge(g: THREE.BufferGeometry, maxArea = 0.08, maxEdge = 0.55): THREE.BufferGeometry {
+  const pos = g.getAttribute('position') as THREE.BufferAttribute;
+  const nor = g.getAttribute('normal') as THREE.BufferAttribute;
+  const uv = g.getAttribute('uv') as THREE.BufferAttribute;
+  const n = pos.count;
+  let needs = false;
+  const a = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  const c = new THREE.Vector3();
+  const area = (i: number) => {
+    a.fromBufferAttribute(pos, i);
+    b.fromBufferAttribute(pos, i + 1);
+    c.fromBufferAttribute(pos, i + 2);
+    return b.sub(a).cross(c.sub(a)).length() / 2;
+  };
+  for (let i = 0; i < n && !needs; i += 3) if (area(i) > maxArea) needs = true;
+  if (!needs) return g;
+  type V = number[];
+  const P: V[] = [];
+  const N: V[] = [];
+  const U: V[] = [];
+  const lerp = (x: V, y: V) => x.map((v, k) => (v + y[k]) / 2);
+  const len = (x: V, y: V) => Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
+  const triArea = (p: V[]) => {
+    a.set(p[0][0], p[0][1], p[0][2]);
+    b.set(p[1][0] - a.x, p[1][1] - a.y, p[1][2] - a.z);
+    c.set(p[2][0] - a.x, p[2][1] - a.y, p[2][2] - a.z);
+    return b.cross(c).length() / 2;
+  };
+  const emit = (p: V[], nn: V[], u: V[], depth: number) => {
+    const e = [len(p[0], p[1]), len(p[1], p[2]), len(p[2], p[0])];
+    const k = e.indexOf(Math.max(...e));
+    if (depth < 10 && e[k] > maxEdge && triArea(p) > maxArea / 4) {
+      const i0 = k;
+      const i1 = (k + 1) % 3;
+      const i2 = (k + 2) % 3;
+      const mp = lerp(p[i0], p[i1]);
+      const mn = lerp(nn[i0], nn[i1]);
+      const mu = lerp(u[i0], u[i1]);
+      emit([p[i0], mp, p[i2]], [nn[i0], mn, nn[i2]], [u[i0], mu, u[i2]], depth + 1);
+      emit([mp, p[i1], p[i2]], [mn, nn[i1], nn[i2]], [mu, u[i1], u[i2]], depth + 1);
+      return;
+    }
+    for (let j = 0; j < 3; j++) {
+      P.push(p[j]);
+      N.push(nn[j]);
+      U.push(u[j]);
+    }
+  };
+  for (let i = 0; i < n; i += 3) {
+    const p: V[] = [];
+    const nn: V[] = [];
+    const u: V[] = [];
+    for (let j = 0; j < 3; j++) {
+      p.push([pos.getX(i + j), pos.getY(i + j), pos.getZ(i + j)]);
+      nn.push([nor.getX(i + j), nor.getY(i + j), nor.getZ(i + j)]);
+      u.push([uv.getX(i + j), uv.getY(i + j)]);
+    }
+    if (area(i) > maxArea) emit(p, nn, u, 0);
+    else
+      for (let j = 0; j < 3; j++) {
+        P.push(p[j]);
+        N.push(nn[j]);
+        U.push(u[j]);
+      }
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P.flat()), 3));
+  out.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(N.flat()), 3));
+  out.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(U.flat()), 2));
+  g.dispose();
+  return out;
 }
 
 export class Assembly {

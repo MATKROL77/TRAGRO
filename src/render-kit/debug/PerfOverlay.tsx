@@ -9,6 +9,16 @@ import { useEffect } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Perf } from 'r3f-perf';
 import { estimateGpuMemory, installFrameStats } from './frameStats';
+import { refineState } from '../refine/ProgressiveRefine';
+
+/** "refinando 120/400 muestras (path tracing)", "refinado 400/400…" o "tiempo real". */
+function refineLine(): string {
+  const r = refineState;
+  if (r.mode === 'tiempo real') return `refinado: tiempo real${r.lastCut ? ` (último corte: ${r.lastCut})` : ''}`;
+  if (r.note) return `refinado: ${r.mode} · ${r.note}`;
+  const done = !r.refining && r.samples >= r.target;
+  return `${done ? 'refinado' : 'refinando'} ${r.samples}/${r.target} muestras (${r.mode})${r.lastCut ? ` · último corte: ${r.lastCut}` : ''}`;
+}
 
 export default function PerfOverlay() {
   const gl = useThree((s) => s.gl);
@@ -49,8 +59,9 @@ export default function PerfOverlay() {
         `cuadros 3D (5 s): ${fr.length}\n` +
         `programas: ${last3d?.programs ?? gl.info.programs?.length ?? 0}  draw calls: ${last3d?.calls ?? '-'}\n` +
         `GPU (estim.): tex ${mem.texturesMB.toFixed(1)} MB · geo ${mem.geometryMB.toFixed(1)} MB\n` +
-        `DPR ${gl.getPixelRatio().toFixed(2)}`;
-    }, 500);
+        `DPR ${gl.getPixelRatio().toFixed(2)}\n` +
+        refineLine();
+    }, 250);
     return () => {
       cancelAnimationFrame(raf);
       window.clearInterval(id);

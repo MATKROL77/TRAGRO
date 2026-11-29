@@ -9,7 +9,8 @@ import { viewerInsets, keepOutBox, poseFor, STEP_PRESET, type Pose } from './cam
 import { currentModel } from './TrailerObject';
 import { loadingPose, matchesLoadingImage } from '@/ui/loadingMatch';
 
-const IDLE_AFTER = 20;
+// Rotación de vidriera tras 45 s sin tocar nada (antes, la imagen refinada se puede mirar quieta).
+const IDLE_AFTER = 45;
 const FOCUS_HOLD = 3.4;
 export const FOV = 30;
 

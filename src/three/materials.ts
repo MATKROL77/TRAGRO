@@ -3,6 +3,7 @@
  * las reconstrucciones del modelo: cambiar un color NO reconstruye geometría.
  */
 import * as THREE from 'three';
+import { patchMaterial } from '@/render-kit/materials/patch';
 import { addDirt } from '@/render-kit/materials/patch';
 import {
   diamondPlateNormal,
@@ -191,6 +192,24 @@ function addLivery(mat: THREE.MeshStandardMaterial, u: LiveryUniforms): void {
   mat.customProgramCacheKey = () => 'livery-v1';
 }
 
+/** Oclusión ambiental por vértice (`aOcc`: 0 libre, 1 tapado) sobre la luz indirecta. */
+export function addVertexAO(mat: THREE.MeshStandardMaterial): void {
+  // Sin el atributo (ruedas instanciadas, piezas animadas) se usa 0: sin efecto.
+  (mat as unknown as { defaultAttributeValues: Record<string, number[]> }).defaultAttributeValues = { ...((mat as unknown as { defaultAttributeValues?: Record<string, number[]> }).defaultAttributeValues ?? {}), aOcc: [0] };
+  patchMaterial(mat, 'vao1', (shader) => {
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float aOcc;\nvarying float vOcc;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOcc = aOcc;');
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vOcc;').replace(
+      '#include <aomap_fragment>',
+      `#include <aomap_fragment>
+      {
+        float vao = 1.0 - clamp(vOcc, 0.0, 1.0) * 0.82;
+        reflectedLight.indirectDiffuse *= vao;
+        reflectedLight.indirectSpecular *= mix(1.0, vao, 0.65);
+      }`,
+    );
+  });
+}
+
 /** Textura de 1×1 para que un material nazca "con mapa" y cambiarlo después no recompile el shader. */
 function placeholder(rgba: [number, number, number, number], srgb = true): THREE.DataTexture {
   const t = new THREE.DataTexture(new Uint8Array(rgba), 1, 1);
@@ -298,6 +317,12 @@ export function createMaterials(): MaterialLibrary {
     flapPrint: std({ color: '#ffffff', map: placeholder([0, 0, 0, 0]), roughness: 0.9, metalness: 0, transparent: true, alphaTest: 0.35 }),
     glass: phys({ color: '#aab7bf', roughness: 0.05, metalness: 0, transmission: 0, transparent: true, opacity: 0.35 }),
   };
+
+  // Oclusión ambiental horneada por vértice (atributo aOcc del worker de AO): apaga la luz del
+  // entorno en rincones, bajo la caja y entre piezas. Sin el atributo vale 0 (no cambia nada).
+  for (const m of Object.values(mats)) {
+    if ((m as THREE.MeshStandardMaterial).isMeshStandardMaterial) addVertexAO(m as THREE.MeshStandardMaterial);
+  }
 
   // Suciedad leve en la parte baja: chasis, guardabarros, llantas y bajos de la caja.
   addDirt(chassisPaint, { top: 1.05, bottom: 0.25, amount: 0.5 });

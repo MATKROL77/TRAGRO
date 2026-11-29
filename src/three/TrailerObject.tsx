@@ -12,6 +12,8 @@ import { CARGO_COLOR } from './cargoFx';
 import { currentTractor } from './Tractor';
 import { buildTrailer, geometryKey, type ModelBuffers, type TrailerModel } from './model';
 import { requestBuffers, warmUpBuilder } from './modelBuilder';
+import { applyAO, onAO, requestAO } from './aoBaker';
+import { refineControl, refineState } from '@/render-kit/refine/ProgressiveRefine';
 import { viewer } from './viewerApi';
 import { buildStats } from '@/render-kit/debug/frameStats';
 import { applyShadowBudget } from '@/render-kit/quality/shadowBudget';
@@ -88,6 +90,30 @@ export function TrailerObject() {
 
   const anim = useRef<AnimState & { luces: number }>(animState.current);
   const suspPulse = useRef(0);
+
+  // Oclusión ambiental por vértice: se pide al worker de AO un rato después de que el modelo
+  // quedó (no durante un arrastre de slider) y se aplica cuando llega, sin regenerar nada.
+  useEffect(() => {
+    if (useStore.getState().ui.calidad === 'baja') return;
+    const id = window.setTimeout(() => {
+      const cfg = cfgRef.current;
+      if (geometryKey(cfg) === model.key) requestAO('trailer', model.key, cfg);
+    }, 1200);
+    return () => window.clearTimeout(id);
+  }, [model]);
+  useEffect(
+    () =>
+      onAO((r) => {
+        const m = currentModel.value;
+        if (r.kind !== 'trailer' || !m || r.key !== m.key) return;
+        if (applyAO(m.buckets, r)) {
+          refineControl.poke();
+          refineState.lastCut = 'llegó la oclusión ambiental';
+          invalidate();
+        }
+      }),
+    [invalidate],
+  );
 
   useEffect(() => {
     currentModel.value = model;

@@ -6,6 +6,7 @@ import { whenIdle } from '@/render-kit/scheduling/idle';
 import { materialLibrary } from './materialsLib';
 import { requestBuffers } from './modelBuilder';
 import { buildTractor, setCabGlassQuality, tractorKey, type TractorModel, type TractorOptions } from './parts/tractor';
+import { applyAO, onAO, requestAO } from './aoBaker';
 import { currentModel } from './TrailerObject';
 import { viewer } from './viewerApi';
 
@@ -77,6 +78,20 @@ export function Tractor() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, show, ready]);
+
+  // Oclusión ambiental por vértice del tractor (worker de AO, cuando el visor está ocioso).
+  useEffect(() => {
+    if (!model || !opts || useStore.getState().ui.calidad === 'baja') return;
+    const id = window.setTimeout(() => requestAO('tractor', model.key, opts), 2500);
+    const off = onAO((r) => {
+      if (r.kind === 'tractor' && r.key === model.key && applyAO(model.buckets, r)) invalidate();
+    });
+    return () => {
+      window.clearTimeout(id);
+      off();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [model]);
 
   useEffect(() => {
     currentTractor.value = model;

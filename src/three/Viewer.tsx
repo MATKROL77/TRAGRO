@@ -23,7 +23,9 @@ import { workerStats } from './modelBuilder';
 import { frameCrossfade } from '@/render-kit/transition/FrameCrossfade';
 import { vehicleClock } from './vehicleBus';
 import { FrameAccumulator, applyJitter } from '@/render-kit/refine/accumulator';
-import { findShadowLight, refineState } from '@/render-kit/refine/ProgressiveRefine';
+import { findShadowLight, refineControl, refineState } from '@/render-kit/refine/ProgressiveRefine';
+import { pathTraceForCapture, ptBlend } from '@/render-kit/refine/PathTraceRefine';
+import { studioPTSignature, studioPTSource } from './ptSource';
 import { tierSettings } from '@/render-kit/quality/tiers';
 
 let snapAcc: FrameAccumulator | null = null;
@@ -174,6 +176,34 @@ function Bridge({ overlay }: { overlay: React.RefObject<HTMLCanvasElement> }) {
         }
         gl.setPixelRatio(dpr);
         composerRef.current?.setSize(size.width, size.height);
+        // Calidad alta de escritorio en el estudio: la captura se traza (path tracing) y pasa por el
+        // mismo revelado; si el módulo no está o falla, sigue la acumulación de siempre.
+        const st0 = useStore.getState();
+        if (st0.ui.calidad === 'alta' && st0.ui.env === 'estudio' && !window.matchMedia?.('(max-width: 900px), (pointer: coarse)').matches) {
+          try {
+            const n = await pathTraceForCapture(gl, cam, () => studioPTSource(scene), studioPTSignature(), composerRef.current, maxMs, onProgress);
+            if (n > 0) {
+              advance(performance.now());
+              const src = gl.domElement;
+              const sx = ((size.width - cropW) / 2) * dpr;
+              const sy = ((size.height - cropH) / 2) * dpr;
+              const out = document.createElement('canvas');
+              out.width = o.width;
+              out.height = o.height;
+              const ctx = out.getContext('2d');
+              if (ctx) {
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(src, sx, sy, cropW * dpr, cropH * dpr, 0, 0, o.width, o.height);
+                url = out.toDataURL(o.type ?? 'image/jpeg', o.quality ?? 0.9);
+              }
+              ptBlend.weight = 0;
+              return url;
+            }
+          } catch (e) {
+            console.warn('[configurador] captura con path tracing no disponible', e);
+          }
+          ptBlend.weight = 0;
+        }
         snapAcc ??= new FrameAccumulator();
         snapAcc.reset();
         const t0 = performance.now();
@@ -218,6 +248,8 @@ function Bridge({ overlay }: { overlay: React.RefObject<HTMLCanvasElement> }) {
         refineState.suspended = false;
         advance(performance.now());
         vehicleClock.paused = false;
+        // El refinado del visor vuelve a empezar desde cero (la captura usó el mismo path tracer).
+        refineControl.poke();
       }
       return url;
     };
