@@ -314,7 +314,15 @@ function Bridge({ overlay }: { overlay: React.RefObject<HTMLCanvasElement> }) {
       screenBox: () => {
         const root = currentModel.value?.root;
         if (!root) return null;
-        const box = new THREE.Box3().setFromObject(root);
+        // Solo mallas visibles (los puntos de polvo escondidos o los granos sin usar no cuentan).
+        const box = new THREE.Box3();
+        root.updateWorldMatrix(true, true);
+        root.traverseVisible((o) => {
+          const m = o as THREE.Mesh;
+          if (!m.isMesh || m.geometry.userData?.stub) return;
+          box.union(new THREE.Box3().setFromObject(m, false));
+        });
+        if (box.isEmpty()) return null;
         const cam = get().camera;
         cam.updateMatrixWorld();
         const v = new THREE.Vector3();
