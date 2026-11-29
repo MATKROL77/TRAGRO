@@ -76,12 +76,37 @@ if (existsSync(join(DIR, 'cad'))) {
   const imgs = readdirSync(join(DIR, 'cad')).filter((f) => /\.(png|jpg)$/.test(f)).sort();
   cad = imgs.map((f) => `<figure><img src="cad/${f}" alt="${f}" loading="lazy"><figcaption>${esc(f.replace(/\.(png|jpg)$/, '').replace(/^\d+-/, '').replace(/-/g, ' '))}</figcaption></figure>`).join('');
 }
-const notesHtml = existsSync(notes)
-  ? readFileSync(notes, 'utf8')
-      .split(/\n{2,}/)
-      .map((b) => (b.startsWith('#') ? `<h2>${esc(b.replace(/^#+\s*/, ''))}</h2>` : b.startsWith('- ') ? `<ul>${b.split('\n').map((l) => `<li>${esc(l.replace(/^- /, ''))}</li>`).join('')}</ul>` : `<p>${esc(b)}</p>`))
-      .join('')
-  : '';
+/** Markdown mínimo: títulos, párrafos, listas (anidadas, con viñeta o numeradas), **negrita** y `código`. */
+function md(src) {
+  const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  let out = '';
+  const stack = [];
+  const close = (lvl) => {
+    while (stack.length > lvl) out += `</li></${stack.pop()}>`;
+  };
+  for (const line of src.split('\n')) {
+    const m = line.match(/^(\s*)(- |\d+\. )(.*)$/);
+    if (m) {
+      const lvl = Math.floor(m[1].length / 2) + 1;
+      const tag = m[2] === '- ' ? 'ul' : 'ol';
+      if (stack.length < lvl) {
+        out += `<${tag}>`;
+        stack.push(tag);
+      } else {
+        close(lvl);
+        out += '</li>';
+      }
+      out += `<li>${inline(m[3])}`;
+      continue;
+    }
+    close(0);
+    if (/^#+\s/.test(line)) out += `<h2>${inline(line.replace(/^#+\s*/, ''))}</h2>`;
+    else if (line.trim()) out += `<p>${inline(line)}</p>`;
+  }
+  close(0);
+  return out;
+}
+const notesHtml = existsSync(notes) ? md(readFileSync(notes, 'utf8')) : '';
 
 const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta.action="viewport" content="width=device-width,initial-scale=1">
 <title>Realismo: antes y después</title>
@@ -100,6 +125,7 @@ h1{font-size:28px;margin:0 0 4px}h2{margin:40px 0 12px;font-size:21px}h3{margin:
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .tag{position:absolute;top:10px;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:600 12px/20px system-ui;pointer-events:none}.tag.l{left:10px}.tag.r{right:10px}
 table{border-collapse:collapse;width:100%;background:var(--card);border-radius:8px;overflow:hidden;margin:8px 0 16px}
+code{font:13px ui-monospace,monospace;background:var(--card);padding:1px 5px;border-radius:4px;border:1px solid var(--line)}
 th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}.grid figure{margin:0}.grid img{width:100%;border-radius:8px;border:1px solid var(--line)}
 details{margin:6px 0 20px}summary{cursor:pointer;color:var(--muted)}

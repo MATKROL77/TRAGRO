@@ -1,0 +1,2464 @@
+{
+  "date": "2026-11-29T01:53:08.930Z",
+  "url": "http://localhost:4173",
+  "label": "realism-swiftshader",
+  "headless": true,
+  "runs": [
+    {
+      "profile": "desktop",
+      "cpuThrottle": 1,
+      "load": {
+        "firstModelFrameMs": 5686,
+        "transferredBytesUntilModel": 1552039,
+        "requestsUntilModel": 15,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "programsAtLoad": 43,
+        "warmup": [
+          {
+            "id": "field",
+            "ms": 1982,
+            "programsBefore": 39,
+            "programsAfter": 66
+          },
+          {
+            "id": "road",
+            "ms": 1146,
+            "programsBefore": 80,
+            "programsAfter": 101
+          }
+        ]
+      },
+      "summary": {
+        "maxFrameMs": 2883.2,
+        "worstAction": "paso 1 (Modelo)",
+        "actionsWithFramesOver50ms": [
+          "paso 1 (Modelo)",
+          "opción 1 del paso 1",
+          "opción 2 del paso 1",
+          "opción 3 del paso 1",
+          "paso 2 (Surcos)",
+          "opción 1 del paso 2",
+          "opción 2 del paso 2",
+          "opción 3 del paso 2",
+          "paso 3 (Transporte)",
+          "opción 1 del paso 3",
+          "opción 2 del paso 3",
+          "opción 3 del paso 3",
+          "paso 4 (Tolvas)",
+          "opción 1 del paso 4",
+          "opción 2 del paso 4",
+          "opción 3 del paso 4",
+          "paso 5 (Tren de siembra)",
+          "opción 1 del paso 5",
+          "opción 2 del paso 5",
+          "opción 3 del paso 5",
+          "paso 6 (Tecnología)",
+          "opción 1 del paso 6",
+          "opción 2 del paso 6",
+          "opción 3 del paso 6",
+          "paso 7 (Personalizar)",
+          "opción 1 del paso 7",
+          "opción 2 del paso 7",
+          "opción 3 del paso 7",
+          "Estudio → Campo (siembra)",
+          "Campo → Ruta (plegado + andar)",
+          "Ruta → Estudio",
+          "Desplegar (posición de trabajo)",
+          "Ver sembrando",
+          "Detener"
+        ],
+        "totalNewPrograms": 0
+      },
+      "drawStatsLastFrame": {
+        "calls": 454,
+        "triangles": 815974
+      },
+      "actions": [
+        {
+          "action": "paso 1 (Modelo)",
+          "seconds": 5.9,
+          "fpsAvg": 2.4,
+          "fpsP1": 0.3,
+          "maxFrameMs": 2883.2,
+          "framesOver50ms": 8,
+          "longTasks": 8,
+          "longestTaskMs": 2890,
+          "renderedFrames": 9,
+          "renderedFps": 1.5,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 33,
+          "newTextures": 1,
+          "gl": {
+            "texture": {
+              "ms": 0.1,
+              "calls": 11
+            },
+            "buffer": {
+              "ms": 0.4,
+              "calls": 244
+            },
+            "compile": {
+              "ms": 69.2,
+              "calls": 1290
+            },
+            "draw": {
+              "ms": 1.5,
+              "calls": 1788
+            }
+          }
+        },
+        {
+          "action": "  opción 1 del paso 1",
+          "seconds": 5.25,
+          "fpsAvg": 3.8,
+          "fpsP1": 2.4,
+          "maxFrameMs": 416.6,
+          "framesOver50ms": 15,
+          "longTasks": 15,
+          "longestTaskMs": 410,
+          "renderedFrames": 15,
+          "renderedFps": 2.9,
+          "modelRebuildMs": 30.6,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 2.8,
+              "calls": 3
+            },
+            "buffer": {
+              "ms": 0.3,
+              "calls": 135
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 2.3,
+              "calls": 2966
+            }
+          }
+        },
+        {
+          "action": "  opción 2 del paso 1",
+          "seconds": 7.95,
+          "fpsAvg": 3.1,
+          "fpsP1": 2.3,
+          "maxFrameMs": 433.4,
+          "framesOver50ms": 22,
+          "longTasks": 23,
+          "longestTaskMs": 441,
+          "renderedFrames": 23,
+          "renderedFps": 2.9,
+          "modelRebuildMs": 35.8,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 2.8,
+              "calls": 3
+            },
+            "buffer": {
+              "ms": 0.8,
+              "calls": 269
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 2.2,
+              "calls": 4458
+            }
+          }
+        },
+        {
+          "action": "  opción 3 del paso 1",
+          "seconds": 10.63,
+          "fpsAvg": 2.8,
+          "fpsP1": 2.1,
+          "maxFrameMs": 483.4,
+          "framesOver50ms": 29,
+          "longTasks": 29,
+          "longestTaskMs": 479,
+          "renderedFrames": 29,
+          "renderedFps": 2.7,
+          "modelRebuildMs": 37.2,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 3.2,
+              "calls": 3
+            },
+            "buffer": {
+              "ms": 1.3,
+              "calls": 301
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 5.1,
+              "calls": 5648
+            }
+          }
+        },
+        {
+          "action": "paso 2 (Surcos)",
+          "seconds": 6.81,
+          "fpsAvg": 3.2,
+          "fpsP1": 2.7,
+          "maxFrameMs": 366.5,
+          "framesOver50ms": 20,
+          "longTasks": 20,
+          "longestTaskMs": 368,
+          "renderedFrames": 20,
+          "renderedFps": 2.9,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0,
+              "calls": 34
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 3.2,
+              "calls": 3970
+            }
+          }
+        },
+        {
+          "action": "  opción 1 del paso 2",
+          "seconds": 2.73,
+          "fpsAvg": 4.8,
+          "fpsP1": 2.5,
+          "maxFrameMs": 399.9,
+          "framesOver50ms": 7,
+          "longTasks": 7,
+          "longestTaskMs": 399,
+          "renderedFrames": 8,
+          "renderedFps": 2.9,
+          "modelRebuildMs": 38.1,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.4,
+              "calls": 169
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 1.2,
+              "calls": 1579
+            }
+          }
+        },
+        {
+          "action": "  opción 2 del paso 2",
+          "seconds": 10.8,
+          "fpsAvg": 2.9,
+          "fpsP1": 2.4,
+          "maxFrameMs": 416.6,
+          "framesOver50ms": 31,
+          "longTasks": 30,
+          "longestTaskMs": 421,
+          "renderedFrames": 31,
+          "renderedFps": 2.9,
+          "modelRebuildMs": 36.6,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 1.7,
+              "calls": 302
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 4.6,
+              "calls": 6131
+            }
+          }
+        },
+        {
+          "action": "  opción 3 del paso 2",
+          "seconds": 5.63,
+          "fpsAvg": 3.4,
+          "fpsP1": 2.5,
+          "maxFrameMs": 400,
+          "framesOver50ms": 16,
+          "longTasks": 15,
+          "longestTaskMs": 403,
+          "renderedFrames": 16,
+          "renderedFps": 2.8,
+          "modelRebuildMs": 51.7,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.7,
+              "calls": 269
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 2.7,
+              "calls": 3138
+            }
+          }
+        },
+        {
+          "action": "paso 3 (Transporte)",
+          "seconds": 7.33,
+          "fpsAvg": 3.3,
+          "fpsP1": 2.4,
+          "maxFrameMs": 416.6,
+          "framesOver50ms": 22,
+          "longTasks": 21,
+          "longestTaskMs": 421,
+          "renderedFrames": 22,
+          "renderedFps": 3,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.2,
+              "calls": 101
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 2.5,
+              "calls": 4344
+            }
+          }
+        },
+        {
+          "action": "  opción 1 del paso 3",
+          "seconds": 7.29,
+          "fpsAvg": 3.3,
+          "fpsP1": 2.5,
+          "maxFrameMs": 400,
+          "framesOver50ms": 21,
+          "longTasks": 20,
+          "longestTaskMs": 379,
+          "renderedFrames": 21,
+          "renderedFps": 2.9,
+          "modelRebuildMs": 50.3,
+          "newPrograms": 0,
+          "newGeometries": 8,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.6,
+              "calls": 180
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 2.3,
+              "calls": 3979
+            }
+          }
+        },
+        {
+          "action": "  opción 2 del paso 3",
+          "seconds": 4.33,
+          "fpsAvg": 3.2,
+          "fpsP1": 2.6,
+          "maxFrameMs": 383.4,
+          "framesOver50ms": 13,
+          "longTasks": 13,
+          "longestTaskMs": 385,
+          "renderedFrames": 13,
+          "renderedFps": 3,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 4,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.4,
+              "calls": 82
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 1.7,
+              "calls": 2322
+            }
+          }
+        },
+        {
+          "action": "  opción 3 del paso 3",
+          "seconds": 3.97,
+          "fpsAvg": 2.8,
+          "fpsP1": 2.4,
+          "maxFrameMs": 416.6,
+          "framesOver50ms": 11,
+          "longTasks": 12,
+          "longestTaskMs": 403,
+          "renderedFrames": 11,
+          "renderedFps": 2.8,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0,
+              "calls": 0
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 1.5,
+              "calls": 2189
+            }
+          }
+        },
+        {
+          "action": "paso 4 (Tolvas)",
+          "seconds": 2.73,
+          "fpsAvg": 4.8,
+          "fpsP1": 2.6,
+          "maxFrameMs": 383.4,
+          "framesOver50ms": 6,
+          "longTasks": 6,
+          "longestTaskMs": 382,
+          "renderedFrames": 7,
+          "renderedFps": 2.6,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0,
+              "calls": 33
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 0.6,
+              "calls": 1240
+            }
+          }
+        },
+        {
+          "action": "  opción 1 del paso 4",
+          "seconds": 9.55,
+          "fpsAvg": 2.6,
+          "fpsP1": 2.1,
+          "maxFrameMs": 483.4,
+          "framesOver50ms": 24,
+          "longTasks": 24,
+          "longestTaskMs": 485,
+          "renderedFrames": 25,
+          "renderedFps": 2.6,
+          "modelRebuildMs": 76.6,
+          "newPrograms": 0,
+          "newGeometries": 18,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 1.6,
+              "calls": 294
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 2.9,
+              "calls": 4613
+            }
+          }
+        },
+        {
+          "action": "  opción 2 del paso 4",
+          "seconds": 6.75,
+          "fpsAvg": 2.8,
+          "fpsP1": 1.9,
+          "maxFrameMs": 516.6,
+          "framesOver50ms": 16,
+          "longTasks": 16,
+          "longestTaskMs": 517,
+          "renderedFrames": 17,
+          "renderedFps": 2.5,
+          "modelRebuildMs": 74,
+          "newPrograms": 0,
+          "newGeometries": 20,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 3.8,
+              "calls": 311
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 2.2,
+              "calls": 3322
+            }
+          }
+        },
+        {
+          "action": "  opción 3 del paso 4",
+          "seconds": 9.82,
+          "fpsAvg": 3,
+          "fpsP1": 2.1,
+          "maxFrameMs": 483.4,
+          "framesOver50ms": 26,
+          "longTasks": 26,
+          "longestTaskMs": 483,
+          "renderedFrames": 26,
+          "renderedFps": 2.6,
+          "modelRebuildMs": 51.2,
+          "newPrograms": 0,
+          "newGeometries": -40,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 1.1,
+              "calls": 228
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 3.8,
+              "calls": 5149
+            }
+          }
+        },
+        {
+          "action": "paso 5 (Tren de siembra)",
+          "seconds": 10.18,
+          "fpsAvg": 2.8,
+          "fpsP1": 1.8,
+          "maxFrameMs": 550,
+          "framesOver50ms": 26,
+          "longTasks": 26,
+          "longestTaskMs": 537,
+          "renderedFrames": 27,
+          "renderedFps": 2.7,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 10,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.3,
+              "calls": 173
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 3.8,
+              "calls": 4805
+            }
+          }
+        },
+        {
+          "action": "  opción 1 del paso 5",
+          "seconds": 10.58,
+          "fpsAvg": 2.9,
+          "fpsP1": 1.9,
+          "maxFrameMs": 516.6,
+          "framesOver50ms": 30,
+          "longTasks": 29,
+          "longestTaskMs": 480,
+          "renderedFrames": 30,
+          "renderedFps": 2.8,
+          "modelRebuildMs": 47,
+          "newPrograms": 0,
+          "newGeometries": 11,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.9,
+              "calls": 221
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 3.4,
+              "calls": 5506
+            }
+          }
+        },
+        {
+          "action": "  opción 2 del paso 5",
+          "seconds": 8.32,
+          "fpsAvg": 3,
+          "fpsP1": 2,
+          "maxFrameMs": 500,
+          "framesOver50ms": 23,
+          "longTasks": 22,
+          "longestTaskMs": 497,
+          "renderedFrames": 23,
+          "renderedFps": 2.8,
+          "modelRebuildMs": 44.8,
+          "newPrograms": 0,
+          "newGeometries": -5,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.9,
+              "calls": 253
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 2.4,
+              "calls": 4172
+            }
+          }
+        },
+        {
+          "action": "  opción 3 del paso 5",
+          "seconds": 6.18,
+          "fpsAvg": 2.8,
+          "fpsP1": 1.8,
+          "maxFrameMs": 566.7,
+          "framesOver50ms": 15,
+          "longTasks": 15,
+          "longestTaskMs": 575,
+          "renderedFrames": 15,
+          "renderedFps": 2.4,
+          "modelRebuildMs": 37.5,
+          "newPrograms": 0,
+          "newGeometries": -3,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 1,
+              "calls": 253
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 0.7,
+              "calls": 2708
+            }
+          }
+        },
+        {
+          "action": "paso 6 (Tecnología)",
+          "seconds": 10.24,
+          "fpsAvg": 3,
+          "fpsP1": 2,
+          "maxFrameMs": 500.1,
+          "framesOver50ms": 30,
+          "longTasks": 30,
+          "longestTaskMs": 497,
+          "renderedFrames": 30,
+          "renderedFps": 2.9,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 1,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0,
+              "calls": 125
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 2.6,
+              "calls": 5653
+            }
+          }
+        },
+        {
+          "action": "  opción 1 del paso 6",
+          "seconds": 10.99,
+          "fpsAvg": 2.8,
+          "fpsP1": 2,
+          "maxFrameMs": 499.9,
+          "framesOver50ms": 31,
+          "longTasks": 30,
+          "longestTaskMs": 490,
+          "renderedFrames": 31,
+          "renderedFps": 2.8,
+          "modelRebuildMs": 31.3,
+          "newPrograms": 0,
+          "newGeometries": -20,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.4,
+              "calls": 184
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 3.8,
+              "calls": 5678
+            }
+          }
+        },
+        {
+          "action": "  opción 2 del paso 6",
+          "seconds": 11.49,
+          "fpsAvg": 2.8,
+          "fpsP1": 2.1,
+          "maxFrameMs": 483.3,
+          "framesOver50ms": 31,
+          "longTasks": 31,
+          "longestTaskMs": 470,
+          "renderedFrames": 31,
+          "renderedFps": 2.7,
+          "modelRebuildMs": 17.7,
+          "newPrograms": 0,
+          "newGeometries": 5,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 1,
+              "calls": 233
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 4.3,
+              "calls": 4936
+            }
+          }
+        },
+        {
+          "action": "  opción 3 del paso 6",
+          "seconds": 11.15,
+          "fpsAvg": 2.8,
+          "fpsP1": 1.8,
+          "maxFrameMs": 566.6,
+          "framesOver50ms": 31,
+          "longTasks": 30,
+          "longestTaskMs": 560,
+          "renderedFrames": 31,
+          "renderedFps": 2.8,
+          "modelRebuildMs": 29.9,
+          "newPrograms": 0,
+          "newGeometries": 4,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.9,
+              "calls": 267
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 4.1,
+              "calls": 4985
+            }
+          }
+        },
+        {
+          "action": "paso 7 (Personalizar)",
+          "seconds": 10.69,
+          "fpsAvg": 3.1,
+          "fpsP1": 2.1,
+          "maxFrameMs": 483.3,
+          "framesOver50ms": 32,
+          "longTasks": 32,
+          "longestTaskMs": 479,
+          "renderedFrames": 32,
+          "renderedFps": 3,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 1,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.4,
+              "calls": 133
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 3.5,
+              "calls": 5374
+            }
+          }
+        },
+        {
+          "action": "  opción 1 del paso 7",
+          "seconds": 7.11,
+          "fpsAvg": 3.5,
+          "fpsP1": 2.7,
+          "maxFrameMs": 366.7,
+          "framesOver50ms": 21,
+          "longTasks": 20,
+          "longestTaskMs": 366,
+          "renderedFrames": 21,
+          "renderedFps": 3,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 3,
+              "calls": 3
+            },
+            "buffer": {
+              "ms": 0.2,
+              "calls": 65
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 2.7,
+              "calls": 3561
+            }
+          }
+        },
+        {
+          "action": "  opción 2 del paso 7",
+          "seconds": 6.18,
+          "fpsAvg": 3.4,
+          "fpsP1": 2.2,
+          "maxFrameMs": 450.1,
+          "framesOver50ms": 18,
+          "longTasks": 18,
+          "longestTaskMs": 443,
+          "renderedFrames": 18,
+          "renderedFps": 2.9,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 3.4,
+              "calls": 3
+            },
+            "buffer": {
+              "ms": 0,
+              "calls": 65
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 5.6,
+              "calls": 3051
+            }
+          }
+        },
+        {
+          "action": "  opción 3 del paso 7",
+          "seconds": 6.18,
+          "fpsAvg": 3.6,
+          "fpsP1": 2.7,
+          "maxFrameMs": 366.7,
+          "framesOver50ms": 18,
+          "longTasks": 18,
+          "longestTaskMs": 374,
+          "renderedFrames": 18,
+          "renderedFps": 2.9,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 2.5,
+              "calls": 3
+            },
+            "buffer": {
+              "ms": 0.2,
+              "calls": 65
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 2.3,
+              "calls": 3051
+            }
+          }
+        },
+        {
+          "action": "Estudio → Campo (siembra)",
+          "seconds": 9.56,
+          "fpsAvg": 2.3,
+          "fpsP1": 1.2,
+          "maxFrameMs": 866.6,
+          "framesOver50ms": 19,
+          "longTasks": 19,
+          "longestTaskMs": 861,
+          "renderedFrames": 19,
+          "renderedFps": 2,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": -1,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 1
+            },
+            "buffer": {
+              "ms": 3.5,
+              "calls": 266
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 1.7,
+              "calls": 3727
+            }
+          }
+        },
+        {
+          "action": "Campo → Ruta (plegado + andar)",
+          "seconds": 23.9,
+          "fpsAvg": 1.5,
+          "fpsP1": 1.4,
+          "maxFrameMs": 700,
+          "framesOver50ms": 37,
+          "longTasks": 37,
+          "longestTaskMs": 708,
+          "renderedFrames": 37,
+          "renderedFps": 1.5,
+          "modelRebuildMs": 0,
+          "newPrograms": 1,
+          "newGeometries": 11,
+          "newTextures": 1,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 1
+            },
+            "buffer": {
+              "ms": 8.4,
+              "calls": 648
+            },
+            "compile": {
+              "ms": 1.6,
+              "calls": 25
+            },
+            "draw": {
+              "ms": 5.8,
+              "calls": 7844
+            }
+          }
+        },
+        {
+          "action": "Ruta → Estudio",
+          "seconds": 21.31,
+          "fpsAvg": 2,
+          "fpsP1": 1.4,
+          "maxFrameMs": 733.3,
+          "framesOver50ms": 41,
+          "longTasks": 40,
+          "longestTaskMs": 728,
+          "renderedFrames": 41,
+          "renderedFps": 1.9,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 1,
+          "newTextures": 1,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 1
+            },
+            "buffer": {
+              "ms": 0.4,
+              "calls": 82
+            },
+            "compile": {
+              "ms": 4.7,
+              "calls": 25
+            },
+            "draw": {
+              "ms": 4.2,
+              "calls": 9043
+            }
+          }
+        },
+        {
+          "action": "Desplegar (posición de trabajo)",
+          "seconds": 7.05,
+          "fpsAvg": 4.1,
+          "fpsP1": 2.9,
+          "maxFrameMs": 350.1,
+          "framesOver50ms": 28,
+          "longTasks": 28,
+          "longestTaskMs": 348,
+          "renderedFrames": 28,
+          "renderedFps": 4,
+          "modelRebuildMs": 0,
+          "newPrograms": -1,
+          "newGeometries": -9,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.2,
+              "calls": 77
+            },
+            "compile": {
+              "ms": 2.1,
+              "calls": 25
+            },
+            "draw": {
+              "ms": 2.3,
+              "calls": 4791
+            }
+          }
+        },
+        {
+          "action": "Ver sembrando",
+          "seconds": 14.51,
+          "fpsAvg": 2.1,
+          "fpsP1": 1.2,
+          "maxFrameMs": 850,
+          "framesOver50ms": 30,
+          "longTasks": 30,
+          "longestTaskMs": 844,
+          "renderedFrames": 30,
+          "renderedFps": 2.1,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": -1,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 1
+            },
+            "buffer": {
+              "ms": 4.5,
+              "calls": 424
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 3.4,
+              "calls": 5893
+            }
+          }
+        },
+        {
+          "action": "Detener",
+          "seconds": 19.47,
+          "fpsAvg": 1.5,
+          "fpsP1": 1.3,
+          "maxFrameMs": 749.9,
+          "framesOver50ms": 29,
+          "longTasks": 30,
+          "longestTaskMs": 747,
+          "renderedFrames": 29,
+          "renderedFps": 1.5,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 9.7,
+              "calls": 725
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 3.3,
+              "calls": 6583
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "cpuThrottle": 4,
+      "load": {
+        "firstModelFrameMs": 6404,
+        "transferredBytesUntilModel": 1552039,
+        "requestsUntilModel": 15,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "programsAtLoad": 41,
+        "warmup": [
+          {
+            "id": "field",
+            "ms": 4345,
+            "programsBefore": 40,
+            "programsAfter": 95
+          },
+          {
+            "id": "road",
+            "ms": 571,
+            "programsBefore": 95,
+            "programsAfter": 101
+          }
+        ]
+      },
+      "summary": {
+        "maxFrameMs": 1916.6,
+        "worstAction": "paso 1 (Modelo)",
+        "actionsWithFramesOver50ms": [
+          "paso 1 (Modelo)",
+          "opción 1 del paso 1",
+          "opción 2 del paso 1",
+          "opción 3 del paso 1",
+          "paso 2 (Surcos)",
+          "opción 1 del paso 2",
+          "opción 2 del paso 2",
+          "opción 3 del paso 2",
+          "paso 3 (Transporte)",
+          "opción 1 del paso 3",
+          "opción 2 del paso 3",
+          "opción 3 del paso 3",
+          "paso 4 (Tolvas)",
+          "opción 1 del paso 4",
+          "opción 2 del paso 4",
+          "opción 3 del paso 4",
+          "paso 5 (Tren de siembra)",
+          "opción 1 del paso 5",
+          "opción 2 del paso 5",
+          "opción 3 del paso 5",
+          "paso 6 (Tecnología)",
+          "opción 1 del paso 6",
+          "opción 2 del paso 6",
+          "opción 3 del paso 6",
+          "paso 7 (Personalizar)",
+          "opción 1 del paso 7",
+          "opción 2 del paso 7",
+          "opción 3 del paso 7",
+          "Estudio → Campo (siembra)",
+          "Campo → Ruta (plegado + andar)",
+          "Ruta → Estudio",
+          "Desplegar (posición de trabajo)",
+          "Ver sembrando",
+          "Detener"
+        ],
+        "totalNewPrograms": 0
+      },
+      "drawStatsLastFrame": {
+        "calls": 454,
+        "triangles": 867654
+      },
+      "actions": [
+        {
+          "action": "paso 1 (Modelo)",
+          "seconds": 4.67,
+          "fpsAvg": 11.1,
+          "fpsP1": 0.5,
+          "maxFrameMs": 1916.6,
+          "framesOver50ms": 18,
+          "longTasks": 18,
+          "longestTaskMs": 1907,
+          "renderedFrames": 18,
+          "renderedFps": 3.9,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 33,
+          "newTextures": 1,
+          "gl": {
+            "texture": {
+              "ms": 0.1,
+              "calls": 11
+            },
+            "buffer": {
+              "ms": 2.1,
+              "calls": 244
+            },
+            "compile": {
+              "ms": 79.3,
+              "calls": 1290
+            },
+            "draw": {
+              "ms": 13.1,
+              "calls": 3579
+            }
+          }
+        },
+        {
+          "action": "  opción 1 del paso 1",
+          "seconds": 2.98,
+          "fpsAvg": 10.7,
+          "fpsP1": 4.6,
+          "maxFrameMs": 216.7,
+          "framesOver50ms": 24,
+          "longTasks": 24,
+          "longestTaskMs": 188,
+          "renderedFrames": 25,
+          "renderedFps": 8.4,
+          "modelRebuildMs": 117.1,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 11.4,
+              "calls": 3
+            },
+            "buffer": {
+              "ms": 0.5,
+              "calls": 135
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 14.5,
+              "calls": 4905
+            }
+          }
+        },
+        {
+          "action": "  opción 2 del paso 1",
+          "seconds": 6.32,
+          "fpsAvg": 8.2,
+          "fpsP1": 5.5,
+          "maxFrameMs": 183.3,
+          "framesOver50ms": 50,
+          "longTasks": 49,
+          "longestTaskMs": 170,
+          "renderedFrames": 50,
+          "renderedFps": 7.9,
+          "modelRebuildMs": 127.7,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 12.8,
+              "calls": 3
+            },
+            "buffer": {
+              "ms": 6.1,
+              "calls": 499
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 34.9,
+              "calls": 9674
+            }
+          }
+        },
+        {
+          "action": "  opción 3 del paso 1",
+          "seconds": 5.19,
+          "fpsAvg": 8.5,
+          "fpsP1": 5.5,
+          "maxFrameMs": 183.3,
+          "framesOver50ms": 41,
+          "longTasks": 41,
+          "longestTaskMs": 170,
+          "renderedFrames": 41,
+          "renderedFps": 7.9,
+          "modelRebuildMs": 145.6,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 11.5,
+              "calls": 3
+            },
+            "buffer": {
+              "ms": 4.2,
+              "calls": 532
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 21.6,
+              "calls": 7890
+            }
+          }
+        },
+        {
+          "action": "paso 2 (Surcos)",
+          "seconds": 5.23,
+          "fpsAvg": 23.9,
+          "fpsP1": 5,
+          "maxFrameMs": 216.5,
+          "framesOver50ms": 27,
+          "longTasks": 27,
+          "longestTaskMs": 205,
+          "renderedFrames": 26,
+          "renderedFps": 5,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.1,
+              "calls": 34
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 17.1,
+              "calls": 5146
+            }
+          }
+        },
+        {
+          "action": "  opción 1 del paso 2",
+          "seconds": 2.96,
+          "fpsAvg": 9.8,
+          "fpsP1": 4.6,
+          "maxFrameMs": 216.7,
+          "framesOver50ms": 20,
+          "longTasks": 20,
+          "longestTaskMs": 208,
+          "renderedFrames": 21,
+          "renderedFps": 7.1,
+          "modelRebuildMs": 153.9,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 3.3,
+              "calls": 433
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 14.3,
+              "calls": 4137
+            }
+          }
+        },
+        {
+          "action": "  opción 2 del paso 2",
+          "seconds": 4.09,
+          "fpsAvg": 8.3,
+          "fpsP1": 5,
+          "maxFrameMs": 200,
+          "framesOver50ms": 31,
+          "longTasks": 32,
+          "longestTaskMs": 200,
+          "renderedFrames": 31,
+          "renderedFps": 7.6,
+          "modelRebuildMs": 130.3,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 5.1,
+              "calls": 467
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 14,
+              "calls": 6097
+            }
+          }
+        },
+        {
+          "action": "  opción 3 del paso 2",
+          "seconds": 5.1,
+          "fpsAvg": 8,
+          "fpsP1": 4.6,
+          "maxFrameMs": 216.6,
+          "framesOver50ms": 37,
+          "longTasks": 36,
+          "longestTaskMs": 211,
+          "renderedFrames": 37,
+          "renderedFps": 7.3,
+          "modelRebuildMs": 175.7,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 5.4,
+              "calls": 368
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 22.7,
+              "calls": 7274
+            }
+          }
+        },
+        {
+          "action": "paso 3 (Transporte)",
+          "seconds": 4.65,
+          "fpsAvg": 10.1,
+          "fpsP1": 5.5,
+          "maxFrameMs": 183.3,
+          "framesOver50ms": 40,
+          "longTasks": 39,
+          "longestTaskMs": 174,
+          "renderedFrames": 40,
+          "renderedFps": 8.6,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.3,
+              "calls": 101
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 19.4,
+              "calls": 7854
+            }
+          }
+        },
+        {
+          "action": "  opción 1 del paso 3",
+          "seconds": 4.83,
+          "fpsAvg": 8.9,
+          "fpsP1": 5,
+          "maxFrameMs": 199.9,
+          "framesOver50ms": 35,
+          "longTasks": 35,
+          "longestTaskMs": 182,
+          "renderedFrames": 35,
+          "renderedFps": 7.2,
+          "modelRebuildMs": 202.4,
+          "newPrograms": 0,
+          "newGeometries": 5,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 2.5,
+              "calls": 203
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 13.1,
+              "calls": 6117
+            }
+          }
+        },
+        {
+          "action": "  opción 2 del paso 3",
+          "seconds": 3.13,
+          "fpsAvg": 8,
+          "fpsP1": 6,
+          "maxFrameMs": 166.6,
+          "framesOver50ms": 25,
+          "longTasks": 26,
+          "longestTaskMs": 156,
+          "renderedFrames": 25,
+          "renderedFps": 8,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 7,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.9,
+              "calls": 59
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 10.3,
+              "calls": 4323
+            }
+          }
+        },
+        {
+          "action": "  opción 3 del paso 3",
+          "seconds": 3.02,
+          "fpsAvg": 14.6,
+          "fpsP1": 5.5,
+          "maxFrameMs": 183.3,
+          "framesOver50ms": 19,
+          "longTasks": 19,
+          "longestTaskMs": 170,
+          "renderedFrames": 18,
+          "renderedFps": 6,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.1,
+              "calls": 34
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 8.9,
+              "calls": 3578
+            }
+          }
+        },
+        {
+          "action": "paso 4 (Tolvas)",
+          "seconds": 2.88,
+          "fpsAvg": 10.1,
+          "fpsP1": 4,
+          "maxFrameMs": 250,
+          "framesOver50ms": 17,
+          "longTasks": 17,
+          "longestTaskMs": 220,
+          "renderedFrames": 18,
+          "renderedFps": 6.2,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.3,
+              "calls": 67
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 10.1,
+              "calls": 3157
+            }
+          }
+        },
+        {
+          "action": "  opción 1 del paso 4",
+          "seconds": 6.04,
+          "fpsAvg": 6.9,
+          "fpsP1": 4,
+          "maxFrameMs": 250,
+          "framesOver50ms": 42,
+          "longTasks": 42,
+          "longestTaskMs": 248,
+          "renderedFrames": 41,
+          "renderedFps": 6.8,
+          "modelRebuildMs": 277.5,
+          "newPrograms": 0,
+          "newGeometries": 18,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 3.2,
+              "calls": 193
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 21.4,
+              "calls": 7423
+            }
+          }
+        },
+        {
+          "action": "  opción 2 del paso 4",
+          "seconds": 3.01,
+          "fpsAvg": 14.3,
+          "fpsP1": 3.8,
+          "maxFrameMs": 266.6,
+          "framesOver50ms": 15,
+          "longTasks": 15,
+          "longestTaskMs": 255,
+          "renderedFrames": 15,
+          "renderedFps": 5,
+          "modelRebuildMs": 256.9,
+          "newPrograms": 0,
+          "newGeometries": 20,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 7.7,
+              "calls": 245
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 6.3,
+              "calls": 2751
+            }
+          }
+        },
+        {
+          "action": "  opción 3 del paso 4",
+          "seconds": 2.93,
+          "fpsAvg": 14,
+          "fpsP1": 5,
+          "maxFrameMs": 200,
+          "framesOver50ms": 16,
+          "longTasks": 16,
+          "longestTaskMs": 208,
+          "renderedFrames": 16,
+          "renderedFps": 5.5,
+          "modelRebuildMs": 184.3,
+          "newPrograms": 0,
+          "newGeometries": -31,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 3.8,
+              "calls": 221
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 6.8,
+              "calls": 2847
+            }
+          }
+        },
+        {
+          "action": "paso 5 (Tren de siembra)",
+          "seconds": 5.55,
+          "fpsAvg": 7.2,
+          "fpsP1": 5,
+          "maxFrameMs": 200,
+          "framesOver50ms": 39,
+          "longTasks": 39,
+          "longestTaskMs": 191,
+          "renderedFrames": 40,
+          "renderedFps": 7.2,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 10,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 1.1,
+              "calls": 116
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 17.9,
+              "calls": 6729
+            }
+          }
+        },
+        {
+          "action": "  opción 1 del paso 5",
+          "seconds": 5.69,
+          "fpsAvg": 8.3,
+          "fpsP1": 4.3,
+          "maxFrameMs": 233.3,
+          "framesOver50ms": 39,
+          "longTasks": 39,
+          "longestTaskMs": 195,
+          "renderedFrames": 39,
+          "renderedFps": 6.9,
+          "modelRebuildMs": 171.3,
+          "newPrograms": 0,
+          "newGeometries": 24,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 3.3,
+              "calls": 240
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 17.5,
+              "calls": 6697
+            }
+          }
+        },
+        {
+          "action": "  opción 2 del paso 5",
+          "seconds": 5.58,
+          "fpsAvg": 7.9,
+          "fpsP1": 4.3,
+          "maxFrameMs": 233.3,
+          "framesOver50ms": 38,
+          "longTasks": 37,
+          "longestTaskMs": 237,
+          "renderedFrames": 37,
+          "renderedFps": 6.6,
+          "modelRebuildMs": 200.9,
+          "newPrograms": 0,
+          "newGeometries": -5,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 4.6,
+              "calls": 196
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 18.9,
+              "calls": 6391
+            }
+          }
+        },
+        {
+          "action": "  opción 3 del paso 5",
+          "seconds": 5.78,
+          "fpsAvg": 7.6,
+          "fpsP1": 4.6,
+          "maxFrameMs": 216.6,
+          "framesOver50ms": 36,
+          "longTasks": 36,
+          "longestTaskMs": 215,
+          "renderedFrames": 36,
+          "renderedFps": 6.2,
+          "modelRebuildMs": 221.7,
+          "newPrograms": 0,
+          "newGeometries": 14,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 5.8,
+              "calls": 288
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 20.6,
+              "calls": 6370
+            }
+          }
+        },
+        {
+          "action": "paso 6 (Tecnología)",
+          "seconds": 2.9,
+          "fpsAvg": 8.3,
+          "fpsP1": 4.6,
+          "maxFrameMs": 216.6,
+          "framesOver50ms": 17,
+          "longTasks": 17,
+          "longestTaskMs": 205,
+          "renderedFrames": 18,
+          "renderedFps": 6.2,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 15,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 2.3,
+              "calls": 88
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 7.7,
+              "calls": 2973
+            }
+          }
+        },
+        {
+          "action": "  opción 1 del paso 6",
+          "seconds": 6.04,
+          "fpsAvg": 8.1,
+          "fpsP1": 4.3,
+          "maxFrameMs": 233.3,
+          "framesOver50ms": 42,
+          "longTasks": 43,
+          "longestTaskMs": 214,
+          "renderedFrames": 42,
+          "renderedFps": 7,
+          "modelRebuildMs": 81.8,
+          "newPrograms": 0,
+          "newGeometries": -9,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 4.8,
+              "calls": 188
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 21.3,
+              "calls": 7047
+            }
+          }
+        },
+        {
+          "action": "  opción 2 del paso 6",
+          "seconds": 5.77,
+          "fpsAvg": 8.1,
+          "fpsP1": 5.5,
+          "maxFrameMs": 183.4,
+          "framesOver50ms": 41,
+          "longTasks": 41,
+          "longestTaskMs": 180,
+          "renderedFrames": 41,
+          "renderedFps": 7.1,
+          "modelRebuildMs": 74.4,
+          "newPrograms": 0,
+          "newGeometries": 5,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 3.5,
+              "calls": 201
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 24.8,
+              "calls": 6058
+            }
+          }
+        },
+        {
+          "action": "  opción 3 del paso 6",
+          "seconds": 5.97,
+          "fpsAvg": 7.7,
+          "fpsP1": 5,
+          "maxFrameMs": 200,
+          "framesOver50ms": 41,
+          "longTasks": 42,
+          "longestTaskMs": 217,
+          "renderedFrames": 41,
+          "renderedFps": 6.9,
+          "modelRebuildMs": 84.4,
+          "newPrograms": 0,
+          "newGeometries": 4,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 4.6,
+              "calls": 202
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 13.2,
+              "calls": 6102
+            }
+          }
+        },
+        {
+          "action": "paso 7 (Personalizar)",
+          "seconds": 5.24,
+          "fpsAvg": 10.9,
+          "fpsP1": 5.5,
+          "maxFrameMs": 183.4,
+          "framesOver50ms": 45,
+          "longTasks": 44,
+          "longestTaskMs": 173,
+          "renderedFrames": 45,
+          "renderedFps": 8.6,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 1,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0,
+              "calls": 35
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 25,
+              "calls": 7246
+            }
+          }
+        },
+        {
+          "action": "  opción 1 del paso 7",
+          "seconds": 4.95,
+          "fpsAvg": 13.1,
+          "fpsP1": 5,
+          "maxFrameMs": 200,
+          "framesOver50ms": 31,
+          "longTasks": 31,
+          "longestTaskMs": 198,
+          "renderedFrames": 31,
+          "renderedFps": 6.3,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 11.6,
+              "calls": 3
+            },
+            "buffer": {
+              "ms": 0.2,
+              "calls": 65
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 16.6,
+              "calls": 5261
+            }
+          }
+        },
+        {
+          "action": "  opción 2 del paso 7",
+          "seconds": 3.15,
+          "fpsAvg": 15.9,
+          "fpsP1": 5.5,
+          "maxFrameMs": 183.3,
+          "framesOver50ms": 19,
+          "longTasks": 19,
+          "longestTaskMs": 179,
+          "renderedFrames": 19,
+          "renderedFps": 6,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 11.6,
+              "calls": 3
+            },
+            "buffer": {
+              "ms": 0.2,
+              "calls": 65
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 11.2,
+              "calls": 3221
+            }
+          }
+        },
+        {
+          "action": "  opción 3 del paso 7",
+          "seconds": 2.96,
+          "fpsAvg": 16.6,
+          "fpsP1": 4.6,
+          "maxFrameMs": 216.6,
+          "framesOver50ms": 16,
+          "longTasks": 16,
+          "longestTaskMs": 203,
+          "renderedFrames": 16,
+          "renderedFps": 5.4,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 16.9,
+              "calls": 3
+            },
+            "buffer": {
+              "ms": 1.1,
+              "calls": 65
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 13.2,
+              "calls": 2711
+            }
+          }
+        },
+        {
+          "action": "Estudio → Campo (siembra)",
+          "seconds": 6.94,
+          "fpsAvg": 4.3,
+          "fpsP1": 2.7,
+          "maxFrameMs": 366.6,
+          "framesOver50ms": 25,
+          "longTasks": 25,
+          "longestTaskMs": 345,
+          "renderedFrames": 25,
+          "renderedFps": 3.6,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": -1,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 1
+            },
+            "buffer": {
+              "ms": 39.7,
+              "calls": 616
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 14.3,
+              "calls": 5559
+            }
+          }
+        },
+        {
+          "action": "Campo → Ruta (plegado + andar)",
+          "seconds": 14.71,
+          "fpsAvg": 4.2,
+          "fpsP1": 2.7,
+          "maxFrameMs": 366.7,
+          "framesOver50ms": 62,
+          "longTasks": 62,
+          "longestTaskMs": 349,
+          "renderedFrames": 62,
+          "renderedFps": 4.2,
+          "modelRebuildMs": 0,
+          "newPrograms": 1,
+          "newGeometries": 11,
+          "newTextures": 1,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 1
+            },
+            "buffer": {
+              "ms": 38.5,
+              "calls": 648
+            },
+            "compile": {
+              "ms": 3.5,
+              "calls": 25
+            },
+            "draw": {
+              "ms": 48.3,
+              "calls": 13788
+            }
+          }
+        },
+        {
+          "action": "Ruta → Estudio",
+          "seconds": 10.21,
+          "fpsAvg": 8.1,
+          "fpsP1": 3.5,
+          "maxFrameMs": 283.3,
+          "framesOver50ms": 65,
+          "longTasks": 64,
+          "longestTaskMs": 273,
+          "renderedFrames": 64,
+          "renderedFps": 6.3,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 1,
+          "newTextures": 1,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 1
+            },
+            "buffer": {
+              "ms": 2.2,
+              "calls": 82
+            },
+            "compile": {
+              "ms": 2.9,
+              "calls": 25
+            },
+            "draw": {
+              "ms": 47,
+              "calls": 13108
+            }
+          }
+        },
+        {
+          "action": "Desplegar (posición de trabajo)",
+          "seconds": 6.06,
+          "fpsAvg": 11.5,
+          "fpsP1": 6,
+          "maxFrameMs": 166.7,
+          "framesOver50ms": 62,
+          "longTasks": 62,
+          "longestTaskMs": 162,
+          "renderedFrames": 63,
+          "renderedFps": 10.4,
+          "modelRebuildMs": 0,
+          "newPrograms": -1,
+          "newGeometries": -9,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 0.5,
+              "calls": 110
+            },
+            "compile": {
+              "ms": 4.1,
+              "calls": 25
+            },
+            "draw": {
+              "ms": 35.2,
+              "calls": 10640
+            }
+          }
+        },
+        {
+          "action": "Ver sembrando",
+          "seconds": 10.13,
+          "fpsAvg": 5,
+          "fpsP1": 3.5,
+          "maxFrameMs": 283.3,
+          "framesOver50ms": 47,
+          "longTasks": 47,
+          "longestTaskMs": 268,
+          "renderedFrames": 47,
+          "renderedFps": 4.6,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": -1,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 1
+            },
+            "buffer": {
+              "ms": 61.1,
+              "calls": 941
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 29.4,
+              "calls": 10065
+            }
+          }
+        },
+        {
+          "action": "Detener",
+          "seconds": 8.89,
+          "fpsAvg": 4.2,
+          "fpsP1": 3.3,
+          "maxFrameMs": 300.1,
+          "framesOver50ms": 37,
+          "longTasks": 38,
+          "longestTaskMs": 312,
+          "renderedFrames": 37,
+          "renderedFps": 4.2,
+          "modelRebuildMs": 0,
+          "newPrograms": 0,
+          "newGeometries": 0,
+          "newTextures": 0,
+          "gl": {
+            "texture": {
+              "ms": 0,
+              "calls": 0
+            },
+            "buffer": {
+              "ms": 57.7,
+              "calls": 925
+            },
+            "compile": {
+              "ms": 0,
+              "calls": 0
+            },
+            "draw": {
+              "ms": 20.4,
+              "calls": 8399
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

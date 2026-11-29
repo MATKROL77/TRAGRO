@@ -1,0 +1,17 @@
+{
+ "source": "sembradora-4s.step",
+ "parts": 213,
+ "hidden": [
+  "RESORTE PRESION",
+  "BULON INTERNO M12 #1",
+  "BULON INTERNO M12 #2"
+ ],
+ "groups": {
+  "row_unit": {
+   "parts": 50,
+   "instances": 4,
+   "spacingM": 0.7
+  }
+ },
+ "seconds": 96.8
+}

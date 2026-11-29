@@ -38,6 +38,9 @@ test('estrés: 200 cambios de opción sin crecimiento descontrolado de memoria',
   test.setTimeout(1_200_000);
   await page.goto('/?q=low');
   await waitViewer(page);
+  // la biblioteca GLB de la marca (máscaras y piezas) termina de cargar antes de tomar la línea base:
+  // si no, sus texturas (que son un conjunto fijo) se contarían como crecimiento
+  await page.waitForFunction(() => { const g = (window as any).__sp.glb?.getState(); return !g || g.failed || (g.stage === 'full' && g.version >= 4); }, null, { timeout: 300_000, polling: 1000 }).catch(() => {});
   const snap = () =>
     page.evaluate(() => {
       const r = (window as any).__sp.gl.info.memory;

@@ -139,6 +139,15 @@ export function glbTank(kind: 'seed' | 'fert', width: number, height: number, ho
       items.push({ geometry: g, material: p.material });
     }
     tankCache.set(key, items);
+    // LRU: cada ancho/alto crea geometría deformada; se guardan las últimas 6 medidas
+    for (const [k, v] of tankCache) {
+      if (tankCache.size <= 6) break;
+      tankCache.delete(k);
+      for (const it of v) if (!it.pos) it.geometry.dispose();
+    }
+  } else {
+    tankCache.delete(key);
+    tankCache.set(key, items); // más reciente
   }
   const grp = new THREE.Group();
   grp.name = name;

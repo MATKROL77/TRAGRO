@@ -1,0 +1,3214 @@
+{
+ "source": "sembradora-4s.step",
+ "generatedAt": "2026-11-29 01:33",
+ "note": "Sugerido automáticamente: revisá \"target\" (row_unit, hopper_central, fert_tank, wheel_transport, frame, ignore), \"material\" y \"spin\". Se usa tal cual en la próxima importación.",
+ "rowUnit": {
+  "signature": "112x318x710|4",
+  "count": 4,
+  "anchorsX": [
+   -1.05,
+   -0.35,
+   0.35,
+   1.05
+  ],
+  "spacingM": 0.7
+ },
+ "referenceInstance": 0,
+ "parts": [
+  {
+   "part": "TUBO PORTA HERRAMIENTAS 7in",
+   "index": 0,
+   "target": "frame",
+   "material": "paint_main",
+   "why": "nombre ~ /tubo|bastidor|chasis|toolbar|frame|barra.?porta/",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    3.12,
+    0.18,
+    0.18
+   ],
+   "signature": "180x180x3120|1"
+  },
+  {
+   "part": "PARALELOGRAMO 4 BARRAS",
+   "index": 1,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.2,
+    0.37,
+    0.555
+   ],
+   "signature": "200x370x555|14"
+  },
+  {
+   "part": "PARALELOGRAMO 4 BARRAS - BULON",
+   "index": 2,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.146,
+    0.246,
+    0.243
+   ],
+   "signature": "146x243x246|10"
+  },
+  {
+   "part": "PARALELOGRAMO 4 BARRAS - PERNO CROMADO",
+   "index": 3,
+   "target": "row_unit",
+   "material": "chrome",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /croma|cromo|chrome|v[aá]stago|rod\\b/",
+   "spin": false,
+   "sizeM": [
+    0.19,
+    0.249,
+    0.451
+   ],
+   "signature": "190x249x451|4"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 4,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.146,
+    0.48,
+    0.585
+   ],
+   "signature": "146x480x585|12"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 5,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.11,
+    0.188,
+    0.178
+   ],
+   "signature": "110x178x188|4"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 6,
+   "target": "row_unit",
+   "material": "cast_iron",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /fundici|cast/",
+   "spin": false,
+   "sizeM": [
+    0.021,
+    0.566,
+    0.574
+   ],
+   "signature": "21x566x574|2"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 7,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_accent",
+   "spin": false,
+   "sizeM": [
+    0.16,
+    0.032,
+    0.028
+   ],
+   "signature": "28x32x160|2"
+  },
+  {
+   "part": "RESORTE CUCHILLA",
+   "index": 8,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.064,
+    0.258,
+    0.282
+   ],
+   "signature": "64x258x282|2"
+  },
+  {
+   "part": "RESORTE CUCHILLA",
+   "index": 9,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.016,
+    0.223,
+    0.249
+   ],
+   "signature": "16x223x249|1"
+  },
+  {
+   "part": "TUBO BAJADA SEMILLA",
+   "index": 10,
+   "target": "row_unit",
+   "material": "hose",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /manguera|hose|tubo.?bajada|seed.?tube/",
+   "spin": false,
+   "sizeM": [
+    0.04,
+    0.501,
+    0.209
+   ],
+   "signature": "40x209x501|4"
+  },
+  {
+   "part": "DISCO DOBLE 15in IZQ",
+   "index": 11,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.038,
+    0.38,
+    0.369
+   ],
+   "signature": "38x369x380|5"
+  },
+  {
+   "part": "DISCO DOBLE 15in IZQ - FUNDICION",
+   "index": 12,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in IZQ",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.039,
+    0.091,
+    0.081
+   ],
+   "signature": "39x81x91|2"
+  },
+  {
+   "part": "DISCO DOBLE 15in IZQ",
+   "index": 13,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in IZQ",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.022,
+    0.057,
+    0.05
+   ],
+   "signature": "22x50x57|2"
+  },
+  {
+   "part": "DISCO DOBLE 15in DER",
+   "index": 14,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.038,
+    0.38,
+    0.369
+   ],
+   "signature": "38x369x380|5"
+  },
+  {
+   "part": "DISCO DOBLE 15in DER - FUNDICION",
+   "index": 15,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in DER",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.039,
+    0.091,
+    0.081
+   ],
+   "signature": "39x81x91|2"
+  },
+  {
+   "part": "DISCO DOBLE 15in DER",
+   "index": 16,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in DER",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.022,
+    0.057,
+    0.05
+   ],
+   "signature": "22x50x57|2"
+  },
+  {
+   "part": "RUEDA LIMITADORA IZQ - GOMA",
+   "index": 17,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.1,
+    0.397,
+    0.397
+   ],
+   "signature": "100x397x397|7"
+  },
+  {
+   "part": "RUEDA LIMITADORA IZQ",
+   "index": 18,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.094,
+    0.331,
+    0.315
+   ],
+   "signature": "94x315x331|14"
+  },
+  {
+   "part": "RUEDA LIMITADORA IZQ - FUNDICION",
+   "index": 19,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA LIMITADORA IZQ - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.035,
+    0.06,
+    0.061
+   ],
+   "signature": "35x60x61|1"
+  },
+  {
+   "part": "RUEDA LIMITADORA DER - GOMA",
+   "index": 20,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.1,
+    0.397,
+    0.397
+   ],
+   "signature": "100x397x397|7"
+  },
+  {
+   "part": "RUEDA LIMITADORA DER",
+   "index": 21,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.094,
+    0.331,
+    0.315
+   ],
+   "signature": "94x315x331|14"
+  },
+  {
+   "part": "RUEDA LIMITADORA DER - FUNDICION",
+   "index": 22,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA LIMITADORA DER - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.035,
+    0.055,
+    0.061
+   ],
+   "signature": "35x55x61|1"
+  },
+  {
+   "part": "RUEDA LIMITADORA - FUNDICION",
+   "index": 23,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.172,
+    0.236,
+    0.216
+   ],
+   "signature": "172x216x236|2"
+  },
+  {
+   "part": "RUEDA LIMITADORA",
+   "index": 24,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": false,
+   "sizeM": [
+    0.19,
+    0.027,
+    0.024
+   ],
+   "signature": "24x27x190|2"
+  },
+  {
+   "part": "RESORTE PRESION",
+   "index": 25,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.256,
+    0.287,
+    0.408
+   ],
+   "signature": "256x287x408|3"
+  },
+  {
+   "part": "RESORTE PRESION",
+   "index": 26,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.213,
+    0.251,
+    0.387
+   ],
+   "signature": "213x251x387|2"
+  },
+  {
+   "part": "RESORTE PRESION",
+   "index": 27,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.23,
+    0.27,
+    0.41
+   ],
+   "signature": "230x270x410|5"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in - DISCO",
+   "index": 28,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.005,
+    0.43,
+    0.43
+   ],
+   "signature": "5x430x430|17"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in - FUNDICION",
+   "index": 29,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con CUCHILLA TURBO 17in - DISCO",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.07,
+    0.1,
+    0.087
+   ],
+   "signature": "70x87x100|4"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in",
+   "index": 30,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con CUCHILLA TURBO 17in - DISCO",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.102,
+    0.062,
+    0.054
+   ],
+   "signature": "54x62x102|4"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in",
+   "index": 31,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.112,
+    0.71,
+    0.318
+   ],
+   "signature": "112x318x710|4"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in",
+   "index": 32,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con CUCHILLA TURBO 17in - DISCO",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.12,
+    0.024,
+    0.025
+   ],
+   "signature": "24x25x120|1"
+  },
+  {
+   "part": "DOSIFICADOR CADENA - FUNDICION",
+   "index": 33,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.144,
+    0.328,
+    0.663
+   ],
+   "signature": "144x328x663|30"
+  },
+  {
+   "part": "DOSIFICADOR CADENA",
+   "index": 34,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_accent",
+   "spin": false,
+   "sizeM": [
+    0.02,
+    0.305,
+    0.308
+   ],
+   "signature": "20x305x308|5"
+  },
+  {
+   "part": "DOSIFICADOR CADENA",
+   "index": 35,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": false,
+   "sizeM": [
+    0.3,
+    0.174,
+    0.57
+   ],
+   "signature": "174x300x570|9"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ - GOMA",
+   "index": 36,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.155,
+    0.299,
+    0.308
+   ],
+   "signature": "155x299x308|7"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ",
+   "index": 37,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.142,
+    0.262,
+    0.25
+   ],
+   "signature": "142x250x262|8"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ - FUNDICION",
+   "index": 38,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA IZQ - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.044,
+    0.049,
+    0.045
+   ],
+   "signature": "44x45x49|1"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ",
+   "index": 39,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA IZQ - GOMA",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.025,
+    0.026,
+    0.028
+   ],
+   "signature": "25x26x28|1"
+  },
+  {
+   "part": "RUEDA TAPADORA DER - GOMA",
+   "index": 40,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.155,
+    0.301,
+    0.308
+   ],
+   "signature": "155x301x308|7"
+  },
+  {
+   "part": "RUEDA TAPADORA DER",
+   "index": 41,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.142,
+    0.261,
+    0.25
+   ],
+   "signature": "142x250x261|8"
+  },
+  {
+   "part": "RUEDA TAPADORA DER - FUNDICION",
+   "index": 42,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA DER - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.043,
+    0.049,
+    0.042
+   ],
+   "signature": "42x43x49|1"
+  },
+  {
+   "part": "RUEDA TAPADORA DER",
+   "index": 43,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA DER - GOMA",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.025,
+    0.026,
+    0.028
+   ],
+   "signature": "25x26x28|1"
+  },
+  {
+   "part": "RUEDA TAPADORA",
+   "index": 44,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.188,
+    0.248,
+    0.332
+   ],
+   "signature": "188x248x332|2"
+  },
+  {
+   "part": "RUEDA TAPADORA",
+   "index": 45,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": false,
+   "sizeM": [
+    0.21,
+    0.427,
+    0.297
+   ],
+   "signature": "210x297x427|3"
+  },
+  {
+   "part": "RUEDA TAPADORA",
+   "index": 46,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_accent",
+   "spin": false,
+   "sizeM": [
+    0.043,
+    0.228,
+    0.16
+   ],
+   "signature": "43x160x228|2"
+  },
+  {
+   "part": "RUEDA TAPADORA - FUNDICION",
+   "index": 47,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.05,
+    0.03,
+    0.06
+   ],
+   "signature": "30x50x60|1"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA",
+   "index": 48,
+   "target": "row_unit",
+   "material": "plastic_hopper",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /tolva.?ind|mini.?tolva|hopper.?ind|pl[aá]stic/",
+   "spin": false,
+   "sizeM": [
+    0.364,
+    0.097,
+    0.45
+   ],
+   "signature": "97x364x450|3"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA - BULON",
+   "index": 49,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.254,
+    0.017,
+    0.016
+   ],
+   "signature": "16x17x254|2"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA - PLASTICO",
+   "index": 50,
+   "target": "row_unit",
+   "material": "plastic_hopper",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /tolva.?ind|mini.?tolva|hopper.?ind|pl[aá]stic/",
+   "spin": false,
+   "sizeM": [
+    0.34,
+    0.538,
+    0.42
+   ],
+   "signature": "340x420x538|5"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA - VISOR",
+   "index": 51,
+   "target": "row_unit",
+   "material": "glass",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /vidrio|glass|visor/",
+   "spin": false,
+   "sizeM": [
+    0.004,
+    0.294,
+    0.04
+   ],
+   "signature": "4x40x294|1"
+  },
+  {
+   "part": "BULON INTERNO M12 #1",
+   "index": 52,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.04,
+    0.012,
+    0.012
+   ],
+   "signature": "12x12x40|14"
+  },
+  {
+   "part": "BULON INTERNO M12 #2",
+   "index": 53,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.04,
+    0.012,
+    0.012
+   ],
+   "signature": "12x12x40|14"
+  },
+  {
+   "part": "PARALELOGRAMO 4 BARRAS",
+   "index": 54,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.2,
+    0.37,
+    0.555
+   ],
+   "signature": "200x370x555|14"
+  },
+  {
+   "part": "PARALELOGRAMO 4 BARRAS - BULON",
+   "index": 55,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.146,
+    0.246,
+    0.243
+   ],
+   "signature": "146x243x246|10"
+  },
+  {
+   "part": "PARALELOGRAMO 4 BARRAS - PERNO CROMADO",
+   "index": 56,
+   "target": "row_unit",
+   "material": "chrome",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /croma|cromo|chrome|v[aá]stago|rod\\b/",
+   "spin": false,
+   "sizeM": [
+    0.19,
+    0.249,
+    0.451
+   ],
+   "signature": "190x249x451|4"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 57,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.146,
+    0.48,
+    0.585
+   ],
+   "signature": "146x480x585|12"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 58,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.11,
+    0.188,
+    0.178
+   ],
+   "signature": "110x178x188|4"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 59,
+   "target": "row_unit",
+   "material": "cast_iron",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /fundici|cast/",
+   "spin": false,
+   "sizeM": [
+    0.021,
+    0.566,
+    0.574
+   ],
+   "signature": "21x566x574|2"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 60,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_accent",
+   "spin": false,
+   "sizeM": [
+    0.16,
+    0.032,
+    0.028
+   ],
+   "signature": "28x32x160|2"
+  },
+  {
+   "part": "RESORTE CUCHILLA",
+   "index": 61,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.064,
+    0.258,
+    0.282
+   ],
+   "signature": "64x258x282|2"
+  },
+  {
+   "part": "RESORTE CUCHILLA",
+   "index": 62,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.016,
+    0.223,
+    0.249
+   ],
+   "signature": "16x223x249|1"
+  },
+  {
+   "part": "TUBO BAJADA SEMILLA",
+   "index": 63,
+   "target": "row_unit",
+   "material": "hose",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /manguera|hose|tubo.?bajada|seed.?tube/",
+   "spin": false,
+   "sizeM": [
+    0.04,
+    0.501,
+    0.209
+   ],
+   "signature": "40x209x501|4"
+  },
+  {
+   "part": "DISCO DOBLE 15in IZQ",
+   "index": 64,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.038,
+    0.38,
+    0.369
+   ],
+   "signature": "38x369x380|5"
+  },
+  {
+   "part": "DISCO DOBLE 15in IZQ - FUNDICION",
+   "index": 65,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in IZQ",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.039,
+    0.091,
+    0.081
+   ],
+   "signature": "39x81x91|2"
+  },
+  {
+   "part": "DISCO DOBLE 15in IZQ",
+   "index": 66,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in IZQ",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.022,
+    0.057,
+    0.05
+   ],
+   "signature": "22x50x57|2"
+  },
+  {
+   "part": "DISCO DOBLE 15in DER",
+   "index": 67,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.038,
+    0.38,
+    0.369
+   ],
+   "signature": "38x369x380|5"
+  },
+  {
+   "part": "DISCO DOBLE 15in DER - FUNDICION",
+   "index": 68,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in DER",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.039,
+    0.091,
+    0.081
+   ],
+   "signature": "39x81x91|2"
+  },
+  {
+   "part": "DISCO DOBLE 15in DER",
+   "index": 69,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in DER",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.022,
+    0.057,
+    0.05
+   ],
+   "signature": "22x50x57|2"
+  },
+  {
+   "part": "RUEDA LIMITADORA IZQ - GOMA",
+   "index": 70,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.1,
+    0.397,
+    0.397
+   ],
+   "signature": "100x397x397|7"
+  },
+  {
+   "part": "RUEDA LIMITADORA IZQ",
+   "index": 71,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.094,
+    0.331,
+    0.315
+   ],
+   "signature": "94x315x331|14"
+  },
+  {
+   "part": "RUEDA LIMITADORA IZQ - FUNDICION",
+   "index": 72,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA LIMITADORA IZQ - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.035,
+    0.06,
+    0.061
+   ],
+   "signature": "35x60x61|1"
+  },
+  {
+   "part": "RUEDA LIMITADORA DER - GOMA",
+   "index": 73,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.1,
+    0.397,
+    0.397
+   ],
+   "signature": "100x397x397|7"
+  },
+  {
+   "part": "RUEDA LIMITADORA DER",
+   "index": 74,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.094,
+    0.331,
+    0.315
+   ],
+   "signature": "94x315x331|14"
+  },
+  {
+   "part": "RUEDA LIMITADORA DER - FUNDICION",
+   "index": 75,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA LIMITADORA DER - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.035,
+    0.055,
+    0.061
+   ],
+   "signature": "35x55x61|1"
+  },
+  {
+   "part": "RUEDA LIMITADORA - FUNDICION",
+   "index": 76,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.172,
+    0.236,
+    0.216
+   ],
+   "signature": "172x216x236|2"
+  },
+  {
+   "part": "RUEDA LIMITADORA",
+   "index": 77,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": false,
+   "sizeM": [
+    0.19,
+    0.027,
+    0.024
+   ],
+   "signature": "24x27x190|2"
+  },
+  {
+   "part": "RESORTE PRESION",
+   "index": 78,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.256,
+    0.287,
+    0.408
+   ],
+   "signature": "256x287x408|3"
+  },
+  {
+   "part": "RESORTE PRESION",
+   "index": 79,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.213,
+    0.251,
+    0.387
+   ],
+   "signature": "213x251x387|2"
+  },
+  {
+   "part": "RESORTE PRESION",
+   "index": 80,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.23,
+    0.27,
+    0.41
+   ],
+   "signature": "230x270x410|5"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in - DISCO",
+   "index": 81,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.005,
+    0.43,
+    0.43
+   ],
+   "signature": "5x430x430|17"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in - FUNDICION",
+   "index": 82,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con CUCHILLA TURBO 17in - DISCO",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.07,
+    0.1,
+    0.087
+   ],
+   "signature": "70x87x100|4"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in",
+   "index": 83,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con CUCHILLA TURBO 17in - DISCO",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.102,
+    0.062,
+    0.054
+   ],
+   "signature": "54x62x102|4"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in",
+   "index": 84,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.112,
+    0.71,
+    0.318
+   ],
+   "signature": "112x318x710|4"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in",
+   "index": 85,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con CUCHILLA TURBO 17in - DISCO",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.12,
+    0.024,
+    0.025
+   ],
+   "signature": "24x25x120|1"
+  },
+  {
+   "part": "DOSIFICADOR CADENA - FUNDICION",
+   "index": 86,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.144,
+    0.328,
+    0.663
+   ],
+   "signature": "144x328x663|30"
+  },
+  {
+   "part": "DOSIFICADOR CADENA",
+   "index": 87,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_accent",
+   "spin": false,
+   "sizeM": [
+    0.02,
+    0.305,
+    0.308
+   ],
+   "signature": "20x305x308|5"
+  },
+  {
+   "part": "DOSIFICADOR CADENA",
+   "index": 88,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": false,
+   "sizeM": [
+    0.3,
+    0.174,
+    0.57
+   ],
+   "signature": "174x300x570|9"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ - GOMA",
+   "index": 89,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.155,
+    0.299,
+    0.308
+   ],
+   "signature": "155x299x308|7"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ",
+   "index": 90,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.142,
+    0.262,
+    0.25
+   ],
+   "signature": "142x250x262|8"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ - FUNDICION",
+   "index": 91,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA IZQ - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.044,
+    0.049,
+    0.045
+   ],
+   "signature": "44x45x49|1"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ",
+   "index": 92,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA IZQ - GOMA",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.025,
+    0.026,
+    0.028
+   ],
+   "signature": "25x26x28|1"
+  },
+  {
+   "part": "RUEDA TAPADORA DER - GOMA",
+   "index": 93,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.155,
+    0.301,
+    0.308
+   ],
+   "signature": "155x301x308|7"
+  },
+  {
+   "part": "RUEDA TAPADORA DER",
+   "index": 94,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.142,
+    0.261,
+    0.25
+   ],
+   "signature": "142x250x261|8"
+  },
+  {
+   "part": "RUEDA TAPADORA DER - FUNDICION",
+   "index": 95,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA DER - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.043,
+    0.049,
+    0.042
+   ],
+   "signature": "42x43x49|1"
+  },
+  {
+   "part": "RUEDA TAPADORA DER",
+   "index": 96,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA DER - GOMA",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.025,
+    0.026,
+    0.028
+   ],
+   "signature": "25x26x28|1"
+  },
+  {
+   "part": "RUEDA TAPADORA",
+   "index": 97,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.188,
+    0.248,
+    0.332
+   ],
+   "signature": "188x248x332|2"
+  },
+  {
+   "part": "RUEDA TAPADORA",
+   "index": 98,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": false,
+   "sizeM": [
+    0.21,
+    0.427,
+    0.297
+   ],
+   "signature": "210x297x427|3"
+  },
+  {
+   "part": "RUEDA TAPADORA",
+   "index": 99,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_accent",
+   "spin": false,
+   "sizeM": [
+    0.043,
+    0.228,
+    0.16
+   ],
+   "signature": "43x160x228|2"
+  },
+  {
+   "part": "RUEDA TAPADORA - FUNDICION",
+   "index": 100,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.05,
+    0.03,
+    0.06
+   ],
+   "signature": "30x50x60|1"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA",
+   "index": 101,
+   "target": "row_unit",
+   "material": "plastic_hopper",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /tolva.?ind|mini.?tolva|hopper.?ind|pl[aá]stic/",
+   "spin": false,
+   "sizeM": [
+    0.364,
+    0.097,
+    0.45
+   ],
+   "signature": "97x364x450|3"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA - BULON",
+   "index": 102,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.254,
+    0.017,
+    0.016
+   ],
+   "signature": "16x17x254|2"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA - PLASTICO",
+   "index": 103,
+   "target": "row_unit",
+   "material": "plastic_hopper",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /tolva.?ind|mini.?tolva|hopper.?ind|pl[aá]stic/",
+   "spin": false,
+   "sizeM": [
+    0.34,
+    0.538,
+    0.42
+   ],
+   "signature": "340x420x538|5"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA - VISOR",
+   "index": 104,
+   "target": "row_unit",
+   "material": "glass",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /vidrio|glass|visor/",
+   "spin": false,
+   "sizeM": [
+    0.004,
+    0.294,
+    0.04
+   ],
+   "signature": "4x40x294|1"
+  },
+  {
+   "part": "BULON INTERNO M12 #1",
+   "index": 105,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.04,
+    0.012,
+    0.012
+   ],
+   "signature": "12x12x40|14"
+  },
+  {
+   "part": "BULON INTERNO M12 #2",
+   "index": 106,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.04,
+    0.012,
+    0.012
+   ],
+   "signature": "12x12x40|14"
+  },
+  {
+   "part": "PARALELOGRAMO 4 BARRAS",
+   "index": 107,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.2,
+    0.37,
+    0.555
+   ],
+   "signature": "200x370x555|14"
+  },
+  {
+   "part": "PARALELOGRAMO 4 BARRAS - BULON",
+   "index": 108,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.146,
+    0.246,
+    0.243
+   ],
+   "signature": "146x243x246|10"
+  },
+  {
+   "part": "PARALELOGRAMO 4 BARRAS - PERNO CROMADO",
+   "index": 109,
+   "target": "row_unit",
+   "material": "chrome",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /croma|cromo|chrome|v[aá]stago|rod\\b/",
+   "spin": false,
+   "sizeM": [
+    0.19,
+    0.249,
+    0.451
+   ],
+   "signature": "190x249x451|4"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 110,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.146,
+    0.48,
+    0.585
+   ],
+   "signature": "146x480x585|12"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 111,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.11,
+    0.188,
+    0.178
+   ],
+   "signature": "110x178x188|4"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 112,
+   "target": "row_unit",
+   "material": "cast_iron",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /fundici|cast/",
+   "spin": false,
+   "sizeM": [
+    0.021,
+    0.566,
+    0.574
+   ],
+   "signature": "21x566x574|2"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 113,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_accent",
+   "spin": false,
+   "sizeM": [
+    0.16,
+    0.032,
+    0.028
+   ],
+   "signature": "28x32x160|2"
+  },
+  {
+   "part": "RESORTE CUCHILLA",
+   "index": 114,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.064,
+    0.258,
+    0.282
+   ],
+   "signature": "64x258x282|2"
+  },
+  {
+   "part": "RESORTE CUCHILLA",
+   "index": 115,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.016,
+    0.223,
+    0.249
+   ],
+   "signature": "16x223x249|1"
+  },
+  {
+   "part": "TUBO BAJADA SEMILLA",
+   "index": 116,
+   "target": "row_unit",
+   "material": "hose",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /manguera|hose|tubo.?bajada|seed.?tube/",
+   "spin": false,
+   "sizeM": [
+    0.04,
+    0.501,
+    0.209
+   ],
+   "signature": "40x209x501|4"
+  },
+  {
+   "part": "DISCO DOBLE 15in IZQ",
+   "index": 117,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.038,
+    0.38,
+    0.369
+   ],
+   "signature": "38x369x380|5"
+  },
+  {
+   "part": "DISCO DOBLE 15in IZQ - FUNDICION",
+   "index": 118,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in IZQ",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.039,
+    0.091,
+    0.081
+   ],
+   "signature": "39x81x91|2"
+  },
+  {
+   "part": "DISCO DOBLE 15in IZQ",
+   "index": 119,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in IZQ",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.022,
+    0.057,
+    0.05
+   ],
+   "signature": "22x50x57|2"
+  },
+  {
+   "part": "DISCO DOBLE 15in DER",
+   "index": 120,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.038,
+    0.38,
+    0.369
+   ],
+   "signature": "38x369x380|5"
+  },
+  {
+   "part": "DISCO DOBLE 15in DER - FUNDICION",
+   "index": 121,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in DER",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.039,
+    0.091,
+    0.081
+   ],
+   "signature": "39x81x91|2"
+  },
+  {
+   "part": "DISCO DOBLE 15in DER",
+   "index": 122,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in DER",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.022,
+    0.057,
+    0.05
+   ],
+   "signature": "22x50x57|2"
+  },
+  {
+   "part": "RUEDA LIMITADORA IZQ - GOMA",
+   "index": 123,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.1,
+    0.397,
+    0.397
+   ],
+   "signature": "100x397x397|7"
+  },
+  {
+   "part": "RUEDA LIMITADORA IZQ",
+   "index": 124,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.094,
+    0.331,
+    0.315
+   ],
+   "signature": "94x315x331|14"
+  },
+  {
+   "part": "RUEDA LIMITADORA IZQ - FUNDICION",
+   "index": 125,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA LIMITADORA IZQ - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.035,
+    0.06,
+    0.061
+   ],
+   "signature": "35x60x61|1"
+  },
+  {
+   "part": "RUEDA LIMITADORA DER - GOMA",
+   "index": 126,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.1,
+    0.397,
+    0.397
+   ],
+   "signature": "100x397x397|7"
+  },
+  {
+   "part": "RUEDA LIMITADORA DER",
+   "index": 127,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.094,
+    0.331,
+    0.315
+   ],
+   "signature": "94x315x331|14"
+  },
+  {
+   "part": "RUEDA LIMITADORA DER - FUNDICION",
+   "index": 128,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA LIMITADORA DER - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.035,
+    0.055,
+    0.061
+   ],
+   "signature": "35x55x61|1"
+  },
+  {
+   "part": "RUEDA LIMITADORA - FUNDICION",
+   "index": 129,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.172,
+    0.236,
+    0.216
+   ],
+   "signature": "172x216x236|2"
+  },
+  {
+   "part": "RUEDA LIMITADORA",
+   "index": 130,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": false,
+   "sizeM": [
+    0.19,
+    0.027,
+    0.024
+   ],
+   "signature": "24x27x190|2"
+  },
+  {
+   "part": "RESORTE PRESION",
+   "index": 131,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.256,
+    0.287,
+    0.408
+   ],
+   "signature": "256x287x408|3"
+  },
+  {
+   "part": "RESORTE PRESION",
+   "index": 132,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.213,
+    0.251,
+    0.387
+   ],
+   "signature": "213x251x387|2"
+  },
+  {
+   "part": "RESORTE PRESION",
+   "index": 133,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.23,
+    0.27,
+    0.41
+   ],
+   "signature": "230x270x410|5"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in - DISCO",
+   "index": 134,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.005,
+    0.43,
+    0.43
+   ],
+   "signature": "5x430x430|17"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in - FUNDICION",
+   "index": 135,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con CUCHILLA TURBO 17in - DISCO",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.07,
+    0.1,
+    0.087
+   ],
+   "signature": "70x87x100|4"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in",
+   "index": 136,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con CUCHILLA TURBO 17in - DISCO",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.102,
+    0.062,
+    0.054
+   ],
+   "signature": "54x62x102|4"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in",
+   "index": 137,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.112,
+    0.71,
+    0.318
+   ],
+   "signature": "112x318x710|4"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in",
+   "index": 138,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con CUCHILLA TURBO 17in - DISCO",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.12,
+    0.024,
+    0.025
+   ],
+   "signature": "24x25x120|1"
+  },
+  {
+   "part": "DOSIFICADOR CADENA - FUNDICION",
+   "index": 139,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.144,
+    0.328,
+    0.663
+   ],
+   "signature": "144x328x663|30"
+  },
+  {
+   "part": "DOSIFICADOR CADENA",
+   "index": 140,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_accent",
+   "spin": false,
+   "sizeM": [
+    0.02,
+    0.305,
+    0.308
+   ],
+   "signature": "20x305x308|5"
+  },
+  {
+   "part": "DOSIFICADOR CADENA",
+   "index": 141,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": false,
+   "sizeM": [
+    0.3,
+    0.174,
+    0.57
+   ],
+   "signature": "174x300x570|9"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ - GOMA",
+   "index": 142,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.155,
+    0.299,
+    0.308
+   ],
+   "signature": "155x299x308|7"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ",
+   "index": 143,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.142,
+    0.262,
+    0.25
+   ],
+   "signature": "142x250x262|8"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ - FUNDICION",
+   "index": 144,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA IZQ - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.044,
+    0.049,
+    0.045
+   ],
+   "signature": "44x45x49|1"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ",
+   "index": 145,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA IZQ - GOMA",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.025,
+    0.026,
+    0.028
+   ],
+   "signature": "25x26x28|1"
+  },
+  {
+   "part": "RUEDA TAPADORA DER - GOMA",
+   "index": 146,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.155,
+    0.301,
+    0.308
+   ],
+   "signature": "155x301x308|7"
+  },
+  {
+   "part": "RUEDA TAPADORA DER",
+   "index": 147,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.142,
+    0.261,
+    0.25
+   ],
+   "signature": "142x250x261|8"
+  },
+  {
+   "part": "RUEDA TAPADORA DER - FUNDICION",
+   "index": 148,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA DER - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.043,
+    0.049,
+    0.042
+   ],
+   "signature": "42x43x49|1"
+  },
+  {
+   "part": "RUEDA TAPADORA DER",
+   "index": 149,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA DER - GOMA",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.025,
+    0.026,
+    0.028
+   ],
+   "signature": "25x26x28|1"
+  },
+  {
+   "part": "RUEDA TAPADORA",
+   "index": 150,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.188,
+    0.248,
+    0.332
+   ],
+   "signature": "188x248x332|2"
+  },
+  {
+   "part": "RUEDA TAPADORA",
+   "index": 151,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": false,
+   "sizeM": [
+    0.21,
+    0.427,
+    0.297
+   ],
+   "signature": "210x297x427|3"
+  },
+  {
+   "part": "RUEDA TAPADORA",
+   "index": 152,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_accent",
+   "spin": false,
+   "sizeM": [
+    0.043,
+    0.228,
+    0.16
+   ],
+   "signature": "43x160x228|2"
+  },
+  {
+   "part": "RUEDA TAPADORA - FUNDICION",
+   "index": 153,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.05,
+    0.03,
+    0.06
+   ],
+   "signature": "30x50x60|1"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA",
+   "index": 154,
+   "target": "row_unit",
+   "material": "plastic_hopper",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /tolva.?ind|mini.?tolva|hopper.?ind|pl[aá]stic/",
+   "spin": false,
+   "sizeM": [
+    0.364,
+    0.097,
+    0.45
+   ],
+   "signature": "97x364x450|3"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA - BULON",
+   "index": 155,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.254,
+    0.017,
+    0.016
+   ],
+   "signature": "16x17x254|2"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA - PLASTICO",
+   "index": 156,
+   "target": "row_unit",
+   "material": "plastic_hopper",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /tolva.?ind|mini.?tolva|hopper.?ind|pl[aá]stic/",
+   "spin": false,
+   "sizeM": [
+    0.34,
+    0.538,
+    0.42
+   ],
+   "signature": "340x420x538|5"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA - VISOR",
+   "index": 157,
+   "target": "row_unit",
+   "material": "glass",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /vidrio|glass|visor/",
+   "spin": false,
+   "sizeM": [
+    0.004,
+    0.294,
+    0.04
+   ],
+   "signature": "4x40x294|1"
+  },
+  {
+   "part": "BULON INTERNO M12 #1",
+   "index": 158,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.04,
+    0.012,
+    0.012
+   ],
+   "signature": "12x12x40|14"
+  },
+  {
+   "part": "BULON INTERNO M12 #2",
+   "index": 159,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.04,
+    0.012,
+    0.012
+   ],
+   "signature": "12x12x40|14"
+  },
+  {
+   "part": "PARALELOGRAMO 4 BARRAS",
+   "index": 160,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.2,
+    0.37,
+    0.555
+   ],
+   "signature": "200x370x555|14"
+  },
+  {
+   "part": "PARALELOGRAMO 4 BARRAS - BULON",
+   "index": 161,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.146,
+    0.246,
+    0.243
+   ],
+   "signature": "146x243x246|10"
+  },
+  {
+   "part": "PARALELOGRAMO 4 BARRAS - PERNO CROMADO",
+   "index": 162,
+   "target": "row_unit",
+   "material": "chrome",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /croma|cromo|chrome|v[aá]stago|rod\\b/",
+   "spin": false,
+   "sizeM": [
+    0.19,
+    0.249,
+    0.451
+   ],
+   "signature": "190x249x451|4"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 163,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.146,
+    0.48,
+    0.585
+   ],
+   "signature": "146x480x585|12"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 164,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.11,
+    0.188,
+    0.178
+   ],
+   "signature": "110x178x188|4"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 165,
+   "target": "row_unit",
+   "material": "cast_iron",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /fundici|cast/",
+   "spin": false,
+   "sizeM": [
+    0.021,
+    0.566,
+    0.574
+   ],
+   "signature": "21x566x574|2"
+  },
+  {
+   "part": "CUERPO FUNDICION",
+   "index": 166,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_accent",
+   "spin": false,
+   "sizeM": [
+    0.16,
+    0.032,
+    0.028
+   ],
+   "signature": "28x32x160|2"
+  },
+  {
+   "part": "RESORTE CUCHILLA",
+   "index": 167,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.064,
+    0.258,
+    0.282
+   ],
+   "signature": "64x258x282|2"
+  },
+  {
+   "part": "RESORTE CUCHILLA",
+   "index": 168,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.016,
+    0.223,
+    0.249
+   ],
+   "signature": "16x223x249|1"
+  },
+  {
+   "part": "TUBO BAJADA SEMILLA",
+   "index": 169,
+   "target": "row_unit",
+   "material": "hose",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /manguera|hose|tubo.?bajada|seed.?tube/",
+   "spin": false,
+   "sizeM": [
+    0.04,
+    0.501,
+    0.209
+   ],
+   "signature": "40x209x501|4"
+  },
+  {
+   "part": "DISCO DOBLE 15in IZQ",
+   "index": 170,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.038,
+    0.38,
+    0.369
+   ],
+   "signature": "38x369x380|5"
+  },
+  {
+   "part": "DISCO DOBLE 15in IZQ - FUNDICION",
+   "index": 171,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in IZQ",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.039,
+    0.091,
+    0.081
+   ],
+   "signature": "39x81x91|2"
+  },
+  {
+   "part": "DISCO DOBLE 15in IZQ",
+   "index": 172,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in IZQ",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.022,
+    0.057,
+    0.05
+   ],
+   "signature": "22x50x57|2"
+  },
+  {
+   "part": "DISCO DOBLE 15in DER",
+   "index": 173,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.038,
+    0.38,
+    0.369
+   ],
+   "signature": "38x369x380|5"
+  },
+  {
+   "part": "DISCO DOBLE 15in DER - FUNDICION",
+   "index": 174,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in DER",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.039,
+    0.091,
+    0.081
+   ],
+   "signature": "39x81x91|2"
+  },
+  {
+   "part": "DISCO DOBLE 15in DER",
+   "index": 175,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con DISCO DOBLE 15in DER",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.022,
+    0.057,
+    0.05
+   ],
+   "signature": "22x50x57|2"
+  },
+  {
+   "part": "RUEDA LIMITADORA IZQ - GOMA",
+   "index": 176,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.1,
+    0.397,
+    0.397
+   ],
+   "signature": "100x397x397|7"
+  },
+  {
+   "part": "RUEDA LIMITADORA IZQ",
+   "index": 177,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.094,
+    0.331,
+    0.315
+   ],
+   "signature": "94x315x331|14"
+  },
+  {
+   "part": "RUEDA LIMITADORA IZQ - FUNDICION",
+   "index": 178,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA LIMITADORA IZQ - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.035,
+    0.06,
+    0.061
+   ],
+   "signature": "35x60x61|1"
+  },
+  {
+   "part": "RUEDA LIMITADORA DER - GOMA",
+   "index": 179,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.1,
+    0.397,
+    0.397
+   ],
+   "signature": "100x397x397|7"
+  },
+  {
+   "part": "RUEDA LIMITADORA DER",
+   "index": 180,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.094,
+    0.331,
+    0.315
+   ],
+   "signature": "94x315x331|14"
+  },
+  {
+   "part": "RUEDA LIMITADORA DER - FUNDICION",
+   "index": 181,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA LIMITADORA DER - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.035,
+    0.055,
+    0.061
+   ],
+   "signature": "35x55x61|1"
+  },
+  {
+   "part": "RUEDA LIMITADORA - FUNDICION",
+   "index": 182,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.172,
+    0.236,
+    0.216
+   ],
+   "signature": "172x216x236|2"
+  },
+  {
+   "part": "RUEDA LIMITADORA",
+   "index": 183,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": false,
+   "sizeM": [
+    0.19,
+    0.027,
+    0.024
+   ],
+   "signature": "24x27x190|2"
+  },
+  {
+   "part": "RESORTE PRESION",
+   "index": 184,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.256,
+    0.287,
+    0.408
+   ],
+   "signature": "256x287x408|3"
+  },
+  {
+   "part": "RESORTE PRESION",
+   "index": 185,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.213,
+    0.251,
+    0.387
+   ],
+   "signature": "213x251x387|2"
+  },
+  {
+   "part": "RESORTE PRESION",
+   "index": 186,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /resorte|spring/",
+   "spin": false,
+   "sizeM": [
+    0.23,
+    0.27,
+    0.41
+   ],
+   "signature": "230x270x410|5"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in - DISCO",
+   "index": 187,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.005,
+    0.43,
+    0.43
+   ],
+   "signature": "5x430x430|17"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in - FUNDICION",
+   "index": 188,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con CUCHILLA TURBO 17in - DISCO",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.07,
+    0.1,
+    0.087
+   ],
+   "signature": "70x87x100|4"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in",
+   "index": 189,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con CUCHILLA TURBO 17in - DISCO",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.102,
+    0.062,
+    0.054
+   ],
+   "signature": "54x62x102|4"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in",
+   "index": 190,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.112,
+    0.71,
+    0.318
+   ],
+   "signature": "112x318x710|4"
+  },
+  {
+   "part": "CUCHILLA TURBO 17in",
+   "index": 191,
+   "target": "row_unit",
+   "material": "metal_disc",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con CUCHILLA TURBO 17in - DISCO",
+   "materialWhy": "nombre ~ /disco|disc|cuchilla|coulter|blade/",
+   "spin": true,
+   "sizeM": [
+    0.12,
+    0.024,
+    0.025
+   ],
+   "signature": "24x25x120|1"
+  },
+  {
+   "part": "DOSIFICADOR CADENA - FUNDICION",
+   "index": 192,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.144,
+    0.328,
+    0.663
+   ],
+   "signature": "144x328x663|30"
+  },
+  {
+   "part": "DOSIFICADOR CADENA",
+   "index": 193,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_accent",
+   "spin": false,
+   "sizeM": [
+    0.02,
+    0.305,
+    0.308
+   ],
+   "signature": "20x305x308|5"
+  },
+  {
+   "part": "DOSIFICADOR CADENA",
+   "index": 194,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": false,
+   "sizeM": [
+    0.3,
+    0.174,
+    0.57
+   ],
+   "signature": "174x300x570|9"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ - GOMA",
+   "index": 195,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.155,
+    0.299,
+    0.308
+   ],
+   "signature": "155x299x308|7"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ",
+   "index": 196,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.142,
+    0.262,
+    0.25
+   ],
+   "signature": "142x250x262|8"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ - FUNDICION",
+   "index": 197,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA IZQ - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.044,
+    0.049,
+    0.045
+   ],
+   "signature": "44x45x49|1"
+  },
+  {
+   "part": "RUEDA TAPADORA IZQ",
+   "index": 198,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA IZQ - GOMA",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.025,
+    0.026,
+    0.028
+   ],
+   "signature": "25x26x28|1"
+  },
+  {
+   "part": "RUEDA TAPADORA DER - GOMA",
+   "index": 199,
+   "target": "row_unit",
+   "material": "rubber",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /goma|rubber|neum|cubierta|tire|tyre/",
+   "spin": true,
+   "sizeM": [
+    0.155,
+    0.301,
+    0.308
+   ],
+   "signature": "155x301x308|7"
+  },
+  {
+   "part": "RUEDA TAPADORA DER",
+   "index": 200,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": true,
+   "sizeM": [
+    0.142,
+    0.261,
+    0.25
+   ],
+   "signature": "142x250x261|8"
+  },
+  {
+   "part": "RUEDA TAPADORA DER - FUNDICION",
+   "index": 201,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA DER - GOMA",
+   "materialWhy": "color cercano a paint_main",
+   "spin": true,
+   "sizeM": [
+    0.043,
+    0.049,
+    0.042
+   ],
+   "signature": "42x43x49|1"
+  },
+  {
+   "part": "RUEDA TAPADORA DER",
+   "index": 202,
+   "target": "row_unit",
+   "material": "paint_dark",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m · gira con RUEDA TAPADORA DER - GOMA",
+   "materialWhy": "color cercano a paint_dark",
+   "spin": true,
+   "sizeM": [
+    0.025,
+    0.026,
+    0.028
+   ],
+   "signature": "25x26x28|1"
+  },
+  {
+   "part": "RUEDA TAPADORA",
+   "index": 203,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.188,
+    0.248,
+    0.332
+   ],
+   "signature": "188x248x332|2"
+  },
+  {
+   "part": "RUEDA TAPADORA",
+   "index": 204,
+   "target": "row_unit",
+   "material": "metal_bare",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color gris claro / metálico",
+   "spin": false,
+   "sizeM": [
+    0.21,
+    0.427,
+    0.297
+   ],
+   "signature": "210x297x427|3"
+  },
+  {
+   "part": "RUEDA TAPADORA",
+   "index": 205,
+   "target": "row_unit",
+   "material": "paint_accent",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_accent",
+   "spin": false,
+   "sizeM": [
+    0.043,
+    0.228,
+    0.16
+   ],
+   "signature": "43x160x228|2"
+  },
+  {
+   "part": "RUEDA TAPADORA - FUNDICION",
+   "index": 206,
+   "target": "row_unit",
+   "material": "paint_main",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "color cercano a paint_main",
+   "spin": false,
+   "sizeM": [
+    0.05,
+    0.03,
+    0.06
+   ],
+   "signature": "30x50x60|1"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA",
+   "index": 207,
+   "target": "row_unit",
+   "material": "plastic_hopper",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /tolva.?ind|mini.?tolva|hopper.?ind|pl[aá]stic/",
+   "spin": false,
+   "sizeM": [
+    0.364,
+    0.097,
+    0.45
+   ],
+   "signature": "97x364x450|3"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA - BULON",
+   "index": 208,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.254,
+    0.017,
+    0.016
+   ],
+   "signature": "16x17x254|2"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA - PLASTICO",
+   "index": 209,
+   "target": "row_unit",
+   "material": "plastic_hopper",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /tolva.?ind|mini.?tolva|hopper.?ind|pl[aá]stic/",
+   "spin": false,
+   "sizeM": [
+    0.34,
+    0.538,
+    0.42
+   ],
+   "signature": "340x420x538|5"
+  },
+  {
+   "part": "MINI TOLVA 60L PLASTICA - VISOR",
+   "index": 210,
+   "target": "row_unit",
+   "material": "glass",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /vidrio|glass|visor/",
+   "spin": false,
+   "sizeM": [
+    0.004,
+    0.294,
+    0.04
+   ],
+   "signature": "4x40x294|1"
+  },
+  {
+   "part": "BULON INTERNO M12 #1",
+   "index": 211,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.04,
+    0.012,
+    0.012
+   ],
+   "signature": "12x12x40|14"
+  },
+  {
+   "part": "BULON INTERNO M12 #2",
+   "index": 212,
+   "target": "row_unit",
+   "material": "galvanized",
+   "why": "parte de un cuerpo repetido 4 veces cada 0.7 m",
+   "materialWhy": "nombre ~ /bul[oó]n|tornillo|tuerca|arandela|bolt|nut|washer|perno|chaveta/",
+   "spin": false,
+   "sizeM": [
+    0.04,
+    0.012,
+    0.012
+   ],
+   "signature": "12x12x40|14"
+  }
+ ]
+}
