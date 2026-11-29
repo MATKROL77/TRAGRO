@@ -48,15 +48,30 @@ export function KeyLight({ intensity = 2.2, position = [6, 11, 7] as [number, nu
       castShadow
       shadow-bias={-0.0004}
       shadow-normalBias={0.025}
-      shadow-radius={4}
+      shadow-radius={2}
     />
   );
 }
 
+let floorMat: THREE.MeshStandardMaterial | null = null;
+/** Piso con degradé radial: más claro bajo la máquina, se funde con el horizonte hacia afuera. */
 function StudioFloor() {
   const mat = useMemo(() => {
-    const m = new THREE.MeshStandardMaterial({ color: STUDIO_FLOOR, roughness: 0.95, metalness: 0 });
-    return m;
+    if (floorMat) return floorMat;
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const ctx = c.getContext('2d')!;
+    const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    g.addColorStop(0, '#fbf6ee');
+    g.addColorStop(0.12, '#f4ebde');
+    g.addColorStop(0.45, STUDIO_FLOOR);
+    g.addColorStop(1, STUDIO_FLOOR);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 256);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    floorMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: tex, roughness: 0.92, metalness: 0 });
+    return floorMat;
   }, []);
   return (
     <mesh rotation-x={-Math.PI / 2} receiveShadow material={mat}>
@@ -92,8 +107,8 @@ function StudioContactShadows() {
   return (
     <ModelContactShadows
       size={36}
-      opacity={0.55}
-      blur={2.4}
+      opacity={0.72}
+      blur={2.2}
       far={1.4}
       version={() => runtime.modelVersion * 2 + ((runtime.model?.state.poseT ?? 0) > 0.5 ? 1 : 0)}
       settled={() => {
@@ -141,14 +156,15 @@ export function StudioScene() {
       <Suspense fallback={<Environment environmentIntensity={0.9} resolution={128}>{formers}</Environment>}>
         {/* HDR directo (sin lightformers hijos): drei no re-renderiza un entorno propio en cada montaje,
             así volver a Estudio no recompila nada */}
-        <SharedEnvironment files={`${base}hdri/studio.hdr`} environmentIntensity={0.95} environmentRotation={[0, Math.PI / 3, 0]} />
+        <SharedEnvironment files={`${base}hdri/studio.hdr`} environmentIntensity={0.6} environmentRotation={[0, Math.PI / 3, 0]} />
       </Suspense>
-      <hemisphereLight args={['#ffffff', '#b9b5ad', 0.35]} />
-      <KeyLight intensity={2.6} position={[-7, 7.5, -4.5]} color="#fff1dd" />
-      <directionalLight position={[6, 5, 9]} intensity={0.9} color="#fff6ea" />
-      <directionalLight position={[-8, 5, -6]} intensity={0.55} color="#dfe8ff" />
+      {/* luz de producto: clave cálida a ~45° (adelante a la izquierda) con sombra marcada, relleno frío débil
+          del lado opuesto y contorno desde atrás. El entorno HDR baja para que se note el contraste sol/sombra. */}
+      <hemisphereLight args={['#ffffff', '#b9b5ad', 0.16]} />
+      <KeyLight intensity={3.4} position={[-8.5, 12, 8.5]} color="#ffe6c4" />
+      <directionalLight position={[9, 4, 5]} intensity={0.32} color="#dfe8ff" />
       {/* luz de contorno: separa la silueta de la máquina del fondo */}
-      <directionalLight position={[7, 6, -10]} intensity={0.85} color="#eef3ff" />
+      <directionalLight position={[3, 7, -11]} intensity={1.15} color="#f2f6ff" />
       <StudioFloor />
       {/* en el detalle del cuerpo la máquina está oculta: su sombra de contacto también */}
       {contact && !detail && <StudioContactShadows />}

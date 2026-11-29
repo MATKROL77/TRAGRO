@@ -10,3 +10,7 @@ models/src/*.glb
 !models/src/.gitkeep
 public/models/*-sample*
 tests/.tmp/
+tools/.venv311/
+models/gen/
+__pycache__/
+tools/cad-import/test/*.step

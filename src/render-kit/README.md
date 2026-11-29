@@ -11,6 +11,7 @@ pensadas para reusarse en otros productos: muebles, semirremolques, maquinaria.
 | `refine.tsx` | Refinado progresivo con la cámara quieta ("render de producto") |
 | `textures.ts` | Texturas KTX2 con respaldo WebP, cacheadas |
 | `ProgressiveModel.tsx` | Carga de GLB del pipeline: liviano primero, completo con fundido |
+| `screenFade.ts` | Fundido de pantalla de 300 ms al reemplazar un modelo (copia del cuadro, sin tocar materiales) |
 | `debug/DebugTools.tsx` | `?debug=1`: r3f-perf + HUD de cuadros largos (+ `&glb=<nombre>`) |
 
 Pipeline de modelos: `npm run models:build` (ver `docs/model-spec.md`). Benchmark: `npm run bench` (ver `bench/README.md`).
@@ -140,16 +141,20 @@ compositor ni recompila.
 
 ## 6. Pipeline de modelos
 
-`docs/model-spec.md` tiene el contrato completo: ejes, nombres de nodos, materiales y presupuesto.
+`docs/model-spec.md` es el contrato completo: ejes, nodos, materiales, máscaras, `manifest.json` y presupuestos.
 
-```bash
-npm run models:build
-```
-
-- **Qué hace:** procesa `models/src/*.glb` con dedup, prune, weld, texturas KTX2 y meshopt, y genera además una versión liviana con `simplify`.
-- **Reporte:** triángulos por nodo, con aviso si `row_unit` o `tractor` se pasan del presupuesto.
-- **Uso en la app:** `<ProgressiveModel name="…">`, que muestra primero el liviano y después el completo con un fundido de 300 ms.
-- **Prueba del pipeline:** `node scripts/make-sample-glb.mjs` genera un GLB de ejemplo.
+- **Generador paramétrico:** `npm run models:build -- --spec specs/<cliente>.json`. Usa Blender sin interfaz
+  (`tools/generator`) y escribe `public/models/<marca>/`.
+- **Importador CAD:** `npm run cad:import -- --in cliente.step --spec specs/<cliente>.json` (`tools/cad-import`,
+  ver `docs/cad-import.md`). Produce los mismos archivos.
+- **En la app** (`src/three/glb/`):
+  - `library.ts` carga el manifest de la marca (`?brand=` o `VITE_BRAND`): primero LOD2, después LOD0/1, el
+    tractor en tiempo ocioso.
+  - `glbMaterials.ts` mapea los materiales por nombre y aplica la máscara horneada.
+  - `src/machines/seeder/glbParts.ts` arma cuerpos instanciados, tolvas deformables, ruedas y piezas del bastidor.
+  - Si algo falla, queda la geometría procedural.
+- **Sin `--spec`:** `npm run models:build` sigue procesando `models/src/*.glb` exportados a mano, con dedup, prune,
+  weld, KTX2, meshopt y una versión liviana.
 
 ## 7. Diagnóstico
 

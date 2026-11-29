@@ -3,6 +3,41 @@ import * as THREE from 'three';
 import { getMaterials } from './materials';
 import { useStore } from '../state/store';
 import { roundedBox, cylinderX, barBetween, tube, wheelSet, type WheelGeos } from '../machines/seeder/parts';
+import { lodFor, nodeMatrix, useGlb } from './glb/library';
+import { glbNode } from '../machines/seeder/glbParts';
+
+const GLB_WHEELS = ['RL', 'RR', 'RL2', 'RR2', 'FL', 'FR'];
+
+/** Tractor propio generado (tools/generator): cuerpo + 6 ruedas con el origen en su eje. null si no está cargado. */
+function useTractorGlb(): { group: THREE.Group; wheels: THREE.Object3D[]; glass: THREE.Mesh[] } | null {
+  const version = useGlb((s) => s.version);
+  const failed = useGlb((s) => s.failed);
+  return useMemo(() => {
+    if (failed) return null;
+    const lod = lodFor('tractor', 0);
+    if (lod === null) return null;
+    const body = glbNode('tractor', 'tractor_body', lod as 0 | 2);
+    if (!body) return null;
+    const group = new THREE.Group();
+    group.add(body);
+    const wheels: THREE.Object3D[] = [];
+    for (const n of GLB_WHEELS) {
+      const w = glbNode('tractor', `tractor_wheel_${n}`, lod as 0 | 2);
+      const m = nodeMatrix('tractor', lod, `tractor_wheel_${n}__LOD${lod}`);
+      if (!w || !m) return null;
+      m.decompose(w.position, w.quaternion, w.scale);
+      group.add(w);
+      wheels.push(w);
+    }
+    const glass: THREE.Mesh[] = [];
+    group.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (mesh.isMesh && (mesh.material as THREE.Material).name === 'glass') glass.push(mesh);
+    });
+    return { group, wheels, glass };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [version, failed]);
+}
 
 /**
  * Tractor genérico SIN marca (no imita ningún modelo real): gris claro con detalles grafito.
@@ -102,8 +137,25 @@ let lensMat: THREE.MeshStandardMaterial | null = null;
 const headLens = () => (lensMat ??= new THREE.MeshStandardMaterial({ color: '#f4f7fa', emissive: '#fff4dc', emissiveIntensity: 0.6, roughness: 0.1, metalness: 0 }));
 
 export const Tractor = forwardRef<THREE.Group, { wheelRefs?: React.MutableRefObject<THREE.Object3D[]> }>(function Tractor({ wheelRefs }, ref) {
+  const glb = useTractorGlb();
+  const quality = useStore((s) => s.quality);
+  if (glb) {
+    if (wheelRefs) wheelRefs.current = glb.wheels;
+    const gm = quality === 'high' ? glassPhysical() : getMaterials().glass;
+    for (const g of glb.glass) g.material = gm;
+    return (
+      <group ref={ref} name="tractor" dispose={null}>
+        <primitive object={glb.group} dispose={null} />
+      </group>
+    );
+  }
+  return <TractorProcedural ref={ref} wheelRefs={wheelRefs} />;
+});
+
+const TractorProcedural = forwardRef<THREE.Group, { wheelRefs?: React.MutableRefObject<THREE.Object3D[]> }>(function TractorProcedural({ wheelRefs }, ref) {
   const p = useTractorParts();
   const quality = useStore((s) => s.quality);
+  if (wheelRefs && wheelRefs.current.length > 6) wheelRefs.current = [];
   const { m } = p;
   const body = m.tractorBody;
   const dark = m.paintDark;

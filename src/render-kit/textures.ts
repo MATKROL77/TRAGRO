@@ -44,25 +44,34 @@ export interface TexOpts {
   srgb?: boolean;
   repeat?: boolean;
   anisotropy?: number;
+  /** texturas de modelos glTF (máscaras y atlas de calcos): sin invertir Y, igual que el KTX2 generado */
+  gltf?: boolean;
 }
 
 /** path sin extensión o con .webp/.ktx2 (relativo a BASE_URL). */
-export function loadTexture(path: string, opts: TexOpts = {}): THREE.Texture {
+export function loadTexture(path: string, opts: TexOpts = {}, onLoad?: () => void, onError?: () => void): THREE.Texture {
   const base = path.replace(/\.(webp|ktx2|png|jpg)$/, '');
-  const key = `${base}|${!!opts.srgb}`;
+  const key = `${base}|${!!opts.srgb}|${!!opts.gltf}`;
   const hit = cache.get(key);
   if (hit) return hit;
   const tex = new THREE.Texture();
   if (opts.srgb) tex.colorSpace = THREE.SRGBColorSpace;
   if (opts.repeat !== false) tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   tex.anisotropy = opts.anisotropy ?? 8;
+  if (opts.gltf) tex.flipY = false;
   cache.set(key, tex);
   const url = (ext: string) => `${import.meta.env.BASE_URL}${base}.${ext}`;
   const fallback = () => {
-    new THREE.ImageLoader().load(url('webp'), (img) => {
-      tex.image = img;
-      tex.needsUpdate = true;
-    });
+    new THREE.ImageLoader().load(
+      url('webp'),
+      (img) => {
+        tex.image = img;
+        tex.needsUpdate = true;
+        onLoad?.();
+      },
+      undefined,
+      () => onError?.(),
+    );
   };
   const start = () => {
     if (!ktx2 || ktx2Failed) return fallback();
@@ -84,6 +93,7 @@ export function loadTexture(path: string, opts: TexOpts = {}): THREE.Texture {
         if (opts.srgb) t.colorSpace = THREE.SRGBColorSpace;
         t.needsUpdate = true;
         c.dispose();
+        onLoad?.();
       },
       undefined,
       () => fallback(),

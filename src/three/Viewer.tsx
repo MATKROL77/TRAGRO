@@ -1,5 +1,5 @@
-import { Suspense, lazy, useEffect, useMemo } from 'react';
-import { Canvas, useThree } from '@react-three/fiber';
+import { Suspense, lazy, useEffect, useMemo, useRef } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { PerformanceMonitor, AdaptiveDpr } from '@react-three/drei';
 import * as THREE from 'three';
 import { useStore } from '../state/store';
@@ -8,7 +8,8 @@ import { CameraRig } from './CameraRig';
 import { StudioScene } from './StudioScene';
 import { PostFX } from './PostFX';
 import { runtime, touchInteraction } from './runtime';
-import { CaptureController } from './capture';
+import { CaptureController, captureState } from './capture';
+import { LabelVisibility } from './LabelVisibility';
 import { Hotspots } from './Hotspots';
 import { TransportDims } from './TransportDims';
 import { setWear } from './materials';
@@ -133,7 +134,6 @@ function WarmupInner() {
 
 /** Nivel inicial según la GPU (detect-gpu, después del primer cuadro) y ajuste automático por fps. */
 function AdaptiveQuality() {
-  const quality = useStore((s) => s.quality);
   const auto = useStore((s) => s.qualityAuto);
   const max = useStore((s) => s.qualityMax);
   const ready = useStore((s) => s.viewerReady);
@@ -150,15 +150,44 @@ function AdaptiveQuality() {
       alive = false;
     };
   }, [ready, auto]);
+  // continuidad de cuadros: con frameloop="demand" sólo se juzga mientras la escena se anima de verdad
+  const frameTimes = useRef<number[]>([]);
+  useFrame(() => {
+    const t = performance.now();
+    const a = frameTimes.current;
+    a.push(t);
+    while (a.length && t - a[0] > 1000) a.shift();
+  });
+  const lastChange = useRef(0);
   if (!auto) return null;
   const set = useStore.getState().setQuality;
+  /**
+   * Sólo se ajusta con la pestaña visible y con foco, pasados 3 s desde que la máquina está en pantalla, y
+   * mientras hay animación continua (≥ 20 cuadros en el último segundo). Bajar es inmediato; volver a subir
+   * exige 10 s estables desde el último cambio (histéresis: no oscila entre niveles).
+   */
+  const canJudge = () => {
+    const now = performance.now();
+    const ready = runtime.readyAt > 0 && now - runtime.readyAt > 3000;
+    return ready && !document.hidden && document.hasFocus() && frameTimes.current.length >= 20 && !captureState.busy;
+  };
   return (
     <PerformanceMonitor
       bounds={fpsBounds(isMobileDevice())}
-      flipflops={3}
-      onDecline={() => set(lower(quality))}
-      onIncline={() => set(higher(quality, max))}
-      onFallback={() => set('low')}
+      flipflops={4}
+      onDecline={() => {
+        if (!canJudge()) return;
+        lastChange.current = performance.now();
+        set(lower(useStore.getState().quality));
+      }}
+      onIncline={() => {
+        if (!canJudge() || performance.now() - lastChange.current < 10000) return;
+        lastChange.current = performance.now();
+        set(higher(useStore.getState().quality, max));
+      }}
+      onFallback={() => {
+        if (canJudge()) set('low');
+      }}
     />
   );
 }
@@ -208,6 +237,7 @@ export default function Viewer() {
         <MachineView />
         {scene !== 'field' && <TransportDims />}
         <Hotspots />
+        <LabelVisibility />
         <Ready />
         <Warmup />
       </Suspense>

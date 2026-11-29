@@ -9,6 +9,8 @@
  * y un reporte con triángulos por nodo contra el presupuesto de la especificación.
  *
  * Opciones: --only <nombre>  --no-ktx2 (deja las texturas como WebP, más rápido para iterar)
+ *
+ * Con `--spec specs/<cliente>.json` corre el generador paramétrico (scripts/models-generate.mjs).
  */
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
@@ -20,6 +22,11 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
 
 const args = process.argv.slice(2);
+// con --spec: generador paramétrico (Blender) en vez del pipeline de GLB exportados a mano
+if (args.includes('--spec')) {
+  await import('./models-generate.mjs');
+  process.exit(0);
+}
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
 const noKtx2 = args.includes('--no-ktx2');
 const SRC = 'models/src';

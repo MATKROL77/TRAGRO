@@ -7,6 +7,8 @@ export const runtime = {
   distance: 0,
   /** velocidad actual en m/s (amortiguada) */
   speed: 0,
+  /** momento (performance.now) en que la primera máquina quedó en pantalla */
+  readyAt: 0,
   lastInteraction: typeof performance !== 'undefined' ? performance.now() : 0,
   invalidate: () => {},
   /** surcos activos (1) o apagados por el corte surco a surco (0) */

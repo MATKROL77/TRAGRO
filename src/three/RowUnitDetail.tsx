@@ -10,6 +10,8 @@ import { getMaterials } from './materials';
 import { useT } from '../i18n/useT';
 import { prefersReducedMotion } from './motion';
 import { roundedBox } from '../machines/seeder/parts';
+import { glbRowParts } from '../machines/seeder/glbParts';
+import { useGlb } from './glb/library';
 
 const ORDER: PartGroup[] = ['coulter', 'coulterSpring', 'fertOpener', 'discs', 'gauge', 'meter', 'seedTube', 'hopper', 'firmer', 'closing', 'downforce', 'linkage'];
 
@@ -22,6 +24,7 @@ export default function RowUnitDetail() {
   const groupRefs = useRef<Record<string, THREE.Group | null>>({});
   const labelRefs = useRef<Record<string, THREE.Group | null>>({});
   const k = useRef(0);
+  const glbVersion = useGlb((s) => s.version);
 
   const data = useMemo(() => {
     const L = computeLayout(config);
@@ -36,10 +39,12 @@ export default function RowUnitDetail() {
       hopper: L.hasCentralSeed ? 'central' : 'individual',
       hopperL: L.individualHopperL,
     };
-    const parts = buildRowUnit(opts);
+    // piezas del GLB de la marca (LOD0) si están cargadas; si no, el cuerpo procedural
+    const parts = glbRowParts(opts, 0) ?? buildRowUnit(opts);
     const groups = new Map<PartGroup, { meshes: THREE.Mesh[]; explode: THREE.Vector3; center: THREE.Vector3 }>();
     for (const p of parts) {
-      const mesh = new THREE.Mesh(p.geometry, mats[p.mat]);
+      const mesh = new THREE.Mesh(p.geometry, p.material ?? mats[p.mat]);
+      mesh.userData.shared = !!p.shared;
       mesh.applyMatrix4(p.matrix);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
@@ -57,11 +62,12 @@ export default function RowUnitDetail() {
     bar.position.set(0, 0.78, 0);
     bar.castShadow = true;
     return { groups, bar };
-  }, [config, mats]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [config, mats, glbVersion]);
 
   useEffect(
     () => () => {
-      for (const g of data.groups.values()) g.meshes.forEach((m) => m.geometry.dispose());
+      for (const g of data.groups.values()) g.meshes.forEach((m) => !m.userData.shared && m.geometry.dispose());
       data.bar.geometry.dispose();
     },
     [data],

@@ -1,3 +1,4 @@
+import { capacityHaH } from '../domain/agronomy';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useProgress } from '@react-three/drei';
@@ -250,13 +251,17 @@ export function SimPanel() {
     return () => window.clearInterval(id);
   }, [scene]);
   if (scene !== 'field') return null;
-  const speedKmh = runtime.speed * 3.6;
-  const haH = (perf.widthM * speedKmh * field.efficiency) / 10;
+  // velocidad en vivo: detenido = 0 (sin arrastre de la desaceleración); en régimen = la elegida, así la
+  // capacidad usa la misma fórmula y el mismo redondeo que la tarjeta de rendimiento
+  const live = runtime.speed * 3.6;
+  const speedKmh = !sowing ? (live < 0.5 ? 0 : live) : Math.abs(live - field.speedKmh) < 0.15 ? field.speedKmh : live;
+  const haH = speedKmh === field.speedKmh ? perf.haPerHour : capacityHaH(perf.widthM, speedKmh, field.efficiency);
   const sc = config.selections.sectionControl === 'on';
   const rows = config.rows;
   const crop = getCrop(field.crop);
   const saving = runtime.sim.headlandPct;
   const seedsSaved = (runtime.sim.savedM2 * perf.seedsPerHa) / 10000;
+  const overlapHa = runtime.sim.overlapM2 / 10000;
   return (
     <div className={`sim${sowing ? '' : ' is-paused'}`}>
       <div className="sim-kpis">
@@ -270,6 +275,8 @@ export function SimPanel() {
           <span key={i} className={runtime.rowOn[i] ? 'on' : 'off'} />
         ))}
       </div>
+      {/* detenido: sin avisos; la superposición sólo se muestra si es mayor que cero (con el redondeo visible) */}
+      {(sowing || speedKmh > 0) && (
       <div className={`sim-section ${sc ? 'ok' : 'warn'}`}>
         {runtime.sim.headlandActive && <strong>{t('sim.headland')} · </strong>}
         {sc ? (
@@ -285,10 +292,11 @@ export function SimPanel() {
           </span>
         ) : (
           <span>
-            {runtime.sim.overlapM2 > 0 ? `${t('sim.sectionOff')} · ${t('sim.overlap')}: ${f.q(runtime.sim.overlapM2 / 10000, 'area', 2)}` : t('sim.tryIt')}
+            {overlapHa >= 0.005 ? `${t('sim.sectionOff')} · ${t('sim.overlap')}: ${f.q(overlapHa, 'area', 2)}` : t('sim.tryIt')}
           </span>
         )}
       </div>
+      )}
     </div>
   );
 }

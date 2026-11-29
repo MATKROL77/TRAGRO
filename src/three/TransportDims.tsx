@@ -25,12 +25,18 @@ function uiRects() {
   return blockers;
 }
 
-/** Posición en pantalla de una etiqueta: dentro del visor (12 px de margen) y fuera de la UI. */
-function clampToFree(el: THREE.Object3D, camera: THREE.Camera, size: { width: number; height: number }): number[] {
+/** Etiquetas ya ubicadas en este cuadro (para que no se tapen entre sí). */
+let placed: { t: number; rects: { x: number; y: number; hw: number; hh: number }[] } = { t: 0, rects: [] };
+
+/**
+ * Posición en pantalla de una etiqueta: dentro del visor (12 px de margen), fuera de la UI y sin tapar a las
+ * otras cotas (en pantallas angostas "Largo de la sembradora" tapaba "Ancho" y "Alto").
+ */
+const clampToFree = (chars: number) => (el: THREE.Object3D, camera: THREE.Camera, size: { width: number; height: number }): number[] => {
   proj.setFromMatrixPosition(el.matrixWorld).project(camera);
   let x = (proj.x * 0.5 + 0.5) * size.width;
   let y = (-proj.y * 0.5 + 0.5) * size.height;
-  const hw = 95;
+  const hw = Math.max(48, chars * 3.7 + 16);
   const hh = 16;
   x = Math.min(size.width - 12 - hw, Math.max(12 + hw, x));
   y = Math.min(size.height - 12 - hh, Math.max(12 + hh, y));
@@ -54,19 +60,33 @@ function clampToFree(el: THREE.Object3D, camera: THREE.Camera, size: { width: nu
       }
     }
   }
+  // separación entre cotas: si se pisa con una ya ubicada, se corre en vertical lo mínimo (arriba o abajo)
+  const now = performance.now();
+  if (now - placed.t > 8) placed = { t: now, rects: [] };
+  for (let pass = 0; pass < 3; pass++) {
+    const hit = placed.rects.find((r) => Math.abs(r.x - x) < r.hw + hw + 4 && Math.abs(r.y - y) < r.hh + hh + 4);
+    if (!hit) break;
+    const down = hit.y + hit.hh + hh + 6;
+    const up = hit.y - hit.hh - hh - 6;
+    const okDown = down <= size.height - 12 - hh;
+    const okUp = up >= 12 + hh;
+    y = okDown && (!okUp || down - y <= y - up) ? down : okUp ? up : y;
+  }
+  placed.rects.push({ x, y, hw, hh });
   return [x, y];
-}
+};
 
 function Dim({ a, b, label, level, tick }: { a: THREE.Vector3; b: THREE.Vector3; label: string; level: keyof typeof COLORS; tick: THREE.Vector3 }) {
   const color = COLORS[level];
   const mid = a.clone().lerp(b, 0.5);
   const t = tick.clone().multiplyScalar(0.18);
+  const calc = useMemo(() => clampToFree(label.length), [label.length]);
   return (
     <group>
       <Line points={[a, b]} color={color} lineWidth={2.5} />
       <Line points={[a.clone().sub(t), a.clone().add(t)]} color={color} lineWidth={2.5} />
       <Line points={[b.clone().sub(t), b.clone().add(t)]} color={color} lineWidth={2.5} />
-      <Html position={mid} center zIndexRange={[4, 0]} style={{ pointerEvents: 'none' }} calculatePosition={clampToFree}>
+      <Html position={mid} center zIndexRange={[4, 0]} style={{ pointerEvents: 'none' }} calculatePosition={calc}>
         <div className={`dim-label dim-${level}`}>{label}</div>
       </Html>
     </group>

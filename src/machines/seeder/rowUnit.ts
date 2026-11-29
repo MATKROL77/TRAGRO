@@ -24,6 +24,10 @@ export interface Part {
   spin?: number;
   /** dirección de despiece */
   explode: THREE.Vector3;
+  /** material propio (piezas GLB de la marca); si no, `mats[mat]` */
+  material?: THREE.Material;
+  /** geometría compartida de la biblioteca GLB: no liberar */
+  shared?: boolean;
 }
 
 export interface RowUnitOptions {

@@ -7,7 +7,7 @@ import { discColor, discRoughness, metalScratches, paintRoughness, rubberSidewal
  * (sólo se actualiza el color del material).
  */
 
-const wearUniforms = {
+export const wearUniforms = {
   uWear: { value: 1 },
   uDust: { value: 0.55 },
 };
@@ -151,10 +151,21 @@ export function getMaterials(): MaterialSet {
   return set;
 }
 
+const colorClones: { m: THREE.MeshStandardMaterial; which: 'main' | 'accent' }[] = [];
+let lastColors = { main: '#1E4D5C', accent: '#E8792B' };
+
+/** Materiales clonados (piezas GLB) que siguen a los colores elegidos (RAL). */
+export function registerColorClone(m: THREE.MeshStandardMaterial, which: 'main' | 'accent') {
+  colorClones.push({ m, which });
+  m.color.set(lastColors[which]);
+}
+
 export function setMachineColors(main: string, accent: string) {
   const m = getMaterials();
   m.paintMain.color.set(main);
   m.paintAccent.color.set(accent);
+  lastColors = { main, accent };
+  for (const c of colorClones) c.m.color.set(c.which === 'main' ? main : accent);
 }
 
 /** Carga texturas CC0 (ambientCG) para la pasarela de chapa antideslizante. */

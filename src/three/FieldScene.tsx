@@ -127,7 +127,8 @@ function SowingSim() {
     const step = Math.min(dt, 0.05) * runtime.timeScale;
     const k = 1 - Math.exp(-step * 1.6);
     runtime.speed += (target - runtime.speed) * k;
-    if (runtime.speed < 0.005 && target === 0) runtime.speed = 0;
+    // detenido = 0: al frenar se corta por debajo de 0,3 km/h (sin arrastre de la curva exponencial)
+    if (target === 0 && runtime.speed < 0.085) runtime.speed = 0;
     // llega exacto a la velocidad elegida (el panel en vivo y la tarjeta muestran lo mismo)
     if (target > 0 && Math.abs(target - runtime.speed) < 0.004) runtime.speed = target;
     runtime.distance += runtime.speed * step;

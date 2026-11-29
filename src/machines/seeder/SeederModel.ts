@@ -2,10 +2,12 @@ import * as THREE from 'three';
 import type { Configuration } from '../../domain/types';
 import type { MaterialSet } from '../../three/materials';
 import { DIM, computeLayout, type SeederLayout } from './layout';
+import { getModel } from '../../domain/catalog';
 import { ROW, ROW_HOTSPOTS, buildRowUnitSteps, type MatKey, type RowUnitOptions } from './rowUnit';
 import {
   barBetween, cylinderX, cylinderZ, frustumGeo, hexBolt, mergeAll, roundedBox, sagHose, tube, wheelSet, updateTube, withDetail } from './parts';
 import { warningStripes } from '../../three/textures';
+import { glbNode, glbPart, glbRowLod, glbRowParts, glbTank, glbWheel, SMALL } from './glbParts';
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
@@ -38,39 +40,46 @@ interface SpinMesh { mesh: THREE.InstancedMesh; part: THREE.Matrix4; radius: num
  * Geometrías del cuerpo de siembra para una combinación de opciones: piezas fijas fusionadas por
  * material + piezas que giran. Se cachean (LRU): volver a una opción ya vista no crea geometría.
  */
-interface RowKit { key: string; statics: { mat: MatKey; geometry: THREE.BufferGeometry }[]; spins: { mat: MatKey; geometry: THREE.BufferGeometry; matrix: THREE.Matrix4; radius: number }[] }
+interface RowKit {
+  key: string;
+  statics: { mat: MatKey; material?: THREE.Material; geometry: THREE.BufferGeometry }[];
+  spins: { mat: MatKey; material?: THREE.Material; geometry: THREE.BufferGeometry; matrix: THREE.Matrix4; radius: number; shared?: boolean }[];
+}
 const KIT_LRU = 10;
 /** factor de detalle del nivel liviano del cuerpo de siembra */
 const LOD_DETAIL = 0.32;
 const kitCache = new Map<string, RowKit>();
 const kitsInUse = new Map<string, number>();
 /** Kit del cuerpo de siembra (de la caché, o construido por pasos si es una combinación nueva). */
-function* getRowKitSteps(opts: RowUnitOptions, detail: number): Generator<void, RowKit, void> {
-  const key = `${JSON.stringify(opts)}|${detail}`;
+function* getRowKitSteps(opts: RowUnitOptions, detail: number, glbLod: number | null = null): Generator<void, RowKit, void> {
+  const key = `${JSON.stringify(opts)}|${detail}|glb${glbLod}`;
   const hit = kitCache.get(key);
   if (hit) {
     kitCache.delete(key);
     kitCache.set(key, hit); // más reciente
     return hit;
   }
-  const parts = yield* buildRowUnitSteps(opts);
+  // piezas de la biblioteca GLB de la marca (si está cargada) o geometría procedural
+  const glb = glbLod !== null ? glbRowParts(opts, glbLod as 0 | 1 | 2) : null;
+  const parts = glb ?? (yield* buildRowUnitSteps(opts));
   yield;
-  const byMat = new Map<MatKey, THREE.BufferGeometry[]>();
+  const byMat = new Map<MatKey | THREE.Material, { mat: MatKey; geos: THREE.BufferGeometry[] }>();
   const kit: RowKit = { key, statics: [], spins: [] };
   for (const p of parts) {
     if (p.spin) {
-      kit.spins.push({ mat: p.mat, geometry: p.geometry, matrix: p.matrix, radius: p.spin });
+      kit.spins.push({ mat: p.mat, material: p.material, geometry: p.geometry, matrix: p.matrix, radius: p.spin, shared: p.shared });
       continue;
     }
-    const arr = byMat.get(p.mat) ?? [];
-    arr.push(p.geometry.clone().applyMatrix4(p.matrix));
-    byMat.set(p.mat, arr);
-    p.geometry.dispose();
+    const k = p.material ?? p.mat;
+    const e = byMat.get(k) ?? { mat: p.mat, geos: [] };
+    e.geos.push(p.geometry.clone().applyMatrix4(p.matrix));
+    byMat.set(k, e);
+    if (!p.shared) p.geometry.dispose();
   }
   yield;
-  for (const [mat, geos] of byMat) {
-    kit.statics.push({ mat, geometry: mergeAll(geos) });
-    geos.forEach((g) => g.dispose());
+  for (const [k, e] of byMat) {
+    kit.statics.push({ mat: e.mat, material: typeof k === 'string' ? undefined : k, geometry: mergeAll(e.geos) });
+    e.geos.forEach((g) => g.dispose());
     yield;
   }
   kitCache.set(key, kit);
@@ -80,7 +89,7 @@ function* getRowKitSteps(opts: RowUnitOptions, detail: number): Generator<void, 
     if ((kitsInUse.get(k) ?? 0) > 0) continue;
     kitCache.delete(k);
     v.statics.forEach((x) => x.geometry.dispose());
-    v.spins.forEach((x) => x.geometry.dispose());
+    v.spins.forEach((x) => !x.shared && x.geometry.dispose());
   }
   return kit;
 }
@@ -91,16 +100,18 @@ class RowUnitSet {
   spins: SpinMesh[] = [];
   constructor(kit: RowKit, mats: MaterialSet, n: number, group: THREE.Group) {
     for (const st of kit.statics) {
-      const im = new THREE.InstancedMesh(st.geometry, mats[st.mat], n);
-      im.castShadow = true;
+      const material = st.material ?? mats[st.mat];
+      const im = new THREE.InstancedMesh(st.geometry, material, n);
+      im.castShadow = !SMALL.has(material.name);
       im.receiveShadow = true;
       im.frustumCulled = false;
       this.statics.push(im);
       group.add(im);
     }
     for (const p of kit.spins) {
-      const im = new THREE.InstancedMesh(p.geometry, mats[p.mat], n);
-      im.castShadow = true;
+      const material = p.material ?? mats[p.mat];
+      const im = new THREE.InstancedMesh(p.geometry, material, n);
+      im.castShadow = !SMALL.has(material.name);
       im.receiveShadow = true;
       im.frustumCulled = false;
       this.spins.push({ mesh: im, part: p.matrix, radius: p.radius });
@@ -172,7 +183,7 @@ class RowUnitBatch {
 /* ------------------------------------------------------------------ */
 
 class HydCylinder {
-  barrel: THREE.Mesh;
+  barrel: THREE.Object3D;
   rod: THREE.Mesh;
   group = new THREE.Group();
   private a = new THREE.Vector3();
@@ -185,7 +196,18 @@ class HydCylinder {
     geoms: THREE.BufferGeometry[],
     public barrelLen = 0.55,
     r = 0.045,
+    kind: 'fold' | 'carriage' = 'fold',
   ) {
+    // camisa pintada con lumbreras y mangueras + vástago cromado del GLB de la marca, si está cargado
+    const gb = glbNode('frame', `cyl_${kind}_barrel`);
+    const gr = glbPart('frame', `cyl_${kind}_rod`);
+    if (gb && gr) {
+      this.barrel = gb;
+      this.rod = new THREE.Mesh(gr.geometry, gr.material);
+      this.rod.castShadow = true;
+      this.group.add(this.barrel, this.rod);
+      return;
+    }
     const bg = new THREE.CylinderGeometry(r, r, barrelLen, 18);
     bg.translate(0, barrelLen / 2, 0);
     const cap = new THREE.CylinderGeometry(r * 1.15, r * 1.15, 0.05, 18);
@@ -308,8 +330,16 @@ export class SeederModel {
     return g;
   }
 
+  /** mallas que dependen de la cantidad de surcos (mangueras): se rehacen al agregar o quitar un surco */
+  private perRow: THREE.Object3D[] | null = null;
+  private perRowObjs: THREE.Object3D[] = [];
+
   private mesh(geo: THREE.BufferGeometry, mat: THREE.Material, parent: THREE.Object3D, pos?: THREE.Vector3, rot?: THREE.Euler, shadow = true): THREE.Mesh {
     const m = new THREE.Mesh(this.track(geo), mat);
+    if (this.perRow) {
+      this.perRow.push(m);
+      m.userData.noMerge = true;
+    }
     if (pos) m.position.copy(pos);
     if (rot) m.rotation.copy(rot);
     m.castShadow = shadow;
@@ -318,7 +348,32 @@ export class SeederModel {
     return m;
   }
 
+  /** Malla con geometría compartida de la biblioteca GLB (no se libera con el modelo). */
+  private sharedMesh(geo: THREE.BufferGeometry, mat: THREE.Material, parent: THREE.Object3D, pos?: THREE.Vector3, shadow = true): THREE.Mesh {
+    const m = new THREE.Mesh(geo, mat);
+    if (pos) m.position.copy(pos);
+    m.castShadow = shadow;
+    m.receiveShadow = true;
+    parent.add(m);
+    return m;
+  }
+
+  /** Agrega un nodo de la biblioteca GLB (si está) y devuelve true; si no, el llamador usa el procedural. */
+  private glb(group: string, name: string, parent: THREE.Object3D, pos?: THREE.Vector3, rotY = 0): THREE.Group | null {
+    const g = glbNode(group, name);
+    if (!g) return null;
+    if (pos) g.position.copy(pos);
+    g.rotation.y = rotY;
+    parent.add(g);
+    return g;
+  }
+
   private anchor(name: string, parent: THREE.Object3D, pos: THREE.Vector3): THREE.Object3D {
+    const prev = this.anchors[name];
+    if (prev && prev.parent === parent && prev.name === name) {
+      prev.position.copy(pos);
+      return prev;
+    }
     const o = new THREE.Object3D();
     o.position.copy(pos);
     o.name = name;
@@ -343,9 +398,10 @@ export class SeederModel {
       hopper: L.hasCentralSeed ? 'central' : 'individual',
       hopperL: L.individualHopperL,
     };
-    const kit = yield* getRowKitSteps(opts, 1);
-    // nivel de detalle liviano: ~8 k triángulos por cuerpo (contra ~42 k del completo)
-    const kitLo = yield* withDetail(LOD_DETAIL, getRowKitSteps(opts, LOD_DETAIL));
+    // biblioteca GLB de la marca: LOD0 cerca y LOD1 lejos (LOD2 mientras se cargan los completos)
+    const kit = yield* getRowKitSteps(opts, 1, glbRowLod(0));
+    // nivel de detalle liviano (procedural: ~8 k triángulos por cuerpo contra ~42 k del completo)
+    const kitLo = yield* withDetail(LOD_DETAIL, getRowKitSteps(opts, LOD_DETAIL, glbRowLod(1)));
     this.kitKeys = [kit.key, kitLo.key];
     for (const k of this.kitKeys) kitsInUse.set(k, (kitsInUse.get(k) ?? 0) + 1);
     yield;
@@ -362,15 +418,24 @@ export class SeederModel {
         parent = inner;
       }
       this.batches.push({ id: sec.id, rows: sec.rows });
-      // tubo porta-herramientas (geometría de largo 1, se escala)
-      const barGeo = roundedBox(1, DIM.barSize, DIM.barSize, 0.012, 1);
-      const bar = this.mesh(barGeo, mats.paintMain, parent);
+      // tubo porta-herramientas (geometría de largo 1, se escala): tramo del GLB (perfil 7" con chanfle y
+      // cordón de soldadura) o procedural
+      const tubeP = glbPart('frame', 'frame_tube');
+      const bar = tubeP ? this.sharedMesh(tubeP.geometry, tubeP.material, parent) : this.mesh(roundedBox(1, DIM.barSize, DIM.barSize, 0.012, 1), mats.paintMain, parent);
       bar.position.set(0, DIM.barY, 0);
       this.bars.push({ id: sec.id, mesh: bar });
+      // tapas soldadas en las uniones entre secciones (los extremos de la máquina las llevan en el kit de extremo)
+      if (tubeP && L.sections.length > 1) {
+        const caps: (THREE.Object3D | null)[] = [null, null];
+        if (sec.id !== 'L') caps[0] = this.glb('frame', 'frame_tube_end', parent, V(0, DIM.barY, 0), Math.PI);
+        if (sec.id !== 'R') caps[1] = this.glb('frame', 'frame_tube_end', parent, V(0, DIM.barY, 0));
+        this.barCaps[sec.id] = caps;
+      }
     }
     // un solo juego de InstancedMesh para todos los surcos (centro y alas): las alas se aplican como
     // transformación por instancia, así los draw calls no se multiplican por sección
-    this.rowBatch = new RowUnitBatch(kit, kitLo, mats, L.rowX.length);
+    // capacidad para el máximo de surcos del modelo: agregar o quitar un surco sólo cambia la cantidad de instancias
+    this.rowBatch = new RowUnitBatch(kit, kitLo, mats, Math.max(L.rowX.length, getModel(this.cfg.model).rowsMax ?? 0));
     this.chassis.add(this.rowBatch.group);
     yield;
     this.buildDrawbar();
@@ -379,7 +444,9 @@ export class SeederModel {
     yield;
     this.buildTanks();
     yield;
+    this.perRow = this.perRowObjs;
     this.buildHoses();
+    this.perRow = null;
     yield;
     this.buildEndKits();
     yield;
@@ -387,6 +454,7 @@ export class SeederModel {
     else this.buildLongitudinalKit();
     yield;
     this.buildHotspotAnchors();
+    this.buildSerialPlate();
     yield* this.mergeStatics();
     this.trimShadowCasters();
   }
@@ -457,7 +525,7 @@ export class SeederModel {
       const buckets = new Map<string, THREE.Mesh[]>();
       for (const c of p.children) {
         const m = c as THREE.Mesh;
-        if (!m.isMesh || (m as THREE.InstancedMesh).isInstancedMesh || exclude.has(m) || m.children.length || !m.visible || Array.isArray(m.material)) continue;
+        if (!m.isMesh || (m as THREE.InstancedMesh).isInstancedMesh || exclude.has(m) || m.userData.noMerge || m.children.length || !m.visible || Array.isArray(m.material)) continue;
         const key = `${(m.material as THREE.Material).uuid}|${m.castShadow}|${m.receiveShadow}`;
         const list = buckets.get(key) ?? [];
         list.push(m);
@@ -492,6 +560,28 @@ export class SeederModel {
     inner.position.set(-DRAW_PIVOT, 0, -0.09);
     g.add(inner);
     const hitch = V(0, 0.56, DIM.hitchZ);
+    // lanza, placas, ojo de enganche, cadena y pata de apoyo: GLB de la marca o procedural
+    const glbDrawbar = this.glb('frame', 'drawbar', inner);
+    if (!glbDrawbar) this.buildDrawbarProcedural(inner, hitch);
+    // mangueras hidráulicas y cadena de seguridad hacia el tractor
+    for (const [k, dx] of [[0, -0.05], [1, 0.0], [2, 0.05]] as const) {
+      const pts = [V(-0.1 + dx, 0.7, DIM.hitchZ + 0.28), V(-0.1 + dx, 0.7, DIM.hitchZ - 0.3), V(-0.13 + dx, 0.72, 1.6), V(-0.2 + dx, 0.8, 0.6), V(0.0 + dx * 2, by + 0.11, 0.16)];
+      this.mesh(tube(pts, 0.012 + k * 0.001, 60, 6), mats.hose, inner, undefined, undefined, false);
+    }
+    // ficha del monitor / arnés
+    this.mesh(tube([V(0.12, 0.69, DIM.hitchZ + 0.2), V(0.12, 0.69, DIM.hitchZ - 0.3), V(0.15, 0.71, 1.6), V(0.22, 0.79, 0.6), V(0.3, by + 0.11, 0.18)], 0.009, 50, 5), mats.cable, inner, undefined, undefined, false);
+    this.mesh(roundedBox(0.06, 0.05, 0.09, 0.01), mats.paintAccent, inner, V(0.12, 0.72, DIM.hitchZ + 0.22));
+    if (!glbDrawbar) {
+      const chain = sagHose(V(-0.05, 0.56, DIM.hitchZ - 0.15), V(0.05, 0.56, DIM.hitchZ + 0.15), 0.008, 0.06, 12);
+      this.mesh(chain, mats.galvanized, inner, undefined, undefined, false);
+    }
+    this.anchor('monitor', inner, V(0.12, 0.9, DIM.hitchZ - 0.1));
+    this.anchor('hitch', inner, hitch);
+  }
+
+  private buildDrawbarProcedural(inner: THREE.Group, hitch: THREE.Vector3) {
+    const mats = this.mats;
+    const by = DIM.barY;
     for (const sx of [-1, 1]) {
       this.mesh(barBetween(V(sx * DRAW_PIVOT, by - 0.02, 0.12), V(sx * 0.12, 0.62, DIM.hitchZ - 0.45), 0.07, 8, true), mats.paintMain, inner);
       // placa de unión al bastidor
@@ -512,18 +602,6 @@ export class SeederModel {
     this.mesh(roundedBox(0.2, 0.02, 0.2, 0.006), mats.paintDark, inner, V(jx, 0.01, jz));
     this.mesh(barBetween(V(jx, 0.74, jz), V(jx + 0.16, 0.76, jz), 0.01), mats.steel, inner);
     this.mesh(cylinderX(0.016, 0.08), mats.plastic, inner, V(jx + 0.18, 0.76, jz));
-    // mangueras hidráulicas y cadena de seguridad hacia el tractor
-    for (const [k, dx] of [[0, -0.05], [1, 0.0], [2, 0.05]] as const) {
-      const pts = [V(-0.1 + dx, 0.7, DIM.hitchZ + 0.28), V(-0.1 + dx, 0.7, DIM.hitchZ - 0.3), V(-0.13 + dx, 0.72, 1.6), V(-0.2 + dx, 0.8, 0.6), V(0.0 + dx * 2, by + 0.11, 0.16)];
-      this.mesh(tube(pts, 0.012 + k * 0.001, 60, 6), mats.hose, inner, undefined, undefined, false);
-    }
-    // ficha del monitor / arnés
-    this.mesh(tube([V(0.12, 0.69, DIM.hitchZ + 0.2), V(0.12, 0.69, DIM.hitchZ - 0.3), V(0.15, 0.71, 1.6), V(0.22, 0.79, 0.6), V(0.3, by + 0.11, 0.18)], 0.009, 50, 5), mats.cable, inner, undefined, undefined, false);
-    this.mesh(roundedBox(0.06, 0.05, 0.09, 0.01), mats.paintAccent, inner, V(0.12, 0.72, DIM.hitchZ + 0.22));
-    const chain = sagHose(V(-0.05, 0.56, DIM.hitchZ - 0.15), V(0.05, 0.56, DIM.hitchZ + 0.15), 0.008, 0.06, 12);
-    this.mesh(chain, mats.galvanized, inner, undefined, undefined, false);
-    this.anchor('monitor', inner, V(0.12, 0.9, DIM.hitchZ - 0.1));
-    this.anchor('hitch', inner, hitch);
   }
 
   /** Rueda completa (cubierta, tacos, llanta, bulones) como grupo; eje X. */
@@ -556,13 +634,16 @@ export class SeederModel {
       arm.position.set(side * 0.95, DIM.barY - 0.06, 0.45);
       this.chassis.add(arm);
       // brazo con soporte al bastidor
-      this.mesh(roundedBox(0.12, 0.2, 0.22, 0.01), mats.paintMain, this.chassis, V(side * 0.95, DIM.barY - 0.02, 0.26));
+      const sid = side < 0 ? 'L' : 'R';
+      if (!this.glb('frame', `wheel_bracket_${sid}`, this.chassis)) this.mesh(roundedBox(0.12, 0.2, 0.22, 0.01), mats.paintMain, this.chassis, V(side * 0.95, DIM.barY - 0.02, 0.26));
       const wheel = new THREE.Group();
       arm.add(wheel);
-      this.mesh(barBetween(V(side * -0.15, 0, 0), V(side * -0.15, 0, 0.7), 0.05, 8, true), mats.paintMain, arm);
-      this.mesh(cylinderX(0.035, 0.18), mats.steel, arm, V(side * -0.07, 0, 0.7));
+      if (!this.glb('frame', `wheel_arm_${sid}`, arm)) {
+        this.mesh(barBetween(V(side * -0.15, 0, 0), V(side * -0.15, 0, 0.7), 0.05, 8, true), mats.paintMain, arm);
+        this.mesh(cylinderX(0.035, 0.18), mats.steel, arm, V(side * -0.07, 0, 0.7));
+      }
       wheel.position.set(0, 0, 0.7);
-      wheel.add(this.wheelGroup(R, W, side, R * 0.55));
+      wheel.add(glbWheel('transport', flot, side) ?? this.wheelGroup(R, W, side, R * 0.55));
       this.mainWheels.push({ arm, wheel, side });
     }
     this.mainWheelR = R;
@@ -593,6 +674,22 @@ export class SeederModel {
       const g = new THREE.Group();
       g.position.set(t.x, t.bottomY + t.hopperH, t.z);
       this.chassis.add(g);
+      // tolva / tanque: GLB de la marca deformado al ancho y alto de esta configuración, o procedural
+      const gt = glbTank(t.kind, t.width, t.height, t.hopperH);
+      if (gt) g.add(gt);
+      else this.buildTankProcedural(g, t);
+      this.anchor(`tank-${t.kind}`, g, V(0, t.height + 0.1, 0));
+      this.anchor(`tank-${t.kind}-out`, g, V(0, -t.hopperH - 0.15, 0));
+      this.anchor(`tank-${t.kind}-decalF`, g, V(0, t.height * 0.55, t.depth / 2 + 0.006));
+      this.anchor(`tank-${t.kind}-decalS`, g, V(t.width / 2 + 0.006, t.height * 0.55, 0));
+      (g.userData as { tank: typeof t }).tank = t;
+    }
+    this.buildWalkway(span, py, zBack);
+  }
+
+  private buildTankProcedural(g: THREE.Group, t: SeederLayout['tanks'][number]) {
+    const mats = this.mats;
+    {
       this.mesh(frustumGeo(t.width, t.depth, 0.32, 0.3, t.hopperH), mats.paintMain, g);
       this.mesh(roundedBox(t.width, t.height, t.depth, 0.05, 3), mats.paintMain, g, V(0, t.height / 2, 0));
       // tapa con bisagra y manija
@@ -604,12 +701,11 @@ export class SeederModel {
       this.mesh(roundedBox(0.06, t.height * 0.6, 0.012, 0.004), mats.glass, g, V(t.width / 2 - 0.12, t.height * 0.5, t.depth / 2 + 0.005), undefined, false);
       // salida inferior / dosificador de la tolva
       this.mesh(roundedBox(0.36, 0.14, 0.34, 0.02), mats.castIron, g, V(0, -t.hopperH - 0.07, 0));
-      this.anchor(`tank-${t.kind}`, g, V(0, t.height + 0.1, 0));
-      this.anchor(`tank-${t.kind}-out`, g, V(0, -t.hopperH - 0.15, 0));
-      this.anchor(`tank-${t.kind}-decalF`, g, V(0, t.height * 0.55, t.depth / 2 + 0.006));
-      this.anchor(`tank-${t.kind}-decalS`, g, V(t.width / 2 + 0.006, t.height * 0.55, 0));
-      (g.userData as { tank: typeof t }).tank = t;
     }
+  }
+
+  private buildWalkway(span: number, py: number, zBack: number) {
+    const mats = this.mats;
     // pasarela trasera con chapa antideslizante, baranda y escalera
     const wz = zBack - 0.3;
     const walk = this.mesh(roundedBox(span * 2, 0.03, 0.46, 0.008), mats.plate, this.chassis, V(0, py, wz));
@@ -632,6 +728,7 @@ export class SeederModel {
     const ladder = new THREE.Group();
     ladder.position.set(lx, 0, wz - 0.2);
     this.chassis.add(ladder);
+    if (this.glb('frame', 'ladder', ladder)) return;
     const bottomY = 0.04;
     const run = 0.62;
     for (const dx of [-0.2, 0.2]) {
@@ -730,10 +827,14 @@ export class SeederModel {
       const g = new THREE.Group();
       const sec = side < 0 ? this.layout.sections[0] : this.layout.sections[this.layout.sections.length - 1];
       this.parentOf(sec.id).add(g);
-      this.mesh(roundedBox(0.04, 0.3, 0.3, 0.01), warnMat, g, V(side * 0.03, DIM.barY + 0.05, 0.02));
-      this.mesh(roundedBox(0.08, 0.06, 0.04, 0.012), mats.lightAmber, g, V(side * 0.02, DIM.barY + 0.24, 0.12));
-      this.mesh(roundedBox(0.08, 0.06, 0.04, 0.012), mats.lightRed, g, V(side * 0.02, DIM.barY + 0.24, -0.1));
-      this.mesh(barBetween(V(side * 0.02, DIM.barY + 0.08, 0), V(side * 0.02, DIM.barY + 0.22, 0), 0.012), mats.steel, g);
+      // tapa soldada del tubo + faros, reflectivos y franjas (GLB) o procedural
+      this.glb('frame', 'frame_tube_end', g, V(0, DIM.barY, 0), side < 0 ? Math.PI : 0);
+      if (!this.glb('frame', `end_kit_${side < 0 ? 'L' : 'R'}`, g)) {
+        this.mesh(roundedBox(0.04, 0.3, 0.3, 0.01), warnMat, g, V(side * 0.03, DIM.barY + 0.05, 0.02));
+        this.mesh(roundedBox(0.08, 0.06, 0.04, 0.012), mats.lightAmber, g, V(side * 0.02, DIM.barY + 0.24, 0.12));
+        this.mesh(roundedBox(0.08, 0.06, 0.04, 0.012), mats.lightRed, g, V(side * 0.02, DIM.barY + 0.24, -0.1));
+        this.mesh(barBetween(V(side * 0.02, DIM.barY + 0.08, 0), V(side * 0.02, DIM.barY + 0.22, 0), 0.012), mats.steel, g);
+      }
       this.endKits.push({ group: g, side });
     }
   }
@@ -751,24 +852,30 @@ export class SeederModel {
       const tower = new THREE.Group();
       tower.name = `tower-${sid}`;
       this.chassis.add(tower);
-      this.mesh(roundedBox(0.14, pv - top + 0.08, 0.16, 0.012), mats.paintMain, tower, V(side * 0.55, top + (pv - top) / 2, 0));
-      this.mesh(barBetween(V(side * 0.55, pv - 0.05, 0), V(side * 0.05, top + 0.02, 0), 0.035, 6, true), mats.paintMain, tower);
-      this.mesh(roundedBox(0.2, 0.12, 0.2, 0.012), mats.paintMain, tower, V(side * 0.6, pv, 0));
-      this.mesh(roundedBox(0.16, 0.16, 0.14, 0.012), mats.paintMain, tower, V(0, pv - 0.05, 0));
+      if (!this.glb('frame', `fold_tower_${sid}`, tower)) {
+        this.mesh(roundedBox(0.14, pv - top + 0.08, 0.16, 0.012), mats.paintMain, tower, V(side * 0.55, top + (pv - top) / 2, 0));
+        this.mesh(barBetween(V(side * 0.55, pv - 0.05, 0), V(side * 0.05, top + 0.02, 0), 0.035, 6, true), mats.paintMain, tower);
+        this.mesh(roundedBox(0.2, 0.12, 0.2, 0.012), mats.paintMain, tower, V(side * 0.6, pv, 0));
+        this.mesh(roundedBox(0.16, 0.16, 0.14, 0.012), mats.paintMain, tower, V(0, pv - 0.05, 0));
+      }
       // poste del ala hasta la bisagra + palanca para el cilindro
       const lug = new THREE.Group();
       wp.inner.add(lug);
-      this.mesh(roundedBox(0.14, pv - top + 0.08, 0.16, 0.012), mats.paintMain, lug, V(0, top + (pv - top) / 2, 0));
-      this.mesh(barBetween(V(0, top + 0.05, 0), V(side * 0.45, top + 0.02, 0), 0.03, 6, true), mats.paintMain, lug);
-      this.mesh(roundedBox(0.12, 0.3, 0.12, 0.01), mats.paintMain, lug, V(0, pv + 0.15, 0.1));
+      if (!this.glb('frame', `fold_lug_${sid}`, lug)) {
+        this.mesh(roundedBox(0.14, pv - top + 0.08, 0.16, 0.012), mats.paintMain, lug, V(0, top + (pv - top) / 2, 0));
+        this.mesh(barBetween(V(0, top + 0.05, 0), V(side * 0.45, top + 0.02, 0), 0.03, 6, true), mats.paintMain, lug);
+        this.mesh(roundedBox(0.12, 0.3, 0.12, 0.01), mats.paintMain, lug, V(0, pv + 0.15, 0.1));
+      }
       // bisagra (charnela) a la altura elevada
       const knuckle = new THREE.Group();
       wp.inner.add(knuckle);
-      for (const dz of [-0.09, 0.09]) this.mesh(cylinderZ(0.06, 0.06, 16), mats.paintMain, knuckle, V(0, pv, dz));
-      this.mesh(cylinderZ(0.025, 0.3, 10), mats.chrome, knuckle, V(0, pv, 0));
+      if (!this.glb('frame', `fold_knuckle_${sid}`, knuckle)) {
+        for (const dz of [-0.09, 0.09]) this.mesh(cylinderZ(0.06, 0.06, 16), mats.paintMain, knuckle, V(0, pv, dz));
+        this.mesh(cylinderZ(0.025, 0.3, 10), mats.chrome, knuckle, V(0, pv, 0));
+      }
       const a = this.anchor(`cylA-${sid}`, tower, V(0, pv + 0.04, 0.1));
       const b = this.anchor(`cylB-${sid}`, lug, V(0, pv + 0.28, 0.1));
-      const cyl = new HydCylinder(a, b, mats, this.geoms, 0.3, 0.045);
+      const cyl = new HydCylinder(a, b, mats, this.geoms, 0.3, 0.045, 'fold');
       this.chassis.add(cyl.group);
       this.cylinders.push(cyl);
       this.foldParts.push({ tower, lug, knuckle, side });
@@ -803,7 +910,7 @@ export class SeederModel {
       const w = new THREE.Group();
       w.position.set(0, -armLen, dz);
       arm.add(w);
-      const wg = this.wheelGroup(R, TW, 1, R * 0.55);
+      const wg = glbWheel('carriage', flot, 1) ?? this.wheelGroup(R, TW, 1, R * 0.55);
       wg.rotation.y = dz > 0 ? -Math.PI / 2 : Math.PI / 2;
       w.add(wg);
       wheels.push(w);
@@ -814,7 +921,7 @@ export class SeederModel {
     this.mesh(roundedBox(0.2, 0.08, 0.8, 0.012), mats.paintMain, group, V(CX, by + 0.8, zc));
     const ca = this.anchor('carriageCylA', group, V(CX, by + 0.78, zc));
     const cb = this.anchor('carriageCylB', arm, V(0, -0.05, 0));
-    const cyl = new HydCylinder(ca, cb, mats, this.geoms, 0.4, 0.05);
+    const cyl = new HydCylinder(ca, cb, mats, this.geoms, 0.4, 0.05, 'carriage');
     this.chassis.add(cyl.group);
     this.cylinders.push(cyl);
     this.carriage = { arm, wheels, group };
@@ -835,6 +942,74 @@ export class SeederModel {
   }
   private tHitchInner?: THREE.Group;
   private tHitchEye?: THREE.Mesh;
+
+  /** Chapa de identificación (calco del atlas de la marca) en la cara delantera del tubo, entre dos surcos. */
+  private buildSerialPlate() {
+    const xs = this.layout.rowX;
+    if (xs.length < 2) return;
+    let best = 0;
+    for (let i = 0; i < xs.length - 1; i++) if (Math.abs((xs[i] + xs[i + 1]) / 2 - 0.6) < Math.abs((xs[best] + xs[best + 1]) / 2 - 0.6)) best = i;
+    const x = (xs[best] + xs[best + 1]) / 2;
+    const sec = this.layout.sections.find((s) => s.rows.includes(best)) ?? this.layout.sections[0];
+    this.serialPlate?.removeFromParent();
+    this.serialPlate = this.glb('frame', 'serial_plate', this.parentOf(sec.id), V(x, DIM.barY, DIM.barSize / 2 + 0.001));
+  }
+  private serialPlate: THREE.Object3D | null = null;
+
+  /**
+   * ¿Se puede pasar a `cfg` cambiando sólo la cantidad de surcos? (mismo modelo y opciones, mismas secciones
+   * y tolvas del mismo tamaño). Así agregar o quitar un surco no reconstruye la máquina.
+   */
+  canUpdateRows(cfg: Configuration): boolean {
+    if (cfg.rows === this.cfg.rows) return false;
+    if (geometricSignature({ ...cfg, rows: this.cfg.rows }) !== geometricSignature(this.cfg)) return false;
+    if (!this.rowBatch || cfg.rows > this.rowBatch.lod.length) return false;
+    const L = computeLayout(cfg);
+    if (L.sections.length !== this.layout.sections.length || L.tanks.length !== this.layout.tanks.length) return false;
+    for (let i = 0; i < L.tanks.length; i++) {
+      const a = L.tanks[i];
+      const b = this.layout.tanks[i];
+      if (Math.abs(a.width - b.width) > 1e-3 || Math.abs(a.height - b.height) > 1e-3 || Math.abs(a.x - b.x) > 1e-3) return false;
+    }
+    return true;
+  }
+
+  /** Cambia la cantidad de surcos en el lugar: instancias y matrices, extremos del tubo y mangueras. */
+  applyRows(cfg: Configuration) {
+    const prevX = this.curX;
+    this.cfg = cfg;
+    this.layout = computeLayout(cfg);
+    const n = this.layout.rowX.length;
+    const on = prevX.length;
+    this.targetX = this.layout.rowX.slice();
+    this.curX = this.targetX.map((_, i) => {
+      const j = Math.round(i - (n - 1) / 2 + (on - 1) / 2);
+      return prevX[Math.max(0, Math.min(on - 1, j))] ?? 0;
+    });
+    this.sliding = true;
+    this.batches = this.layout.sections.map((sec) => ({ id: sec.id, rows: sec.rows }));
+    this.rowBases = [];
+    // mangueras por surco: se rehacen (el resto de la máquina no cambia)
+    for (const o of this.perRowObjs) {
+      o.removeFromParent();
+      const g = (o as THREE.Mesh).geometry;
+      if (g) {
+        g.dispose();
+        const k = this.geoms.indexOf(g);
+        if (k >= 0) this.geoms.splice(k, 1);
+      }
+    }
+    this.perRowObjs = [];
+    const bh = new Set(this.bridgeHoses.map((h) => h.mesh));
+    this.bridgeHoses = this.bridgeHoses.filter((h) => !bh.has(h.mesh));
+    this.perRow = this.perRowObjs;
+    this.buildHoses();
+    this.perRow = null;
+    this.buildHotspotAnchors();
+    this.buildSerialPlate();
+    this.updateRows(this.state.distance, true);
+    this.applyPose(this.state.poseT, true);
+  }
 
   private buildHotspotAnchors() {
     // cuerpo del surco central (o el más cercano al centro, en la sección central)
@@ -981,7 +1156,11 @@ export class SeederModel {
     if (!b) return;
     b.mesh.scale.x = Math.max(0.01, x1 - x0);
     b.mesh.position.x = (x0 + x1) / 2;
+    const caps = this.barCaps[id];
+    if (caps?.[0]) caps[0].position.x = x0;
+    if (caps?.[1]) caps[1].position.x = x1;
   }
+  private barCaps: Record<string, (THREE.Object3D | null)[]> = {};
 
   /** Giro de las ruedas del tren de transporte (andando por la ruta). */
   spinTransportWheels(distance: number) {

@@ -1,0 +1,345 @@
+{
+  "$schema": "./schema.json",
+  "version": 1,
+  "seed": 20261128,
+  "brand": {
+    "id": "umbral",
+    "name": "Umbral_exp",
+    "short": "UX",
+    "logo": "public/brand/logo-umbral.svg",
+    "colors": {
+      "main": {
+        "ral": "brand",
+        "hex": "#1E4D5C",
+        "name": "Azul petróleo Umbral"
+      },
+      "accent": {
+        "ral": "brand-accent",
+        "hex": "#E8792B",
+        "name": "Naranja Umbral"
+      },
+      "dark": {
+        "hex": "#22272b"
+      }
+    },
+    "decals": {
+      "serialPrefix": "UX",
+      "warningTexts": [
+        "PELIGRO · NO SUBIR",
+        "MANTENER DISTANCIA",
+        "PUNTO DE ENGRASE"
+      ],
+      "reflective": true
+    }
+  },
+  "models": [
+    {
+      "id": "sp10c",
+      "name": "UX 10C",
+      "tier": "compact",
+      "rows": {
+        "min": 7,
+        "max": 13,
+        "default": 10
+      },
+      "spacingsCm": [
+        35,
+        38,
+        42,
+        52.5,
+        70
+      ],
+      "defaultSpacingCm": 52.5,
+      "maxWidthM": 7.0,
+      "frame": {
+        "centerTargetM": 2.4,
+        "barOverhangM": 0.16,
+        "wingLengthM": "derivado: (ancho de labor - centro) / 2"
+      },
+      "hitch": {
+        "workDrawbarM": 3.05,
+        "transportDrawbarM": 2.7,
+        "hitchHeightM": 0.56
+      },
+      "transportAxle": {
+        "zM": 0.45,
+        "trackM": 1.9,
+        "carriageTrackM": 2.5,
+        "carriageOffsetM": 0.6
+      }
+    },
+    {
+      "id": "sp16m",
+      "name": "UX 16M",
+      "tier": "medium",
+      "rows": {
+        "min": 12,
+        "max": 20,
+        "default": 16
+      },
+      "spacingsCm": [
+        35,
+        38,
+        42,
+        52.5,
+        70
+      ],
+      "defaultSpacingCm": 52.5,
+      "maxWidthM": 10.5,
+      "frame": {
+        "centerTargetM": 2.4,
+        "barOverhangM": 0.16,
+        "wingLengthM": "derivado: (ancho de labor - centro) / 2"
+      },
+      "hitch": {
+        "workDrawbarM": 3.05,
+        "transportDrawbarM": 2.7,
+        "hitchHeightM": 0.56
+      },
+      "transportAxle": {
+        "zM": 0.45,
+        "trackM": 1.9,
+        "carriageTrackM": 2.5,
+        "carriageOffsetM": 0.6
+      }
+    },
+    {
+      "id": "sp24g",
+      "name": "UX 24G",
+      "tier": "large",
+      "rows": {
+        "min": 18,
+        "max": 28,
+        "default": 22
+      },
+      "spacingsCm": [
+        35,
+        38,
+        42,
+        52.5,
+        70
+      ],
+      "defaultSpacingCm": 52.5,
+      "maxWidthM": 13.7,
+      "frame": {
+        "centerTargetM": 2.4,
+        "barOverhangM": 0.16,
+        "wingLengthM": "derivado: (ancho de labor - centro) / 2"
+      },
+      "hitch": {
+        "workDrawbarM": 3.05,
+        "transportDrawbarM": 2.7,
+        "hitchHeightM": 0.56
+      },
+      "transportAxle": {
+        "zM": 0.45,
+        "trackM": 1.9,
+        "carriageTrackM": 2.5,
+        "carriageOffsetM": 0.6
+      }
+    },
+    {
+      "id": "sp36xg",
+      "name": "UX 36XG",
+      "tier": "xl",
+      "rows": {
+        "min": 26,
+        "max": 42,
+        "default": 32
+      },
+      "spacingsCm": [
+        35,
+        38,
+        42,
+        52.5,
+        70
+      ],
+      "defaultSpacingCm": 52.5,
+      "maxWidthM": 18.5,
+      "frame": {
+        "centerTargetM": 2.4,
+        "barOverhangM": 0.16,
+        "wingLengthM": "derivado: (ancho de labor - centro) / 2"
+      },
+      "hitch": {
+        "workDrawbarM": 3.05,
+        "transportDrawbarM": 2.7,
+        "hitchHeightM": 0.56
+      },
+      "transportAxle": {
+        "zM": 0.45,
+        "trackM": 1.9,
+        "carriageTrackM": 2.5,
+        "carriageOffsetM": 0.6
+      }
+    }
+  ],
+  "frame": {
+    "tube": {
+      "sizeIn": 7,
+      "sizeM": 0.18,
+      "wallMm": 6.35,
+      "centerHeightM": 0.78,
+      "bevelMm": 8
+    },
+    "fold": {
+      "type": "vertical",
+      "hingeRiseM": 0.66,
+      "angleDeg": 90
+    },
+    "hydraulics": {
+      "barrelRadiusM": 0.045,
+      "barrelLengthM": 0.55,
+      "rodRadiusM": 0.022
+    },
+    "liftM": 0.26
+  },
+  "rowUnit": {
+    "parallelogram": {
+      "type": "4-bar",
+      "armSectionM": 0.044,
+      "upperArmY": 0.07,
+      "lowerArmY": -0.13,
+      "lengthM": 0.45
+    },
+    "coulter": {
+      "diameterM": 0.43,
+      "types": [
+        "turbo",
+        "wavy"
+      ]
+    },
+    "discs": {
+      "diameterM": 0.38,
+      "offsetM": 0.022,
+      "bevelMm": 2
+    },
+    "gaugeWheels": {
+      "diameterM": 0.4,
+      "widthM": 0.1,
+      "xM": 0.098
+    },
+    "closing": {
+      "diameterM": 0.31,
+      "types": [
+        "rubber",
+        "castiron",
+        "spiked"
+      ],
+      "vAngleDeg": 22
+    },
+    "firmer": true,
+    "metering": [
+      "chain",
+      "shaft",
+      "pneumatic",
+      "electric"
+    ],
+    "downforce": [
+      "spring",
+      "pneumatic"
+    ],
+    "fertOpener": [
+      "none",
+      "inline",
+      "side"
+    ],
+    "hopper": {
+      "capacitiesL": [
+        60,
+        80
+      ],
+      "widthM": 0.34,
+      "depthM": 0.42,
+      "material": "plastic_hopper"
+    }
+  },
+  "tanks": {
+    "seed": {
+      "capacitiesL": [
+        1800,
+        2600
+      ]
+    },
+    "fert": {
+      "capacitiesL": [
+        1800,
+        2800
+      ]
+    },
+    "depthM": 1.1,
+    "hopperHeightM": 0.42,
+    "platformY": 1.42,
+    "cornerRadiusM": 0.06,
+    "ladder": true,
+    "walkway": {
+      "widthM": 0.45,
+      "antislip": true
+    },
+    "levelWindow": true
+  },
+  "wheels": {
+    "transport": [
+      {
+        "id": "standard",
+        "radiusM": 0.4,
+        "widthM": 0.22,
+        "label": "11.5/80-15.3"
+      },
+      {
+        "id": "flotation",
+        "radiusM": 0.43,
+        "widthM": 0.36,
+        "label": "400/60-15.5"
+      }
+    ],
+    "carriage": [
+      {
+        "id": "standard",
+        "radiusM": 0.38,
+        "widthM": 0.24
+      },
+      {
+        "id": "flotation",
+        "radiusM": 0.41,
+        "widthM": 0.36
+      }
+    ]
+  },
+  "tractor": {
+    "hp": 220,
+    "color": "#d8dadc",
+    "accent": "#2b3035",
+    "wheelbaseM": 2.75,
+    "rearTire": {
+      "radiusM": 1.0,
+      "widthM": 0.6,
+      "label": "650/65R38"
+    },
+    "frontTire": {
+      "radiusM": 0.66,
+      "widthM": 0.44,
+      "label": "540/65R28"
+    },
+    "duals": true,
+    "hitchBehindAxleM": 1.08
+  },
+  "lod": {
+    "rowUnit": [
+      8000,
+      3000,
+      800
+    ],
+    "tractor": [
+      80000,
+      25000,
+      8000
+    ],
+    "frame": 60000,
+    "tank": 10000
+  },
+  "bake": {
+    "aoResolution": 1024,
+    "aoSamples": 24
+  }
+}

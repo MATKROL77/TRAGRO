@@ -793,3 +793,19 @@ input[type='range'] { accent-color: var(--primary); }
   .detail-legend { padding: 6px 10px; gap: 3px; }
   .detail-legend .muted { display: none; }
 }
+
+/* Hotspots y etiquetas 3D: se ocultan (con fundido) durante el refinado con la imagen quieta, las capturas,
+   el Resumen y el PDF. Al mover el puntero sobre el visor vuelven a aparecer. */
+.hotspot, .dim-label, .part-label { transition: opacity 0.25s ease; }
+body.labels-off .hotspot, body.labels-off .dim-label, body.labels-off .part-label { opacity: 0 !important; pointer-events: none !important; }
+/* semáforo de ruta: ícono + texto corto, sin cortarse (el título del precio cede lugar) */
+.tr-chip { flex: 0 0 auto; max-width: none; overflow: visible; }
+.tr-chip-text { overflow: visible; text-overflow: clip; }
+.tr-chip svg { flex-shrink: 0; }
+/* Campo por debajo de 1024 px: el panel en vivo no tapa "Comparar" ni la tarjeta de precio */
+@media (max-width: 1024px) and (min-width: 901px) {
+  .sim { top: auto; bottom: 136px; left: 12px; right: 12px; width: auto; max-width: 520px; margin: 0 auto; }
+}
+@media (max-width: 900px) {
+  .sim { top: 60px; left: 10px; right: 10px; width: auto; }
+}

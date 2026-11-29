@@ -5,7 +5,15 @@ import { useFmt } from './format';
 import { useCountUpText, usePerformance, usePrice, useTransportCheck } from './hooks';
 import { leadTimeDays } from '../domain/pricing';
 import { catalog, isBasic, isRecommended } from '../domain/catalog';
-import { IconChevron } from './icons';
+import { IconCheck, IconChevron, IconWarn } from './icons';
+
+/** Texto corto del semáforo de ruta ("Ruta: no apta" → "No apta"); el texto completo queda en el título. */
+function roadShort(full: string, level: string): string {
+  if (level === 'green') return full;
+  const i = full.indexOf(':');
+  const s = i >= 0 ? full.slice(i + 1).trim() : full;
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
 
 /** Va al paso de Transporte del configurador (desde el semáforo de la tarjeta). */
 export function goToTransport() {
@@ -39,8 +47,8 @@ export function PriceHeader() {
     <div className={`price-head pcard${open ? '' : ' is-closed'}`}>
       <div className="pcard-head">
         <button type="button" className={`tr-chip tr-${chk.level}`} onClick={goToTransport} title={trTitle} aria-label={trTitle}>
-          <span className={`light light-${chk.level}`} aria-hidden />
-          <span className="tr-chip-text">{t(`price.road.${chk.level}`)}</span>
+          {chk.level === 'green' ? <IconCheck size={14} aria-hidden /> : <IconWarn size={14} aria-hidden />}
+          <span className="tr-chip-text">{roadShort(t(`price.road.${chk.level}`), chk.level)}</span>
         </button>
         <button type="button" className="pcard-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
           <span className="pcard-title">{t('price.label')}</span>

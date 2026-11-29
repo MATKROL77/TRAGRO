@@ -1,0 +1,391 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://umbral.example/specs/schema.json",
+  "title": "Especificación de máquina para el generador paramétrico",
+  "type": "object",
+  "required": [
+    "version",
+    "seed",
+    "brand",
+    "models",
+    "frame",
+    "rowUnit",
+    "tanks",
+    "wheels",
+    "tractor"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Semilla fija: misma spec → mismos GLB"
+    },
+    "brand": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "colors"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Carpeta public/models/<id>/ y ?brand=<id>"
+        },
+        "name": {
+          "type": "string"
+        },
+        "short": {
+          "type": "string"
+        },
+        "logo": {
+          "type": "string",
+          "description": "SVG o PNG"
+        },
+        "colors": {
+          "type": "object",
+          "required": [
+            "main",
+            "accent"
+          ],
+          "properties": {
+            "main": {
+              "$ref": "#/$defs/color"
+            },
+            "accent": {
+              "$ref": "#/$defs/color"
+            },
+            "dark": {
+              "$ref": "#/$defs/color"
+            }
+          }
+        },
+        "decals": {
+          "type": "object",
+          "properties": {
+            "serialPrefix": {
+              "type": "string"
+            },
+            "warningTexts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "reflective": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "rows",
+          "spacingsCm",
+          "maxWidthM"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "object",
+            "required": [
+              "min",
+              "max"
+            ],
+            "properties": {
+              "min": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "max": {
+                "type": "integer"
+              },
+              "default": {
+                "type": "integer"
+              }
+            }
+          },
+          "spacingsCm": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "defaultSpacingCm": {
+            "type": "number"
+          },
+          "maxWidthM": {
+            "type": "number"
+          },
+          "frame": {
+            "type": "object"
+          },
+          "hitch": {
+            "type": "object"
+          },
+          "transportAxle": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "frame": {
+      "type": "object",
+      "required": [
+        "tube",
+        "fold"
+      ],
+      "properties": {
+        "tube": {
+          "type": "object",
+          "required": [
+            "sizeM",
+            "wallMm"
+          ],
+          "properties": {
+            "sizeIn": {
+              "type": "number"
+            },
+            "sizeM": {
+              "type": "number"
+            },
+            "wallMm": {
+              "type": "number"
+            },
+            "centerHeightM": {
+              "type": "number"
+            },
+            "bevelMm": {
+              "type": "number",
+              "minimum": 3,
+              "maximum": 8
+            }
+          }
+        },
+        "fold": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "vertical",
+                "forward",
+                "none"
+              ]
+            },
+            "hingeRiseM": {
+              "type": "number"
+            },
+            "angleDeg": {
+              "type": "number"
+            }
+          }
+        },
+        "hydraulics": {
+          "type": "object"
+        },
+        "liftM": {
+          "type": "number"
+        }
+      }
+    },
+    "rowUnit": {
+      "type": "object",
+      "required": [
+        "coulter",
+        "discs",
+        "gaugeWheels",
+        "closing",
+        "metering",
+        "hopper"
+      ],
+      "properties": {
+        "parallelogram": {
+          "type": "object"
+        },
+        "coulter": {
+          "type": "object",
+          "properties": {
+            "diameterM": {
+              "type": "number"
+            },
+            "types": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "turbo",
+                  "wavy"
+                ]
+              }
+            }
+          }
+        },
+        "discs": {
+          "type": "object"
+        },
+        "gaugeWheels": {
+          "type": "object"
+        },
+        "closing": {
+          "type": "object",
+          "properties": {
+            "types": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "rubber",
+                  "castiron",
+                  "spiked"
+                ]
+              }
+            }
+          }
+        },
+        "firmer": {
+          "type": "boolean"
+        },
+        "metering": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "chain",
+              "shaft",
+              "pneumatic",
+              "electric"
+            ]
+          }
+        },
+        "downforce": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "spring",
+              "pneumatic"
+            ]
+          }
+        },
+        "fertOpener": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "none",
+              "inline",
+              "side"
+            ]
+          }
+        },
+        "hopper": {
+          "type": "object",
+          "properties": {
+            "capacitiesL": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "tanks": {
+      "type": "object"
+    },
+    "wheels": {
+      "type": "object"
+    },
+    "tractor": {
+      "type": "object",
+      "properties": {
+        "hp": {
+          "type": "number",
+          "minimum": 180,
+          "maximum": 250
+        },
+        "color": {
+          "type": "string"
+        }
+      }
+    },
+    "lod": {
+      "type": "object"
+    },
+    "bake": {
+      "type": "object"
+    },
+    "cad": {
+      "type": "object",
+      "description": "Sólo para el importador CAD: unidades y ejes del archivo del cliente, y archivo de mapeo.",
+      "properties": {
+        "units": {
+          "enum": [
+            "mm",
+            "cm",
+            "m",
+            "in"
+          ]
+        },
+        "up": {
+          "enum": [
+            "X",
+            "Y",
+            "Z",
+            "-X",
+            "-Y",
+            "-Z"
+          ]
+        },
+        "forward": {
+          "enum": [
+            "X",
+            "Y",
+            "Z",
+            "-X",
+            "-Y",
+            "-Z"
+          ]
+        },
+        "mapping": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "object",
+      "required": [
+        "hex"
+      ],
+      "properties": {
+        "ral": {
+          "type": "string"
+        },
+        "hex": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

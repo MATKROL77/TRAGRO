@@ -72,6 +72,44 @@ function Ready({ onReady }: { onReady: () => void }) {
   return null;
 }
 
+const TEX_SLOTS = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap', 'alphaMap', 'bumpMap', 'clearcoatNormalMap', 'lightMap'] as const;
+
+/** Texturas de una escena (materiales, fondo y entorno). */
+export function collectTextures(root: THREE.Object3D): THREE.Texture[] {
+  const set = new Set<THREE.Texture>();
+  const sc = root as THREE.Scene;
+  if ((sc.background as THREE.Texture)?.isTexture) set.add(sc.background as THREE.Texture);
+  if (sc.environment?.isTexture) set.add(sc.environment);
+  root.traverse((o) => {
+    const mats = ([] as THREE.Material[]).concat((o as THREE.Mesh).material ?? []);
+    for (const m of mats) {
+      for (const k of TEX_SLOTS) {
+        const t = (m as unknown as Record<string, THREE.Texture | null>)[k];
+        if (t?.isTexture) set.add(t);
+      }
+      const u = (m as THREE.ShaderMaterial).uniforms;
+      if (u) for (const v of Object.values(u)) if ((v?.value as THREE.Texture)?.isTexture) set.add(v.value as THREE.Texture);
+    }
+  });
+  return [...set];
+}
+
+const hasData = (t: THREE.Texture) => {
+  const img = t.image as { width?: number; data?: unknown } | undefined;
+  return !!(img && (img.width || img.data)) || ((t as unknown as { mipmaps?: unknown[] }).mipmaps?.length ?? 0) > 0;
+};
+
+/** Espera (hasta `maxMs`) a que las texturas tengan datos y las sube con `initTexture`. */
+export async function uploadTextures(gl: THREE.WebGLRenderer, root: THREE.Object3D, maxMs = 6000) {
+  const t0 = performance.now();
+  let tex = collectTextures(root);
+  while (tex.some((t) => !hasData(t)) && performance.now() - t0 < maxMs) {
+    await new Promise((r) => setTimeout(r, 120));
+    tex = collectTextures(root);
+  }
+  for (const t of tex) if (hasData(t)) gl.initTexture(t);
+}
+
 export function SceneWarmup({ targets, extraObjects, allowed = () => true, paused = false, delay = 600, onDone }: Props) {
   const { gl, camera } = useThree();
   const [index, setIndex] = useState(-1);
@@ -115,6 +153,9 @@ export function SceneWarmup({ targets, extraObjects, allowed = () => true, pause
         added.push(o);
       }
       tempAdded.current = added;
+      // texturas (suelo, rastrojo, cielo…): esperar a que lleguen (KTX2/WebP llegan después del montaje) y
+      // subirlas a la GPU ahora, no en el primer cuadro visible de la escena
+      await uploadTextures(gl, portalScene);
       gl.setRenderTarget(rt);
       await gl.compileAsync(portalScene, cam);
       for (const o of extraObjects?.() ?? []) {

@@ -16,7 +16,7 @@ function FrameHud() {
   const el = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     const div = document.createElement('div');
-    div.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;font:12px/1.35 ui-monospace,monospace;background:rgba(0,0,0,.78);color:#9f9;padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre';
+    div.style.cssText = 'position:fixed;left:8px;bottom:150px;z-index:9999;font:12px/1.35 ui-monospace,monospace;background:rgba(0,0,0,.78);color:#9f9;padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre';
     document.body.appendChild(div);
     el.current = div;
     const deltas: { t: number; d: number }[] = [];
@@ -52,7 +52,7 @@ function FrameHud() {
 export default function DebugTools() {
   return (
     <>
-      <Perf position="top-right" deepAnalyze matrixUpdate overClock antialias={false} />
+      <Perf position="bottom-left" deepAnalyze matrixUpdate overClock antialias={false} />
       <FrameHud />
       {GLB && <ProgressiveModel name={GLB} position={[0, 0, -6]} />}
     </>
