@@ -255,9 +255,11 @@ export function buildTolva(ctx: BuildCtx): void {
   ctx.marking = { y: railY - 0.15, z: hw - 0.005, x0: x0 + 0.1, x1: x1 - 0.1 };
 
   // --- Grano: partículas instanciadas que caen de las bocas abiertas ---------------------
-  const PER = 90;
+  // Por cada boca: granos instanciados (estirados según la velocidad, como se ven al caer),
+  // una cinta de "chorro" que se lee a distancia, un montón chico y polvo leve al golpear.
+  const PER = 240;
   const total = PER * t.hoppers.length;
-  const grainGeo = new THREE.IcosahedronGeometry(0.021, 0);
+  const grainGeo = new THREE.IcosahedronGeometry(0.018, 0);
   const grains = new THREE.InstancedMesh(grainGeo, mats.grain, total);
   grains.frustumCulled = false;
   grains.castShadow = false;
@@ -271,7 +273,41 @@ export function buildTolva(ctx: BuildCtx): void {
   const hide = new THREE.Matrix4().makeScale(0, 0, 0);
   for (let i = 0; i < total; i++) grains.setMatrixAt(i, hide);
   asm.attach(grains, 'root');
-  // Montículos bajo cada boca.
+  // Chorro: cinta en cruz (se ve desde cualquier lado), del ancho de la boca abierta.
+  const streamGeo = new THREE.BufferGeometry();
+  {
+    const pos: number[] = [];
+    const uv: number[] = [];
+    const idx: number[] = [];
+    for (let q = 0; q < 2; q++) {
+      const base = pos.length / 3;
+      const ang = q * Math.PI / 2;
+      const cx = Math.cos(ang);
+      const cz = Math.sin(ang);
+      for (const [u, y] of [[0, 1], [1, 1], [0, 0], [1, 0]]) {
+        // Arriba (y = 1) más angosto que abajo: el chorro se abre al caer.
+        const w = (u - 0.5) * (y > 0.5 ? 0.7 : 1);
+        pos.push(w * cx, y, w * cz);
+        uv.push(u, y);
+      }
+      idx.push(base, base + 2, base + 1, base + 1, base + 2, base + 3);
+    }
+    streamGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    streamGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    streamGeo.setIndex(idx);
+    streamGeo.computeVertexNormals();
+  }
+  const streams = t.hoppers.map((h) => {
+    const m = new THREE.Mesh(streamGeo, mats.grainStream);
+    m.position.set(h.x, 0, 0);
+    m.scale.set(0.0001, 1, 0.0001);
+    m.visible = false;
+    m.castShadow = false;
+    m.renderOrder = 2;
+    asm.attach(m, 'root');
+    return m;
+  });
+  // Montículos bajo cada boca (en el predio, chicos y sobre la rejilla).
   const pileGeo = new THREE.ConeGeometry(0.62, 0.36, 20, 1, true);
   pileGeo.translate(0, 0.18, 0);
   const piles = t.hoppers.map((h) => {
@@ -283,9 +319,23 @@ export function buildTolva(ctx: BuildCtx): void {
     return p;
   });
   const pileSize = new Float32Array(t.hoppers.length);
+  // Polvo: puntos suaves que nacen donde pega el chorro, suben, se abren y se apagan.
+  const DUST = 26;
+  const dustPos = new Float32Array(DUST * t.hoppers.length * 3);
+  const dustAge = new Float32Array(DUST * t.hoppers.length).fill(-1);
+  const dustVel = new Float32Array(DUST * t.hoppers.length * 3);
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+  const dust = new THREE.Points(dustGeo, mats.grainDust);
+  dust.frustumCulled = false;
+  dust.visible = false;
+  dust.renderOrder = 3;
+  asm.attach(dust, 'root');
   ctx.disposers.push(() => {
     grainGeo.dispose();
     pileGeo.dispose();
+    streamGeo.dispose();
+    dustGeo.dispose();
     grains.dispose();
   });
   let seed = 7;
@@ -313,11 +363,13 @@ export function buildTolva(ctx: BuildCtx): void {
       if (emit) flowing = true;
       const spread = 0.05 + open * 0.2;
       const dt = Math.min(a.dt, 0.05);
+      const floorY = cargoFx.pileY;
+      const pileTop = (r: number) => floorY + pileSize[i] * cargoFx.pileMax * 0.3 * Math.max(0, 1 - r / (0.6 * (0.35 + pileSize[i] * cargoFx.pileMax * 0.65)));
       for (let k = 0; k < PER; k++) {
         const j = i * PER + k;
         if (gy[j] < 0) {
           // Nace una fracción por cuadro: chorro continuo, no una tanda.
-          if (!emit || rnd() > 0.12 + open * 0.2) continue;
+          if (!emit || rnd() > 0.16 + open * 0.3) continue;
           gy[j] = t.mouthY - 0.02 - rnd() * 0.05;
           gv[j] = 0.4 + rnd() * 0.5;
           gx[j] = h.x + (rnd() - 0.5) * 2 * spread;
@@ -325,24 +377,67 @@ export function buildTolva(ctx: BuildCtx): void {
         }
         gv[j] += 9.8 * dt;
         gy[j] -= gv[j] * dt;
-        const floor = pileSize[i] * 0.3 * Math.max(0, 1 - Math.hypot(gx[j] - h.x, gz[j]) / 0.6);
-        if (gy[j] <= floor + 0.01) {
+        if (gy[j] <= pileTop(Math.hypot(gx[j] - h.x, gz[j])) + 0.01) {
           gy[j] = -1;
           grains.setMatrixAt(j, hide);
           continue;
         }
         alive++;
-        m4.makeTranslation(gx[j], gy[j], gz[j]);
+        // Estirado en la dirección de caída (como se ve un grano rápido).
+        m4.makeScale(1, 1 + Math.min(2.6, gv[j] * 0.55), 1);
+        m4.setPosition(gx[j], gy[j], gz[j]);
         grains.setMatrixAt(j, m4);
       }
+      // Cinta del chorro: de la boca al montón, con vetas que bajan.
+      const st = streams[i];
+      const top = t.mouthY - 0.03;
+      const bottom = pileTop(0);
+      st.visible = emit;
+      if (emit) {
+        st.position.set(h.x, bottom, 0);
+        st.scale.set(0.1 + open * 0.34, Math.max(0.01, top - bottom), 0.1 + open * 0.34);
+      }
       // El montículo crece mientras descarga y desaparece al cerrar.
-      // En el predio el grano se va por la rejilla: no se forma montículo.
       pileSize[i] = emit && cargoFx.grainPiles ? Math.min(1, pileSize[i] + dt * 0.16) : a.accion <= 0.001 || !cargoFx.grainPiles ? Math.max(0, pileSize[i] - dt * 0.9) : pileSize[i];
       if (pileSize[i] > 0.001 && !emit && a.accion <= 0.001) flowing = true;
-      const sc = Math.max(0.0001, pileSize[i]);
+      const sc = Math.max(0.0001, pileSize[i] * cargoFx.pileMax);
+      piles[i].position.y = floorY;
       piles[i].scale.set(0.35 + sc * 0.65, sc, 0.35 + sc * 0.65);
       piles[i].visible = pileSize[i] > 0.002;
+      // Polvo (alta y media): nace donde pega el chorro, sube y se abre.
+      for (let k = 0; k < DUST; k++) {
+        const j = i * DUST + k;
+        if (dustAge[j] < 0) {
+          if (!emit || !cargoFx.dust || rnd() > 0.06) {
+            dustPos[j * 3 + 1] = -1000;
+            continue;
+          }
+          dustAge[j] = 0;
+          const ang = rnd() * Math.PI * 2;
+          const r = 0.1 + rnd() * 0.25;
+          dustPos[j * 3] = h.x + Math.cos(ang) * r;
+          dustPos[j * 3 + 1] = bottom + 0.05;
+          dustPos[j * 3 + 2] = Math.sin(ang) * r;
+          dustVel[j * 3] = Math.cos(ang) * (0.25 + rnd() * 0.3);
+          dustVel[j * 3 + 1] = 0.18 + rnd() * 0.3;
+          dustVel[j * 3 + 2] = Math.sin(ang) * (0.25 + rnd() * 0.3);
+        }
+        dustAge[j] += dt;
+        if (dustAge[j] > 1.6) {
+          dustAge[j] = -1;
+          dustPos[j * 3 + 1] = -1000;
+          continue;
+        }
+        alive++;
+        for (let c = 0; c < 3; c++) dustPos[j * 3 + c] += dustVel[j * 3 + c] * dt;
+        dustVel[j * 3 + 1] *= 1 - dt * 0.8;
+      }
     });
+    // Vetas del chorro corriendo hacia abajo.
+    const amap = (mats.grainStream as THREE.MeshStandardMaterial).alphaMap;
+    if (amap && flowing) amap.offset.y = (amap.offset.y + Math.min(a.dt, 0.05) * 2.4) % 1;
+    dust.visible = cargoFx.dust && dustAge.some((v) => v >= 0);
+    (dustGeo.attributes.position as THREE.BufferAttribute).needsUpdate = true;
     grains.instanceMatrix.needsUpdate = true;
   });
 }

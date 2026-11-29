@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ComponentType } from 'react';
 import type * as THREE from 'three';
 import { useThree } from '@react-three/fiber';
 import { useStore, type EnvId } from '@/state/store';
-import { setCargoScene } from './cargoFx';
+import { setCargoDust, setCargoScene } from './cargoFx';
 import { Studio } from './Studio';
 import { viewer } from './viewerApi';
 import { isSceneReady, onSceneReady } from './sceneReady';
@@ -36,6 +36,12 @@ export function Scene() {
   const [shown, setShown] = useState<EnvId>('estudio');
   const comps = useRef<Partial<Record<Outdoor, SceneComp>>>({});
   const [, force] = useState(0);
+  // Polvo de la descarga solo en calidad alta y media.
+  const calidad = useStore((s) => s.ui.calidad);
+  useEffect(() => {
+    setCargoDust(calidad !== 'baja');
+    invalidate();
+  }, [calidad, invalidate]);
 
   useEffect(() => {
     let cancelled = false;

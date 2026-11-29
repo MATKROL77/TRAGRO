@@ -113,7 +113,52 @@ export function poseFor(id: string, model: TrailerModel, f: Framing): Pose {
     return { position: p, target };
   };
 
+  // Cámaras de "Ver en acción" en el predio: encuadran lo que se mueve (y lo que cae).
+  const fitBox = (dir: THREE.Vector3, bmin: THREE.Vector3, bmax: THREE.Vector3, target: THREE.Vector3): Pose => {
+    const d = fitDistance(dir, target, bmin, bmax, tanH, tanV);
+    const lift = d * Math.tan(THREE.MathUtils.degToRad(f.fov / 2)) * ((f.shift ?? 0) - inset);
+    const t = target.clone();
+    t.y += lift;
+    const p = target.clone().addScaledVector(dir.clone().normalize(), d);
+    p.y += lift;
+    return { position: p, target: t };
+  };
+
   switch (id) {
+    case 'accion-tolva': {
+      // 3/4 bajo desde el costado: bocas, compuertas con su cremallera, chorro y rejilla.
+      const xs = model.grain.length ? model.grain.map((g) => g.x) : [0];
+      const x0 = Math.min(...xs) - 1.6;
+      const x1 = Math.max(...xs) + 1.6;
+      const bmin = new THREE.Vector3(x0, 0, -L.W / 2 - 0.4);
+      const bmax = new THREE.Vector3(x1, Math.min(L.totalHeight, 2.3), L.W / 2 + 0.4);
+      return fitBox(new THREE.Vector3(-0.5, 0.13, 1), bmin, bmax, new THREE.Vector3((x0 + x1) / 2, 0.75, 0));
+    }
+    case 'accion-batea': {
+      // Desde atrás y al costado, con la caja levantada y la pila que se forma detrás.
+      const lift = (L.frontX - L.rearX) * Math.sin((45 * Math.PI) / 180) + L.floorY;
+      const bmin = new THREE.Vector3(L.rearX - 4.2, 0, -L.W / 2 - 1.2);
+      const bmax = new THREE.Vector3(L.frontX + L.frontExtra, lift, L.W / 2 + 1.2);
+      return fitBox(new THREE.Vector3(-0.85, 0.32, 0.62), bmin, bmax, new THREE.Vector3((bmin.x + bmax.x) / 2 - 1.5, lift * 0.36, 0));
+    }
+    case 'accion-plataforma': {
+      // 3/4 alto del costado: se ven las barandas volcando por módulos.
+      const bmin = new THREE.Vector3(L.rearX - 0.2, 0, -L.W / 2 - 0.9);
+      const bmax = new THREE.Vector3(L.frontX + L.frontExtra, L.floorY + 1.2, L.W / 2 + 0.9);
+      return fitBox(new THREE.Vector3(0.3, 0.3, 1), bmin, bmax, new THREE.Vector3((bmin.x + bmax.x) / 2, L.floorY * 0.75, 0));
+    }
+    case 'accion-furgon': {
+      // Desde atrás: las puertas abren 270° hasta los laterales.
+      const bmin = new THREE.Vector3(L.rearX - 1.6, 0, -L.W / 2 - 1.4);
+      const bmax = new THREE.Vector3(L.rearX + 7, L.totalHeight, L.W / 2 + 1.4);
+      return fitBox(new THREE.Vector3(-1, 0.2, 0.55), bmin, bmax, new THREE.Vector3(L.rearX + 1.5, L.totalHeight * 0.48, 0));
+    }
+    case 'accion-sider': {
+      // De costado, apenas desde atrás: la lona se recoge y los parantes se corren.
+      const bmin = new THREE.Vector3(L.rearX - 0.2, 0, -L.W / 2);
+      const bmax = new THREE.Vector3(L.frontX + L.frontExtra, L.totalHeight, L.W / 2 + 0.6);
+      return fitBox(new THREE.Vector3(-0.22, 0.14, 1), bmin, bmax, new THREE.Vector3((bmin.x + bmax.x) / 2, L.totalHeight * 0.46, 0));
+    }
     case 'lateral':
       return fit(new THREE.Vector3(0.0, 0.07, 1));
     case 'trasero':

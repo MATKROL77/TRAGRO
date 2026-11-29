@@ -123,7 +123,11 @@ async function run() {
   await page.evaluate(() => window.__store.getState().setPreset('tresCuartos'));
   await sleep(1500);
   const spots = page.locator('[data-hotspot]');
-  report.ok('hotspots sobre el modelo', (await spots.count()) >= 3, `${await spots.count()} puntos`);
+  report.ok('sin puntos de interés por defecto', (await spots.count()) === 0, `${await spots.count()} puntos`);
+  // Modo explorar (··· → Puntos de interés): ahí sí aparecen.
+  await page.evaluate(() => window.__store.getState().setUi({ hotspots: true }));
+  await sleep(800);
+  report.ok('hotspots sobre el modelo (modo explorar)', (await spots.count()) >= 3, `${await spots.count()} puntos`);
   await page.evaluate(() => document.querySelector('[data-hotspot="suspension"]').click());
   await sleep(700);
   report.ok('hotspot abre su tarjeta', await page.locator('.hotcard').isVisible(), ((await page.locator('.hotcard h4').textContent().catch(() => '')) || '').trim());

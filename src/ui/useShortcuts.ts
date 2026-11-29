@@ -3,6 +3,7 @@ import { steps } from '@/core/catalog';
 import { translate } from '@/i18n';
 import { useStore } from '@/state/store';
 import { toggleViewerFullscreen } from './ViewerToolbar';
+import { toggleMainAction } from './mainAction';
 import { PRESETS } from '@/three/camera';
 
 /** Atajos de teclado del modo vendedor (no actúan mientras se escribe en un campo). */
@@ -18,7 +19,7 @@ export function useShortcuts(enabled: boolean): void {
       const k = e.key.toLowerCase();
       const num = Number(e.key);
       if (num >= 1 && num <= PRESETS.length) st.setPreset(PRESETS[num - 1]);
-      else if (k === 'a' || (e.key === ' ' && el?.tagName !== 'BUTTON')) st.toggleAnim('accion');
+      else if (k === 'a' || (e.key === ' ' && el?.tagName !== 'BUTTON')) toggleMainAction();
       else if (k === 'l') st.toggleAnim('lona');
       else if (k === 'e') st.setUi(st.ui.env === 'estudio' ? { env: 'exterior', tractor: false } : st.ui.env === 'exterior' ? { env: 'ruta', tractor: true } : { env: 'estudio', tractor: false });
       else if (k === 't') st.setUi({ tractor: !st.ui.tractor });

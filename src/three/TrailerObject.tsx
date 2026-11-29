@@ -102,7 +102,11 @@ export function TrailerObject() {
   // Color del grano / material según "Producto a cargar" (Datos técnicos).
   const carga = config.sel.carga;
   useEffect(() => {
-    (lib.mats.grain as THREE.MeshStandardMaterial).color.set(CARGO_COLOR[String(carga)] ?? CARGO_COLOR.soja);
+    const c = CARGO_COLOR[String(carga)] ?? CARGO_COLOR.soja;
+    (lib.mats.grain as THREE.MeshStandardMaterial).color.set(c);
+    (lib.mats.grainStream as THREE.MeshStandardMaterial).color.set(c);
+    // El polvo es el mismo color, más claro y apagado.
+    (lib.mats.grainDust as THREE.PointsMaterial).color.set(c).lerp(new THREE.Color('#e8dcc4'), 0.55);
     invalidate();
   }, [carga, lib, invalidate]);
 

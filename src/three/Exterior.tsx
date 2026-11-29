@@ -1,9 +1,9 @@
 /**
  * Escena "Exterior": predio de acopio / playa de carga a media tarde.
  *
- * - Piso de hormigón con juntas, manchas y rugosidad variable, sin patrón repetido visible
- *   (dos escalas de textura mezcladas + ruido de gran escala); más allá del predio, ripio y
- *   campo que se funden con la bruma.
+ * - Piso de hormigón sin patrón repetido (dos escalas mezcladas por zonas, variación por losa
+ *   y por zonas, juntas a distancias irregulares, manchas y desgaste en las zonas de paso);
+ *   más allá del predio, ripio y campo que se funden con la bruma.
  * - Rejilla de descarga en el piso, ubicada bajo las bocas de la tolva (se reacomoda sola
  *   cuando cambia el modelo, sin generar geometría).
  * - Silos de chapa ondulada con techo cónico, escalera y pasarela, y un galpón: 3D simple
@@ -32,7 +32,12 @@ interface GrateUniforms {
   uGrate: { value: THREE.Vector4 };
 }
 
-/** Hormigón con juntas cada 5 m, manchas y rugosidad variable; afuera, ripio y campo. */
+/**
+ * Hormigón sin patrón repetido: el árido se muestrea a dos escalas no conmensurables (una
+ * girada) mezcladas con un peso que cambia por zonas; variación de color y rugosidad por losa y por zonas, manchas, juntas de dilatación
+ * a distancias irregulares y desgaste (más oscuro y pulido) en las zonas de paso de camiones.
+ * Afuera del predio, ripio y campo.
+ */
 function makeYardGround(a: Assets, macro: THREE.Texture, haze: HazeUniforms, grate: GrateUniforms): THREE.MeshStandardMaterial {
   const mat = new THREE.MeshStandardMaterial({ map: a.asphaltC, normalMap: a.asphaltN, roughnessMap: a.asphaltR, roughness: 1, metalness: 0 });
   const uniforms = { ...haze, ...grate, uFieldC: { value: a.fieldC }, uGravelC: { value: a.gravelC }, uGravelN: { value: a.gravelN }, uMacro: { value: macro }, uYard: { value: new THREE.Vector4(YARD.x0, YARD.x1, YARD.z0, YARD.z1) } };
@@ -49,7 +54,27 @@ function makeYardGround(a: Assets, macro: THREE.Texture, haze: HazeUniforms, gra
         uniform vec3 uHaze; uniform float uHazeDist;
         uniform sampler2D uFieldC; uniform sampler2D uGravelC; uniform sampler2D uGravelN; uniform sampler2D uMacro;
         uniform vec4 uYard; uniform vec4 uGrate;
-        float yIn; float yJoint; float yStain; float yPit; vec2 yUv;`,
+        float yIn; float yJoint; float yStain; float yPit; float yWear; float ySlab;
+        vec2 yUvA;
+        float yHash(float n) { return fract(sin(n * 127.1) * 43758.5453); }
+        float yHash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        // Distancia a la junta más cercana sobre un eje, con juntas cada ~sp m corridas al azar.
+        float yJointDist(float x, float sp, float seed, out float cell) {
+          float k = floor(x / sp);
+          float best = 1e5;
+          cell = k;
+          for (int i = -1; i <= 1; i++) {
+            float kk = k + float(i);
+            float jx = kk * sp + (yHash(kk + seed) - 0.5) * sp * 0.36;
+            float d = abs(x - jx);
+            if (d < best) best = d;
+          }
+          // Losa: entre qué juntas cae x.
+          float j0 = k * sp + (yHash(k + seed) - 0.5) * sp * 0.36;
+          cell = x < j0 ? k - 1.0 : k;
+          return best;
+        }
+`,
       )
       .replace(
         '#include <map_fragment>',
@@ -61,18 +86,38 @@ function makeYardGround(a: Assets, macro: THREE.Texture, haze: HazeUniforms, gra
           // Borde irregular del predio.
           vec2 dIn = min(xz - uYard.xz, uYard.yw - xz) + (n1 - 0.5) * 2.0;
           yIn = smoothstep(-0.2, 0.6, min(dIn.x, dIn.y));
-          // Hormigón: árido fino (dos escalas del asfalto, aclarado y desaturado) + variación grande.
-          yUv = xz / 2.6;
-          vec3 ag = mix(texture2D(map, yUv).rgb, texture2D(map, xz.yx / 6.6 + 0.4).rgb, 0.45);
+          // Dos escalas no conmensurables (la segunda girada) mezcladas con un peso que varía
+          // por zonas: la repetición de la textura no llega a verse.
+          yUvA = xz / 2.6;
+          vec2 uv2 = mat2(0.8, -0.6, 0.6, 0.8) * xz / 6.7 + 0.4;
+          float wMix = mix(0.25, 0.7, texture2D(uMacro, xz / 23.0 + 0.17).r);
+          vec3 ag = mix(texture2D(map, yUvA).rgb, texture2D(map, uv2).rgb, wMix);
           float l = dot(ag, vec3(0.3, 0.59, 0.11));
-          vec3 conc = vec3(0.47, 0.46, 0.43) * mix(0.82, 1.08, l * 1.6) * mix(0.88, 1.06, n1) * mix(0.95, 1.03, n2);
-          // Juntas de dilatación cada 5 m (aserradas, oscuras y finas).
-          vec2 g = abs(fract(xz / 5.0 + 0.5) - 0.5) * 5.0;
+          // Juntas aserradas a distancias irregulares (~4,6 m a lo largo, ~5,4 m a lo ancho).
+          float cx; float cz;
+          float jx = yJointDist(xz.x, 4.6, 3.1, cx);
+          float jz = yJointDist(xz.y, 5.4, 9.7, cz);
           float aa = fwidth(xz.x) + fwidth(xz.y) + 0.002;
-          yJoint = 1.0 - smoothstep(0.008, 0.008 + aa, min(g.x, g.y));
+          yJoint = 1.0 - smoothstep(0.008, 0.008 + aa, min(jx, jz));
+          // Cada losa se coló en otro momento: tono y rugosidad apenas distintos.
+          ySlab = yHash2(vec2(cx, cz));
+          vec3 conc = vec3(0.47, 0.46, 0.43) * mix(0.82, 1.08, l * 1.6) * mix(0.88, 1.06, n1) * mix(0.95, 1.03, n2);
+          conc *= mix(0.94, 1.05, ySlab) * vec3(1.0, mix(0.99, 1.01, ySlab), mix(0.97, 1.02, yHash2(vec2(cz, cx))));
           conc *= 1.0 - 0.55 * yJoint;
+          // Bordes de junta algo descascarados.
+          conc *= 1.0 - 0.18 * (1.0 - smoothstep(0.0, 0.06, min(jx, jz))) * step(0.6, n3);
+          // Desgaste en las zonas de paso: la franja donde estacionan y circulan los camiones,
+          // con huellas de rodado más marcadas; más oscuro y pulido.
+          float lane = 1.0 - smoothstep(2.2, 4.6, abs(xz.y + (n1 - 0.5) * 1.2));
+          float tracks = 0.0;
+          for (int i = 0; i < 2; i++) {
+            float zc = i == 0 ? 0.92 : 1.86;
+            tracks += 1.0 - smoothstep(0.12, 0.34, abs(abs(xz.y) - zc + (n2 - 0.5) * 0.3));
+          }
+          yWear = clamp(lane * (0.35 + 0.65 * n2) + tracks * lane * 0.5, 0.0, 1.0) * smoothstep(0.25, 0.75, n1 + 0.25);
+          conc *= 1.0 - yWear * 0.16;
           // Manchas de aceite y de humedad (sin patrón repetido: ruido de gran escala).
-          yStain = smoothstep(0.62, 0.78, n1 * 0.6 + n2 * 0.4) * 0.45 + smoothstep(0.7, 0.85, n3) * 0.12;
+          yStain = smoothstep(0.62, 0.78, n1 * 0.6 + n2 * 0.4) * 0.45 + smoothstep(0.7, 0.85, n3) * 0.12 + yWear * smoothstep(0.66, 0.8, n3) * 0.35;
           conc *= 1.0 - yStain * 0.5;
           // Afuera del predio: ripio y pasto seco, fundidos con la bruma.
           vec3 grav = texture2D(uGravelC, xz / 2.4).rgb * 0.72;
@@ -83,6 +128,9 @@ function makeYardGround(a: Assets, macro: THREE.Texture, haze: HazeUniforms, gra
           // Boca de la rejilla: fosa oscura bajo las barras.
           vec2 pd = min(xz - uGrate.xz, uGrate.yw - xz);
           yPit = step(0.0, min(pd.x, pd.y));
+          // Marco de la rejilla manchado de grano y polvo alrededor.
+          float around = (1.0 - smoothstep(0.0, 1.1, -min(pd.x, pd.y))) * (1.0 - yPit);
+          col = mix(col, col * vec3(1.04, 0.98, 0.88), around * 0.35);
           col = mix(col, vec3(0.025, 0.024, 0.022), yPit);
           diffuseColor.rgb *= col;
         }`,
@@ -91,16 +139,17 @@ function makeYardGround(a: Assets, macro: THREE.Texture, haze: HazeUniforms, gra
         '#include <roughnessmap_fragment>',
         `float roughnessFactor = roughness;
         {
-          float rC = 0.78 + (texture2D(roughnessMap, yUv).g - 0.5) * 0.25 - yStain * 0.35;
+          float rT = texture2D(roughnessMap, yUvA).g;
+          float rC = 0.78 + (rT - 0.5) * 0.25 - yStain * 0.35 - yWear * 0.2 + (ySlab - 0.5) * 0.08;
           roughnessFactor = clamp(mix(0.95, rC, yIn), 0.2, 1.0);
         }`,
       )
       .replace(
         '#include <normal_fragment_maps>',
         `{
-          vec3 nA = texture2D(normalMap, yUv).xyz * 2.0 - 1.0;
+          vec3 nA = texture2D(normalMap, yUvA).xyz * 2.0 - 1.0;
           vec3 nG = texture2D(uGravelN, vGPos.xz / 2.4).xyz * 2.0 - 1.0;
-          vec3 nm = mix(nG * vec3(1.1, 1.1, 1.0), nA * vec3(0.35, 0.35, 1.0), yIn);
+          vec3 nm = mix(nG * vec3(1.1, 1.1, 1.0), nA * vec3(0.35 * (1.0 - yWear * 0.6), 0.35 * (1.0 - yWear * 0.6), 1.0), yIn);
           nm.xy *= 1.0 - smoothstep(20.0, 90.0, length(vViewPosition));
           vec3 wn = normalize(vec3(nm.x, max(nm.z, 0.2), nm.y));
           normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);
@@ -108,7 +157,7 @@ function makeYardGround(a: Assets, macro: THREE.Texture, haze: HazeUniforms, gra
       )
       .replace('#include <fog_fragment>', HAZE_GLSL);
   };
-  mat.customProgramCacheKey = () => 'ground-predio-v1';
+  mat.customProgramCacheKey = () => 'ground-predio-v3';
   return mat;
 }
 

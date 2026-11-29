@@ -5,6 +5,7 @@ import { PRESETS } from '@/three/camera';
 import { downloadCapture } from '@/three/capture';
 import { Icon } from './Icon';
 import { requestVehicle } from '@/three/vehicleBus';
+import { toggleMainAction } from './mainAction';
 
 const RUTA_CAMS = ['seguimiento', 'lateral', 'dron'] as const;
 const RUTA_CAM_LABEL: Record<string, string> = { seguimiento: 'visor.cam.seguimiento', lateral: 'visor.cam.lateralRuta', dron: 'visor.cam.dron' };
@@ -164,7 +165,7 @@ export function ViewerToolbar() {
         aria-disabled={busy}
         disabled={busy}
         title={actionLabel}
-        onClick={() => (ruta ? requestVehicle('accion') : toggleAnim('accion'))}
+        onClick={() => (ruta ? requestVehicle('accion') : toggleMainAction())}
         data-testid="tb-accion"
         data-estado={ruta ? vState : undefined}
       >

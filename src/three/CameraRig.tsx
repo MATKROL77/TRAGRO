@@ -179,6 +179,22 @@ export function CameraRig() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lastChange]);
 
+  // "Ver en acción" en el predio: la cámara va a donde se ve la acción (tolva: 3/4 bajo con la rejilla).
+  const accionOn = useStore((s) => (s.anim.accion ?? 0) > 0.5);
+  const prevAccion = useRef(accionOn);
+  useEffect(() => {
+    const was = prevAccion.current;
+    prevAccion.current = accionOn;
+    if (!accionOn || was) return;
+    const st = useStore.getState();
+    const model = currentModel.value;
+    if (!model || st.ui.env !== 'exterior' || !st.ui.autoFoco || st.activeHotspot) return;
+    const id = st.config.tipo === 'furgon' && st.config.sel.variante === 'sider' ? 'accion-sider' : `accion-${st.config.tipo}`;
+    home.current = null;
+    goTo(poseFor(id, model, framing()), 1.1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [accionOn]);
+
   // Hotspot activo: acercamiento que se mantiene hasta cerrarlo.
   const hotspot = useStore((s) => s.activeHotspot);
   useEffect(() => {

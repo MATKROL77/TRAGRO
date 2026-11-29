@@ -47,6 +47,8 @@ export type MatKey =
   | 'whitePlastic'
   | 'roof'
   | 'grain'
+  | 'grainStream'
+  | 'grainDust'
   | 'plate'
   | 'speed'
   | 'tireDual'
@@ -81,6 +83,55 @@ export interface MaterialLibrary {
   setVehicleLights: (l: { position: number; brake: number; left: number; right: number; head: number }) => void;
   setEnvIntensity: (v: number) => void;
   dispose: () => void;
+}
+
+/** Vetas verticales para el chorro de grano (alfa): granos sueltos en los bordes, núcleo denso. */
+function streamAlpha(): THREE.Texture {
+  const w = 64;
+  const h = 256;
+  const data = new Uint8Array(w * h * 4);
+  let seed = 11;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const cols = Array.from({ length: w }, () => rnd());
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const u = (x + 0.5) / w;
+      // Perfil: denso al centro, deshilachado a los lados.
+      const core = Math.pow(Math.max(0, 1 - Math.abs(u - 0.5) * 2), 0.7);
+      const streak = 0.55 + 0.45 * Math.sin((y / h) * Math.PI * 2 * (3 + Math.floor(cols[x] * 5)) + cols[x] * 40);
+      const speck = rnd() < 0.18 * (1 - core) ? 1 : 0;
+      const a = Math.min(1, core * streak * 1.25 + speck * 0.8);
+      const i = (y * w + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = Math.round(a * 255);
+      data[i + 3] = 255;
+    }
+  const t = new THREE.DataTexture(data, w, h);
+  t.wrapS = THREE.ClampToEdgeWrapping;
+  t.wrapT = THREE.RepeatWrapping;
+  t.magFilter = THREE.LinearFilter;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.generateMipmaps = true;
+  t.needsUpdate = true;
+  return t;
+}
+
+/** Punto suave (polvo). */
+function softDot(): THREE.Texture {
+  const n = 64;
+  const data = new Uint8Array(n * n * 4);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const r = Math.hypot(x + 0.5 - n / 2, y + 0.5 - n / 2) / (n / 2);
+      const a = Math.max(0, 1 - r);
+      const i = (y * n + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 255;
+      data[i + 3] = Math.round(a * a * 255);
+    }
+  const t = new THREE.DataTexture(data, n, n);
+  t.magFilter = THREE.LinearFilter;
+  t.minFilter = THREE.LinearFilter;
+  t.needsUpdate = true;
+  return t;
 }
 
 function std(p: THREE.MeshStandardMaterialParameters): THREE.MeshStandardMaterial {
@@ -233,6 +284,10 @@ export function createMaterials(): MaterialLibrary {
     whitePlastic: std({ color: '#e8e8e3', roughness: 0.55, metalness: 0 }),
     roof: std({ color: '#eeeeea', roughness: 0.6, metalness: 0, roughnessMap: wear }),
     grain: std({ color: '#c9a55a', roughness: 0.9, metalness: 0 }),
+    // Chorro de grano: cinta semitransparente con vetas que corren hacia abajo (se lee a distancia).
+    grainStream: std({ color: '#c9a55a', roughness: 0.92, metalness: 0, alphaMap: streamAlpha(), transparent: true, depthWrite: false, side: THREE.DoubleSide }),
+    // Polvo leve donde el grano golpea la rejilla (solo calidad alta y media).
+    grainDust: new THREE.PointsMaterial({ color: '#d9c7a0', size: 0.55, sizeAttenuation: true, map: softDot(), transparent: true, depthWrite: false, opacity: 0.32 }),
     plate: std({ color: '#ffffff', map: licensePlate(), roughness: 0.5, metalness: 0.1 }),
     speed: std({ color: '#ffffff', map: speedSign(), roughness: 0.5, metalness: 0.1, transparent: true, alphaTest: 0.5 }),
     tireDual: tire('295/80 R22.5'),
