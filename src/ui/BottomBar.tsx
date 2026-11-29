@@ -51,7 +51,7 @@ export function PriceHeader() {
           <span className="tr-chip-text">{roadShort(t(`price.road.${chk.level}`), chk.level)}</span>
         </button>
         <button type="button" className="pcard-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-          <span className="pcard-title">{t('price.label')}</span>
+          <span className="sr-only">{t('price.label')}</span>
           <span ref={amountRef} className="ph-amount bb-amount" aria-live="polite" aria-atomic="true" title={legend} />
           <span className={`chev${open ? ' up' : ''}`} aria-hidden><IconChevron size={14} /></span>
         </button>

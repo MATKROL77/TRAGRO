@@ -809,3 +809,5 @@ body.labels-off .hotspot, body.labels-off .dim-label, body.labels-off .part-labe
 @media (max-width: 900px) {
   .sim { top: 60px; left: 10px; right: 10px; width: auto; }
 }
+/* tarjeta de precio como cotizador: sin la etiqueta "Precio orientativo", el monto a la derecha */
+.pcard-toggle { margin-left: auto; }
