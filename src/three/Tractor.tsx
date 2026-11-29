@@ -7,6 +7,7 @@ import { materialLibrary } from './materialsLib';
 import { requestBuffers } from './modelBuilder';
 import { buildTractor, setCabGlassQuality, tractorKey, type TractorModel, type TractorOptions } from './parts/tractor';
 import { applyAO, onAO, requestAO } from './aoBaker';
+import { geoMode } from './kit/geo';
 import { currentModel } from './TrailerObject';
 import { viewer } from './viewerApi';
 
@@ -44,6 +45,8 @@ export function Tractor() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [layout?.kingpinX, layout?.kingpinY, layout?.frontX, layout?.deckY, id]);
+  const lowDetail = useStore((s) => s.ui.calidad === 'baja');
+  geoMode.lowDetail = lowDetail;
   const key = opts ? tractorKey(opts) : '';
 
   const [model, setModel] = useState<TractorModel | null>(null);

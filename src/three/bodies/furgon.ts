@@ -4,7 +4,7 @@
  */
 import type { BuildCtx } from '../build';
 import { stage } from '../build';
-import { box, boxUV, cyl, rbox } from '../kit/geo';
+import { box, boxUV, corrugatedSheet, cyl, rbox } from '../kit/geo';
 import { PleatCurtain } from '../parts/tarp';
 import type { MatKey } from '../materials';
 
@@ -54,7 +54,9 @@ export function buildFurgon(ctx: BuildCtx): void {
   // --- Laterales ---------------------------------------------------------------------
   if (!sider) {
     for (const s of [1, -1]) {
-      asm.add('bodyPaint', box(L.L - 0.16, H - 0.1, 0.03, 0, fy + H / 2 - 0.02, s * (hw - 0.02)));
+      // Chapa trapezoidal real por fuera (perfil de 76 mm) y forro liso por dentro.
+      asm.add('bodyPaint', corrugatedSheet(L.L - 0.16, fy + 0.03, fy + H - 0.07, hw - 0.004, s as 1 | -1));
+      asm.add('bodyPaint', box(L.L - 0.16, H - 0.1, 0.01, 0, fy + H / 2 - 0.02, s * (hw - 0.026)));
       for (let x = x0 + 1.25; x < x1 - 0.6; x += 1.22) asm.add('bodyPaint', rbox(0.016, H - 0.16, 0.006, x, fy + H / 2 - 0.02, s * (hw - 0.004), 0.002));
     }
   } else {

@@ -11,6 +11,7 @@ import { materialLibrary } from './materialsLib';
 import { CARGO_COLOR } from './cargoFx';
 import { currentTractor } from './Tractor';
 import { buildTrailer, geometryKey, type ModelBuffers, type TrailerModel } from './model';
+import { geoMode } from './kit/geo';
 import { requestBuffers, warmUpBuilder } from './modelBuilder';
 import { applyAO, onAO, requestAO } from './aoBaker';
 import { refineControl, refineState } from '@/render-kit/refine/ProgressiveRefine';
@@ -45,6 +46,9 @@ export function TrailerObject() {
   const gl = useThree((s) => s.gl);
   const lib = useMemo(() => materialLibrary(), []);
   const config = useStore((s) => s.config);
+  // Calidad baja: geometría con menos detalle (entra en la clave; el worker la arma igual).
+  const lowDetail = useStore((s) => s.ui.calidad === 'baja');
+  geoMode.lowDetail = lowDetail;
   const key = geometryKey(config);
   const cfgRef = useRef(config);
   cfgRef.current = config;
@@ -260,7 +264,7 @@ export function TrailerObject() {
     const shadowKey = `${ruta && useStore.getState().ui.calidad === 'baja' ? 1 : 0}|${model.key}|${tr?.root.uuid ?? ''}`;
     if (shadowKey !== shadowSeen.current) {
       shadowSeen.current = shadowKey;
-      const min = shadowKey.startsWith('1') ? 1.1 : 0;
+      const min = shadowKey.startsWith('1') ? 2.2 : 0;
       applyShadowBudget(model.root, min);
       if (tr) applyShadowBudget(tr.root, min);
     }

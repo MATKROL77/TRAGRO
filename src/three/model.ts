@@ -51,7 +51,7 @@ export function geometryKey(cfg: Config): string {
   const s = cfg.sel;
   // Las llantas (acero / aluminio) solo cambian el material: no forman parte de la clave.
   const keys = ['largo', 'alto', 'ejes', 'suspension', 'ruedas', 'ejeElevable', 'bocas', 'accionamientoLona', 'porton', 'cobertor', 'piso', 'modulosBaranda', 'amarre', 'variante', 'parantes', 'tablillas', 'techo', 'tensado', 'pisoFurgon', 'puertas', 'cajon', 'portaauxilio', 'tanqueAgua', 'matafuego', 'pasarela', 'lucesLed', 'faldones'];
-  return cfg.tipo + '|' + keys.map((k) => s[k] ?? '').join('|');
+  return cfg.tipo + '|' + keys.map((k) => s[k] ?? '').join('|') + (geoMode.lowDetail ? '|b' : '|a');
 }
 
 const SUSP_TRAVEL = 0.055;

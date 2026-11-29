@@ -17,11 +17,11 @@ movimiento está en [`vehicle/`](./vehicle/README.md).
 | `debug/` | Panel de rendimiento con `?debug=1` (r3f-perf, cargado con `import()` dinámico) y muestras por cuadro para el benchmark (`frameStats.ts`). |
 | `scheduling/` | Trabajo en momentos ociosos (`whenIdle`, `idleQueue`) y respeto de "ahorro de datos". |
 | `precompile/` | Compilación anticipada de shaders (`compileMaterials`, `compileObject`), cuadros de calentamiento (`warmScene`) y subida anticipada de texturas (`uploadTextures`). |
-| `quality/` | Niveles de calidad (`tiers.ts`), nivel inicial según la GPU (`detectTier.ts`, detect-gpu con tablas servidas desde el propio sitio) y calidad adaptativa (`AdaptiveQuality.tsx`). |
+| `quality/` | Niveles de calidad (`tiers.ts`, DPR mínimo 1), nivel inicial según la GPU (`detectTier.ts`, detect-gpu con tablas servidas desde el propio sitio), calidad adaptativa (`AdaptiveQuality.tsx`: no baja con la pestaña oculta o sin foco ni en los 2 s siguientes a un cambio de escena) y presupuesto de sombras por tamaño de pieza (`shadowBudget.ts`). |
 | `transition/` | Fundido cruzado dentro de la GPU (`FrameCrossfade.tsx`): copia el cuadro con `copyFramebufferToTexture`, sin leer píxeles a la CPU. |
-| `materials/` | `patchMaterial` (encadenar `onBeforeCompile` con clave de programa estable) y `addDirt` (suciedad por altura en espacio de mundo). |
+| `materials/` | `patchMaterial` (encadenar `onBeforeCompile` con clave de programa estable), `addDirt` (suciedad por altura en espacio de mundo) y `addEdgeWear` (desgaste de pintura en los cantos, detectado en pantalla por la curvatura de la normal). |
 | `post/` | `Exposure`: exposición por escena por uniform (no recrea el postprocesado). |
-| `refine/` | Refinado progresivo al quedarse quieto (`ProgressiveRefine`) y acumulador GPU con jitter subpíxel, de luz y de lente (`accumulator.ts`); también lo usan las capturas. |
+| `refine/` | Refinado al quedarse quieto. Opción A: path tracing (`PathTraceRefine` + `pathTraceRefiner.ts`, three-gpu-pathtracer cargado con `import()` la primera vez, filtro de ruido, mezcla dentro del EffectComposer con `ptBlendPass.ts`). Opción B: acumulación GPU con jitter subpíxel, de luz y de lente (`ProgressiveRefine`, `accumulator.ts`). Las dos las usan también las capturas. |
 | `models/` | `loadProgressive` (GLB liviano primero, completo con fundido) y `findNodes` (nombres de la especificación). Pipeline: `scripts/models-build.mjs`, especificación en `docs/model-spec.md`. |
 | `vehicle/` | Vehículo circulando: ruta infinita, cinemática, máquina de estados de acciones, objetos de la ruta en la GPU, teclado y joystick. Ver [`vehicle/README.md`](./vehicle/README.md). |
 
@@ -91,21 +91,34 @@ justo antes de cambiar el modelo o la escena.
 ### 6. Refinado al quedarse quieto
 
 ```tsx
-// Junto al EffectComposer (dibuja después de él).
-<ProgressiveRefine enabled={quieto} settings={{ samples: 96, lightRadius: 0.9, aperture: 0.012 }} isBusy={isActive} focus={() => controls.target} />
+// Opción B (acumulación), junto al EffectComposer (dibuja después de él).
+<ProgressiveRefine enabled={quieto && !pathTrace} settings={{ samples: 48, lightRadius: 0.6, aperture: 0 }} isBusy={isActive} focus={() => controls.target} />
+// Opción A (path tracing), calidad alta de escritorio.
+<PathTraceRefine enabled={pathTrace} isBusy={isActive} source={() => miEscenaParaTrazar()} signature={firmaDeLaEscena} getComposer={() => composer} maxSamples={400} />
 // Cualquier cambio de estado de la app: refineControl.poke()
 ```
 
-Las capturas refinadas usan el mismo `FrameAccumulator` + `applyJitter` (ver
-`snapshotRefined` en `src/three/Viewer.tsx`), con tope de tiempo y progreso.
+- Arranca a los 800 ms de quietud. Corta en el mismo cuadro ante cualquier interacción o
+  cambio (el cuadro ya se dibuja rasterizado: sin parpadeo). Al converger queda quieto.
+- Path tracing: el módulo (~200 KB + worker de BVH) se descarga recién la primera vez. La escena
+  que se traza es un "proxy" (cada instancia como malla propia; lo que el path tracer no ve, como
+  el rotulado proyectado por shader, va como calco). La imagen trazada entra mezclada a medida que
+  baja el ruido (completa hacia las 120 muestras) y pasa por el mismo revelado (AgX, contraste,
+  viñeta).
+- `refineState` (modo, muestras, motivo del último corte) se muestra en el panel de `?debug=1`.
+- Las capturas refinadas usan el path tracer o el `FrameAccumulator` + `applyJitter` (ver
+  `snapshotRefined` en `src/three/Viewer.tsx`), con tope de tiempo y progreso.
 
 ### 7. Niveles de calidad (qué queda en cada uno)
 
 | | Alta | Media | Baja |
 |---|---|---|---|
-| Resolución máx. | 2 | 1,5 | 1 (y 0,75 mientras se mueve la cámara) |
+| Resolución (DPR) | 1 – 2 | 1 – 1,5 | 1 |
 | Sombras | 2048 | 1024 | 1024 |
 | Postprocesado | N8AO + SMAA + bloom sutil + viñeta | N8AO a media resolución + SMAA | FXAA |
 | Vidrio del tractor | transmisión física | transparente | transparente |
-| Refinado | 96 muestras, sombras suaves, profundidad de campo (estudio) | 48 muestras, sombras suaves | 16 muestras (solo antialiasing) |
+| Refinado | path tracing (estudio, escritorio, 400 muestras); acumulación de 96 en el resto | acumulación de 48 muestras, sombras suaves | acumulación de 16 (solo antialiasing) |
 | Vegetación de la ruta | 100 % | 55 % | 25 % |
+| Geometría | chaflanes redondeados + AO por vértice | igual | chaflanes simples, sin AO por vértice |
+| Sombras en la ruta | todas las piezas | todas | solo piezas de más de 2,2 m |
+| Ruta (medido) | ≤ 401 k triángulos, ≤ 153 llamadas | ≤ 357 k, ≤ 138 | ≤ 209 k, ≤ 104 |

@@ -47,10 +47,18 @@ No son assets gráficos, pero se distribuyen con el build:
 
 El panel de rendimiento de `?debug=1` usa [r3f-perf](https://github.com/utsuboco/r3f-perf) (MIT), que solo se descarga con ese parámetro.
 
+El refinado por path tracing usa [three-gpu-pathtracer](https://github.com/gkjohnson/three-gpu-pathtracer)
+(MIT, Garrett Johnson), que solo se descarga la primera vez que se usa, y la oclusión ambiental por
+vértice y la BVH del path tracer usan [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) (MIT,
+Garrett Johnson).
+
+La lista completa (autor, fuente y licencia) se ve también en el configurador: **Más → Créditos**.
+
 ## Tipografías
 
 Se incluyen localmente vía paquetes [Fontsource](https://fontsource.org) (no se cargan desde ningún CDN):
-Manrope (interfaz), Barlow Condensed y Roboto Slab (rotulado sobre la caja), todas bajo **SIL Open Font License 1.1**.
+Inter (selector de idioma), Manrope (interfaz) y Barlow Condensed (rotulado sobre la caja) bajo
+**SIL Open Font License 1.1**; Roboto Slab (rotulado) bajo **Apache 2.0**.
 
 ## Cómo se regeneran
 

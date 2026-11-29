@@ -378,6 +378,22 @@ async function runProfile(browser, prof) {
       await page.waitForFunction(() => (window.__vehicle?.state ?? '') === 'CIRCULANDO', null, { timeout: 60000 }).catch(() => undefined);
     }, { min: 0, max: 1, quiet: 0 });
     await step(page, results, 'ruta: 10 s circulando', () => sleep(10000), { min: 0, max: 1, quiet: 0 });
+    // Manejar: acelerar y doblar con el teclado (W + A, después W + D), y soltar.
+    await step(page, results, 'ruta: Manejar 8 s (W/A/D)', async () => {
+      const btn = page.locator('[data-testid="tb-manejar"]');
+      if (await btn.count()) await btn.first().click();
+      else await page.evaluate(() => window.__store.getState().setUi({ manejar: true }));
+      await page.keyboard.down('w');
+      await page.keyboard.down('a');
+      await sleep(3000);
+      await page.keyboard.up('a');
+      await page.keyboard.down('d');
+      await sleep(3000);
+      await page.keyboard.up('d');
+      await page.keyboard.up('w');
+      await sleep(2000);
+    }, { min: 0, max: 1, quiet: 0 });
+    await page.evaluate(() => window.__store.getState().setUi({ manejar: false }));
     await setScene(page, 'estudio');
   } else {
     results.push({ accion: 'ruta: circular / frenar / abrir / cerrar / arrancar', omitida: 'la escena Ruta todavía no existe (Fase 3-4)' });

@@ -10,6 +10,7 @@
 import type { Config } from '@/core/types';
 import type { ModelBuffers } from './kit/buffers';
 import type { TractorOptions } from './parts/tractor';
+import { geoMode } from './kit/geo';
 
 export type BuildKind = 'trailer' | 'tractor';
 type Input = Config | TractorOptions;
@@ -18,6 +19,8 @@ interface Pending {
   kind: BuildKind;
   key: string;
   input: Input;
+  /** Detalle bajo (calidad baja): se arma igual en el worker. */
+  low?: boolean;
   resolve: (b: ModelBuffers | null) => void;
 }
 
@@ -90,7 +93,7 @@ function pump(): void {
     return;
   }
   inFlight = { ...job, id: ++seq };
-  w.postMessage({ id: inFlight.id, kind: job.kind, input: job.input });
+  w.postMessage({ id: inFlight.id, kind: job.kind, input: job.input, low: job.low });
 }
 
 /** Pide la geometría. Resuelve null si quedó superado por un pedido más nuevo del mismo tipo o si no hay worker. */
@@ -104,7 +107,7 @@ export function requestBuffers(kind: BuildKind, input: Input, key: string): Prom
   }
   return new Promise((resolve) => {
     queued.get(kind)?.resolve(null);
-    queued.set(kind, { kind, key, input: JSON.parse(JSON.stringify(input)) as Input, resolve });
+    queued.set(kind, { kind, key, input: JSON.parse(JSON.stringify(input)) as Input, low: geoMode.lowDetail, resolve });
     pump();
   });
 }

@@ -16,7 +16,14 @@ const _m = new THREE.Matrix4();
  * Lo usa el hilo principal para armar solo nodos, pivotes y animaciones mientras la
  * geometría real se genera en un Web Worker (ver three/modelBuilder.ts).
  */
-export const geoMode = { stub: false };
+export const geoMode = {
+  stub: false,
+  /**
+   * Detalle bajo (calidad baja): chaflanes simples solo en las piezas grandes y sin subdividir
+   * caras (no hay oclusión por vértice). Entra en la clave de la geometría.
+   */
+  lowDetail: false,
+};
 
 /** Triángulo vacío (modo esqueleto). */
 export function stubGeometry(): THREE.BufferGeometry {
@@ -45,17 +52,84 @@ export function realGeometry<T>(fn: () => T): T {
 
 export function box(w: number, h: number, d: number, x = 0, y = 0, z = 0): THREE.BufferGeometry {
   if (geoMode.stub) return stub();
-  // Piezas grandes y con espesor: chaflán corto (las aristas vivas no agarran luz).
+  // Ninguna arista viva a la vista: las piezas grandes llevan un redondeo de dos segmentos y las
+  // chicas un chaflán corto (las aristas agarran luz como en una pieza real).
   const mn = Math.min(w, h, d);
-  if (Math.max(w, h, d) > 0.35 && mn > 0.03) return rbox(w, h, d, x, y, z, Math.min(0.012, mn / 4));
+  const mx = Math.max(w, h, d);
+  if (geoMode.lowDetail) return mx > 0.35 && mn > 0.03 ? rbox(w, h, d, x, y, z, Math.min(0.012, mn / 4)) : new THREE.BoxGeometry(w, h, d).translate(x, y, z);
+  if (mx > 0.3 && mn > 0.02) return rbox(w, h, d, x, y, z, Math.min(0.014, mn / 4));
+  if (mx > 0.06 && mn > 0.008) return rbox(w, h, d, x, y, z, Math.min(0.005, mn / 4));
   return new THREE.BoxGeometry(w, h, d).translate(x, y, z);
 }
 
-/** Caja con aristas matadas (chaflán corto): las aristas agarran luz como en una pieza real. */
+/**
+ * Caja con aristas redondeadas: 2 segmentos (redondeo) desde 8 mm de radio, 1 segmento (chaflán)
+ * por debajo. Equivale al modificador Bevel de 2–3 segmentos de la especificación de modelos.
+ */
 export function rbox(w: number, h: number, d: number, x = 0, y = 0, z = 0, r = 0.008): THREE.BufferGeometry {
   if (geoMode.stub) return stub();
   const rr = Math.min(r, w / 2.2, h / 2.2, d / 2.2);
-  return new RoundedBoxGeometry(w, h, d, 1, rr).translate(x, y, z);
+  return new RoundedBoxGeometry(w, h, d, rr >= 0.008 && !geoMode.lowDetail ? 2 : 1, rr).translate(x, y, z);
+}
+
+/**
+ * Chapa trapezoidal (perfil real, no un plano con textura): un módulo de `pitch` metros repetido a
+ * lo largo de X, de y0 a y1, con las crestas hacia afuera (`side` = +1 lado +Z, -1 lado -Z).
+ * Normales suaves en los quiebres (la chapa plegada no tiene aristas vivas).
+ */
+export function corrugatedSheet(len: number, y0: number, y1: number, zOuter: number, side: 1 | -1, cx = 0, pitch = 0.076, depth = 0.012): THREE.BufferGeometry {
+  if (geoMode.stub) return stub();
+  const crest = 0.022;
+  const valley = 0.022;
+  const slope = (pitch - crest - valley) / 2;
+  // Perfil de un módulo: x relativo y desplazamiento hacia adentro (0 = cresta).
+  const mod: P2[] = [
+    [0, 0],
+    [crest, 0],
+    [crest + slope, depth],
+    [crest + slope + valley, depth],
+    [pitch, 0],
+  ];
+  const n = Math.max(1, Math.round(len / pitch));
+  const step = len / n;
+  const k = step / pitch;
+  const pts: P2[] = [];
+  for (let i = 0; i < n; i++) for (let j = i === 0 ? 0 : 1; j < mod.length; j++) pts.push([cx - len / 2 + i * step + mod[j][0] * k, mod[j][1]]);
+  // Normales por punto (promedio de los dos tramos que lo tocan).
+  const segN = pts.slice(1).map((p, i) => {
+    const dx = p[0] - pts[i][0];
+    const dz = p[1] - pts[i][1];
+    const l = Math.hypot(dx, dz) || 1;
+    // Normal hacia afuera (crestas): en el plano XZ del lado +Z.
+    return [dz / l, dx / l] as P2;
+  });
+  const ptN = pts.map((_, i) => {
+    const a = segN[Math.max(0, i - 1)];
+    const b = segN[Math.min(segN.length - 1, i)];
+    const x = a[0] + b[0];
+    const z = a[1] + b[1];
+    const l = Math.hypot(x, z) || 1;
+    return [x / l, z / l] as P2;
+  });
+  const pos: number[] = [];
+  const nor: number[] = [];
+  const uv: number[] = [];
+  const vtx = (i: number, y: number) => {
+    const [x, d] = pts[i];
+    pos.push(x, y, side * (zOuter - d));
+    nor.push(ptN[i][0], 0, side * ptN[i][1]);
+    uv.push(x, y);
+  };
+  for (let i = 0; i < pts.length - 1; i++) {
+    // Dos triángulos por tramo, con la cara hacia afuera en los dos lados.
+    const quad = side > 0 ? [[i, y0], [i + 1, y0], [i + 1, y1], [i, y0], [i + 1, y1], [i, y1]] : [[i, y0], [i + 1, y1], [i + 1, y0], [i, y0], [i, y1], [i + 1, y1]];
+    for (const [j, y] of quad) vtx(j as number, y as number);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nor), 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(uv), 2));
+  return g;
 }
 
 /** Caja definida por sus extremos. */
@@ -97,7 +171,9 @@ export function bar(a: THREE.Vector3Like, b: THREE.Vector3Like, w: number, h: nu
   const vb = new THREE.Vector3(b.x, b.y, b.z);
   const dir = vb.clone().sub(va);
   const len = dir.length();
-  const g = new THREE.BoxGeometry(len, h, w);
+  // Barras con espesor: chaflán corto también.
+  const mn = Math.min(w, h);
+  const g = mn > 0.012 && !geoMode.lowDetail ? new RoundedBoxGeometry(len, h, w, 1, Math.min(0.005, mn / 4)) : new THREE.BoxGeometry(len, h, w);
   const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir.normalize());
   _m.compose(va.add(vb).multiplyScalar(0.5), q, new THREE.Vector3(1, 1, 1));
   return g.applyMatrix4(_m);

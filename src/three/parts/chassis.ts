@@ -62,8 +62,11 @@ export function buildTwinRailChassis(asm: Assembly, L: Layout, opts: { throughBe
     }
   }
 
-  // Travesaños entre largueros.
-  for (let x = xT - 0.2; x < xS1; x += 1.1) asm.add('chassisPaint', cChannelZ(-rz + 0.005, rz - 0.005, x, top - 0.07, 0.22, 0.07, 0.007));
+  // Travesaños entre largueros, abulonados al alma (cabezas por fuera) y soldados por dentro.
+  for (let x = xT - 0.2; x < xS1; x += 1.1) {
+    asm.add('chassisPaint', cChannelZ(-rz + 0.005, rz - 0.005, x, top - 0.07, 0.22, 0.07, 0.007));
+    joinery(asm, x, top - 0.07, rz, 0.22, 0.07);
+  }
   for (let x = xS0 + 0.25; x < xF - 0.1; x += 0.6) asm.add('chassisPaint', box(0.06, dNeck - 0.02, 2 * rz, x, top - dNeck / 2, 0));
   if (opts.throughBeams) {
     // Travesaños pasantes de lado a lado: soportan el piso.
@@ -101,6 +104,7 @@ export function buildPerimeterFrame(asm: Assembly, L: Layout): ChassisInfo {
     for (let x = xa + 0.2 + 1.3; x < xb - 0.3; x += 1.3) crosses.push(x);
     for (const x of crosses) {
       asm.add('chassisPaint', cChannelZ(-zr + 0.01, zr - 0.01, x, railY - 0.03, h - 0.03, 0.09, 0.008));
+      joinery(asm, x, railY - 0.03, zr - 0.005, h - 0.03, 0.09);
       for (const s of [1, -1]) asm.add('chassisPaint', extrudeSide([[x - 0.045, bolsterTop], [x + 0.045, bolsterTop], [x + 0.045, bottom + 0.05], [x - 0.045, bottom + 0.05]], 0.008, s * (L.railZ + 0.085)));
     }
   }
@@ -265,5 +269,20 @@ export function buildSideMarking(asm: Assembly, x0: number, x1: number, y: numbe
       const x = x0 + 0.12 + ((len - 0.24) * i) / n;
       asm.add('lensAmber', rbox(0.075, 0.032, 0.014, x, y + 0.062, s * (zFace + 0.006), 0.005));
     }
+  }
+}
+
+/**
+ * Unión de un travesaño con los largueros: cuatro bulones con arandela (cabezas hexagonales por
+ * fuera del alma) y cordones de soldadura en los bordes del ala, por dentro.
+ */
+function joinery(asm: Assembly, x: number, y: number, rz: number, h: number, w: number): void {
+  for (const s of [1, -1]) {
+    for (const dx of [-w * 0.3, w * 0.3])
+      for (const dy of [-h * 0.28, h * 0.28]) {
+        asm.add('blackSteel', cyl(0.0105, 0.009, 'z', x + dx, y + dy, s * (rz + 0.0085), 6), cyl(0.016, 0.003, 'z', x + dx, y + dy, s * (rz + 0.004), 12));
+      }
+    // Cordones de soldadura (filete) a lo largo de los dos bordes del ala, contra el alma.
+    for (const dx of [-w / 2, w / 2]) asm.add('chassisPaint', rod({ x: x + dx, y: y - h / 2 + 0.01, z: s * (rz - 0.012) }, { x: x + dx, y: y + h / 2 - 0.01, z: s * (rz - 0.012) }, 0.0045, 5));
   }
 }

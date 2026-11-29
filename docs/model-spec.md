@@ -99,12 +99,20 @@ rectángulo (sigue los pliegues y la corrugación).
 | Tractor | 120 k |
 | Escena de Ruta visible, calidad alta | 600 k |
 
-Hoy (procedural): Sider completo ≈ 41 k triángulos del semi + ruedas instanciadas.
+Hoy (procedural, medido en `tests/unit/presupuesto.test.ts`): Sider completo ≈ 67 k triángulos del
+semi + ≈ 69 k de ruedas instanciadas; plataforma ≈ 168 k en total; tractor ≈ 88 k. El equipo más
+complejo con el tractor queda en ≈ 256 k (tope 400 k). En calidad baja la geometría lleva menos
+detalle (chaflanes simples): la Ruta queda en ≈ 209 k triángulos y 104 llamadas.
 
 ## 6. Modelado
 
 - **Chaflanes reales en todos los bordes visibles**: modificador Bevel de 2–3 segmentos (o
-  "weighted normals"). Nada de cubos con aristas vivas: no agarran luz.
+  "weighted normals"). Nada de cubos con aristas vivas: no agarran luz. El generador procedural
+  hace lo mismo: piezas grandes con redondeo de 2 segmentos (hasta 14 mm), chicas con chaflán.
+- **Chapa trapezoidal con su perfil real** (módulo de 76 mm, 12 mm de profundidad), no un plano con
+  textura: `corrugatedSheet()` en `src/three/kit/geo.ts`.
+- Uniones visibles: bulones con arandela en los travesaños, cordones de soldadura, mangueras de
+  freno del pulmón al bastidor.
 - Normales suaves donde corresponde (caños, guardabarros) y duras en los quiebres.
 - Sin caras ocultas ni dobles; sin n-gons (triangular al exportar).
 
@@ -136,6 +144,11 @@ Otros que existen en el código y se pueden usar con el mismo nombre: `bodyInner
 ## 8. Texturas y oclusión
 
 - Oclusión ambiental **horneada en un segundo UV** (`aoMap`, UV1).
+- Mientras no haya modelos exportados, el configurador hornea la AO **por vértice**: un worker
+  arma el mismo modelo, construye una BVH (three-mesh-bvh) con todas las piezas y el piso, y lanza
+  rayos en el hemisferio de cada vértice (`src/three/kit/vertexAO.ts`). Las caras grandes se
+  subdividen para que haya vértices adentro. Llega unos segundos después de cada cambio y se aplica
+  sin recompilar (atributo `aOcc`).
 - Mapas en PNG/JPG en el archivo de origen: el build los pasa a **KTX2** (UASTC para
   normales, ETC1S para color) y los limita a 2048 px (1024 en calidad baja).
 

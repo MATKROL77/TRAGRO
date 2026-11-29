@@ -11,7 +11,7 @@ Todo lo de esta carpeta es independiente del producto: no conoce semirremolques.
 | `road.ts` | `RoadPath`: eje de la ruta `z = zc(x)` con curvas suaves y largas, **periódico** (por defecto 1200 m). Da posición, pendiente, curvatura y rumbo, y el mismo eje en GLSL (`roadZ`, `roadDZ`). |
 | `kinematics.ts` | `TruckKinematics`: velocidad con aceleración y frenado limitados (frenado planificado con perfil suave: de 80 a 0 en ≈5,5 s, la desaceleración vuelve a cero al parar), carril / banquina con cambio de carril que **avanza con la distancia recorrida** (parado no se corre de costado; el rumbo sale de la pendiente del perfil y gira como mucho `maxYawPerMeter` por metro, sin saltos; si se pide frenar casi parado y a medio cambio de carril, avanza despacio hasta poder terminarlo), **modelo de remolque** en el perno rey, ángulo de las ruedas (sin patinar), suspensión (cabeceo, rolido, vibración; la neumática más suave) y modo manual con **modelo de bicicleta**. Pura, sin three.js: se testea en Node. |
 | `actionMachine.ts` | `ActionMachine`: CIRCULANDO → FRENANDO → DETENIDO → ABRIENDO → ABIERTO → CERRANDO → DETENIDO → ARRANCANDO → CIRCULANDO. Pura. |
-| `roadInstancing.ts` | Objetos que pasan junto al vehículo (postes, alambrado, cultivo, postes de luz): `roadInstances(geometría, items)` + `roadFollow(material, ruta, uniforms, ventana)`. Se ubican y se reciclan **en el vertex shader** (sin tocar la CPU); incluye el material de sombra equivalente. |
+| `roadInstancing.ts` | Objetos que pasan junto al vehículo (postes, alambrado, cultivo, postes de luz): `roadInstances(geometría, items)` + `roadFollow(material, ruta, uniforms, ventana)`. Se ubican y se reciclan **en el vertex shader** (sin tocar la CPU); incluye el material de sombra equivalente. `uClear` despeja una franja lateral (lo que queda entre una cámara lateral y el vehículo no se dibuja). La densidad se elige por nivel con `instanceCount` (sin regenerar). |
 | `input.ts` | Teclado (W/S/A/D y flechas) y joystick táctil para el modo "Manejar". |
 
 ## La idea central: el vehículo queda en el origen y se mueve el mundo
@@ -78,3 +78,17 @@ escena.
   enganche al eje trasero del tractor y `trailerL` = enganche – eje del implemento.
 - Una máquina sin remolque: usar `psiTractor` y las ruedas; ignorar el semi.
 - Las acciones (abrir tolva, desplegar barra, plegar cabezal) se conectan en `onCommand`.
+
+## Modo manual ("Manejar")
+
+- `setManual({ throttle, steer })` en cada cuadro mientras el usuario toca algo; a los 5 s sin
+  tocar nada, `setManual(null)` y vuelve el piloto automático (retoma el carril y los 80 km/h).
+- "Ver en acción" manejando: `setManual(null, false)` (suelta sin retomar el crucero), después
+  `moveTo('shoulder')` y `brakeToStop()`: primero frena, después abre.
+- Límites: 90 km/h, volante ±0,14 rad, rumbo relativo ±0,35 rad, se queda dentro de la ruta.
+
+## Cámara lateral calculada
+
+La cámara lateral (y la de "Tu marca") se ubica a la distancia justa para que entre el semi
+completo con margen: `d = max(medioLargo / (tan(fov/2)·aspecto), medioAlto / (tan(fov/2)·(1 − franja)))`,
+con la franja de la barra del visor descontada abajo.

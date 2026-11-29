@@ -3,6 +3,7 @@
  * material y por nodo móvil). Menos draw calls = más fps en GPU integradas.
  */
 import * as THREE from 'three';
+import { geoMode } from './geo';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { MatKey, MaterialSet } from '../materials';
 
@@ -50,7 +51,7 @@ function normalize(g: THREE.BufferGeometry): THREE.BufferGeometry {
     g = ng;
   }
   g.morphAttributes = {};
-  return subdivideLarge(g);
+  return geoMode.lowDetail ? g : subdivideLarge(g);
 }
 
 /**

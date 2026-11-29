@@ -4,7 +4,7 @@
  */
 import type { Layout } from '@/core/layout';
 import type { Assembly } from '../kit/asm';
-import { arcBand, bar, box, cyl, extrudeSide, lathe, rbox, rod } from '../kit/geo';
+import { arcBand, bar, box, cyl, extrudeSide, lathe, pipe, rbox, rod } from '../kit/geo';
 import type { WheelPose } from './wheels';
 
 export const LIFT_HEIGHT = 0.115;
@@ -56,6 +56,9 @@ export function buildRunningGear(asm: Assembly, L: Layout, frameBottomY: number,
       asm.add('blackSteel', box(0.11, 0.1, 0.02, x - 0.12, R + 0.01, bz), cyl(0.01, 0.2, 'x', x - 0.1, R + 0.01, bz, 8));
       // Leva en S hacia el tambor.
       asm.add('blackSteel', rod({ x: x - 0.06, y: R + 0.075, z: bz }, { x: x - 0.06, y: R + 0.075, z: s * (drumZ - 0.12) }, 0.017));
+      // Manguera de freno: del pulmón sube con un bucle flojo hasta el bastidor.
+      asm.add('rubber', pipe([[x - 0.39, R + 0.045, bz], [x - 0.47, R + 0.16, bz + s * 0.035], [x - 0.53, frameBottomY - 0.12, s * (rz - 0.05)], [x - 0.55, frameBottomY + 0.015, s * (rz - 0.07)]], 0.0085, 6, true));
+      asm.add('galvanized', cyl(0.014, 0.03, 'y', x - 0.55, frameBottomY + 0.02, s * (rz - 0.07), 8));
 
       for (const [k, wz] of L.wheelZ.entries()) {
         wheelPoses.push({ x, y: R, z: s * wz, side: s as 1 | -1, inner: L.dual && k === 0, axle: i, spin: spin() });

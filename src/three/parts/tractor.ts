@@ -59,7 +59,7 @@ export function setCabGlassQuality(high: boolean): void {
 }
 
 export function tractorKey(o: TractorOptions): string {
-  return [o.kingpinX, o.kingpinY, o.trailerFrontX, o.serviceY, o.axles, o.frontLength].map((v) => (typeof v === 'number' ? v.toFixed(3) : v)).join('|');
+  return [o.kingpinX, o.kingpinY, o.trailerFrontX, o.serviceY, o.axles, o.frontLength].map((v) => (typeof v === 'number' ? v.toFixed(3) : v)).join('|') + (geoMode.lowDetail ? '|b' : '|a');
 }
 
 let cabPaint: THREE.MeshPhysicalMaterial | null = null;

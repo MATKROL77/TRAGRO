@@ -4,7 +4,7 @@
  */
 import * as THREE from 'three';
 import { patchMaterial } from '@/render-kit/materials/patch';
-import { addDirt } from '@/render-kit/materials/patch';
+import { addDirt, addEdgeWear } from '@/render-kit/materials/patch';
 import {
   diamondPlateNormal,
   galvanizedRoughness,
@@ -331,6 +331,9 @@ export function createMaterials(): MaterialLibrary {
   addDirt(mats.blackSteel as THREE.MeshStandardMaterial, { top: 0.9, bottom: 0.2, amount: 0.35 });
   addDirt(mats.plastic as THREE.MeshStandardMaterial, { top: 0.9, bottom: 0.15, amount: 0.5 });
   addDirt(bodyPaint, { top: 1.35, bottom: 0.55, amount: 0.3 });
+  // Desgaste leve en los cantos de la pintura (asoma el fondo, más mate).
+  addEdgeWear(bodyPaint, { amount: 0.45 });
+  addEdgeWear(chassisPaint, { amount: 0.6, color: [0.18, 0.17, 0.16] });
 
   const targets = { chasis: new THREE.Color('#2f3234'), caja: new THREE.Color('#bb1e10'), lona: new THREE.Color('#1b1c1e') };
   let first = true;
