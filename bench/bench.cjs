@@ -249,10 +249,12 @@ async function doChange(page, c) {
     else {
       // Cantidad: el primer botón habilitado (sumar o restar).
       const btns = row.locator('button:not([disabled])');
-      if (await btns.count()) await btns.last().click({ timeout: 5000 });
+      // Clic directo sobre el elemento: con dibujo por software los controles de Playwright
+      // (visible, quieto, sin nada encima) pueden tardar más que el paso entero.
+      if (await btns.count()) await btns.last().evaluate((el) => el.click());
     }
   } else {
-    await page.locator(c.selector).first().click({ timeout: 5000 });
+    await page.locator(c.selector).first().evaluate((el) => el.click());
   }
 }
 
