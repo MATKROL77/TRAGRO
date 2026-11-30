@@ -101,6 +101,25 @@ async function run() {
   report.ok('térmico: el aviso no cambia la elección (60 mm se mantiene)', esp === '60');
   await page.screenshot({ path: path.join(DOCS, 'termico-aviso-panel.png') });
 
+  // Mismos botones que los demás tipos: Resumen + PDF (con el aviso técnico), Comparar, Compartir y Consulta.
+  await setUi(page, { modal: 'resumen' });
+  await page.waitForSelector('[data-testid="sum-pdf"]', { timeout: 20000 });
+  const resumen = await page.evaluate(() => document.querySelector('.modal')?.textContent ?? '');
+  report.ok('Resumen del térmico: volumen útil, pallets y aviso del panel', /Volumen útil/.test(resumen) && /Pallets/.test(resumen) && /100 mm/.test(resumen));
+  const [download] = await Promise.all([page.waitForEvent('download', { timeout: 120000 }), page.click('[data-testid="sum-pdf"]')]);
+  const pdfPath = path.join(DOCS, 'termico-cotizacion.pdf');
+  await download.saveAs(pdfPath);
+  const pdf = fs.readFileSync(pdfPath);
+  report.ok('PDF de cotización del térmico', pdf.slice(0, 5).toString() === '%PDF-' && pdf.length > 40000, `${Math.round(pdf.length / 1024)} KB`);
+  await setUi(page, { modal: null });
+  for (const [btn, modal] of [['btn-comparar', 'comparar'], ['btn-compartir', 'compartir'], ['btn-cotizar', 'cotizar']]) {
+    await page.locator(`[data-testid="${btn}"]`).first().evaluate((el) => el.click());
+    await sleep(500);
+    const open = await store(page, () => window.__store.getState().ui.modal);
+    report.ok(`botón ${btn} abre ${modal}`, open === modal, String(open));
+    await setUi(page, { modal: null });
+  }
+
   // Portacontenedor 2 × 20 con contenedor rojo y acción.
   await store(page, () => { const s = window.__store.getState(); s.setTipo('portacontenedor'); s.setOption('configContenedor', '2x20'); s.setOption('colorContenedor', 'rojo'); s.setOption('pesoContenedor', 18); });
   await sleep(2000);

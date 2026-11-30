@@ -332,7 +332,7 @@ export function buildCisterna(ctx: BuildCtx): void {
     if (nodes.inside) nodes.inside.visible = a.accion > 0.2;
   });
 
-  ctx.anchors.rompeolas = [xOf(comps[0].baffles[0] ?? (comps[0].x0 + comps[0].x1) / 2), yc, 0.1];
+  ctx.anchors.rompeolas = [xOf(comps[0].baffles[0] ?? (comps[0].x0 + comps[0].x1) / 2), yc, rz];
   ctx.anchors.caja = [xOf(tk.length / 2), yc, rz];
   ctx.anchors.interior = [xOf(tk.length / 2), yc, 0];
   ctx.livery = { side: [(x0 + x1) / 2, yc + 0.05, Math.min(tk.shell - 1.2, 8.5), Math.min(1.1, tk.h * 0.55)], front: null };

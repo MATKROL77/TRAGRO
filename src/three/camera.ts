@@ -239,6 +239,21 @@ export function poseFor(id: string, model: TrailerModel, f: Framing): Pose {
       const boxY = L.floorY + L.H / 2;
       return fit(new THREE.Vector3(0.1, 0.02, 1), new THREE.Vector3(center.x, boxY, 0));
     }
+    // Puntos de interés de los tipos nuevos.
+    case 'bocasCarga':
+      return close(anchor(id, [0, 3, 0]), new THREE.Vector3(0.35, 0.8, 0.6), 4.2);
+    case 'valvulas':
+    case 'twistlocks':
+    case 'gatos':
+      return close(anchor(id, [0, 1, L.W / 2]), new THREE.Vector3(0.35, 0.18, 1), 3.2);
+    case 'rompeolas':
+    case 'tambor':
+    case 'equipoFrio':
+      return close(anchor(id, [0, 2, L.W / 2]), new THREE.Vector3(0.45, 0.2, 1), 6);
+    case 'canaleta':
+      return close(anchor(id, [L.rearX, 2, 0]), new THREE.Vector3(-0.9, 0.3, 0.6), 5);
+    case 'mastil':
+      return fit(new THREE.Vector3(0.1, 0.25, 1));
     case 'cajon':
     case 'portaauxilio':
     case 'tanqueAgua':

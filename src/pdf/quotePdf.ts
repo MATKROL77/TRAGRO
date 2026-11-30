@@ -12,7 +12,7 @@ import type { Config, Lang, Level, Units } from '@/core/types';
 import { unitFormatters } from '@/core/units';
 import { formatMoney, formatNumber, translate } from '@/i18n';
 import { formatCuit, leadConfigUrl, type Lead } from '@/lead/message';
-import { checkTexts, exceededText, formatDate, quoteGroups, quoteSubtitle, techRows, typeName } from '@/lead/quote';
+import { avisoText, checkTexts, exceededText, formatDate, quoteGroups, quoteSubtitle, techRows, typeName } from '@/lead/quote';
 import type { RenderSet } from '@/three/capture';
 
 export interface QuoteInput {
@@ -459,6 +459,23 @@ export async function buildQuotePdf(input: QuoteInput): Promise<QuotePdf> {
     doc.text(pdfSafe(c.status).toUpperCase(), M + 7 + tw + 3, y + 4.4);
     font(9, true);
     doc.text(pdfSafe(c.value), W - M, y + 4.5, { align: 'right' });
+    font(8.5, false, MUTED);
+    doc.text(msg, M + 7, y + 9);
+    y += h;
+    hline(y);
+    y += 1;
+  }
+  // Avisos técnicos de los tipos nuevos (panel insuficiente, módulos superpuestos).
+  for (const a of specs.avisos ?? []) {
+    font(8.5);
+    const msg = wrap(avisoText(a, lang), CW - 9);
+    const h = 6 + msg.length * lh(8.5) + 2.5;
+    ensure(h);
+    const col = LEVEL[a.level];
+    doc.setFillColor(col[0], col[1], col[2]);
+    doc.circle(M + 2.2, y + 3.4, 1.5, 'F');
+    font(9.5, true);
+    doc.text(pdfSafe(t('aviso.tecnico')), M + 7, y + 4.5);
     font(8.5, false, MUTED);
     doc.text(msg, M + 7, y + 9);
     y += h;
