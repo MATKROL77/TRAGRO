@@ -234,10 +234,26 @@ export default function RouteController() {
     const m = machine.current;
     const model = currentModel.value;
     const route = routeScene();
+    if (!m) {
+      // Sin la máquina todavía armada: igual se baja el mástil si se entró a la ruta con él arriba.
+      const s0 = useStore.getState();
+      if (s0.ui.env === 'ruta' && !actionAllowedInRoute(s0.config) && (s0.anim.accion ?? 0) > 0.01) {
+        s0.setAnim('accion', 0);
+        notifyMastBlocked(true);
+      }
+    }
     if (!k || !m || !model || !route) return;
     const st = useStore.getState();
     const dt = vehicleClock.paused ? 0 : Math.min(rawDt, 0.1) * vehicleClock.scale;
     cam.current.time += dt;
+
+    // La perforadora no circula ni espera en la banquina con el mástil levantado: si llega a la
+    // ruta así (o se levanta por otro camino), se baja enseguida y se avisa.
+    if (st.ui.env === 'ruta' && !actionAllowedInRoute(st.config) && (st.anim.accion ?? 0) > 0.01) {
+      if (m.state === 'ABIERTO' || m.state === 'ABRIENDO') m.toggle();
+      if ((useStore.getState().anim.accion ?? 0) > 0.01) st.setAnim('accion', 0);
+      notifyMastBlocked(true);
+    }
 
     // Modo manual: con alguna tecla o el joystick manda el usuario; 5 s sin tocar nada → piloto automático.
     if (st.ui.manejar && (m.state === 'CIRCULANDO' || m.state === 'ARRANCANDO')) {
