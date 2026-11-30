@@ -511,3 +511,99 @@ export function disposeProceduralTextures(): void {
   cache.forEach((t) => t.dispose());
   cache.clear();
 }
+
+/**
+ * Señalización de carga peligrosa: panel naranja con número de riesgo (Kemler) arriba y número ONU
+ * abajo. Mitad izquierda 33/1203 (combustible), mitad derecha 80/1760 (químico corrosivo genérico).
+ */
+export function hazardPanels(): THREE.Texture {
+  return cached('hazardPanels', () => {
+    const W = 512;
+    const H = 192;
+    const [c, ctx] = makeCanvas(W, H);
+    const panel = (x0: number, top: string, bottom: string) => {
+      const w = W / 2;
+      ctx.fillStyle = '#111';
+      ctx.fillRect(x0, 0, w, H);
+      ctx.fillStyle = '#f08a00';
+      ctx.fillRect(x0 + 8, 8, w - 16, H - 16);
+      ctx.fillStyle = '#111';
+      ctx.fillRect(x0 + 8, H / 2 - 4, w - 16, 8);
+      ctx.font = '800 70px Arial, Helvetica, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(top, x0 + w / 2, H / 4 + 3);
+      ctx.fillText(bottom, x0 + w / 2, (3 * H) / 4 + 3);
+    };
+    panel(0, '33', '1203');
+    panel(W / 2, '80', '1760');
+    return finish(new THREE.CanvasTexture(c), true, false);
+  });
+}
+
+/**
+ * Rombos de clase de riesgo, dibujados derechos dentro de un cuadrado que la geometría gira 45°.
+ * Mitad izquierda: clase 3 (inflamable, rojo). Mitad derecha: clase 8 (corrosivo, blanco y negro).
+ */
+export function hazardDiamonds(): THREE.Texture {
+  return cached('hazardDiamonds', () => {
+    const S = 256;
+    const [c, ctx] = makeCanvas(S * 2, S);
+    const diamond = (x0: number, cls: string) => {
+      ctx.save();
+      ctx.translate(x0 + S / 2, S / 2);
+      ctx.rotate(-Math.PI / 4);
+      const k = S * 0.70710678;
+      const red = cls === '3';
+      if (red) {
+        ctx.fillStyle = '#d0221b';
+        ctx.fillRect(-k / 2, -k / 2, k, k);
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(-k / 2, -k / 2, k, k);
+        ctx.fillStyle = '#111';
+        // Mitad inferior negra (en el rombo derecho = triángulo de abajo).
+        ctx.beginPath();
+        ctx.moveTo(-k / 2, k / 2);
+        ctx.lineTo(k / 2, -k / 2);
+        ctx.lineTo(k / 2, k / 2);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.strokeStyle = red ? '#111' : '#111';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(-k / 2 + 10, -k / 2 + 10, k - 20, k - 20);
+      // Símbolo y número de clase derechos respecto del rombo.
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = red ? '#111' : '#111';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if (red) {
+        // Llama estilizada.
+        ctx.beginPath();
+        ctx.moveTo(0, -60);
+        ctx.bezierCurveTo(28, -30, 30, -4, 18, 14);
+        ctx.bezierCurveTo(14, -2, 6, -10, 2, -16);
+        ctx.bezierCurveTo(4, 2, -10, 6, -14, 16);
+        ctx.bezierCurveTo(-30, 0, -20, -32, 0, -60);
+        ctx.fill();
+        ctx.fillRect(-34, 20, 68, 6);
+      } else {
+        // Tubos de ensayo goteando.
+        ctx.fillRect(-36, -58, 14, 34);
+        ctx.fillRect(18, -58, 14, 34);
+        ctx.fillRect(-40, -18, 6, 8);
+        ctx.fillRect(22, -18, 6, 8);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(-50, 4, 100, 4);
+      }
+      ctx.fillStyle = red ? '#111' : '#ffffff';
+      ctx.font = '800 44px Arial, Helvetica, sans-serif';
+      ctx.fillText(cls, 0, 64);
+      ctx.restore();
+    };
+    diamond(0, '3');
+    diamond(S, '8');
+    return finish(new THREE.CanvasTexture(c), true, false);
+  });
+}

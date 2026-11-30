@@ -18,6 +18,13 @@ function variants(): [string, Config][] {
   for (const [k, v] of [['tablillas', 'aluminio'], ['techo', 'corredizo'], ['tensado', 'trinquete'], ['cajon', 2], ['portaauxilio', 1], ['tanqueAgua', true], ['lucesLed', true], ['faldones', true], ['ejes', 'tridem']] as const) full = applyChange(full, k, v).config;
   out.push(['sider completo', full]);
   out.push(['tolva eléctrica', applyChange(defaultConfig('tolva'), 'accionamientoLona', 'electrico').config]);
+  // Tipos nuevos (y sus variantes con piezas animadas).
+  for (const tipo of ['cisterna', 'termico', 'portacontenedor', 'equipo'] as const) out.push([tipo, defaultConfig(tipo)]);
+  out.push(['cisterna 6 compartimentos con bomba', applyChange(applyChange(applyChange(defaultConfig('cisterna'), 'compartimentos', '6').config, 'producto', 'quimico').config, 'bomba', true).config]);
+  out.push(['térmico 1 + lateral', applyChange(applyChange(defaultConfig('termico'), 'puertasTermico', 'unaMasLateral').config, 'cortinas', true).config]);
+  out.push(['portacontenedor 2 × 20', applyChange(defaultConfig('portacontenedor'), 'configContenedor', '2x20').config]);
+  out.push(['hormigonera', applyChange(defaultConfig('equipo'), 'equipoTipo', 'hormigonera').config]);
+  out.push(['plataforma de equipos', applyChange(applyChange(defaultConfig('equipo'), 'equipoTipo', 'modular').config, 'modTanque', true).config]);
   return out;
 }
 

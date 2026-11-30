@@ -36,7 +36,7 @@ export interface BuiltAssembly {
 const NO_SHADOW: MatKey[] = ['lensRed', 'lensAmber', 'lensWhite', 'lensTurnL', 'lensTurnR', 'reflex', 'plate', 'speed', 'flapPrint', 'glass'];
 
 /** Materiales cuya geometría lleva el atributo de proyección del logo/texto. */
-const LIVERY_MATS: MatKey[] = ['bodyPaint', 'lona'];
+const LIVERY_MATS: MatKey[] = ['bodyPaint', 'lona', 'container'];
 
 function normalize(g: THREE.BufferGeometry): THREE.BufferGeometry {
   // mergeGeometries exige los mismos atributos en todas las piezas.

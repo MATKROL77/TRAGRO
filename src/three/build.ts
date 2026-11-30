@@ -47,6 +47,8 @@ export interface BuildCtx {
   grain: { x: number; y: number; z: number }[];
   /** Devuelven true mientras haya algo animándose por su cuenta (partículas). */
   busy: (() => boolean)[];
+  /** Reciben el ángulo girado por las ruedas en la ruta (tambor de la hormigonera). */
+  rollers: ((wheelAngle: number, nodes: Record<string, THREE.Group>) => void)[];
 }
 
 export const ease = (t: number): number => {

@@ -147,6 +147,39 @@ export function poseFor(id: string, model: TrailerModel, f: Framing): Pose {
       const bmax = new THREE.Vector3(L.frontX + L.frontExtra, L.floorY + 1.2, L.W / 2 + 0.9);
       return fitBox(new THREE.Vector3(0.3, 0.3, 1), bmin, bmax, new THREE.Vector3((bmin.x + bmax.x) / 2, L.floorY * 0.75, 0));
     }
+    case 'accion-cisterna': {
+      // De costado y desde arriba: el corte deja ver compartimentos, rompeolas y producto.
+      const bmin = new THREE.Vector3(L.rearX - 0.2, 0.4, -L.W / 2);
+      const bmax = new THREE.Vector3(L.frontX + 0.2, L.totalHeight + 0.9, L.W / 2 + 0.3);
+      return fitBox(new THREE.Vector3(0.1, 0.5, 1), bmin, bmax, new THREE.Vector3((L.rearX + L.frontX) / 2, L.floorY + 1.1, 0));
+    }
+    case 'accion-portacontenedor': {
+      // 3/4 alto: twistlocks abiertos y el contenedor levantado.
+      const bmin = new THREE.Vector3(L.rearX - 0.3, 0, -L.W / 2 - 0.3);
+      const bmax = new THREE.Vector3(L.frontX + 0.2, L.totalHeight + 1.8, L.W / 2 + 0.3);
+      return fitBox(new THREE.Vector3(0.55, 0.32, 1), bmin, bmax, new THREE.Vector3((L.rearX + L.frontX) / 2, L.totalHeight * 0.55, 0));
+    }
+    case 'accion-perforadora': {
+      // De costado y de lejos: entra el mástil levantado entero y los gatos en el piso.
+      const m = L.equipo?.mast;
+      const top = (m?.pivotY ?? 3.5) + (m?.length ?? 14) - 0.2;
+      const bmin = new THREE.Vector3(L.rearX - 1.2, 0, -L.W / 2 - 0.4);
+      const bmax = new THREE.Vector3(L.frontX + 0.3, top, L.W / 2 + 0.4);
+      return fitBox(new THREE.Vector3(0.3, 0.12, 1), bmin, bmax, new THREE.Vector3((L.rearX + L.frontX) / 2 - 1.5, top * 0.45, 0));
+    }
+    case 'accion-hormigonera': {
+      // Desde atrás y al costado: la canaleta desplegada y el tambor girando.
+      const bmin = new THREE.Vector3(L.rearX - 3.2, 0, -L.W / 2 - 0.6);
+      const bmax = new THREE.Vector3(L.rearX + 6.5, L.totalHeight, L.W / 2 + 0.6);
+      return fitBox(new THREE.Vector3(-0.85, 0.32, 0.62), bmin, bmax, new THREE.Vector3(L.rearX + 1.2, L.totalHeight * 0.45, 0));
+    }
+    case 'accion-modular': {
+      // Del lado de las puertas.
+      const bmin = new THREE.Vector3(L.rearX, 0, -L.W / 2);
+      const bmax = new THREE.Vector3(L.frontX, L.totalHeight, L.W / 2 + 1.4);
+      return fitBox(new THREE.Vector3(0.2, 0.22, 1), bmin, bmax, new THREE.Vector3((L.rearX + L.frontX) / 2, L.totalHeight * 0.5, 0));
+    }
+    case 'accion-termico':
     case 'accion-furgon': {
       // Desde atrás: las puertas abren 270° hasta los laterales.
       const bmin = new THREE.Vector3(L.rearX - 1.6, 0, -L.W / 2 - 1.4);
@@ -214,7 +247,7 @@ export function poseFor(id: string, model: TrailerModel, f: Framing): Pose {
       return close(a, new THREE.Vector3(0.3, 0.12, Math.sign(a.z) || 1), 2.9);
     }
     case 'interior': {
-      if (L.tipo === 'furgon') {
+      if (L.tipo === 'furgon' || L.tipo === 'termico') {
         const y = L.floorY + Math.min(1.6, L.H * 0.62);
         return { position: new THREE.Vector3(L.rearX + 0.9, y, 0.25), target: new THREE.Vector3(L.frontX - 2, y - 0.25, 0) };
       }

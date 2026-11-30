@@ -41,6 +41,14 @@ function lonaHex(id: unknown): string {
   return opt?.hex ?? '#1b1c1e';
 }
 
+/** Color del contenedor de muestra del portacontenedor. */
+function containerHex(id: unknown): string {
+  return groupDef('colorContenedor')?.opciones?.find((o) => o.id === id)?.hex ?? '#1f4f8a';
+}
+
+/** Color del producto de la cisterna (se ve en la vista de corte). */
+const LIQUID: Record<string, string> = { combustible: '#c7962a', agua: '#3d7fb6', leche: '#f0eee6', aceite: '#d9b336', quimico: '#62b45c' };
+
 export function TrailerObject() {
   const invalidate = useThree((s) => s.invalidate);
   const gl = useThree((s) => s.gl);
@@ -162,10 +170,13 @@ export function TrailerObject() {
   const chasis = config.colores.chasis;
   const caja = config.colores.caja;
   const lona = config.sel.colorLona;
+  // Tipos nuevos: color del contenedor de muestra y del producto de la cisterna (vista de corte).
+  const contenedor = config.sel.colorContenedor;
+  const producto = config.sel.producto;
   useEffect(() => {
-    lib.setColorTargets({ chasis: ral(chasis).hex, caja: ral(caja).hex, lona: lonaHex(lona) });
+    lib.setColorTargets({ chasis: ral(chasis).hex, caja: ral(caja).hex, lona: lonaHex(lona), contenedor: containerHex(contenedor), liquido: LIQUID[String(producto)] });
     invalidate();
-  }, [chasis, caja, lona, lib, invalidate]);
+  }, [chasis, caja, lona, contenedor, producto, lib, invalidate]);
 
   // Rotulado: logo y texto proyectados sobre la pintura de la caja.
   const logo = config.logo;
@@ -175,7 +186,7 @@ export function TrailerObject() {
     let cancelled = false;
     const [cx, cy, w, h] = model.livery.side;
     const front = model.livery.front;
-    const baseHex = sider ? lonaHex(lona) : ral(caja).hex;
+    const baseHex = sider ? lonaHex(lona) : contenedor !== undefined ? containerHex(contenedor) : ral(caja).hex;
     const aniso = Math.min(8, gl.capabilities.getMaxAnisotropy());
     void (async () => {
       const side = await composeLivery({ logo, texto, w, h, baseHex });
@@ -195,7 +206,7 @@ export function TrailerObject() {
     return () => {
       cancelled = true;
     };
-  }, [logo, texto, model, caja, lona, sider, lib, gl, invalidate]);
+  }, [logo, texto, model, caja, lona, sider, contenedor, lib, gl, invalidate]);
 
   // Barreros con logo impreso.
   const flaps = config.sel.faldones === true;

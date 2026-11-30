@@ -11,6 +11,10 @@ import { buildTolva } from './bodies/tolva';
 import { buildBatea } from './bodies/batea';
 import { buildPlataforma } from './bodies/plataforma';
 import { buildFurgon } from './bodies/furgon';
+import { buildCisterna } from './bodies/cisterna';
+import { buildTermico } from './bodies/termico';
+import { buildPortacontenedor } from './bodies/portacontenedor';
+import { buildEquipo } from './bodies/equipo';
 import { Assembly } from './kit/asm';
 import { geoMode } from './kit/geo';
 import { applyBuffers, type ModelBuffers } from './kit/buffers';
@@ -51,8 +55,17 @@ export function geometryKey(cfg: Config): string {
   const s = cfg.sel;
   // Las llantas (acero / aluminio) solo cambian el material: no forman parte de la clave.
   const keys = ['largo', 'alto', 'ejes', 'suspension', 'ruedas', 'ejeElevable', 'bocas', 'accionamientoLona', 'porton', 'cobertor', 'piso', 'modulosBaranda', 'amarre', 'variante', 'parantes', 'tablillas', 'techo', 'tensado', 'pisoFurgon', 'puertas', 'cajon', 'portaauxilio', 'tanqueAgua', 'matafuego', 'pasarela', 'lucesLed', 'faldones'];
-  return cfg.tipo + '|' + keys.map((k) => s[k] ?? '').join('|') + (geoMode.lowDetail ? '|b' : '|a');
+  // Los tipos nuevos suman sus propias claves (los originales conservan exactamente la suya).
+  const extra = NEW_KEYS[cfg.tipo];
+  return cfg.tipo + '|' + keys.map((k) => s[k] ?? '').join('|') + (extra ? '|' + extra.map((k) => s[k] ?? '').join('|') : '') + (geoMode.lowDetail ? '|b' : '|a');
 }
+
+const NEW_KEYS: Partial<Record<Config['tipo'], string[]>> = {
+  cisterna: ['capacidad', 'seccion', 'producto', 'materialTanque', 'aislacion', 'compartimentos', 'reparto', 'pasarelaTanque', 'escalera', 'bomba'],
+  termico: ['espesorPanel', 'equipoFrio', 'pisoTermico', 'puertasTermico', 'cortinas', 'rielesCarne'],
+  portacontenedor: ['configContenedor', 'cargaExtensible', 'contenedorAltura'],
+  equipo: ['equipoTipo', 'mastil', 'compresor', 'cabinaMando', 'portaBarras', 'tambor', 'tanqueAguaHormigon', 'modGenerador', 'genLargo', 'genAlto', 'genPos', 'modOficina', 'ofiLargo', 'ofiAlto', 'ofiPos', 'modTanque', 'tanLargo', 'tanDiam', 'tanPos'],
+};
 
 const SUSP_TRAVEL = 0.055;
 const LEG_RETRACT = 0.3;
@@ -86,7 +99,7 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
   const asm = new Assembly();
   asm.node('sprung', 'root', [0, 0, 0]);
 
-  const chassis = L.tipo === 'tolva' ? buildPerimeterFrame(asm, L) : buildTwinRailChassis(asm, L, { throughBeams: L.tipo === 'plataforma' || L.tipo === 'furgon' });
+  const chassis = L.tipo === 'tolva' ? buildPerimeterFrame(asm, L) : buildTwinRailChassis(asm, L, { throughBeams: L.tipo === 'plataforma' || L.tipo === 'furgon' || L.tipo === 'termico' || L.tipo === 'equipo' });
 
   const ctx: BuildCtx = {
     asm,
@@ -103,6 +116,7 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
     marking: { y: L.deckY - 0.1, z: L.W / 2, x0: L.rearX + 0.1, x1: L.frontX - 0.1 },
     grain: [],
     busy: [],
+    rollers: [],
   };
 
   const gear = buildRunningGear(asm, L, chassis.frameBottomY, { flapPrint: cfg.sel.faldones === true });
@@ -111,6 +125,10 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
   if (L.tipo === 'tolva') buildTolva(ctx);
   else if (L.tipo === 'batea') buildBatea(ctx);
   else if (L.tipo === 'plataforma') buildPlataforma(ctx);
+  else if (L.tipo === 'cisterna') buildCisterna(ctx);
+  else if (L.tipo === 'termico') buildTermico(ctx);
+  else if (L.tipo === 'portacontenedor') buildPortacontenedor(ctx);
+  else if (L.tipo === 'equipo') buildEquipo(ctx);
   else buildFurgon(ctx);
 
   const extraLights = cfg.sel.lucesLed === true;
@@ -119,7 +137,8 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
     beamY: L.deckY - beamH / 2 - (L.tipo === 'tolva' ? 0 : 0.01),
     beamH,
     frameBottomY: L.tipo === 'tolva' ? L.deckY - 0.3 : L.deckY - 0.24,
-    workLights: extraLights ? L.bodyTopY - 0.12 : null,
+    // En los tipos sin caja trasera las luces de trabajo van sobre el travesaño de cola.
+    workLights: extraLights ? (L.tipo === 'cisterna' || L.tipo === 'portacontenedor' || L.tipo === 'equipo' ? L.deckY + 0.1 : L.bodyTopY - 0.12) : null,
   });
   if (cfg.sel.faldones === true) {
     // Impresión sobre los barreros traseros.
@@ -181,7 +200,11 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
     key: geometryKey(cfg),
     buckets: built.buckets,
     setAluminium: (alu: boolean) => wheels.setAluminium(alu),
-    setWheelRoll: (angle: number) => wheels.setRoll(angle),
+    setWheelRoll: (angle: number) => {
+      wheels.setRoll(angle);
+      // Piezas que giran con el avance (tambor de la hormigonera).
+      for (const r of ctx.rollers) r(angle, built.nodes);
+    },
     setWheelDetail: (d: 'high' | 'low') => wheels.setDetail(d),
     setBody: (pitch: number, roll: number, heave: number) => {
       body.pitch = pitch;

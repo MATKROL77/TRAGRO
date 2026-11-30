@@ -154,7 +154,7 @@ export function buildAccessories(ctx: BuildCtx): void {
   }
 
   // --- Defensas laterales (protección ciclista) en los tramos largos que quedan libres ----
-  if (L.tipo === 'plataforma' || L.tipo === 'furgon') {
+  if (L.tipo === 'plataforma' || L.tipo === 'furgon' || L.tipo === 'termico' || L.tipo === 'portacontenedor' || L.tipo === 'cisterna' || L.tipo === 'equipo') {
     for (const f of free) {
       const len = f.x1 - f.x0 - 0.16;
       if (len < 1.1) continue;

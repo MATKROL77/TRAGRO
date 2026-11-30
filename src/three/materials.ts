@@ -8,6 +8,8 @@ import { addDirt, addEdgeWear } from '@/render-kit/materials/patch';
 import {
   diamondPlateNormal,
   galvanizedRoughness,
+  hazardDiamonds,
+  hazardPanels,
   grainNormal,
   licensePlate,
   orangePeelNormal,
@@ -57,7 +59,13 @@ export type MatKey =
   | 'rimSteel'
   | 'rimAlu'
   | 'flapPrint'
-  | 'glass';
+  | 'glass'
+  // Tipos nuevos (cisterna, portacontenedor).
+  | 'stainless'
+  | 'liquid'
+  | 'container'
+  | 'hazardPanel'
+  | 'hazardDiamond';
 
 export type MaterialSet = Record<MatKey, THREE.Material>;
 
@@ -76,7 +84,7 @@ export interface MaterialLibrary {
   mats: MaterialSet;
   livery: LiveryUniforms;
   /** Colores objetivo; `tick` los alcanza con interpolación suave. */
-  setColorTargets: (c: { chasis: string; caja: string; lona: string }) => void;
+  setColorTargets: (c: { chasis: string; caja: string; lona: string; contenedor?: string; liquido?: string }) => void;
   /** Devuelve true mientras algún color siga cambiando. */
   tick: (dt: number) => boolean;
   setLights: (on: number) => void;
@@ -316,7 +324,16 @@ export function createMaterials(): MaterialLibrary {
     rimAlu: phys({ color: '#e3e5e7', roughness: 0.16, metalness: 1, anisotropy: 0.35, side: THREE.DoubleSide }),
     flapPrint: std({ color: '#ffffff', map: placeholder([0, 0, 0, 0]), roughness: 0.9, metalness: 0, transparent: true, alphaTest: 0.35 }),
     glass: phys({ color: '#aab7bf', roughness: 0.05, metalness: 0, transmission: 0, transparent: true, opacity: 0.35 }),
+    // Inoxidable pulido de cisterna: metal claro, poco rugoso, con un leve estirado del pulido.
+    stainless: phys({ color: '#d6dadd', roughness: 0.3, metalness: 1, roughnessMap: wear, anisotropy: 0.3, side: THREE.DoubleSide }),
+    // Producto dentro del tanque (vista de corte): el color depende del producto.
+    liquid: std({ color: '#c9a233', roughness: 0.14, metalness: 0, side: THREE.DoubleSide, transparent: true, opacity: 0.78 }),
+    // Contenedor de muestra: chapa corrugada pintada (color propio, con logo de "Tu marca").
+    container: phys({ color: '#1f4f8a', roughness: 0.52, metalness: 0.1, clearcoat: 0.15, clearcoatRoughness: 0.4, roughnessMap: wear, side: THREE.DoubleSide }),
+    hazardPanel: std({ color: '#ffffff', map: hazardPanels(), roughness: 0.55, metalness: 0 }),
+    hazardDiamond: std({ color: '#ffffff', map: hazardDiamonds(), roughness: 0.55, metalness: 0, side: THREE.DoubleSide }),
   };
+  addLivery(mats.container as THREE.MeshStandardMaterial, livery);
 
   // Oclusión ambiental horneada por vértice (atributo aOcc del worker de AO): apaga la luz del
   // entorno en rincones, bajo la caja y entre piezas. Sin el atributo vale 0 (no cambia nada).
@@ -334,14 +351,19 @@ export function createMaterials(): MaterialLibrary {
   // Desgaste leve en los cantos de la pintura (asoma el fondo, más mate).
   addEdgeWear(bodyPaint, { amount: 0.45 });
   addEdgeWear(chassisPaint, { amount: 0.6, color: [0.18, 0.17, 0.16] });
+  addDirt(mats.container as THREE.MeshStandardMaterial, { top: 1.6, bottom: 1.2, amount: 0.25 });
+  addEdgeWear(mats.container as THREE.MeshStandardMaterial, { amount: 0.5 });
 
-  const targets = { chasis: new THREE.Color('#2f3234'), caja: new THREE.Color('#bb1e10'), lona: new THREE.Color('#1b1c1e') };
+  const targets = { chasis: new THREE.Color('#2f3234'), caja: new THREE.Color('#bb1e10'), lona: new THREE.Color('#1b1c1e'), contenedor: new THREE.Color('#1f4f8a') };
   let first = true;
 
   const setColorTargets: MaterialLibrary['setColorTargets'] = (c) => {
     targets.chasis.set(c.chasis);
     targets.caja.set(c.caja);
     targets.lona.set(c.lona);
+    if (c.contenedor) targets.contenedor.set(c.contenedor);
+    // El producto de la cisterna cambia de golpe (no hay transición de color de un líquido a otro).
+    if (c.liquido) (mats.liquid as THREE.MeshStandardMaterial).color.set(c.liquido);
     if (first) {
       first = false;
       (mats.chassisPaint as THREE.MeshPhysicalMaterial).color.copy(targets.chasis);
@@ -367,7 +389,8 @@ export function createMaterials(): MaterialLibrary {
     const b = approach(bodyPaint.color, targets.caja, k);
     bodyInner.color.copy(bodyPaint.color);
     const c = approach(lona.color, targets.lona, k);
-    return a || b || c;
+    const d = approach((mats.container as THREE.MeshStandardMaterial).color, targets.contenedor, k);
+    return a || b || c || d;
   };
 
   const em = (k: MatKey, v: number) => ((mats[k] as THREE.MeshPhysicalMaterial).emissiveIntensity = v);
