@@ -16,7 +16,9 @@ const OUT = path.resolve(__dirname, '..', 'public', 'fallback');
   await page.goto(BASE_URL + '/embed', { waitUntil: 'load' });
   await page.waitForFunction(() => window.__store && window.__store.getState().ready, null, { timeout: 180000 });
   await page.evaluate(() => { window.__fast = true; });
-  for (const tipo of ['tolva', 'batea', 'plataforma', 'furgon']) {
+  // TIPOS=cisterna,termico regenera solo esos.
+  const tipos = process.env.TIPOS ? process.env.TIPOS.split(',') : ['tolva', 'batea', 'plataforma', 'furgon', 'cisterna', 'termico', 'portacontenedor', 'equipo'];
+  for (const tipo of tipos) {
     await page.evaluate((t) => window.__store.getState().setTipo(t), tipo);
     await page.waitForTimeout(2500);
     const url = await page.evaluate(() => window.__captura({ preset: 'tresCuartos', width: 1120, height: 700, type: 'image/jpeg', quality: 0.86 }));

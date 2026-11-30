@@ -1,7 +1,7 @@
 # Configurador 3D de semirremolques
 
 Demo comercial de un configurador 3D en tiempo real para fabricantes de semirremolques y acoplados.
-El comprador arma su equipo (tolva cerealera, batea volcadora, plataforma con barandas o furgón/sider), lo ve con los colores y el logo de su flota, sabe cuánto carga legalmente y cuánto cuesta, y pide la cotización por WhatsApp o mail con un PDF profesional.
+El comprador arma su equipo (tolva cerealera, batea volcadora, plataforma con barandas, furgón/sider, tanque cisterna, furgón térmico, portacontenedor o equipos montados), lo ve con los colores y el logo de su flota, sabe cuánto carga legalmente y cuánto cuesta, y pide la cotización por WhatsApp o mail con un PDF profesional.
 
 > **Todo es de demostración.** La marca por defecto es "Umbral_exp" y sus datos de contacto son de ejemplo. Precios, pesos, plazos y valores de normativa también son de ejemplo y se editan en archivos JSON. Ver [`NOTAS.md`](./NOTAS.md).
 
@@ -9,6 +9,11 @@ El comprador arma su equipo (tolva cerealera, batea volcadora, plataforma con ba
 
 - Visor 3D fotorrealista (three.js + React Three Fiber) con modelos **100 % generados en código** a escala real: chasis, cuello de ganso, perno rey, ejes, suspensión mecánica o neumática, ruedas duales o súper single, accesorios.
 - 4 tipos de semirremolque con sus animaciones ("Ver en acción"): compuertas y lona de la tolva, vuelco de la batea, barandas de la plataforma, puertas del furgón y **lateral libre del sider** (la lona se recoge hacia atrás, los parantes se desmontan o corren y el techo corredizo se pliega). El sider tiene sus propias opciones: parantes, tablillas, techo y tensado.
+- **4 tipos más** con el mismo patrón (decisiones en [`DECISIONES.md`](./DECISIONES.md)):
+  - **Tanque cisterna**: 20.000–45.000 L, 1 a 6 compartimentos con los litros de cada uno editables, sección elíptica o circular, acero/inoxidable/aluminio, aislación, rompeolas automáticos cada 1,5 m, bocas de carga, pasarela con baranda rebatible, escalera, válvulas, bomba y señalización de carga peligrosa. Leche y químicos fuerzan inoxidable (con aviso). La carga útil usa litros × densidad: "Con leche podés cargar hasta X litros". "Ver en acción" muestra el **corte** con compartimentos, rompeolas y producto.
+  - **Furgón térmico / refrigerado**: paneles de 60 a 120 mm, temperatura objetivo con espesor mínimo (aviso si no alcanza), equipo de frío genérico con o sin motor, cortinas de PVC, piso con canaletas, rieles para carne, puertas 2 hojas o 1 + lateral. Muestra volumen útil y pallets.
+  - **Portacontenedor** (esqueleto): 1 × 40', 1 × 20', 2 × 20' o extensible 20'–40', twistlocks en las esquinas ISO, contenedor de muestra del color elegido (estándar o High Cube) y carga útil con el peso del contenedor cargado.
+  - **Equipos montados**: perforadora (mástil rebatible 8–20 m que se levanta sobre gatos niveladores; en la ruta no se puede levantar), hormigonera (tambor 6–12 m³ que gira, canaleta articulada) y plataforma de equipos (grupo electrógeno, oficina y tanque con medidas y posición editables).
 - Opciones con reglas de compatibilidad, autoajuste con aviso y precio en vivo (USD / ARS).
 - Colores RAL, logo de flota y texto integrados a la pintura de la caja.
 - Ficha técnica con tara, carga útil y **validación legal** (semáforo verde / amarillo / rojo). Si una medida pasa el máximo legal se avisa en el mismo paso (el slider marca el tramo en rojo y dice el máximo), en la tarjeta de precio, en el resumen, en el PDF y en el mensaje de consulta.
@@ -59,7 +64,9 @@ npm run build && npm run preview
 npm run e2e
 ```
 
-Generan las capturas en `screenshots/` y los resultados en `tests/e2e/out/`. Se puede correr una sola suite: `npm run e2e flujo`, `npm run e2e ruta`, `npm run e2e capturas`, `npm run e2e espera` (imágenes de la pantalla de carga) o `npm run e2e rendimiento`.
+Generan las capturas en `screenshots/` y los resultados en `tests/e2e/out/`. Se puede correr una sola suite: `npm run e2e flujo`, `npm run e2e ruta`, `npm run e2e capturas`, `npm run e2e espera` (imágenes de la pantalla de carga), `npm run e2e rendimiento` o `npm run e2e tiposNuevos` (los cuatro tipos nuevos: URLs, casos borde, ruta, celular de 390 px y fallback; deja capturas en `docs/capturas/tipos-nuevos/`).
+
+Para comprobar que un cambio no altera los tipos originales: `CAPTURAR=<carpeta> node tests/e2e/antesdespues.cjs` antes del cambio y `REFERENCIA=<carpeta> npm run e2e antesdespues` después (compara píxel a píxel); además `tests/unit/regresion.test.ts` compara precio, ficha, validaciones y geometría de 169 configuraciones contra una referencia. Las imágenes de espera y del fallback se regeneran desde el render con `TIPOS=cisterna,termico npm run e2e espera` y `TIPOS=cisterna,termico node scripts/fallback.cjs` (sin `TIPOS`, todos).
 
 En una máquina con GPU usá `E2E_GPU=1 npm run e2e` para que las mediciones de fps sean reales. Sin esa variable Chromium dibuja por software: sirve para verificar el flujo y las fugas de memoria, pero es lento (cada suite tarda varios minutos) y sus fps no significan nada.
 
@@ -119,6 +126,15 @@ Todo vive en `src/config/`. Después de editar, `npm run build` y volver a publi
 
 Los tests (`npm run test`) verifican que las reglas apunten a opciones que existen y que las configuraciones por defecto sean válidas: corrélos después de editar.
 
+## Equipos montados: cómo poner los de tu fábrica
+
+La perforadora, la hormigonera y los módulos de la plataforma de equipos son **genéricos y sin marca**, armados en código en `src/three/bodies/equipo.ts`. Para mostrar los de una fábrica concreta hay dos caminos:
+
+1. **Ajustar el genérico (sin modelos nuevos).** Las medidas salen de `src/core/equipo.ts` (`mastPlan`, `drumPlan`, `modulePlan`): pivote y sección del mástil, largo, diámetro e inclinación del tambor, posición de los módulos. Los pesos (kg por metro de mástil, por m³ de tambor, por metro de módulo) y los precios están en `src/config/catalog.json` (`pesoKg` de cada grupo) y `src/config/pricing.json` (`opciones` y `rangos`). Los colores salen del "color de caja" de "Tu marca".
+2. **Usar el modelo 3D de la fábrica (GLB).** Exportar el equipo desde el CAD a GLB siguiendo `docs/model-spec.md` (metros, +X hacia adelante, origen en el piso de la plataforma, piezas móviles separadas: mástil, cilindros, gatos, tambor, canaleta, puertas), optimizarlo con `npm run models:build` y, en la función correspondiente de `equipo.ts` (`buildDrill`, `buildMixer` o `buildModules`), reemplazar la geometría generada por el GLB con `asm.attach(objeto, 'nodo')`. Conservando los nombres de los nodos (`mast`, `jack0`…`jack3`, `ramR`/`ramL`, `drumTilt`/`drum`, `chute`/`chute2`, `genDoor0`…, `ofiDoor`) las animaciones de "Ver en acción", el giro del tambor en la ruta y el bloqueo del mástil siguen funcionando sin tocar nada más. Si el equipo real cambia el alto o el largo, actualizar `mastPlan` / `drumPlan` para que la validación legal use las medidas nuevas.
+
+Lo mismo vale para el equipo de frío del térmico (`src/three/bodies/termico.ts`, "Equipo de frío frontal"): es una unidad genérica para cotizar con la marca que prefiera el cliente.
+
 ## Cómo cambiar la marca
 
 1. Editá `src/config/brand.json`: nombre, firma ("By …"), lema, colores, WhatsApp (con código de país, sin `+`), mail, dirección, pie y validez del PDF, idioma y moneda por defecto.
@@ -137,7 +153,7 @@ No hay nombres ni logos de fabricantes reales en el repo.
 | `?lang=es` / `en` / `pt` / `ru` | Idioma (inglés y ruso se descargan solo si se piden) |
 | `?unidades=imperial` | Arranca en pies y libras |
 | `?moneda=ARS` | Moneda inicial |
-| `?tipo=batea` | Tipo inicial (`tolva`, `batea`, `plataforma`, `furgon`) |
+| `?tipo=batea` | Tipo inicial (`tolva`, `batea`, `plataforma`, `furgon`, `cisterna`, `termico`, `portacontenedor`, `equipo`) |
 | `?precios=0` | Arranca con los precios ocultos |
 | `?calidad=alta` / `media` / `baja` | Fija el nivel de calidad (si no, se elige según la GPU y se ajusta solo) |
 | `?debug=1` | Panel de rendimiento (fps, cuadro más largo, draw calls, triángulos, memoria) |
@@ -204,7 +220,7 @@ src/state/    estado (Zustand), valores derivados, arranque desde la URL
 src/three/    generadores paramétricos, materiales, escenas (estudio, exterior, ruta), cámaras, capturas
   kit/        primitivas, ensamblador (fusiona piezas por material), buffers del worker y texturas procedurales
   parts/      chasis, tren rodante, ruedas, accesorios, lonas, tractor
-  bodies/     tolva, batea, plataforma, furgón/sider
+  bodies/     tolva, batea, plataforma, furgón/sider, cisterna, térmico, portacontenedor, equipos montados
   buildWorker.ts, modelBuilder.ts   geometría en un Web Worker
   RouteController.tsx               el camión en la ruta
 src/render-kit/  render reutilizable: debug, precompilación, calidad, transición, refinado, modelos

@@ -1,11 +1,11 @@
 /**
- * Capturas de los 4 tipos, en estudio y exterior, en escritorio (1440×900) y
+ * Capturas de los 8 tipos, en estudio y exterior, en escritorio (1440×900) y
  * celular (iPhone 13 emulado). Quedan en /screenshots para revisarlas a ojo.
  */
 const path = require('node:path');
 const { launch, openApp, settle, setUi, sleep, SHOTS, Report } = require('./lib.cjs');
 
-const TIPOS = ['tolva', 'batea', 'plataforma', 'furgon'];
+const TIPOS = ['tolva', 'batea', 'plataforma', 'furgon', 'cisterna', 'termico', 'portacontenedor', 'equipo'];
 
 async function run() {
   const report = new Report('capturas');

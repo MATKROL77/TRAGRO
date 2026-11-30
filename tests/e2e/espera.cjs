@@ -13,12 +13,13 @@ const { launch, openApp, setUi, sleep, settle, Report } = require('./lib.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT_IMG = path.join(ROOT, 'public', 'loading');
 const OUT_JSON = path.join(ROOT, 'src', 'ui', 'loadingPoses.json');
-const TIPOS = ['tolva', 'batea', 'plataforma', 'furgon'];
+// TIPOS=cisterna,termico regenera solo esos (las demás imágenes y poses quedan como están).
+const TIPOS = process.env.TIPOS ? process.env.TIPOS.split(',') : ['tolva', 'batea', 'plataforma', 'furgon', 'cisterna', 'termico', 'portacontenedor', 'equipo'];
 
 async function run() {
   const report = new Report('espera');
   fs.mkdirSync(OUT_IMG, { recursive: true });
-  const poses = {};
+  const poses = fs.existsSync(OUT_JSON) ? JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')) : {};
   const browser = await launch();
   for (const [variant, mobile, scale] of [['d', false, 1.25], ['m', true, 2]]) {
     const { page, errors } = await openApp(browser, { mobile });
