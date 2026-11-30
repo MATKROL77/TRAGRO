@@ -11,6 +11,8 @@ const STR = (v, n = 200) => (typeof v === 'string' ? v.trim().slice(0, n) : v ==
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 
 /** Normaliza el lead a las columnas que se guardan (el resto se descarta). */
+const MACHINES = ['sembradora', 'cabezal', 'pulverizadora', 'tolva', 'mixer'];
+
 function normalizeLead(lead) {
   const price = Number(lead.priceUsd ?? lead.price_usd);
   return {
@@ -19,6 +21,7 @@ function normalizeLead(lead) {
     country: STR(lead.country, 80),
     region: STR(lead.region, 120),
     hectares: STR(lead.hectares, 40),
+    machine: MACHINES.includes(lead.machine) ? lead.machine : 'sembradora',
     phone: STR(lead.phone, 40),
     email: STR(lead.email, 160),
     comments: STR(lead.message ?? lead.comments, 2000),
@@ -65,7 +68,7 @@ async function saveLead(request, env, ctx) {
   const record = { id, ts, ...lead, ip_country: request.cf?.country ?? null };
   // clave con tiempo invertido: el listado de KV devuelve primero los más nuevos
   const key = `lead:${String(9_999_999_999_999 - now).padStart(13, '0')}:${id}`;
-  await env.LEADS.put(key, JSON.stringify(record), { metadata: { name: lead.name.slice(0, 80), config_code: lead.config_code, ts } });
+  await env.LEADS.put(key, JSON.stringify(record), { metadata: { name: lead.name.slice(0, 80), machine: lead.machine, config_code: lead.config_code, ts } });
   if (env.LEAD_WEBHOOK) {
     // aviso opcional (Slack/Make/Zapier…): no bloquea la respuesta
     const p = fetch(env.LEAD_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(record) }).catch(() => undefined);

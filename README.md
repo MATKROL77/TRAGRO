@@ -2,6 +2,15 @@
 
 Configurador 3D en tiempo real de una **sembradora de grano grueso de precisión para siembra directa**, generada 100 % en código (sin modelos descargados). Incluye reglas de compatibilidad, precio en vivo, animación de plegado o giro a transporte longitudinal, simulación de siembra sobre rastrojo con corte surco a surco, calculadoras agronómicas, validación de transporte por ruta, resumen con renders, PDF de cotización, consulta por WhatsApp o email, comparación A/B, link compartible, 4 idiomas, modo feria y modo embebido.
 
+**Cuatro máquinas más**, con el mismo panel, precio, rendimiento, chequeo de ruta, resumen, PDF y consulta:
+
+- **cabezal maicero / girasolero:** 4–24 surcos, plegable desde 12 y carro porta-cabezal. En Campo cosecha surco por surco detrás de una cosechadora.
+- **pulverizadora de arrastre:** 2.000–5.000 L y botalón de 18–36 m que pliega en 3 o 5 tramos, con abanicos de gotas por pico.
+- **tolva autodescargable:** 14–36 t, el sinfín se despliega y descarga en un camión.
+- **mixer forrajero:** vertical de 1–3 sinfines u horizontal, de 6 a 30 m³, con los sinfines girando en la mezcla.
+
+Se eligen con el selector de arriba o con `?maquina=cabezal|pulverizadora|tolva|mixer`. Las decisiones de diseño están en [`DECISIONES.md`](DECISIONES.md) y las capturas en [`docs/capturas/`](docs/capturas/README.md).
+
 > **Marca y valores de demostración.** "Umbral_exp" es una marca ficticia. Todos los precios, pesos, fórmulas y límites de transporte son de demo y se editan en JSON (ver `NOTAS.md`).
 
 ## Correr en local
@@ -24,6 +33,7 @@ Abrí http://localhost:5173. Parámetros útiles de URL:
 | `/embed` o `?embed` | modo embebido (sin encabezado, avisa cambios al sitio padre por `postMessage`) |
 | `?q=low` / `medium` / `high` | forzar calidad gráfica (por defecto se adapta sola) |
 | `?cfg=…` | configuración compartida (la genera el botón "Compartir") |
+| `?maquina=cabezal` / `pulverizadora` / `tolva` / `mixer` | abre esa máquina (sin parámetro: la sembradora) |
 
 ## Scripts
 
@@ -68,7 +78,9 @@ public/            HDRI y texturas CC0, fuentes del PDF, logo, _redirects y _hea
 3. Agregalo a `languages`, `tagline` y `pdfFooter` en `brand.json` y a los nombres de `ral.json`.
 4. `npm test` verifica que no falte ninguna clave. Si el alfabeto no es latino ni cirílico, sumá una fuente con esos glifos en `public/fonts/` para el PDF.
 
-## Sumar una familia de máquinas (pulverizadora, tolva autodescargable…)
+## Sumar una familia de máquinas
+
+Así se sumaron el cabezal, la pulverizadora, la tolva y el mixer: cada uno tiene su catálogo en `src/config/families/` (modelos, pasos, opciones, reglas, precios y parámetros de rendimiento), su layout puro y su modelo procedural en `src/machines/<familia>/`, y su rendimiento en `src/domain/machines.ts`.
 
 La arquitectura ya está preparada: el motor de reglas, el precio, la UI de pasos, la URL, el resumen y el PDF están dirigidos por el catálogo. Alcanza con:
 

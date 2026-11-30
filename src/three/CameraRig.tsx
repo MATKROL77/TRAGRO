@@ -4,10 +4,9 @@ import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { useStore, type CamPreset } from '../state/store';
-import { runtime, touchInteraction } from './runtime';
+import { isSeederModel, runtime, touchInteraction } from './runtime';
 import { prefersReducedMotion } from './motion';
 import { ROW } from '../machines/seeder/rowUnit';
-import { layoutBox } from './bounds';
 
 export interface Shot { pos: THREE.Vector3; target: THREE.Vector3 }
 /** Márgenes de pantalla ocupados por la UI (fracciones del alto/ancho del visor). */
@@ -124,7 +123,7 @@ function machineBox(forceTransport?: boolean): THREE.Box3 {
   if (!m) return new THREE.Box3(new THREE.Vector3(-4, 0, -2.5), new THREE.Vector3(4, 2, 2.5));
   const st = useStore.getState();
   const tr = forceTransport ?? (st.pose === 'transport' || m.state.poseT > 0.5);
-  return layoutBox(m.layout, tr).expandByVector(new THREE.Vector3(0.45, 0.1, 0.3));
+  return m.box(tr).expandByVector(new THREE.Vector3(0.45, 0.1, 0.3));
 }
 
 function anchorPos(name: string): THREE.Vector3 | null {
@@ -145,7 +144,7 @@ export function presetShot(p: CamPreset, aspect: number, scene: string, opts: Sh
   if (tb) pts.push(...boxCorners(tb));
   const midRowX = (() => {
     const m = runtime.model;
-    if (!m) return 0;
+    if (!m || !isSeederModel(m)) return 0;
     const xs = m.layout.rowX;
     return xs[Math.floor(xs.length / 2)] ?? 0;
   })();
@@ -172,7 +171,12 @@ export function presetShot(p: CamPreset, aspect: number, scene: string, opts: Sh
       return fitShot(hb, new THREE.Vector3(0.75, 0.55, 0.75), aspect, pads, 1.1, 4.5);
     }
     case 'ground': {
-      const x = midRowX + (runtime.model?.layout.spacing ?? 0.5) * 0.5;
+      const gm = runtime.model;
+      if (gm && !isSeederModel(gm)) {
+        // máquinas nuevas: encuadre propio de Campo (cosechando, pulverizando, descargando, mezclando)
+        return gm.fieldShot();
+      }
+      const x = midRowX + ((gm && isSeederModel(gm) ? gm.layout.spacing : undefined) ?? 0.5) * 0.5;
       return { pos: new THREE.Vector3(x + 0.35, 0.5, ROW.closing.z - 5.2), target: new THREE.Vector3(x - 0.3, 0.32, ROW.closing.z + 1.2) };
     }
     case 'front34':

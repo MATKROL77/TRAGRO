@@ -3,20 +3,21 @@ import { useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { useStore } from '../state/store';
-import { runtime } from './runtime';
-import { layoutBox } from './bounds';
+import { isSeederModel, runtime } from './runtime';
 import { DIM } from '../machines/seeder/layout';
 import { useT } from '../i18n/useT';
+import { FAMILY_HOTSPOTS } from '../machines/hotspots';
 
-/** Puntos técnicos. Los del cuerpo de siembra van agrupados en uno solo (no se pisan). */
+/** Puntos técnicos de la sembradora. Los del cuerpo de siembra van agrupados en uno solo (no se pisan). */
 export const HOTSPOTS = ['rowUnit', 'hoppers', 'transport', 'monitor'] as const;
-const ANCHOR: Record<(typeof HOTSPOTS)[number], string> = { rowUnit: 'hs-discs', hoppers: 'hs-hoppers', transport: 'hs-transport', monitor: 'hs-monitor' };
+const ANCHOR: Record<string, string> = { rowUnit: 'hs-discs', hoppers: 'hs-hoppers', transport: 'hs-transport', monitor: 'hs-monitor' };
+const anchorOf = (id: string) => ANCHOR[id] ?? `hs-${id}`;
 
 const v = new THREE.Vector3();
 const c = new THREE.Vector3();
 const toCam = new THREE.Vector3();
 
-function Spot({ id }: { id: (typeof HOTSPOTS)[number] }) {
+function Spot({ id }: { id: string }) {
   const g = useRef<THREE.Group>(null);
   const el = useRef<HTMLButtonElement>(null);
   const t = useT();
@@ -24,14 +25,14 @@ function Spot({ id }: { id: (typeof HOTSPOTS)[number] }) {
   const setHotspot = useStore((s) => s.setHotspot);
   useFrame(({ camera }) => {
     const m = runtime.model;
-    const a = m?.anchors[ANCHOR[id]];
+    const a = m?.anchors[anchorOf(id)];
     if (!m || !a || !g.current) return;
     a.getWorldPosition(v);
     g.current.position.copy(v);
     // oclusión barata: si el punto queda del otro lado de la máquina respecto de la cámara, se oculta
     // centro de la línea de cuerpos (no de la caja: la lanza la corre hacia adelante)
-    layoutBox(m.layout, false).getCenter(c);
-    c.z = (DIM.rowFrontZ + DIM.rowRearZ) / 2;
+    m.box(false).getCenter(c);
+    if (isSeederModel(m)) c.z = (DIM.rowFrontZ + DIM.rowRearZ) / 2;
     toCam.copy(camera.position).sub(c).setY(0).normalize();
     const side = v.clone().sub(c).setY(0);
     const behind = side.length() > 1.0 && side.normalize().dot(toCam) < -0.5;
@@ -61,6 +62,7 @@ function Spot({ id }: { id: (typeof HOTSPOTS)[number] }) {
 
 export function Hotspots() {
   const show = useStore((s) => s.showHotspots && s.scene === 'studio' && s.pose === 'work' && !s.detail && !s.sowing && !s.demo);
+  const family = useStore((s) => s.config.family);
   const [ready, setReady] = useState(false);
   const r = useRef(false);
   useFrame(() => {
@@ -73,8 +75,8 @@ export function Hotspots() {
   if (!show || !ready) return null;
   return (
     <group>
-      {HOTSPOTS.map((id) => (
-        <Spot key={id} id={id} />
+      {(FAMILY_HOTSPOTS[family] ?? []).map((h) => (
+        <Spot key={`${family}-${h.id}`} id={h.id} />
       ))}
     </group>
   );

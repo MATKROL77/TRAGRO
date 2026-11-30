@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { useStore } from '../state/store';
 import { useT } from '../i18n/useT';
 import { useFmt } from './format';
-import { useCountUpText, usePerformance, usePrice, useTransportCheck } from './hooks';
+import { useCountUpText, useMachinePerf, usePerformance, usePrice, useTransportCheck } from './hooks';
+import { formatKpi } from '../services/summaryData';
 import { leadTimeDays } from '../domain/pricing';
-import { catalog, isBasic, isRecommended } from '../domain/catalog';
+import { catalogOf, isBasic, isRecommended } from '../domain/catalog';
 import { IconCheck, IconChevron, IconWarn } from './icons';
 
 /** Texto corto del semáforo de ruta ("Ruta: no apta" → "No apta"); el texto completo queda en el título. */
@@ -19,7 +20,10 @@ function roadShort(full: string, level: string): string {
 export function goToTransport() {
   const st = useStore.getState();
   st.setPanelTab('config');
-  st.setStep(Math.max(0, catalog.steps.findIndex((x) => x.id === 'transport')));
+  const steps = catalogOf(st.config).steps;
+  // el paso donde se decide cómo viaja: "transport" o el primero con un grupo de ruta
+  const road = steps.findIndex((x) => x.id === 'transport' || x.groups.some((g) => catalogOf(st.config).groups.find((d) => d.id === g)?.road));
+  st.setStep(Math.max(0, road));
   st.focus('overview');
   window.setTimeout(() => document.getElementById('transport-check')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
 }
@@ -30,6 +34,9 @@ export function PriceHeader() {
   const f = useFmt();
   const price = usePrice();
   const perf = usePerformance();
+  const mperf = useMachinePerf();
+  const lang = useStore((s) => s.lang);
+  const units = useStore((s) => s.units);
   const chk = useTransportCheck();
   const hide = useStore((s) => s.hidePrices);
   const amountRef = useCountUpText<HTMLSpanElement>(price.total, (v) => (hide ? t('price.hidden') : f.money(Math.round(v / 10) * 10)));
@@ -65,7 +72,14 @@ export function PriceHeader() {
           </button>
         </div>
       )}
-      {open && (
+      {open && mperf && (
+        <div className="pcard-kpis">
+          {mperf.headline.map((k) => (
+            <div key={k.id}><span>{t(`perf.k.${k.id}`)}</span><strong>{formatKpi(k, lang, units)}</strong></div>
+          ))}
+        </div>
+      )}
+      {open && !mperf && (
         <div className="pcard-kpis">
           <div><span>{t('perf.width')}</span><strong>{f.q(perf.widthM, 'length', 2)}</strong></div>
           <div><span>{t('perf.haH')}</span><strong>{f.q(perf.haPerHour, 'areaRate', 2)}</strong></div>

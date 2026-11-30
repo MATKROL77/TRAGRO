@@ -8,6 +8,7 @@ import {
   barBetween, cylinderX, cylinderZ, frustumGeo, hexBolt, mergeAll, roundedBox, sagHose, tube, wheelSet, updateTube, withDetail } from './parts';
 import { warningStripes } from '../../three/textures';
 import { glbNode, glbPart, glbRowLod, glbRowParts, glbTank, glbWheel, SMALL } from './glbParts';
+import { layoutBox } from '../../three/bounds';
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
@@ -310,6 +311,17 @@ export class SeederModel {
   }
 
   state: SeederState = { poseT: 0, distance: 0 };
+  readonly family = 'seeder';
+  /** (interfaz común con las máquinas nuevas) */
+  working = false;
+  setContext(_scene: string) {}
+  vehicle(_scene: string): 'tractor' | 'self' {
+    return 'tractor';
+  }
+  /** caja en trabajo o transporte, desde el layout (coincide con las cotas calculadas) */
+  box(transport: boolean): THREE.Box3 {
+    return layoutBox(this.layout, transport);
+  }
 
   private initialX(prev?: SeederModel | null): number[] {
     const n = this.targetX.length;

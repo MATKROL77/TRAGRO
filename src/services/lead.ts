@@ -15,6 +15,8 @@ export interface Lead {
   country: string;
   region: string;
   hectares: string;
+  /** sembradora | cabezal | pulverizadora | tolva | mixer */
+  machine: string;
   phone: string;
   email: string;
   message: string;

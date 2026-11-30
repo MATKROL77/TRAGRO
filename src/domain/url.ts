@@ -1,4 +1,4 @@
-import { sanitizeConfig } from './catalog';
+import { SLUGS, createDefaultConfig, sanitizeConfig, slugOf } from './catalog';
 import { resolve } from './rules';
 import type { Configuration, Lang, UnitSystem } from './types';
 
@@ -42,10 +42,11 @@ export function encodeConfig(cfg: Configuration): string {
 export function decodeConfig(code: string): Configuration | null {
   try {
     const raw = JSON.parse(b64urlDecode(code)) as {
-      v: number; m: string; r: number; s: number; o: Record<string, string>; c?: string[]; t?: string;
+      v: number; f?: string; m: string; r: number; s: number; o: Record<string, string>; c?: string[]; t?: string;
     };
     if (raw.v !== 1) return null;
     const cfg = sanitizeConfig({
+      family: raw.f ?? 'seeder',
       model: raw.m,
       rows: raw.r,
       spacingCm: raw.s,
@@ -66,6 +67,7 @@ export function buildShareUrl(base: string, s: SharedState): string {
   u.searchParams.set('cfg', encodeConfig(s.config));
   if (s.lang) u.searchParams.set('lang', s.lang);
   if (s.units) u.searchParams.set('u', s.units === 'imperial' ? 'imp' : 'met');
+  if (s.config.family !== 'seeder') u.searchParams.set('maquina', slugOf(s.config.family));
   return u.toString();
 }
 
@@ -82,6 +84,9 @@ export function parseShareUrl(href: string): Partial<SharedState> {
   const units = u.searchParams.get('u');
   if (units === 'imp') out.units = 'imperial';
   if (units === 'met') out.units = 'metric';
+  // ?maquina=cabezal|pulverizadora|tolva|mixer|sembradora: elige la máquina (manda sobre una cfg de otra)
+  const fam = SLUGS[(u.searchParams.get('maquina') ?? u.searchParams.get('machine') ?? '').toLowerCase()];
+  if (fam && out.config?.family !== fam) out.config = createDefaultConfig(fam);
   return out;
 }
 
@@ -109,5 +114,8 @@ export function liveUrl(href: string, s: SharedState): string {
   else u.searchParams.delete('lang');
   if (s.units === 'imperial') u.searchParams.set('u', 'imp');
   else u.searchParams.delete('u');
+  if (s.config.family !== 'seeder') u.searchParams.set('maquina', slugOf(s.config.family));
+  else u.searchParams.delete('maquina');
+  u.searchParams.delete('machine');
   return u.toString();
 }

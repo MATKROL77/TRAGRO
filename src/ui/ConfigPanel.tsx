@@ -3,11 +3,11 @@ import { motion } from 'framer-motion';
 import { useStore } from '../state/store';
 import { useT } from '../i18n/useT';
 import { useFmt } from './format';
-import { catalog, getGroup, getModel, rowsRange, widthM } from '../domain/catalog';
+import { catalogOf, getGroup, getModel, rowsRange, usesRows, widthM } from '../domain/catalog';
 import { isGroupVisible, optionStatus } from '../domain/rules';
 import { fromPrice, optionPrice, recommendedPrice } from '../domain/pricing';
 import { checkTransport } from '../domain/transport';
-import { useTransportCheck } from './hooks';
+import { useMachineWarnings, useTransportCheck } from './hooks';
 import { IconBack, IconChevron, IconInfo, IconWarn, IconCheck } from './icons';
 import brand from '../config/brand.json';
 import ral from '../config/ral.json';
@@ -38,7 +38,7 @@ function OptionCard({ group, option }: { group: string; option: string }) {
       ? status.notices.map((n) => `${t(`groups.${n.group}.name`)}: ${t(`options.${n.group}.${n.to}.name`)}`).join(' · ')
       : '';
   const desc = t(`options.${group}.${option}.desc`);
-  const road = group === 'transport' && !disabled ? <RoadWarning option={option} /> : null;
+  const road = (group === 'transport' || g.road) && !disabled ? <RoadWarning group={group} option={option} /> : null;
   return (
     <button
       type="button"
@@ -74,33 +74,55 @@ function OptionCard({ group, option }: { group: string; option: string }) {
 }
 
 /** Aviso en la tarjeta de transporte: cómo queda la máquina en ruta con esa opción. */
-function RoadWarning({ option }: { option: string }) {
+function RoadWarning({ group, option }: { group: string; option: string }) {
   const t = useT();
   const f = useFmt();
   const config = useStore((s) => s.config);
   const profile = useStore((s) => s.transportProfile);
-  const chk = useMemo(() => checkTransport({ ...config, selections: { ...config.selections, transport: option } }, profile), [config, option, profile]);
+  const chk = useMemo(() => checkTransport({ ...config, selections: { ...config.selections, [group]: option } }, profile), [config, group, option, profile]);
   if (chk.level === 'green') return <span className="opt-road ok"><IconCheck size={14} /> {t('transport.optOk', { w: f.q(chk.width.value, 'length', 2), h: f.q(chk.height.value, 'length', 2) })}</span>;
+  // máquinas nuevas: si lo que pasa del límite es el largo del conjunto (carro, cosechadora), decirlo
+  const rank = { green: 0, yellow: 1, red: 2 };
+  if (config.family !== 'seeder' && rank[chk.length.level] >= rank[chk.width.level] && rank[chk.length.level] >= rank[chk.height.level]) {
+    return (
+      <span className={`opt-road ${chk.level}`}>
+        <IconWarn size={14} /> {t(`transport.optLen.${chk.level}`, { w: f.q(chk.width.value, 'length', 2), h: f.q(chk.height.value, 'length', 2), l: f.q(chk.length.value, 'length', 1) })}
+      </span>
+    );
+  }
   return (
     <span className={`opt-road ${chk.level}`}>
-      <IconWarn size={14} /> {t(`transport.opt.${chk.level}`, { width: f.q(config.rows * config.spacingCm / 100, 'length', 2), w: f.q(chk.width.value, 'length', 2), h: f.q(chk.height.value, 'length', 2) })}
+      <IconWarn size={14} /> {t(`transport.opt.${chk.level}`, { width: f.q(widthM(config), 'length', 2), w: f.q(chk.width.value, 'length', 2), h: f.q(chk.height.value, 'length', 2) })}
     </span>
   );
 }
 
-/** Resumen del chequeo de ruta, arriba del paso Transporte (donde se decide). */
-function TransportCheckCard() {
+/** Resumen del chequeo de ruta, arriba del paso donde se decide cómo viaja (con la opción que lo mejora). */
+function TransportCheckCard({ groups }: { groups: string[] }) {
   const t = useT();
   const f = useFmt();
   const chk = useTransportCheck();
   const config = useStore((s) => s.config);
   const profile = useStore((s) => s.transportProfile);
   const select = useStore((s) => s.select);
-  const other = config.selections.transport === 'fold' ? 'longitudinal' : 'fold';
-  const otherChk = useMemo(() => checkTransport({ ...config, selections: { ...config.selections, transport: other } }, profile), [config, other, profile]);
   const order = { green: 0, yellow: 1, red: 2 };
-  const otherAllowed = optionStatus(config, 'transport', other).state !== 'disabled';
-  const better = otherAllowed && order[otherChk.level] < order[chk.level];
+  // la mejor alternativa (una sola opción distinta) dentro de los grupos de ruta del paso
+  const alt = useMemo(() => {
+    let best: { group: string; option: string; level: number } | null = null;
+    for (const g of groups) {
+      const def = getGroup(g);
+      if (!def) continue;
+      for (const o of def.options) {
+        if (o.id === config.selections[g] || optionStatus(config, g, o.id).state === 'disabled') continue;
+        const lv = order[checkTransport({ ...config, selections: { ...config.selections, [g]: o.id } }, profile).level];
+        if (lv < order[chk.level] && (!best || lv < best.level)) best = { group: g, option: o.id, level: lv };
+      }
+    }
+    return best;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [config, profile, chk.level, groups.join()]);
+  const other = alt?.option ?? '';
+  const better = !!alt;
   return (
     <div id="transport-check" className={`tr-card tr-${chk.level}`} role={chk.level === 'red' ? 'alert' : 'status'}>
       <div className="tr-card-head">
@@ -110,8 +132,8 @@ function TransportCheckCard() {
       </div>
       <p>{t(`transport.${chk.level}`)}</p>
       {better && (
-        <button type="button" className="btn btn-secondary btn-xs" onClick={() => select('transport', other)}>
-          {t('transport.switchTo', { mode: t(`options.transport.${other}.name`) })}
+        <button type="button" className="btn btn-secondary btn-xs" onClick={() => select(alt!.group, other)}>
+          {t('transport.switchTo', { mode: t(`options.${alt!.group}.${other}.name`) })}
         </button>
       )}
     </div>
@@ -159,9 +181,11 @@ function StepModel() {
   const setModel = useStore((s) => s.setModel);
   const hide = useStore((s) => s.hidePrices);
   const destination = useStore((s) => s.destination);
+  const cat = catalogOf(config);
+  const rowsFam = usesRows(config.family);
   return (
     <div className="models" role="radiogroup" aria-label={t('steps.model.name')}>
-      {catalog.models.map((m) => {
+      {cat.models.map((m) => {
         const from = fromPrice(m.id, destination);
         const rec = recommendedPrice(m.id, destination);
         const sel = config.model === m.id;
@@ -170,7 +194,7 @@ function StepModel() {
           <button key={m.id} type="button" role="radio" aria-checked={sel} className={`model${sel ? ' is-selected' : ''}`} onClick={() => setModel(m.id)}>
             <span className="model-tier">{t(`models.${m.id}.tier`)}</span>
             <span className="model-name">{t(`models.${m.id}.name`)}</span>
-            <span className="model-rows">{t('models.rowsRange', { min: range.min, max: range.max })}</span>
+            {rowsFam && <span className="model-rows">{t('models.rowsRange', { min: range.min, max: range.max })}</span>}
             <span className="model-desc">{t(`models.${m.id}.desc`)}</span>
             {!hide && (
               <span className="model-from">
@@ -178,7 +202,7 @@ function StepModel() {
                 <span className="model-rec">{t('models.recommended')}: {f.money(rec)}</span>
               </span>
             )}
-            <ModelGlyph tier={m.tier} />
+            <ModelGlyph tier={m.tier} family={config.family} />
           </button>
         );
       })}
@@ -186,8 +210,9 @@ function StepModel() {
   );
 }
 
-function ModelGlyph({ tier }: { tier: string }) {
+function ModelGlyph({ tier, family }: { tier: string; family: string }) {
   const n = { compact: 5, medium: 8, large: 11, xl: 15 }[tier] ?? 8;
+  if (family !== 'seeder') return <FamilyGlyph family={family} scale={0.6 + n / 25} />;
   return (
     <svg className="model-glyph" viewBox="0 0 160 26" aria-hidden>
       <rect x={80 - n * 5} y="6" width={n * 10} height="4" rx="1.5" fill="currentColor" />
@@ -204,9 +229,10 @@ function StepRows() {
   const config = useStore((s) => s.config);
   const setRows = useStore((s) => s.setRows);
   const setSpacing = useStore((s) => s.setSpacing);
-  const model = getModel(config.model);
+  const model = getModel(config.model, config.family);
   const range = rowsRange(model, config.spacingCm);
   const w = widthM(config);
+  const cat = catalogOf(config);
   return (
     <div className="rows-step">
       <div className="field">
@@ -222,7 +248,7 @@ function StepRows() {
       <fieldset className="group">
         <legend className="group-title">{t('rows.spacing')}</legend>
         <div className="chips" role="radiogroup" aria-label={t('rows.spacing')}>
-          {catalog.spacingsCm.map((s) => (
+          {cat.spacingsCm.map((s) => (
             <button key={s} type="button" role="radio" aria-checked={config.spacingCm === s} className={`chip${config.spacingCm === s ? ' is-selected' : ''}`} onClick={() => setSpacing(s)}>
               {f.q(s, 'lengthCm', s % 1 ? 1 : f.units === 'imperial' ? 1 : 0)}
             </button>
@@ -235,6 +261,80 @@ function StepRows() {
         <span className="width-formula">{t('rows.formula', { rows: config.rows, spacing: f.q(config.spacingCm, 'lengthCm', 1) })}</span>
       </div>
     </div>
+  );
+}
+
+/** Avisos de la configuración (no bloquean) con la opción sugerida, en el paso del grupo involucrado. */
+function WarningsCard({ groups }: { groups: string[] }) {
+  const t = useT();
+  const warnings = useMachineWarnings();
+  const select = useStore((s) => s.select);
+  const list = warnings.filter((w) => groups.includes(w.group));
+  if (!list.length) return null;
+  return (
+    <>
+      {list.map((w) => (
+        <div key={w.id} className={`tr-card tr-${w.level === 'warn' ? 'yellow' : 'green'} warn-card`} role={w.level === 'warn' ? 'alert' : 'status'} data-testid={`warning-${w.id}`}>
+          <div className="tr-card-head">
+            {w.level === 'warn' ? <IconWarn size={16} /> : <IconInfo size={16} />}
+            <strong>{t(w.level === 'warn' ? 'warnings.title' : 'warnings.info')}</strong>
+          </div>
+          <p>{t(`warnings.${w.id}`, w.vars)}</p>
+          {w.suggest && (
+            <button type="button" className="btn btn-secondary btn-xs" onClick={() => select(w.suggest!.group, w.suggest!.option)}>
+              {t('transport.switchTo', { mode: t(`options.${w.suggest.group}.${w.suggest.option}.name`) })}
+            </button>
+          )}
+        </div>
+      ))}
+    </>
+  );
+}
+
+/** Ícono simple de cada máquina (selector y tarjetas de modelo). */
+export function FamilyGlyph({ family, scale = 1 }: { family: string; scale?: number }) {
+  const k = Math.max(0.6, Math.min(1.25, scale));
+  const tr = `translate(80 13) scale(${k}) translate(-80 -13)`;
+  return (
+    <svg className="model-glyph" viewBox="0 0 160 26" aria-hidden>
+      <g transform={tr} fill="currentColor">
+        {family === 'header' && (
+          <>
+            <rect x="22" y="13" width="116" height="7" rx="2" />
+            {Array.from({ length: 10 }, (_, i) => <path key={i} d={`M${24 + i * 11.6} 13 l5.8 -9 l5.8 9z`} opacity="0.75" />)}
+          </>
+        )}
+        {family === 'sprayer' && (
+          <>
+            <rect x="6" y="9" width="148" height="2.5" rx="1" />
+            <rect x="62" y="3" width="36" height="14" rx="6" />
+            <circle cx="68" cy="21" r="4" /><circle cx="92" cy="21" r="4" />
+            {Array.from({ length: 14 }, (_, i) => <path key={i} d={`M${10 + i * 10.4} 12 l-2.5 6 h5z`} opacity="0.55" />)}
+          </>
+        )}
+        {family === 'cart' && (
+          <>
+            <path d="M48 3 h56 l-8 14 h-40z" />
+            <rect x="100" y="2" width="38" height="3" rx="1.5" transform="rotate(-18 100 4)" />
+            <circle cx="66" cy="21" r="4.5" /><circle cx="86" cy="21" r="4.5" />
+          </>
+        )}
+        {family === 'mixer' && (
+          <>
+            <path d="M52 3 h56 l-6 15 h-44z" />
+            <rect x="46" y="17" width="68" height="3" rx="1.5" />
+            <circle cx="80" cy="22" r="3.5" />
+            <path d="M70 6 q10 6 20 0" fill="none" stroke="var(--bg, #fff)" strokeWidth="1.6" />
+          </>
+        )}
+        {family === 'seeder' && (
+          <>
+            <rect x="20" y="6" width="120" height="4" rx="1.5" />
+            {Array.from({ length: 10 }, (_, i) => <circle key={i} cx={26 + i * 12} cy="18" r="3.2" opacity="0.65" />)}
+          </>
+        )}
+      </g>
+    </svg>
   );
 }
 
@@ -339,8 +439,10 @@ export function ConfigPanel() {
   const step = useStore((s) => s.step);
   const setStep = useStore((s) => s.setStep);
   const focus = useStore((s) => s.focus);
-  const steps = catalog.steps;
-  const cur = steps[step];
+  const family = useStore((s) => s.config.family);
+  const steps = catalogOf(family).steps;
+  const cur = steps[Math.min(step, steps.length - 1)];
+  const roadGroups = cur.groups.filter((g) => g === 'transport' || getGroup(g)?.road);
   const go = (i: number) => {
     setStep(i);
     const f = steps[i].focus;
@@ -363,13 +465,14 @@ export function ConfigPanel() {
       <div className="step-head">
         <span className="step-kicker">{t('nav.step', { n: step + 1, total: steps.length })}</span>
         <h2 className="step-title">{t(`steps.${cur.id}.name`)}</h2>
-        <p className="step-hint">{t(`steps.${cur.id}.hint`)}</p>
+        <p className="step-hint">{t(cur.id === 'model' && family !== 'seeder' ? 'steps.model.hintMachine' : `steps.${cur.id}.hint`)}</p>
       </div>
       <div className="step-body">
         <motion.div key={cur.id} initial={{ opacity: 0.35, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.14, ease: 'easeOut' }}>
           {cur.id === 'model' && <StepModel />}
           {cur.id === 'rows' && <StepRows />}
-          {cur.id === 'transport' && <TransportCheckCard />}
+          {(cur.id === 'transport' || roadGroups.length > 0) && <TransportCheckCard groups={roadGroups} />}
+          <WarningsCard groups={cur.groups} />
           {cur.id === 'custom' && <StepCustom />}
           {cur.groups.map((g) => (
             <GroupBlock key={g} id={g} />

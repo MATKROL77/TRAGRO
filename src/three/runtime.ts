@@ -1,8 +1,15 @@
 import type { SeederModel } from '../machines/seeder/SeederModel';
+import type { GenericMachine } from '../machines/common/GenericMachine';
+
+/** Modelo en pantalla: la sembradora (con su layout) o una de las máquinas nuevas. */
+export type AnyModel = SeederModel | GenericMachine;
+export function isSeederModel(m: AnyModel | null | undefined): m is SeederModel {
+  return !!m && 'layout' in m;
+}
 
 /** Estado mutable por frame (no React): evita renders de React a 60 fps. */
 export const runtime = {
-  model: null as SeederModel | null,
+  model: null as AnyModel | null,
   /** metros recorridos (para giro de ruedas, discos y desplazamiento del terreno) */
   distance: 0,
   /** velocidad actual en m/s (amortiguada) */

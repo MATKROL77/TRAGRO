@@ -2,7 +2,8 @@ import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
-import { runtime } from './runtime';
+import { isSeederModel, runtime } from './runtime';
+import { extentOf } from '../machines/registry';
 import { useStore } from '../state/store';
 import { QUALITY_PRESETS } from '../render-kit/quality';
 import { ModelContactShadows, SharedEnvironment, useExposure } from '../render-kit/lighting';
@@ -17,11 +18,13 @@ export function KeyLight({ intensity = 2.2, position = [6, 11, 7] as [number, nu
   const quality = useStore((s) => s.quality);
   const config = useStore((s) => s.config);
   const pose = useStore((s) => s.pose);
+  // máquinas nuevas: las opciones también cambian el tamaño (botalón, capacidad, volumen)
+  const selKey = config.family === 'seeder' ? '' : JSON.stringify(config.selections);
   useEffect(() => {
     const l = light.current;
     if (!l) return;
     const m = runtime.model;
-    const w = m ? Math.max(m.layout.barLength, m.layout.transportDims.length) : 10;
+    const w = m && isSeederModel(m) ? Math.max(m.layout.barLength, m.layout.transportDims.length) : config.family !== 'seeder' ? extentOf(config) : 10;
     const half = w / 2 + 3;
     const cam = l.shadow.camera;
     cam.left = -half;
@@ -38,7 +41,8 @@ export function KeyLight({ intensity = 2.2, position = [6, 11, 7] as [number, nu
       (l.shadow as unknown as { map: null }).map = null;
     }
     l.shadow.needsUpdate = true;
-  }, [config.rows, config.spacingCm, config.model, pose, quality]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [config.rows, config.spacingCm, config.model, pose, quality, selKey]);
   return (
     <directionalLight
       ref={light}
@@ -132,8 +136,24 @@ export function StudioScene() {
       runtime.studioMounted = false;
     };
   }, [scene]);
-  useFrame(() => {
+  // Niebla según la distancia de la cámara a la máquina: de cerca, la de siempre (funde el piso con el fondo);
+  // de lejos (máquinas anchas, vista lateral o superior) se afina para que la máquina no quede lavada.
+  // A la distancia del centro de la máquina la niebla queda por debajo del 4 %.
+  const center = useMemo(() => new THREE.Vector3(), []);
+  const ver = useRef(-1);
+  useFrame(({ camera }) => {
     runtime.frames++;
+    const f = scene.fog as THREE.FogExp2 | null;
+    if (!f || !('density' in f) || !runtime.studioMounted) return;
+    const m = runtime.model;
+    const key = runtime.modelVersion * 2 + ((m?.state.poseT ?? 0) > 0.5 ? 1 : 0);
+    if (m && key !== ver.current) {
+      ver.current = key;
+      m.box((m.state.poseT ?? 0) > 0.5).getCenter(center);
+    }
+    const d = Math.max(1, camera.position.distanceTo(center));
+    const density = Math.min(0.024, 0.2 / d);
+    if (Math.abs(f.density - density) > 1e-5) f.density = density;
   });
   useExposure(1.0);
   const quality = useStore((s) => s.quality);

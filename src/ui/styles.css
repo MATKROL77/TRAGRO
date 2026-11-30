@@ -811,3 +811,26 @@ body.labels-off .hotspot, body.labels-off .dim-label, body.labels-off .part-labe
 }
 /* tarjeta de precio como cotizador: sin la etiqueta "Precio orientativo", el monto a la derecha */
 .pcard-toggle { margin-left: auto; }
+
+/* ------------------------------------------------------------------ selector de máquina */
+.msel { min-width: 0; }
+.msel-track { display: flex; gap: 4px; padding: 3px; background: var(--bg, #f3f0ea); border: 1px solid var(--line); border-radius: 12px; }
+.msel-btn { display: flex; align-items: center; gap: 6px; border: 0; background: transparent; color: var(--muted); font: 600 13px/1 inherit; font-family: inherit; padding: 6px 10px; border-radius: 9px; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
+.msel-btn:hover { color: var(--ink); background: rgba(0,0,0,.04); }
+.msel-btn.is-selected { background: var(--card, #fff); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.msel-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.msel-ico { display: inline-flex; width: 30px; height: 14px; color: currentColor; }
+.msel-ico .model-glyph { width: 30px; height: 14px; margin: 0; position: static; opacity: 1; }
+.msel-btn.is-selected .msel-ico { color: var(--accent-d, var(--accent)); }
+.header .msel { margin-left: 8px; overflow-x: auto; scrollbar-width: none; }
+.header .msel::-webkit-scrollbar { display: none; }
+@media (max-width: 1240px) { .header .msel-name { display: none; } .header .msel-btn { padding: 6px 8px; } }
+@media (max-width: 1240px) { .header .msel-btn.is-selected .msel-name { display: inline; } }
+.msel-compact { background: var(--card, #fff); border-bottom: 1px solid var(--line); padding: 6px 10px; overflow-x: auto; scrollbar-width: none; }
+.msel-compact::-webkit-scrollbar { display: none; }
+.msel-compact .msel-track { width: max-content; min-width: 100%; justify-content: space-between; }
+.msel-compact .msel-btn { flex-direction: column; gap: 3px; font-size: 11px; padding: 5px 7px; flex: 1 0 auto; }
+.app.has-msel { grid-template-rows: var(--head-h) auto minmax(0, 1fr); }
+.app.is-embed.has-msel { grid-template-rows: auto minmax(0, 1fr); }
+.warn-card { margin-bottom: 12px; }
+.nowebgl-img { width: min(520px, 90%); border-radius: 12px; margin-bottom: 12px; }

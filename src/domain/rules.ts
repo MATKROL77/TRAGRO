@@ -1,17 +1,30 @@
 import rulesJson from '../config/rules.json';
-import { catalog, getGroup, getModel, rowsRange, widthM } from './catalog';
+import { catalogOf, getGroup, getModel, rowsRange, widthM } from './catalog';
 import type { Condition, Configuration, Notice, OptionStatus, RuleDef } from './types';
 
+/** Reglas de la sembradora (src/config/rules.json). */
 export const rules = (rulesJson as unknown as { rules: RuleDef[] }).rules;
 
+/** Reglas de la familia de la configuración (cada máquina tiene las suyas). */
+export function rulesFor(cfg: Pick<Configuration, 'family'>): RuleDef[] {
+  const c = catalogOf(cfg.family);
+  return c.family === 'seeder' ? rules : c.rules ?? [];
+}
+
+/** Todas las reglas de todas las familias (para traducciones y pruebas). */
+export function allRules(): RuleDef[] {
+  return [...rules, ...['header', 'sprayer', 'cart', 'mixer'].flatMap((f) => catalogOf(f).rules ?? [])];
+}
+
 export function evalCondition(c: Condition, cfg: Configuration): boolean {
-  const model = getModel(cfg.model);
+  const model = getModel(cfg.model, cfg.family);
   if (c.tier && !c.tier.includes(model.tier)) return false;
   if (c.model && !c.model.includes(model.id)) return false;
   const w = widthM(cfg);
   if (c.widthGt !== undefined && !(w > c.widthGt + 1e-9)) return false;
   if (c.widthLte !== undefined && !(w <= c.widthLte + 1e-9)) return false;
   if (c.rowsGt !== undefined && !(cfg.rows > c.rowsGt)) return false;
+  if (c.rowsLte !== undefined && !(cfg.rows <= c.rowsLte)) return false;
   if (c.sel) {
     for (const [g, allowed] of Object.entries(c.sel)) {
       if (!allowed.includes(cfg.selections[g])) return false;
@@ -44,7 +57,7 @@ function firstAllowed(groupId: string, allowed: string[], cfg: Configuration): s
 }
 
 function hardViolations(cfg: Configuration): RuleDef[] {
-  return rules.filter((r) => isHardRule(r) && evalCondition(r.if, cfg) && !r.then.allowed.includes(cfg.selections[r.then.group]));
+  return rulesFor(cfg).filter((r) => isHardRule(r) && evalCondition(r.if, cfg) && !r.then.allowed.includes(cfg.selections[r.then.group]));
 }
 
 /**
@@ -55,7 +68,7 @@ export function resolve(input: Configuration, changedGroup?: string): { config: 
   let cfg: Configuration = { ...input, selections: { ...input.selections } };
   const notices: Notice[] = [];
   // Surcos dentro de rango.
-  const model = getModel(cfg.model);
+  const model = getModel(cfg.model, cfg.family);
   const range = rowsRange(model, cfg.spacingCm);
   if (cfg.rows < range.min || cfg.rows > range.max) {
     const to = Math.min(range.max, Math.max(range.min, cfg.rows));
@@ -64,7 +77,7 @@ export function resolve(input: Configuration, changedGroup?: string): { config: 
   }
   for (let iter = 0; iter < 12; iter++) {
     let changed = false;
-    for (const r of rules) {
+    for (const r of rulesFor(cfg)) {
       if (!evalCondition(r.if, cfg)) continue;
       const current = cfg.selections[r.then.group];
       if (r.then.allowed.includes(current)) continue;
@@ -114,9 +127,9 @@ export function optionStatus(cfg: Configuration, group: string, option: string):
 }
 
 export function isValid(cfg: Configuration): boolean {
-  return rules.every((r) => !evalCondition(r.if, cfg) || r.then.allowed.includes(cfg.selections[r.then.group]));
+  return rulesFor(cfg).every((r) => !evalCondition(r.if, cfg) || r.then.allowed.includes(cfg.selections[r.then.group]));
 }
 
-export function allGroupIds(): string[] {
-  return catalog.groups.map((g) => g.id);
+export function allGroupIds(family = 'seeder'): string[] {
+  return catalogOf(family).groups.map((g) => g.id);
 }

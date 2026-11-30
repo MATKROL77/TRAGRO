@@ -12,7 +12,13 @@ import { configNumber } from '../domain/url';
 import { IconCamera, IconClose, IconFold, IconFull, IconInfo, IconMore, IconPause, IconPlay, IconShot, IconUnit } from './icons';
 import { usePerformance } from './hooks';
 import { getCrop } from '../domain/agronomy';
-import { catalog, getModel, rowsRange } from '../domain/catalog';
+import { catalogOf, getModel, rowsRange, slugOf } from '../domain/catalog';
+import { hotspotStep } from '../machines/hotspots';
+import { isSeederModel } from '../three/runtime';
+import { useMachinePerf } from './hooks';
+import { formatKpi } from '../services/summaryData';
+import type { CartModel } from '../machines/cart/CartModel';
+import type { SprayerModel } from '../machines/sprayer/SprayerModel';
 import type { Notice } from '../domain/types';
 
 const PRESETS: CamPreset[] = ['front34', 'side', 'rear', 'top', 'rowUnit', 'hoppers', 'ground'];
@@ -26,6 +32,8 @@ export function ViewerToolbar() {
   const showTractor = useStore((s) => s.showTractor);
   const showHotspots = useStore((s) => s.showHotspots);
   const autoFocus = useStore((s) => s.autoFocus);
+  const family = useStore((s) => s.config.family);
+  const seeder = family === 'seeder';
   const st = useStore.getState;
   const [camOpen, setCamOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -70,7 +78,8 @@ export function ViewerToolbar() {
   };
   const scenes: SceneId[] = ['studio', 'field', 'road'];
   const isRoad = scene === 'road';
-  const playLabel = sowing ? t('toolbar.stopSow') : isRoad ? t('toolbar.drive') : t('toolbar.sow');
+  const workLabel = seeder ? t('toolbar.sow') : t(`families.${family}.play`);
+  const playLabel = sowing ? t('toolbar.stopSow') : isRoad ? t('toolbar.drive') : workLabel;
   const foldLabel = pose === 'work' ? t('toolbar.fold') : t('toolbar.unfold');
   const detailLabel = detail ? t('toolbar.exitDetail') : t('toolbar.detail');
   return (
@@ -82,7 +91,7 @@ export function ViewerToolbar() {
         </button>
         {camOpen && (
           <div className="pop pop-up" role="menu">
-            {PRESETS.filter((p) => p !== 'ground' || scene === 'field').map((p) => (
+            {PRESETS.filter((p) => (p !== 'ground' || scene === 'field') && (seeder || (p !== 'rowUnit' && p !== 'hoppers'))).map((p) => (
               <button key={p} role="menuitem" type="button" onClick={() => { st().requestCam(p); setCamOpen(false); touchInteraction(); }}>
                 {t(`toolbar.cam.${p}`)}
               </button>
@@ -107,16 +116,20 @@ export function ViewerToolbar() {
         title={playLabel}
       >
         {sowing ? <IconPause size={16} /> : <IconPlay size={16} />}
-        <StableLabel className="tb-label" current={playLabel} all={[t('toolbar.stopSow'), t('toolbar.drive'), t('toolbar.sow')]} />
+        <StableLabel className="tb-label" current={playLabel} all={[t('toolbar.stopSow'), t('toolbar.drive'), workLabel]} />
       </button>
-      <button type="button" className={`tb-btn${pose === 'transport' ? ' is-sel' : ''}`} onClick={fold} title={foldLabel} aria-label={foldLabel}>
-        <IconFold size={17} />
-        <StableLabel className="tb-label tb-label-wide" current={foldLabel} all={[t('toolbar.fold'), t('toolbar.unfold')]} />
-      </button>
-      <button type="button" className={`tb-btn${detail ? ' is-sel' : ''}`} onClick={() => st().setDetail(!detail)} title={detailLabel} aria-label={detailLabel}>
-        <IconUnit size={17} />
-        <StableLabel className="tb-label tb-label-wide" current={detailLabel} all={[t('toolbar.detail'), t('toolbar.exitDetail')]} />
-      </button>
+      {family !== 'mixer' && (
+        <button type="button" className={`tb-btn${pose === 'transport' ? ' is-sel' : ''}`} onClick={fold} title={foldLabel} aria-label={foldLabel}>
+          <IconFold size={17} />
+          <StableLabel className="tb-label tb-label-wide" current={foldLabel} all={[t('toolbar.fold'), t('toolbar.unfold')]} />
+        </button>
+      )}
+      {seeder && (
+        <button type="button" className={`tb-btn${detail ? ' is-sel' : ''}`} onClick={() => st().setDetail(!detail)} title={detailLabel} aria-label={detailLabel}>
+          <IconUnit size={17} />
+          <StableLabel className="tb-label tb-label-wide" current={detailLabel} all={[t('toolbar.detail'), t('toolbar.exitDetail')]} />
+        </button>
+      )}
       <span className="tb-sep" aria-hidden />
       <div className="pop-wrap">
         <button type="button" className="tb-btn tb-icon" aria-haspopup="menu" aria-expanded={moreOpen} aria-label={t('toolbar.more')} title={t('toolbar.more')} onClick={() => { setMoreOpen(!moreOpen); setCamOpen(false); }}>
@@ -155,7 +168,7 @@ export function NoticeToast() {
   const label = (g: string, o: string) => (g === 'rows' ? o : t(`options.${g}.${o}.name`));
   const why = (n: Notice) => {
     if (n.ruleId !== 'rowsRange') return t(`rules.${n.ruleId}`);
-    const m = getModel(config.model);
+    const m = getModel(config.model, config.family);
     const r = rowsRange(m, config.spacingCm);
     if (Number(n.to) === r.max && r.max < m.rowsMax) {
       return t('rules.rowsRangeWidth', { spacing: f.q(config.spacingCm, 'lengthCm', 1), max: r.max, model: t(`models.${m.id}.name`), width: f.q(m.maxWidthM, 'length', 1) });
@@ -187,15 +200,14 @@ export function NoticeToast() {
 }
 
 export const ROW_UNIT_PARTS = ['coulter', 'discs', 'gauge', 'meter', 'closing'] as const;
-const HOTSPOT_STEP: Record<string, string> = { rowUnit: 'rowUnit', coulter: 'rowUnit', discs: 'rowUnit', gauge: 'rowUnit', closing: 'rowUnit', meter: 'tech', hoppers: 'hoppers', transport: 'transport', monitor: 'tech' };
-
 function goToStep(stepId: string, setHotspot: (id: string | null) => void) {
   const st = useStore.getState();
-  const i = Math.max(0, catalog.steps.findIndex((s) => s.id === stepId));
+  const steps = catalogOf(st.config).steps;
+  const i = Math.max(0, steps.findIndex((s) => s.id === stepId));
   setHotspot(null);
   st.setPanelTab('config');
   st.setStep(i);
-  const f = catalog.steps[i].focus;
+  const f = steps[i].focus;
   if (f) st.focus(f);
 }
 
@@ -225,8 +237,8 @@ export function HotspotCard() {
             {id === 'rowUnit' && (
               <button type="button" className="btn btn-secondary btn-xs" onClick={() => { setHotspot(null); useStore.getState().setDetail(true); }}>{t('toolbar.detail')}</button>
             )}
-            <button type="button" className="btn btn-accent btn-xs" onClick={() => goToStep(HOTSPOT_STEP[id] ?? 'model', setHotspot)}>
-              {t('hotspots.configure', { step: t(`steps.${HOTSPOT_STEP[id] ?? 'model'}.name`) })}
+            <button type="button" className="btn btn-accent btn-xs" onClick={() => goToStep(hotspotStep(id), setHotspot)}>
+              {t('hotspots.configure', { step: t(`steps.${hotspotStep(id)}.name`) })}
             </button>
           </div>
         </motion.aside>
@@ -235,8 +247,68 @@ export function HotspotCard() {
   );
 }
 
+/** Panel en vivo de las máquinas nuevas (cosechando, pulverizando, descargando, mezclando). */
+function MachineSimPanel() {
+  const t = useT();
+  const f = useFmt();
+  const sowing = useStore((s) => s.sowing);
+  const scene = useStore((s) => s.scene);
+  const config = useStore((s) => s.config);
+  const lang = useStore((s) => s.lang);
+  const units = useStore((s) => s.units);
+  const params = useStore((s) => s.machineParams[s.config.family]) ?? {};
+  const mp = useMachinePerf();
+  const [, force] = useState(0);
+  useEffect(() => {
+    if (scene !== 'field') return;
+    const id = window.setInterval(() => force((x) => x + 1), 250);
+    return () => window.clearInterval(id);
+  }, [scene]);
+  if (scene !== 'field' || !mp) return null;
+  const m = runtime.model;
+  const live = runtime.speed * 3.6;
+  const kpis: { k: string; v: string }[] = [];
+  if (config.family === 'header' || config.family === 'sprayer') {
+    const speed = !sowing ? (live < 0.5 ? 0 : live) : Math.abs(live - (params.speedKmh ?? 0)) < 0.15 ? params.speedKmh : live;
+    const haH = (mp.haPerHour ?? 0) * (params.speedKmh ? speed / params.speedKmh : 0);
+    kpis.push({ k: t('sim.speed'), v: f.q(speed, 'speed', 1) }, { k: t('sim.haH'), v: f.q(haH, 'areaRate', config.family === 'header' ? 2 : 1) });
+    if (config.family === 'header') {
+      kpis.push({ k: t('perf.k.harvestTH'), v: f.q(haH * (params.yieldTHa ?? 9), 'massRate', 1) }, { k: t('rows.count'), v: String(config.rows) });
+    } else {
+      const sm = m && !isSeederModel(m) ? (m as SprayerModel) : null;
+      kpis.push({ k: t('perf.k.nozzles'), v: String(sm?.nozzleX.length ?? 0) }, { k: t('params.rateLHa'), v: f.q(params.rateLHa ?? 80, 'flowPerArea', 0) });
+    }
+  } else if (config.family === 'cart') {
+    const cm = m && !isSeederModel(m) ? (m as CartModel) : null;
+    const cap = cm?.L.capacity ?? 0;
+    kpis.push(
+      { k: t('sim.inCart'), v: f.q(cap * (cm?.fill ?? 0), 'massT', 1) },
+      { k: t('sim.inTruck'), v: f.q(cap * 0.85 * (cm?.truckFill ?? 0), 'massT', 1) },
+      { k: t('sim.augerRate'), v: `${f.n(cm?.L.auger.tpm ?? 0, 1)} t/min` },
+      ...mp.kpis.slice(0, 1).map((k) => ({ k: t(`perf.k.${k.id}`), v: formatKpi(k, lang, units) })),
+    );
+  } else {
+    kpis.push(...mp.kpis.slice(0, 3).map((k) => ({ k: t(`perf.k.${k.id}`), v: formatKpi(k, lang, units) })), { k: t('sim.mixing'), v: sowing ? t('sim.on') : t('sim.off') });
+  }
+  return (
+    <div className={`sim${sowing ? '' : ' is-paused'}`}>
+      <div className="sim-kpis">
+        {kpis.map((x) => (
+          <div key={x.k}><span>{x.k}</span><strong>{x.v}</strong></div>
+        ))}
+      </div>
+      {!sowing && <div className="sim-section ok"><span>{t(`families.${config.family}.play`)} ▶</span></div>}
+    </div>
+  );
+}
+
 /** Panel flotante en vivo durante la siembra (lee el estado por frame cada 250 ms). */
 export function SimPanel() {
+  const family = useStore((s) => s.config.family);
+  return family === 'seeder' ? <SeederSimPanel /> : <MachineSimPanel />;
+}
+
+function SeederSimPanel() {
   const t = useT();
   const f = useFmt();
   const sowing = useStore((s) => s.sowing);
@@ -373,6 +445,8 @@ export function PoseBadge() {
 /** Pantalla de carga con silueta y progreso real (descarga de HDRI y texturas). */
 export function LoadingScreen() {
   const t = useT();
+  const family = useStore((s) => s.config.family);
+  const poster = family === 'seeder' ? 'poster.jpg' : `poster-${slugOf(family)}.jpg`;
   const ready = useStore((s) => s.viewerReady);
   const { progress, active } = useProgress();
   const [gone, setGone] = useState(false);
@@ -386,7 +460,7 @@ export function LoadingScreen() {
   const pct = ready ? 100 : Math.max(8, Math.min(96, active ? progress : 60));
   return (
     <div className={`loader${ready ? ' is-done' : ''}`} role="status" aria-live="polite">
-      <img className="loader-poster" src={`${import.meta.env.BASE_URL}poster.jpg`} alt="" aria-hidden decoding="async" onLoad={(e) => e.currentTarget.setAttribute('data-ok', '')} onError={(e) => (e.currentTarget.style.display = 'none')} />
+      <img className="loader-poster" src={`${import.meta.env.BASE_URL}${poster}`} alt="" aria-hidden decoding="async" onLoad={(e) => e.currentTarget.setAttribute('data-ok', '')} onError={(e) => (e.currentTarget.style.display = 'none')} />
       <svg className="loader-svg" viewBox="0 0 320 120" aria-hidden>
         <defs>
           <clipPath id="fillclip">
@@ -394,16 +468,64 @@ export function LoadingScreen() {
           </clipPath>
         </defs>
         <g className="loader-sil">
-          <SeederSilhouette />
+          <Silhouette family={family} />
         </g>
         <g className="loader-fill" clipPath="url(#fillclip)">
-          <SeederSilhouette />
+          <Silhouette family={family} />
         </g>
       </svg>
       <div className="loader-bar"><span style={{ width: `${pct}%` }} /></div>
-      <span className="loader-text">{t('app.loading')} {Math.round(pct)} %</span>
+      <span className="loader-text">{family === 'seeder' ? t('app.loading') : t(`families.${family}.loading`)} {Math.round(pct)} %</span>
     </div>
   );
+}
+
+/** Silueta de carga de cada máquina. */
+function Silhouette({ family }: { family: string }) {
+  switch (family) {
+    case 'header':
+      return (
+        <g fill="currentColor">
+          <rect x="24" y="44" width="272" height="34" rx="4" />
+          {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${26 + i * 22.6} 78 l11.3 34 l11.3 -34z`} />)}
+          <rect x="138" y="18" width="44" height="28" rx="3" opacity="0.8" />
+        </g>
+      );
+    case 'sprayer':
+      return (
+        <g fill="currentColor">
+          <rect x="6" y="64" width="308" height="5" rx="2" />
+          <rect x="112" y="22" width="96" height="48" rx="22" />
+          <circle cx="128" cy="92" r="20" />
+          <circle cx="192" cy="92" r="20" />
+          {Array.from({ length: 24 }, (_, i) => <path key={i} d={`M${12 + i * 12.6} 69 l-6 26 h12z`} opacity="0.45" />)}
+          <path d="M208 60 h70 l10 6 h-80z" opacity="0.8" />
+        </g>
+      );
+    case 'cart':
+      return (
+        <g fill="currentColor">
+          <path d="M92 20 h136 l-22 52 h-92z" />
+          <rect x="52" y="6" width="58" height="10" rx="5" transform="rotate(-24 100 16)" />
+          <rect x="96" y="24" width="10" height="56" rx="4" />
+          <circle cx="138" cy="94" r="22" />
+          <circle cx="186" cy="94" r="22" />
+          <path d="M228 66 l64 12 v6 l-64 -8z" opacity="0.8" />
+        </g>
+      );
+    case 'mixer':
+      return (
+        <g fill="currentColor">
+          <path d="M78 18 h82 l-10 64 h-62z" />
+          <path d="M162 18 h82 l-10 64 h-62z" />
+          <rect x="70" y="82" width="182" height="8" rx="3" />
+          <circle cx="160" cy="102" r="14" />
+          <path d="M252 84 l52 10 v6 l-52 -8z" opacity="0.8" />
+        </g>
+      );
+    default:
+      return <SeederSilhouette />;
+  }
 }
 
 function SeederSilhouette() {
@@ -425,11 +547,17 @@ function SeederSilhouette() {
 
 export function NoWebGL() {
   const t = useT();
+  const family = useStore((s) => s.config.family);
+  const poster = family === 'seeder' ? null : `poster-${slugOf(family)}.jpg`;
   return (
     <div className="nowebgl" role="note">
-      <svg viewBox="0 0 320 120" className="loader-svg" aria-hidden>
-        <g className="loader-fill"><SeederSilhouette /></g>
-      </svg>
+      {poster ? (
+        <img className="nowebgl-img" src={`${import.meta.env.BASE_URL}${poster}`} alt={t(`families.${family}.name`)} onError={(e) => (e.currentTarget.style.display = 'none')} />
+      ) : (
+        <svg viewBox="0 0 320 120" className="loader-svg" aria-hidden>
+          <g className="loader-fill"><SeederSilhouette /></g>
+        </svg>
+      )}
       <h2>{t('app.noWebglTitle')}</h2>
       <p>{t('app.noWebglBody')}</p>
     </div>

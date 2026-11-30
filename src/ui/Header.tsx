@@ -6,6 +6,8 @@ import brand from '../config/brand.json';
 import type { Lang } from '../domain/types';
 import { IconCompare, IconGlobe, IconMore, IconReset, IconShare } from './icons';
 import { shareCurrent } from './share';
+import { MachineSelector } from './MachineSelector';
+import { useMediaQuery } from './hooks';
 
 export function LangUnitControls() {
   const t = useT();
@@ -51,6 +53,7 @@ export function Header() {
   const hidePrices = useStore((s) => s.hidePrices);
   const [menu, setMenu] = useState(false);
   const [copied, setCopied] = useState(false);
+  const wide = useMediaQuery('(min-width: 901px)');
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!menu) return;
@@ -77,6 +80,7 @@ export function Header() {
         </span>
       </a>
       <span className="demo-badge">{t('app.demoBadge')}</span>
+      {wide && <MachineSelector />}
       <div className="header-right">
         <LangUnitControls />
         <button type="button" className="btn-icon btn-icon-plain hide-sm" onClick={() => { const st = useStore.getState(); if (!st.slots.A) st.saveSlot('A'); st.openModal('compare'); }} aria-label={t('actions.compare')} title={t('actions.compare')}>

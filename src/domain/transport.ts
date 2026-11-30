@@ -1,5 +1,6 @@
 import transportJson from '../config/transport.json';
 import { computeLayout } from '../machines/seeder/layout';
+import { machineTransport } from './machines';
 import type { Configuration } from './types';
 
 export interface Limits { widthM: number; heightM: number; lengthM: number }
@@ -12,10 +13,11 @@ export interface DimCheck { value: number; general: number; special: number; lev
 export interface TransportCheck {
   width: DimCheck;
   height: DimCheck;
-  length: DimCheck; // tren completo tractor + sembradora
+  length: DimCheck; // tren completo tractor + máquina (o la cosechadora con el cabezal)
   machineLength: number;
   level: Level;
-  mode: 'fold' | 'longitudinal';
+  /** sembradora: fold | longitudinal; cabezal: trailer | combine; resto: sprayerFolded | towed */
+  mode: string;
 }
 
 export function getProfile(id?: string): TransportProfile {
@@ -35,11 +37,22 @@ export function worst(...l: Level[]): Level {
 
 export function checkTransport(cfg: Configuration, profileId?: string): TransportCheck {
   const p = getProfile(profileId);
-  const lay = computeLayout(cfg);
-  const d = lay.transportDims;
-  const trainLength = Math.round((d.length + transportDef.tractorLengthM) * 100) / 100;
+  let d: { width: number; height: number; length: number };
+  let mode: string;
+  let withVehicle = false;
+  if (cfg.family && cfg.family !== 'seeder') {
+    const m = machineTransport(cfg);
+    d = m.dims;
+    mode = m.mode;
+    withVehicle = m.withVehicle;
+  } else {
+    const lay = computeLayout(cfg);
+    d = lay.transportDims;
+    mode = lay.transport;
+  }
+  const trainLength = Math.round((d.length + (withVehicle ? 0 : transportDef.tractorLengthM)) * 100) / 100;
   const width = { value: d.width, general: p.general.widthM, special: p.special.widthM, level: levelFor(d.width, p.general.widthM, p.special.widthM) };
   const height = { value: d.height, general: p.general.heightM, special: p.special.heightM, level: levelFor(d.height, p.general.heightM, p.special.heightM) };
   const length = { value: trainLength, general: p.general.lengthM, special: p.special.lengthM, level: levelFor(trainLength, p.general.lengthM, p.special.lengthM) };
-  return { width, height, length, machineLength: d.length, level: worst(width.level, height.level, length.level), mode: lay.transport };
+  return { width, height, length, machineLength: d.length, level: worst(width.level, height.level, length.level), mode };
 }

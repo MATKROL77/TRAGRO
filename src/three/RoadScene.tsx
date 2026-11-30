@@ -119,7 +119,7 @@ function RoadTractor() {
     if (!m || !g) return;
     m.getHitch(hitch);
     g.position.set(hitch.x, 0, hitch.z + TRACTOR.hitchBehindAxle);
-    g.visible = show && m.state.poseT > 0.985;
+    g.visible = show && m.state.poseT > 0.985 && m.vehicle('road') === 'tractor';
     wheels.current.forEach((w, i) => (w.rotation.x = roadSpeed.d / (i < 4 ? TRACTOR.rearR : TRACTOR.frontR)));
   });
   return <Tractor ref={ref} wheelRefs={wheels} />;
@@ -167,8 +167,8 @@ export default function RoadScene() {
     m?.spinTransportWheels(r.d);
     runtime.invalidate();
   });
-  const L = computeLayout(config);
-  const machineX = L.transport === 'longitudinal' ? (DIM.rowFrontZ + DIM.rowRearZ) / 2 : 0;
+  const L = config.family === 'seeder' ? computeLayout(config) : null;
+  const machineX = L && L.transport === 'longitudinal' ? (DIM.rowFrontZ + DIM.rowRearZ) / 2 : 0;
   const roadX = machineX - ROAD_W / 4;
   const G = getRoadGeo(mats.paint);
   const warmDashes = useWarmupObject(G.dashes);

@@ -6,6 +6,7 @@ import { Header, LangUnitControls } from './Header';
 import { ConfigPanel } from './ConfigPanel';
 import { PerformancePanel } from './PerformancePanel';
 import { PriceHeader } from './BottomBar';
+import { MachineSelector } from './MachineSelector';
 import { useMediaQuery } from './hooks';
 import { IconCompare } from './icons';
 import { DetailLegend, HotspotCard, LoadingScreen, NoWebGL, NoticeToast, SimPanel, ViewerToolbar, CaptureProgress } from './ViewerUI';
@@ -64,6 +65,7 @@ export function App() {
   const feria = useStore((s) => s.feria);
   const embed = useStore((s) => s.embed);
   const lang = useStore((s) => s.lang);
+  const family = useStore((s) => s.config.family);
   const tab = useStore((s) => s.panelTab);
   const mobile = useMediaQuery('(max-width: 900px)');
   const setTab = useStore((s) => s.setPanelTab);
@@ -81,13 +83,14 @@ export function App() {
   useShortcuts();
   useEmbedBridge();
   useEffect(() => {
-    document.title = `${t('app.title')} · Umbral_exp`;
-  }, [t, lang]);
+    document.title = `${family === 'seeder' ? t('app.title') : t(`families.${family}.title`)} · Umbral_exp`;
+  }, [t, lang, family]);
   return (
-    <div className={`app${feria ? ' is-feria' : ''}${embed ? ' is-embed' : ''}`} onPointerDown={touchInteraction}>
+    <div className={`app${feria ? ' is-feria' : ''}${embed ? ' is-embed' : ''}${mobile || embed ? ' has-msel' : ''}`} onPointerDown={touchInteraction}>
       <a className="skip" href="#config-panel">{t('app.skipToPanel')}</a>
-      <h1 className="sr-only">{t('app.title')} · Umbral_exp</h1>
+      <h1 className="sr-only">{family === 'seeder' ? t('app.title') : t(`families.${family}.title`)} · Umbral_exp</h1>
       {!embed && <Header />}
+      {(mobile || embed) && <MachineSelector compact />}
       <main className="main">
         <div className="viewer" aria-label={t('a11y.viewer')} role="region">
           {webgl ? (

@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import { createDefaultConfig, getGroup, getModel, rowsRange, standardSelections } from '../domain/catalog';
 import { applySelection, resolve } from '../domain/rules';
 import { defaultFieldParams, getCrop, type FieldParams } from '../domain/agronomy';
+import { defaultParams, type Params } from '../domain/machines';
+import { FAMILIES } from '../domain/catalog';
 import type { Destination } from '../domain/pricing';
 import type { Configuration, Lang, Notice, UnitSystem } from '../domain/types';
 import { transportDef } from '../domain/transport';
@@ -28,6 +30,10 @@ export interface AppState {
   desiredRows: number;
   transportProfile: string;
   field: FieldParams;
+  /** parámetros de rendimiento editables de cada máquina nueva (velocidad, caudal, distancia, kg por cabeza…) */
+  machineParams: Record<string, Params>;
+  /** última configuración de cada máquina (al volver a una máquina se recupera) */
+  configsByFamily: Record<string, Configuration>;
   logoUrl: string | null;
   step: number;
   scene: SceneId;
@@ -70,6 +76,8 @@ export interface AppState {
   setTransportProfile: (p: string) => void;
   setField: (p: Partial<FieldParams>) => void;
   setCrop: (id: string) => void;
+  setParam: (k: string, v: number) => void;
+  setFamily: (f: string) => void;
   setModel: (id: string) => void;
   applyBasic: () => void;
   applyRecommended: () => void;
@@ -120,6 +128,8 @@ export const useStore = create<AppState>((set, get) => ({
   desiredRows: createDefaultConfig().rows,
   transportProfile: transportDef.defaultProfile,
   field: defaultFieldParams(),
+  machineParams: Object.fromEntries(FAMILIES.filter((f) => f !== 'seeder').map((f) => [f, defaultParams(f)])),
+  configsByFamily: {},
   logoUrl: null,
   step: 0,
   scene: 'studio',
@@ -162,6 +172,20 @@ export const useStore = create<AppState>((set, get) => ({
     const c = getCrop(id);
     set({ field: { ...get().field, crop: c.id, seedsPerM: c.seedsPerM } });
   },
+  setParam: (k, v) => {
+    const f = get().config.family;
+    const mp = get().machineParams;
+    set({ machineParams: { ...mp, [f]: { ...(mp[f] ?? defaultParams(f)), [k]: v } } });
+  },
+  setFamily: (f) => {
+    const cur = get().config;
+    if (cur.family === f) return;
+    const saved = { ...get().configsByFamily, [cur.family]: cur };
+    const next = saved[f] ?? createDefaultConfig(f);
+    const config = resolve(next).config;
+    set({ config, configsByFamily: saved, notice: null, desiredRows: config.rows, step: 0, scene: 'studio', pose: 'work', sowing: false, detail: false, exploded: false, hotspot: null, panelTab: 'config' });
+    get().requestCam('front34');
+  },
   setModel: (id) => {
     const m = getModel(id);
     const cfg = get().config;
@@ -172,15 +196,15 @@ export const useStore = create<AppState>((set, get) => ({
   },
   applyBasic: () => {
     const cfg = get().config;
-    set({ config: resolve({ ...cfg, selections: standardSelections() }).config, notice: null });
+    set({ config: resolve({ ...cfg, selections: standardSelections(cfg.family) }).config, notice: null });
   },
   applyRecommended: () => {
     const cfg = get().config;
-    set({ config: resolve({ ...cfg, selections: createDefaultConfig().selections }).config, notice: null });
+    set({ config: resolve({ ...cfg, selections: createDefaultConfig(cfg.family).selections }).config, notice: null });
   },
   setRows: (n) => {
     const cfg = get().config;
-    const range = rowsRange(getModel(cfg.model), cfg.spacingCm);
+    const range = rowsRange(getModel(cfg.model, cfg.family), cfg.spacingCm);
     const rows = Math.min(range.max, Math.max(range.min, Math.round(n)));
     if (rows === cfg.rows) return;
     set({ desiredRows: rows });
@@ -189,7 +213,7 @@ export const useStore = create<AppState>((set, get) => ({
   setSpacing: (spacingCm) => {
     const cfg = get().config;
     // si antes se recortaron surcos por el ancho, al volver a un espaciado donde entran se restauran
-    const range = rowsRange(getModel(cfg.model), spacingCm);
+    const range = rowsRange(getModel(cfg.model, cfg.family), spacingCm);
     const want = Math.max(cfg.rows, Math.min(get().desiredRows, range.max));
     withNotices(set, resolve({ ...cfg, spacingCm, rows: want }));
   },
@@ -205,9 +229,14 @@ export const useStore = create<AppState>((set, get) => ({
   setLogo: (logoUrl) => set({ logoUrl }),
   loadConfig: (c) => {
     const config = resolve(c).config;
+    const cur = get().config;
+    if (cur.family !== config.family) {
+      set({ configsByFamily: { ...get().configsByFamily, [cur.family]: cur }, step: 0, scene: 'studio', pose: 'work', sowing: false, detail: false, exploded: false, hotspot: null });
+      get().requestCam('front34');
+    }
     set({ config, notice: null, desiredRows: config.rows });
   },
-  reset: () => set({ config: createDefaultConfig(), desiredRows: createDefaultConfig().rows, notice: null, step: 0, pose: 'work', sowing: false, detail: false, exploded: false, scene: 'studio' }),
+  reset: () => set({ config: createDefaultConfig(get().config.family), desiredRows: createDefaultConfig(get().config.family).rows, notice: null, step: 0, pose: 'work', sowing: false, detail: false, exploded: false, scene: 'studio' }),
   setStep: (step) => set({ step }),
   setScene: (scene) => {
     const s: Partial<AppState> = { scene, detail: false, exploded: false };

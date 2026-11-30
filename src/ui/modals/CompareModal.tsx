@@ -3,7 +3,8 @@ import { useT } from '../../i18n/useT';
 import { useFmt } from '../format';
 import { Modal } from './Modal';
 import { computePrice } from '../../domain/pricing';
-import { computePerformance } from '../../domain/agronomy';
+import { perfSummary } from '../../domain/machines';
+import { usesRows } from '../../domain/catalog';
 import { checkTransport } from '../../domain/transport';
 import { configNumber, encodeConfig } from '../../domain/url';
 import type { Configuration } from '../../domain/types';
@@ -24,12 +25,14 @@ export default function CompareModal() {
   const data = cols.map((c) => {
     if (!c.cfg) return null;
     const price = computePrice(c.cfg, s.destination).total;
-    const p = computePerformance(c.cfg, s.field);
+    const p = perfSummary(c.cfg, s.field, s.machineParams[c.cfg.family]);
     const tr = checkTransport(c.cfg, s.transportProfile);
-    return { price, width: p.widthM, haH: p.haPerHour, weight: p.weight.emptyKg, hp: p.hp, tr, number: configNumber(c.cfg) };
+    return { price, width: p.width, haH: p.haH ?? NaN, weight: p.weight, hp: p.hp, tr, number: configNumber(c.cfg) };
   });
   const best = (k: 'price' | 'weight' | 'haH' | 'width', higher: boolean) => {
     const vals = data.map((d) => (d ? d[k] : NaN)).filter((v) => !Number.isNaN(v));
+    // máquinas distintas no se comparan entre sí
+    if (new Set(cols.map((c) => c.cfg?.family)).size > 1) return NaN;
     // si todas son iguales no hay "mejor"
     if (vals.length < 2 || vals.every((v) => Math.abs(v - vals[0]) < 1e-6)) return NaN;
     return higher ? Math.max(...vals) : Math.min(...vals);
@@ -54,7 +57,7 @@ export default function CompareModal() {
               {cols.map((c, i) => (
                 <th key={c.key} scope="col">
                   {c.label}
-                  {c.cfg && <span className="muted tiny block">{t(`models.${c.cfg.model}.name`)} · {c.cfg.rows}×{f.q(c.cfg.spacingCm, 'lengthCm', 1)} · {data[i]?.number}</span>}
+                  {c.cfg && <span className="muted tiny block">{t(`families.${c.cfg.family}.short`)} · {t(`models.${c.cfg.model}.name`)}{usesRows(c.cfg.family) ? ` · ${c.cfg.rows}×${f.q(c.cfg.spacingCm, 'lengthCm', 1)}` : ''} · {data[i]?.number}</span>}
                   {c.cfg && c.key !== 'C' && <button type="button" className="link small" onClick={() => { s.loadConfig(c.cfg!); s.openModal(null); }}>{t('actions.loadThis')}</button>}
                 </th>
               ))}
@@ -64,8 +67,8 @@ export default function CompareModal() {
             {!s.hidePrices && (
               <tr><th scope="row">{t('compare.price')}</th>{data.map((d, i) => <td key={i}>{d ? cell(d.price, 'price', false, f.money(d.price)) : '—'}</td>)}</tr>
             )}
-            <tr><th scope="row">{t('compare.width')}</th>{data.map((d, i) => <td key={i}>{d ? cell(d.width, 'width', true, f.q(d.width, 'length', 2)) : '—'}</td>)}</tr>
-            <tr><th scope="row">{t('compare.haH')}</th>{data.map((d, i) => <td key={i}>{d ? cell(d.haH, 'haH', true, f.q(d.haH, 'areaRate', 2)) : '—'}</td>)}</tr>
+            <tr><th scope="row">{t('compare.width')}</th>{data.map((d, i) => <td key={i}>{d && !Number.isNaN(d.width) ? cell(d.width, 'width', true, f.q(d.width, 'length', 2)) : '—'}</td>)}</tr>
+            <tr><th scope="row">{t('compare.haH')}</th>{data.map((d, i) => <td key={i}>{d && !Number.isNaN(d.haH) ? cell(d.haH, 'haH', true, f.q(d.haH, 'areaRate', 2)) : '—'}</td>)}</tr>
             <tr><th scope="row">{t('compare.weight')}</th>{data.map((d, i) => <td key={i}>{d ? cell(d.weight, 'weight', false, f.q(d.weight, 'mass', 0)) : '—'}</td>)}</tr>
             <tr><th scope="row">{t('compare.hp')}</th>{data.map((d, i) => <td key={i}>{d ? `${d.hp.min}–${d.hp.max} ${t('perf.hpUnit')}` : '—'}</td>)}</tr>
             <tr><th scope="row">{t('compare.transport')}</th>{data.map((d, i) => <td key={i}>{d ? <><span className={`light light-${d.tr.level}`} aria-hidden /> {t(`transport.mode.${d.tr.mode}`)} · {f.q(d.tr.width.value, 'length', 2)} × {f.q(d.tr.height.value, 'length', 2)}</> : '—'}</td>)}</tr>

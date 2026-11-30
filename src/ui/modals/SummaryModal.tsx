@@ -59,7 +59,7 @@ export default function SummaryModal() {
   const [renders, setRenders] = useState<Renders | null>(null);
   const [pdfBusy, setPdfBusy] = useState(false);
   const [copied, setCopied] = useState(false);
-  const summary = useMemo(() => buildSummary(s.config, s.field, s.lang, s.units, s.destination, s.transportProfile, s.hidePrices), [s.config, s.field, s.lang, s.units, s.destination, s.transportProfile, s.hidePrices]);
+  const summary = useMemo(() => buildSummary(s.config, s.field, s.lang, s.units, s.destination, s.transportProfile, s.hidePrices, s.machineParams[s.config.family]), [s.config, s.field, s.lang, s.units, s.destination, s.transportProfile, s.hidePrices, s.machineParams]);
   useEffect(() => {
     let alive = true;
     // si estaba en detalle, volver a la máquina para los renders

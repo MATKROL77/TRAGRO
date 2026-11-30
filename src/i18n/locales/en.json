@@ -12,7 +12,8 @@
   "steps": {
     "model": {
       "name": "Model",
-      "hint": "Choose the model for the working width you need."
+      "hint": "Choose the model for the working width you need.",
+      "hintMachine": "Choose the model by the capacity you need."
     },
     "rows": {
       "name": "Rows",
@@ -37,6 +38,46 @@
     "custom": {
       "name": "Customize",
       "hint": "Colors, logo and text."
+    },
+    "headerCropStep": {
+      "name": "Crop and row units",
+      "hint": "Snouts or trays, stalk rolls and chopper."
+    },
+    "headerTechStep": {
+      "name": "Technology",
+      "hint": "Height control and drive."
+    },
+    "sprayTankStep": {
+      "name": "Tank and boom",
+      "hint": "Capacity, working width and folding."
+    },
+    "sprayNozzleStep": {
+      "name": "Nozzles and sections",
+      "hint": "Nozzle spacing and shut-off."
+    },
+    "sprayEquipStep": {
+      "name": "Equipment",
+      "hint": "Clean water, foam marker and GPS."
+    },
+    "cartCapStep": {
+      "name": "Capacity and running gear",
+      "hint": "Tonnes, axles and tires."
+    },
+    "cartAugerStep": {
+      "name": "Unloading auger",
+      "hint": "Diameter, reach and discharge height."
+    },
+    "cartEquipStep": {
+      "name": "Equipment",
+      "hint": "Scale and tarp."
+    },
+    "mixVolStep": {
+      "name": "Volume and type",
+      "hint": "Cubic metres and number of augers."
+    },
+    "mixEquipStep": {
+      "name": "Equipment",
+      "hint": "Discharge, knives and scale."
     }
   },
   "nav": {
@@ -68,7 +109,52 @@
     },
     "rowsRange": "{min}–{max} rows",
     "from": "from",
-    "recommended": "Recommended"
+    "recommended": "Recommended",
+    "ch8c": {
+      "name": "UX CH 8",
+      "tier": "Compact",
+      "desc": "4 to 8 rows, for small and mid-size combines."
+    },
+    "ch16m": {
+      "name": "UX CH 16",
+      "tier": "Mid-size",
+      "desc": "8 to 16 rows; folding from 12 rows."
+    },
+    "ch24g": {
+      "name": "UX CH 24",
+      "tier": "Large",
+      "desc": "12 to 24 rows for high-power combines."
+    },
+    "px28": {
+      "name": "UX PA 28",
+      "tier": "Mid-size",
+      "desc": "2,000 to 3,000 L and an 18 to 28 m boom."
+    },
+    "px36": {
+      "name": "UX PA 36",
+      "tier": "Large",
+      "desc": "3,000 to 5,000 L and a 24 to 36 m boom."
+    },
+    "tvs": {
+      "name": "UX TA 24",
+      "tier": "Mid-size",
+      "desc": "14 to 24 t, single or tandem axle."
+    },
+    "tvl": {
+      "name": "UX TA 36",
+      "tier": "Large",
+      "desc": "24 to 36 t, always on tandem axles."
+    },
+    "mxs": {
+      "name": "UX MX 14",
+      "tier": "Compact",
+      "desc": "6 to 14 m³ for small herds and dairies."
+    },
+    "mxl": {
+      "name": "UX MX 30",
+      "tier": "Large",
+      "desc": "14 to 30 m³ for feedlots and large dairies."
+    }
   },
   "rows": {
     "count": "Number of rows",
@@ -127,6 +213,84 @@
     },
     "autosteer": {
       "name": "Autosteer"
+    },
+    "headerCrop": {
+      "name": "Crop"
+    },
+    "headerRolls": {
+      "name": "Stalk rolls"
+    },
+    "headerChopper": {
+      "name": "Chopper under each row"
+    },
+    "headerFold": {
+      "name": "Folding"
+    },
+    "headerTrailer": {
+      "name": "Header trailer"
+    },
+    "headerHeight": {
+      "name": "Height control"
+    },
+    "headerDrive": {
+      "name": "Drive"
+    },
+    "sprayTank": {
+      "name": "Tank"
+    },
+    "sprayBoom": {
+      "name": "Boom"
+    },
+    "sprayFold": {
+      "name": "Boom folding"
+    },
+    "sprayNozzle": {
+      "name": "Nozzle spacing"
+    },
+    "spraySections": {
+      "name": "Section control"
+    },
+    "sprayClean": {
+      "name": "Clean water and hand wash"
+    },
+    "sprayFoam": {
+      "name": "Foam marker"
+    },
+    "sprayComputer": {
+      "name": "In-cab computer"
+    },
+    "cartCapacity": {
+      "name": "Capacity"
+    },
+    "cartAxle": {
+      "name": "Axles"
+    },
+    "cartTires": {
+      "name": "Tires"
+    },
+    "cartAuger": {
+      "name": "Auger"
+    },
+    "cartScale": {
+      "name": "Scale"
+    },
+    "cartTarp": {
+      "name": "Tarp"
+    },
+    "mixVolume": {
+      "name": "Volume"
+    },
+    "mixType": {
+      "name": "Type"
+    },
+    "mixDischarge": {
+      "name": "Discharge"
+    },
+    "mixKnives": {
+      "name": "Knives"
+    },
+    "mixScale": {
+      "name": "Scale"
     }
   },
   "options": {
@@ -305,6 +469,398 @@
         "name": "Ready",
         "desc": "Ready for autosteer: parallel passes with no overlaps."
       }
+    },
+    "headerCrop": {
+      "maize": {
+        "name": "Corn",
+        "desc": "Long, tapered snouts that lift downed plants."
+      },
+      "sunflower": {
+        "name": "Sunflower",
+        "desc": "Long trays that catch the heads, with low snouts."
+      }
+    },
+    "headerRolls": {
+      "knife": {
+        "name": "Knife rolls",
+        "desc": "Cut and crush the stalk: less whole residue."
+      },
+      "spiked": {
+        "name": "Spiked rolls",
+        "desc": "Spikes pull the plant firmly, even with damp stalks."
+      }
+    },
+    "headerChopper": {
+      "off": {
+        "name": "No chopper",
+        "desc": "Residue stays whole."
+      },
+      "on": {
+        "name": "With chopper",
+        "desc": "A chopper under each row leaves the residue finely cut and even."
+      }
+    },
+    "headerFold": {
+      "rigid": {
+        "name": "Rigid",
+        "desc": "Simpler and lighter; travels at full width."
+      },
+      "fold": {
+        "name": "Folding",
+        "desc": "The wings fold over the centre with hydraulic cylinders."
+      }
+    },
+    "headerTrailer": {
+      "off": {
+        "name": "No trailer",
+        "desc": "Travels mounted on the combine."
+      },
+      "on": {
+        "name": "With trailer",
+        "desc": "Four-wheel trailer to carry it endways behind the tractor or combine."
+      }
+    },
+    "headerHeight": {
+      "manual": {
+        "name": "Manual",
+        "desc": "The operator sets the height from the cab."
+      },
+      "sensors": {
+        "name": "With sensors",
+        "desc": "Feelers keep the cutting height constant."
+      }
+    },
+    "headerDrive": {
+      "gearbox": {
+        "name": "Gearbox",
+        "desc": "Fixed roll speed, factory ratio."
+      },
+      "variable": {
+        "name": "Variable speed",
+        "desc": "Matches roll speed to ground speed."
+      }
+    },
+    "sprayTank": {
+      "t2000": {
+        "name": "2,000 L",
+        "desc": "Light, for small fields."
+      },
+      "t2500": {
+        "name": "2,500 L",
+        "desc": "Good autonomy with little weight."
+      },
+      "t3000": {
+        "name": "3,000 L",
+        "desc": "The most popular choice."
+      },
+      "t3500": {
+        "name": "3,500 L",
+        "desc": "More hectares per load."
+      },
+      "t4000": {
+        "name": "4,000 L",
+        "desc": "For long working days."
+      },
+      "t5000": {
+        "name": "5,000 L",
+        "desc": "Maximum autonomy."
+      }
+    },
+    "sprayBoom": {
+      "b18": {
+        "name": "18 m",
+        "desc": "Easy to manoeuvre."
+      },
+      "b21": {
+        "name": "21 m",
+        "desc": "Up to 21 m it folds in 3 sections."
+      },
+      "b24": {
+        "name": "24 m",
+        "desc": "Balance of width and stability."
+      },
+      "b28": {
+        "name": "28 m",
+        "desc": "High work rate."
+      },
+      "b30": {
+        "name": "30 m",
+        "desc": "For large fields."
+      },
+      "b32": {
+        "name": "32 m",
+        "desc": "For large fields."
+      },
+      "b36": {
+        "name": "36 m",
+        "desc": "Maximum working width."
+      }
+    },
+    "sprayFold": {
+      "f3": {
+        "name": "3 sections",
+        "desc": "Centre and two wings folding forward (up to 21 m)."
+      },
+      "f5": {
+        "name": "5 sections",
+        "desc": "The tips fold onto the wings before swinging forward: shorter on the road."
+      }
+    },
+    "sprayNozzle": {
+      "n52": {
+        "name": "Every 52.5 cm",
+        "desc": "Standard for row crops."
+      },
+      "n35": {
+        "name": "Every 35 cm",
+        "desc": "More nozzles and more even coverage at low height."
+      }
+    },
+    "spraySections": {
+      "s1": {
+        "name": "1 section",
+        "desc": "The whole boom opens and closes together."
+      },
+      "s3": {
+        "name": "3 sections",
+        "desc": "Basic headland shut-off."
+      },
+      "s5": {
+        "name": "5 sections",
+        "desc": "Good overlap reduction."
+      },
+      "s7": {
+        "name": "7 sections",
+        "desc": "Fine shut-off in irregular fields."
+      },
+      "s9": {
+        "name": "9 sections",
+        "desc": "Very fine shut-off; needs GPS."
+      },
+      "nozzle": {
+        "name": "Nozzle by nozzle",
+        "desc": "Each nozzle closes on its own: almost no overlap. Needs GPS."
+      }
+    },
+    "sprayClean": {
+      "off": {
+        "name": "No extra tanks",
+        "desc": "Main tank only."
+      },
+      "on": {
+        "name": "Clean water and hand wash",
+        "desc": "Rinse tank for the circuit and a hand-wash tank with tap."
+      }
+    },
+    "sprayFoam": {
+      "off": {
+        "name": "No marker",
+        "desc": "For machines with GPS guidance."
+      },
+      "on": {
+        "name": "Foam marker",
+        "desc": "Drops foam blobs at the boom tip for the next pass."
+      }
+    },
+    "sprayComputer": {
+      "basic": {
+        "name": "Basic computer",
+        "desc": "Rate, pressure and speed in the tractor cab."
+      },
+      "gps": {
+        "name": "Computer with GPS",
+        "desc": "Satellite guidance and automatic section control."
+      }
+    },
+    "cartCapacity": {
+      "c14": {
+        "name": "14 t",
+        "desc": "For small combines."
+      },
+      "c16": {
+        "name": "16 t",
+        "desc": "Light and agile."
+      },
+      "c18": {
+        "name": "18 t",
+        "desc": "Very versatile."
+      },
+      "c20": {
+        "name": "20 t",
+        "desc": "The most popular choice."
+      },
+      "c22": {
+        "name": "22 t",
+        "desc": "More tonnes per trip."
+      },
+      "c24": {
+        "name": "24 t",
+        "desc": "From 24 t, tandem axles."
+      },
+      "c28": {
+        "name": "28 t",
+        "desc": "High capacity."
+      },
+      "c32": {
+        "name": "32 t",
+        "desc": "For high-power combines."
+      },
+      "c36": {
+        "name": "36 t",
+        "desc": "Maximum capacity."
+      }
+    },
+    "cartAxle": {
+      "single": {
+        "name": "Single axle",
+        "desc": "Up to 22 t."
+      },
+      "tandem": {
+        "name": "Tandem",
+        "desc": "Two axles on a walking beam: less compaction, more stability."
+      }
+    },
+    "cartTires": {
+      "single": {
+        "name": "Single",
+        "desc": "One flotation tire per side."
+      },
+      "dual": {
+        "name": "Dual",
+        "desc": "Two tires per side: spreads the weight and compacts less."
+      }
+    },
+    "cartAuger": {
+      "a14": {
+        "name": "14\" auger",
+        "desc": "4 t/min · medium reach."
+      },
+      "a16": {
+        "name": "16\" auger",
+        "desc": "5.5 t/min · higher and longer."
+      },
+      "a18": {
+        "name": "18\" auger",
+        "desc": "7.5 t/min · keeps up with the combine."
+      }
+    },
+    "cartScale": {
+      "off": {
+        "name": "No scale",
+        "desc": ""
+      },
+      "on": {
+        "name": "With scale",
+        "desc": "Load cells and indicator: kilos per trip and per field."
+      }
+    },
+    "cartTarp": {
+      "off": {
+        "name": "No tarp",
+        "desc": ""
+      },
+      "on": {
+        "name": "Roll tarp",
+        "desc": "Covers the load on the road and in the rain."
+      }
+    },
+    "mixVolume": {
+      "v6": {
+        "name": "6 m³",
+        "desc": "For small herds."
+      },
+      "v8": {
+        "name": "8 m³",
+        "desc": "For small herds."
+      },
+      "v10": {
+        "name": "10 m³",
+        "desc": "Mid-size dairies."
+      },
+      "v12": {
+        "name": "12 m³",
+        "desc": "Mid-size dairies."
+      },
+      "v14": {
+        "name": "14 m³",
+        "desc": "The most popular choice."
+      },
+      "v16": {
+        "name": "16 m³",
+        "desc": "More rations per load."
+      },
+      "v18": {
+        "name": "18 m³",
+        "desc": "One auger is enough up to 18 m³."
+      },
+      "v20": {
+        "name": "20 m³",
+        "desc": "Mid-size feedlots."
+      },
+      "v24": {
+        "name": "24 m³",
+        "desc": "Large feedlots."
+      },
+      "v27": {
+        "name": "27 m³",
+        "desc": "Large feedlots."
+      },
+      "v30": {
+        "name": "30 m³",
+        "desc": "Maximum capacity."
+      }
+    },
+    "mixType": {
+      "v1": {
+        "name": "Vertical, 1 auger",
+        "desc": "Simple and low power draw."
+      },
+      "v2": {
+        "name": "Vertical, 2 augers",
+        "desc": "Even mixing in large volumes."
+      },
+      "v3": {
+        "name": "Vertical, 3 augers",
+        "desc": "For the largest volumes."
+      },
+      "h": {
+        "name": "Horizontal",
+        "desc": "4 longitudinal augers; ideal for wet rations."
+      }
+    },
+    "mixDischarge": {
+      "doorSide": {
+        "name": "Side door",
+        "desc": "Hydraulic door with chute."
+      },
+      "beltSide": {
+        "name": "Side conveyor",
+        "desc": "Cross conveyor: discharges further into the bunk."
+      },
+      "beltFront": {
+        "name": "Front conveyor",
+        "desc": "Discharges at the front, in the driver's view."
+      }
+    },
+    "mixKnives": {
+      "std": {
+        "name": "Standard knives",
+        "desc": "For silage and concentrates."
+      },
+      "bale": {
+        "name": "For bales",
+        "desc": "More knives and counter-knives: breaks up round and square bales."
+      }
+    },
+    "mixScale": {
+      "off": {
+        "name": "No scale",
+        "desc": ""
+      },
+      "on": {
+        "name": "With scale",
+        "desc": "Front indicator to load each ingredient by weight."
+      }
     }
   },
   "status": {
@@ -328,7 +884,19 @@
     "rowsRange": "The number of rows was adjusted to the model's range.",
     "noticeTitle": "We adjusted your configuration",
     "changed": "{group}: {from} → {to}",
-    "rowsRangeWidth": "At {spacing}, the {model} frame ({width}) fits at most {max} rows."
+    "rowsRangeWidth": "At {spacing}, the {model} frame ({width}) fits at most {max} rows.",
+    "headerFoldMinRows": "Folding is available from 12 rows.",
+    "sprayTankPx28": "The UX PA 28 takes 2,000 to 3,000 L tanks.",
+    "sprayTankPx36": "The UX PA 36 takes 3,000 to 5,000 L tanks.",
+    "sprayBoomPx28": "The UX PA 28 takes 18 to 28 m booms.",
+    "sprayBoomPx36": "The UX PA 36 takes 24 to 36 m booms.",
+    "sprayFoldLong": "Above 21 m, the boom folds in 5 sections.",
+    "sprayNozzleNeedsGps": "Fine shut-off (9 sections or nozzle by nozzle) needs the computer with GPS.",
+    "cartCapTvs": "The UX TA 24 ranges from 14 to 24 t.",
+    "cartCapTvl": "The UX TA 36 ranges from 24 to 36 t.",
+    "cartTandemFrom24": "From 24 t the cart runs on tandem axles: a single axle can't carry that load.",
+    "mixVolMxs": "The UX MX 14 ranges from 6 to 14 m³.",
+    "mixVolMxl": "The UX MX 30 ranges from 14 to 30 m³."
   },
   "custom": {
     "mainColor": "Main color",
@@ -396,7 +964,45 @@
     "expand": "More data",
     "collapse": "Less",
     "inputs": "Working conditions",
-    "results": "Results"
+    "results": "Results",
+    "k": {
+      "width": "Working width",
+      "haH": "Work rate",
+      "combineHp": "Suggested combine",
+      "haDay": "Per day",
+      "harvestTH": "Harvest per hour",
+      "harvestTDay": "Harvest per day",
+      "weightEmpty": "Empty weight",
+      "boom": "Boom",
+      "haTank": "Hectares per tank",
+      "tractorHp": "Suggested tractor",
+      "nozzles": "Nozzles",
+      "tanksDay": "Loads per day",
+      "litersDay": "Litres per day",
+      "weightLoaded": "Loaded weight",
+      "capacity": "Capacity",
+      "tripsH": "Trips per hour",
+      "tH": "Tonnes per hour",
+      "tDay": "Tonnes per day",
+      "cycle": "Full cycle",
+      "travel": "Round trip",
+      "unload": "Unloading",
+      "augerReach": "Auger reach",
+      "augerHeight": "Discharge height",
+      "volume": "Volume",
+      "kgLoad": "Load per mix",
+      "headsLoad": "Head per load",
+      "loadsDay": "Loads per day",
+      "hoursDay": "Working hours per day"
+    },
+    "u": {
+      "nozzles": "nozzles",
+      "loads": "loads",
+      "tripsH": "trips/h",
+      "min": "min",
+      "heads": "head",
+      "h": "h"
+    }
   },
   "crops": {
     "maize": "Corn",
@@ -422,14 +1028,23 @@
     "disclaimer": "Demo reference limits. The manufacturer must confirm them against current regulations in the destination country.",
     "mode": {
       "fold": "Wings folded",
-      "longitudinal": "Endways"
+      "longitudinal": "Endways",
+      "trailer": "On a header trailer",
+      "combine": "Mounted on the combine",
+      "sprayerFolded": "Boom folded",
+      "towed": "Towed"
     },
     "optOk": "On the road: {w} × {h}, within general limits.",
     "opt": {
       "yellow": "On the road it is {w} wide and {h} high: travels as oversize farm machinery (beacons, hours and permits).",
       "red": "With {width} working width it is {w} wide and {h} high on the road: needs a special permit and escort."
     },
-    "switchTo": "Switch to {mode}"
+    "switchTo": "Switch to {mode}",
+    "machineLengthAny": "Machine length",
+    "optLen": {
+      "yellow": "On the road it is {w} × {h} and the rig with its vehicle is {l} long: travels as oversize farm machinery (beacons, hours and permits).",
+      "red": "On the road it is {w} × {h} and the rig with its vehicle is {l} long: needs a special permit and escort."
+    }
   },
   "toolbar": {
     "cameras": "Cameras",
@@ -511,7 +1126,55 @@
       "title": "Row unit",
       "body": "Coulter, double disc, gauge wheels, meter and closing wheels."
     },
-    "configure": "Configure: {step}"
+    "configure": "Configure: {step}",
+    "hdSnouts": {
+      "title": "Snouts and row units",
+      "body": "The snouts guide each row into the gathering chains; the rolls pull the plant down and the ear or head stays on the plates."
+    },
+    "hdChopper": {
+      "title": "Chopper under the row",
+      "body": "A blade spins under each row unit and shreds the residue: it breaks down sooner and doesn't jam the next planting."
+    },
+    "hdFold": {
+      "title": "Folding and transport",
+      "body": "The wings fold over the centre; on the header trailer it travels endways behind the tractor."
+    },
+    "spTank": {
+      "title": "Polyethylene tank",
+      "body": "Sloped bottom towards the pump and hydraulic agitation: the mix stays even to the last litre."
+    },
+    "spBoom": {
+      "title": "Boom and nozzles",
+      "body": "Light suspended truss; nozzles every 35 or 52.5 cm depending on the crop."
+    },
+    "spCab": {
+      "title": "Computer and GPS",
+      "body": "Controls rate and pressure, guides the passes and shuts sections or nozzles off where it already sprayed."
+    },
+    "ctAuger": {
+      "title": "Unloading auger",
+      "body": "Swings out and discharges at truck height without moving the cart."
+    },
+    "ctScale": {
+      "title": "Scale",
+      "body": "Load cells on the frame: the indicator shows the kilos of each trip and adds them up per field."
+    },
+    "ctAxle": {
+      "title": "Running gear",
+      "body": "Single or tandem walking-beam axle; dual tires spread the weight and compact less."
+    },
+    "mxAugers": {
+      "title": "Mixing augers",
+      "body": "The helical flight lifts the feed up the centre and lets it fall down the sides: an even ration in a few minutes."
+    },
+    "mxDischarge": {
+      "title": "Discharge",
+      "body": "Hydraulic door or cross conveyor to spread the ration along the bunk."
+    },
+    "mxScale": {
+      "title": "Scale",
+      "body": "Load each ingredient by weight and repeat the same ration every day."
+    }
   },
   "detail": {
     "title": "Row unit",
@@ -540,7 +1203,13 @@
     "overlap": "Overlap",
     "sectionOn": "Row-by-row shutoff active",
     "sectionOff": "No row shutoff: overlap",
-    "tryIt": "Turn on row-by-row shutoff to see the savings"
+    "tryIt": "Turn on row-by-row shutoff to see the savings",
+    "inCart": "In the cart",
+    "inTruck": "In the truck",
+    "augerRate": "Auger rate",
+    "mixing": "Mixing",
+    "on": "Yes",
+    "off": "No"
   },
   "actions": {
     "summary": "Summary",
@@ -660,5 +1329,64 @@
     "priceLive": "Price updated",
     "close": "Close",
     "open": "Open"
+  },
+  "families": {
+    "label": "Machine",
+    "seeder": {
+      "name": "Planter",
+      "short": "Planter",
+      "loading": "Preparing your planter…",
+      "play": "Watch it plant",
+      "title": "3D planter configurator"
+    },
+    "header": {
+      "name": "Corn / sunflower header",
+      "short": "Header",
+      "loading": "Preparing your header…",
+      "play": "Watch it harvest",
+      "title": "3D corn header configurator"
+    },
+    "sprayer": {
+      "name": "Trailed sprayer",
+      "short": "Sprayer",
+      "loading": "Preparing your sprayer…",
+      "play": "Watch it spray",
+      "title": "3D sprayer configurator"
+    },
+    "cart": {
+      "name": "Grain cart",
+      "short": "Grain cart",
+      "loading": "Preparing your grain cart…",
+      "play": "Watch it unload",
+      "title": "3D grain cart configurator"
+    },
+    "mixer": {
+      "name": "Feed mixer",
+      "short": "Mixer",
+      "loading": "Preparing your mixer…",
+      "play": "Watch it mix",
+      "title": "3D feed mixer configurator"
+    }
+  },
+  "params": {
+    "speedKmh": "Speed",
+    "efficiency": "Field efficiency",
+    "hoursPerDay": "Hours per day",
+    "yieldTHa": "Yield",
+    "rateLHa": "Application rate",
+    "distanceKm": "Distance to the truck",
+    "fillTpm": "Filling (combine)",
+    "kgPerHead": "Ration per head",
+    "densityKgM3": "Mix density",
+    "heads": "Head of cattle",
+    "loadTimeMin": "Time per load"
+  },
+  "warnings": {
+    "title": "Heads-up",
+    "info": "Worth knowing",
+    "sprayMax": "36 m with 5,000 L is the largest setup: it needs a {hp} HP tractor or more, with front ballast.",
+    "mixOneAugerLarge": "A single auger doesn't mix evenly above {max} m³: switch to 2 augers.",
+    "mixTwoAugerLarge": "Above {max} m³ the mix is more even with 3 augers.",
+    "cartDualAdvice": "At 32 t or more, dual tires spread the weight better and compact the field less."
   }
 }

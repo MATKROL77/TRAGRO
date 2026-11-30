@@ -32,7 +32,7 @@ export default function QuoteModal() {
   const [f, setF] = useState<Form>(() => ({ ...EMPTY, country: COUNTRY_BY_LANG[useStore.getState().lang] ?? '' }));
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
   const [sent, setSent] = useState<string | null>(null);
-  const summary = useMemo(() => buildSummary(s.config, s.field, s.lang, s.units, s.destination, s.transportProfile, s.hidePrices), [s.config, s.field, s.lang, s.units, s.destination, s.transportProfile, s.hidePrices]);
+  const summary = useMemo(() => buildSummary(s.config, s.field, s.lang, s.units, s.destination, s.transportProfile, s.hidePrices, s.machineParams[s.config.family]), [s.config, s.field, s.lang, s.units, s.destination, s.transportProfile, s.hidePrices, s.machineParams]);
   const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
   const send = async (channel: Channel) => {
     const e = validateLead(f, channel);
@@ -47,8 +47,8 @@ export default function QuoteModal() {
       t('quote.waGreeting'),
       `*${summary.title}* — ${summary.number}`,
       ...summary.lines.map((l) => `• ${l.label}: ${l.value}`),
-      `• ${t('perf.haH')}: ${summary.perf[2].value} · ${summary.perf[3].label}: ${summary.perf[3].value}`,
-      `• ${t('perf.hp')}: ${summary.perf[summary.perf.length - 1].value}`,
+      `• ${summary.perfHeadline}`,
+      ...summary.warnings.map((w) => `⚠ ${w}`),
       `• ${t('transport.title')}: ${summary.transport.map((x) => `${x.label} ${x.value}`).join(' · ')}`,
       s.hidePrices ? '' : `• ${t('price.label')}: ${summary.totalText} (${summary.legend})`,
       '',
@@ -65,7 +65,7 @@ export default function QuoteModal() {
       .filter((x): x is string => typeof x === 'string')
       .join('\n');
     await submitLead(
-      { ...f, lang: s.lang, configNumber: summary.number, configUrl: url, summaryText: text, priceUsd: s.hidePrices ? null : summary.total },
+      { ...f, machine: summary.machine, lang: s.lang, configNumber: summary.number, configUrl: url, summaryText: text, priceUsd: s.hidePrices ? null : summary.total },
       channel,
       t('quote.subject', { model: summary.modelName, number: summary.number }),
     );

@@ -3,10 +3,10 @@ import { addAfterEffect, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useStore } from '../state/store';
 import { getFamily } from '../machines/registry';
-import type { SeederModel } from '../machines/seeder/SeederModel';
+
 import { applyPlateTextures, getMaterials, setMachineColors } from './materials';
 import { brandDecal } from './textures';
-import { runtime } from './runtime';
+import { isSeederModel, runtime, type AnyModel } from './runtime';
 import brand from '../config/brand.json';
 import { translate } from '../i18n';
 import { prefersReducedMotion } from './motion';
@@ -21,6 +21,13 @@ const LOD_DIST = { high: 12, medium: 8, low: 5 } as const;
 function isLight(hex: string): boolean {
   const c = new THREE.Color(hex);
   return c.r * 0.3 + c.g * 0.59 + c.b * 0.11 > 0.55;
+}
+
+/** Ancho de trabajo dibujado (para decidir si se reencuadra al cambiar una opción). */
+function widthOf(m: AnyModel): number {
+  if (isSeederModel(m)) return m.layout.barLength;
+  const b = m.box(false);
+  return b.max.x - b.min.x;
 }
 
 /** Monta el modelo imperativo de la sembradora y lo reconstruye sólo si cambia un parámetro geométrico. */
@@ -45,7 +52,7 @@ export function MachineView() {
   // Reconstrucción geométrica (los cuerpos se deslizan desde su posición anterior).
   // Se construye por pasos con un presupuesto de pocos ms por cuadro; la máquina anterior sigue en
   // pantalla hasta que la nueva está lista, así ningún cuadro se traba al cambiar una opción.
-  const job = useRef<{ model: SeederModel; steps: Iterator<void>; cpu: number; maxSlice: number; fade: boolean } | null>(null);
+  const job = useRef<{ model: AnyModel; steps: Iterator<void>; cpu: number; maxSlice: number; fade: boolean } | null>(null);
   useEffect(() => {
     const prev = runtime.model;
     // cambio de etapa de carga (no de opción): el modelo nuevo entra con un fundido de 300 ms
@@ -58,7 +65,7 @@ export function MachineView() {
     }
     const cfg = useStore.getState().config;
     // agregar o quitar un surco: sólo cantidad de instancias, matrices y mangueras (sin reconstruir)
-    if (prev && !building && !fade && prev.canUpdateRows(cfg)) {
+    if (prev && isSeederModel(prev) && !building && !fade && prev.canUpdateRows(cfg)) {
       const t0 = performance.now();
       const w0 = prev.layout.barLength;
       prev.applyRows(cfg);
@@ -70,20 +77,21 @@ export function MachineView() {
       return;
     }
     if (prev && family.createSteps) {
-      const j = family.createSteps(cfg, mats, prev);
-      job.current = { model: j.model as SeederModel, steps: j.steps, cpu: 0, maxSlice: 0, fade };
+      const j = family.createSteps(cfg, mats, prev as never);
+      job.current = { model: j.model as AnyModel, steps: j.steps, cpu: 0, maxSlice: 0, fade };
       invalidate();
       return;
     }
     const t0 = performance.now();
-    const m = family.create(cfg, mats, prev) as SeederModel;
+    const m = family.create(cfg, mats, prev as never) as unknown as AnyModel;
+    m.setContext(useStore.getState().scene);
     runtime.lastRebuildMs = performance.now() - t0;
     runtime.lastRebuildMaxSliceMs = runtime.lastRebuildMs;
     swapIn(m, prev);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sig]);
 
-  const swapIn = (m: SeederModel, prev: SeederModel | null) => {
+  const swapIn = (m: AnyModel, prev: AnyModel | null) => {
     runtime.modelVersion++;
     group.current?.add(m.root);
     if (prev) {
@@ -99,7 +107,7 @@ export function MachineView() {
       startGlbLoading();
     }
     // si cambió el ancho (surcos, espaciado, modelo, transporte), reencuadrar la máquina entera
-    else if (Math.abs(m.layout.barLength - prev.layout.barLength) > 0.2 || m.layout.transport !== prev.layout.transport) {
+    else if (isSeederModel(m) && isSeederModel(prev) ? Math.abs(m.layout.barLength - prev.layout.barLength) > 0.2 || m.layout.transport !== prev.layout.transport : Math.abs(widthOf(m) - widthOf(prev)) > 0.2) {
       const st = useStore.getState();
       if (st.scene !== 'field' && !st.detail) window.setTimeout(() => useStore.getState().focus('overview'), 450);
     }
@@ -210,11 +218,19 @@ export function MachineView() {
     // con pocos FPS no se estire la animación
     const speed = prefersReducedMotion() ? 1 : 1 / 3.5;
     // nivel de detalle de los cuerpos de siembra según la distancia (todos completos al refinar/capturar)
-    if (m.updateLod(state.camera.position, LOD_DIST[st.quality], refineState.pending || refineState.force)) {
+    if (isSeederModel(m) && m.updateLod(state.camera.position, LOD_DIST[st.quality], refineState.pending || refineState.force)) {
       refineState.restart = true;
       invalidate();
     }
     if (captureState.lock) return;
+    // máquinas nuevas: la escena define el vehículo y si trabaja (Campo + reproducir)
+    if (!isSeederModel(m)) {
+      if (m.userData_scene !== st.scene) {
+        m.userData_scene = st.scene;
+        m.setContext(st.scene);
+      }
+      m.working = st.scene === 'field' && st.sowing && !st.detail;
+    }
     const moving = m.update(Math.min(dt, 0.25) * runtime.timeScale, target, runtime.distance, speed);
     if (moving) {
       runtime.animTick++;

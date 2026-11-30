@@ -2,7 +2,9 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useStore } from '../state/store';
-import { runtime } from './runtime';
+import { isSeederModel, runtime } from './runtime';
+import { CropSim } from './cropSim';
+import type { SprayerModel } from '../machines/sprayer/SprayerModel';
 import { KeyLight } from './StudioScene';
 import { SKY_HORIZON, SKY_ROT_Y, SKY_SUN_DIR, SharedEnvironment, sunPosition, useExposure } from '../render-kit/lighting';
 import { createGroundMaterial } from './ground';
@@ -75,7 +77,8 @@ function FieldDetail() {
   const du = useMemo(() => (dust ??= new DustEmitter()), []);
   const warmA = useWarmupObject(st.mesh);
   const warmB = useWarmupObject(du.mesh);
-  const lay = useMemo(() => computeLayout(config), [config]);
+  const seeder = config.family === 'seeder';
+  const lay = useMemo(() => (seeder ? computeLayout(config) : null), [config, seeder]);
   useEffect(() => {
     st.setDensity(QUALITY_PRESETS[quality].detailDensity);
     st.update(runtime.distance, true);
@@ -84,7 +87,7 @@ function FieldDetail() {
   useFrame(({ camera }, dt) => {
     if (warmA) return;
     st.update(runtime.distance);
-    if (quality !== 'low') {
+    if (quality !== 'low' && lay) {
       const step = Math.min(dt, 0.05) * runtime.timeScale;
       if (du.update(step, runtime.speed, lay.rowX, ROW.closing.z - 0.2, camera.quaternion)) runtime.invalidate();
     }
@@ -93,7 +96,7 @@ function FieldDetail() {
   return (
     <>
       <primitive object={st.mesh} dispose={null} />
-      {quality !== 'low' && <primitive object={du.mesh} dispose={null} />}
+      {quality !== 'low' && seeder && <primitive object={du.mesh} dispose={null} />}
     </>
   );
 }
@@ -145,6 +148,50 @@ function SowingSim() {
   return warmObj ? null : <primitive object={sim.group} dispose={null} />;
 }
 
+/** Máquinas nuevas en Campo: avance (cabezal, pulverizadora), cultivo y trabajo (descarga, mezcla). */
+let crop: CropSim | null = null;
+function MachineSim() {
+  const config = useStore((s) => s.config);
+  const quality = useStore((s) => s.quality);
+  const cs = useMemo(() => (crop ??= new CropSim()), []);
+  const kind = config.family === 'header' ? (config.selections.headerCrop === 'sunflower' ? 'sunflower' : 'maize') : config.family === 'sprayer' ? 'soy' : null;
+  useEffect(() => {
+    const m = runtime.model;
+    const dens = quality === 'low' ? 0.5 : quality === 'medium' ? 0.75 : 1;
+    if (config.family === 'header') {
+      const sp = config.spacingCm / 100;
+      const rows = config.rows;
+      const rowX = Array.from({ length: rows }, (_, i) => (i - (rows - 1) / 2) * sp);
+      cs.setParams({ kind: kind as 'maize' | 'sunflower', rowX, spacing: sp, harvestW: rows * sp, tipZ: 2.3, intakeZ: 0.85, extraLeft: 8, extraRight: 10, density: dens });
+    } else if (config.family === 'sprayer') {
+      const boom = (m && !isSeederModel(m) && m.family === 'sprayer' ? (m as SprayerModel).L.boom : 24) + 10;
+      const sp = 0.52;
+      const n = Math.ceil(boom / sp);
+      const rowX = Array.from({ length: n }, (_, i) => (i - (n - 1) / 2) * sp);
+      cs.setParams({ kind: 'soy', rowX, spacing: sp, harvestW: 0, tipZ: 0, intakeZ: 0, extraLeft: 0, extraRight: 0, density: dens * 0.8 });
+    }
+    cs.lastD = -1;
+    runtime.invalidate();
+  }, [config, quality, cs, kind]);
+  useFrame((_, dt) => {
+    const st = useStore.getState();
+    const fam = st.config.family;
+    const moves = fam === 'header' || fam === 'sprayer';
+    const p = st.machineParams[fam] ?? {};
+    const kmh = moves ? (p.speedKmh ?? 6) : 0;
+    const target = st.sowing && st.pose === 'work' ? kmh / 3.6 : 0;
+    const step = Math.min(dt, 0.05) * runtime.timeScale;
+    runtime.speed += (target - runtime.speed) * (1 - Math.exp(-step * 1.6));
+    if (target === 0 && runtime.speed < 0.085) runtime.speed = 0;
+    if (target > 0 && Math.abs(target - runtime.speed) < 0.004) runtime.speed = target;
+    runtime.distance += runtime.speed * step;
+    if (kind) cs.update(runtime.distance);
+    if (runtime.speed > 0 || target > 0) runtime.invalidate();
+  });
+  const warmObj = useWarmupObject(cs.group);
+  return warmObj || !kind ? null : <primitive object={cs.group} dispose={null} />;
+}
+
 function FieldTractor() {
   const show = useStore((s) => s.showTractor);
   const ref = useRef<THREE.Group>(null);
@@ -156,7 +203,7 @@ function FieldTractor() {
     if (!m || !g) return;
     m.getHitch(hitch);
     g.position.set(hitch.x, 0, hitch.z + TRACTOR.hitchBehindAxle);
-    g.visible = show && m.state.poseT < 0.02;
+    g.visible = show && m.state.poseT < 0.02 && m.vehicle('field') === 'tractor';
     wheels.current.forEach((w, i) => {
       const r = i < 4 ? TRACTOR.rearR : TRACTOR.frontR;
       w.rotation.x = runtime.distance / r;
@@ -171,6 +218,7 @@ const fieldPlane = () => (plane ??= new THREE.PlaneGeometry(900, 900, 1, 1));
 export default function FieldScene() {
   const { scene } = useThree();
   const stubble = useStore((s) => s.stubble);
+  const family = useStore((s) => s.config.family);
   const ground = useMemo(() => createGroundMaterial({ straw: stubble === 'soy' ? 0.75 : 0.95 }), [stubble]);
   useEffect(() => {
     // neblina exponencial del tono del horizonte (FogExp2)
@@ -195,7 +243,7 @@ export default function FieldScene() {
       {/* sol alineado con el del HDR: las sombras coinciden con el cielo */}
       <KeyLight intensity={3.4} position={sunPosition(SKY_SUN_DIR)} color="#fff0db" />
       <mesh rotation-x={-Math.PI / 2} receiveShadow material={ground.material} geometry={fieldPlane()} />
-      <SowingSim />
+      {family === 'seeder' ? <SowingSim /> : <MachineSim />}
       <FieldTractor />
       <FieldDetail />
       <Horizon />

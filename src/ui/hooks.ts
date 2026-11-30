@@ -3,6 +3,7 @@ import { useStore } from '../state/store';
 import { computePrice } from '../domain/pricing';
 import { computePerformance } from '../domain/agronomy';
 import { checkTransport } from '../domain/transport';
+import { machinePerf, machineWarnings } from '../domain/machines';
 
 export function usePrice() {
   const config = useStore((s) => s.config);
@@ -14,6 +15,18 @@ export function usePerformance() {
   const config = useStore((s) => s.config);
   const field = useStore((s) => s.field);
   return useMemo(() => computePerformance(config, field), [config, field]);
+}
+
+/** Rendimiento de las máquinas nuevas (cabezal, pulverizadora, tolva, mixer). */
+export function useMachinePerf() {
+  const config = useStore((s) => s.config);
+  const params = useStore((s) => s.machineParams[s.config.family]);
+  return useMemo(() => (config.family === 'seeder' ? null : machinePerf(config, params ?? {})), [config, params]);
+}
+
+export function useMachineWarnings() {
+  const config = useStore((s) => s.config);
+  return useMemo(() => machineWarnings(config), [config]);
 }
 
 export function useTransportCheck() {

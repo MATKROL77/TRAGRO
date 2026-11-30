@@ -1,0 +1,623 @@
+{
+  "_demo": "Catálogo DEMO de la pulverizadora de arrastre. Precios orientativos en USD, editables en \"pricing\".",
+  "family": "sprayer",
+  "slug": "pulverizadora",
+  "dims": "none",
+  "workWidth": {
+    "group": "sprayBoom",
+    "attr": "m"
+  },
+  "spacingsCm": [],
+  "models": [
+    {
+      "id": "px28",
+      "tier": "medium",
+      "rowsMin": 1,
+      "rowsMax": 1,
+      "defaultRows": 1,
+      "defaultSpacingCm": 0,
+      "maxWidthM": 28,
+      "baseWeightKg": 2700,
+      "weightPerRowKg": 0,
+      "leadTimeDays": 45
+    },
+    {
+      "id": "px36",
+      "tier": "large",
+      "rowsMin": 1,
+      "rowsMax": 1,
+      "defaultRows": 1,
+      "defaultSpacingCm": 0,
+      "maxWidthM": 36,
+      "baseWeightKg": 3600,
+      "weightPerRowKg": 0,
+      "leadTimeDays": 60
+    }
+  ],
+  "steps": [
+    {
+      "id": "model",
+      "groups": []
+    },
+    {
+      "id": "sprayTankStep",
+      "groups": [
+        "sprayTank",
+        "sprayBoom",
+        "sprayFold"
+      ],
+      "focus": "overview"
+    },
+    {
+      "id": "sprayNozzleStep",
+      "groups": [
+        "sprayNozzle",
+        "spraySections"
+      ],
+      "focus": "boom"
+    },
+    {
+      "id": "sprayEquipStep",
+      "groups": [
+        "sprayClean",
+        "sprayFoam",
+        "sprayComputer"
+      ],
+      "focus": "tank"
+    },
+    {
+      "id": "custom",
+      "groups": [],
+      "focus": "overview"
+    }
+  ],
+  "groups": [
+    {
+      "id": "sprayTank",
+      "type": "single",
+      "default": "t3000",
+      "geometric": true,
+      "focus": "tank",
+      "options": [
+        {
+          "id": "t2000",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "l": 2000
+          }
+        },
+        {
+          "id": "t2500",
+          "standard": false,
+          "weightKg": 60,
+          "attrs": {
+            "l": 2500
+          }
+        },
+        {
+          "id": "t3000",
+          "standard": false,
+          "weightKg": 120,
+          "attrs": {
+            "l": 3000
+          }
+        },
+        {
+          "id": "t3500",
+          "standard": false,
+          "weightKg": 200,
+          "attrs": {
+            "l": 3500
+          }
+        },
+        {
+          "id": "t4000",
+          "standard": false,
+          "weightKg": 280,
+          "attrs": {
+            "l": 4000
+          }
+        },
+        {
+          "id": "t5000",
+          "standard": false,
+          "weightKg": 430,
+          "attrs": {
+            "l": 5000
+          }
+        }
+      ]
+    },
+    {
+      "id": "sprayBoom",
+      "type": "single",
+      "default": "b24",
+      "geometric": true,
+      "focus": "boom",
+      "options": [
+        {
+          "id": "b18",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "m": 18
+          }
+        },
+        {
+          "id": "b21",
+          "standard": false,
+          "weightKg": 70,
+          "attrs": {
+            "m": 21
+          }
+        },
+        {
+          "id": "b24",
+          "standard": false,
+          "weightKg": 140,
+          "attrs": {
+            "m": 24
+          }
+        },
+        {
+          "id": "b28",
+          "standard": false,
+          "weightKg": 230,
+          "attrs": {
+            "m": 28
+          }
+        },
+        {
+          "id": "b30",
+          "standard": false,
+          "weightKg": 290,
+          "attrs": {
+            "m": 30
+          }
+        },
+        {
+          "id": "b32",
+          "standard": false,
+          "weightKg": 350,
+          "attrs": {
+            "m": 32
+          }
+        },
+        {
+          "id": "b36",
+          "standard": false,
+          "weightKg": 470,
+          "attrs": {
+            "m": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "sprayFold",
+      "type": "single",
+      "default": "f5",
+      "geometric": true,
+      "focus": "overview",
+      "road": true,
+      "options": [
+        {
+          "id": "f3",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "n": 3
+          }
+        },
+        {
+          "id": "f5",
+          "standard": false,
+          "weightKg": 160,
+          "leadTimeDays": 10,
+          "attrs": {
+            "n": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "sprayNozzle",
+      "type": "single",
+      "default": "n52",
+      "geometric": true,
+      "focus": "boom",
+      "options": [
+        {
+          "id": "n52",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cm": 52.5
+          }
+        },
+        {
+          "id": "n35",
+          "standard": false,
+          "weightKg": 35,
+          "attrs": {
+            "cm": 35
+          }
+        }
+      ]
+    },
+    {
+      "id": "spraySections",
+      "type": "single",
+      "default": "s5",
+      "geometric": false,
+      "focus": "boom",
+      "options": [
+        {
+          "id": "s1",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "n": 1
+          }
+        },
+        {
+          "id": "s3",
+          "standard": false,
+          "weightKg": 4,
+          "attrs": {
+            "n": 3
+          }
+        },
+        {
+          "id": "s5",
+          "standard": false,
+          "weightKg": 6,
+          "attrs": {
+            "n": 5
+          }
+        },
+        {
+          "id": "s7",
+          "standard": false,
+          "weightKg": 8,
+          "attrs": {
+            "n": 7
+          }
+        },
+        {
+          "id": "s9",
+          "standard": false,
+          "weightKg": 10,
+          "attrs": {
+            "n": 9
+          }
+        },
+        {
+          "id": "nozzle",
+          "standard": false,
+          "weightKg": 38,
+          "leadTimeDays": 15,
+          "attrs": {
+            "n": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sprayClean",
+      "type": "toggle",
+      "default": "on",
+      "geometric": true,
+      "focus": "tank",
+      "options": [
+        {
+          "id": "off",
+          "standard": true,
+          "weightKg": 0
+        },
+        {
+          "id": "on",
+          "standard": false,
+          "weightKg": 45
+        }
+      ]
+    },
+    {
+      "id": "sprayFoam",
+      "type": "toggle",
+      "default": "off",
+      "geometric": true,
+      "focus": "boom",
+      "options": [
+        {
+          "id": "off",
+          "standard": true,
+          "weightKg": 0
+        },
+        {
+          "id": "on",
+          "standard": false,
+          "weightKg": 30
+        }
+      ]
+    },
+    {
+      "id": "sprayComputer",
+      "type": "single",
+      "default": "gps",
+      "geometric": false,
+      "focus": "tank",
+      "options": [
+        {
+          "id": "basic",
+          "standard": true,
+          "weightKg": 0
+        },
+        {
+          "id": "gps",
+          "standard": false,
+          "weightKg": 3
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "sprayTankPx28",
+      "if": {
+        "model": [
+          "px28"
+        ]
+      },
+      "then": {
+        "group": "sprayTank",
+        "allowed": [
+          "t2000",
+          "t2500",
+          "t3000"
+        ]
+      }
+    },
+    {
+      "id": "sprayTankPx36",
+      "if": {
+        "model": [
+          "px36"
+        ]
+      },
+      "then": {
+        "group": "sprayTank",
+        "allowed": [
+          "t3000",
+          "t3500",
+          "t4000",
+          "t5000"
+        ]
+      }
+    },
+    {
+      "id": "sprayBoomPx28",
+      "if": {
+        "model": [
+          "px28"
+        ]
+      },
+      "then": {
+        "group": "sprayBoom",
+        "allowed": [
+          "b18",
+          "b21",
+          "b24",
+          "b28"
+        ]
+      }
+    },
+    {
+      "id": "sprayBoomPx36",
+      "if": {
+        "model": [
+          "px36"
+        ]
+      },
+      "then": {
+        "group": "sprayBoom",
+        "allowed": [
+          "b24",
+          "b28",
+          "b30",
+          "b32",
+          "b36"
+        ]
+      }
+    },
+    {
+      "id": "sprayFoldLong",
+      "if": {
+        "widthGt": 21
+      },
+      "then": {
+        "group": "sprayFold",
+        "allowed": [
+          "f5"
+        ]
+      }
+    },
+    {
+      "id": "sprayNozzleNeedsGps",
+      "if": {
+        "sel": {
+          "spraySections": [
+            "nozzle",
+            "s9"
+          ]
+        }
+      },
+      "then": {
+        "group": "sprayComputer",
+        "allowed": [
+          "gps"
+        ]
+      },
+      "revert": {
+        "group": "spraySections",
+        "to": "s5"
+      }
+    }
+  ],
+  "defaultConfig": {
+    "model": "px28",
+    "rows": 1,
+    "spacingCm": 0,
+    "selections": {
+      "sprayFold": "f5"
+    },
+    "colors": {
+      "main": "#1E4D5C",
+      "accent": "#E8792B",
+      "mainRal": "brand",
+      "accentRal": "brand"
+    },
+    "text": ""
+  },
+  "pricing": {
+    "models": {
+      "px28": {
+        "base": 51000,
+        "perRow": 0
+      },
+      "px36": {
+        "base": 72000,
+        "perRow": 0
+      }
+    },
+    "options": {
+      "sprayTank.t2500@px28": {
+        "base": 2600,
+        "perRow": 0,
+        "ifModel": "px28"
+      },
+      "sprayTank.t3000@px28": {
+        "base": 5400,
+        "perRow": 0,
+        "ifModel": "px28"
+      },
+      "sprayTank.t3500@px36": {
+        "base": 2500,
+        "perRow": 0,
+        "ifModel": "px36"
+      },
+      "sprayTank.t4000@px36": {
+        "base": 5400,
+        "perRow": 0,
+        "ifModel": "px36"
+      },
+      "sprayTank.t5000@px36": {
+        "base": 10800,
+        "perRow": 0,
+        "ifModel": "px36"
+      },
+      "sprayBoom.b21@px28": {
+        "base": 3100,
+        "perRow": 0,
+        "ifModel": "px28"
+      },
+      "sprayBoom.b24@px28": {
+        "base": 6400,
+        "perRow": 0,
+        "ifModel": "px28"
+      },
+      "sprayBoom.b28@px28": {
+        "base": 10900,
+        "perRow": 0,
+        "ifModel": "px28"
+      },
+      "sprayBoom.b28@px36": {
+        "base": 4500,
+        "perRow": 0,
+        "ifModel": "px36"
+      },
+      "sprayBoom.b30@px36": {
+        "base": 6800,
+        "perRow": 0,
+        "ifModel": "px36"
+      },
+      "sprayBoom.b32@px36": {
+        "base": 9400,
+        "perRow": 0,
+        "ifModel": "px36"
+      },
+      "sprayBoom.b36@px36": {
+        "base": 15300,
+        "perRow": 0,
+        "ifModel": "px36"
+      },
+      "sprayFold.f5": {
+        "base": 6600,
+        "perRow": 0
+      },
+      "sprayNozzle.n35": {
+        "base": 1900,
+        "perRow": 0
+      },
+      "spraySections.s3": {
+        "base": 1500,
+        "perRow": 0
+      },
+      "spraySections.s5": {
+        "base": 2600,
+        "perRow": 0
+      },
+      "spraySections.s7": {
+        "base": 3600,
+        "perRow": 0
+      },
+      "spraySections.s9": {
+        "base": 4700,
+        "perRow": 0
+      },
+      "spraySections.nozzle": {
+        "base": 14800,
+        "perRow": 0
+      },
+      "sprayClean.on": {
+        "base": 950,
+        "perRow": 0
+      },
+      "sprayFoam.on": {
+        "base": 1450,
+        "perRow": 0
+      },
+      "sprayComputer.gps": {
+        "base": 7900,
+        "perRow": 0
+      }
+    }
+  },
+  "params": {
+    "rateLHa": {
+      "min": 40,
+      "max": 150,
+      "step": 5,
+      "default": 80
+    },
+    "speedKmh": {
+      "min": 12,
+      "max": 25,
+      "step": 0.5,
+      "default": 18
+    },
+    "efficiency": {
+      "min": 0.4,
+      "max": 0.95,
+      "step": 0.01,
+      "default": 0.7
+    },
+    "hoursPerDay": {
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 10
+    }
+  }
+}

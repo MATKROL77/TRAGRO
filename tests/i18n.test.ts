@@ -3,8 +3,9 @@ import esAR from '../src/i18n/locales/es-AR.json';
 import en from '../src/i18n/locales/en.json';
 import ptBR from '../src/i18n/locales/pt-BR.json';
 import ru from '../src/i18n/locales/ru.json';
-import { catalog } from '../src/domain/catalog';
-import { rules } from '../src/domain/rules';
+import { catalogOf, FAMILIES } from '../src/domain/catalog';
+import { allRules } from '../src/domain/rules';
+import { machineKeys } from '../src/domain/machines';
 import { agronomy } from '../src/domain/agronomy';
 import { transportDef } from '../src/domain/transport';
 import brand from '../src/config/brand.json';
@@ -36,13 +37,19 @@ describe('i18n', () => {
     });
     it(`${lang}: el catálogo, reglas, cultivos y transporte están traducidos`, () => {
       const need: string[] = [];
-      for (const m of catalog.models) need.push(`models.${m.id}.name`, `models.${m.id}.tier`, `models.${m.id}.desc`);
-      for (const s of catalog.steps) need.push(`steps.${s.id}.name`, `steps.${s.id}.hint`);
-      for (const g of catalog.groups) {
-        need.push(`groups.${g.id}.name`);
-        for (const o of g.options) need.push(`options.${g.id}.${o.id}.name`, `options.${g.id}.${o.id}.desc`);
+      for (const f of FAMILIES) {
+        const catalog = catalogOf(f);
+        need.push(`families.${f}.name`, `families.${f}.short`, `families.${f}.loading`, `families.${f}.play`);
+        for (const m of catalog.models) need.push(`models.${m.id}.name`, `models.${m.id}.tier`, `models.${m.id}.desc`);
+        for (const s of catalog.steps) need.push(`steps.${s.id}.name`, `steps.${s.id}.hint`);
+        for (const g of catalog.groups) {
+          need.push(`groups.${g.id}.name`);
+          for (const o of g.options) need.push(`options.${g.id}.${o.id}.name`, `options.${g.id}.${o.id}.desc`);
+        }
+        for (const k of Object.keys(catalog.params ?? {})) need.push(`params.${k}`);
       }
-      for (const r of rules) need.push(`rules.${r.id}`);
+      for (const r of allRules()) need.push(`rules.${r.id}`);
+      need.push(...machineKeys());
       for (const c of agronomy.crops) need.push(`crops.${c.id}`);
       for (const p of transportDef.profiles) need.push(`transport.profiles.${p.id}`);
       for (const l of brand.languages) need.push(`langNames.${l}`);

@@ -4,6 +4,7 @@ import { Html, Line } from '@react-three/drei';
 import * as THREE from 'three';
 import { useStore } from '../state/store';
 import { runtime } from './runtime';
+import { transportBoxOf } from '../machines/registry';
 import { layoutBox } from './bounds';
 import { checkTransport } from '../domain/transport';
 import { computeLayout } from '../machines/seeder/layout';
@@ -113,8 +114,8 @@ export function TransportDims() {
     }
   });
   const data = useMemo(() => {
-    const L = computeLayout(config);
-    const box = layoutBox(L, true);
+    const L = config.family === 'seeder' ? computeLayout(config) : null;
+    const box = L ? layoutBox(L, true) : transportBoxOf(config);
     const chk = checkTransport(config, profile);
     return { box, chk, L };
   }, [config, profile]);
@@ -143,7 +144,7 @@ export function TransportDims() {
         b={new THREE.Vector3(box.max.x + 0.6, y0, box.max.z)}
         tick={new THREE.Vector3(1, 0, 0)}
         level={chk.length.level === 'red' ? 'red' : 'green'}
-        label={`${t('transport.machineLength')} ${fmt(chk.machineLength)}`}
+        label={`${t(config.family === 'seeder' ? 'transport.machineLength' : 'transport.machineLengthAny')} ${fmt(chk.machineLength)}`}
       />
     </group>
   );

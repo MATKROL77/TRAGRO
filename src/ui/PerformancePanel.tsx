@@ -2,7 +2,10 @@ import { useState } from 'react';
 import { useStore } from '../state/store';
 import { useT } from '../i18n/useT';
 import { useFmt } from './format';
-import { usePerformance, useTransportCheck } from './hooks';
+import { useMachinePerf, usePerformance, useTransportCheck } from './hooks';
+import { paramDefs } from '../domain/machines';
+import { formatKpi } from '../services/summaryData';
+import type { Quantity } from '../domain/units';
 import { agronomy, seedsPerHa, seedsPerMFromHa } from '../domain/agronomy';
 import { toMetric } from '../domain/units';
 import { transportDef, type Level } from '../domain/transport';
@@ -73,7 +76,69 @@ function Slider({ id, label, value, min, max, step, onChange, display }: { id: s
   );
 }
 
+/** Formato de cada parámetro editable (los valores se guardan en métrico). */
+const PARAM_FMT: Record<string, { q?: Quantity; d: number; pct?: boolean; suffix?: string }> = {
+  speedKmh: { q: 'speed', d: 1 },
+  efficiency: { d: 0, pct: true },
+  hoursPerDay: { d: 0, suffix: 'h' },
+  yieldTHa: { d: 1, suffix: 't/ha' },
+  rateLHa: { q: 'flowPerArea', d: 0 },
+  distanceKm: { q: 'distance', d: 1 },
+  fillTpm: { d: 1, suffix: 't/min' },
+  kgPerHead: { q: 'mass', d: 0 },
+  densityKgM3: { q: 'massPerVolume', d: 0 },
+  heads: { d: 0 },
+  loadTimeMin: { d: 0, suffix: 'min' },
+};
+
+/** Rendimiento de las máquinas nuevas: datos clave, parámetros editables, resultados y ruta. */
+function MachinePerfPanel() {
+  const t = useT();
+  const f = useFmt();
+  const p = useMachinePerf()!;
+  const family = useStore((s) => s.config.family);
+  const params = useStore((s) => s.machineParams[s.config.family]) ?? {};
+  const setParam = useStore((s) => s.setParam);
+  const defs = paramDefs(family);
+  const units = useStore((s) => s.units);
+  const lang = useStore((s) => s.lang);
+  const show = (k: string, v: number) => {
+    const fm = PARAM_FMT[k] ?? { d: 0 };
+    if (fm.pct) return `${f.n(v * 100, 0)} %`;
+    if (fm.q) return f.q(v, fm.q, fm.d);
+    return `${f.n(v, fm.d)}${fm.suffix ? ` ${fm.suffix}` : ''}`;
+  };
+  return (
+    <section className="perf is-open" aria-label={t('perf.title')}>
+      <div className="perf-body">
+        <div className="kpi-grid">
+          {p.kpis.map((k) => (
+            <div key={k.id} className="kpi"><span>{t(`perf.k.${k.id}`)}</span><strong>{formatKpi(k, lang, units)}</strong></div>
+          ))}
+        </div>
+        <h3 className="sub">{t('perf.inputs')}</h3>
+        {Object.entries(defs).map(([k, d]) => (
+          <Slider key={k} id={`p-${k}`} label={t(`params.${k}`)} value={params[k] ?? d.default} min={d.min} max={d.max} step={d.step} onChange={(v) => setParam(k, v)} display={show(k, params[k] ?? d.default)} />
+        ))}
+        <h3 className="sub">{t('perf.results')}</h3>
+        <dl className="results">
+          {p.results.map((k) => (
+            <div key={k.id}><dt>{t(`perf.k.${k.id}`)}</dt><dd>{formatKpi(k, lang, units)}</dd></div>
+          ))}
+        </dl>
+        <TransportCheckView />
+        <p className="muted tiny legend">{t('perf.legend')} · {t('app.demoBadge')}</p>
+      </div>
+    </section>
+  );
+}
+
 export function PerformancePanel({ collapsible }: { collapsible: boolean }) {
+  const family = useStore((s) => s.config.family);
+  return family === 'seeder' ? <SeederPerformancePanel collapsible={collapsible} /> : <MachinePerfPanel />;
+}
+
+function SeederPerformancePanel({ collapsible }: { collapsible: boolean }) {
   const t = useT();
   const f = useFmt();
   const p = usePerformance();

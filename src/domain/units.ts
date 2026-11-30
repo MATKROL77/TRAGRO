@@ -9,7 +9,9 @@ export const CONV = {
   cmToIn: 0.393701,
 };
 
-export type Quantity = 'length' | 'lengthCm' | 'speed' | 'area' | 'areaRate' | 'mass' | 'volume' | 'perArea' | 'perLength' | 'massPerArea';
+export type Quantity =
+  | 'length' | 'lengthCm' | 'speed' | 'area' | 'areaRate' | 'mass' | 'volume' | 'perArea' | 'perLength' | 'massPerArea'
+  | 'volumeM3' | 'flowPerArea' | 'massT' | 'massRate' | 'distance' | 'massPerVolume';
 
 const UNITS: Record<Quantity, { metric: string; imperial: string; factor: number }> = {
   length: { metric: 'm', imperial: 'ft', factor: CONV.mToFt },
@@ -22,6 +24,12 @@ const UNITS: Record<Quantity, { metric: string; imperial: string; factor: number
   perArea: { metric: '/ha', imperial: '/ac', factor: 1 / CONV.haToAc },
   perLength: { metric: '/m', imperial: '/ft', factor: 1 / CONV.mToFt },
   massPerArea: { metric: 'kg/ha', imperial: 'lb/ac', factor: CONV.kgToLb / CONV.haToAc },
+  volumeM3: { metric: 'm³', imperial: 'ft³', factor: 35.3147 },
+  flowPerArea: { metric: 'L/ha', imperial: 'gal/ac', factor: CONV.lToGal / CONV.haToAc },
+  massT: { metric: 't', imperial: 'ton', factor: 1.10231 },
+  massRate: { metric: 't/h', imperial: 'ton/h', factor: 1.10231 },
+  distance: { metric: 'km', imperial: 'mi', factor: CONV.kmhToMph },
+  massPerVolume: { metric: 'kg/m³', imperial: 'lb/ft³', factor: 0.062428 },
 };
 
 export function convert(value: number, q: Quantity, sys: UnitSystem): number {

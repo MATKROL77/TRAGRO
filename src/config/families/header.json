@@ -1,0 +1,90 @@
+{
+  "_demo": "Catálogo DEMO del cabezal maicero / girasolero. Ids estables; textos en src/i18n/locales/*.json. Precios orientativos en USD, editables en \"pricing\".",
+  "family": "header",
+  "slug": "cabezal",
+  "dims": "rows",
+  "spacingsCm": [35, 42, 52.5, 70],
+  "models": [
+    { "id": "ch8c", "tier": "compact", "rowsMin": 4, "rowsMax": 8, "defaultRows": 6, "defaultSpacingCm": 52.5, "maxWidthM": 5.6, "baseWeightKg": 950, "weightPerRowKg": 215, "leadTimeDays": 40 },
+    { "id": "ch16m", "tier": "medium", "rowsMin": 8, "rowsMax": 16, "defaultRows": 12, "defaultSpacingCm": 52.5, "maxWidthM": 11.2, "baseWeightKg": 1350, "weightPerRowKg": 225, "leadTimeDays": 55 },
+    { "id": "ch24g", "tier": "large", "rowsMin": 12, "rowsMax": 24, "defaultRows": 16, "defaultSpacingCm": 52.5, "maxWidthM": 16.8, "baseWeightKg": 1900, "weightPerRowKg": 235, "leadTimeDays": 70 }
+  ],
+  "steps": [
+    { "id": "model", "groups": [] },
+    { "id": "rows", "groups": [] },
+    { "id": "headerCropStep", "groups": ["headerCrop", "headerRolls", "headerChopper"], "focus": "snouts" },
+    { "id": "transport", "groups": ["headerFold", "headerTrailer"], "focus": "overview" },
+    { "id": "headerTechStep", "groups": ["headerHeight", "headerDrive"], "focus": "drive" },
+    { "id": "custom", "groups": [], "focus": "overview" }
+  ],
+  "groups": [
+    { "id": "headerCrop", "type": "single", "default": "maize", "geometric": true, "focus": "snouts",
+      "options": [
+        { "id": "maize", "standard": true, "weightKg": 0 },
+        { "id": "sunflower", "standard": false, "weightKg": 0, "weightPerRowKg": 18 }
+      ] },
+    { "id": "headerRolls", "type": "single", "default": "knife", "geometric": true, "focus": "snouts",
+      "options": [
+        { "id": "knife", "standard": true, "weightKg": 0 },
+        { "id": "spiked", "standard": false, "weightKg": 0, "weightPerRowKg": 6 }
+      ] },
+    { "id": "headerChopper", "type": "toggle", "default": "on", "geometric": true, "focus": "chopper",
+      "options": [
+        { "id": "off", "standard": true, "weightKg": 0 },
+        { "id": "on", "standard": false, "weightKg": 0, "weightPerRowKg": 24 }
+      ] },
+    { "id": "headerFold", "type": "single", "default": "rigid", "geometric": true, "focus": "overview", "road": true,
+      "options": [
+        { "id": "rigid", "standard": true, "weightKg": 0 },
+        { "id": "fold", "standard": false, "weightKg": 520, "leadTimeDays": 15 }
+      ] },
+    { "id": "headerTrailer", "type": "toggle", "default": "on", "geometric": true, "focus": "trailer", "road": true,
+      "options": [
+        { "id": "off", "standard": true, "weightKg": 0 },
+        { "id": "on", "standard": false, "weightKg": 0 }
+      ] },
+    { "id": "headerHeight", "type": "single", "default": "sensors", "geometric": false, "focus": "drive",
+      "options": [
+        { "id": "manual", "standard": true, "weightKg": 0 },
+        { "id": "sensors", "standard": false, "weightKg": 12 }
+      ] },
+    { "id": "headerDrive", "type": "single", "default": "gearbox", "geometric": true, "focus": "drive",
+      "options": [
+        { "id": "gearbox", "standard": true, "weightKg": 0 },
+        { "id": "variable", "standard": false, "weightKg": 45, "leadTimeDays": 10 }
+      ] }
+  ],
+  "rules": [
+    { "id": "headerFoldMinRows", "if": { "rowsLte": 11 }, "then": { "group": "headerFold", "allowed": ["rigid"] } }
+  ],
+  "defaultConfig": {
+    "model": "ch16m",
+    "rows": 12,
+    "spacingCm": 52.5,
+    "selections": {},
+    "colors": { "main": "#1E4D5C", "accent": "#E8792B", "mainRal": "brand", "accentRal": "brand" },
+    "text": ""
+  },
+  "pricing": {
+    "models": {
+      "ch8c": { "base": 21000, "perRow": 4300 },
+      "ch16m": { "base": 29000, "perRow": 4150 },
+      "ch24g": { "base": 41000, "perRow": 4050 }
+    },
+    "options": {
+      "headerCrop.sunflower": { "base": 0, "perRow": 640 },
+      "headerRolls.spiked": { "base": 0, "perRow": 310 },
+      "headerChopper.on": { "base": 0, "perRow": 880 },
+      "headerFold.fold": { "base": 17500, "perRow": 0 },
+      "headerTrailer.on": { "base": 9400, "perRow": 0 },
+      "headerHeight.sensors": { "base": 3900, "perRow": 0 },
+      "headerDrive.variable": { "base": 6200, "perRow": 0 }
+    }
+  },
+  "params": {
+    "speedKmh": { "min": 4, "max": 9, "step": 0.5, "default": 6 },
+    "efficiency": { "min": 0.4, "max": 0.95, "step": 0.01, "default": 0.7 },
+    "hoursPerDay": { "min": 4, "max": 24, "step": 1, "default": 10 },
+    "yieldTHa": { "min": 1, "max": 18, "step": 0.5, "default": 9 }
+  }
+}

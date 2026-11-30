@@ -12,7 +12,8 @@
   "steps": {
     "model": {
       "name": "Modelo",
-      "hint": "Elegí el modelo según el ancho que necesitás."
+      "hint": "Elegí el modelo según el ancho que necesitás.",
+      "hintMachine": "Elegí el modelo según la capacidad que necesitás."
     },
     "rows": {
       "name": "Surcos",
@@ -37,6 +38,46 @@
     "custom": {
       "name": "Personalizar",
       "hint": "Colores, logo y texto."
+    },
+    "headerCropStep": {
+      "name": "Cultivo y cuerpos",
+      "hint": "Puntones o bandejas, rolos y picador."
+    },
+    "headerTechStep": {
+      "name": "Tecnología",
+      "hint": "Control de altura y mando."
+    },
+    "sprayTankStep": {
+      "name": "Tanque y botalón",
+      "hint": "Capacidad, ancho de labor y plegado."
+    },
+    "sprayNozzleStep": {
+      "name": "Picos y secciones",
+      "hint": "Distancia entre picos y corte."
+    },
+    "sprayEquipStep": {
+      "name": "Accesorios",
+      "hint": "Agua limpia, marcador de espuma y GPS."
+    },
+    "cartCapStep": {
+      "name": "Capacidad y rodado",
+      "hint": "Toneladas, ejes y neumáticos."
+    },
+    "cartAugerStep": {
+      "name": "Sinfín de descarga",
+      "hint": "Diámetro, alcance y altura de descarga."
+    },
+    "cartEquipStep": {
+      "name": "Accesorios",
+      "hint": "Balanza y lona."
+    },
+    "mixVolStep": {
+      "name": "Volumen y tipo",
+      "hint": "Metros cúbicos y cantidad de sinfines."
+    },
+    "mixEquipStep": {
+      "name": "Accesorios",
+      "hint": "Descarga, cuchillas y balanza."
     }
   },
   "nav": {
@@ -68,7 +109,52 @@
     },
     "rowsRange": "{min}–{max} surcos",
     "from": "desde",
-    "recommended": "Recomendada"
+    "recommended": "Recomendada",
+    "ch8c": {
+      "name": "UX CH 8",
+      "tier": "Compacto",
+      "desc": "De 4 a 8 surcos, para cosechadoras chicas y medianas."
+    },
+    "ch16m": {
+      "name": "UX CH 16",
+      "tier": "Mediano",
+      "desc": "De 8 a 16 surcos; plegable desde 12."
+    },
+    "ch24g": {
+      "name": "UX CH 24",
+      "tier": "Grande",
+      "desc": "De 12 a 24 surcos para cosechadoras de alta potencia."
+    },
+    "px28": {
+      "name": "UX PA 28",
+      "tier": "Mediana",
+      "desc": "2.000 a 3.000 L y botalón de 18 a 28 m."
+    },
+    "px36": {
+      "name": "UX PA 36",
+      "tier": "Grande",
+      "desc": "3.000 a 5.000 L y botalón de 24 a 36 m."
+    },
+    "tvs": {
+      "name": "UX TA 24",
+      "tier": "Mediana",
+      "desc": "De 14 a 24 t, con eje simple o tándem."
+    },
+    "tvl": {
+      "name": "UX TA 36",
+      "tier": "Grande",
+      "desc": "De 24 a 36 t, siempre con tren tándem."
+    },
+    "mxs": {
+      "name": "UX MX 14",
+      "tier": "Compacto",
+      "desc": "De 6 a 14 m³ para rodeos chicos y tambos."
+    },
+    "mxl": {
+      "name": "UX MX 30",
+      "tier": "Grande",
+      "desc": "De 14 a 30 m³ para feedlots y tambos grandes."
+    }
   },
   "rows": {
     "count": "Cantidad de surcos",
@@ -127,6 +213,84 @@
     },
     "autosteer": {
       "name": "Piloto automático"
+    },
+    "headerCrop": {
+      "name": "Cultivo"
+    },
+    "headerRolls": {
+      "name": "Rolos despojadores"
+    },
+    "headerChopper": {
+      "name": "Picador bajo cada surco"
+    },
+    "headerFold": {
+      "name": "Plegado"
+    },
+    "headerTrailer": {
+      "name": "Carro porta-cabezal"
+    },
+    "headerHeight": {
+      "name": "Control de altura"
+    },
+    "headerDrive": {
+      "name": "Mando"
+    },
+    "sprayTank": {
+      "name": "Tanque"
+    },
+    "sprayBoom": {
+      "name": "Botalón"
+    },
+    "sprayFold": {
+      "name": "Plegado del botalón"
+    },
+    "sprayNozzle": {
+      "name": "Distancia entre picos"
+    },
+    "spraySections": {
+      "name": "Corte de secciones"
+    },
+    "sprayClean": {
+      "name": "Agua limpia y lavamanos"
+    },
+    "sprayFoam": {
+      "name": "Marcador de espuma"
+    },
+    "sprayComputer": {
+      "name": "Computadora en la cabina"
+    },
+    "cartCapacity": {
+      "name": "Capacidad"
+    },
+    "cartAxle": {
+      "name": "Ejes"
+    },
+    "cartTires": {
+      "name": "Rodado"
+    },
+    "cartAuger": {
+      "name": "Sinfín"
+    },
+    "cartScale": {
+      "name": "Balanza"
+    },
+    "cartTarp": {
+      "name": "Lona"
+    },
+    "mixVolume": {
+      "name": "Volumen"
+    },
+    "mixType": {
+      "name": "Tipo"
+    },
+    "mixDischarge": {
+      "name": "Descarga"
+    },
+    "mixKnives": {
+      "name": "Cuchillas"
+    },
+    "mixScale": {
+      "name": "Balanza"
     }
   },
   "options": {
@@ -305,6 +469,398 @@
         "name": "Preparada",
         "desc": "Lista para trabajar con piloto automático: pasadas paralelas y sin solapes."
       }
+    },
+    "headerCrop": {
+      "maize": {
+        "name": "Maíz",
+        "desc": "Puntones largos y afinados que levantan las plantas caídas."
+      },
+      "sunflower": {
+        "name": "Girasol",
+        "desc": "Bandejas largas que juntan los capítulos y puntones bajos."
+      }
+    },
+    "headerRolls": {
+      "knife": {
+        "name": "Rolos con cuchillas",
+        "desc": "Cortan y aplastan el tallo: menos rastrojo entero."
+      },
+      "spiked": {
+        "name": "Rolos espigados",
+        "desc": "Púas que tiran la planta con fuerza, aun con tallos húmedos."
+      }
+    },
+    "headerChopper": {
+      "off": {
+        "name": "Sin picador",
+        "desc": "El rastrojo queda entero."
+      },
+      "on": {
+        "name": "Con picador",
+        "desc": "Un picador bajo cada surco deja el rastrojo desmenuzado y parejo."
+      }
+    },
+    "headerFold": {
+      "rigid": {
+        "name": "Rígido",
+        "desc": "Más simple y liviano; viaja con todo su ancho."
+      },
+      "fold": {
+        "name": "Plegable",
+        "desc": "Las alas se pliegan sobre el centro con cilindros hidráulicos."
+      }
+    },
+    "headerTrailer": {
+      "off": {
+        "name": "Sin carro",
+        "desc": "Viaja montado en la cosechadora."
+      },
+      "on": {
+        "name": "Con carro",
+        "desc": "Carro de 4 ruedas para llevarlo a lo largo, detrás del tractor o la cosechadora."
+      }
+    },
+    "headerHeight": {
+      "manual": {
+        "name": "Manual",
+        "desc": "El operador ajusta la altura desde la cabina."
+      },
+      "sensors": {
+        "name": "Con sensores",
+        "desc": "Palpadores mantienen la altura de corte constante."
+      }
+    },
+    "headerDrive": {
+      "gearbox": {
+        "name": "Caja de engranajes",
+        "desc": "Velocidad de rolos fija, relación de fábrica."
+      },
+      "variable": {
+        "name": "Velocidad variable",
+        "desc": "Ajusta la velocidad de los rolos a la de avance."
+      }
+    },
+    "sprayTank": {
+      "t2000": {
+        "name": "2.000 L",
+        "desc": "Liviana, para lotes chicos."
+      },
+      "t2500": {
+        "name": "2.500 L",
+        "desc": "Buena autonomía con poco peso."
+      },
+      "t3000": {
+        "name": "3.000 L",
+        "desc": "La más elegida."
+      },
+      "t3500": {
+        "name": "3.500 L",
+        "desc": "Más hectáreas por carga."
+      },
+      "t4000": {
+        "name": "4.000 L",
+        "desc": "Para jornadas largas."
+      },
+      "t5000": {
+        "name": "5.000 L",
+        "desc": "Máxima autonomía."
+      }
+    },
+    "sprayBoom": {
+      "b18": {
+        "name": "18 m",
+        "desc": "Fácil de maniobrar."
+      },
+      "b21": {
+        "name": "21 m",
+        "desc": "Hasta 21 m pliega en 3 tramos."
+      },
+      "b24": {
+        "name": "24 m",
+        "desc": "Equilibrio entre ancho y estabilidad."
+      },
+      "b28": {
+        "name": "28 m",
+        "desc": "Gran capacidad de trabajo."
+      },
+      "b30": {
+        "name": "30 m",
+        "desc": "Para lotes grandes."
+      },
+      "b32": {
+        "name": "32 m",
+        "desc": "Para lotes grandes."
+      },
+      "b36": {
+        "name": "36 m",
+        "desc": "Máximo ancho de labor."
+      }
+    },
+    "sprayFold": {
+      "f3": {
+        "name": "3 tramos",
+        "desc": "Centro y dos alas que se pliegan hacia adelante (hasta 21 m)."
+      },
+      "f5": {
+        "name": "5 tramos",
+        "desc": "Las puntas se pliegan sobre las alas antes de ir hacia adelante: más corta en ruta."
+      }
+    },
+    "sprayNozzle": {
+      "n52": {
+        "name": "Cada 52,5 cm",
+        "desc": "Estándar para cultivos en surcos."
+      },
+      "n35": {
+        "name": "Cada 35 cm",
+        "desc": "Más picos y gotas más parejas a baja altura."
+      }
+    },
+    "spraySections": {
+      "s1": {
+        "name": "1 sección",
+        "desc": "Todo el botalón abre y cierra junto."
+      },
+      "s3": {
+        "name": "3 secciones",
+        "desc": "Corte básico en cabeceras."
+      },
+      "s5": {
+        "name": "5 secciones",
+        "desc": "Buena reducción de superposición."
+      },
+      "s7": {
+        "name": "7 secciones",
+        "desc": "Corte fino en lotes irregulares."
+      },
+      "s9": {
+        "name": "9 secciones",
+        "desc": "Corte muy fino; necesita GPS."
+      },
+      "nozzle": {
+        "name": "Pico a pico",
+        "desc": "Cada pico se cierra solo: casi sin superposición. Necesita GPS."
+      }
+    },
+    "sprayClean": {
+      "off": {
+        "name": "Sin tanques extra",
+        "desc": "Sólo el tanque principal."
+      },
+      "on": {
+        "name": "Agua limpia y lavamanos",
+        "desc": "Tanque de enjuague del circuito y lavamanos con canilla."
+      }
+    },
+    "sprayFoam": {
+      "off": {
+        "name": "Sin marcador",
+        "desc": "Para equipos con guía GPS."
+      },
+      "on": {
+        "name": "Con marcador de espuma",
+        "desc": "Deja gotas de espuma en la punta del botalón para la pasada siguiente."
+      }
+    },
+    "sprayComputer": {
+      "basic": {
+        "name": "Computadora básica",
+        "desc": "Caudal, presión y velocidad en la cabina del tractor."
+      },
+      "gps": {
+        "name": "Computadora con GPS",
+        "desc": "Banderillero satelital y corte automático de secciones."
+      }
+    },
+    "cartCapacity": {
+      "c14": {
+        "name": "14 t",
+        "desc": "Para cosechadoras chicas."
+      },
+      "c16": {
+        "name": "16 t",
+        "desc": "Liviana y ágil."
+      },
+      "c18": {
+        "name": "18 t",
+        "desc": "Muy versátil."
+      },
+      "c20": {
+        "name": "20 t",
+        "desc": "La más elegida."
+      },
+      "c22": {
+        "name": "22 t",
+        "desc": "Más toneladas por viaje."
+      },
+      "c24": {
+        "name": "24 t",
+        "desc": "Desde 24 t, tren tándem."
+      },
+      "c28": {
+        "name": "28 t",
+        "desc": "Alta capacidad."
+      },
+      "c32": {
+        "name": "32 t",
+        "desc": "Para cosechadoras de alta potencia."
+      },
+      "c36": {
+        "name": "36 t",
+        "desc": "Máxima capacidad."
+      }
+    },
+    "cartAxle": {
+      "single": {
+        "name": "Eje simple",
+        "desc": "Hasta 22 t."
+      },
+      "tandem": {
+        "name": "Tándem",
+        "desc": "Dos ejes con balancín: menos compactación y más estabilidad."
+      }
+    },
+    "cartTires": {
+      "single": {
+        "name": "Simple",
+        "desc": "Una rueda de flotación por lado."
+      },
+      "dual": {
+        "name": "Dual",
+        "desc": "Dos ruedas por lado: reparte el peso y compacta menos."
+      }
+    },
+    "cartAuger": {
+      "a14": {
+        "name": "Sinfín de 14\"",
+        "desc": "4 t/min · alcance medio."
+      },
+      "a16": {
+        "name": "Sinfín de 16\"",
+        "desc": "5,5 t/min · más alto y largo."
+      },
+      "a18": {
+        "name": "Sinfín de 18\"",
+        "desc": "7,5 t/min · descarga a la par de la cosechadora."
+      }
+    },
+    "cartScale": {
+      "off": {
+        "name": "Sin balanza",
+        "desc": ""
+      },
+      "on": {
+        "name": "Con balanza",
+        "desc": "Celdas de carga e indicador: kilos por viaje y por lote."
+      }
+    },
+    "cartTarp": {
+      "off": {
+        "name": "Sin lona",
+        "desc": ""
+      },
+      "on": {
+        "name": "Lona enrollable",
+        "desc": "Cubre la carga en ruta y con lluvia."
+      }
+    },
+    "mixVolume": {
+      "v6": {
+        "name": "6 m³",
+        "desc": "Para rodeos chicos."
+      },
+      "v8": {
+        "name": "8 m³",
+        "desc": "Para rodeos chicos."
+      },
+      "v10": {
+        "name": "10 m³",
+        "desc": "Tambos medianos."
+      },
+      "v12": {
+        "name": "12 m³",
+        "desc": "Tambos medianos."
+      },
+      "v14": {
+        "name": "14 m³",
+        "desc": "La más elegida."
+      },
+      "v16": {
+        "name": "16 m³",
+        "desc": "Más raciones por carga."
+      },
+      "v18": {
+        "name": "18 m³",
+        "desc": "Hasta 18 m³ alcanza un sinfín."
+      },
+      "v20": {
+        "name": "20 m³",
+        "desc": "Feedlots medianos."
+      },
+      "v24": {
+        "name": "24 m³",
+        "desc": "Feedlots grandes."
+      },
+      "v27": {
+        "name": "27 m³",
+        "desc": "Feedlots grandes."
+      },
+      "v30": {
+        "name": "30 m³",
+        "desc": "Máxima capacidad."
+      }
+    },
+    "mixType": {
+      "v1": {
+        "name": "Vertical, 1 sinfín",
+        "desc": "Simple y de bajo consumo."
+      },
+      "v2": {
+        "name": "Vertical, 2 sinfines",
+        "desc": "Mezcla pareja en volúmenes grandes."
+      },
+      "v3": {
+        "name": "Vertical, 3 sinfines",
+        "desc": "Para los volúmenes más grandes."
+      },
+      "h": {
+        "name": "Horizontal",
+        "desc": "4 sinfines longitudinales; ideal para raciones húmedas."
+      }
+    },
+    "mixDischarge": {
+      "doorSide": {
+        "name": "Puerta lateral",
+        "desc": "Puerta hidráulica con tobogán."
+      },
+      "beltSide": {
+        "name": "Cinta lateral",
+        "desc": "Cinta transversal: descarga más lejos del comedero."
+      },
+      "beltFront": {
+        "name": "Cinta frontal",
+        "desc": "Descarga adelante, a la vista del tractorista."
+      }
+    },
+    "mixKnives": {
+      "std": {
+        "name": "Cuchillas estándar",
+        "desc": "Para silo y concentrados."
+      },
+      "bale": {
+        "name": "Para fardos",
+        "desc": "Más cuchillas y contracuchillas: deshace rollos y fardos."
+      }
+    },
+    "mixScale": {
+      "off": {
+        "name": "Sin balanza",
+        "desc": ""
+      },
+      "on": {
+        "name": "Con balanza",
+        "desc": "Indicador al frente para cargar cada ingrediente por kilo."
+      }
     }
   },
   "status": {
@@ -328,7 +884,19 @@
     "rowsRange": "La cantidad de surcos se ajustó al rango del modelo.",
     "noticeTitle": "Ajustamos tu configuración",
     "changed": "{group}: {from} → {to}",
-    "rowsRangeWidth": "Con {spacing} entran como máximo {max} surcos en el bastidor del {model} ({width})."
+    "rowsRangeWidth": "Con {spacing} entran como máximo {max} surcos en el bastidor del {model} ({width}).",
+    "headerFoldMinRows": "El plegado está disponible desde 12 surcos.",
+    "sprayTankPx28": "La UX PA 28 lleva tanques de 2.000 a 3.000 L.",
+    "sprayTankPx36": "La UX PA 36 lleva tanques de 3.000 a 5.000 L.",
+    "sprayBoomPx28": "La UX PA 28 lleva botalones de 18 a 28 m.",
+    "sprayBoomPx36": "La UX PA 36 lleva botalones de 24 a 36 m.",
+    "sprayFoldLong": "Con más de 21 m, el botalón se pliega en 5 tramos.",
+    "sprayNozzleNeedsGps": "El corte fino (9 secciones o pico a pico) necesita la computadora con GPS.",
+    "cartCapTvs": "La UX TA 24 va de 14 a 24 t.",
+    "cartCapTvl": "La UX TA 36 va de 24 a 36 t.",
+    "cartTandemFrom24": "Desde 24 t la tolva lleva tren tándem: un solo eje no soporta esa carga.",
+    "mixVolMxs": "El UX MX 14 va de 6 a 14 m³.",
+    "mixVolMxl": "El UX MX 30 va de 14 a 30 m³."
   },
   "custom": {
     "mainColor": "Color principal",
@@ -396,7 +964,45 @@
     "expand": "Ver más datos",
     "collapse": "Ver menos",
     "inputs": "Condiciones de trabajo",
-    "results": "Resultados"
+    "results": "Resultados",
+    "k": {
+      "width": "Ancho de labor",
+      "haH": "Capacidad",
+      "combineHp": "Cosechadora sugerida",
+      "haDay": "Por jornada",
+      "harvestTH": "Cosecha por hora",
+      "harvestTDay": "Cosecha por jornada",
+      "weightEmpty": "Peso vacío",
+      "boom": "Botalón",
+      "haTank": "Hectáreas por tanque",
+      "tractorHp": "Tractor sugerido",
+      "nozzles": "Picos",
+      "tanksDay": "Cargas por jornada",
+      "litersDay": "Litros por jornada",
+      "weightLoaded": "Peso cargado",
+      "capacity": "Capacidad",
+      "tripsH": "Viajes por hora",
+      "tH": "Toneladas por hora",
+      "tDay": "Toneladas por jornada",
+      "cycle": "Ciclo completo",
+      "travel": "Ida y vuelta",
+      "unload": "Descarga",
+      "augerReach": "Alcance del sinfín",
+      "augerHeight": "Altura de descarga",
+      "volume": "Volumen",
+      "kgLoad": "Carga por mezcla",
+      "headsLoad": "Cabezas por carga",
+      "loadsDay": "Cargas por día",
+      "hoursDay": "Horas de trabajo por día"
+    },
+    "u": {
+      "nozzles": "picos",
+      "loads": "cargas",
+      "tripsH": "viajes/h",
+      "min": "min",
+      "heads": "cabezas",
+      "h": "h"
+    }
   },
   "crops": {
     "maize": "Maíz",
@@ -422,14 +1028,23 @@
     "disclaimer": "Límites de referencia de demostración. El fabricante debe confirmarlos con la normativa vigente del país de destino.",
     "mode": {
       "fold": "Alas plegadas",
-      "longitudinal": "Longitudinal"
+      "longitudinal": "Longitudinal",
+      "trailer": "En carro porta-cabezal",
+      "combine": "Montado en la cosechadora",
+      "sprayerFolded": "Botalón plegado",
+      "towed": "Remolcada"
     },
     "optOk": "En ruta mide {w} × {h}: dentro de los límites generales.",
     "opt": {
       "yellow": "En ruta mide {w} de ancho y {h} de alto: circula como maquinaria especial (balizas, horarios y permisos).",
       "red": "Con {width} de ancho de labor, en ruta mide {w} de ancho y {h} de alto: necesita permiso especial y escolta."
     },
-    "switchTo": "Cambiar a {mode}"
+    "switchTo": "Cambiar a {mode}",
+    "machineLengthAny": "Largo de la máquina",
+    "optLen": {
+      "yellow": "En ruta mide {w} × {h} y el conjunto con el vehículo llega a {l} de largo: circula como maquinaria especial (balizas, horarios y permisos).",
+      "red": "En ruta mide {w} × {h} y el conjunto con el vehículo llega a {l} de largo: necesita permiso especial y escolta."
+    }
   },
   "toolbar": {
     "cameras": "Cámaras",
@@ -511,7 +1126,55 @@
       "title": "Cuerpo de siembra",
       "body": "Cuchilla, doble disco, ruedas limitadoras, dosificador y tapadoras."
     },
-    "configure": "Configurar: {step}"
+    "configure": "Configurar: {step}",
+    "hdSnouts": {
+      "title": "Puntones y cuerpos",
+      "body": "Los puntones guían cada surco hacia las cadenas recolectoras; los rolos tiran la planta hacia abajo y la espiga o el capítulo queda en las chapas."
+    },
+    "hdChopper": {
+      "title": "Picador bajo el surco",
+      "body": "Una cuchilla gira bajo cada cuerpo y desmenuza el rastrojo: se descompone antes y no traba la siembra siguiente."
+    },
+    "hdFold": {
+      "title": "Plegado y transporte",
+      "body": "Las alas se pliegan sobre el centro; con el carro porta-cabezal viaja a lo largo, detrás del tractor."
+    },
+    "spTank": {
+      "title": "Tanque de polietileno",
+      "body": "Fondo con pendiente hacia la bomba y agitación hidráulica: el caldo se mantiene parejo hasta el final."
+    },
+    "spBoom": {
+      "title": "Botalón y picos",
+      "body": "Reticulado liviano con suspensión; los picos se reparten cada 35 o 52,5 cm según el cultivo."
+    },
+    "spCab": {
+      "title": "Computadora y GPS",
+      "body": "Controla caudal y presión, guía las pasadas y corta secciones o picos donde ya se aplicó."
+    },
+    "ctAuger": {
+      "title": "Sinfín de descarga",
+      "body": "Se despliega hacia afuera y descarga a la altura del camión sin mover la tolva."
+    },
+    "ctScale": {
+      "title": "Balanza",
+      "body": "Celdas de carga en el chasis: el indicador muestra los kilos de cada viaje y suma por lote."
+    },
+    "ctAxle": {
+      "title": "Tren de rodado",
+      "body": "Eje simple o tándem con balancín; el rodado dual reparte el peso y compacta menos."
+    },
+    "mxAugers": {
+      "title": "Sinfines mezcladores",
+      "body": "La aleta helicoidal sube la mezcla por el centro y la deja caer por los costados: ración pareja en pocos minutos."
+    },
+    "mxDischarge": {
+      "title": "Descarga",
+      "body": "Puerta hidráulica o cinta transversal para repartir la ración a lo largo del comedero."
+    },
+    "mxScale": {
+      "title": "Balanza",
+      "body": "Para cargar cada ingrediente por kilo y repetir la misma ración todos los días."
+    }
   },
   "detail": {
     "title": "Cuerpo de siembra",
@@ -540,7 +1203,13 @@
     "overlap": "Superposición",
     "sectionOn": "Corte surco a surco activo",
     "sectionOff": "Sin corte surco a surco: hay superposición",
-    "tryIt": "Activá el corte surco a surco para ver el ahorro"
+    "tryIt": "Activá el corte surco a surco para ver el ahorro",
+    "inCart": "En la tolva",
+    "inTruck": "En el camión",
+    "augerRate": "Caudal del sinfín",
+    "mixing": "Mezclando",
+    "on": "Sí",
+    "off": "No"
   },
   "actions": {
     "summary": "Resumen",
@@ -660,5 +1329,64 @@
     "priceLive": "Precio actualizado",
     "close": "Cerrar",
     "open": "Abrir"
+  },
+  "families": {
+    "label": "Máquina",
+    "seeder": {
+      "name": "Sembradora",
+      "short": "Sembradora",
+      "loading": "Preparando tu sembradora…",
+      "play": "Ver sembrando",
+      "title": "Configurador 3D de sembradoras"
+    },
+    "header": {
+      "name": "Cabezal maicero / girasolero",
+      "short": "Cabezal",
+      "loading": "Preparando tu cabezal…",
+      "play": "Ver cosechando",
+      "title": "Configurador 3D de cabezales maiceros"
+    },
+    "sprayer": {
+      "name": "Pulverizadora de arrastre",
+      "short": "Pulverizadora",
+      "loading": "Preparando tu pulverizadora…",
+      "play": "Ver pulverizando",
+      "title": "Configurador 3D de pulverizadoras"
+    },
+    "cart": {
+      "name": "Tolva autodescargable",
+      "short": "Tolva",
+      "loading": "Preparando tu tolva…",
+      "play": "Ver descargando",
+      "title": "Configurador 3D de tolvas autodescargables"
+    },
+    "mixer": {
+      "name": "Mixer forrajero",
+      "short": "Mixer",
+      "loading": "Preparando tu mixer…",
+      "play": "Ver mezclando",
+      "title": "Configurador 3D de mixers forrajeros"
+    }
+  },
+  "params": {
+    "speedKmh": "Velocidad",
+    "efficiency": "Eficiencia de campo",
+    "hoursPerDay": "Horas por jornada",
+    "yieldTHa": "Rinde",
+    "rateLHa": "Caudal",
+    "distanceKm": "Distancia al camión",
+    "fillTpm": "Llenado (cosechadora)",
+    "kgPerHead": "Ración por cabeza",
+    "densityKgM3": "Densidad de la mezcla",
+    "heads": "Cabezas del rodeo",
+    "loadTimeMin": "Tiempo por carga"
+  },
+  "warnings": {
+    "title": "Atención",
+    "info": "Para tener en cuenta",
+    "sprayMax": "36 m con 5.000 L es la configuración más grande: pide un tractor de {hp} HP o más y lastre adelante.",
+    "mixOneAugerLarge": "Un solo sinfín no mezcla parejo más de {max} m³: conviene pasar a 2 sinfines.",
+    "mixTwoAugerLarge": "Con más de {max} m³ la mezcla es más pareja con 3 sinfines.",
+    "cartDualAdvice": "Con 32 t o más, el rodado dual reparte mejor el peso y compacta menos el lote."
   }
 }
