@@ -6,6 +6,8 @@
  * Sistema de coordenadas: X = largo (frente del semi hacia +X), Y = arriba, Z = lateral.
  * El origen está en el piso, en el centro del largo de la caja.
  */
+import { containerPlan, drumPlan, equipoTipo, mastPlan, modulePlan, type ContainerPlan, type DrumPlan, type EquipoTipo, type MastPlan, type ModulePlan } from './equipo';
+import { tankGeometry, type TankGeo } from './tank';
 import type { Config, TypeId } from './types';
 
 export const WIDTH = 2.6;
@@ -74,11 +76,18 @@ export interface Layout {
   volumeM3: number | null;
   areaM2: number;
   tolva?: TolvaLayout;
+  /** Punto más adelantado de la carga (mástil plegado): si pasa el frente del tractor, cuenta para el largo. */
+  frontReachX?: number;
+  /** Tipos nuevos: datos de su carrocería. */
+  tank?: TankGeo & { y0: number };
+  containers?: { boxes: ContainerPlan[]; twistlocks: { x: number; z: number }[]; count: number; y0: number };
+  termico?: { t: number; unitDepth: number; Li: number; Wi: number };
+  equipo?: { tipo: EquipoTipo; mast?: MastPlan; drum?: DrumPlan; modules?: ModulePlan[] };
 }
 
-const KINGPIN_SETBACK: Record<TypeId, number> = { tolva: 1.1, batea: 1.1, plataforma: 1.3, furgon: 1.3 };
-const REAR_OVERHANG: Record<TypeId, number> = { tolva: 0.95, batea: 0.9, plataforma: 1.25, furgon: 1.25 };
-const DECK_Y: Record<TypeId, number> = { tolva: 1.55, batea: 1.36, plataforma: 1.38, furgon: 1.38 };
+const KINGPIN_SETBACK: Record<TypeId, number> = { tolva: 1.1, batea: 1.1, plataforma: 1.3, furgon: 1.3, cisterna: 1.2, termico: 1.6, portacontenedor: 1.25, equipo: 1.3 };
+const REAR_OVERHANG: Record<TypeId, number> = { tolva: 0.95, batea: 0.9, plataforma: 1.25, furgon: 1.25, cisterna: 1.05, termico: 1.25, portacontenedor: 1.3, equipo: 1.3 };
+const DECK_Y: Record<TypeId, number> = { tolva: 1.55, batea: 1.36, plataforma: 1.38, furgon: 1.38, cisterna: 1.3, termico: 1.24, portacontenedor: 1.25, equipo: 1.38 };
 
 const GROUP_SPACING = 1.3;
 const SPREAD_SPACING = 2.45;
@@ -132,6 +141,7 @@ export function computeLayout(cfg: Config): Layout {
   let volumeM3: number | null = null;
   let areaM2 = (L - 0.1) * (WIDTH - 0.1);
   let tolva: TolvaLayout | undefined;
+  const extra: Partial<Layout> = {};
 
   if (tipo === 'tolva') {
     floorY = deckY;
@@ -159,6 +169,57 @@ export function computeLayout(cfg: Config): Layout {
     totalHeight = floorY + Math.max(H + 0.5, 1.4);
     volumeM3 = (L - 0.12) * (WIDTH - 0.12) * H;
     areaM2 = (L - 0.12) * (WIDTH - 0.12);
+  } else if (tipo === 'cisterna') {
+    const g = tankGeometry(cfg.sel);
+    const y0 = deckY + 0.06;
+    floorY = deckY;
+    bodyTopY = y0 + g.h;
+    // Bocas de carga y baranda plegada sobre el tanque.
+    totalHeight = bodyTopY + (cfg.sel.pasarelaTanque === true ? 0.3 : 0.2);
+    volumeM3 = g.litros / 1000;
+    areaM2 = g.length * g.w;
+    extra.tank = { ...g, y0 };
+  } else if (tipo === 'termico') {
+    const t = Number(cfg.sel.espesorPanel ?? 80) / 1000;
+    floorY = deckY + 0.16;
+    bodyTopY = floorY + H + t + 0.02;
+    totalHeight = bodyTopY;
+    const unitDepth = cfg.sel.equipoFrio === 'sinMotor' ? 0.3 : 0.42;
+    frontExtra = unitDepth;
+    const Li = L - 2 * t - 0.06;
+    const Wi = WIDTH - 2 * t - 0.04;
+    volumeM3 = Li * Wi * H;
+    areaM2 = Li * Wi;
+    extra.termico = { t, unitDepth, Li, Wi };
+  } else if (tipo === 'portacontenedor') {
+    floorY = deckY;
+    const plan = containerPlan(cfg.sel, rearX, frontX);
+    const y0 = deckY + 0.03;
+    bodyTopY = y0 + plan.boxes[0].h;
+    totalHeight = bodyTopY;
+    areaM2 = plan.boxes.reduce((s, b) => s + (b.x1 - b.x0) * 2.438, 0);
+    extra.containers = { ...plan, y0 };
+  } else if (tipo === 'equipo') {
+    floorY = deckY + 0.06;
+    bodyTopY = floorY;
+    areaM2 = (L - 0.1) * (WIDTH - 0.1);
+    const kind = equipoTipo(cfg.sel);
+    if (kind === 'perforadora') {
+      const mast = mastPlan(cfg.sel, rearX, floorY);
+      totalHeight = Math.max(mast.pivotY + mast.depth / 2 + 0.06, floorY + 2.1);
+      frontExtra = Math.max(0, mast.tipX - frontX);
+      extra.frontReachX = mast.tipX;
+      extra.equipo = { tipo: kind, mast };
+    } else if (kind === 'hormigonera') {
+      const drum = drumPlan(cfg.sel, rearX, floorY);
+      totalHeight = drum.topY;
+      volumeM3 = Number(cfg.sel.tambor ?? 8);
+      extra.equipo = { tipo: kind, drum };
+    } else {
+      const modules = modulePlan(cfg.sel, frontX);
+      totalHeight = floorY + Math.max(0.1, ...modules.map((m) => m.h));
+      extra.equipo = { tipo: kind, modules };
+    }
   } else {
     floorY = deckY + 0.06;
     bodyTopY = floorY + H + 0.05;
@@ -199,6 +260,7 @@ export function computeLayout(cfg: Config): Layout {
     volumeM3: volumeM3 === null ? null : Math.round(volumeM3 * 10) / 10,
     areaM2: Math.round(areaM2 * 10) / 10,
     tolva,
+    ...extra,
   };
 }
 
@@ -294,5 +356,8 @@ function tolvaVolume(t: TolvaLayout, L: number, H: number): number {
 
 /** Largo del conjunto tractor + semi, desde el paragolpes del tractor hasta la cola del semi. */
 export function combinationLength(layout: Layout, tractorFrontOfKingpin: number): number {
-  return r3(tractorFrontOfKingpin + (layout.kingpinX - (layout.rearX - layout.rearExtra)));
+  const base = tractorFrontOfKingpin + (layout.kingpinX - (layout.rearX - layout.rearExtra));
+  // Una carga que sobresale por delante del tractor (mástil plegado) alarga el conjunto.
+  if (layout.frontReachX === undefined) return r3(base);
+  return r3(Math.max(base, layout.frontReachX - (layout.rearX - layout.rearExtra)));
 }

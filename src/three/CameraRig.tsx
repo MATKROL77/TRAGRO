@@ -189,8 +189,10 @@ export function CameraRig() {
     if (!accionOn || was) return;
     const st = useStore.getState();
     const model = currentModel.value;
-    if (!model || st.ui.env !== 'exterior' || !st.ui.autoFoco || st.activeHotspot) return;
-    const id = st.config.tipo === 'furgon' && st.config.sel.variante === 'sider' ? 'accion-sider' : `accion-${st.config.tipo}`;
+    const id = st.config.tipo === 'furgon' && st.config.sel.variante === 'sider' ? 'accion-sider' : st.config.tipo === 'equipo' ? `accion-${String(st.config.sel.equipoTipo ?? 'perforadora')}` : `accion-${st.config.tipo}`;
+    // En el estudio solo se mueve la cámara cuando la acción sale de cuadro (mástil) o hay que mirar adentro (corte).
+    const env = st.ui.env === 'exterior' || (st.ui.env === 'estudio' && (id === 'accion-perforadora' || id === 'accion-cisterna'));
+    if (!model || !env || !st.ui.autoFoco || st.activeHotspot) return;
     home.current = null;
     goTo(poseFor(id, model, framing()), 1.1);
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -6,9 +6,9 @@ import { groupDef, ral, steps, typeDef } from '@/core/catalog';
 import { priceBreakdown, type PriceBreakdown } from '@/core/pricing';
 import { computeSpecs, type Specs } from '@/core/specs';
 import type { Config, Lang, Level, Tx } from '@/core/types';
-import type { LegalCheck } from '@/core/specs';
+import type { LegalCheck, SpecExtra, TechAviso } from '@/core/specs';
 import type { Units } from '@/core/types';
-import { unitFormatters, type UnitFmt } from '@/core/units';
+import { rangeValue, unitFormatters, type UnitFmt } from '@/core/units';
 import { formatNumber, LOCALE, translate, translateTx } from '@/i18n';
 
 export interface QuoteRow {
@@ -42,8 +42,45 @@ export function checkParams(c: LegalCheck, u: UnitFmt, producto: string, ejes?: 
   } else if (c.id === 'carga') {
     p.margen = u.ton(Number(c.params.margen));
     p.exceso = u.ton(Number(c.params.exceso));
+    // Tipos nuevos: litros, metros cúbicos y toneladas por contenedor en el formato del idioma.
+    if (c.params.litros !== undefined) p.litros = u.num(Number(c.params.litros));
+    if (c.params.m3 !== undefined) p.m3 = u.num(Number(c.params.m3), 1);
+    if (c.params.max !== undefined) p.max = u.num(Number(c.params.max), 1);
+    if (c.params.peso !== undefined) p.peso = u.num(Number(c.params.peso), 1);
+  } else if (c.id === 'peso' && c.params.exceso !== undefined) {
+    p.exceso = u.ton(Number(c.params.exceso));
   }
   return p;
+}
+
+/** Nombre del producto que se carga (grano de la tolva/batea o producto de la cisterna), en minúscula. */
+export function productName(config: Config, lang: Lang): string {
+  const id = config.sel.producto ?? config.sel.carga;
+  const g = groupDef(config.sel.producto !== undefined ? 'producto' : 'carga');
+  return pick(g?.opciones?.find((o) => o.id === id)?.name, lang).toLowerCase();
+}
+
+/** Título de una validación (los tipos nuevos traen el suyo: "Tanque lleno de…"). */
+export function checkTitleKey(c: LegalCheck): string {
+  return c.titulo ?? CHECK_TITLE[c.id];
+}
+
+/** Texto de un aviso técnico (panel insuficiente, módulos superpuestos…). */
+export function avisoText(a: TechAviso, lang: Lang): string {
+  const t = (key: string, params?: Record<string, string | number>) => translate(lang, key, params);
+  const p: Record<string, string | number> = { ...a.params };
+  if (a.params.temperatura !== undefined) p.temperatura = pick(groupDef('temperatura')?.opciones?.find((o) => o.id === a.params.temperatura)?.name, lang);
+  if (a.params.a) p.a = t(`modulo.${a.params.a}`);
+  if (a.params.b) p.b = t(`modulo.${a.params.b}`).toLowerCase();
+  return t(a.msg, p);
+}
+
+/** Dato extra de la ficha (tipos nuevos): etiqueta y valor ya formateados. */
+export function extraRow(e: SpecExtra, u: UnitFmt, lang: Lang): TechRow {
+  const [key, n] = e.key.split('.');
+  const label = translate(lang, `tec.extra.${key}`, n ? { n } : undefined);
+  const value = e.unit === 'L' ? u.lit(e.value) : e.unit === 'm3' ? u.vol(e.value) : e.unit === 't' ? u.ton(e.value) : e.unit === 'm' ? u.len(e.value) : e.unit === 'mm' ? `${u.num(e.value)} mm` : u.num(e.value);
+  return { key: `extra.${e.key}`, label, value };
 }
 
 /** Nombre de la disposición de ejes elegida, en el idioma pedido. */
@@ -64,7 +101,7 @@ export function quoteGroups(config: Config, lang: Lang, price: PriceBreakdown = 
   const rows = new Map<string, QuoteRow[]>();
   for (const l of price.lines) {
     const list = rows.get(l.paso) ?? [];
-    const detail = l.key === 'largo' ? u.len(Number(config.sel.largo)) : l.key === 'alto' ? u.len(Number(config.sel.alto)) : pick(l.detail, lang);
+    const detail = l.key === 'largo' ? u.len(Number(config.sel.largo)) : l.key === 'alto' ? u.len(Number(config.sel.alto)) : l.valor !== undefined ? rangeValue(u, l.unidad, l.valor) : pick(l.detail, lang);
     list.push({ key: l.key, label: pick(l.label, lang), detail, usd: l.usd, estandar: l.estandar });
     rows.set(l.paso, list);
   }
@@ -104,6 +141,7 @@ export function techRows(config: Config, lang: Lang, specs: Specs = computeSpecs
     { key: 'cargaUtil', label: t('tec.cargaUtil'), value: u.kg(specs.cargaUtilKg) },
     { key: 'plazo', label: t('tec.plazo'), value: t('comun.dias', { n: specs.plazoDias }) },
   );
+  for (const e of specs.extra ?? []) out.push(extraRow(e, u, lang));
   return out;
 }
 
@@ -122,12 +160,12 @@ const CHECK_TITLE: Record<string, string> = { ancho: 'tec.ancho', alto: 'tec.alt
 export function checkTexts(config: Config, lang: Lang, specs: Specs = computeSpecs(config), units: Units = 'metric'): CheckText[] {
   const t = (key: string, params?: Record<string, string | number>) => translate(lang, key, params);
   const u = fmt(lang, units);
-  const producto = pick(groupDef('carga')?.opciones?.find((o) => o.id === config.sel.carga)?.name, lang).toLowerCase();
+  const producto = productName(config, lang);
   const ejes = axleName(config, lang);
   return specs.checks.map((c) => ({
     id: c.id,
     level: c.level,
-    title: t(CHECK_TITLE[c.id], { producto }),
+    title: t(checkTitleKey(c), { producto }),
     value: checkValue(c, u),
     message: t(c.msg, checkParams(c, u, producto, ejes)),
     status: t(`tec.estado.${c.level}`),

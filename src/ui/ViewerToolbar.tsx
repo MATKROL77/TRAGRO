@@ -5,7 +5,7 @@ import { PRESETS } from '@/three/camera';
 import { downloadCapture } from '@/three/capture';
 import { Icon } from './Icon';
 import { requestVehicle } from '@/three/vehicleBus';
-import { toggleMainAction } from './mainAction';
+import { actionAllowedInRoute, toggleMainAction } from './mainAction';
 
 const RUTA_CAMS = ['seguimiento', 'lateral', 'dron'] as const;
 const RUTA_CAM_LABEL: Record<string, string> = { seguimiento: 'visor.cam.seguimiento', lateral: 'visor.cam.lateralRuta', dron: 'visor.cam.dron' };
@@ -31,8 +31,9 @@ function usePopover() {
 }
 
 /** Acción principal de cada tipo y si está disponible la lona. */
-export function actionLabelKey(tipo: string, sider: boolean): string {
+export function actionLabelKey(tipo: string, sider: boolean, equipo?: string): string {
   if (tipo === 'furgon') return sider ? 'visor.accion.sider' : 'visor.accion.furgon';
+  if (tipo === 'equipo') return `visor.accion.${equipo ?? 'perforadora'}`;
   return `visor.accion.${tipo}`;
 }
 
@@ -108,7 +109,9 @@ export function ViewerToolbar() {
   const hasLift = cfg.sel.ejeElevable === true;
   const tarpOpen = (anim.lona ?? 0) > 0.5;
   const lifted = (anim.elevado ?? 1) > 0.5;
-  const actionLabel = t(actionLabelKey(cfg.tipo, cfg.sel.variante === 'sider'));
+  // En la ruta la perforadora no puede levantar el mástil: el botón queda deshabilitado con el motivo.
+  const blocked = ruta && !actionAllowedInRoute(cfg);
+  const actionLabel = blocked ? t('visor.ruta.mastil') : t(actionLabelKey(cfg.tipo, cfg.sel.variante === 'sider', String(cfg.sel.equipoTipo ?? '')));
   const tarpLabel = tarpOpen ? t('visor.accion.lonaCerrar') : t('visor.accion.lona');
   const { lang } = useI18n();
   const barRef = useRef<HTMLDivElement>(null);
@@ -162,8 +165,8 @@ export function ViewerToolbar() {
         type="button"
         className={`tb-btn tb-primary ${active ? 'is-on' : ''}`}
         aria-pressed={active}
-        aria-disabled={busy}
-        disabled={busy}
+        aria-disabled={busy || blocked}
+        disabled={busy || blocked}
         title={actionLabel}
         onClick={() => (ruta ? requestVehicle('accion') : toggleMainAction())}
         data-testid="tb-accion"

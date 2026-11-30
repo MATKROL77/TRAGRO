@@ -7,6 +7,7 @@
  * - `sanitize` reconstruye una configuración válida a partir de datos no confiables (URL).
  */
 import { groupDef, groupsForType, isRal, isTypeId, matches, optionsFor, rangeFor, rules, typeDef } from './catalog';
+import { deriveDims } from './derive';
 import type { AdjustedItem, Config, FontId, GroupDef, Notice, RangeDef, Tx, TypeId, Value } from './types';
 
 const MAX_ITER = 8;
@@ -41,6 +42,8 @@ function defaultValue(g: GroupDef, tipo: TypeId): Value {
       return 0;
     case 'rango':
       return rangeFor(tipo, g.id)?.min ?? 0;
+    case 'reparto':
+      return '';
   }
 }
 
@@ -56,6 +59,8 @@ function isValidValue(g: GroupDef, tipo: TypeId, v: unknown): v is Value {
       const r = rangeFor(tipo, g.id);
       return typeof v === 'number' && Number.isFinite(v) && !!r && v >= r.min - 1e-9 && v <= r.max + 1e-9;
     }
+    case 'reparto':
+      return typeof v === 'string' && v.length <= 64;
   }
 }
 
@@ -134,6 +139,8 @@ export function resolve(input: Config): { config: Config; notices: Notice[] } {
 
   for (let i = 0; i < MAX_ITER; i++) {
     let changed = false;
+    // Medidas derivadas (cisterna, portacontenedor): antes de las reglas, que pueden depender de ellas.
+    deriveDims(cfg);
     const ctx = () => ctxOf(cfg);
 
     for (const rule of rules.requiere) {
@@ -173,6 +180,7 @@ export function resolve(input: Config): { config: Config; notices: Notice[] } {
 
     if (!changed) break;
   }
+  deriveDims(cfg);
   return { config: cfg, notices };
 }
 
@@ -209,6 +217,8 @@ export function changeType(cfg: Config, tipo: TypeId): { config: Config; notices
   for (const key of CARRY) {
     const g = groupDef(key);
     if (!g || !(key in next.sel) || !(key in cfg.sel)) continue;
+    // Una medida que se calcula sola (cisterna, portacontenedor) no se lleva ni se pisa.
+    if (g.tipo === 'rango' && (!isGroupVisible(g, cfg) || !isGroupVisible(g, next))) continue;
     const v = cfg.sel[key];
     if (sameValue(v, base.sel[key])) continue;
     if (g.tipo === 'rango') {

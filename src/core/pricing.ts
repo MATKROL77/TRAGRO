@@ -2,7 +2,7 @@
  * Cálculo de precio: base por tipo + deltas de cada opción (USD, sin IVA).
  * Todos los valores salen de src/config/pricing.json (valores de DEMO).
  */
-import { groupsForType, pricing, rangeFor, typeDef } from './catalog';
+import { groupDef, groupsForType, pricing, rangeFor, typeDef } from './catalog';
 import { changeType, counts, defaultConfig, isGroupVisible } from './rules';
 import type { Config, GroupDef, Per, Tx, TypeId, Value } from './types';
 
@@ -16,6 +16,9 @@ export interface PriceLine {
   /** true si es la opción estándar incluida en el precio base. */
   estandar: boolean;
   paso: string;
+  /** Rangos propios de los tipos nuevos: valor y unidad, para mostrarlos en el formato del idioma. */
+  valor?: number;
+  unidad?: string;
 }
 
 export interface PriceBreakdown {
@@ -69,18 +72,31 @@ export function priceBreakdown(cfg: Config): PriceBreakdown {
   const alto = Number(cfg.sel.alto);
   const dLargo = Math.round((largo - p.largoRef) * p.usdPorMetroLargo);
   const dAlto = Math.round((alto - p.altoRef) * p.usdPorMetroAlto);
-  lines.push({
-    key: 'largo',
-    label: tx('Largo de caja', 'Comprimento da caixa'),
-    detail: tx(`${m(largo)} m`, `${m(largo)} m`),
-    usd: dLargo,
-    estandar: dLargo === 0,
-    paso: 'dimensiones',
-  });
-  lines.push({ key: 'alto', label: t.altoLabel, detail: tx(`${m(alto)} m`, `${m(alto)} m`), usd: dAlto, estandar: dAlto === 0, paso: 'dimensiones' });
+  // Largo y alto que se calculan solos (cisterna, portacontenedor, equipos) no van como renglón.
+  const largoG = groupDef('largo');
+  const altoG = groupDef('alto');
+  if (!largoG || isGroupVisible(largoG, cfg)) {
+    lines.push({
+      key: 'largo',
+      label: tx('Largo de caja', 'Comprimento da caixa'),
+      detail: tx(`${m(largo)} m`, `${m(largo)} m`),
+      usd: dLargo,
+      estandar: dLargo === 0,
+      paso: 'dimensiones',
+    });
+  }
+  if (!altoG || isGroupVisible(altoG, cfg)) lines.push({ key: 'alto', label: t.altoLabel, detail: tx(`${m(alto)} m`, `${m(alto)} m`), usd: dAlto, estandar: dAlto === 0, paso: 'dimensiones' });
 
   for (const g of groupsForType(cfg.tipo)) {
-    if (g.tipo === 'rango' || g.paso === 'tecnico' || !isGroupVisible(g, cfg)) continue;
+    if (g.tipo === 'rango' && g.id !== 'largo' && g.id !== 'alto' && isGroupVisible(g, cfg)) {
+      // Rango con precio propio (capacidad, mástil, tambor, módulos) o solo informativo.
+      const v = Number(cfg.sel[g.id]);
+      const r = pricing.rangos?.[g.id];
+      const usd = r ? Math.round((v - r.ref) * r.usdPorUnidad) : 0;
+      lines.push({ key: g.id, label: g.name, detail: tx(`${m(v)} ${g.unidad ?? 'm'}`, `${m(v)} ${g.unidad ?? 'm'}`), usd, estandar: usd === 0, paso: g.paso, valor: v, unidad: g.unidad ?? 'm' });
+      continue;
+    }
+    if (g.tipo === 'rango' || g.tipo === 'reparto' || g.paso === 'tecnico' || !isGroupVisible(g, cfg)) continue;
     const value = cfg.sel[g.id];
     if (value === undefined) continue;
     const usd = Math.round(optionPriceUsd(cfg, g, value));

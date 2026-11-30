@@ -48,6 +48,119 @@
         "max": 2.8,
         "paso": 0.1
       }
+    },
+    "cisterna": {
+      "largo": {
+        "min": 8,
+        "max": 18,
+        "paso": 0.01
+      },
+      "alto": {
+        "min": 1.2,
+        "max": 2.3,
+        "paso": 0.01
+      },
+      "capacidad": {
+        "min": 20000,
+        "max": 45000,
+        "paso": 500
+      }
+    },
+    "termico": {
+      "largo": {
+        "min": 13,
+        "max": 15.5,
+        "paso": 0.5
+      },
+      "alto": {
+        "min": 2.2,
+        "max": 2.6,
+        "paso": 0.1
+      }
+    },
+    "portacontenedor": {
+      "largo": {
+        "min": 9,
+        "max": 13,
+        "paso": 0.1
+      },
+      "alto": {
+        "min": 1.3,
+        "max": 1.3,
+        "paso": 0.1
+      },
+      "pesoContenedor": {
+        "min": 2,
+        "max": 30.5,
+        "paso": 0.5
+      }
+    },
+    "equipo": {
+      "largo": {
+        "min": 10.5,
+        "max": 14.5,
+        "paso": 0.5
+      },
+      "alto": {
+        "min": 1.4,
+        "max": 1.4,
+        "paso": 0.1
+      },
+      "mastil": {
+        "min": 8,
+        "max": 20,
+        "paso": 1
+      },
+      "tambor": {
+        "min": 6,
+        "max": 12,
+        "paso": 1
+      },
+      "genLargo": {
+        "min": 2,
+        "max": 6,
+        "paso": 0.5
+      },
+      "genAlto": {
+        "min": 1.6,
+        "max": 2.6,
+        "paso": 0.1
+      },
+      "genPos": {
+        "min": 0,
+        "max": 12,
+        "paso": 0.5
+      },
+      "ofiLargo": {
+        "min": 3,
+        "max": 6,
+        "paso": 0.5
+      },
+      "ofiAlto": {
+        "min": 2.3,
+        "max": 2.9,
+        "paso": 0.1
+      },
+      "ofiPos": {
+        "min": 0,
+        "max": 12,
+        "paso": 0.5
+      },
+      "tanLargo": {
+        "min": 1.5,
+        "max": 6,
+        "paso": 0.5
+      },
+      "tanDiam": {
+        "min": 1,
+        "max": 2.2,
+        "paso": 0.1
+      },
+      "tanPos": {
+        "min": 0,
+        "max": 12,
+        "paso": 0.5
+      }
     }
   },
   "requiere": [
@@ -143,6 +256,43 @@
       "motivo": {
         "es": "El accionamiento eléctrico requiere lona reforzada de 900 g/m².",
         "pt": "O acionamento elétrico exige lona reforçada de 900 g/m²."
+      }
+    },
+    {
+      "id": "leche-requiere-inox",
+      "si": {
+        "tipo": "cisterna",
+        "producto": "leche"
+      },
+      "entonces": {
+        "materialTanque": "inox",
+        "aislacion": true
+      },
+      "aviso": {
+        "es": "La leche exige tanque de acero inoxidable con aislación: ajustamos el material y sumamos la aislación.",
+        "pt": "O leite exige tanque de aço inox com isolamento: ajustamos o material e incluímos o isolamento."
+      },
+      "motivo": {
+        "es": "Para leche el tanque tiene que ser de acero inoxidable y con aislación.",
+        "pt": "Para leite o tanque precisa ser de aço inox e com isolamento."
+      }
+    },
+    {
+      "id": "quimico-requiere-inox",
+      "si": {
+        "tipo": "cisterna",
+        "producto": "quimico"
+      },
+      "entonces": {
+        "materialTanque": "inox"
+      },
+      "aviso": {
+        "es": "Los químicos exigen acero inoxidable: cambiamos el material del tanque.",
+        "pt": "Químicos exigem aço inox: trocamos o material do tanque."
+      },
+      "motivo": {
+        "es": "Con químicos el tanque tiene que ser de acero inoxidable.",
+        "pt": "Com químicos o tanque precisa ser de aço inox."
       }
     }
   ],
@@ -270,6 +420,82 @@
       "motivo": {
         "es": "Con 1+1+1 no hay lugar para dos cajones en tolvas de menos de 10,5 m.",
         "pt": "Com 1+1+1 não há espaço para duas caixas em graneleiros com menos de 10,5 m."
+      }
+    },
+    {
+      "id": "contenedor20-sin-111",
+      "opcion": {
+        "ejes": "1+1+1"
+      },
+      "cuando": {
+        "tipo": "portacontenedor",
+        "configContenedor": "1x20"
+      },
+      "alternativa": "tandem",
+      "aviso": {
+        "es": "Pasamos a tándem: en el chasis corto de 20' los ejes separados no dejan lugar al tractor.",
+        "pt": "Mudamos para tandem: no chassi curto de 20' os eixos distanciados não deixam espaço para o cavalo."
+      },
+      "motivo": {
+        "es": "En el chasis de 20' los ejes separados no dejan lugar al tractor.",
+        "pt": "No chassi de 20' os eixos distanciados não deixam espaço para o cavalo."
+      }
+    },
+    {
+      "id": "contenedor20-sin-tridem",
+      "opcion": {
+        "ejes": "tridem"
+      },
+      "cuando": {
+        "tipo": "portacontenedor",
+        "configContenedor": "1x20"
+      },
+      "alternativa": "tandem",
+      "aviso": {
+        "es": "Pasamos a tándem: el chasis de 20' no lleva trídem.",
+        "pt": "Mudamos para tandem: o chassi de 20' não leva tridem."
+      },
+      "motivo": {
+        "es": "El chasis de 20' va con tándem o dos ejes.",
+        "pt": "O chassi de 20' vai com tandem ou dois eixos."
+      }
+    },
+    {
+      "id": "extensible-sin-111",
+      "opcion": {
+        "ejes": "1+1+1"
+      },
+      "cuando": {
+        "tipo": "portacontenedor",
+        "configContenedor": "extensible"
+      },
+      "alternativa": "tridem",
+      "aviso": {
+        "es": "Pasamos a trídem: en el extensible el tren de ejes va en la parte que se desliza.",
+        "pt": "Mudamos para tridem: no extensível o conjunto de eixos vai na parte deslizante."
+      },
+      "motivo": {
+        "es": "En el extensible los ejes van agrupados en la parte que se desliza.",
+        "pt": "No extensível os eixos vão agrupados na parte deslizante."
+      }
+    },
+    {
+      "id": "extensible-sin-dos",
+      "opcion": {
+        "ejes": "dos"
+      },
+      "cuando": {
+        "tipo": "portacontenedor",
+        "configContenedor": "extensible"
+      },
+      "alternativa": "tandem",
+      "aviso": {
+        "es": "Pasamos a tándem: en el extensible los ejes van agrupados.",
+        "pt": "Mudamos para tandem: no extensível os eixos vão agrupados."
+      },
+      "motivo": {
+        "es": "En el extensible los ejes van agrupados en la parte que se desliza.",
+        "pt": "No extensível os eixos vão agrupados na parte deslizante."
       }
     }
   ]

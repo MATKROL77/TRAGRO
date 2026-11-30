@@ -77,6 +77,7 @@ export function StepPersonalizacion() {
   const setLogo = useStore((s) => s.setLogo);
   const setTexto = useStore((s) => s.setTexto);
   const [part, setPart] = useState<'caja' | 'chasis'>('caja');
+  const tipo = useStore((s) => s.config.tipo);
   const [error, setError] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const pct = (v: number) => `${Math.round(v * 100)} %`;
@@ -93,14 +94,18 @@ export function StepPersonalizacion() {
     if (file.current) file.current.value = '';
   };
 
+  const sinCaja = tipo === 'portacontenedor';
+  const shown = sinCaja ? 'chasis' : part;
   return (
     <>
       <section className="group">
         <div className="group-head">
-          <h3>{t(part === 'caja' ? 'pers.colorCaja' : 'pers.colorChasis')}</h3>
-          <Segmented size="sm" label={t('pers.colorCaja')} value={part} onChange={setPart} options={[{ value: 'caja', label: t('pers.caja') }, { value: 'chasis', label: t('pers.chasis') }]} />
+          <h3>{t(shown === 'caja' ? 'pers.colorCaja' : 'pers.colorChasis')}</h3>
+          {sinCaja ? null : <Segmented size="sm" label={t('pers.colorCaja')} value={part} onChange={setPart} options={[{ value: 'caja', label: t('pers.caja') }, { value: 'chasis', label: t('pers.chasis') }]} />}
         </div>
-        <RalPicker part={part} key={part} />
+        {/* El portacontenedor no tiene caja: el contenedor de muestra se pinta desde Equipamiento. */}
+        {sinCaja ? <p className="group-help">{t('pers.colorContenedor')}</p> : null}
+        <RalPicker part={shown} key={shown} />
       </section>
 
       <section className="group">

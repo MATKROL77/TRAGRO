@@ -3,7 +3,7 @@
  *   ?c=<config comprimida>   link compartido
  *   ?modo=vendedor           modo presentación
  *   /embed                   sin encabezado, para iframe
- *   ?lang=es|en|pt|ru  ?unidades=imperial  ?moneda=USD|ARS  ?tipo=tolva|batea|plataforma|furgon  ?precios=0
+ *   ?lang=es|en|pt|ru  ?unidades=imperial  ?moneda=USD|ARS  ?tipo=tolva|batea|plataforma|furgon|cisterna|termico|portacontenedor|equipo  ?precios=0
  */
 import { isTypeId } from '@/core/catalog';
 import { priceBreakdown } from '@/core/pricing';

@@ -19,6 +19,10 @@ export interface UnitFmt {
   kg: (kg: number) => string;
   vol: (m3: number) => string;
   area: (m2: number) => string;
+  /** Litros (galones en imperial). */
+  lit: (l: number) => string;
+  /** Número en el formato del idioma, sin unidad. */
+  num: (v: number, decimals?: number) => string;
 }
 
 export function unitFormatters(n: Fmt, units: Units): UnitFmt {
@@ -30,6 +34,8 @@ export function unitFormatters(n: Fmt, units: Units): UnitFmt {
       kg: (kg) => `${n(kg * CONV.kgToLb, 0)} lb`,
       vol: (m3) => `${n(m3 * CONV.m3ToFt3, 0)} ft³`,
       area: (m2) => `${n(m2 * CONV.m2ToFt2, 0)} ft²`,
+      lit: (l) => `${n(l * 0.264172, 0)} gal`,
+      num: (v, d = 0) => n(v, d),
     };
   }
   return {
@@ -39,5 +45,21 @@ export function unitFormatters(n: Fmt, units: Units): UnitFmt {
     kg: (kg) => `${n(kg, 0)} kg`,
     vol: (m3) => `${n(m3, 1)} m³`,
     area: (m2) => `${n(m2, 1)} m²`,
+    lit: (l) => `${n(l, 0)} L`,
+    num: (v, d = 0) => n(v, d),
   };
+}
+
+/** Valor de un rango del catálogo con su unidad (m, L, t, m3). */
+export function rangeValue(u: UnitFmt, unidad: string | undefined, v: number): string {
+  switch (unidad) {
+    case 'L':
+      return u.lit(v);
+    case 't':
+      return u.ton(v, 1);
+    case 'm3':
+      return u.vol(v);
+    default:
+      return u.len(v);
+  }
 }

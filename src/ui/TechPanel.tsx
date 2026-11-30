@@ -3,11 +3,9 @@ import type { Specs } from '@/core/specs';
 import { useI18n } from '@/i18n';
 import { useSpecs } from '@/state/derived';
 import { useStore } from '@/state/store';
-import { axleName, checkParams, checkValue, exceededText } from '@/lead/quote';
+import { avisoText, axleName, checkParams, checkTitleKey, checkValue, exceededText, extraRow, productName } from '@/lead/quote';
 import { Icon } from './Icon';
 import { StatusDot } from './primitives';
-
-const CHECK_TITLE: Record<string, string> = { ancho: 'tec.ancho', alto: 'tec.alto', largo: 'tec.largoConjunto', peso: 'tec.pbt', carga: 'tec.cajaLlena' };
 
 function Select({ id }: { id: 'tractor' | 'carga' }) {
   const { tx } = useI18n();
@@ -34,18 +32,29 @@ export function TechBody({ s }: { s: Specs }) {
   const i18n = useI18n();
   const { t, tx, len, ton, kg, vol, area } = i18n;
   const cfg = useStore((st) => st.config);
-  const producto = tx(groupDef('carga')?.opciones?.find((o) => o.id === cfg.sel.carga)?.name).toLowerCase();
+  const producto = productName(cfg, i18n.lang);
   return (
     <>
       <div className="tech-ctrl">
         <Select id="tractor" />
         <Select id="carga" />
       </div>
+      {s.avisos?.length ? (
+        <div className="checks" data-testid="avisos">
+          {s.avisos.map((a) => (
+            <div key={a.id} className={`check ${a.level}`} data-aviso={a.id}>
+              <StatusDot level={a.level} />
+              <span className="tit">{t('aviso.tecnico')}</span>
+              <span className="msg">{avisoText(a, i18n.lang)}</span>
+            </div>
+          ))}
+        </div>
+      ) : null}
       <div className="checks" data-testid="checks">
         {s.checks.map((c) => (
           <div key={c.id} className={`check ${c.level}`} data-check={c.id} data-level={c.level}>
             <StatusDot level={c.level} />
-            <span className="tit">{t(CHECK_TITLE[c.id], { producto })}</span>
+            <span className="tit">{t(checkTitleKey(c), { producto })}</span>
             <span className="num">{checkValue(c, i18n)}</span>
             <span className="msg">{t(c.msg, checkParams(c, i18n, producto, axleName(cfg, i18n.lang)))}</span>
           </div>
@@ -99,6 +108,15 @@ export function TechBody({ s }: { s: Specs }) {
           <dt>{t('tec.plazo')}</dt>
           <dd>{t('comun.dias', { n: s.plazoDias })}</dd>
         </div>
+        {(s.extra ?? []).map((e) => {
+          const r = extraRow(e, i18n, i18n.lang);
+          return (
+            <div className="fila" key={r.key} data-extra={e.key}>
+              <dt>{r.label}</dt>
+              <dd>{r.value}</dd>
+            </div>
+          );
+        })}
       </dl>
       <details style={{ marginBottom: '0.7rem' }}>
         <summary className="nota" style={{ cursor: 'pointer', fontWeight: 700, minHeight: 32, display: 'flex', alignItems: 'center' }}>

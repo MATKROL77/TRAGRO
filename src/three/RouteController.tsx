@@ -23,6 +23,7 @@ import { animState, currentModel, snapAnim } from './TrailerObject';
 import { currentTractor } from './Tractor';
 import { viewerInsets } from './camera';
 import { onVehicleRequest, routeVisits, vehicleClock, vehicleDebug } from './vehicleBus';
+import { actionAllowedInRoute, notifyMastBlocked } from '@/ui/mainAction';
 import { markActive } from './activity';
 
 const CAMS: Record<RutaCam, { pos: [number, number, number]; target: [number, number, number] }> = {
@@ -74,8 +75,13 @@ export default function RouteController() {
       tractorFrontWheelR: tractor?.info.frontWheelR ?? L.wheelR,
       airSuspension: L.suspension === 'neumatica',
     });
+    // La perforadora no circula con el mástil levantado: se baja antes de arrancar (con aviso).
+    if (!actionAllowedInRoute(st.config) && (st.anim.accion ?? 0) > 0.01) {
+      st.setAnim('accion', 0);
+      notifyMastBlocked(true);
+    }
     // Abierto (o abriéndose) según el pedido; si se estaba cerrando, todavía no puede circular.
-    const open = (st.anim.accion ?? 0) > 0.01;
+    const open = (useStore.getState().anim.accion ?? 0) > 0.01;
     const closing = !open && (animState.current.accion ?? 0) > 0.01;
     // La primera vez llega circulando. Al volver: aparece detenido y arranca solo si está cerrado.
     // Con "movimiento reducido" (o en "Tu marca") queda detenido hasta que el usuario lo ponga en marcha.
@@ -163,8 +169,10 @@ export default function RouteController() {
       onVehicleRequest((r) => {
         const m = machine.current;
         if (!m) return;
-        if (r === 'accion') m.toggle();
-        else if (r === 'arrancar') m.start();
+        if (r === 'accion') {
+          if (!actionAllowedInRoute(useStore.getState().config)) notifyMastBlocked(false);
+          else m.toggle();
+        } else if (r === 'arrancar') m.start();
         invalidate();
       }),
     [invalidate],

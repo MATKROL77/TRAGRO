@@ -5,6 +5,7 @@ import { isGroupVisible } from '@/core/rules';
 import { useI18n } from '@/i18n';
 import { useSpecs } from '@/state/derived';
 import { useStore } from '@/state/store';
+import { extraRow } from '@/lead/quote';
 import { Icon } from './Icon';
 import { OptionGroup } from './OptionGroup';
 import { StepPersonalizacion } from './StepPersonalizacion';
@@ -38,8 +39,12 @@ function StepTipo() {
   );
 }
 
+/** Datos propios de los tipos nuevos que se muestran junto a las medidas. */
+const DIM_EXTRA = ['largoTanque', 'pallets', 'contenedores', 'mastil'];
+
 function DimSummary() {
-  const { t, len, vol, area } = useI18n();
+  const i18n = useI18n();
+  const { t, len, vol, area } = i18n;
   const s = useSpecs();
   const tipo = useStore((st) => st.config.tipo);
   return (
@@ -63,6 +68,17 @@ function DimSummary() {
         <dt>{t('dim.altoTotal')}</dt>
         <dd>{len(s.altoTotalM)}</dd>
       </div>
+      {(s.extra ?? [])
+        .filter((e) => DIM_EXTRA.includes(e.key))
+        .map((e) => {
+          const r = extraRow(e, i18n, i18n.lang);
+          return (
+            <div className="fila" key={r.key} data-extra={e.key}>
+              <dt>{r.label}</dt>
+              <dd>{r.value}</dd>
+            </div>
+          );
+        })}
     </dl>
   );
 }

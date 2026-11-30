@@ -242,9 +242,280 @@
         "chasis": "RAL 7016",
         "caja": "RAL 9016"
       }
+    },
+    {
+      "id": "cisterna",
+      "name": {
+        "es": "Tanque cisterna",
+        "pt": "Tanque"
+      },
+      "desc": {
+        "es": "Combustible, agua, leche, aceite o químicos. Compartimentos y rompeolas a medida.",
+        "pt": "Combustível, água, leite, óleo ou químicos. Compartimentos e quebra-ondas sob medida."
+      },
+      "altoLabel": {
+        "es": "Altura del tanque",
+        "pt": "Altura do tanque"
+      },
+      "tara": {
+        "baseKg": 7300,
+        "largoRef": 13,
+        "kgPorMetroLargo": 380,
+        "altoRef": 1.85,
+        "kgPorMetroAlto": 1500
+      },
+      "plazoBaseDias": 60,
+      "defaults": {
+        "largo": 10.2,
+        "alto": 1.75,
+        "ejes": "1+1+1",
+        "suspension": "neumatica",
+        "ruedas": "duales",
+        "llantas": "acero",
+        "frenos": "abs",
+        "ejeElevable": false,
+        "capacidad": 30000,
+        "seccion": "eliptica",
+        "producto": "combustible",
+        "materialTanque": "acero",
+        "aislacion": false,
+        "compartimentos": "3",
+        "reparto": "334,333,333",
+        "pasarelaTanque": true,
+        "escalera": true,
+        "bomba": false,
+        "cajon": 0,
+        "portaauxilio": 0,
+        "tanqueAgua": false,
+        "matafuego": true,
+        "lucesLed": false,
+        "faldones": false,
+        "tractor": "6x2"
+      },
+      "colores": {
+        "chasis": "RAL 9005",
+        "caja": "RAL 9006"
+      }
+    },
+    {
+      "id": "termico",
+      "name": {
+        "es": "Furgón térmico / refrigerado",
+        "pt": "Baú frigorífico"
+      },
+      "desc": {
+        "es": "Paneles aislados y equipo de frío. Congelados, refrigerados y frescos.",
+        "pt": "Painéis isolados e equipamento de frio. Congelados, resfriados e frescos."
+      },
+      "altoLabel": {
+        "es": "Altura interior",
+        "pt": "Altura interna"
+      },
+      "tara": {
+        "baseKg": 7900,
+        "largoRef": 14.5,
+        "kgPorMetroLargo": 430,
+        "altoRef": 2.4,
+        "kgPorMetroAlto": 820
+      },
+      "plazoBaseDias": 55,
+      "defaults": {
+        "largo": 14.5,
+        "alto": 2.4,
+        "ejes": "tridem",
+        "suspension": "neumatica",
+        "ruedas": "duales",
+        "llantas": "acero",
+        "frenos": "abs",
+        "ejeElevable": false,
+        "temperatura": "refrigerado",
+        "espesorPanel": "80",
+        "equipoFrio": "motorPropio",
+        "pisoTermico": "canaletas",
+        "puertasTermico": "dobleHoja",
+        "cortinas": false,
+        "rielesCarne": false,
+        "cajon": 0,
+        "portaauxilio": 0,
+        "tanqueAgua": false,
+        "matafuego": true,
+        "lucesLed": false,
+        "faldones": false,
+        "tractor": "6x2"
+      },
+      "colores": {
+        "chasis": "RAL 7016",
+        "caja": "RAL 9016"
+      }
+    },
+    {
+      "id": "portacontenedor",
+      "name": {
+        "es": "Portacontenedor",
+        "pt": "Porta-contêiner"
+      },
+      "desc": {
+        "es": "Chasis esqueleto con twistlocks para contenedores de 20' y 40'.",
+        "pt": "Chassi esqueleto com twistlocks para contêineres de 20' e 40'."
+      },
+      "altoLabel": {
+        "es": "Altura de apoyo del contenedor",
+        "pt": "Altura de apoio do contêiner"
+      },
+      "tara": {
+        "baseKg": 5500,
+        "largoRef": 12.5,
+        "kgPorMetroLargo": 330,
+        "altoRef": 1.3,
+        "kgPorMetroAlto": 0
+      },
+      "plazoBaseDias": 30,
+      "defaults": {
+        "largo": 12.5,
+        "alto": 1.3,
+        "ejes": "1+1+1",
+        "suspension": "mecanica",
+        "ruedas": "duales",
+        "llantas": "acero",
+        "frenos": "abs",
+        "ejeElevable": false,
+        "configContenedor": "1x40",
+        "cargaExtensible": "c40",
+        "contenedorAltura": "estandar",
+        "pesoContenedor": 24,
+        "colorContenedor": "azul",
+        "cajon": 0,
+        "portaauxilio": 0,
+        "tanqueAgua": false,
+        "matafuego": true,
+        "lucesLed": false,
+        "faldones": false,
+        "tractor": "6x2"
+      },
+      "colores": {
+        "chasis": "RAL 9005",
+        "caja": "RAL 5010"
+      }
+    },
+    {
+      "id": "equipo",
+      "name": {
+        "es": "Equipos montados",
+        "pt": "Equipamentos montados"
+      },
+      "desc": {
+        "es": "Perforadora, hormigonera o plataforma con módulos: el equipo viene montado.",
+        "pt": "Perfuratriz, betoneira ou plataforma com módulos: o equipamento vem montado."
+      },
+      "altoLabel": {
+        "es": "Altura de plataforma",
+        "pt": "Altura da plataforma"
+      },
+      "tara": {
+        "baseKg": 5300,
+        "largoRef": 13,
+        "kgPorMetroLargo": 320,
+        "altoRef": 1.4,
+        "kgPorMetroAlto": 0
+      },
+      "plazoBaseDias": 75,
+      "defaults": {
+        "largo": 13,
+        "alto": 1.4,
+        "ejes": "1+1+1",
+        "suspension": "mecanica",
+        "ruedas": "duales",
+        "llantas": "acero",
+        "frenos": "abs",
+        "ejeElevable": false,
+        "equipoTipo": "perforadora",
+        "mastil": 14,
+        "compresor": true,
+        "cabinaMando": true,
+        "portaBarras": true,
+        "tambor": 8,
+        "tanqueAguaHormigon": true,
+        "modGenerador": true,
+        "genLargo": 4,
+        "genAlto": 2.4,
+        "genPos": 0.5,
+        "modOficina": true,
+        "ofiLargo": 6,
+        "ofiAlto": 2.5,
+        "ofiPos": 5.5,
+        "modTanque": false,
+        "tanLargo": 3,
+        "tanDiam": 1.6,
+        "tanPos": 9.5,
+        "cajon": 0,
+        "portaauxilio": 0,
+        "tanqueAgua": false,
+        "matafuego": true,
+        "lucesLed": false,
+        "faldones": false,
+        "tractor": "6x2"
+      },
+      "colores": {
+        "chasis": "RAL 9005",
+        "caja": "RAL 1003"
+      }
     }
   ],
   "grupos": [
+    {
+      "id": "equipoTipo",
+      "paso": "dimensiones",
+      "tipo": "seleccion",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "tresCuartos",
+      "name": {
+        "es": "Equipo",
+        "pt": "Equipamento"
+      },
+      "opciones": [
+        {
+          "id": "perforadora",
+          "name": {
+            "es": "Perforadora",
+            "pt": "Perfuratriz"
+          },
+          "desc": {
+            "es": "Mástil rebatible, compresor y cabina de mando. Pozos de agua y minería.",
+            "pt": "Mastro rebatível, compressor e cabine de comando. Poços de água e mineração."
+          },
+          "pesoKg": 7800,
+          "plazoDias": 45,
+          "estandar": true
+        },
+        {
+          "id": "hormigonera",
+          "name": {
+            "es": "Hormigonera",
+            "pt": "Betoneira"
+          },
+          "desc": {
+            "es": "Tambor mezclador de 6 a 12 m³ con canaleta articulada.",
+            "pt": "Balão misturador de 6 a 12 m³ com calha articulada."
+          },
+          "pesoKg": 2900,
+          "plazoDias": 20
+        },
+        {
+          "id": "modular",
+          "name": {
+            "es": "Plataforma de equipos",
+            "pt": "Plataforma de equipamentos"
+          },
+          "desc": {
+            "es": "Módulos genéricos: grupo electrógeno, contenedor de oficina y tanque.",
+            "pt": "Módulos genéricos: gerador, contêiner de escritório e tanque."
+          },
+          "pesoKg": 0
+        }
+      ]
+    },
     {
       "id": "largo",
       "paso": "dimensiones",
@@ -258,7 +529,19 @@
       "ayuda": {
         "es": "Medida exterior de la caja. El largo total del equipo figura en Datos técnicos.",
         "pt": "Medida externa da caixa. O comprimento total aparece em Dados técnicos."
-      }
+      },
+      "visibleSi": [
+        {
+          "tipo": [
+            "tolva",
+            "batea",
+            "plataforma",
+            "furgon",
+            "termico",
+            "equipo"
+          ]
+        }
+      ]
     },
     {
       "id": "alto",
@@ -269,6 +552,225 @@
       "name": {
         "es": "Altura",
         "pt": "Altura"
+      },
+      "visibleSi": [
+        {
+          "tipo": [
+            "tolva",
+            "batea",
+            "plataforma",
+            "furgon",
+            "termico"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capacidad",
+      "paso": "dimensiones",
+      "tipo": "rango",
+      "tipos": [
+        "cisterna"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Capacidad total",
+        "pt": "Capacidade total"
+      },
+      "unidad": "L",
+      "ayuda": {
+        "es": "Litros totales del tanque. El largo del equipo se calcula solo, según la capacidad y la sección.",
+        "pt": "Litros totais do tanque. O comprimento do equipamento é calculado automaticamente pela capacidade e pela seção."
+      }
+    },
+    {
+      "id": "seccion",
+      "paso": "dimensiones",
+      "tipo": "seleccion",
+      "tipos": [
+        "cisterna"
+      ],
+      "foco": "trasera",
+      "name": {
+        "es": "Sección del tanque",
+        "pt": "Seção do tanque"
+      },
+      "opciones": [
+        {
+          "id": "eliptica",
+          "name": {
+            "es": "Elíptica",
+            "pt": "Elíptica"
+          },
+          "desc": {
+            "es": "Centro de gravedad más bajo: más estable en curvas.",
+            "pt": "Centro de gravidade mais baixo: mais estável nas curvas."
+          },
+          "pesoKg": 0,
+          "estandar": true
+        },
+        {
+          "id": "circular",
+          "name": {
+            "es": "Circular",
+            "pt": "Circular"
+          },
+          "desc": {
+            "es": "Más resistente a la presión. Ideal para químicos y descarga con aire.",
+            "pt": "Mais resistente à pressão. Ideal para químicos e descarga com ar."
+          },
+          "pesoKg": -120
+        }
+      ]
+    },
+    {
+      "id": "configContenedor",
+      "paso": "dimensiones",
+      "tipo": "seleccion",
+      "tipos": [
+        "portacontenedor"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Contenedores",
+        "pt": "Contêineres"
+      },
+      "opciones": [
+        {
+          "id": "1x40",
+          "name": {
+            "es": "1 × 40'",
+            "pt": "1 × 40'"
+          },
+          "desc": {
+            "es": "Chasis de 12,5 m para un contenedor de 40 pies.",
+            "pt": "Chassi de 12,5 m para um contêiner de 40 pés."
+          },
+          "pesoKg": 0,
+          "estandar": true
+        },
+        {
+          "id": "1x20",
+          "name": {
+            "es": "1 × 20'",
+            "pt": "1 × 20'"
+          },
+          "desc": {
+            "es": "Chasis corto de 9 m: más liviano y maniobrable.",
+            "pt": "Chassi curto de 9 m: mais leve e manobrável."
+          },
+          "pesoKg": 0
+        },
+        {
+          "id": "2x20",
+          "name": {
+            "es": "2 × 20'",
+            "pt": "2 × 20'"
+          },
+          "desc": {
+            "es": "Dos contenedores de 20' en el chasis de 40', con twistlocks centrales.",
+            "pt": "Dois contêineres de 20' no chassi de 40', com twistlocks centrais."
+          },
+          "pesoKg": 60
+        },
+        {
+          "id": "extensible",
+          "name": {
+            "es": "Extensible 20' a 40'",
+            "pt": "Extensível 20' a 40'"
+          },
+          "desc": {
+            "es": "Chasis telescópico: se cierra para 20' y se estira para 40'.",
+            "pt": "Chassi telescópico: fecha para 20' e estica para 40'."
+          },
+          "pesoKg": 650,
+          "plazoDias": 10
+        }
+      ]
+    },
+    {
+      "id": "cargaExtensible",
+      "paso": "dimensiones",
+      "tipo": "seleccion",
+      "tipos": [
+        "portacontenedor"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Posición del extensible",
+        "pt": "Posição do extensível"
+      },
+      "visibleSi": [
+        {
+          "configContenedor": "extensible"
+        }
+      ],
+      "opciones": [
+        {
+          "id": "c40",
+          "name": {
+            "es": "Extendido: 1 × 40'",
+            "pt": "Estendido: 1 × 40'"
+          },
+          "pesoKg": 0,
+          "estandar": true
+        },
+        {
+          "id": "c20",
+          "name": {
+            "es": "Cerrado: 1 × 20'",
+            "pt": "Fechado: 1 × 20'"
+          },
+          "pesoKg": 0
+        }
+      ]
+    },
+    {
+      "id": "mastil",
+      "paso": "dimensiones",
+      "tipo": "rango",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Largo del mástil",
+        "pt": "Comprimento do mastro"
+      },
+      "unidad": "m",
+      "pesoKg": 380,
+      "visibleSi": [
+        {
+          "equipoTipo": "perforadora"
+        }
+      ],
+      "ayuda": {
+        "es": "Plegado viaja apoyado hacia adelante: un mástil largo puede sobresalir del frente del tractor.",
+        "pt": "Dobrado viaja apoiado para a frente: um mastro longo pode ultrapassar a frente do cavalo."
+      }
+    },
+    {
+      "id": "tambor",
+      "paso": "dimensiones",
+      "tipo": "rango",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Capacidad del tambor",
+        "pt": "Capacidade do balão"
+      },
+      "unidad": "m3",
+      "pesoKg": 520,
+      "visibleSi": [
+        {
+          "equipoTipo": "hormigonera"
+        }
+      ],
+      "ayuda": {
+        "es": "Metros cúbicos de hormigón por viaje.",
+        "pt": "Metros cúbicos de concreto por viagem."
       }
     },
     {
@@ -1245,6 +1747,1039 @@
       ]
     },
     {
+      "id": "producto",
+      "paso": "especificos",
+      "tipo": "seleccion",
+      "tipos": [
+        "cisterna"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Producto a transportar",
+        "pt": "Produto a transportar"
+      },
+      "opciones": [
+        {
+          "id": "combustible",
+          "name": {
+            "es": "Combustible",
+            "pt": "Combustível"
+          },
+          "desc": {
+            "es": "Gasoil o nafta · 0,84 kg/l · carga peligrosa",
+            "pt": "Diesel ou gasolina · 0,84 kg/l · carga perigosa"
+          },
+          "pesoKg": 0,
+          "estandar": true
+        },
+        {
+          "id": "agua",
+          "name": {
+            "es": "Agua",
+            "pt": "Água"
+          },
+          "desc": {
+            "es": "1,00 kg/l",
+            "pt": "1,00 kg/l"
+          },
+          "pesoKg": 0
+        },
+        {
+          "id": "leche",
+          "name": {
+            "es": "Leche",
+            "pt": "Leite"
+          },
+          "desc": {
+            "es": "1,03 kg/l · exige inoxidable y aislación",
+            "pt": "1,03 kg/l · exige inox e isolamento"
+          },
+          "pesoKg": 0
+        },
+        {
+          "id": "aceite",
+          "name": {
+            "es": "Aceite vegetal",
+            "pt": "Óleo vegetal"
+          },
+          "desc": {
+            "es": "0,92 kg/l",
+            "pt": "0,92 kg/l"
+          },
+          "pesoKg": 0
+        },
+        {
+          "id": "quimico",
+          "name": {
+            "es": "Químico genérico",
+            "pt": "Químico genérico"
+          },
+          "desc": {
+            "es": "1,20 kg/l · carga peligrosa · exige inoxidable",
+            "pt": "1,20 kg/l · carga perigosa · exige inox"
+          },
+          "pesoKg": 0
+        }
+      ]
+    },
+    {
+      "id": "materialTanque",
+      "paso": "especificos",
+      "tipo": "seleccion",
+      "tipos": [
+        "cisterna"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Material del tanque",
+        "pt": "Material do tanque"
+      },
+      "opciones": [
+        {
+          "id": "acero",
+          "name": {
+            "es": "Acero al carbono",
+            "pt": "Aço carbono"
+          },
+          "desc": {
+            "es": "Pintado. La opción más económica.",
+            "pt": "Pintado. A opção mais econômica."
+          },
+          "pesoKg": 0,
+          "estandar": true
+        },
+        {
+          "id": "inox",
+          "name": {
+            "es": "Acero inoxidable",
+            "pt": "Aço inoxidável"
+          },
+          "desc": {
+            "es": "Sanitario y resistente a la corrosión.",
+            "pt": "Sanitário e resistente à corrosão."
+          },
+          "pesoKg": 650
+        },
+        {
+          "id": "aluminio",
+          "name": {
+            "es": "Aluminio",
+            "pt": "Alumínio"
+          },
+          "desc": {
+            "es": "Hasta 2 t menos de tara: más carga útil.",
+            "pt": "Até 2 t a menos de tara: mais carga útil."
+          },
+          "pesoKg": -2100
+        }
+      ]
+    },
+    {
+      "id": "aislacion",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "cisterna"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Aislación térmica",
+        "pt": "Isolamento térmico"
+      },
+      "desc": {
+        "es": "Poliuretano de 80 mm con forro de inoxidable: mantiene la temperatura del producto.",
+        "pt": "Poliuretano de 80 mm com revestimento inox: mantém a temperatura do produto."
+      },
+      "pesoKg": 1100,
+      "plazoDias": 10
+    },
+    {
+      "id": "compartimentos",
+      "paso": "especificos",
+      "tipo": "seleccion",
+      "tipos": [
+        "cisterna"
+      ],
+      "foco": "superior",
+      "name": {
+        "es": "Compartimentos",
+        "pt": "Compartimentos"
+      },
+      "desc": {
+        "es": "Cada compartimento tiene su boca de carga y su válvula de descarga.",
+        "pt": "Cada compartimento tem sua boca de carga e sua válvula de descarga."
+      },
+      "opciones": [
+        {
+          "id": "1",
+          "name": {
+            "es": "1",
+            "pt": "1"
+          },
+          "pesoKg": 0,
+          "estandar": true
+        },
+        {
+          "id": "2",
+          "name": {
+            "es": "2",
+            "pt": "2"
+          },
+          "pesoKg": 110
+        },
+        {
+          "id": "3",
+          "name": {
+            "es": "3",
+            "pt": "3"
+          },
+          "pesoKg": 220
+        },
+        {
+          "id": "4",
+          "name": {
+            "es": "4",
+            "pt": "4"
+          },
+          "pesoKg": 330
+        },
+        {
+          "id": "5",
+          "name": {
+            "es": "5",
+            "pt": "5"
+          },
+          "pesoKg": 440
+        },
+        {
+          "id": "6",
+          "name": {
+            "es": "6",
+            "pt": "6"
+          },
+          "pesoKg": 550
+        }
+      ]
+    },
+    {
+      "id": "reparto",
+      "paso": "especificos",
+      "tipo": "reparto",
+      "tipos": [
+        "cisterna"
+      ],
+      "foco": "superior",
+      "name": {
+        "es": "Litros por compartimento",
+        "pt": "Litros por compartimento"
+      },
+      "ayuda": {
+        "es": "Mové cada compartimento: los demás se reacomodan para que siempre sumen la capacidad total.",
+        "pt": "Ajuste cada compartimento: os demais se reacomodam para sempre somar a capacidade total."
+      }
+    },
+    {
+      "id": "temperatura",
+      "paso": "especificos",
+      "tipo": "seleccion",
+      "tipos": [
+        "termico"
+      ],
+      "foco": "frente",
+      "name": {
+        "es": "Temperatura de trabajo",
+        "pt": "Temperatura de trabalho"
+      },
+      "opciones": [
+        {
+          "id": "congelado",
+          "name": {
+            "es": "Congelado (−20 °C)",
+            "pt": "Congelado (−20 °C)"
+          },
+          "desc": {
+            "es": "Panel mínimo: 100 mm.",
+            "pt": "Painel mínimo: 100 mm."
+          },
+          "pesoKg": 0
+        },
+        {
+          "id": "refrigerado",
+          "name": {
+            "es": "Refrigerado (0 a 4 °C)",
+            "pt": "Resfriado (0 a 4 °C)"
+          },
+          "desc": {
+            "es": "Panel mínimo: 80 mm.",
+            "pt": "Painel mínimo: 80 mm."
+          },
+          "pesoKg": 0,
+          "estandar": true
+        },
+        {
+          "id": "fresco",
+          "name": {
+            "es": "Fresco (8 a 12 °C)",
+            "pt": "Fresco (8 a 12 °C)"
+          },
+          "desc": {
+            "es": "Panel mínimo: 60 mm.",
+            "pt": "Painel mínimo: 60 mm."
+          },
+          "pesoKg": 0
+        }
+      ]
+    },
+    {
+      "id": "espesorPanel",
+      "paso": "especificos",
+      "tipo": "seleccion",
+      "tipos": [
+        "termico"
+      ],
+      "foco": "trasera",
+      "name": {
+        "es": "Espesor de los paneles",
+        "pt": "Espessura dos painéis"
+      },
+      "desc": {
+        "es": "Más espesor aísla más, pero resta volumen útil.",
+        "pt": "Mais espessura isola mais, mas reduz o volume útil."
+      },
+      "opciones": [
+        {
+          "id": "60",
+          "name": {
+            "es": "60 mm",
+            "pt": "60 mm"
+          },
+          "pesoKg": -320
+        },
+        {
+          "id": "80",
+          "name": {
+            "es": "80 mm",
+            "pt": "80 mm"
+          },
+          "pesoKg": 0,
+          "estandar": true
+        },
+        {
+          "id": "100",
+          "name": {
+            "es": "100 mm",
+            "pt": "100 mm"
+          },
+          "pesoKg": 320
+        },
+        {
+          "id": "120",
+          "name": {
+            "es": "120 mm",
+            "pt": "120 mm"
+          },
+          "pesoKg": 640
+        }
+      ]
+    },
+    {
+      "id": "equipoFrio",
+      "paso": "especificos",
+      "tipo": "seleccion",
+      "tipos": [
+        "termico"
+      ],
+      "foco": "frente",
+      "name": {
+        "es": "Equipo de frío",
+        "pt": "Equipamento de frio"
+      },
+      "opciones": [
+        {
+          "id": "motorPropio",
+          "name": {
+            "es": "Con motor propio",
+            "pt": "Com motor próprio"
+          },
+          "desc": {
+            "es": "Motor diésel propio: enfría aunque el tractor esté apagado.",
+            "pt": "Motor diesel próprio: refrigera mesmo com o cavalo desligado."
+          },
+          "pesoKg": 0,
+          "estandar": true
+        },
+        {
+          "id": "sinMotor",
+          "name": {
+            "es": "Sin motor propio",
+            "pt": "Sem motor próprio"
+          },
+          "desc": {
+            "es": "Compresor movido desde el tractor o enchufado a la red. Más liviano.",
+            "pt": "Compressor acionado pelo cavalo ou ligado à rede. Mais leve."
+          },
+          "pesoKg": -340
+        }
+      ]
+    },
+    {
+      "id": "pisoTermico",
+      "paso": "especificos",
+      "tipo": "seleccion",
+      "tipos": [
+        "termico"
+      ],
+      "foco": "interior",
+      "name": {
+        "es": "Piso",
+        "pt": "Piso"
+      },
+      "opciones": [
+        {
+          "id": "canaletas",
+          "name": {
+            "es": "Antideslizante con canaletas",
+            "pt": "Antiderrapante com canaletas"
+          },
+          "desc": {
+            "es": "Aluminio con canaletas: circula el aire frío y escurre el lavado.",
+            "pt": "Alumínio com canaletas: o ar frio circula e a lavagem escorre."
+          },
+          "pesoKg": 0,
+          "estandar": true
+        },
+        {
+          "id": "liso",
+          "name": {
+            "es": "Liso sanitario",
+            "pt": "Liso sanitário"
+          },
+          "desc": {
+            "es": "PRFV liso, fácil de lavar.",
+            "pt": "PRFV liso, fácil de lavar."
+          },
+          "pesoKg": -90
+        }
+      ]
+    },
+    {
+      "id": "puertasTermico",
+      "paso": "especificos",
+      "tipo": "seleccion",
+      "tipos": [
+        "termico"
+      ],
+      "foco": "trasera",
+      "name": {
+        "es": "Puertas",
+        "pt": "Portas"
+      },
+      "opciones": [
+        {
+          "id": "dobleHoja",
+          "name": {
+            "es": "2 hojas traseras",
+            "pt": "2 folhas traseiras"
+          },
+          "desc": {
+            "es": "Con burletes dobles y fallebas de acero inoxidable.",
+            "pt": "Com borrachas duplas e fechos de aço inox."
+          },
+          "pesoKg": 0,
+          "estandar": true
+        },
+        {
+          "id": "unaMasLateral",
+          "name": {
+            "es": "1 trasera + 1 lateral",
+            "pt": "1 traseira + 1 lateral"
+          },
+          "desc": {
+            "es": "Puerta lateral para repartos con varias paradas.",
+            "pt": "Porta lateral para entregas com várias paradas."
+          },
+          "pesoKg": 70
+        }
+      ]
+    },
+    {
+      "id": "cortinas",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "termico"
+      ],
+      "foco": "trasera",
+      "name": {
+        "es": "Cortinas de PVC",
+        "pt": "Cortinas de PVC"
+      },
+      "desc": {
+        "es": "Tiras de PVC en la puerta: el frío no se escapa al abrir.",
+        "pt": "Tiras de PVC na porta: o frio não escapa ao abrir."
+      },
+      "pesoKg": 40
+    },
+    {
+      "id": "rielesCarne",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "termico"
+      ],
+      "foco": "interior",
+      "name": {
+        "es": "Rieles para carne colgada",
+        "pt": "Trilhos para carne pendurada"
+      },
+      "desc": {
+        "es": "Rieles galvanizados en el techo para medias reses.",
+        "pt": "Trilhos galvanizados no teto para meias carcaças."
+      },
+      "pesoKg": 380,
+      "plazoDias": 7
+    },
+    {
+      "id": "contenedorAltura",
+      "paso": "especificos",
+      "tipo": "seleccion",
+      "tipos": [
+        "portacontenedor"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Contenedor de muestra",
+        "pt": "Contêiner de amostra"
+      },
+      "opciones": [
+        {
+          "id": "estandar",
+          "name": {
+            "es": "Estándar 8'6\" (2,59 m)",
+            "pt": "Padrão 8'6\" (2,59 m)"
+          },
+          "pesoKg": 0,
+          "estandar": true
+        },
+        {
+          "id": "hc",
+          "name": {
+            "es": "High Cube 9'6\" (2,90 m)",
+            "pt": "High Cube 9'6\" (2,90 m)"
+          },
+          "desc": {
+            "es": "Ojo con el alto máximo: puede necesitar permiso.",
+            "pt": "Atenção à altura máxima: pode precisar de licença."
+          },
+          "pesoKg": 0
+        }
+      ]
+    },
+    {
+      "id": "pesoContenedor",
+      "paso": "especificos",
+      "tipo": "rango",
+      "tipos": [
+        "portacontenedor"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Peso bruto por contenedor",
+        "pt": "Peso bruto por contêiner"
+      },
+      "unidad": "t",
+      "ayuda": {
+        "es": "Contenedor más mercadería. Con esto se calcula si el conjunto queda dentro del peso legal.",
+        "pt": "Contêiner mais mercadoria. Com isso se calcula se o conjunto fica dentro do peso legal."
+      }
+    },
+    {
+      "id": "colorContenedor",
+      "paso": "especificos",
+      "tipo": "seleccion",
+      "tipos": [
+        "portacontenedor"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Color del contenedor de muestra",
+        "pt": "Cor do contêiner de amostra"
+      },
+      "presentacion": "color",
+      "opciones": [
+        {
+          "id": "rojo",
+          "name": {
+            "es": "Rojo óxido",
+            "pt": "Vermelho óxido"
+          },
+          "hex": "#8f2a1f",
+          "pesoKg": 0
+        },
+        {
+          "id": "azul",
+          "name": {
+            "es": "Azul",
+            "pt": "Azul"
+          },
+          "hex": "#1f4f8a",
+          "pesoKg": 0,
+          "estandar": true
+        },
+        {
+          "id": "verde",
+          "name": {
+            "es": "Verde",
+            "pt": "Verde"
+          },
+          "hex": "#2e6438",
+          "pesoKg": 0
+        },
+        {
+          "id": "gris",
+          "name": {
+            "es": "Gris",
+            "pt": "Cinza"
+          },
+          "hex": "#7b8287",
+          "pesoKg": 0
+        },
+        {
+          "id": "blanco",
+          "name": {
+            "es": "Blanco",
+            "pt": "Branco"
+          },
+          "hex": "#e4e5e0",
+          "pesoKg": 0
+        },
+        {
+          "id": "naranja",
+          "name": {
+            "es": "Naranja",
+            "pt": "Laranja"
+          },
+          "hex": "#c95f17",
+          "pesoKg": 0
+        },
+        {
+          "id": "amarillo",
+          "name": {
+            "es": "Amarillo",
+            "pt": "Amarelo"
+          },
+          "hex": "#d6a11e",
+          "pesoKg": 0
+        },
+        {
+          "id": "marron",
+          "name": {
+            "es": "Marrón",
+            "pt": "Marrom"
+          },
+          "hex": "#653b27",
+          "pesoKg": 0
+        }
+      ]
+    },
+    {
+      "id": "compresor",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "frente",
+      "name": {
+        "es": "Compresor",
+        "pt": "Compressor"
+      },
+      "visibleSi": [
+        {
+          "equipoTipo": "perforadora"
+        }
+      ],
+      "desc": {
+        "es": "Compresor de tornillo para el barrido con aire.",
+        "pt": "Compressor de parafuso para a limpeza com ar."
+      },
+      "pesoKg": 3400,
+      "plazoDias": 15
+    },
+    {
+      "id": "cabinaMando",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Cabina de mando",
+        "pt": "Cabine de comando"
+      },
+      "visibleSi": [
+        {
+          "equipoTipo": "perforadora"
+        }
+      ],
+      "desc": {
+        "es": "Cabina del perforista con mandos y vista al mástil.",
+        "pt": "Cabine do operador com comandos e vista para o mastro."
+      },
+      "pesoKg": 850
+    },
+    {
+      "id": "portaBarras",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Porta barras",
+        "pt": "Porta-hastes"
+      },
+      "visibleSi": [
+        {
+          "equipoTipo": "perforadora"
+        }
+      ],
+      "desc": {
+        "es": "Soporte con barras de perforación de 6 m.",
+        "pt": "Suporte com hastes de perfuração de 6 m."
+      },
+      "pesoKg": 2200
+    },
+    {
+      "id": "tanqueAguaHormigon",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "frente",
+      "name": {
+        "es": "Tanque de agua de 600 l",
+        "pt": "Tanque de água de 600 l"
+      },
+      "visibleSi": [
+        {
+          "equipoTipo": "hormigonera"
+        }
+      ],
+      "desc": {
+        "es": "Para lavar el tambor y ajustar la mezcla.",
+        "pt": "Para lavar o balão e ajustar a mistura."
+      },
+      "pesoKg": 180
+    },
+    {
+      "id": "modGenerador",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Grupo electrógeno",
+        "pt": "Grupo gerador"
+      },
+      "visibleSi": [
+        {
+          "equipoTipo": "modular"
+        }
+      ],
+      "desc": {
+        "es": "Módulo cerrado e insonorizado.",
+        "pt": "Módulo fechado e insonorizado."
+      }
+    },
+    {
+      "id": "genLargo",
+      "paso": "especificos",
+      "tipo": "rango",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Largo del grupo electrógeno",
+        "pt": "Comprimento do grupo gerador"
+      },
+      "unidad": "m",
+      "pesoKg": 1600,
+      "visibleSi": [
+        {
+          "equipoTipo": "modular",
+          "modGenerador": true
+        }
+      ]
+    },
+    {
+      "id": "genAlto",
+      "paso": "especificos",
+      "tipo": "rango",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Alto del grupo electrógeno",
+        "pt": "Altura do grupo gerador"
+      },
+      "unidad": "m",
+      "visibleSi": [
+        {
+          "equipoTipo": "modular",
+          "modGenerador": true
+        }
+      ]
+    },
+    {
+      "id": "genPos",
+      "paso": "especificos",
+      "tipo": "rango",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Posición del grupo (desde el frente)",
+        "pt": "Posição do grupo (a partir da frente)"
+      },
+      "unidad": "m",
+      "visibleSi": [
+        {
+          "equipoTipo": "modular",
+          "modGenerador": true
+        }
+      ]
+    },
+    {
+      "id": "modOficina",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Contenedor de oficina",
+        "pt": "Contêiner de escritório"
+      },
+      "visibleSi": [
+        {
+          "equipoTipo": "modular"
+        }
+      ],
+      "desc": {
+        "es": "Oficina o vestuario de obra, con puerta y ventana.",
+        "pt": "Escritório ou vestiário de obra, com porta e janela."
+      }
+    },
+    {
+      "id": "ofiLargo",
+      "paso": "especificos",
+      "tipo": "rango",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Largo de la oficina",
+        "pt": "Comprimento do escritório"
+      },
+      "unidad": "m",
+      "pesoKg": 420,
+      "visibleSi": [
+        {
+          "equipoTipo": "modular",
+          "modOficina": true
+        }
+      ]
+    },
+    {
+      "id": "ofiAlto",
+      "paso": "especificos",
+      "tipo": "rango",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Alto de la oficina",
+        "pt": "Altura do escritório"
+      },
+      "unidad": "m",
+      "visibleSi": [
+        {
+          "equipoTipo": "modular",
+          "modOficina": true
+        }
+      ]
+    },
+    {
+      "id": "ofiPos",
+      "paso": "especificos",
+      "tipo": "rango",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Posición de la oficina (desde el frente)",
+        "pt": "Posição do escritório (a partir da frente)"
+      },
+      "unidad": "m",
+      "visibleSi": [
+        {
+          "equipoTipo": "modular",
+          "modOficina": true
+        }
+      ]
+    },
+    {
+      "id": "modTanque",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Tanque",
+        "pt": "Tanque"
+      },
+      "visibleSi": [
+        {
+          "equipoTipo": "modular"
+        }
+      ],
+      "desc": {
+        "es": "Tanque horizontal para gasoil o agua, sobre cunas.",
+        "pt": "Tanque horizontal para diesel ou água, sobre berços."
+      }
+    },
+    {
+      "id": "tanLargo",
+      "paso": "especificos",
+      "tipo": "rango",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Largo del tanque",
+        "pt": "Comprimento do tanque"
+      },
+      "unidad": "m",
+      "pesoKg": 240,
+      "visibleSi": [
+        {
+          "equipoTipo": "modular",
+          "modTanque": true
+        }
+      ]
+    },
+    {
+      "id": "tanDiam",
+      "paso": "especificos",
+      "tipo": "rango",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Diámetro del tanque",
+        "pt": "Diâmetro do tanque"
+      },
+      "unidad": "m",
+      "visibleSi": [
+        {
+          "equipoTipo": "modular",
+          "modTanque": true
+        }
+      ]
+    },
+    {
+      "id": "tanPos",
+      "paso": "especificos",
+      "tipo": "rango",
+      "tipos": [
+        "equipo"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Posición del tanque (desde el frente)",
+        "pt": "Posição do tanque (a partir da frente)"
+      },
+      "unidad": "m",
+      "visibleSi": [
+        {
+          "equipoTipo": "modular",
+          "modTanque": true
+        }
+      ]
+    },
+    {
+      "id": "pasarelaTanque",
+      "paso": "accesorios",
+      "tipo": "interruptor",
+      "tipos": [
+        "cisterna"
+      ],
+      "foco": "superior",
+      "name": {
+        "es": "Pasarela con baranda rebatible",
+        "pt": "Passarela com guarda-corpo rebatível"
+      },
+      "desc": {
+        "es": "Pasarela antideslizante sobre las bocas, con baranda que se levanta para trabajar arriba.",
+        "pt": "Passarela antiderrapante sobre as bocas, com guarda-corpo que se levanta para trabalhar em cima."
+      },
+      "pesoKg": 140
+    },
+    {
+      "id": "escalera",
+      "paso": "accesorios",
+      "tipo": "interruptor",
+      "tipos": [
+        "cisterna"
+      ],
+      "foco": "trasera",
+      "name": {
+        "es": "Escalera trasera",
+        "pt": "Escada traseira"
+      },
+      "desc": {
+        "es": "Escalera de acceso a la pasarela, con pasamanos.",
+        "pt": "Escada de acesso à passarela, com corrimão."
+      },
+      "pesoKg": 35
+    },
+    {
+      "id": "bomba",
+      "paso": "accesorios",
+      "tipo": "interruptor",
+      "tipos": [
+        "cisterna"
+      ],
+      "foco": "lateral",
+      "name": {
+        "es": "Bomba con mangueras",
+        "pt": "Bomba com mangueiras"
+      },
+      "desc": {
+        "es": "Bomba de descarga, mangueras y cajón portamangueras.",
+        "pt": "Bomba de descarga, mangueiras e caixa porta-mangueiras."
+      },
+      "pesoKg": 260,
+      "plazoDias": 7
+    },
+    {
       "id": "cajon",
       "paso": "accesorios",
       "tipo": "cantidad",
@@ -1619,6 +3154,158 @@
       "texto": {
         "es": "Con la lona corrida y los parantes atrás, el autoelevador entra por todo el costado.",
         "pt": "Com a lona aberta e as colunas atrás, a empilhadeira entra por toda a lateral."
+      }
+    },
+    {
+      "id": "bocasCarga",
+      "tipos": [
+        "cisterna"
+      ],
+      "titulo": {
+        "es": "Bocas de carga",
+        "pt": "Bocas de carga"
+      },
+      "texto": {
+        "es": "Una por compartimento, con tapa hermética y válvula de venteo.",
+        "pt": "Uma por compartimento, com tampa hermética e válvula de respiro."
+      }
+    },
+    {
+      "id": "valvulas",
+      "tipos": [
+        "cisterna"
+      ],
+      "titulo": {
+        "es": "Válvulas de descarga",
+        "pt": "Válvulas de descarga"
+      },
+      "texto": {
+        "es": "Una válvula de fondo por compartimento y colector con acople.",
+        "pt": "Uma válvula de fundo por compartimento e coletor com engate."
+      }
+    },
+    {
+      "id": "rompeolas",
+      "tipos": [
+        "cisterna"
+      ],
+      "titulo": {
+        "es": "Rompeolas",
+        "pt": "Quebra-ondas"
+      },
+      "texto": {
+        "es": "Tabiques perforados cada 1,5 m: el líquido no empuja al frenar.",
+        "pt": "Divisórias perfuradas a cada 1,5 m: o líquido não empurra na frenagem."
+      }
+    },
+    {
+      "id": "equipoFrio",
+      "tipos": [
+        "termico"
+      ],
+      "titulo": {
+        "es": "Equipo de frío",
+        "pt": "Equipamento de frio"
+      },
+      "texto": {
+        "es": "Unidad frontal genérica: se cotiza con la marca que prefieras.",
+        "pt": "Unidade frontal genérica: cotada com a marca que você preferir."
+      }
+    },
+    {
+      "id": "puertas",
+      "tipos": [
+        "termico"
+      ],
+      "titulo": {
+        "es": "Puertas aisladas",
+        "pt": "Portas isoladas"
+      },
+      "texto": {
+        "es": "Burletes dobles y fallebas inoxidables: cierre hermético.",
+        "pt": "Borrachas duplas e fechos inox: vedação hermética."
+      }
+    },
+    {
+      "id": "twistlocks",
+      "tipos": [
+        "portacontenedor"
+      ],
+      "titulo": {
+        "es": "Twistlocks",
+        "pt": "Twistlocks"
+      },
+      "texto": {
+        "es": "En las esquinas ISO del contenedor: giran 90° para trabar.",
+        "pt": "Nos cantos ISO do contêiner: giram 90° para travar."
+      }
+    },
+    {
+      "id": "mastil",
+      "tipos": [
+        "equipo"
+      ],
+      "cuando": {
+        "equipoTipo": "perforadora"
+      },
+      "titulo": {
+        "es": "Mástil rebatible",
+        "pt": "Mastro rebatível"
+      },
+      "texto": {
+        "es": "Viaja plegado; se levanta con el equipo apoyado en los gatos.",
+        "pt": "Viaja dobrado; levanta com o equipamento apoiado nos macacos."
+      }
+    },
+    {
+      "id": "gatos",
+      "tipos": [
+        "equipo"
+      ],
+      "cuando": {
+        "equipoTipo": "perforadora"
+      },
+      "titulo": {
+        "es": "Gatos niveladores",
+        "pt": "Macacos niveladores"
+      },
+      "texto": {
+        "es": "Cuatro gatos hidráulicos nivelan y descargan los ejes al perforar.",
+        "pt": "Quatro macacos hidráulicos nivelam e aliviam os eixos ao perfurar."
+      }
+    },
+    {
+      "id": "tambor",
+      "tipos": [
+        "equipo"
+      ],
+      "cuando": {
+        "equipoTipo": "hormigonera"
+      },
+      "titulo": {
+        "es": "Tambor mezclador",
+        "pt": "Balão misturador"
+      },
+      "texto": {
+        "es": "Gira en viaje para que el hormigón no fragüe.",
+        "pt": "Gira durante a viagem para o concreto não endurecer."
+      }
+    },
+    {
+      "id": "canaleta",
+      "tipos": [
+        "equipo"
+      ],
+      "cuando": {
+        "equipoTipo": "hormigonera"
+      },
+      "titulo": {
+        "es": "Canaleta articulada",
+        "pt": "Calha articulada"
+      },
+      "texto": {
+        "es": "Se despliega y gira para descargar donde haga falta.",
+        "pt": "Desdobra e gira para descarregar onde for preciso."
       }
     }
   ]

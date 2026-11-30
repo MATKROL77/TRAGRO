@@ -3,16 +3,20 @@ import { deltaVsCurrent, optionPriceUsd, rangeHasPrice } from '@/core/pricing';
 import { effectiveRange, optionState } from '@/core/rules';
 import { rangeFor, typeDef } from '@/core/catalog';
 import { legalMaxFor } from '@/core/specs';
+import { rangeValue } from '@/core/units';
+import { avisoText } from '@/lead/quote';
 import type { GroupDef } from '@/core/types';
 import { useI18n } from '@/i18n';
 import { useSpecs } from '@/state/derived';
 import { useStore } from '@/state/store';
 import { Icon } from './Icon';
 import { Slider, Stepper, Switch } from './primitives';
+import { RepartoEditor } from './RepartoEditor';
 
 /** Dibuja un grupo de opciones del catálogo según su tipo. 100% guiado por datos. */
 export function OptionGroup({ group }: { group: GroupDef }) {
-  const { t, tx, len, cm, money } = useI18n();
+  const i18n = useI18n();
+  const { t, tx, len, cm, money } = i18n;
   const specs = useSpecs();
   const cfg = useStore((s) => s.config);
   const setOption = useStore((s) => s.setOption);
@@ -28,11 +32,27 @@ export function OptionGroup({ group }: { group: GroupDef }) {
     return <span className="tag tag-price">{money(usd, true)}</span>;
   };
 
+  // Avisos técnicos que causa este grupo (panel insuficiente, módulos superpuestos…).
+  const avisos = (specs.avisos ?? []).filter((a) => a.grupos.includes(group.id));
+  const avisoEl = avisos.length ? (
+    <>
+      {avisos.map((a) => (
+        <p key={a.id} className="legal-warn aviso-tecnico" role="alert" data-testid={`aviso-${a.id}`}>
+          <Icon name="alerta" size={16} />
+          <span>{avisoText(a, i18n.lang)}</span>
+        </p>
+      ))}
+    </>
+  ) : null;
+
+  if (group.tipo === 'reparto') return <RepartoEditor group={group} />;
+
   if (group.tipo === 'rango') {
+    const fmt = (x: number) => (group.id === 'largo' || group.id === 'alto' ? len(x) : rangeValue(i18n, group.unidad, x));
     const base = rangeFor(cfg.tipo, group.id);
     const eff = effectiveRange(cfg, group.id);
     if (!base || !eff) return null;
-    const perMeter = rangeHasPrice(cfg, group.id as 'largo' | 'alto');
+    const perMeter = group.id === 'largo' || group.id === 'alto' ? rangeHasPrice(cfg, group.id) : 0;
     const v = Number(value);
     const lim = legalMaxFor(specs, group.id, v);
     const legalMax = lim && lim.max < eff.max ? Math.max(eff.min, lim.max) : undefined;
@@ -43,11 +63,11 @@ export function OptionGroup({ group }: { group: GroupDef }) {
       <section className="group" aria-label={name}>
         <div className="group-head">
           <h3>{name}</h3>
-          <span className={`valor ${over ? 'is-bad' : ''}`}>{len(v)}</span>
+          <span className={`valor ${over ? 'is-bad' : ''}`}>{fmt(v)}</span>
         </div>
         {group.ayuda ? <p className="group-help">{tx(group.ayuda)}</p> : null}
         {legalMax !== undefined ? <p className="legal-max">{t('dim.maxLegal', { valor: len(legalMax) })}</p> : null}
-        <Slider value={v} min={eff.min} max={eff.max} step={base.paso} label={name} format={(x) => len(x)} legalMax={legalMax} onChange={(x) => set(x)} />
+        <Slider value={v} min={eff.min} max={eff.max} step={base.paso} label={name} format={fmt} legalMax={legalMax} onChange={(x) => set(x)} />
         {eff.motivo && eff.min > base.min ? (
           <p className="group-help range-note">
             <Icon name="info" size={14} style={{ verticalAlign: '-2px', marginRight: 4 }} />
@@ -67,6 +87,7 @@ export function OptionGroup({ group }: { group: GroupDef }) {
           <p className="legal-near">{t('dim.cerca', { max: len(lim.max) })}</p>
         ) : null}
         {!hidePrices && perMeter ? <p className="nota" style={{ marginTop: '0.35rem' }}>{t('dim.porMetro', { monto: money(perMeter) })}</p> : null}
+        {avisoEl}
       </section>
     );
   }
@@ -130,6 +151,7 @@ export function OptionGroup({ group }: { group: GroupDef }) {
             );
           })}
         </div>
+        {avisoEl}
       </section>
     );
   }

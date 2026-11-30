@@ -25,7 +25,7 @@ import type {
   Value,
 } from './types';
 
-export const TYPE_IDS: TypeId[] = ['tolva', 'batea', 'plataforma', 'furgon'];
+export const TYPE_IDS: TypeId[] = ['tolva', 'batea', 'plataforma', 'furgon', 'cisterna', 'termico', 'portacontenedor', 'equipo'];
 
 export const steps = catalogJson.pasos as StepDef[];
 export const types = catalogJson.tipos as unknown as TypeDef[];
@@ -39,11 +39,13 @@ export interface PricingFile {
   tipos: Record<TypeId, { base: number; largoRef: number; usdPorMetroLargo: number; altoRef: number; usdPorMetroAlto: number }>;
   opciones: Record<string, number | { usd: number; por?: Per } | Record<string, number | { usd: number; por?: Per }>>;
   personalizacion: { colorCajaNoEstandar: number; logo: number; texto: number };
+  /** Rangos con precio propio (además de largo y alto): (valor − ref) × usdPorUnidad. */
+  rangos?: Record<string, { ref: number; usdPorUnidad: number }>;
 }
 export const pricing = pricingJson as unknown as PricingFile;
 
 export interface RulesFile {
-  dimensiones: Record<TypeId, { largo: RangeDef; alto: RangeDef }>;
+  dimensiones: Record<TypeId, { largo: RangeDef; alto: RangeDef } & Record<string, RangeDef>>;
   requiere: RequireRule[];
   noDisponible: UnavailableRule[];
 }

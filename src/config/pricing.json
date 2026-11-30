@@ -36,6 +36,34 @@
       "usdPorMetroLargo": 2700,
       "altoRef": 2.5,
       "usdPorMetroAlto": 5200
+    },
+    "cisterna": {
+      "base": 76500,
+      "largoRef": 13,
+      "usdPorMetroLargo": 0,
+      "altoRef": 1.85,
+      "usdPorMetroAlto": 0
+    },
+    "termico": {
+      "base": 94800,
+      "largoRef": 14.5,
+      "usdPorMetroLargo": 4300,
+      "altoRef": 2.4,
+      "usdPorMetroAlto": 5200
+    },
+    "portacontenedor": {
+      "base": 41500,
+      "largoRef": 12.5,
+      "usdPorMetroLargo": 0,
+      "altoRef": 1.3,
+      "usdPorMetroAlto": 0
+    },
+    "equipo": {
+      "base": 52000,
+      "largoRef": 13,
+      "usdPorMetroLargo": 2600,
+      "altoRef": 1.4,
+      "usdPorMetroAlto": 0
     }
   },
   "opciones": {
@@ -160,12 +188,103 @@
       "girasol": 0,
       "arena": 0,
       "piedra": 0
-    }
+    },
+    "seccion": {
+      "eliptica": 0,
+      "circular": -1800
+    },
+    "materialTanque": {
+      "acero": 0,
+      "inox": 26500,
+      "aluminio": 17800
+    },
+    "aislacion": 9400,
+    "compartimentos": {
+      "1": 0,
+      "2": 2600,
+      "3": 5200,
+      "4": 7800,
+      "5": 10400,
+      "6": 13000
+    },
+    "pasarelaTanque": 3400,
+    "escalera": 680,
+    "bomba": 7900,
+    "temperatura": {
+      "congelado": 4600,
+      "refrigerado": 0,
+      "fresco": -2200
+    },
+    "espesorPanel": {
+      "60": -3100,
+      "80": 0,
+      "100": 3800,
+      "120": 7600
+    },
+    "equipoFrio": {
+      "motorPropio": 0,
+      "sinMotor": -7200
+    },
+    "pisoTermico": {
+      "canaletas": 0,
+      "liso": -1200
+    },
+    "puertasTermico": {
+      "dobleHoja": 0,
+      "unaMasLateral": 3200
+    },
+    "cortinas": 1150,
+    "rielesCarne": 5400,
+    "configContenedor": {
+      "1x40": 0,
+      "1x20": -6500,
+      "2x20": 1900,
+      "extensible": 9800
+    },
+    "equipoTipo": {
+      "perforadora": 96000,
+      "hormigonera": 38500,
+      "modular": 0
+    },
+    "compresor": 38000,
+    "cabinaMando": 14500,
+    "portaBarras": 9800,
+    "tanqueAguaHormigon": 2400,
+    "modGenerador": 18000,
+    "modOficina": 6500,
+    "modTanque": 3900
   },
   "personalizacion": {
     "_nota": "Recargos de DEMO por personalizacion.",
     "colorCajaNoEstandar": 0,
     "logo": 380,
     "texto": 120
+  },
+  "rangos": {
+    "_nota": "Rangos con precio propio (además de largo y alto): se cotiza (valor - ref) x usdPorUnidad.",
+    "capacidad": {
+      "ref": 30000,
+      "usdPorUnidad": 1.25
+    },
+    "mastil": {
+      "ref": 14,
+      "usdPorUnidad": 4200
+    },
+    "tambor": {
+      "ref": 8,
+      "usdPorUnidad": 5200
+    },
+    "genLargo": {
+      "ref": 2,
+      "usdPorUnidad": 6500
+    },
+    "ofiLargo": {
+      "ref": 3,
+      "usdPorUnidad": 1400
+    },
+    "tanLargo": {
+      "ref": 1.5,
+      "usdPorUnidad": 1100
+    }
   }
 }

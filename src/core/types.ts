@@ -4,7 +4,7 @@ export type Lang = 'es' | 'en' | 'pt' | 'ru';
 /** Texto del catálogo. `es` es la fuente; `en` y `ru` se resuelven por diccionario (src/i18n/catalogo.*.json) si no están acá. */
 export type Tx = { es: string; pt?: string; en?: string; ru?: string };
 export type Units = 'metric' | 'imperial';
-export type TypeId = 'tolva' | 'batea' | 'plataforma' | 'furgon';
+export type TypeId = 'tolva' | 'batea' | 'plataforma' | 'furgon' | 'cisterna' | 'termico' | 'portacontenedor' | 'equipo';
 export type Value = string | number | boolean;
 export type Per = 'unidad' | 'eje' | 'rueda';
 
@@ -24,7 +24,8 @@ export interface OptionDef {
   hex?: string;
 }
 
-export type GroupKind = 'seleccion' | 'interruptor' | 'cantidad' | 'rango';
+/** `reparto`: litros por compartimento de la cisterna (texto con milésimos, ver core/tank.ts). */
+export type GroupKind = 'seleccion' | 'interruptor' | 'cantidad' | 'rango' | 'reparto';
 
 export interface GroupDef {
   id: string;
@@ -38,9 +39,11 @@ export interface GroupDef {
   presentacion?: 'color';
   opciones?: OptionDef[];
   max?: number;
+  /** En `interruptor` y `cantidad`: kg por unidad elegida. En un `rango` (salvo largo/alto): kg por unidad del valor. */
   pesoKg?: number;
   por?: Per;
   plazoDias?: number;
+  /** Unidad de un `rango`: m (por defecto), L, t o m3. */
   unidad?: string;
   visibleSi?: Cond[];
 }

@@ -32,6 +32,40 @@ export function TypeIcon({ tipo }: { tipo: TypeId }) {
           {wheels([16, 34, 52])}
           <path d="M82 36v12M78 48h8" />
         </g>
+      ) : tipo === 'cisterna' ? (
+        <g {...common}>
+          <path d="M16 9h72a11 13 0 0 1 0 26H16a11 13 0 0 1 0-26z" />
+          <path d="M38 9v26M62 9v26" opacity=".45" />
+          <path d="M23 9V5h8v4M47 9V5h8v4M71 9V5h8v4" />
+          <path d="M6 40h92" />
+          {wheels([16, 30, 44])}
+          <path d="M86 40v8M82 48h8" />
+        </g>
+      ) : tipo === 'termico' ? (
+        <g {...common}>
+          <path d="M5 6h86v30H5z" />
+          <path d="M91 11h7v16h-7" />
+          <path d="M48 13v16M41 17l14 8M41 25l14-8" opacity=".6" />
+          {wheels([16, 31, 46])}
+          <path d="M80 36v12M76 48h8" />
+        </g>
+      ) : tipo === 'portacontenedor' ? (
+        <g {...common}>
+          <path d="M8 8h86v26H8z" />
+          <path d="M19 8v26M30 8v26M41 8v26M52 8v26M63 8v26M74 8v26M85 8v26" opacity=".3" />
+          <path d="M4 38h96" strokeWidth={3.4} />
+          {wheels([16, 30, 44])}
+          <path d="M84 40v8M80 48h8" />
+        </g>
+      ) : tipo === 'equipo' ? (
+        <g {...common}>
+          <path d="M4 34h96" strokeWidth={3.4} />
+          <path d="M8 14h92v6H8z" />
+          <path d="M12 20l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6" opacity=".45" />
+          <path d="M28 24h14v10H28zM58 22h24v12H58z" />
+          {wheels([16, 30, 44])}
+          <path d="M84 36v12M80 48h8" />
+        </g>
       ) : (
         <g {...common}>
           <path d="M5 6h94v30H5z" />

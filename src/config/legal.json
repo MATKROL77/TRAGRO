@@ -58,6 +58,13 @@
     "trigo": 780,
     "girasol": 420,
     "arena": 1550,
-    "piedra": 1500
+    "piedra": 1500,
+    "combustible": 840,
+    "agua": 1000,
+    "leche": 1030,
+    "aceite": 920,
+    "quimico": 1200,
+    "hormigon": 2400,
+    "gasoil": 840
   }
 }
