@@ -141,7 +141,8 @@ async function run() {
   await page.screenshot({ path: path.join(DOCS, 'perforadora-mastil-arriba.png') });
   await setUi(page, { env: 'ruta', tractor: true });
   await page.waitForFunction(() => !window.__store.getState().ui.cargandoEntorno && window.__store.getState().ui.env === 'ruta', null, { timeout: 120000 });
-  await sleep(1200);
+  // La escena de la ruta termina de armarse un instante después: hasta 15 s para bajar el mástil.
+  await page.waitForFunction(() => window.__store.getState().anim.accion === 0, null, { timeout: 15000 }).catch(() => undefined);
   const ruta = await store(page, () => ({ accion: window.__store.getState().anim.accion, notices: window.__store.getState().notices.map((n) => n.id) }));
   report.ok('perforadora: al entrar a la ruta baja el mástil y avisa', ruta.accion === 0 && ruta.notices.includes('mastil-bajado'), JSON.stringify(ruta));
   const btn = await page.evaluate(() => { const b = document.querySelector('[data-testid="tb-accion"]'); return { disabled: b.disabled, title: b.title }; });

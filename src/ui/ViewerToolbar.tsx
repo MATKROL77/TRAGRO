@@ -163,7 +163,7 @@ export function ViewerToolbar() {
       </div>
       <button
         type="button"
-        className={`tb-btn tb-primary ${active ? 'is-on' : ''}`}
+        className={`tb-btn tb-primary ${active ? 'is-on' : ''} ${blocked ? 'is-blocked' : ''}`}
         aria-pressed={active}
         aria-disabled={busy || blocked}
         disabled={busy || blocked}
