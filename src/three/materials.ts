@@ -321,8 +321,10 @@ export function createMaterials(): MaterialLibrary {
     // Galvanizado: metal puro, rugosidad variable 0,35–0,6 (mapa) y flor de zinc (KTX2 en el color).
     galvanized: std({ color: '#aab0b5', map: placeholder([255, 255, 255, 255]), roughness: 0.6, metalness: 1, roughnessMap: galvanizedRoughness() }),
     alu: std({ color: '#d9dcde', roughness: 0.16, metalness: 1 }),
-    aluBrushed: std({ color: '#c3c7ca', roughness: 0.42, metalness: 0.9, roughnessMap: wear }),
-    chrome: std({ color: '#f1f2f3', roughness: 0.06, metalness: 1 }),
+    // Aluminio cepillado (mazas, tapas): reflejo estirado en el sentido del cepillado.
+    aluBrushed: phys({ color: '#c3c7ca', roughness: 0.4, metalness: 0.9, roughnessMap: wear, anisotropy: 0.55 }),
+    // Cromado de tuercas y manijas: muy liso, con un leve estirado del torneado.
+    chrome: phys({ color: '#f1f2f3', roughness: 0.08, metalness: 1, anisotropy: 0.3 }),
     castIron: std({ color: '#3a3836', roughness: 0.8, metalness: 0.5, normalMap: grainN, normalScale: new THREE.Vector2(0.6, 0.6) }),
     rubber: std({ color: '#161617', roughness: 0.92, metalness: 0, normalMap: grainN, normalScale: new THREE.Vector2(0.35, 0.35) }),
     plastic: std({ color: '#1c1d1f', roughness: 0.7, metalness: 0, normalMap: grainN, normalScale: new THREE.Vector2(0.5, 0.5) }),
