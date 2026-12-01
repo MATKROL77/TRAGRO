@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useFrame, useThree } from '@react-three/fiber';
+import { useThree } from '@react-three/fiber';
 import { HorizontalBlurShader } from 'three/examples/jsm/shaders/HorizontalBlurShader.js';
 import { VerticalBlurShader } from 'three/examples/jsm/shaders/VerticalBlurShader.js';
 
@@ -30,7 +30,6 @@ export function ContactShadow({ size = [30, 12], far = 1.1, resolution = 512, bl
   const scene = useThree((s) => s.scene);
   const invalidate = useThree((s) => s.invalidate);
   const group = useRef<THREE.Group>(null);
-  const pending = useRef(2);
 
   const res = useMemo(() => {
     const target = new THREE.WebGLRenderTarget(resolution, resolution);
@@ -74,11 +73,8 @@ export function ContactShadow({ size = [30, 12], far = 1.1, resolution = 512, bl
     res.display.opacity = opacity;
   }, [res, opacity]);
 
-  useEffect(() => {
-    // Dos cuadros: el primero puede llegar antes de que el modelo nuevo esté en la escena.
-    pending.current = 2;
-    invalidate();
-  }, [version, res, invalidate]);
+  /** Hay que recalcular (cambió el modelo); si la escena está oculta, se hace al volver. */
+  const dirty = useRef(true);
 
   const blurPass = (amount: number) => {
     const { blurPlane, hBlur, vBlur, target, targetBlur, camera } = res;
@@ -96,18 +92,16 @@ export function ContactShadow({ size = [30, 12], far = 1.1, resolution = 512, bl
     blurPlane.visible = false;
   };
 
-  useEffect(() => {
-    if (active && pending.current > 0) invalidate();
-  }, [active, invalidate]);
-
-  useFrame(() => {
+  const bake = () => {
     const g = group.current;
-    if (!g || pending.current <= 0 || !active) return;
-    pending.current--;
+    if (!g) return;
     const { target, depth, camera } = res;
     const background = scene.background;
     const override = scene.overrideMaterial;
     const clearAlpha = gl.getClearAlpha();
+    // Las sombras del sol no cambian por este render: no se vuelven a dibujar acá.
+    const autoShadows = gl.shadowMap.autoUpdate;
+    gl.shadowMap.autoUpdate = false;
     g.visible = false;
     scene.background = null;
     scene.overrideMaterial = depth;
@@ -120,10 +114,32 @@ export function ContactShadow({ size = [30, 12], far = 1.1, resolution = 512, bl
     blurPass(blur * 0.4);
     gl.setRenderTarget(null);
     gl.setClearAlpha(clearAlpha);
+    gl.shadowMap.autoUpdate = autoShadows;
     scene.background = background;
     g.visible = true;
-    if (pending.current > 0) invalidate();
-  });
+  };
+
+  useEffect(() => {
+    dirty.current = true;
+  }, [version, res]);
+
+  // El cálculo va en su propia tarea, después del cuadro del cambio (antes iba dentro del mismo
+  // cuadro y lo alargaba al doble). Dos pasadas separadas por si el modelo nuevo tarda un cuadro
+  // en quedar en la escena.
+  useEffect(() => {
+    if (!active || !dirty.current) return;
+    dirty.current = false;
+    let left = 2;
+    let id = 0;
+    const run = () => {
+      bake();
+      invalidate();
+      if (--left > 0) id = window.setTimeout(run, 60);
+    };
+    id = window.setTimeout(run, 0);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [version, res, active, invalidate]);
 
   return (
     <group ref={group} position={[0, y, 0]}>

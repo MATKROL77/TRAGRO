@@ -311,7 +311,7 @@ function Bridge({ overlay }: { overlay: React.RefObject<HTMLCanvasElement> }) {
         // Relativo al reloj actual: al pasar a 'never', R3F puede dejar el reloj en ms (cuadro pendiente con la marca de requestAnimationFrame).
         const st = get();
         st.advance(st.clock.elapsedTime + dt);
-      }, __frameloop: (m: 'always' | 'demand' | 'never') => get().setFrameloop(m), __canvas: () => get().gl.domElement });
+      }, __frameloop: (m: 'always' | 'demand' | 'never') => get().setFrameloop(m), __canvas: () => get().gl.domElement, __refine: refineState });
     if (DEBUG || BENCH) (window as unknown as { __progKeys: unknown }).__progKeys = () => (get().gl.info.programs ?? []).map((pr) => `${pr.name}|${pr.cacheKey}`);
     (window as unknown as { __viewer: unknown }).__viewer = { stats: () => ({ ...get().gl.info.memory, ...lastInfo.current, fps: fps.current.value, frames: fps.current.total, programs: get().gl.info.programs?.length ?? 0, buildMs: buildTimes.slice(), modelTriangles: currentModel.value?.stats.triangles ?? 0, modelMeshes: currentModel.value?.stats.meshes ?? 0, modelKey: currentModel.value?.key ?? '', worker: { ...workerStats } }), camera: () => { const c = get().controls as unknown as OrbitImpl | null; return { position: get().camera.position.toArray(), target: c?.target.toArray(), autoRotate: c?.autoRotate ?? false, autoRotateSpeed: c?.autoRotateSpeed ?? 0, enabled: c?.enabled ?? false }; },
       // Rectángulo del semi en pantalla (coordenadas normalizadas -1..1, y hacia arriba): para comprobar encuadres.
@@ -348,6 +348,30 @@ function Bridge({ overlay }: { overlay: React.RefObject<HTMLCanvasElement> }) {
         const v = new THREE.Vector3(p[0] + offset[0], p[1] + offset[1], p[2] + offset[2]).applyMatrix4(m.root.matrixWorld).project(cam);
         const r = get().gl.domElement.getBoundingClientRect();
         return { x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height, visible: Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && v.z < 1 };
+      },
+      /** Rectángulo en pantalla (px CSS) del camión visible: semi + tractor (pruebas: que nada lo tape). */
+      vehicleRect: () => {
+        const box = new THREE.Box3();
+        for (const root of get().scene.children) {
+          if (!root.visible || !root.userData.vehiculo) continue;
+          root.updateWorldMatrix(true, true);
+          root.traverseVisible((o) => {
+            const m = o as THREE.Mesh;
+            if (m.isMesh && !m.geometry.userData?.stub) box.union(new THREE.Box3().setFromObject(m, false));
+          });
+        }
+        if (box.isEmpty()) return null;
+        const cam = get().camera;
+        cam.updateMatrixWorld();
+        const r = get().gl.domElement.getBoundingClientRect();
+        let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+        for (let i = 0; i < 8; i++) {
+          const v = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(cam);
+          const x = r.left + ((v.x + 1) / 2) * r.width;
+          const y = r.top + ((1 - v.y) / 2) * r.height;
+          [x0, y0, x1, y1] = [Math.min(x0, x), Math.min(y0, y), Math.max(x1, x), Math.max(y1, y)];
+        }
+        return { left: Math.max(r.left, x0), top: Math.max(r.top, y0), right: Math.min(r.right, x1), bottom: Math.min(r.bottom, y1) };
       },
       dpr: () => get().gl.getPixelRatio(),
       // Desglose de lo visible: triángulos (con instancias) y si da sombra (la pasada de sombra los vuelve a dibujar).

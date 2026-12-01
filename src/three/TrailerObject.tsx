@@ -102,16 +102,31 @@ export function TrailerObject() {
     if (model.key === key) return;
     let cancelled = false;
     const cfg = cfgRef.current;
+    let swap = 0;
+    let built: TrailerModel | null = null;
     void requestBuffers('trailer', cfg, key).then((buffers) => {
       // Superado por otro cambio: se descarta.
       if (cancelled || wanted.current !== key) return;
       const m = build(cfg, buffers);
-      // Fundido cruzado: se congela el cuadro actual y se cambia el modelo.
-      viewer()?.crossfade();
-      setModel(m);
+      built = m;
+      // Fundido cruzado y cambio de modelo en la tarea siguiente: el armado y el cuadro del fundido
+      // juntos pasaban los 50 ms con CPU lenta.
+      swap = window.setTimeout(() => {
+        built = null;
+        if (cancelled || wanted.current !== key) {
+          m.dispose();
+          return;
+        }
+        // Se congela el cuadro actual y se cambia el modelo.
+        viewer()?.crossfade();
+        setModel(m);
+      }, 0);
     });
     return () => {
       cancelled = true;
+      window.clearTimeout(swap);
+      // Armado pero nunca mostrado (lo superó otro cambio): se libera.
+      built?.dispose();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, model]);
@@ -344,5 +359,5 @@ export function TrailerObject() {
     if (moving || colors || busy) invalidate();
   });
 
-  return <primitive object={model.root} />;
+  return <primitive object={model.root} userData-vehiculo />;
 }

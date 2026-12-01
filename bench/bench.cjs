@@ -42,6 +42,8 @@ const LONG_MS = 50;
  * texturas, JavaScript), que no dependen de la placa de video. Los fps NO son representativos.
  */
 const PROXY = !!args.proxy;
+/** Perfil de CPU por acción: tarea de JavaScript más larga sin contar el trabajo nativo (GL, compositor, rasterizador por software). */
+const CPU = !!args.cpu;
 const PAUSE_MS = PROXY ? 1500 : 250;
 
 const SW_ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
@@ -56,7 +58,7 @@ const PROFILES = {
   },
 };
 
-const TIPOS = QUICK ? ['tolva', 'furgon'] : ['tolva', 'batea', 'plataforma', 'furgon'];
+const TIPOS = QUICK ? ['tolva', 'furgon'] : ['tolva', 'batea', 'plataforma', 'furgon', 'cisterna', 'termico', 'portacontenedor', 'equipo'];
 const PASOS = ['tipo', 'dimensiones', 'rodado', 'especificos', 'accesorios', 'personalizacion'];
 const OPCIONES_POR_PASO = QUICK ? 1 : 3;
 
@@ -84,7 +86,9 @@ function initScript() {
 }
 
 /** Marca el comienzo de una acción: descarta lo medido antes. */
+let cdpSession = null;
 async function mark(page) {
+  if (CPU && cdpSession) await cdpSession.send('Profiler.start').catch(() => undefined);
   return page.evaluate(() => {
     window.__frameStats?.take();
     window.__raf.length = 0;
@@ -113,7 +117,52 @@ async function settle(page, { min = 400, max = 12000, quiet = 700 } = {}) {
 /** Junta lo medido desde `mark` y lo resume. */
 async function collect(page, label, extra = {}) {
   const raw = await page.evaluate(() => ({ frames: window.__frameStats?.take() ?? [], raf: window.__raf.splice(0), lt: window.__lt.splice(0) }));
+  if (CPU && cdpSession) {
+    const res = await cdpSession.send('Profiler.stop').catch(() => null);
+    if (res) extra = { ...extra, ...jsTasks(res.profile) };
+  }
   return summarize(label, raw, extra);
+}
+
+/**
+ * Tramos continuos de JavaScript (incluye recolección de basura) en el perfil de CPU. El trabajo
+ * nativo ("(program)": llamadas GL, compositor, esperas del rasterizador por software) corta el tramo.
+ * Devuelve el más largo y qué funciones pesaron en él.
+ */
+function jsTasks(profile) {
+  const byId = new Map(profile.nodes.map((n) => [n.id, n]));
+  const parent = new Map();
+  for (const n of profile.nodes) for (const c of n.children || []) parent.set(c, n.id);
+  const kind = (id) => {
+    const f = byId.get(id).callFrame.functionName;
+    return f === '(idle)' || f === '(program)' || f === '(root)' ? f : 'js';
+  };
+  let best = { ms: 0, from: 0, to: 0 };
+  let cur = null;
+  for (let i = 0; i < profile.samples.length; i++) {
+    const dt = profile.timeDeltas[i] || 0;
+    if (kind(profile.samples[i]) === 'js') {
+      if (!cur) cur = { ms: 0, from: i, to: i };
+      cur.ms += dt / 1000;
+      cur.to = i;
+      if (cur.ms > best.ms) best = { ...cur };
+    } else cur = null;
+  }
+  // Funciones con más tiempo propio dentro del tramo más largo (para encontrar la causa).
+  const self = new Map();
+  for (let i = best.from; i <= best.to && best.ms > 0; i++) {
+    let q = profile.samples[i];
+    // Sube hasta una función con nombre del código propio (no de three/react) si la hay.
+    let label = null;
+    for (let k = q; k != null && !label; k = parent.get(k)) {
+      const cf = byId.get(k).callFrame;
+      if (cf.functionName && /index-|Effects-|post-|Route-|Exterior-/.test(cf.url)) label = `${cf.functionName} ${cf.url.split('/').pop()}:${cf.lineNumber}`;
+    }
+    const cf = byId.get(q).callFrame;
+    const key = label || `${cf.functionName || '(anon)'} ${cf.url.split('/').pop()}`;
+    self.set(key, (self.get(key) || 0) + (profile.timeDeltas[i] || 0) / 1000);
+  }
+  return { tareaJsMaxMs: +best.ms.toFixed(1), tareaJsTop: [...self.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `${k} ${v.toFixed(1)} ms`) };
 }
 
 function percentile(arr, p) {
@@ -134,6 +183,10 @@ function summarize(label, { frames, raf, lt }, extra) {
   const fpsP1 = intervals.length >= 3 && p99 ? 1000 / p99 : null;
   const maxRaf = raf.reduce((m, [, dt]) => Math.max(m, dt), 0);
   const maxRender = frames.reduce((m, f) => Math.max(m, f.renderMs), 0);
+  // CPU del cuadro: desde el primer useFrame hasta el final del último render (no incluye esperas de la GPU).
+  const cpuFrames = frames.map((f) => f.end - f.t);
+  const cpuMax = cpuFrames.reduce((m, v) => Math.max(m, v), 0);
+  const cpuAvg = cpuFrames.length ? cpuFrames.reduce((a, b) => a + b, 0) / cpuFrames.length : null;
   const first = frames[0];
   const lastF = frames[frames.length - 1];
   const delta = first && lastF ? { programas: lastF.programs - first.programs, texturas: lastF.textures - first.textures, geometrias: lastF.geometries - first.geometries, reconstrucciones: lastF.builds - first.builds, reconstruccionMs: +(lastF.buildMs - first.buildMs).toFixed(1) } : null;
@@ -167,6 +220,9 @@ function summarize(label, { frames, raf, lt }, extra) {
     fps1PorCiento: round(fpsP1),
     cuadroMaxMs: round(maxRaf),
     renderCpuMaxMs: round(maxRender),
+    cpuCuadroMaxMs: round(cpuMax),
+    cpuCuadroP99Ms: round(percentile(cpuFrames, 99)),
+    cpuCuadroPromMs: round(cpuAvg),
     cuadrosMayores50: largos.length,
     largos: largos.slice(0, 12),
     tareasLargas: lt.length,
@@ -196,7 +252,7 @@ async function step(page, results, label, fn, settleOpts) {
   const r = await collect(page, label, { duracionMs: Date.now() - t0, esperaMs: waited });
   results.push(r);
   const flag = r.cuadroMaxMs > LONG_MS ? '⚠' : ' ';
-  console.log(`  ${flag} ${label.padEnd(44)} fps ${String(r.fpsPromedio ?? '–').padStart(5)} · 1% ${String(r.fps1PorCiento ?? '–').padStart(5)} · máx ${String(r.cuadroMaxMs).padStart(6)} ms${r.largos.length ? ' · ' + r.largos[0].causas.join(', ') : ''}`);
+  console.log(`  ${flag} ${label.padEnd(44)} fps ${String(r.fpsPromedio ?? '–').padStart(5)} · 1% ${String(r.fps1PorCiento ?? '–').padStart(5)} · máx ${String(r.cuadroMaxMs).padStart(6)} ms · CPU/cuadro máx ${String(r.cpuCuadroMaxMs ?? '–').padStart(5)} ms${r.tareaJsMaxMs != null ? ` · JS máx ${r.tareaJsMaxMs} ms` : ''}${r.largos.length ? ' · ' + r.largos[0].causas.join(', ') : ''}`);
   return r;
 }
 
@@ -302,9 +358,15 @@ async function runProfile(browser, prof) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e).slice(0, 300)));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text().slice(0, 300)));
-  if (prof.cpu > 1) {
+  cdpSession = null;
+  if (prof.cpu > 1 || CPU) {
     const cdp = await context.newCDPSession(page);
-    await cdp.send('Emulation.setCPUThrottlingRate', { rate: prof.cpu });
+    if (prof.cpu > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: prof.cpu });
+    if (CPU) {
+      await cdp.send('Profiler.enable');
+      await cdp.send('Profiler.setSamplingInterval', { interval: 500 });
+      cdpSession = cdp;
+    }
   }
   const results = [];
   const t0 = Date.now();
@@ -333,11 +395,21 @@ async function runProfile(browser, prof) {
   await settle(page, { min: 1500, max: 15000 });
 
   await step(page, results, 'estudio: órbita de cámara 3 s', () => orbit(page));
+  // Refinado: quieto 8 s (se activa y acumula muestras) y después se corta con una órbita.
+  await step(page, results, 'estudio: refinado (quieto 8 s)', async () => {
+    await sleep(8000);
+  }, { min: 0, max: 1, quiet: 0 });
+  results[results.length - 1].refinado = await page.evaluate(() => (window.__refine ? { ...window.__refine } : null)).catch(() => null);
+  await step(page, results, 'estudio: corte del refinado (órbita 2 s)', () => orbit(page, 2000));
 
   for (const tipo of TIPOS) {
     await page.locator('[data-paso="tipo"]').click();
     await settle(page);
-    await step(page, results, `tipo → ${tipo}`, () => page.locator(`[data-tipo="${tipo}"]`).click());
+    await step(page, results, `tipo → ${tipo}`, async () => {
+      const card = page.locator(`[data-tipo="${tipo}"]`);
+      if (await card.count()) await card.first().evaluate((el) => el.click());
+      else await page.evaluate((t) => window.__store.getState().setTipo(t), tipo);
+    });
     if (tipo === 'furgon') {
       await page.locator('[data-paso="especificos"]').click();
       await settle(page);
@@ -360,9 +432,12 @@ async function runProfile(browser, prof) {
   // Cambios de escena: Estudio → Exterior → Ruta → Estudio.
   for (const id of ['exterior', 'ruta', 'estudio']) {
     let ok = true;
+    const n0 = await page.evaluate(() => (window.__cambiosEscena ?? []).length);
     await step(page, results, `escena → ${id}`, async () => {
       ok = await setScene(page, id);
     }, { min: 800, max: 30000 });
+    const cambio = await page.evaluate((n) => (window.__cambiosEscena ?? []).slice(n).pop() ?? null, n0);
+    if (cambio) results[results.length - 1].cambioEscena = cambio;
     if (!ok) results[results.length - 1].omitida = `la escena "${id}" todavía no existe`;
     else if (id !== 'estudio') await step(page, results, `${id}: órbita de cámara 3 s`, () => orbit(page));
   }
@@ -395,6 +470,11 @@ async function runProfile(browser, prof) {
       await page.keyboard.up('w');
       await sleep(2000);
     }, { min: 0, max: 1, quiet: 0 });
+    await step(page, results, 'ruta: Tu marca (apaga Manejar)', async () => {
+      await page.locator('[data-paso="personalizacion"]').first().evaluate((el) => el.click());
+      await sleep(3000);
+    }, { min: 0, max: 1, quiet: 0 });
+    results[results.length - 1].manejarDespues = await page.evaluate(() => window.__store.getState().ui.manejar);
     await page.evaluate(() => window.__store.getState().setUi({ manejar: false }));
     await setScene(page, 'estudio');
   } else {
@@ -409,7 +489,12 @@ async function runProfile(browser, prof) {
     cuadrosMayores50: medidas.reduce((s, r) => s + r.cuadrosMayores50, 0),
     fpsOrbitaEstudio: medidas.find((r) => r.accion.startsWith('estudio: órbita'))?.fpsPromedio ?? null,
     fpsOrbitaExterior: medidas.find((r) => r.accion.startsWith('exterior: órbita'))?.fpsPromedio ?? null,
+    fpsOrbitaRuta: medidas.find((r) => r.accion.startsWith('ruta: órbita'))?.fpsPromedio ?? null,
+    cambiosEscenaMs: Object.fromEntries(medidas.filter((r) => r.cambioEscena).map((r) => [r.cambioEscena.a, r.cambioEscena.ms])),
     causas: tally(medidas),
+    cpuCuadroMaxMs: Math.max(...medidas.map((r) => r.cpuCuadroMaxMs || 0)),
+    tareaJsMaxMs: CPU ? Math.max(...medidas.map((r) => r.tareaJsMaxMs || 0)) : null,
+    accionesConJsMayor50: CPU ? medidas.filter((r) => (r.tareaJsMaxMs || 0) > 50).map((r) => `${r.accion}: ${r.tareaJsMaxMs} ms (${(r.tareaJsTop || []).join('; ')})`) : null,
     drawCallsMax: Math.max(...medidas.map((r) => r.drawCalls || 0)),
     triangulosMax: Math.max(...medidas.map((r) => r.triangulos || 0)),
     erroresConsola: errors.slice(0, 10),
@@ -434,6 +519,7 @@ function tally(results) {
     fecha: new Date().toISOString(),
     url: BASE,
     modo: USE_GPU ? 'GPU real' : `rasterizador por software (SwiftShader)${PROXY ? ' a resolución reducida (proxy)' : ''}: sirve para detectar trabas de CPU, no para medir fps reales`,
+    perfilCpu: CPU,
     ventana: HEADED ? 'visible' : 'sin ventana',
     rapido: QUICK,
     commit: (() => {

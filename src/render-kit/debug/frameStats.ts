@@ -67,6 +67,12 @@ export function installFrameStats(gl: THREE.WebGLRenderer): FrameStats {
       cur = { t, end: t, renderMs: 0, programs: gl.info.programs?.length ?? 0, textures: gl.info.memory.textures, geometries: gl.info.memory.geometries, builds: buildStats.count, buildMs: buildStats.ms, calls: 0, triangles: 0 };
       samples.push(cur);
       if (samples.length > 30000) samples.splice(0, 10000);
+      // El cuadro termina con la tarea que lo dibuja: renders de otras tareas (cálculos en
+      // segundo plano) no se le suman.
+      const mine = cur;
+      queueMicrotask(() => {
+        if (cur === mine) cur = null;
+      });
     },
     take: () => samples.splice(0),
     recent: (ms) => {

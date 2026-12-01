@@ -72,6 +72,12 @@ export function Tractor() {
         m.dispose();
         return;
       }
+      // El cambio (con su cuadro de fundido) en la tarea siguiente, separado del armado.
+      await new Promise((r) => window.setTimeout(r, 0));
+      if (cancelled) {
+        m.dispose();
+        return;
+      }
       if (useStore.getState().ui.tractor) viewer()?.crossfade(260);
       setModel(m);
     };
@@ -131,5 +137,5 @@ export function Tractor() {
     invalidate();
   }, [show, model, invalidate]);
 
-  return model ? <primitive object={model.root} visible={show} /> : null;
+  return model ? <primitive object={model.root} visible={show} userData-vehiculo /> : null;
 }

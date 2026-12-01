@@ -30,13 +30,66 @@ export function stubGeometry(): THREE.BufferGeometry {
   return stub();
 }
 
+/**
+ * Geometría de relleno del esqueleto: nunca se dibuja (el worker manda la real), así que todas las
+ * piezas comparten una sola instancia y sus transformaciones no hacen nada. Antes se creaban
+ * cientos de geometrías (y sus arreglos) en cada cambio de opción solo para tirarlas.
+ */
+class StubGeometry extends THREE.BufferGeometry {
+  constructor() {
+    super();
+    super.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
+    super.setAttribute('normal', new THREE.BufferAttribute(new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0]), 3));
+    super.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(6), 2));
+    this.userData.stub = true;
+  }
+  override applyMatrix4(): this {
+    return this;
+  }
+  override applyQuaternion(): this {
+    return this;
+  }
+  override translate(): this {
+    return this;
+  }
+  override rotateX(): this {
+    return this;
+  }
+  override rotateY(): this {
+    return this;
+  }
+  override rotateZ(): this {
+    return this;
+  }
+  override scale(): this {
+    return this;
+  }
+  override lookAt(): this {
+    return this;
+  }
+  override center(): this {
+    return this;
+  }
+  override setAttribute(): this {
+    return this;
+  }
+  override deleteAttribute(): this {
+    return this;
+  }
+  override setIndex(): this {
+    return this;
+  }
+  override clone(): this {
+    return this;
+  }
+  override dispose(): void {
+    // compartida: no se libera
+  }
+}
+
+let shared: StubGeometry | null = null;
 function stub(): THREE.BufferGeometry {
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
-  g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0]), 3));
-  g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(6), 2));
-  g.userData.stub = true;
-  return g;
+  return (shared ??= new StubGeometry());
 }
 
 /** Ejecuta `fn` con geometría real aunque se esté armando el esqueleto (piezas que se animan en CPU). */

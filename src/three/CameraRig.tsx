@@ -39,7 +39,9 @@ export function CameraRig() {
   const { camera, invalidate, size, gl } = useThree();
   const transition = useRef<Transition | null>(null);
   const home = useRef<{ pose: Pose; until: number } | null>(null);
-  const idle = useRef(0);
+  /** Momento (reloj de pared) de la última interacción o cambio: el modo inactivo se mide desde ahí. */
+  const idleSince = useRef(performance.now());
+  const idleTimer = useRef(0);
   const rotating = useRef(false);
   const dragging = useRef(false);
   const clock = useRef(0);
@@ -219,7 +221,13 @@ export function CameraRig() {
   useEffect(() => {
     const el = gl.domElement;
     const wake = () => {
-      idle.current = 0;
+      idleSince.current = performance.now();
+      // Un solo despertar del render cuando toca empezar el modo inactivo (antes se dibujaba un
+      // cuadro entero cada 2 s solo para contar el tiempo, aunque nada cambiara).
+      window.clearTimeout(idleTimer.current);
+      idleTimer.current = window.setTimeout(() => {
+        if (!document.hidden) invalidate();
+      }, IDLE_AFTER * 1000 + 60);
       if (rotating.current) {
         rotating.current = false;
         if (controls.current) controls.current.autoRotate = false;
@@ -235,17 +243,20 @@ export function CameraRig() {
     window.addEventListener('keydown', wake);
     window.addEventListener('pointerdown', wake);
     const unsub = useStore.subscribe(wake);
-    // Sin interacción no se dibujan cuadros: un temporizador despierta el render para detectar la inactividad.
-    const timer = window.setInterval(() => {
-      if (!document.hidden) invalidate();
-    }, 2000);
+    // Sin interacción no se dibujan cuadros: el temporizador de wake() despierta el render una vez.
+    wake();
+    const onVisible = () => {
+      if (!document.hidden) wake();
+    };
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
       el.removeEventListener('pointerdown', grab);
       el.removeEventListener('wheel', grab);
       window.removeEventListener('keydown', wake);
       window.removeEventListener('pointerdown', wake);
       unsub();
-      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.clearTimeout(idleTimer.current);
     };
   }, [gl, invalidate]);
 
@@ -327,9 +338,9 @@ export function CameraRig() {
 
     // Modo inactivo: rotación lenta y cinematográfica.
     const st = useStore.getState();
-    idle.current += wall;
+    const idleFor = (now - idleSince.current) / 1000;
     const canIdle = !st.ui.reducedMotion && st.ready && !st.ui.modal && !st.activeHotspot && !home.current && !(window as unknown as { __benchRec?: boolean }).__benchRec;
-    if (canIdle && idle.current > IDLE_AFTER) {
+    if (canIdle && idleFor > IDLE_AFTER) {
       if (!rotating.current) {
         rotating.current = true;
         c.autoRotate = true;

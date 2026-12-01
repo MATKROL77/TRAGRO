@@ -1,5 +1,5 @@
 /** Corre todas las pruebas de punta a punta. Uso: node tests/e2e/run.cjs [flujo] [capturas] [rendimiento] [espera] [ruta] [tiposNuevos] [antesdespues] */
-const suites = { flujo: './flujo.cjs', capturas: './capturas.cjs', rendimiento: './rendimiento.cjs', espera: './espera.cjs', ruta: './ruta.cjs', antesdespues: './antesdespues.cjs', tiposNuevos: './tiposNuevos.cjs', color: './color.cjs', escenas: './escenas.cjs' };
+const suites = { flujo: './flujo.cjs', capturas: './capturas.cjs', rendimiento: './rendimiento.cjs', espera: './espera.cjs', ruta: './ruta.cjs', antesdespues: './antesdespues.cjs', tiposNuevos: './tiposNuevos.cjs', color: './color.cjs', escenas: './escenas.cjs', verificacion: './verificacion.cjs', pathtracer: './pathtracer.cjs', realismo: './realismo.cjs' };
 (async () => {
   const wanted = process.argv.slice(2).filter((a) => suites[a]);
   const list = wanted.length ? wanted : Object.keys(suites);

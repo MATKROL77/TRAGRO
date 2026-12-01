@@ -94,9 +94,14 @@ export function StepsPanel() {
 
   const nav = useRef<HTMLElement>(null);
   useEffect(() => {
-    body.current?.scrollTo({ top: 0 });
-    // En el celular los pasos van en una fila deslizable: el activo queda a la vista.
-    nav.current?.querySelector<HTMLElement>('.step-tab.is-on')?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
+    // En el cuadro siguiente: desplazar fuerza un layout sincrónico; hecho acá sumaba ~20 ms (CPU 4×)
+    // a la misma tarea que el render de React del paso nuevo.
+    const id = requestAnimationFrame(() => {
+      body.current?.scrollTo({ top: 0 });
+      // En el celular los pasos van en una fila deslizable: el activo queda a la vista.
+      nav.current?.querySelector<HTMLElement>('.step-tab.is-on')?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
+    });
+    return () => cancelAnimationFrame(id);
   }, [paso]);
 
   const groups = groupsForType(cfg.tipo).filter((g) => g.paso === paso && isGroupVisible(g, cfg));

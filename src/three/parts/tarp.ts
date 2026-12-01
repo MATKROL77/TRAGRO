@@ -150,35 +150,117 @@ export class RollTarp {
     return out.set((this.o.x0 + this.o.x1) / 2, p.y + r * 0.9, p.x);
   }
 
+  /** Por fila (a lo ancho): altura y lateral del recorrido y peso de la comba (se reusan). */
+  private rowY = new Float32Array(0);
+  private rowZ = new Float32Array(0);
+  private rowW = new Float32Array(0);
+  /** Por columna (a lo largo): x y comba entre arcos (no cambian). */
+  private colX = new Float32Array(0);
+  private colSag = new Float32Array(0);
+
   update(t: number): void {
     if (Math.abs(t - this.last) < 1e-4) return;
+    const first = this.last < 0;
     this.last = t;
     const { x0, x1, bowSpacing } = this.o;
-    const pos = this.tarp.geometry.getAttribute('position') as THREE.BufferAttribute;
+    const nu = this.nu;
+    const nx = this.nx;
+    const geo = this.tarp.geometry;
+    const pos = geo.getAttribute('position') as THREE.BufferAttribute;
+    const P = pos.array as Float32Array;
+    if (this.colX.length !== nx + 1) {
+      this.colX = new Float32Array(nx + 1);
+      this.colSag = new Float32Array(nx + 1);
+      for (let i = 0; i <= nx; i++) {
+        const x = x0 + ((x1 - x0) * i) / nx;
+        const frac = (((x - x0) / bowSpacing) % 1 + 1) % 1;
+        this.colX[i] = x;
+        // Comba entre arcos: la tela apoya en cada arco (cresta marcada) y cuelga entre ellos.
+        this.colSag[i] = Math.pow(Math.sin(Math.PI * frac), 1.4);
+      }
+      this.rowY = new Float32Array(nu + 1);
+      this.rowZ = new Float32Array(nu + 1);
+      this.rowW = new Float32Array(nu + 1);
+    }
+    // El recorrido de la lona solo depende de la fila: se calcula una vez por fila.
     const sEnd = 1.02 - t * 0.9;
     const p = new THREE.Vector2();
-    for (let i = 0; i <= this.nx; i++) {
-      const x = x0 + ((x1 - x0) * i) / this.nx;
-      const frac = (((x - x0) / bowSpacing) % 1 + 1) % 1;
-      // Comba entre arcos: la tela apoya en cada arco (cresta marcada) y cuelga entre ellos.
-      const sagX = Math.pow(Math.sin(Math.PI * frac), 1.4);
-      for (let j = 0; j <= this.nu; j++) {
-        const s = -SKIRT + ((sEnd + SKIRT) * j) / this.nu;
-        this.point(s, p);
-        const w = s > 0 && s < 1 ? Math.sin(Math.PI * s) : 0;
-        const k = i * (this.nu + 1) + j;
+    for (let j = 0; j <= nu; j++) {
+      const s = -SKIRT + ((sEnd + SKIRT) * j) / nu;
+      this.point(s, p);
+      this.rowY[j] = p.y + 0.012;
+      this.rowZ[j] = p.x;
+      this.rowW[j] = s > 0 && s < 1 ? Math.sin(Math.PI * s) : 0;
+    }
+    const noise = this.noise;
+    for (let i = 0; i <= nx; i++) {
+      const x = this.colX[i];
+      const sagX = this.colSag[i];
+      for (let j = 0; j <= nu; j++) {
+        const k = i * (nu + 1) + j;
+        const w = this.rowW[j];
         // Más comba en el centro del techo; ondulación de la tela entre arcos (nada sobre el arco).
-        const y = p.y + 0.012 - SAG * sagX * w * w + WRINKLE * this.noise[k] * sagX * (0.4 + 0.6 * w);
-        pos.setXYZ(k, x, y, p.x);
+        P[k * 3] = x;
+        P[k * 3 + 1] = this.rowY[j] - SAG * sagX * w * w + WRINKLE * noise[k] * sagX * (0.4 + 0.6 * w);
+        P[k * 3 + 2] = this.rowZ[j];
       }
     }
     pos.needsUpdate = true;
-    this.tarp.geometry.computeVertexNormals();
-    this.tarp.geometry.computeBoundingSphere();
+    this.gridNormals(P);
+    // Sin recorte por cámara (frustumCulled = false): la esfera solo hace falta una vez.
+    if (first) geo.computeBoundingSphere();
     const r = 0.04 + 0.04 * t;
     const rp = this.rollPosition(t, new THREE.Vector3());
     this.roll.position.copy(rp);
     this.roll.scale.set(1, r, r);
+  }
+
+  /**
+   * Normales de la grilla por diferencias centrales (mismo sentido que los triángulos): mucho más
+   * barato que computeVertexNormals, que recorre triángulo por triángulo con vectores.
+   */
+  private gridNormals(P: Float32Array): void {
+    const geo = this.tarp.geometry;
+    let nor = geo.getAttribute('normal') as THREE.BufferAttribute | undefined;
+    if (!nor) {
+      nor = new THREE.BufferAttribute(new Float32Array(P.length), 3);
+      geo.setAttribute('normal', nor);
+    }
+    const N = nor.array as Float32Array;
+    const nu = this.nu;
+    const nx = this.nx;
+    const row = nu + 1;
+    for (let i = 0; i <= nx; i++) {
+      const ia = i > 0 ? i - 1 : i;
+      const ib = i < nx ? i + 1 : i;
+      for (let j = 0; j <= nu; j++) {
+        const ja = j > 0 ? j - 1 : j;
+        const jb = j < nu ? j + 1 : j;
+        // du: a lo largo (columnas), dv: a lo ancho (filas). Normal = dv × du.
+        const a = (ia * row + j) * 3;
+        const b = (ib * row + j) * 3;
+        const c = (i * row + ja) * 3;
+        const d = (i * row + jb) * 3;
+        const ux = P[b] - P[a];
+        const uy = P[b + 1] - P[a + 1];
+        const uz = P[b + 2] - P[a + 2];
+        const vx = P[d] - P[c];
+        const vy = P[d + 1] - P[c + 1];
+        const vz = P[d + 2] - P[c + 2];
+        let nxv = vy * uz - vz * uy;
+        let nyv = vz * ux - vx * uz;
+        let nzv = vx * uy - vy * ux;
+        const len = Math.hypot(nxv, nyv, nzv) || 1;
+        nxv /= len;
+        nyv /= len;
+        nzv /= len;
+        const k = (i * row + j) * 3;
+        N[k] = nxv;
+        N[k + 1] = nyv;
+        N[k + 2] = nzv;
+      }
+    }
+    nor.needsUpdate = true;
   }
 
   dispose(): void {

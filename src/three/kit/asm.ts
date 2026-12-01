@@ -3,7 +3,7 @@
  * material y por nodo móvil). Menos draw calls = más fps en GPU integradas.
  */
 import * as THREE from 'three';
-import { geoMode } from './geo';
+import { geoMode, stubGeometry } from './geo';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { MatKey, MaterialSet } from '../materials';
 
@@ -202,6 +202,18 @@ export class Assembly {
     for (const b of this.buckets.values()) {
       if (b.geos.length === 0) continue;
       const def = this.nodes.get(b.node)!;
+      if (geoMode.stub) {
+        // Esqueleto: la geometría llega armada del worker (applyBuffers); fusionar los triángulos
+        // de relleno era trabajo tirado en el hilo principal en cada cambio de opción.
+        const mesh = new THREE.Mesh(stubGeometry(), mats[b.mat]);
+        mesh.name = `${b.node}:${b.mat}`;
+        mesh.castShadow = !NO_SHADOW.includes(b.mat);
+        mesh.receiveShadow = true;
+        groups[b.node].add(mesh);
+        bucketMeshes.set(`${b.node}|${b.mat}`, mesh);
+        meshes++;
+        continue;
+      }
       const parts = b.geos.map(normalize);
       const merged = mergeGeometries(parts, false);
       parts.forEach((p) => p.dispose());
