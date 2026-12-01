@@ -10,7 +10,7 @@ import { useLayoutEffect } from 'react';
 import * as THREE from 'three';
 import { useThree } from '@react-three/fiber';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { fbm, grayTexture, makeCanvas, rng, speedSign } from './kit/tex';
+import { fbmAsync, grayTexture, makeCanvas, rng, speedSign } from './kit/tex';
 import { ENV_INTENSITY, FENCE_OFFSET, HALF_ROAD, HAZE_DIST, HAZE_GLSL, SHOULDER, WORLD_RADIUS, createSunLights, hazeColor, makeSkyMaterial, outdoorAssets, preloadOutdoor, withHaze, type Assets, type HazeUniforms } from './outdoor';
 import { RoadPath } from '@/render-kit/vehicle/road';
 import { roadFollow, roadInstances, type RoadItem } from '@/render-kit/vehicle/roadInstancing';
@@ -465,8 +465,7 @@ let preparing: Promise<Built> | null = null;
  */
 async function buildRoute(a: Assets, vegetation: number, pause: () => Promise<void>): Promise<Built> {
   const haze: HazeUniforms = { uHaze: { value: hazeColor() }, uHazeDist: { value: HAZE_DIST } };
-  const macro = grayTexture(fbm(256, 99, 4, 5, 0.5), 256, 256);
-  await pause();
+  const macro = grayTexture(await fbmAsync(256, 99, 4, 5, 0.5, pause), 256, 256);
   const group = new THREE.Group();
   group.name = 'ruta';
 

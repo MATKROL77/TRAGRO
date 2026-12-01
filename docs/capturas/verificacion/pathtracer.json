@@ -1,182 +1,179 @@
 {
   "log": [
     [
-      10777,
+      10419,
       "preparando 0 %"
     ],
     [
-      12627,
-      "preparando 24 %"
+      12305,
+      "preparando 20 %"
     ],
     [
-      15158,
+      14837,
       "preparando 45 %"
     ],
     [
-      22108,
+      21414,
       "preparando 75 %"
     ],
     [
-      23065,
+      23453,
       "preparando 78 %"
     ],
     [
-      25176,
+      24527,
       "preparando 80 %"
     ],
     [
-      25191,
+      24544,
       "preparando 83 %"
     ],
     [
-      25203,
+      24561,
       "preparando 85 %"
     ],
     [
-      25287,
+      24644,
       "preparando 88 %"
     ],
     [
-      25426,
+      24661,
       "preparando 90 %"
     ],
     [
-      30286,
-      "listo · worker 1505 ms · tramo máx 169.6 ms (textura de material 0 149 ms, textura de material 1 170 ms, textura de material 3 12 ms, textura de material 4 17 ms, textura de material 5 17 ms, textura de material 6 17 ms, textura de material 7 16 ms, textura de material 8 17 ms, textura de material 9 17 ms, textura de material 10 19 ms, textura de material 11 14 ms, textura de material 12 17 ms, tabla de muestreo 32 ms)"
+      29677,
+      "listo · worker 1695 ms · tramo máx 120.7 ms (textura de material 0 25 ms, textura de material 1 36 ms, textura de material 2 11 ms, textura de material 3 121 ms, textura de material 4 98 ms, textura de material 5 8 ms, textura de material 6 17 ms, textura de material 7 17 ms, textura de material 8 16 ms, textura de material 9 17 ms, textura de material 10 17 ms, textura de material 11 16 ms, textura de material 12 17 ms, tabla de muestreo 26 ms)"
     ]
   ],
   "lt": [
     [
-      10778,
-      872
+      10420,
+      892
     ],
     [
-      11653,
-      846
+      11314,
+      820
     ],
     [
-      12507,
-      116
+      12142,
+      158
     ],
     [
-      12624,
-      935
+      12301,
+      991
     ],
     [
-      13560,
-      257
+      13292,
+      295
     ],
     [
-      13818,
-      1172
+      13588,
+      1122
     ],
     [
-      14995,
-      81
+      14713,
+      96
     ],
     [
-      15139,
-      1220
+      14815,
+      1242
     ],
     [
-      16372,
-      1025
+      16138,
+      904
     ],
     [
-      17409,
-      912
+      17055,
+      1049
     ],
     [
-      18603,
-      3487
+      18377,
+      3020
     ],
     [
-      22108,
-      893
+      21414,
+      953
     ],
     [
-      23074,
-      1144
+      22398,
+      1052
     ],
     [
-      24222,
-      940
+      23463,
+      1049
     ],
     [
-      25288,
-      137
+      24717,
+      117
     ],
     [
-      25437,
-      167
+      24837,
+      97
     ],
     [
-      26477,
-      58
+      25844,
+      204
     ],
     [
-      26553,
-      211
+      26074,
+      539
     ],
     [
-      26782,
-      482
+      26624,
+      2124
     ],
     [
-      27287,
-      1917
+      28750,
+      803
     ],
     [
-      29205,
-      948
+      29677,
+      5004
     ],
     [
-      30286,
-      5208
+      34682,
+      4813
     ],
     [
-      35496,
-      4728
+      39501,
+      9709
     ],
     [
-      40230,
-      9787
-    ],
-    [
-      50040,
-      5299
+      49233,
+      5205
     ]
   ],
   "build": {
-    "ms": 1504.800000000745,
+    "ms": 1694.5,
     "triangles": 152294,
-    "maxStepMs": 169.59999999962747,
+    "maxStepMs": 120.69999999925494,
     "steps": [
-      "textura de material 0 149 ms",
-      "textura de material 1 170 ms",
-      "textura de material 3 12 ms",
-      "textura de material 4 17 ms",
-      "textura de material 5 17 ms",
+      "textura de material 0 25 ms",
+      "textura de material 1 36 ms",
+      "textura de material 2 11 ms",
+      "textura de material 3 121 ms",
+      "textura de material 4 98 ms",
+      "textura de material 5 8 ms",
       "textura de material 6 17 ms",
-      "textura de material 7 16 ms",
-      "textura de material 8 17 ms",
+      "textura de material 7 17 ms",
+      "textura de material 8 16 ms",
       "textura de material 9 17 ms",
-      "textura de material 10 19 ms",
-      "textura de material 11 14 ms",
+      "textura de material 10 17 ms",
+      "textura de material 11 16 ms",
       "textura de material 12 17 ms",
-      "tabla de muestreo 32 ms"
+      "tabla de muestreo 26 ms"
     ]
   },
   "compiled": {},
-  "panel": "fps 0 · CPU 0.0 ms · GPU 0.0 ms\ncuadro máx (5 s): 9783.0 ms  ⚠\nrender CPU máx:   0.0 ms\ncuadros 3D (5 s): 0\nprogramas: 126  draw calls: -  triángulos: -\nGPU (estim.): tex 14.6 MB · geo 12.8 MB\nDPR 1.00\nrefinando 0/400 muestras (path tracing) · último corte: llegó la oclusión ambiental\npath tracing: listo · worker 1505 ms · tramo máx 169.6 ms (textura de material 0 149 ms, textura de material 1 170 ms, textura de material 3 12 ms, textura de material 4 17 ms, textura de material 5 17 ms, textura de material 6 17 ms, textura de material 7 16 ms, textura de material 8 17 ms, textura de material 9 17 ms, textura de material 10 19 ms, textura de material 11 14 ms, textura de material 12 17 ms, tabla de muestreo 32 ms)",
+  "panel": "fps 0 · CPU 0.0 ms · GPU 0.0 ms\ncuadro máx (5 s): 9716.3 ms  ⚠\nrender CPU máx:   0.0 ms\ncuadros 3D (5 s): 0\nprogramas: 126  draw calls: -  triángulos: -\nGPU (estim.): tex 10.6 MB · geo 12.1 MB\nDPR 1.00\nrefinando 0/400 muestras (path tracing) · último corte: llegó la oclusión ambiental\npath tracing: listo · worker 1695 ms · tramo máx 120.7 ms (textura de material 0 25 ms, textura de material 1 36 ms, textura de material 2 11 ms, textura de material 3 121 ms, textura de material 4 98 ms, textura de material 5 8 ms, textura de material 6 17 ms, textura de material 7 17 ms, textura de material 8 16 ms, textura de material 9 17 ms, textura de material 10 17 ms, textura de material 11 16 ms, textura de material 12 17 ms, tabla de muestreo 26 ms)",
   "ventana": [
-    16372,
-    40229
+    17045,
+    39501
   ],
-  "tramoJsMaxMs": 58.1,
+  "tramoJsMaxMs": 35,
   "tramoJsTop": [
-    "Wi index-DkPxWMWU.js:283 28.9 ms",
-    "ws three-Btlq2W6W.js 7.6 ms",
-    "ge Exterior-DxNbGnSV.js 4.7 ms"
+    "(garbage collector)  11.2 ms",
+    "random pathTraceRefiner-ISOoq_cj.js:568 7.6 ms",
+    "La pathTraceRefiner-ISOoq_cj.js:568 6.9 ms"
   ]
 }

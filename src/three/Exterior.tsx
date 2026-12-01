@@ -19,7 +19,7 @@ import { useStore } from '@/state/store';
 import { tierSettings } from '@/render-kit/quality/tiers';
 import { compileObject, renderOffscreen, uploadTextures } from '@/render-kit/precompile/compile';
 import { whenIdle } from '@/render-kit/scheduling/idle';
-import { corrugatedNormal, fbm, grayTexture } from './kit/tex';
+import { corrugatedNormal, fbmAsync, grayTexture } from './kit/tex';
 import { ENV_INTENSITY, HAZE_DIST, HAZE_GLSL, WORLD_RADIUS, createSunLights, hazeColor, makeSkyMaterial, outdoorAssets, preloadOutdoor, withHaze, type Assets, type HazeUniforms } from './outdoor';
 import { markSceneReady } from './sceneReady';
 import { currentModel } from './TrailerObject';
@@ -261,9 +261,10 @@ interface Built {
 let built: Built | null = null;
 let preparing: Promise<Built> | null = null;
 
-function buildYard(a: Assets): Built {
+/** Arma el predio en dos tramos (el ruido del piso por un lado, el resto por otro), cediendo el hilo principal. */
+async function buildYard(a: Assets, pause: () => Promise<void>): Promise<Built> {
   const haze: HazeUniforms = { uHaze: { value: hazeColor() }, uHazeDist: { value: HAZE_DIST } };
-  const macro = grayTexture(fbm(256, 123, 4, 5, 0.5), 256, 256);
+  const macro = grayTexture(await fbmAsync(256, 123, 4, 5, 0.5, pause), 256, 256);
   const group = new THREE.Group();
   group.name = 'exterior';
   const sky = new THREE.Mesh(new THREE.SphereGeometry(800, 48, 24), makeSkyMaterial(a, haze));
@@ -276,6 +277,7 @@ function buildYard(a: Assets): Built {
   ground.receiveShadow = true;
   ground.frustumCulled = false;
   const grate = buildGrate();
+  await pause();
   group.add(sky, ground, grate.mesh, ...buildBuildings(haze));
   const sun = createSunLights(group, [2, 0, 0], [18, 13]);
   group.visible = false;
@@ -288,7 +290,7 @@ export function prepareExterior(gl: THREE.WebGLRenderer, camera: THREE.Camera): 
     preparing = (async () => {
       await preloadOutdoor(gl);
       await whenIdle(1500);
-      const b = buildYard(outdoorAssets()!);
+      const b = await buildYard(outdoorAssets()!, () => whenIdle(500));
       await whenIdle(1500);
       uploadTextures(gl, b.group, [b.env]);
       await whenIdle(1500);

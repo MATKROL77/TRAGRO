@@ -27,36 +27,56 @@ export function rng(seed: number): () => number {
   };
 }
 
+/** Suma una octava del ruido de valor a `out` (mismo cálculo para la versión directa y la de a tramos). */
+function fbmOctave(out: Float32Array, size: number, seed: number, baseCells: number, o: number, amp: number): void {
+  const cells = baseCells * 2 ** o;
+  const rand = rng(seed + o * 101);
+  const grid = new Float32Array(cells * cells);
+  for (let i = 0; i < grid.length; i++) grid[i] = rand();
+  const smooth = (t: number) => t * t * (3 - 2 * t);
+  for (let y = 0; y < size; y++) {
+    const fy = (y / size) * cells;
+    const y0 = Math.floor(fy);
+    const ty = smooth(fy - y0);
+    const y1 = (y0 + 1) % cells;
+    for (let x = 0; x < size; x++) {
+      const fx = (x / size) * cells;
+      const x0 = Math.floor(fx);
+      const tx = smooth(fx - x0);
+      const x1 = (x0 + 1) % cells;
+      const a = grid[y0 * cells + x0];
+      const b = grid[y0 * cells + x1];
+      const c = grid[y1 * cells + x0];
+      const d = grid[y1 * cells + x1];
+      out[y * size + x] += amp * (a + (b - a) * tx + (c - a + (a - b - c + d) * tx) * ty);
+    }
+  }
+}
+
 /** Ruido de valor fractal, tileable, en un Float32Array [0..1]. */
 export function fbm(size: number, seed: number, baseCells = 4, octaves = 5, gain = 0.5): Float32Array {
   const out = new Float32Array(size * size);
   let amp = 1;
   let total = 0;
   for (let o = 0; o < octaves; o++) {
-    const cells = baseCells * 2 ** o;
-    const rand = rng(seed + o * 101);
-    const grid = new Float32Array(cells * cells);
-    for (let i = 0; i < grid.length; i++) grid[i] = rand();
-    const smooth = (t: number) => t * t * (3 - 2 * t);
-    for (let y = 0; y < size; y++) {
-      const fy = (y / size) * cells;
-      const y0 = Math.floor(fy);
-      const ty = smooth(fy - y0);
-      const y1 = (y0 + 1) % cells;
-      for (let x = 0; x < size; x++) {
-        const fx = (x / size) * cells;
-        const x0 = Math.floor(fx);
-        const tx = smooth(fx - x0);
-        const x1 = (x0 + 1) % cells;
-        const a = grid[y0 * cells + x0];
-        const b = grid[y0 * cells + x1];
-        const c = grid[y1 * cells + x0];
-        const d = grid[y1 * cells + x1];
-        out[y * size + x] += amp * (a + (b - a) * tx + (c - a + (a - b - c + d) * tx) * ty);
-      }
-    }
+    fbmOctave(out, size, seed, baseCells, o, amp);
     total += amp;
     amp *= gain;
+  }
+  for (let i = 0; i < out.length; i++) out[i] /= total;
+  return out;
+}
+
+/** Igual que fbm, cediendo el hilo principal entre octavas (para armar escenas en segundo plano). */
+export async function fbmAsync(size: number, seed: number, baseCells: number, octaves: number, gain: number, pause: () => Promise<void>): Promise<Float32Array> {
+  const out = new Float32Array(size * size);
+  let amp = 1;
+  let total = 0;
+  for (let o = 0; o < octaves; o++) {
+    fbmOctave(out, size, seed, baseCells, o, amp);
+    total += amp;
+    amp *= gain;
+    await pause();
   }
   for (let i = 0; i < out.length; i++) out[i] /= total;
   return out;
