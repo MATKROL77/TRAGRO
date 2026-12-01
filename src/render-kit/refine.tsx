@@ -31,6 +31,8 @@ export const refineState = {
   pending: false,
   /** pedir que la acumulación empiece de cero sin contar como "movimiento" (p. ej. cambio de LOD) */
   restart: false,
+  /** diagnóstico: ms de quietud de la escena cuando entró la primera muestra del último refinado */
+  startedAfter: 0,
   /** diagnóstico: qué cortó el último refinado ('cam' o la firma de la escena) */
   why: '',
 };
@@ -200,6 +202,7 @@ export function ProgressiveRefine({ enabled, target, delay = 800, lightJitter = 
       gl.setRenderTarget(b.acc);
       gl.render(res.quadScene, res.quadCam);
       s.samples++;
+      if (s.samples === 1) refineState.startedAfter = Math.round(now - s.lastChange);
       refineState.samples = s.samples;
       refineState.active = true;
     }

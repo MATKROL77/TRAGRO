@@ -99,8 +99,8 @@ for (const slug of only) {
       }),
   );
   r.frameMs = fr;
-  // `stillSince` se mide desde el inicio del cuadro: es la espera que aplicó la lógica del refinado
-  r.stillAtRefineLogic = r.stillAtRefine;
+  // quietud de la escena cuando entró la primera muestra (la registra el refinado; medido desde el inicio del cuadro)
+  r.stillAtRefineLogic = await page.evaluate(() => window.__sp.refine.startedAfter);
   // contraste de la luz: luminancia de los píxeles que no son fondo (diferencia con una captura sin modelo no es
   // posible; se toma el recorte central y se descartan los tonos del fondo de estudio por su baja saturación y
   // posición: percentiles 5/50/95 de toda la máquina enmarcada)
