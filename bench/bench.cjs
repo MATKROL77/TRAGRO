@@ -255,7 +255,13 @@ async function step(page, results, label, fn, settleOpts) {
     await fn();
   } catch (e) {
     // Una acción que falla queda registrada y el recorrido sigue.
-    results.push({ accion: label, error: String(e).split('\n')[0].slice(0, 200) });
+    const msg = String(e).split('\n')[0].slice(0, 200);
+    if (/omitida: /.test(msg)) {
+      results.push({ accion: label, omitida: msg.replace(/^.*omitida: /, '') });
+      console.log(`  – ${label}: ${msg.replace(/^.*omitida: /, '')}`);
+      return null;
+    }
+    results.push({ accion: label, error: msg });
     console.log(`  ✗ ${label}: ${String(e).split('\n')[0].slice(0, 120)}`);
     await settle(page, { min: 200, max: 4000 });
     return null;
@@ -322,7 +328,10 @@ async function doChange(page, c) {
       if (await btns.count()) await btns.last().evaluate((el) => el.click());
     }
   } else {
-    await page.locator(c.selector).first().evaluate((el) => el.click());
+    const el = page.locator(c.selector).first();
+    // Un cambio anterior del mismo paso puede ocultar esta opción (p. ej. parantes al pasar a sider).
+    if (!(await el.count())) throw new Error('omitida: la opción dejó de estar a la vista tras el cambio anterior');
+    await el.evaluate((e) => e.click());
   }
 }
 
@@ -407,8 +416,10 @@ async function runProfile(browser, prof) {
   console.log(`  precarga en segundo plano terminada a los ${carga.precargaMs ?? '–'} ms · ${carga.transferidoConPrecargaKB} KB en total`);
   await settle(page, { min: 1500, max: 15000 });
 
-  await step(page, results, 'estudio: órbita de cámara 3 s', () => orbit(page));
+  const SOLO_RUTA = args.solo === 'ruta';
+  if (!SOLO_RUTA) await step(page, results, 'estudio: órbita de cámara 3 s', () => orbit(page));
   // Refinado: quieto 8 s (se activa y acumula muestras) y después se corta con una órbita.
+  if (!SOLO_RUTA) {
   await step(page, results, 'estudio: refinado (quieto 8 s)', async () => {
     await sleep(8000);
   }, { min: 0, max: 1, quiet: 0 });
@@ -454,8 +465,12 @@ async function runProfile(browser, prof) {
     if (!ok) results[results.length - 1].omitida = `la escena "${id}" todavía no existe`;
     else if (id !== 'estudio') await step(page, results, `${id}: órbita de cámara 3 s`, () => orbit(page));
   }
+  }
 
-  // Ruta: circular, frenar y abrir, cerrar y arrancar, seguir circulando.
+  // Ruta: circular, frenar y abrir, cerrar y arrancar, seguir circulando. Desde un paso común: en
+  // "Tu marca" el camión se estaciona a propósito (vista del lateral) y no circula.
+  await page.locator('[data-paso="accesorios"]').first().evaluate((el) => el.click()).catch(() => undefined);
+  await settle(page, { min: 400, max: 4000 });
   if (await setScene(page, 'ruta')) {
     await settle(page, { min: 800, max: 4000 });
     await step(page, results, 'ruta: 20 s circulando', () => sleep(20000), { min: 0, max: 1, quiet: 0 });
