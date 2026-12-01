@@ -49,7 +49,13 @@ test.describe('flujo completo', () => {
     await act(page, 'window.__sp.runtime.timeScale = 30');
     await page.getByRole('button', { name: /Fold for transport/ }).click();
     await page.waitForFunction(() => (window as any).__sp.runtime.model.state.poseT > 0.98, null, { timeout: 180_000 });
+    // cotas sólo en Ruta o con el botón "Transport dimensions" del menú "More" (plegada en Estudio no las muestra)
+    await expect(page.locator('.dim-label')).toHaveCount(0);
+    await page.getByRole('button', { name: 'More', exact: true }).click();
+    await page.getByTestId('dims-toggle').check();
     await expect(page.locator('.dim-label').first()).toBeVisible();
+    await page.getByTestId('dims-toggle').uncheck();
+    await page.keyboard.press('Escape');
     await page.getByRole('button', { name: /Working position/ }).click();
     await page.waitForFunction(() => (window as any).__sp.runtime.model.state.poseT < 0.02, null, { timeout: 180_000 });
 

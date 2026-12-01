@@ -83,7 +83,24 @@ for (const slug of only) {
       }),
   );
   Object.assign(r, t);
-  await page.waitForFunction(() => window.__sp.refine.samples >= window.__sp.refine.target, null, { timeout: 120000, polling: 500 }).catch(() => {});
+  // costo de un cuadro en este renderizador: el refinado suma una muestra por cuadro
+  const fr = await page.evaluate(
+    () =>
+      new Promise((done) => {
+        const rf = window.__sp.refine;
+        const s0 = rf.samples;
+        const t0 = performance.now();
+        const id = setInterval(() => {
+          if (rf.samples >= rf.target || performance.now() - t0 > 120000) {
+            clearInterval(id);
+            done(Math.round((performance.now() - t0) / Math.max(1, rf.samples - s0)));
+          }
+        }, 100);
+      }),
+  );
+  r.frameMs = fr;
+  // `stillSince` se mide desde el inicio del cuadro: es la espera que aplicó la lógica del refinado
+  r.stillAtRefineLogic = r.stillAtRefine;
   // contraste de la luz: luminancia de los píxeles que no son fondo (diferencia con una captura sin modelo no es
   // posible; se toma el recorte central y se descartan los tonos del fondo de estudio por su baja saturación y
   // posición: percentiles 5/50/95 de toda la máquina enmarcada)
@@ -127,7 +144,7 @@ for (const slug of only) {
   await page.mouse.move(cx + 60, cy, { steps: 4 });
   r.refineCutOnDrag = await page.evaluate(() => !window.__sp.refine.active || window.__sp.refine.samples <= 1);
   await page.mouse.up();
-  r.pass = r.visible && r.stillAtRefine !== null && r.stillAtRefine <= 1300 && r.pointerQuietAtLabelsOff !== null && r.pointerQuietAtLabelsOff >= 1000 && r.hotspotHidden !== false && r.labelsBack && r.refineCutOnDrag;
+  r.pass = r.visible && r.stillAtRefineLogic !== null && r.stillAtRefineLogic <= 1300 && r.pointerQuietAtLabelsOff !== null && r.pointerQuietAtLabelsOff >= 1000 && r.hotspotHidden !== false && r.labelsBack && r.refineCutOnDrag;
   ok &&= r.pass;
   res[slug] = r;
   console.log(JSON.stringify(r));

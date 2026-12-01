@@ -1,0 +1,117 @@
+{
+ "sembradora": {
+  "slug": "sembradora",
+  "visible": true,
+  "refineAt": 2751,
+  "stillAtRefine": 1655,
+  "labelsOffAt": 3959,
+  "pointerQuietAtLabelsOff": 5642,
+  "hotspotsBefore": 4,
+  "hotspotHidden": true,
+  "frameMs": 575,
+  "stillAtRefineLogic": 1655,
+  "luminance": {
+   "p5": 65,
+   "p50": 200,
+   "p95": 244,
+   "fondo": 194,
+   "rango": 179
+  },
+  "labelsBackAt": 140,
+  "labelsBack": true,
+  "refineCutOnDrag": true,
+  "pass": false
+ },
+ "cabezal": {
+  "slug": "cabezal",
+  "visible": true,
+  "refineAt": 1844,
+  "stillAtRefine": 1385,
+  "labelsOffAt": 1844,
+  "pointerQuietAtLabelsOff": 4709,
+  "hotspotsBefore": 3,
+  "hotspotHidden": true,
+  "frameMs": 468,
+  "stillAtRefineLogic": 1385,
+  "luminance": {
+   "p5": 91,
+   "p50": 203,
+   "p95": 244,
+   "fondo": 194,
+   "rango": 153
+  },
+  "labelsBackAt": 140,
+  "labelsBack": true,
+  "refineCutOnDrag": true,
+  "pass": false
+ },
+ "pulverizadora": {
+  "slug": "pulverizadora",
+  "visible": true,
+  "refineAt": 3311,
+  "stillAtRefine": 1747,
+  "labelsOffAt": 4018,
+  "pointerQuietAtLabelsOff": 5065,
+  "hotspotsBefore": 3,
+  "hotspotHidden": true,
+  "frameMs": 364,
+  "stillAtRefineLogic": 1747,
+  "luminance": {
+   "p5": 189,
+   "p50": 201,
+   "p95": 244,
+   "fondo": 192,
+   "rango": 55
+  },
+  "labelsBackAt": 180,
+  "labelsBack": true,
+  "refineCutOnDrag": true,
+  "pass": false
+ },
+ "tolva": {
+  "slug": "tolva",
+  "visible": true,
+  "refineAt": 3132,
+  "stillAtRefine": 2339,
+  "labelsOffAt": 3522,
+  "pointerQuietAtLabelsOff": 4694,
+  "hotspotsBefore": 3,
+  "hotspotHidden": true,
+  "frameMs": 393,
+  "stillAtRefineLogic": 2339,
+  "luminance": {
+   "p5": 90,
+   "p50": 202,
+   "p95": 244,
+   "fondo": 191,
+   "rango": 154
+  },
+  "labelsBackAt": 260,
+  "labelsBack": true,
+  "refineCutOnDrag": true,
+  "pass": false
+ },
+ "mixer": {
+  "slug": "mixer",
+  "visible": true,
+  "refineAt": 2776,
+  "stillAtRefine": 1950,
+  "labelsOffAt": 3630,
+  "pointerQuietAtLabelsOff": 4843,
+  "hotspotsBefore": 3,
+  "hotspotHidden": true,
+  "frameMs": 419,
+  "stillAtRefineLogic": 1950,
+  "luminance": {
+   "p5": 70,
+   "p50": 202,
+   "p95": 244,
+   "fondo": 194,
+   "rango": 174
+  },
+  "labelsBackAt": 161,
+  "labelsBack": true,
+  "refineCutOnDrag": true,
+  "pass": false
+ }
+}

@@ -129,9 +129,11 @@ export function ProgressiveRefine({ enabled, target, delay = 800, lightJitter = 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled]);
 
-  useFrame(() => {
+  useFrame((state) => {
     const s = st.current;
-    const now = performance.now();
+    // hora de inicio del cuadro (no la de después del dibujo del compositor): con cuadros caros la espera quedaba
+    // corrida en lo que tarda dibujar uno
+    const now = state.clock.running && state.clock.oldTime > 0 ? state.clock.oldTime : performance.now();
     refineState.target = target;
     if (!enabled) {
       refineState.pending = false;
@@ -150,12 +152,16 @@ export function ProgressiveRefine({ enabled, target, delay = 800, lightJitter = 
       reset(now);
       refineState.pending = false;
       if (refineState.force) invalidate();
-      else window.setTimeout(() => invalidate(), delay + 20);
+      // contado desde el inicio de este cuadro (no desde que terminó de dibujarse)
+      else window.setTimeout(() => invalidate(), Math.max(0, delay + 20 - (performance.now() - now)));
       return;
     }
     refineState.stillSince = now - s.lastChange;
     if (!refineState.force && now - s.lastChange < delay) {
       refineState.pending = false;
+      // llegó un cuadro antes de tiempo (otro invalidate): pedir uno para cuando se cumpla la espera, así el
+      // refinado arranca a los `delay` ms de la última modificación y no un ciclo después
+      window.setTimeout(() => invalidate(), delay - (now - s.lastChange) + 20);
       return;
     }
     refineState.pending = true;
