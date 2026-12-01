@@ -333,6 +333,18 @@ function Bridge({ overlay }: { overlay: React.RefObject<HTMLCanvasElement> }) {
         }
         return r;
       },
+      // Punto de interés del semi (coordenadas del semi en reposo) proyectado a píxeles CSS de la página.
+      anchorPx: (name: string, offset: [number, number, number] = [0, 0, 0]) => {
+        const m = currentModel.value;
+        const p = m?.anchors[name];
+        if (!m || !p) return null;
+        m.root.updateWorldMatrix(true, false);
+        const cam = get().camera;
+        cam.updateMatrixWorld();
+        const v = new THREE.Vector3(p[0] + offset[0], p[1] + offset[1], p[2] + offset[2]).applyMatrix4(m.root.matrixWorld).project(cam);
+        const r = get().gl.domElement.getBoundingClientRect();
+        return { x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height, visible: Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && v.z < 1 };
+      },
       dpr: () => get().gl.getPixelRatio(),
       // Desglose de lo visible: triángulos (con instancias) y si da sombra (la pasada de sombra los vuelve a dibujar).
       breakdown: () => {

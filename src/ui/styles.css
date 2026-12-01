@@ -685,10 +685,16 @@ kbd { display: inline-grid; place-items: center; min-width: 1.6em; padding: 0.05
 /* Modo "Manejar" en la ruta: joystick (táctil) y ayuda de teclado. */
 .joystick { position: absolute; left: 18px; bottom: 86px; z-index: 12; display: flex; align-items: flex-end; gap: 10px; pointer-events: none; }
 .joystick-pad { position: relative; width: 112px; height: 112px; border-radius: 50%; background: color-mix(in srgb, var(--sup) 72%, transparent); border: 1.5px solid var(--borde); box-shadow: var(--sombra); touch-action: none; pointer-events: auto; }
-.joystick-pad i { position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; background: var(--acento); box-shadow: 0 4px 12px rgba(20, 33, 43, 0.3); transition: transform 0.06s; }
+.joystick-pad i { --travel: 34px; position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; background: var(--acento); box-shadow: 0 4px 12px rgba(20, 33, 43, 0.3); transition: transform 0.06s; transform: translate(calc(var(--kx, 0) * var(--travel)), calc(var(--ky, 0) * var(--travel))); }
 .joystick p { max-width: 220px; padding: 6px 10px; border-radius: 10px; background: color-mix(in srgb, var(--sup) 88%, transparent); font-size: 12px; color: var(--texto2); }
 @media (pointer: fine) { .joystick-pad { display: none; } }
-@media (max-width: 900px) { .joystick { left: 10px; bottom: 80px; } .joystick p { display: none; } }
+/* Celular: chico y semitransparente, abajo a la izquierda, justo encima de la barra del visor (no tapa el camión). */
+@media (max-width: 900px) {
+  .joystick { left: 8px; bottom: 80px; opacity: 0.78; }
+  .joystick-pad { width: 64px; height: 64px; box-shadow: none; }
+  .joystick-pad i { --travel: 18px; width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+  .joystick p { display: none; }
+}
 
 /* Captura refinada en curso. */
 .refine-progress { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 13; width: min(280px, calc(100% - 28px)); padding: 9px 12px; border-radius: 12px; background: var(--sup); box-shadow: var(--sombra); font-size: 12.5px; font-weight: 600; color: var(--texto2); }

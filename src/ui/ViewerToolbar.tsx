@@ -168,7 +168,12 @@ export function ViewerToolbar() {
         aria-disabled={busy || blocked}
         disabled={busy || blocked}
         title={actionLabel}
-        onClick={() => (ruta ? requestVehicle('accion') : toggleMainAction())}
+        onClick={() => {
+          // "Ver en acción" en la ruta: deja de manejar, vuelve el piloto automático y sigue frenar → abrir.
+          if (ruta && ui.manejar) setUi({ manejar: false });
+          if (ruta) requestVehicle('accion');
+          else toggleMainAction();
+        }}
         data-testid="tb-accion"
         data-estado={ruta ? vState : undefined}
       >

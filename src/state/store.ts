@@ -194,6 +194,9 @@ export const useStore = create<AppState>()(
     setUi: (patch) =>
       set((s) => {
         const ui = { ...s.ui, ...patch };
+        // "Manejar" solo vive en la ruta: se apaga al salir de ella, al entrar a "Tu marca" y al abrir
+        // el Resumen o la cotización (el camión vuelve al piloto automático).
+        if (ui.manejar && (ui.env !== 'ruta' || (patch.paso === 'personalizacion' && s.ui.paso !== 'personalizacion') || patch.modal === 'resumen' || patch.modal === 'cotizar')) ui.manejar = false;
         // En "Tu marca" se cierra todo (lona, compuertas, puertas) con la animación inversa: el lateral tiene que verse.
         if (patch.paso === 'personalizacion' && s.ui.paso !== 'personalizacion' && ((s.anim.accion ?? 0) > 0 || (s.anim.lona ?? 0) > 0)) {
           return { ui, anim: { ...s.anim, accion: 0, lona: 0 } };

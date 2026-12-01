@@ -48,7 +48,7 @@ export function DriveJoystick() {
         onPointerUp={release}
         onPointerCancel={release}
       >
-        <i style={{ transform: `translate(${knob.x * 34}px, ${knob.y * 34}px)` }} />
+        <i style={{ ['--kx' as string]: knob.x, ['--ky' as string]: knob.y }} />
       </div>
       <p>{t('visor.ruta.manejarAyuda')}</p>
     </div>

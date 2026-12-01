@@ -1,5 +1,6 @@
 import type { Config } from '@/core/types';
 import { useStore } from '@/state/store';
+import { requestVehicle } from '@/three/vehicleBus';
 
 /**
  * "Ver en acción" / "Volver a cerrar" fuera de la ruta. En el predio (Exterior) la tolva hace la
@@ -10,6 +11,12 @@ export function toggleMainAction(): void {
   const st = useStore.getState();
   if (st.ui.env === 'ruta' && !actionAllowedInRoute(st.config)) {
     notifyMastBlocked(false);
+    return;
+  }
+  // En la ruta la acción pasa por la máquina de estados (frenar → abrir), sin manejar.
+  if (st.ui.env === 'ruta') {
+    if (st.ui.manejar) st.setUi({ manejar: false });
+    requestVehicle('accion');
     return;
   }
   const on = (st.anim.accion ?? 0) <= 0.5;

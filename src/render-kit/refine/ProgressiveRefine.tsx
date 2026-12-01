@@ -48,6 +48,8 @@ export const refineState = {
   note: '',
   /** Por qué se cortó el último refinado (depuración). */
   lastCut: '',
+  /** Estado del path tracer: "preparando 40 %", "listo", "no disponible…" (depuración). */
+  pt: '',
 };
 
 /** La app avisa que algo cambió (configuración, colores, escena): se corta y se espera otra vez. */

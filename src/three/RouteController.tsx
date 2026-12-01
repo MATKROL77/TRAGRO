@@ -356,10 +356,14 @@ export default function RouteController() {
         const ca = Math.cos(p.psiTrailer);
         const sa = Math.sin(p.psiTrailer);
         _t.set(ccx, ty, ccz);
-        // A la izquierda del semi (z negativa en su marco), apenas por encima de la mitad.
-        _v.set(ccx + sa * d, ty + 0.35, ccz - ca * d);
+        // En "Tu marca" la cámara va del lado del sol (derecha del semi, z positiva en su marco): el
+        // lateral que se pinta se ve iluminado y del color de la muestra. Si no, a la izquierda.
+        const sunSide = st.ui.paso === 'personalizacion';
+        if (sunSide) _v.set(ccx - sa * d, ty + 0.35, ccz + ca * d);
+        else _v.set(ccx + sa * d, ty + 0.35, ccz - ca * d);
         // Lo que queda entre la cámara y el semi (alambrado, postes, cultivo) no se dibuja.
-        routeUniforms.uClear.value.set(Math.min(camera.position.z, _v.z) - 3, ccz - L.W / 2 - 0.9);
+        if (sunSide) routeUniforms.uClear.value.set(ccz + L.W / 2 + 0.9, Math.max(camera.position.z, _v.z) + 3);
+        else routeUniforms.uClear.value.set(Math.min(camera.position.z, _v.z) - 3, ccz - L.W / 2 - 0.9);
       } else {
         routeUniforms.uClear.value.set(1e9, 1e9);
         rot(preset.target, _t);

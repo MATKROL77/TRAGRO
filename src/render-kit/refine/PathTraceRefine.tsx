@@ -54,8 +54,9 @@ export async function pathTraceForCapture(gl: THREE.WebGLRenderer, camera: THREE
   if (sig !== r.signature) {
     const s = src();
     if (!s) return 0;
-    await r.build(s, camera, sig);
+    if (!(await r.build(s, camera, sig))) return 0;
   } else r.refreshMaterials();
+  await r.compiled();
   r.restart(camera);
   r.pt.tiles.set(1, 1);
   const t0 = performance.now();
@@ -89,7 +90,80 @@ export function PathTraceRefine({ enabled, isBusy, source, signature, materialSi
   const camera = useThree((s) => s.camera);
   const invalidate = useThree((s) => s.invalidate);
   const pass = ptBlend;
-  const st = useRef({ phase: 'idle' as Phase, lastChange: performance.now(), token: 0, refiner: null as PathTraceRefiner | null, startMatrix: new THREE.Matrix4(), startProj: new THREE.Matrix4(), fade: 0, matSig: '' });
+  const st = useRef({ phase: 'idle' as Phase, lastChange: performance.now(), token: 0, refiner: null as PathTraceRefiner | null, startMatrix: new THREE.Matrix4(), startProj: new THREE.Matrix4(), fade: 0, matSig: '', prep: null as Promise<boolean> | null, prepSig: '' });
+
+  /**
+   * Deja el path tracer listo para la configuración actual sin trabar el hilo principal: módulo,
+   * escena armada en el worker (BVH incluida), texturas subidas y shader compilado de forma
+   * asíncrona. Una sola preparación a la vez; si mientras tanto cambió la escena, se repite.
+   */
+  const prepare = (): Promise<boolean> => {
+    const s = st.current;
+    if (s.prep) return s.prep;
+    const run = async (): Promise<boolean> => {
+      const show = (p: number) => {
+        refineState.pt = `preparando ${Math.round(p * 100)} %`;
+      };
+      show(0);
+      const r = s.refiner ?? (s.refiner = await loadRefiner(gl));
+      if (/[?&]debug/.test(window.location.search)) (window as unknown as { __pt: unknown }).__pt = r;
+      for (let tries = 0; tries < 3; tries++) {
+        const sig = signature();
+        if (sig === r.signature && !r.compiling) {
+          const b = r.lastBuild;
+          refineState.pt = `listo · worker ${Math.round(b.ms)} ms · tramo máx ${b.maxStepMs.toFixed(1)} ms${b.steps.length ? ` (${b.steps.join(', ')})` : ''}`;
+          return true;
+        }
+        if (sig !== r.signature) {
+          const src = source();
+          if (!src) return false;
+          show(0.05);
+          const ok = await r.build(src, camera, sig, show, () => !enabledRef.current);
+          if (!ok) return false;
+          s.matSig = materialSignature?.() ?? '';
+        }
+        await r.compiled(show);
+      }
+      const b = r.lastBuild;
+      refineState.pt = signature() === r.signature ? `listo · worker ${Math.round(b.ms)} ms · tramo máx ${b.maxStepMs.toFixed(1)} ms${b.steps.length ? ` (${b.steps.join(', ')})` : ''}` : '';
+      return signature() === r.signature;
+    };
+    s.prep = run()
+      .catch((e) => {
+        console.warn('[render-kit] path tracing no disponible', e);
+        refineState.pt = 'no disponible';
+        s.lastChange = performance.now() + 60_000;
+        return false;
+      })
+      .finally(() => {
+        s.prep = null;
+      });
+    return s.prep;
+  };
+  const enabledRef = useRef(enabled);
+  enabledRef.current = enabled;
+
+  // Preparación en segundo plano: en un momento ocioso después de la primera interacción.
+  useEffect(() => {
+    if (!enabled) return;
+    let idle = 0;
+    const w = window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    const go = () => {
+      off();
+      const cb = () => {
+        if (enabledRef.current) void prepare();
+      };
+      idle = w.requestIdleCallback ? w.requestIdleCallback(cb, { timeout: 4000 }) : window.setTimeout(cb, 1500);
+    };
+    const evs = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+    const off = () => evs.forEach((e) => window.removeEventListener(e, go));
+    evs.forEach((e) => window.addEventListener(e, go, { passive: true, once: true }));
+    return () => {
+      off();
+      if (idle) (w.cancelIdleCallback ?? window.clearTimeout)(idle);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabled]);
 
   const placePass = () => placeBlendPass(getComposer());
 
@@ -147,23 +221,15 @@ export function PathTraceRefine({ enabled, isBusy, source, signature, materialSi
       s.startProj.copy(camera.projectionMatrix);
       void (async () => {
         try {
-          refineState.note = s.refiner ? '' : 'cargando módulo';
-          const r = s.refiner ?? (s.refiner = await loadRefiner(gl));
-          if (token !== s.token) return;
-          const sig = signature();
-          if (sig !== r.signature) {
-            const src = source();
-            if (!src) {
-              s.phase = 'idle';
-              return;
-            }
-            s.phase = 'building';
-            refineState.mode = 'path tracing';
-            refineState.note = 'armando escena';
-            await r.build(src, camera, sig);
-            s.matSig = materialSignature?.() ?? '';
-            if (token !== s.token) return;
-          } else if (materialSignature && materialSignature() !== s.matSig) {
+          s.phase = 'building';
+          // Preparado de antemano (lo normal): arranca en el acto. Si no, se prepara ahora, en tramos.
+          const ok = await prepare();
+          const r = s.refiner;
+          if (!ok || !r || token !== s.token) {
+            if (s.phase === 'building') s.phase = 'idle';
+            return;
+          }
+          if (materialSignature && materialSignature() !== s.matSig) {
             s.matSig = materialSignature();
             r.refreshMaterials();
           }
@@ -211,7 +277,7 @@ export function PathTraceRefine({ enabled, isBusy, source, signature, materialSi
       const n = r.samples;
       refineState.samples = Math.floor(n);
       refineState.progress = n / maxSamples;
-      refineState.note = r.compiling ? 'compilando' : '';
+      refineState.note = '';
       // Entra a medida que baja el ruido: con pocas muestras domina el cuadro rasterizado (limpio)
       // y a las ~120 muestras (unos 2 s con GPU) ya es todo path tracing (filtrado).
       const k = Math.min(1, Math.max(0, (n - 8) / 112));

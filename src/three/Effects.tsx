@@ -26,6 +26,8 @@ import { useThree } from '@react-three/fiber';
 /** Celulares y tablets: sin path tracing (opción B). */
 const MOBILE = typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 900px), (pointer: coarse)').matches;
 
+const PT_FORCED = typeof window !== 'undefined' && /[?&]pt=1/.test(window.location.search);
+
 /** Exposición calibrada por escena (se aplica por uniform: no recompila nada). */
 export const SCENE_EXPOSURE: Record<string, number> = { estudio: 1, exterior: 1.02, ruta: 1.02 };
 
@@ -71,7 +73,14 @@ export default function Effects() {
   // pisos y objetos que ubica un shader, que el path tracer no ejecuta). Opción B (acumulación con
   // sombras suaves, antialiasing temporal y AO) en los demás casos.
   const scene = useThree((s) => s.scene);
-  const pathTrace = calidad === 'alta' && env === 'estudio' && !MOBILE;
+  // El shader del path tracer es enorme: solo se usa si la GPU lo compila en paralelo (sin trabar el
+  // hilo principal). Si no, en ese equipo queda la opción B. ?pt=1 lo fuerza (pruebas).
+  const gl = useThree((s) => s.gl);
+  const parallel = PT_FORCED || gl.extensions.has('KHR_parallel_shader_compile');
+  useEffect(() => {
+    if (!parallel) refineState.pt = 'no disponible: la GPU no compila en paralelo (se usa la opción B)';
+  }, [parallel]);
+  const pathTrace = calidad === 'alta' && env === 'estudio' && !MOBILE && parallel;
   const busy = () => isActive() || frameCrossfade.active || !!useStore.getState().ui.cargandoEntorno;
   return (
     <>
