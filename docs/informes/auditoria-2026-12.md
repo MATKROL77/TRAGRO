@@ -382,6 +382,7 @@ Pruebas: unitarias **124** en verde; de punta a punta en verde contra el build l
 
 ## Commits
 
+- `9a8daee` Informe de la auditoría de diciembre, benchmark completo y comparable en la URL pública, video del ciclo de la Ruta y capturas de verificación
 - `410ef4b` Benchmark: unir corridas (escritorio, celular y la Ruta aparte)
 - `24433be` Benchmark: la Ruta se recorre desde un paso común (en Tu marca el camión se estaciona), opciones que desaparecen quedan omitidas, modo solo Ruta
 - `df644ac` Exterior y Ruta armados en tramos (ruido del piso de a octavas): ninguna tarea de la precarga pasa los 50 ms
@@ -393,4 +394,3 @@ Pruebas: unitarias **124** en verde; de punta a punta en verde contra el build l
 - `f9d8da7` Prueba de escenas: lint
 - `c58b642` Carga con progreso real y fundido apenas se ve el semi; velo y medición del cambio de escena
 - `6aa5d76` Tu marca iluminada del lado del sol, Manejar se apaga solo, path tracer preparado en un worker y panel de debug arriba a la derecha
-
