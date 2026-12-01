@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Une corridas del benchmark en un solo archivo.
- * Uso: node bench/unir.cjs salida.json escritorio.json celular.json [--ruta-celular=ruta.json]
+ * Uso: node bench/unir.cjs salida.json escritorio.json celular.json [--ruta-celular=a.json] [--ruta-escritorio=b.json]
  * Con --ruta-celular, las acciones "ruta: …" del celular se reemplazan por las de esa corrida (mismo build
  * y perfil, solo la sección de la Ruta) y se recalcula el resumen.
  */
@@ -35,14 +35,17 @@ function resumen(p) {
   };
 }
 
-if (opt['ruta-celular']) {
-  const ruta = JSON.parse(fs.readFileSync(opt['ruta-celular'], 'utf8')).perfiles.celular;
-  const cel = merged.perfiles.celular;
-  const nuevas = ruta.acciones.filter((r) => r.accion.startsWith('ruta: ') && !r.accion.startsWith('ruta: órbita'));
-  const sinRuta = cel.acciones.filter((r) => !(r.accion.startsWith('ruta: ') && !r.accion.startsWith('ruta: órbita')));
-  cel.acciones = [...sinRuta, ...nuevas.map((r) => ({ ...r, corrida: 'solo ruta (mismo build y perfil)' }))];
-  cel.resumen = resumen(cel);
-  merged.meta.nota = 'Celular: la sección de la Ruta viene de una corrida aparte (--solo=ruta) con el mismo build y perfil; en la corrida completa se había recorrido con el paso "Tu marca" activo, donde el camión queda estacionado.';
+const notas = [];
+for (const perfil of ['celular', 'escritorio']) {
+  const f = opt[`ruta-${perfil}`];
+  if (!f || !merged.perfiles[perfil]) continue;
+  const ruta = JSON.parse(fs.readFileSync(f, 'utf8')).perfiles[perfil];
+  const p = merged.perfiles[perfil];
+  const esRuta = (r) => r.accion.startsWith('ruta: ') && !r.accion.startsWith('ruta: órbita');
+  p.acciones = [...p.acciones.filter((r) => !esRuta(r)), ...ruta.acciones.filter(esRuta).map((r) => ({ ...r, corrida: 'solo ruta (mismo build y perfil)' }))];
+  p.resumen = resumen(p);
+  notas.push(`${perfil}: la sección de la Ruta viene de una corrida aparte (--solo=ruta, mismo build y perfil)`);
 }
+if (notas.length) merged.meta.nota = notas.join('; ') + '. En la corrida completa la Ruta se había recorrido con el paso "Tu marca" activo (camión estacionado) o, en escritorio, sin tiempo para completar el ciclo con dibujo por software.';
 fs.writeFileSync(out, JSON.stringify(merged, null, 2) + '\n');
 console.log(`Guardado en ${out}`);

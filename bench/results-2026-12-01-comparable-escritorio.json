@@ -1,0 +1,4537 @@
+{
+  "meta": {
+    "fecha": "2026-12-01T05:31:00.485Z",
+    "url": "https://configurador-semirremolques.matiascolimodio.workers.dev",
+    "modo": "rasterizador por software (SwiftShader): sirve para detectar trabas de CPU, no para medir fps reales",
+    "perfilCpu": true,
+    "ventana": "sin ventana",
+    "rapido": true,
+    "commit": "410ef4b",
+    "navegador": "158.0.8127.36"
+  },
+  "perfiles": {
+    "escritorio": {
+      "perfil": "escritorio",
+      "cpu": 1,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "dpr": 1,
+      "carga": {
+        "primerCuadroConModeloMs": 8900,
+        "domContentLoadedMs": 1025,
+        "transferidoKB": 1173,
+        "pedidos": 14,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "precargaMs": 44715,
+        "transferidoConPrecargaKB": 4067
+      },
+      "resumen": {
+        "acciones": 44,
+        "cuadroMaxMs": 3899.8,
+        "accionesConCuadrosMayores50": 44,
+        "cuadrosMayores50": 1110,
+        "fpsOrbitaEstudio": null,
+        "fpsOrbitaExterior": null,
+        "fpsOrbitaRuta": null,
+        "cambiosEscenaMs": {
+          "exterior": 1921,
+          "ruta": 4859,
+          "estudio": 4511
+        },
+        "causas": {
+          "JavaScript del hilo principal (tarea larga de N ms)": 489,
+          "subida de N textura(s)": 1,
+          "creación de N geometría(s)": 3,
+          "reconstrucción del modelo (N ms)": 2
+        },
+        "cpuCuadroMaxMs": 13.1,
+        "tareaJsMaxMs": 27.6,
+        "accionesConJsMayor50": [],
+        "drawCallsMax": 117,
+        "triangulosMax": 275699,
+        "erroresConsola": [],
+        "duracionS": 1344
+      },
+      "acciones": [
+        {
+          "accion": "estudio: órbita de cámara 3 s",
+          "cuadros3d": 25,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1766.7,
+          "renderCpuMaxMs": 4.9,
+          "cpuCuadroMaxMs": 9.5,
+          "cpuCuadroP99Ms": 9.5,
+          "cpuCuadroPromMs": 2.8,
+          "cuadrosMayores50": 24,
+          "largos": [
+            {
+              "ms": 1766.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1772 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1772 ms)"
+              ]
+            },
+            {
+              "ms": 783.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 786 ms)"
+              ]
+            },
+            {
+              "ms": 750,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 786 ms)"
+              ]
+            },
+            {
+              "ms": 699.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 745 ms)"
+              ]
+            },
+            {
+              "ms": 683.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 699 ms)"
+              ]
+            },
+            {
+              "ms": 666.5,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 677 ms)"
+              ]
+            },
+            {
+              "ms": 583.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 677 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 626 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 626 ms)"
+              ]
+            },
+            {
+              "ms": 616.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 616 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 629 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 24,
+          "tareaLargaMaxMs": 1772,
+          "drawCalls": 88,
+          "triangulos": 248581,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 16926,
+          "esperaMs": 12235,
+          "tareaJsMaxMs": 7.6,
+          "tareaJsTop": [
+            "u index-B1AAfPZE.js:82 3.2 ms",
+            "s index-B1AAfPZE.js:329 3.0 ms",
+            "(anon)  0.7 ms",
+            "I index-B1AAfPZE.js:64 0.7 ms"
+          ]
+        },
+        {
+          "accion": "estudio: refinado (quieto 8 s)",
+          "cuadros3d": 13,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 666.7,
+          "renderCpuMaxMs": 6,
+          "cpuCuadroMaxMs": 6.3,
+          "cpuCuadroP99Ms": 6.3,
+          "cpuCuadroPromMs": 2.6,
+          "cuadrosMayores50": 13,
+          "largos": [
+            {
+              "ms": 666.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 621 ms)"
+              ]
+            },
+            {
+              "ms": 599.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 621 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 610 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 597 ms)"
+              ]
+            },
+            {
+              "ms": 583.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 594 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 594 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 614 ms)"
+              ]
+            },
+            {
+              "ms": 666.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 668 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 668 ms)"
+              ]
+            },
+            {
+              "ms": 649.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 654 ms)"
+              ]
+            },
+            {
+              "ms": 633.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 654 ms)"
+              ]
+            },
+            {
+              "ms": 649.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 643 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 13,
+          "tareaLargaMaxMs": 668,
+          "drawCalls": 88,
+          "triangulos": 248581,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 8002,
+          "esperaMs": 1,
+          "tareaJsMaxMs": 6,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 6.0 ms"
+          ],
+          "refinado": {
+            "suspended": false,
+            "progress": 0,
+            "refining": false,
+            "mode": "tiempo real",
+            "samples": 0,
+            "target": 16,
+            "note": "",
+            "lastCut": "interacción o cambio",
+            "pt": "no disponible: la GPU no compila en paralelo (se usa la opción B)"
+          }
+        },
+        {
+          "accion": "estudio: corte del refinado (órbita 2 s)",
+          "cuadros3d": 35,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 750,
+          "renderCpuMaxMs": 6.7,
+          "cpuCuadroMaxMs": 6.9,
+          "cpuCuadroP99Ms": 6.9,
+          "cpuCuadroPromMs": 2.2,
+          "cuadrosMayores50": 35,
+          "largos": [
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 608 ms)"
+              ]
+            },
+            {
+              "ms": 599.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 608 ms)"
+              ]
+            },
+            {
+              "ms": 600.1,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 594 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 631 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 631 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 620 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 613 ms)"
+              ]
+            },
+            {
+              "ms": 616.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 616 ms)"
+              ]
+            },
+            {
+              "ms": 649.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 635 ms)"
+              ]
+            },
+            {
+              "ms": 616.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 635 ms)"
+              ]
+            },
+            {
+              "ms": 583.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 620 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 599 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 35,
+          "tareaLargaMaxMs": 747,
+          "drawCalls": 88,
+          "triangulos": 248581,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 21333,
+          "esperaMs": 12145,
+          "tareaJsMaxMs": 6.6,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 6.6 ms"
+          ]
+        },
+        {
+          "accion": "tipo → tolva",
+          "cuadros3d": 24,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 716.6,
+          "renderCpuMaxMs": 4.8,
+          "cpuCuadroMaxMs": 5.1,
+          "cpuCuadroP99Ms": 5.1,
+          "cpuCuadroPromMs": 2.3,
+          "cuadrosMayores50": 24,
+          "largos": [
+            {
+              "ms": 683.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 628 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 636 ms)"
+              ]
+            },
+            {
+              "ms": 633.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 636 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 633 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 622 ms)"
+              ]
+            },
+            {
+              "ms": 616.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 617 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 618 ms)"
+              ]
+            },
+            {
+              "ms": 649.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 663 ms)"
+              ]
+            },
+            {
+              "ms": 700,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 689 ms)"
+              ]
+            },
+            {
+              "ms": 700,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 702 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 702 ms)"
+              ]
+            },
+            {
+              "ms": 666.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 666 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 25,
+          "tareaLargaMaxMs": 706,
+          "drawCalls": 88,
+          "triangulos": 248581,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 16112,
+          "esperaMs": 12361,
+          "tareaJsMaxMs": 15.3,
+          "tareaJsTop": [
+            "(garbage collector)  15.3 ms"
+          ]
+        },
+        {
+          "accion": "tolva: paso dimensiones",
+          "cuadros3d": 20,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 666.6,
+          "renderCpuMaxMs": 3.1,
+          "cpuCuadroMaxMs": 3.4,
+          "cpuCuadroP99Ms": 3.4,
+          "cpuCuadroPromMs": 2.3,
+          "cuadrosMayores50": 20,
+          "largos": [
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 628 ms)"
+              ]
+            },
+            {
+              "ms": 666.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 657 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 657 ms)"
+              ]
+            },
+            {
+              "ms": 600.1,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 622 ms)"
+              ]
+            },
+            {
+              "ms": 583.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 595 ms)"
+              ]
+            },
+            {
+              "ms": 633.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 635 ms)"
+              ]
+            },
+            {
+              "ms": 533.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 635 ms)"
+              ]
+            },
+            {
+              "ms": 533.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 536 ms)"
+              ]
+            },
+            {
+              "ms": 516.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 521 ms)"
+              ]
+            },
+            {
+              "ms": 516.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 518 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 562 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 573 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 20,
+          "tareaLargaMaxMs": 657,
+          "drawCalls": 88,
+          "triangulos": 248581,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 12337,
+          "esperaMs": 12280,
+          "tareaJsMaxMs": 6.9,
+          "tareaJsTop": [
+            "A3 index-B1AAfPZE.js:40 1.2 ms",
+            "nt index-B1AAfPZE.js:38 0.7 ms",
+            "bl index-B1AAfPZE.js:38 0.6 ms",
+            "sk index-B1AAfPZE.js:48 0.6 ms"
+          ]
+        },
+        {
+          "accion": "tolva/dimensiones: medida Largo de caja +",
+          "cuadros3d": 21,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1166.7,
+          "renderCpuMaxMs": 6.3,
+          "cpuCuadroMaxMs": 6.8,
+          "cpuCuadroP99Ms": 6.8,
+          "cpuCuadroPromMs": 2.4,
+          "cuadrosMayores50": 19,
+          "largos": [
+            {
+              "ms": 1166.7,
+              "causas": [
+                "subida de 1 textura(s)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1180 ms)"
+              ]
+            },
+            {
+              "ms": 599.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 582 ms)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 582 ms)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 555 ms)"
+              ]
+            },
+            {
+              "ms": 516.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 555 ms)"
+              ]
+            },
+            {
+              "ms": 566.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 558 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "creación de 4 geometría(s)"
+              ]
+            },
+            {
+              "ms": 533.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 556 ms)"
+              ]
+            },
+            {
+              "ms": 583.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 582 ms)"
+              ]
+            },
+            {
+              "ms": 549.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 582 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 572 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 19,
+          "tareaLargaMaxMs": 1180,
+          "drawCalls": 88,
+          "triangulos": 251605,
+          "delta": {
+            "programas": 0,
+            "texturas": 1,
+            "geometrias": -15,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 12560,
+          "esperaMs": 12543,
+          "tareaJsMaxMs": 27.6,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 10.2 ms",
+            "(garbage collector)  4.1 ms",
+            "IP index-B1AAfPZE.js:327 2.6 ms",
+            "e3 index-B1AAfPZE.js:327 1.3 ms"
+          ]
+        },
+        {
+          "accion": "tolva: paso rodado",
+          "cuadros3d": 19,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 783.4,
+          "renderCpuMaxMs": 2.5,
+          "cpuCuadroMaxMs": 2.7,
+          "cpuCuadroP99Ms": 2.7,
+          "cpuCuadroPromMs": 1.9,
+          "cuadrosMayores50": 18,
+          "largos": [
+            {
+              "ms": 516.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 519 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 598 ms)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 598 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 602 ms)"
+              ]
+            },
+            {
+              "ms": 616.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 617 ms)"
+              ]
+            },
+            {
+              "ms": 683.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 686 ms)"
+              ]
+            },
+            {
+              "ms": 750,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 743 ms)"
+              ]
+            },
+            {
+              "ms": 716.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 743 ms)"
+              ]
+            },
+            {
+              "ms": 733.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 724 ms)"
+              ]
+            },
+            {
+              "ms": 700,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 724 ms)"
+              ]
+            },
+            {
+              "ms": 716.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 709 ms)"
+              ]
+            },
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 709 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 19,
+          "tareaLargaMaxMs": 776,
+          "drawCalls": 82,
+          "triangulos": 249869,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 12402,
+          "esperaMs": 12349,
+          "tareaJsMaxMs": 5.4,
+          "tareaJsTop": [
+            "u index-B1AAfPZE.js:17 1.8 ms",
+            "D3 index-B1AAfPZE.js:40 0.6 ms",
+            "P0 index-B1AAfPZE.js:48 0.6 ms",
+            "Rg index-B1AAfPZE.js:48 0.6 ms"
+          ]
+        },
+        {
+          "accion": "tolva/rodado: ejes=tridem",
+          "cuadros3d": 24,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1516.6,
+          "renderCpuMaxMs": 6.9,
+          "cpuCuadroMaxMs": 7,
+          "cpuCuadroP99Ms": 7,
+          "cpuCuadroPromMs": 2,
+          "cuadrosMayores50": 23,
+          "largos": [
+            {
+              "ms": 766.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 725 ms)"
+              ]
+            },
+            {
+              "ms": 749.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 752 ms)"
+              ]
+            },
+            {
+              "ms": 716.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 752 ms)"
+              ]
+            },
+            {
+              "ms": 699.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 715 ms)"
+              ]
+            },
+            {
+              "ms": 700,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 696 ms)"
+              ]
+            },
+            {
+              "ms": 766.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 761 ms)"
+              ]
+            },
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 689 ms)"
+              ]
+            },
+            {
+              "ms": 1516.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1497 ms)"
+              ]
+            },
+            {
+              "ms": 733.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 732 ms)"
+              ]
+            },
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 686 ms)"
+              ]
+            },
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 692 ms)"
+              ]
+            },
+            {
+              "ms": 699.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 695 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 23,
+          "tareaLargaMaxMs": 1497,
+          "drawCalls": 76,
+          "triangulos": 245813,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 1,
+            "reconstruccionMs": 13.4
+          },
+          "duracionMs": 16999,
+          "esperaMs": 12681,
+          "tareaJsMaxMs": 17.8,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 10.9 ms",
+            "(garbage collector)  3.8 ms",
+            "dispose index-B1AAfPZE.js:327 0.7 ms",
+            "ud index-B1AAfPZE.js:76 0.6 ms"
+          ]
+        },
+        {
+          "accion": "tolva: paso especificos",
+          "cuadros3d": 30,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 783.3,
+          "renderCpuMaxMs": 3,
+          "cpuCuadroMaxMs": 4.8,
+          "cpuCuadroP99Ms": 4.8,
+          "cpuCuadroPromMs": 2.2,
+          "cuadrosMayores50": 30,
+          "largos": [
+            {
+              "ms": 766.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 698 ms)"
+              ]
+            },
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 698 ms)"
+              ]
+            },
+            {
+              "ms": 783.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 782 ms)"
+              ]
+            },
+            {
+              "ms": 733.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 782 ms)"
+              ]
+            },
+            {
+              "ms": 733.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 729 ms)"
+              ]
+            },
+            {
+              "ms": 700,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 709 ms)"
+              ]
+            },
+            {
+              "ms": 733.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 731 ms)"
+              ]
+            },
+            {
+              "ms": 716.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 731 ms)"
+              ]
+            },
+            {
+              "ms": 700,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 709 ms)"
+              ]
+            },
+            {
+              "ms": 716.5,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 709 ms)"
+              ]
+            },
+            {
+              "ms": 700,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 705 ms)"
+              ]
+            },
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 697 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 31,
+          "tareaLargaMaxMs": 782,
+          "drawCalls": 90,
+          "triangulos": 248479,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 19504,
+          "esperaMs": 12297,
+          "tareaJsMaxMs": 19.6,
+          "tareaJsTop": [
+            "(garbage collector)  15.0 ms",
+            "s index-B1AAfPZE.js:329 4.6 ms"
+          ]
+        },
+        {
+          "accion": "tolva/especificos: lona=pvc900",
+          "cuadros3d": 24,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 683.3,
+          "renderCpuMaxMs": 4.2,
+          "cpuCuadroMaxMs": 4.9,
+          "cpuCuadroP99Ms": 4.9,
+          "cpuCuadroPromMs": 2.1,
+          "cuadrosMayores50": 24,
+          "largos": [
+            {
+              "ms": 649.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 599 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 608 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 622 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 622 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 610 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 613 ms)"
+              ]
+            },
+            {
+              "ms": 650,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 639 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 639 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 634 ms)"
+              ]
+            },
+            {
+              "ms": 650,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 647 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 647 ms)"
+              ]
+            },
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 672 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 25,
+          "tareaLargaMaxMs": 696,
+          "drawCalls": 88,
+          "triangulos": 248477,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 14886,
+          "esperaMs": 12424,
+          "tareaJsMaxMs": 11.4,
+          "tareaJsTop": [
+            "(garbage collector)  10.5 ms",
+            "Wo index-B1AAfPZE.js:37 0.9 ms"
+          ]
+        },
+        {
+          "accion": "tolva: paso accesorios",
+          "cuadros3d": 34,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 666.7,
+          "renderCpuMaxMs": 3.2,
+          "cpuCuadroMaxMs": 3.5,
+          "cpuCuadroP99Ms": 3.5,
+          "cpuCuadroPromMs": 2.1,
+          "cuadrosMayores50": 34,
+          "largos": [
+            {
+              "ms": 650.1,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 592 ms)"
+              ]
+            },
+            {
+              "ms": 599.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 592 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 634 ms)"
+              ]
+            },
+            {
+              "ms": 616.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 634 ms)"
+              ]
+            },
+            {
+              "ms": 616.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 614 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 617 ms)"
+              ]
+            },
+            {
+              "ms": 583.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 617 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 625 ms)"
+              ]
+            },
+            {
+              "ms": 666.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 662 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 662 ms)"
+              ]
+            },
+            {
+              "ms": 633.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 623 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 631 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 34,
+          "tareaLargaMaxMs": 662,
+          "drawCalls": 90,
+          "triangulos": 248479,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 19363,
+          "esperaMs": 12516,
+          "tareaJsMaxMs": 4.8,
+          "tareaJsTop": [
+            "(anon)  1.9 ms",
+            "s index-B1AAfPZE.js:329 1.7 ms",
+            "(garbage collector)  0.6 ms",
+            "Om index-B1AAfPZE.js:82 0.6 ms"
+          ]
+        },
+        {
+          "accion": "tolva/accesorios: cajon (interruptor/cantidad)",
+          "cuadros3d": 16,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1283.3,
+          "renderCpuMaxMs": 2.9,
+          "cpuCuadroMaxMs": 3.3,
+          "cpuCuadroP99Ms": 3.3,
+          "cpuCuadroPromMs": 2,
+          "cuadrosMayores50": 15,
+          "largos": [
+            {
+              "ms": 599.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 534 ms)"
+              ]
+            },
+            {
+              "ms": 583.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 589 ms)"
+              ]
+            },
+            {
+              "ms": 1183.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1187 ms)"
+              ]
+            },
+            {
+              "ms": 550.1,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1187 ms)"
+              ]
+            },
+            {
+              "ms": 599.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 601 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 601 ms)"
+              ]
+            },
+            {
+              "ms": 666.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 665 ms)"
+              ]
+            },
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 689 ms)"
+              ]
+            },
+            {
+              "ms": 966.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 955 ms)"
+              ]
+            },
+            {
+              "ms": 1266.7,
+              "causas": [
+                "creación de 4 geometría(s)"
+              ]
+            },
+            {
+              "ms": 1266.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1277 ms)"
+              ]
+            },
+            {
+              "ms": 1166.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1254 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 15,
+          "tareaLargaMaxMs": 1280,
+          "drawCalls": 76,
+          "triangulos": 244983,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 1,
+            "reconstruccionMs": 8.2
+          },
+          "duracionMs": 13426,
+          "esperaMs": 12818,
+          "tareaJsMaxMs": 14.2,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 3.6 ms",
+            "IP index-B1AAfPZE.js:327 3.2 ms",
+            "(garbage collector)  1.4 ms",
+            "a3 index-B1AAfPZE.js:327 1.3 ms"
+          ]
+        },
+        {
+          "accion": "tolva: paso personalizacion",
+          "cuadros3d": 36,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1033.3,
+          "renderCpuMaxMs": 12,
+          "cpuCuadroMaxMs": 12.1,
+          "cpuCuadroP99Ms": 12.1,
+          "cpuCuadroPromMs": 2.2,
+          "cuadrosMayores50": 36,
+          "largos": [
+            {
+              "ms": 1033.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 970 ms)"
+              ]
+            },
+            {
+              "ms": 649.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 970 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 660 ms)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 625 ms)"
+              ]
+            },
+            {
+              "ms": 516.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 549 ms)"
+              ]
+            },
+            {
+              "ms": 516.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 524 ms)"
+              ]
+            },
+            {
+              "ms": 516.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 511 ms)"
+              ]
+            },
+            {
+              "ms": 500,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 512 ms)"
+              ]
+            },
+            {
+              "ms": 533.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 518 ms)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 552 ms)"
+              ]
+            },
+            {
+              "ms": 550.1,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 552 ms)"
+              ]
+            },
+            {
+              "ms": 549.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 541 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 36,
+          "tareaLargaMaxMs": 970,
+          "drawCalls": 90,
+          "triangulos": 250087,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 18408,
+          "esperaMs": 12357,
+          "tareaJsMaxMs": 13.1,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 12.6 ms",
+            "Ce index-B1AAfPZE.js:76 0.5 ms"
+          ]
+        },
+        {
+          "accion": "tolva/personalizacion: color RAL 1003",
+          "cuadros3d": 8,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 533.3,
+          "renderCpuMaxMs": 2,
+          "cpuCuadroMaxMs": 2.2,
+          "cpuCuadroP99Ms": 2.2,
+          "cpuCuadroPromMs": 1.8,
+          "cuadrosMayores50": 8,
+          "largos": [
+            {
+              "ms": 483.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 497 ms)"
+              ]
+            },
+            {
+              "ms": 516.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 511 ms)"
+              ]
+            },
+            {
+              "ms": 500,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 511 ms)"
+              ]
+            },
+            {
+              "ms": 533.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 537 ms)"
+              ]
+            },
+            {
+              "ms": 500,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 537 ms)"
+              ]
+            },
+            {
+              "ms": 499.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 500 ms)"
+              ]
+            },
+            {
+              "ms": 500,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 505 ms)"
+              ]
+            },
+            {
+              "ms": 533.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 524 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 8,
+          "tareaLargaMaxMs": 537,
+          "drawCalls": 89,
+          "triangulos": 250086,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 4832,
+          "esperaMs": 4822,
+          "tareaJsMaxMs": 3.2,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 1.4 ms",
+            "n index-B1AAfPZE.js:48 1.2 ms",
+            "Om index-B1AAfPZE.js:82 0.7 ms"
+          ]
+        },
+        {
+          "accion": "tolva estudio: Ver en acción",
+          "cuadros3d": 41,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 583.3,
+          "renderCpuMaxMs": 3,
+          "cpuCuadroMaxMs": 3.4,
+          "cpuCuadroP99Ms": 3.4,
+          "cpuCuadroPromMs": 2.2,
+          "cuadrosMayores50": 40,
+          "largos": [
+            {
+              "ms": 549.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 559 ms)"
+              ]
+            },
+            {
+              "ms": 500.1,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 559 ms)"
+              ]
+            },
+            {
+              "ms": 499.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 501 ms)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 554 ms)"
+              ]
+            },
+            {
+              "ms": 533.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 554 ms)"
+              ]
+            },
+            {
+              "ms": 516.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 538 ms)"
+              ]
+            },
+            {
+              "ms": 516.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 518 ms)"
+              ]
+            },
+            {
+              "ms": 483.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 518 ms)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 545 ms)"
+              ]
+            },
+            {
+              "ms": 500,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 545 ms)"
+              ]
+            },
+            {
+              "ms": 533.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 537 ms)"
+              ]
+            },
+            {
+              "ms": 483.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 537 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 41,
+          "tareaLargaMaxMs": 581,
+          "drawCalls": 96,
+          "triangulos": 259742,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 20511,
+          "esperaMs": 20468,
+          "tareaJsMaxMs": 4.4,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 1.9 ms",
+            "(garbage collector)  1.8 ms",
+            "(anon)  0.8 ms"
+          ]
+        },
+        {
+          "accion": "tolva estudio: volver a cerrar",
+          "cuadros3d": 51,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 583.3,
+          "renderCpuMaxMs": 11.8,
+          "cpuCuadroMaxMs": 13.1,
+          "cpuCuadroP99Ms": 13.1,
+          "cpuCuadroPromMs": 2.5,
+          "cuadrosMayores50": 51,
+          "largos": [
+            {
+              "ms": 549.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 500 ms)"
+              ]
+            },
+            {
+              "ms": 516.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 510 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 574 ms)"
+              ]
+            },
+            {
+              "ms": 533.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 574 ms)"
+              ]
+            },
+            {
+              "ms": 516.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 526 ms)"
+              ]
+            },
+            {
+              "ms": 500,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 518 ms)"
+              ]
+            },
+            {
+              "ms": 516.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 508 ms)"
+              ]
+            },
+            {
+              "ms": 499.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 508 ms)"
+              ]
+            },
+            {
+              "ms": 500.1,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 501 ms)"
+              ]
+            },
+            {
+              "ms": 499.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 503 ms)"
+              ]
+            },
+            {
+              "ms": 533.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 518 ms)"
+              ]
+            },
+            {
+              "ms": 500,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 518 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 51,
+          "tareaLargaMaxMs": 585,
+          "drawCalls": 91,
+          "triangulos": 250126,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 25809,
+          "esperaMs": 20130,
+          "tareaJsMaxMs": 13.2,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 9.2 ms",
+            "(anon)  1.9 ms",
+            "render post-BVimCDQy.js:101 1.3 ms",
+            "(garbage collector)  0.6 ms"
+          ]
+        },
+        {
+          "accion": "tolva exterior: Ver en acción",
+          "cuadros3d": 20,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1183.2,
+          "renderCpuMaxMs": 6.5,
+          "cpuCuadroMaxMs": 7,
+          "cpuCuadroP99Ms": 7,
+          "cpuCuadroPromMs": 3.2,
+          "cuadrosMayores50": 19,
+          "largos": [
+            {
+              "ms": 1016.5,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1031 ms)"
+              ]
+            },
+            {
+              "ms": 966.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1031 ms)"
+              ]
+            },
+            {
+              "ms": 966.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 971 ms)"
+              ]
+            },
+            {
+              "ms": 983.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 979 ms)"
+              ]
+            },
+            {
+              "ms": 1016.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1010 ms)"
+              ]
+            },
+            {
+              "ms": 983.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1010 ms)"
+              ]
+            },
+            {
+              "ms": 1050,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1035 ms)"
+              ]
+            },
+            {
+              "ms": 1099.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1113 ms)"
+              ]
+            },
+            {
+              "ms": 1116.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1113 ms)"
+              ]
+            },
+            {
+              "ms": 1166.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1175 ms)"
+              ]
+            },
+            {
+              "ms": 1116.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1175 ms)"
+              ]
+            },
+            {
+              "ms": 1166.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1159 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 19,
+          "tareaLargaMaxMs": 1175,
+          "drawCalls": 99,
+          "triangulos": 275699,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 1,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 20894,
+          "esperaMs": 20848,
+          "tareaJsMaxMs": 5,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 2.5 ms",
+            "(anon)  1.2 ms",
+            "l3 index-B1AAfPZE.js:329 0.6 ms",
+            "gridNormals index-B1AAfPZE.js:327 0.6 ms"
+          ]
+        },
+        {
+          "accion": "tolva exterior: volver a cerrar",
+          "cuadros3d": 30,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1233.3,
+          "renderCpuMaxMs": 2.8,
+          "cpuCuadroMaxMs": 3.3,
+          "cpuCuadroP99Ms": 3.3,
+          "cpuCuadroPromMs": 2.5,
+          "cuadrosMayores50": 30,
+          "largos": [
+            {
+              "ms": 1216.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1155 ms)"
+              ]
+            },
+            {
+              "ms": 1183.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1184 ms)"
+              ]
+            },
+            {
+              "ms": 1183.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1184 ms)"
+              ]
+            },
+            {
+              "ms": 1183.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1196 ms)"
+              ]
+            },
+            {
+              "ms": 1183.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1196 ms)"
+              ]
+            },
+            {
+              "ms": 1150,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1165 ms)"
+              ]
+            },
+            {
+              "ms": 1183.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1179 ms)"
+              ]
+            },
+            {
+              "ms": 1233.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1221 ms)"
+              ]
+            },
+            {
+              "ms": 1216.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1218 ms)"
+              ]
+            },
+            {
+              "ms": 1216.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1218 ms)"
+              ]
+            },
+            {
+              "ms": 1150,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1216 ms)"
+              ]
+            },
+            {
+              "ms": 1149.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1158 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 30,
+          "tareaLargaMaxMs": 1237,
+          "drawCalls": 97,
+          "triangulos": 275658,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 34102,
+          "esperaMs": 21073,
+          "tareaJsMaxMs": 6.7,
+          "tareaJsTop": [
+            "parseEvaluationResultValue  3.5 ms",
+            "s index-B1AAfPZE.js:329 1.9 ms",
+            "render post-BVimCDQy.js:49 0.6 ms",
+            "gridNormals index-B1AAfPZE.js:327 0.6 ms"
+          ]
+        },
+        {
+          "accion": "tipo → furgon",
+          "cuadros3d": 27,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1350,
+          "renderCpuMaxMs": 6.6,
+          "cpuCuadroMaxMs": 6,
+          "cpuCuadroP99Ms": 6,
+          "cpuCuadroPromMs": 2.1,
+          "cuadrosMayores50": 26,
+          "largos": [
+            {
+              "ms": 650,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 594 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 599 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 617 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 617 ms)"
+              ]
+            },
+            {
+              "ms": 616.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 606 ms)"
+              ]
+            },
+            {
+              "ms": 599.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 606 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 620 ms)"
+              ]
+            },
+            {
+              "ms": 633.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 630 ms)"
+              ]
+            },
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 654 ms)"
+              ]
+            },
+            {
+              "ms": 649.9,
+              "causas": [
+                "reconstrucción del modelo (4 ms)"
+              ]
+            },
+            {
+              "ms": 1350,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1343 ms)"
+              ]
+            },
+            {
+              "ms": 750,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 755 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 26,
+          "tareaLargaMaxMs": 1343,
+          "drawCalls": 79,
+          "triangulos": 237559,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": -10,
+            "reconstrucciones": 1,
+            "reconstruccionMs": 3.7
+          },
+          "duracionMs": 16680,
+          "esperaMs": 12379,
+          "tareaJsMaxMs": 19.3,
+          "tareaJsTop": [
+            "sf index-B1AAfPZE.js:40 3.7 ms",
+            "Rg index-B1AAfPZE.js:48 1.8 ms",
+            "Ox index-B1AAfPZE.js:48 1.2 ms",
+            "(garbage collector)  0.7 ms"
+          ]
+        },
+        {
+          "accion": "furgon: variante sider",
+          "cuadros3d": 31,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1383.3,
+          "renderCpuMaxMs": 4.6,
+          "cpuCuadroMaxMs": 4.7,
+          "cpuCuadroP99Ms": 4.7,
+          "cpuCuadroPromMs": 2.3,
+          "cuadrosMayores50": 31,
+          "largos": [
+            {
+              "ms": 800,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 737 ms)"
+              ]
+            },
+            {
+              "ms": 716.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 737 ms)"
+              ]
+            },
+            {
+              "ms": 700,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 726 ms)"
+              ]
+            },
+            {
+              "ms": 766.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 774 ms)"
+              ]
+            },
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 774 ms)"
+              ]
+            },
+            {
+              "ms": 699.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 704 ms)"
+              ]
+            },
+            {
+              "ms": 716.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 710 ms)"
+              ]
+            },
+            {
+              "ms": 700,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 710 ms)"
+              ]
+            },
+            {
+              "ms": 700,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 705 ms)"
+              ]
+            },
+            {
+              "ms": 716.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 721 ms)"
+              ]
+            },
+            {
+              "ms": 699.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 721 ms)"
+              ]
+            },
+            {
+              "ms": 700,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 692 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 31,
+          "tareaLargaMaxMs": 1394,
+          "drawCalls": 117,
+          "triangulos": 234299,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 20,
+            "reconstrucciones": 1,
+            "reconstruccionMs": 5.9
+          },
+          "duracionMs": 19843,
+          "esperaMs": 12047,
+          "tareaJsMaxMs": 14,
+          "tareaJsTop": [
+            "(garbage collector)  14.0 ms"
+          ]
+        },
+        {
+          "accion": "furgon: paso dimensiones",
+          "cuadros3d": 27,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 583.3,
+          "renderCpuMaxMs": 4.5,
+          "cpuCuadroMaxMs": 4.7,
+          "cpuCuadroP99Ms": 4.7,
+          "cpuCuadroPromMs": 2.3,
+          "cuadrosMayores50": 26,
+          "largos": [
+            {
+              "ms": 533.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 548 ms)"
+              ]
+            },
+            {
+              "ms": 583.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 569 ms)"
+              ]
+            },
+            {
+              "ms": 516.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 569 ms)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 538 ms)"
+              ]
+            },
+            {
+              "ms": 500,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 538 ms)"
+              ]
+            },
+            {
+              "ms": 466.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 514 ms)"
+              ]
+            },
+            {
+              "ms": 449.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 466 ms)"
+              ]
+            },
+            {
+              "ms": 433.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 443 ms)"
+              ]
+            },
+            {
+              "ms": 450.1,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 447 ms)"
+              ]
+            },
+            {
+              "ms": 433.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 447 ms)"
+              ]
+            },
+            {
+              "ms": 416.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 425 ms)"
+              ]
+            },
+            {
+              "ms": 416.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 418 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 26,
+          "tareaLargaMaxMs": 569,
+          "drawCalls": 117,
+          "triangulos": 234299,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 12232,
+          "esperaMs": 12194,
+          "tareaJsMaxMs": 5.2,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 4.6 ms",
+            "(anon)  0.6 ms"
+          ]
+        },
+        {
+          "accion": "furgon/dimensiones: medida Largo de caja +",
+          "cuadros3d": 28,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 866.6,
+          "renderCpuMaxMs": 5.9,
+          "cpuCuadroMaxMs": 5.7,
+          "cpuCuadroP99Ms": 5.7,
+          "cpuCuadroPromMs": 2.1,
+          "cuadrosMayores50": 26,
+          "largos": [
+            {
+              "ms": 866.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 876 ms)"
+              ]
+            },
+            {
+              "ms": 483.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 876 ms)"
+              ]
+            },
+            {
+              "ms": 499.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 483 ms)"
+              ]
+            },
+            {
+              "ms": 433.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 483 ms)"
+              ]
+            },
+            {
+              "ms": 500,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 496 ms)"
+              ]
+            },
+            {
+              "ms": 466.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 496 ms)"
+              ]
+            },
+            {
+              "ms": 416.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 455 ms)"
+              ]
+            },
+            {
+              "ms": 416.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 428 ms)"
+              ]
+            },
+            {
+              "ms": 466.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 457 ms)"
+              ]
+            },
+            {
+              "ms": 400,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 457 ms)"
+              ]
+            },
+            {
+              "ms": 416.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 410 ms)"
+              ]
+            },
+            {
+              "ms": 450,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 446 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 26,
+          "tareaLargaMaxMs": 876,
+          "drawCalls": 117,
+          "triangulos": 236427,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 12262,
+          "esperaMs": 12246,
+          "tareaJsMaxMs": 14.7,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 4.8 ms",
+            "LP index-B1AAfPZE.js:327 3.0 ms",
+            "update index-B1AAfPZE.js:327 1.2 ms",
+            "(garbage collector)  1.2 ms"
+          ]
+        },
+        {
+          "accion": "furgon: paso rodado",
+          "cuadros3d": 21,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 750,
+          "renderCpuMaxMs": 3.4,
+          "cpuCuadroMaxMs": 3.6,
+          "cpuCuadroP99Ms": 3.6,
+          "cpuCuadroPromMs": 2.1,
+          "cuadrosMayores50": 20,
+          "largos": [
+            {
+              "ms": 433.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 440 ms)"
+              ]
+            },
+            {
+              "ms": 416.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 440 ms)"
+              ]
+            },
+            {
+              "ms": 416.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 423 ms)"
+              ]
+            },
+            {
+              "ms": 449.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 447 ms)"
+              ]
+            },
+            {
+              "ms": 466.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 463 ms)"
+              ]
+            },
+            {
+              "ms": 533.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 527 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 602 ms)"
+              ]
+            },
+            {
+              "ms": 616.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 618 ms)"
+              ]
+            },
+            {
+              "ms": 699.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 692 ms)"
+              ]
+            },
+            {
+              "ms": 666.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 692 ms)"
+              ]
+            },
+            {
+              "ms": 666.5,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 674 ms)"
+              ]
+            },
+            {
+              "ms": 716.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 708 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 20,
+          "tareaLargaMaxMs": 748,
+          "drawCalls": 101,
+          "triangulos": 233727,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 12534,
+          "esperaMs": 12494,
+          "tareaJsMaxMs": 3.9,
+          "tareaJsTop": [
+            "(garbage collector)  3.9 ms"
+          ]
+        },
+        {
+          "accion": "furgon/rodado: ejes=1+1+1",
+          "cuadros3d": 25,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1366.7,
+          "renderCpuMaxMs": 3.8,
+          "cpuCuadroMaxMs": 3.7,
+          "cpuCuadroP99Ms": 3.7,
+          "cpuCuadroPromMs": 2,
+          "cuadrosMayores50": 24,
+          "largos": [
+            {
+              "ms": 766.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 690 ms)"
+              ]
+            },
+            {
+              "ms": 700,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 697 ms)"
+              ]
+            },
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 697 ms)"
+              ]
+            },
+            {
+              "ms": 733.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 736 ms)"
+              ]
+            },
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 736 ms)"
+              ]
+            },
+            {
+              "ms": 1366.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1348 ms)"
+              ]
+            },
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 670 ms)"
+              ]
+            },
+            {
+              "ms": 650,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 651 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 651 ms)"
+              ]
+            },
+            {
+              "ms": 583.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 600 ms)"
+              ]
+            },
+            {
+              "ms": 566.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 591 ms)"
+              ]
+            },
+            {
+              "ms": 583.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 576 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 24,
+          "tareaLargaMaxMs": 1348,
+          "drawCalls": 98,
+          "triangulos": 233149,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": -1,
+            "reconstrucciones": 1,
+            "reconstruccionMs": 3.6
+          },
+          "duracionMs": 15267,
+          "esperaMs": 12457,
+          "tareaJsMaxMs": 6,
+          "tareaJsTop": [
+            "update index-B1AAfPZE.js:327 2.5 ms",
+            "s index-B1AAfPZE.js:329 1.6 ms",
+            "Om index-B1AAfPZE.js:82 0.7 ms",
+            "build index-B1AAfPZE.js:327 0.6 ms"
+          ]
+        },
+        {
+          "accion": "furgon: paso especificos",
+          "cuadros3d": 33,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 683.3,
+          "renderCpuMaxMs": 3.3,
+          "cpuCuadroMaxMs": 3.5,
+          "cpuCuadroP99Ms": 3.5,
+          "cpuCuadroPromMs": 1.9,
+          "cuadrosMayores50": 33,
+          "largos": [
+            {
+              "ms": 666.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 608 ms)"
+              ]
+            },
+            {
+              "ms": 633.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 625 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 640 ms)"
+              ]
+            },
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 672 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 672 ms)"
+              ]
+            },
+            {
+              "ms": 666.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 666 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 666 ms)"
+              ]
+            },
+            {
+              "ms": 650,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 639 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 636 ms)"
+              ]
+            },
+            {
+              "ms": 633.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 633 ms)"
+              ]
+            },
+            {
+              "ms": 633.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 633 ms)"
+              ]
+            },
+            {
+              "ms": 616.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 627 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 33,
+          "tareaLargaMaxMs": 672,
+          "drawCalls": 117,
+          "triangulos": 236523,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 1,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 19366,
+          "esperaMs": 12335,
+          "tareaJsMaxMs": 5.9,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 2.8 ms",
+            "(anon)  2.4 ms",
+            "(garbage collector)  0.6 ms"
+          ]
+        },
+        {
+          "accion": "furgon/especificos: variante=furgon",
+          "cuadros3d": 7,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1066.6,
+          "renderCpuMaxMs": 3,
+          "cpuCuadroMaxMs": 2.9,
+          "cpuCuadroP99Ms": 2.9,
+          "cpuCuadroPromMs": 2.2,
+          "cuadrosMayores50": 7,
+          "largos": [
+            {
+              "ms": 650,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 548 ms)"
+              ]
+            },
+            {
+              "ms": 533.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 548 ms)"
+              ]
+            },
+            {
+              "ms": 566.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 557 ms)"
+              ]
+            },
+            {
+              "ms": 516.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 529 ms)"
+              ]
+            },
+            {
+              "ms": 1066.6,
+              "causas": [
+                "reconstrucción del modelo (1 ms)"
+              ]
+            },
+            {
+              "ms": 783.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 776 ms)"
+              ]
+            },
+            {
+              "ms": 733.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 741 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 7,
+          "tareaLargaMaxMs": 1052,
+          "drawCalls": 78,
+          "triangulos": 240006,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": -20,
+            "reconstrucciones": 1,
+            "reconstruccionMs": 0.9
+          },
+          "duracionMs": 4989,
+          "esperaMs": 3857,
+          "tareaJsMaxMs": 18,
+          "tareaJsTop": [
+            "(garbage collector)  18.0 ms"
+          ]
+        },
+        {
+          "accion": "furgon: paso accesorios",
+          "cuadros3d": 21,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 716.6,
+          "renderCpuMaxMs": 2.6,
+          "cpuCuadroMaxMs": 2.8,
+          "cpuCuadroP99Ms": 2.8,
+          "cpuCuadroPromMs": 1.6,
+          "cuadrosMayores50": 20,
+          "largos": [
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 698 ms)"
+              ]
+            },
+            {
+              "ms": 716.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 703 ms)"
+              ]
+            },
+            {
+              "ms": 700,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 704 ms)"
+              ]
+            },
+            {
+              "ms": 683.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 704 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 677 ms)"
+              ]
+            },
+            {
+              "ms": 616.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 637 ms)"
+              ]
+            },
+            {
+              "ms": 583.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 611 ms)"
+              ]
+            },
+            {
+              "ms": 583.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 580 ms)"
+              ]
+            },
+            {
+              "ms": 583.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 587 ms)"
+              ]
+            },
+            {
+              "ms": 583.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 587 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 577 ms)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 570 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 20,
+          "tareaLargaMaxMs": 704,
+          "drawCalls": 79,
+          "triangulos": 240007,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 12170,
+          "esperaMs": 12135,
+          "tareaJsMaxMs": 3.8,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 1.9 ms",
+            "(garbage collector)  1.2 ms",
+            "(anon)  0.6 ms"
+          ]
+        },
+        {
+          "accion": "furgon/accesorios: cajon (interruptor/cantidad)",
+          "cuadros3d": 23,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1199.9,
+          "renderCpuMaxMs": 6.3,
+          "cpuCuadroMaxMs": 6.2,
+          "cpuCuadroP99Ms": 6.2,
+          "cpuCuadroPromMs": 1.8,
+          "cuadrosMayores50": 22,
+          "largos": [
+            {
+              "ms": 616.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 556 ms)"
+              ]
+            },
+            {
+              "ms": 566.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 571 ms)"
+              ]
+            },
+            {
+              "ms": 583.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 571 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 568 ms)"
+              ]
+            },
+            {
+              "ms": 566.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 568 ms)"
+              ]
+            },
+            {
+              "ms": 1199.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1208 ms)"
+              ]
+            },
+            {
+              "ms": 566.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1208 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 596 ms)"
+              ]
+            },
+            {
+              "ms": 583.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 596 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 626 ms)"
+              ]
+            },
+            {
+              "ms": 766.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 754 ms)"
+              ]
+            },
+            {
+              "ms": 783.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 787 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 23,
+          "tareaLargaMaxMs": 1208,
+          "drawCalls": 74,
+          "triangulos": 241251,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 1,
+            "reconstruccionMs": 2.9
+          },
+          "duracionMs": 14405,
+          "esperaMs": 12124,
+          "tareaJsMaxMs": 17.9,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 4.8 ms",
+            "wa index-B1AAfPZE.js:78 4.4 ms",
+            "(garbage collector)  4.1 ms",
+            "Om index-B1AAfPZE.js:82 0.6 ms"
+          ]
+        },
+        {
+          "accion": "furgon: paso personalizacion",
+          "cuadros3d": 33,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 649.9,
+          "renderCpuMaxMs": 3.8,
+          "cpuCuadroMaxMs": 3.9,
+          "cpuCuadroP99Ms": 3.9,
+          "cpuCuadroPromMs": 1.6,
+          "cuadrosMayores50": 33,
+          "largos": [
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 561 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 564 ms)"
+              ]
+            },
+            {
+              "ms": 533.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 564 ms)"
+              ]
+            },
+            {
+              "ms": 549.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 548 ms)"
+              ]
+            },
+            {
+              "ms": 533.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 548 ms)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 556 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 619 ms)"
+              ]
+            },
+            {
+              "ms": 566.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 619 ms)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 566 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 607 ms)"
+              ]
+            },
+            {
+              "ms": 583.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 607 ms)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 583 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 34,
+          "tareaLargaMaxMs": 643,
+          "drawCalls": 79,
+          "triangulos": 241399,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 18515,
+          "esperaMs": 12288,
+          "tareaJsMaxMs": 17.6,
+          "tareaJsTop": [
+            "(garbage collector)  14.2 ms",
+            "s index-B1AAfPZE.js:329 3.4 ms"
+          ]
+        },
+        {
+          "accion": "furgon/personalizacion: color RAL 1007",
+          "cuadros3d": 9,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 650,
+          "renderCpuMaxMs": 7.1,
+          "cpuCuadroMaxMs": 7.2,
+          "cpuCuadroP99Ms": 7.2,
+          "cpuCuadroPromMs": 2.3,
+          "cuadrosMayores50": 10,
+          "largos": [
+            {
+              "ms": 650,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 588 ms)"
+              ]
+            },
+            {
+              "ms": 616.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 608 ms)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 608 ms)"
+              ]
+            },
+            {
+              "ms": 566.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 566 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 566 ms)"
+              ]
+            },
+            {
+              "ms": 566.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 576 ms)"
+              ]
+            },
+            {
+              "ms": 649.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 648 ms)"
+              ]
+            },
+            {
+              "ms": 616.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 648 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 605 ms)"
+              ]
+            },
+            {
+              "ms": 566.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 573 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 10,
+          "tareaLargaMaxMs": 648,
+          "drawCalls": 78,
+          "triangulos": 241398,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 6022,
+          "esperaMs": 4836,
+          "tareaJsMaxMs": 13.5,
+          "tareaJsTop": [
+            "(garbage collector)  5.8 ms",
+            "u1 index-B1AAfPZE.js:40 5.8 ms",
+            "Om index-B1AAfPZE.js:82 0.6 ms",
+            "n index-B1AAfPZE.js:56 0.6 ms"
+          ]
+        },
+        {
+          "accion": "furgon estudio: Ver en acción",
+          "cuadros3d": 35,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 666.6,
+          "renderCpuMaxMs": 2.7,
+          "cpuCuadroMaxMs": 2.8,
+          "cpuCuadroP99Ms": 2.8,
+          "cpuCuadroPromMs": 1.7,
+          "cuadrosMayores50": 35,
+          "largos": [
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 567 ms)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 567 ms)"
+              ]
+            },
+            {
+              "ms": 583.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 583 ms)"
+              ]
+            },
+            {
+              "ms": 583.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 585 ms)"
+              ]
+            },
+            {
+              "ms": 549.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 585 ms)"
+              ]
+            },
+            {
+              "ms": 583.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 579 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 579 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 571 ms)"
+              ]
+            },
+            {
+              "ms": 633.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 626 ms)"
+              ]
+            },
+            {
+              "ms": 566.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 626 ms)"
+              ]
+            },
+            {
+              "ms": 566.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 567 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 569 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 35,
+          "tareaLargaMaxMs": 667,
+          "drawCalls": 78,
+          "triangulos": 241398,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 20595,
+          "esperaMs": 20550,
+          "tareaJsMaxMs": 5.1,
+          "tareaJsTop": [
+            "(anon)  3.9 ms",
+            "s index-B1AAfPZE.js:329 1.2 ms"
+          ]
+        },
+        {
+          "accion": "furgon estudio: volver a cerrar",
+          "cuadros3d": 35,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 633.3,
+          "renderCpuMaxMs": 2.3,
+          "cpuCuadroMaxMs": 2.5,
+          "cpuCuadroP99Ms": 2.5,
+          "cpuCuadroPromMs": 1.6,
+          "cuadrosMayores50": 35,
+          "largos": [
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 603 ms)"
+              ]
+            },
+            {
+              "ms": 583.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 603 ms)"
+              ]
+            },
+            {
+              "ms": 583.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 585 ms)"
+              ]
+            },
+            {
+              "ms": 533.4,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 577 ms)"
+              ]
+            },
+            {
+              "ms": 600,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 597 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 597 ms)"
+              ]
+            },
+            {
+              "ms": 533.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 568 ms)"
+              ]
+            },
+            {
+              "ms": 549.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 550 ms)"
+              ]
+            },
+            {
+              "ms": 566.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 552 ms)"
+              ]
+            },
+            {
+              "ms": 566.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 572 ms)"
+              ]
+            },
+            {
+              "ms": 583.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 583 ms)"
+              ]
+            },
+            {
+              "ms": 550,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 583 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 35,
+          "tareaLargaMaxMs": 623,
+          "drawCalls": 78,
+          "triangulos": 241398,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 20320,
+          "esperaMs": 20275,
+          "tareaJsMaxMs": 3.1,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 1.6 ms",
+            "Om index-B1AAfPZE.js:82 1.6 ms"
+          ]
+        },
+        {
+          "accion": "furgon exterior: Ver en acción",
+          "cuadros3d": 18,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1350,
+          "renderCpuMaxMs": 2.4,
+          "cpuCuadroMaxMs": 2.5,
+          "cpuCuadroP99Ms": 2.5,
+          "cpuCuadroPromMs": 1.7,
+          "cuadrosMayores50": 17,
+          "largos": [
+            {
+              "ms": 1150,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1152 ms)"
+              ]
+            },
+            {
+              "ms": 1099.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1152 ms)"
+              ]
+            },
+            {
+              "ms": 1099.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1099 ms)"
+              ]
+            },
+            {
+              "ms": 1116.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1130 ms)"
+              ]
+            },
+            {
+              "ms": 1083.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1130 ms)"
+              ]
+            },
+            {
+              "ms": 1150,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1152 ms)"
+              ]
+            },
+            {
+              "ms": 1133.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1152 ms)"
+              ]
+            },
+            {
+              "ms": 1266.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1253 ms)"
+              ]
+            },
+            {
+              "ms": 1283.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1286 ms)"
+              ]
+            },
+            {
+              "ms": 1249.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1286 ms)"
+              ]
+            },
+            {
+              "ms": 1283.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1275 ms)"
+              ]
+            },
+            {
+              "ms": 1266.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1275 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 18,
+          "tareaLargaMaxMs": 1350,
+          "drawCalls": 85,
+          "triangulos": 257665,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 20888,
+          "esperaMs": 20848,
+          "tareaJsMaxMs": 2.7,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 2.1 ms",
+            "equ index-B1AAfPZE.js:82 0.6 ms"
+          ]
+        },
+        {
+          "accion": "furgon exterior: volver a cerrar",
+          "cuadros3d": 28,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1383.2,
+          "renderCpuMaxMs": 2.2,
+          "cpuCuadroMaxMs": 2.5,
+          "cpuCuadroP99Ms": 2.5,
+          "cpuCuadroPromMs": 1.7,
+          "cuadrosMayores50": 28,
+          "largos": [
+            {
+              "ms": 1299.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1249 ms)"
+              ]
+            },
+            {
+              "ms": 1316.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1304 ms)"
+              ]
+            },
+            {
+              "ms": 1283.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1304 ms)"
+              ]
+            },
+            {
+              "ms": 1299.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1310 ms)"
+              ]
+            },
+            {
+              "ms": 1316.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1310 ms)"
+              ]
+            },
+            {
+              "ms": 1299.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1306 ms)"
+              ]
+            },
+            {
+              "ms": 1316.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1319 ms)"
+              ]
+            },
+            {
+              "ms": 1300,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1319 ms)"
+              ]
+            },
+            {
+              "ms": 1349.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1344 ms)"
+              ]
+            },
+            {
+              "ms": 1366.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1372 ms)"
+              ]
+            },
+            {
+              "ms": 1316.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1372 ms)"
+              ]
+            },
+            {
+              "ms": 1383.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1395 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 28,
+          "tareaLargaMaxMs": 1395,
+          "drawCalls": 84,
+          "triangulos": 257664,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 35150,
+          "esperaMs": 20602,
+          "tareaJsMaxMs": 3.1,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 1.7 ms",
+            "(anon)  1.5 ms"
+          ]
+        },
+        {
+          "accion": "escena → exterior",
+          "cuadros3d": 3,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1899.9,
+          "renderCpuMaxMs": 2.8,
+          "cpuCuadroMaxMs": 3.5,
+          "cpuCuadroP99Ms": 3.5,
+          "cpuCuadroPromMs": 2.1,
+          "cuadrosMayores50": 2,
+          "largos": [
+            {
+              "ms": 1899.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1905 ms)"
+              ]
+            },
+            {
+              "ms": 1249.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1905 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 2,
+          "tareaLargaMaxMs": 1905,
+          "drawCalls": 85,
+          "triangulos": 257665,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 3966,
+          "esperaMs": 3930,
+          "tareaJsMaxMs": 4.9,
+          "tareaJsTop": [
+            "Nm index-B1AAfPZE.js:82 1.1 ms",
+            "s index-B1AAfPZE.js:329 0.7 ms",
+            "(garbage collector)  0.7 ms",
+            "Om index-B1AAfPZE.js:82 0.6 ms"
+          ],
+          "cambioEscena": {
+            "a": "exterior",
+            "ms": 1921,
+            "velo": false,
+            "app": 2,
+            "cuadro": 1907,
+            "cuadros": 2
+          }
+        },
+        {
+          "accion": "exterior: órbita de cámara 3 s",
+          "cuadros3d": 15,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1466.7,
+          "renderCpuMaxMs": 2.3,
+          "cpuCuadroMaxMs": 2.4,
+          "cpuCuadroP99Ms": 2.4,
+          "cpuCuadroPromMs": 1.7,
+          "cuadrosMayores50": 14,
+          "largos": [
+            {
+              "ms": 1316.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1318 ms)"
+              ]
+            },
+            {
+              "ms": 1299.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1318 ms)"
+              ]
+            },
+            {
+              "ms": 1350,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1353 ms)"
+              ]
+            },
+            {
+              "ms": 1299.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1353 ms)"
+              ]
+            },
+            {
+              "ms": 1350.1,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1345 ms)"
+              ]
+            },
+            {
+              "ms": 1316.5,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1345 ms)"
+              ]
+            },
+            {
+              "ms": 1383.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1372 ms)"
+              ]
+            },
+            {
+              "ms": 1316.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1372 ms)"
+              ]
+            },
+            {
+              "ms": 1333.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1328 ms)"
+              ]
+            },
+            {
+              "ms": 1366.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1361 ms)"
+              ]
+            },
+            {
+              "ms": 1350,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1361 ms)"
+              ]
+            },
+            {
+              "ms": 1416.5,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1418 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 15,
+          "tareaLargaMaxMs": 1472,
+          "drawCalls": 83,
+          "triangulos": 257663,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 19110,
+          "esperaMs": 12449,
+          "tareaJsMaxMs": 3.3,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 1.9 ms",
+            "(garbage collector)  0.7 ms",
+            "ht index-B1AAfPZE.js:37 0.7 ms"
+          ]
+        },
+        {
+          "accion": "escena → ruta",
+          "cuadros3d": 33,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 3049.9,
+          "renderCpuMaxMs": 4.9,
+          "cpuCuadroMaxMs": 4.9,
+          "cpuCuadroP99Ms": 4.9,
+          "cpuCuadroPromMs": 2.4,
+          "cuadrosMayores50": 31,
+          "largos": [
+            {
+              "ms": 1449.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1384 ms)"
+              ]
+            },
+            {
+              "ms": 1433.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1430 ms)"
+              ]
+            },
+            {
+              "ms": 1383.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1430 ms)"
+              ]
+            },
+            {
+              "ms": 1416.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1405 ms)"
+              ]
+            },
+            {
+              "ms": 1416.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1423 ms)"
+              ]
+            },
+            {
+              "ms": 1433.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1427 ms)"
+              ]
+            },
+            {
+              "ms": 1416.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1427 ms)"
+              ]
+            },
+            {
+              "ms": 1383.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1413 ms)"
+              ]
+            },
+            {
+              "ms": 1450,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1441 ms)"
+              ]
+            },
+            {
+              "ms": 1416.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1441 ms)"
+              ]
+            },
+            {
+              "ms": 1433.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1432 ms)"
+              ]
+            },
+            {
+              "ms": 2816.5,
+              "causas": [
+                "creación de 3 geometría(s)"
+              ]
+            }
+          ],
+          "tareasLargas": 32,
+          "tareaLargaMaxMs": 3036,
+          "drawCalls": 109,
+          "triangulos": 214979,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 25,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 54075,
+          "esperaMs": 30419,
+          "tareaJsMaxMs": 7,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 3.4 ms",
+            "Ao index-B1AAfPZE.js:76 0.6 ms",
+            "Dd index-B1AAfPZE.js:78 0.6 ms",
+            "ce index-B1AAfPZE.js:9 0.6 ms"
+          ],
+          "cambioEscena": {
+            "a": "ruta",
+            "ms": 4859,
+            "velo": false,
+            "app": 5,
+            "cuadro": 1815,
+            "cuadros": 3
+          }
+        },
+        {
+          "accion": "ruta: órbita de cámara 3 s",
+          "cuadros3d": 23,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 1983.2,
+          "renderCpuMaxMs": 3.2,
+          "cpuCuadroMaxMs": 3.4,
+          "cpuCuadroP99Ms": 3.4,
+          "cpuCuadroPromMs": 2.2,
+          "cuadrosMayores50": 23,
+          "largos": [
+            {
+              "ms": 1949.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1879 ms)"
+              ]
+            },
+            {
+              "ms": 1833.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1879 ms)"
+              ]
+            },
+            {
+              "ms": 1799.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1832 ms)"
+              ]
+            },
+            {
+              "ms": 1800,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1799 ms)"
+              ]
+            },
+            {
+              "ms": 1849.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1855 ms)"
+              ]
+            },
+            {
+              "ms": 1849.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1855 ms)"
+              ]
+            },
+            {
+              "ms": 1833.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1841 ms)"
+              ]
+            },
+            {
+              "ms": 1866.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1871 ms)"
+              ]
+            },
+            {
+              "ms": 1833.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1871 ms)"
+              ]
+            },
+            {
+              "ms": 1933.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1928 ms)"
+              ]
+            },
+            {
+              "ms": 1883.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1928 ms)"
+              ]
+            },
+            {
+              "ms": 1850,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1877 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 23,
+          "tareaLargaMaxMs": 1974,
+          "drawCalls": 109,
+          "triangulos": 214979,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 41675,
+          "esperaMs": 13679,
+          "tareaJsMaxMs": 4,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 3.3 ms",
+            "computeElementStyleVisibilityVisible  0.8 ms"
+          ]
+        },
+        {
+          "accion": "escena → estudio",
+          "cuadros3d": 66,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 3899.8,
+          "renderCpuMaxMs": 5.6,
+          "cpuCuadroMaxMs": 6,
+          "cpuCuadroP99Ms": 6,
+          "cpuCuadroPromMs": 1.9,
+          "cuadrosMayores50": 64,
+          "largos": [
+            {
+              "ms": 1866.5,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1796 ms)"
+              ]
+            },
+            {
+              "ms": 1816.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1807 ms)"
+              ]
+            },
+            {
+              "ms": 1783.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1807 ms)"
+              ]
+            },
+            {
+              "ms": 1916.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1902 ms)"
+              ]
+            },
+            {
+              "ms": 1933.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1932 ms)"
+              ]
+            },
+            {
+              "ms": 1900,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1932 ms)"
+              ]
+            },
+            {
+              "ms": 2083.1,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2082 ms)"
+              ]
+            },
+            {
+              "ms": 1900,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2082 ms)"
+              ]
+            },
+            {
+              "ms": 2016.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2018 ms)"
+              ]
+            },
+            {
+              "ms": 1949.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2018 ms)"
+              ]
+            },
+            {
+              "ms": 1883.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1942 ms)"
+              ]
+            },
+            {
+              "ms": 3899.8,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 3904 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 64,
+          "tareaLargaMaxMs": 3904,
+          "drawCalls": 77,
+          "triangulos": 241397,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 58187,
+          "esperaMs": 30033,
+          "tareaJsMaxMs": 10.2,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 5.2 ms",
+            "(garbage collector)  1.3 ms",
+            "set renderToScreen post-BVimCDQy.js:5 0.7 ms",
+            "iw index-B1AAfPZE.js:82 0.7 ms"
+          ],
+          "cambioEscena": {
+            "a": "estudio",
+            "ms": 4511,
+            "velo": false,
+            "app": 5,
+            "cuadro": 663,
+            "cuadros": 3
+          }
+        },
+        {
+          "accion": "ruta: 20 s circulando",
+          "cuadros3d": 10,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 2283.2,
+          "renderCpuMaxMs": 3.4,
+          "cpuCuadroMaxMs": 5.5,
+          "cpuCuadroP99Ms": 5.5,
+          "cpuCuadroPromMs": 2.8,
+          "cuadrosMayores50": 10,
+          "largos": [
+            {
+              "ms": 2016.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1953 ms)"
+              ]
+            },
+            {
+              "ms": 2283.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2271 ms)"
+              ]
+            },
+            {
+              "ms": 2049.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2271 ms)"
+              ]
+            },
+            {
+              "ms": 2183.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2171 ms)"
+              ]
+            },
+            {
+              "ms": 2016.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2171 ms)"
+              ]
+            },
+            {
+              "ms": 1850,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2022 ms)"
+              ]
+            },
+            {
+              "ms": 1949.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1944 ms)"
+              ]
+            },
+            {
+              "ms": 2266.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2273 ms)"
+              ]
+            },
+            {
+              "ms": 2199.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2273 ms)"
+              ]
+            },
+            {
+              "ms": 1883.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2194 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 10,
+          "tareaLargaMaxMs": 2273,
+          "drawCalls": 109,
+          "triangulos": 214979,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 20011,
+          "esperaMs": 1,
+          "tareaJsMaxMs": 6,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 3.6 ms",
+            "Om index-B1AAfPZE.js:82 1.2 ms",
+            "Ly index-B1AAfPZE.js:327 0.6 ms",
+            "u index-B1AAfPZE.js:17 0.5 ms"
+          ]
+        },
+        {
+          "accion": "ruta: Ver en acción (frena + abre)",
+          "cuadros3d": 74,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 2366.5,
+          "renderCpuMaxMs": 3.5,
+          "cpuCuadroMaxMs": 5.4,
+          "cpuCuadroP99Ms": 5.4,
+          "cpuCuadroPromMs": 2.6,
+          "cuadrosMayores50": 74,
+          "largos": [
+            {
+              "ms": 2083.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2002 ms)"
+              ]
+            },
+            {
+              "ms": 1983.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2002 ms)"
+              ]
+            },
+            {
+              "ms": 2183.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2189 ms)"
+              ]
+            },
+            {
+              "ms": 1949.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2189 ms)"
+              ]
+            },
+            {
+              "ms": 1883.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1955 ms)"
+              ]
+            },
+            {
+              "ms": 2116.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2124 ms)"
+              ]
+            },
+            {
+              "ms": 2299.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2291 ms)"
+              ]
+            },
+            {
+              "ms": 1999.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2291 ms)"
+              ]
+            },
+            {
+              "ms": 1933.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1998 ms)"
+              ]
+            },
+            {
+              "ms": 2049.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2048 ms)"
+              ]
+            },
+            {
+              "ms": 2199.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2195 ms)"
+              ]
+            },
+            {
+              "ms": 2133.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2195 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 74,
+          "tareaLargaMaxMs": 2360,
+          "drawCalls": 109,
+          "triangulos": 214979,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 143683,
+          "esperaMs": 1,
+          "tareaJsMaxMs": 5.6,
+          "tareaJsTop": [
+            "Om index-B1AAfPZE.js:82 3.3 ms",
+            "s index-B1AAfPZE.js:329 2.2 ms"
+          ],
+          "estadoCamion": {
+            "estado": "FRENANDO"
+          }
+        },
+        {
+          "accion": "ruta: volver a cerrar (cierra + arranca)",
+          "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.",
+          "estadoCamion": {
+            "estado": "ABRIENDO",
+            "historia": [
+              "DETENIDO",
+              "DETENIDO",
+              "ARRANCANDO",
+              "FRENANDO",
+              "ABRIENDO"
+            ]
+          }
+        },
+        {
+          "accion": "ruta: 10 s circulando",
+          "cuadros3d": 6,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 2000,
+          "renderCpuMaxMs": 3.4,
+          "cpuCuadroMaxMs": 3.7,
+          "cpuCuadroP99Ms": 3.7,
+          "cpuCuadroPromMs": 2.4,
+          "cuadrosMayores50": 6,
+          "largos": [
+            {
+              "ms": 1916.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1915 ms)"
+              ]
+            },
+            {
+              "ms": 1933.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1948 ms)"
+              ]
+            },
+            {
+              "ms": 2000,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1992 ms)"
+              ]
+            },
+            {
+              "ms": 1916.5,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1992 ms)"
+              ]
+            },
+            {
+              "ms": 1866.7,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1923 ms)"
+              ]
+            },
+            {
+              "ms": 1799.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1853 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 6,
+          "tareaLargaMaxMs": 1992,
+          "drawCalls": 109,
+          "triangulos": 214979,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 10010,
+          "esperaMs": 1,
+          "tareaJsMaxMs": 4.9,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 3.0 ms",
+            "Pk.e.unstable_now index-B1AAfPZE.js:64 0.6 ms",
+            "(garbage collector)  0.6 ms",
+            "evaluate  0.6 ms"
+          ],
+          "estadoCamion": {
+            "estado": "ABRIENDO",
+            "km": 0
+          }
+        },
+        {
+          "accion": "ruta: Manejar 8 s (W/A/D)",
+          "cuadros3d": 22,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 2033.2,
+          "renderCpuMaxMs": 2.7,
+          "cpuCuadroMaxMs": 2.9,
+          "cpuCuadroP99Ms": 2.9,
+          "cpuCuadroPromMs": 2.2,
+          "cuadrosMayores50": 22,
+          "largos": [
+            {
+              "ms": 2033.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1971 ms)"
+              ]
+            },
+            {
+              "ms": 1983.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1983 ms)"
+              ]
+            },
+            {
+              "ms": 1966.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1983 ms)"
+              ]
+            },
+            {
+              "ms": 1916.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1950 ms)"
+              ]
+            },
+            {
+              "ms": 1816.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1928 ms)"
+              ]
+            },
+            {
+              "ms": 1866.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1865 ms)"
+              ]
+            },
+            {
+              "ms": 1866.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1865 ms)"
+              ]
+            },
+            {
+              "ms": 1849.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1860 ms)"
+              ]
+            },
+            {
+              "ms": 1866.5,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1866 ms)"
+              ]
+            },
+            {
+              "ms": 1933.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1930 ms)"
+              ]
+            },
+            {
+              "ms": 1833.3,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1845 ms)"
+              ]
+            },
+            {
+              "ms": 1816.6,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1845 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 22,
+          "tareaLargaMaxMs": 1983,
+          "drawCalls": 109,
+          "triangulos": 214979,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 39563,
+          "esperaMs": 1,
+          "tareaJsMaxMs": 9.9,
+          "tareaJsTop": [
+            "s index-B1AAfPZE.js:329 8.7 ms",
+            "(anon)  1.2 ms"
+          ]
+        },
+        {
+          "accion": "ruta: Tu marca (apaga Manejar)",
+          "cuadros3d": 8,
+          "fpsPromedio": null,
+          "fps1PorCiento": null,
+          "cuadroMaxMs": 2250,
+          "renderCpuMaxMs": 2.7,
+          "cpuCuadroMaxMs": 3.2,
+          "cpuCuadroP99Ms": 3.2,
+          "cpuCuadroPromMs": 2.7,
+          "cuadrosMayores50": 8,
+          "largos": [
+            {
+              "ms": 2050,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1963 ms)"
+              ]
+            },
+            {
+              "ms": 1899.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1963 ms)"
+              ]
+            },
+            {
+              "ms": 1983.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1976 ms)"
+              ]
+            },
+            {
+              "ms": 2250,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2246 ms)"
+              ]
+            },
+            {
+              "ms": 1949.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2246 ms)"
+              ]
+            },
+            {
+              "ms": 1999.9,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 1992 ms)"
+              ]
+            },
+            {
+              "ms": 2000,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2000 ms)"
+              ]
+            },
+            {
+              "ms": 1983.2,
+              "causas": [
+                "JavaScript del hilo principal (tarea larga de 2000 ms)"
+              ]
+            }
+          ],
+          "tareasLargas": 8,
+          "tareaLargaMaxMs": 2246,
+          "drawCalls": 107,
+          "triangulos": 214205,
+          "delta": {
+            "programas": 0,
+            "texturas": 0,
+            "geometrias": 0,
+            "reconstrucciones": 0,
+            "reconstruccionMs": 0
+          },
+          "duracionMs": 15087,
+          "esperaMs": 2,
+          "tareaJsMaxMs": 5.8,
+          "tareaJsTop": [
+            "sf index-B1AAfPZE.js:40 1.9 ms",
+            "(garbage collector)  0.9 ms",
+            "(anon)  0.6 ms",
+            "g1 index-B1AAfPZE.js:40 0.6 ms"
+          ],
+          "manejarDespues": false
+        }
+      ]
+    }
+  }
+}

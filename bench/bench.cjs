@@ -36,6 +36,8 @@ const QUICK = !!args.rapido || !!args.quick;
 const PROFILE = args.perfil || args.profile || 'ambos';
 const LABEL = typeof args.etiqueta === 'string' ? args.etiqueta : typeof args.label === 'string' ? args.label : '';
 const LONG_MS = 50;
+/** Espera máxima de cada etapa del ciclo de la Ruta (con dibujo por software en escritorio, la simulación avanza ~0,1 s por cuadro). */
+const ESPERA_RUTA = Number(args['espera-ruta'] || 120000);
 /**
  * Modo "proxy" (sin GPU): dibuja a 1/4 de resolución para que el rasterizador por software
  * no tape todo. Sirve para ver los picos que vienen de la CPU (shaders, reconstrucciones,
@@ -476,12 +478,12 @@ async function runProfile(browser, prof) {
     await step(page, results, 'ruta: 20 s circulando', () => sleep(20000), { min: 0, max: 1, quiet: 0 });
     await step(page, results, 'ruta: Ver en acción (frena + abre)', async () => {
       await page.locator('[data-testid="tb-accion"]').click();
-      await page.waitForFunction(() => (window.__vehicle?.state ?? '') === 'ABIERTO', null, { timeout: 120000 }).catch(() => undefined);
+      await page.waitForFunction(() => (window.__vehicle?.state ?? '') === 'ABIERTO', null, { timeout: ESPERA_RUTA, polling: 1000 }).catch(() => undefined);
     }, { min: 0, max: 1, quiet: 0 });
     results[results.length - 1].estadoCamion = await page.evaluate(() => ({ estado: window.__vehicle?.state }));
     await step(page, results, 'ruta: volver a cerrar (cierra + arranca)', async () => {
       await page.locator('[data-testid="tb-accion"]').click();
-      await page.waitForFunction(() => (window.__vehicle?.state ?? '') === 'CIRCULANDO', null, { timeout: 120000 }).catch(() => undefined);
+      await page.waitForFunction(() => (window.__vehicle?.state ?? '') === 'CIRCULANDO', null, { timeout: ESPERA_RUTA, polling: 1000 }).catch(() => undefined);
     }, { min: 0, max: 1, quiet: 0 });
     results[results.length - 1].estadoCamion = await page.evaluate(() => ({ estado: window.__vehicle?.state, historia: window.__vehicle?.history?.slice(-8) }));
     await step(page, results, 'ruta: 10 s circulando', () => sleep(10000), { min: 0, max: 1, quiet: 0 });

@@ -122,3 +122,15 @@ rangos) es **de demo** y vive en `src/config/*.json` para que el fabricante lo r
 | Térmico | 94.800 (14,5 m, 80 mm) | panel 60 −3.100 / 100 +3.800 / 120 +7.600; congelado +4.600; sin motor −7.200; rieles +5.400 |
 | Portacontenedor | 41.500 (1 × 40') | 2 × 20' +1.900; extensible +9.800; 1 × 20' −6.500 |
 | Equipos | 52.000 (plataforma) | perforadora +96.000 (+4.200/m de mástil); hormigonera +38.500 (+5.200/m³); módulos por metro |
+
+## Auditoría de diciembre (ver `docs/informes/auditoria-2026-12.md`)
+
+- **Tu marca en la Ruta**: la cámara va del lado del sol (encuadre espejado) en vez de agregar una luz de relleno.
+- **Manejar** se apaga al salir de la Ruta, al entrar a Tu marca, al abrir Resumen o Cotización y con "Ver en acción"
+  (que pasa al piloto automático: frena → abre).
+- **Path tracing solo con `KHR_parallel_shader_compile`**; sin la extensión, opción B. La escena y la BVH se arman en
+  un worker; la preparación empieza después de la primera interacción.
+- **Cartel de carga** con etapas reales; se funde al segundo cuadro con el semi completo.
+- **Medición sin GPU**: el benchmark agrega CPU por cuadro y tarea de JavaScript más larga (perfil de V8, sin contar
+  llamadas WebGL); los fps y el cuadro máximo con SwiftShader se informan tal cual, sin darlos por buenos.
+- **Precios de las tarjetas de tipo**: se calculan en el acto (probé diferirlos y mostraban un instante el anterior).
