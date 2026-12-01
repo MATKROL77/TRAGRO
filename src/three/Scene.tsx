@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react';
 import type * as THREE from 'three';
-import { useThree } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { useStore, type EnvId } from '@/state/store';
 import { setCargoDust, setCargoScene } from './cargoFx';
 import { tierSettings } from '@/render-kit/quality/tiers';
@@ -44,11 +44,33 @@ export function Scene() {
     invalidate();
   }, [calidad, invalidate]);
 
+  // Medición del cambio de escena: desde el pedido hasta el primer cuadro con la escena nueva.
+  const pending = useRef<{ to: EnvId; t0: number; veil: boolean; tApply?: number; frames: number } | null>(null);
+  useFrame(() => {
+    const p = pending.current;
+    if (!p) return;
+    p.frames++;
+    if (shown !== p.to) return;
+    pending.current = null;
+    const tFrame = performance.now();
+    requestAnimationFrame(() => {
+      const now = performance.now();
+      const log = ((window as unknown as { __cambiosEscena?: { a: EnvId; ms: number; velo: boolean; app: number; cuadro: number; cuadros: number }[] }).__cambiosEscena ??= []);
+      // app: del clic a la escena nueva montada; cuadro: lo que tarda en dibujarse ese primer cuadro.
+      log.push({ a: p.to, ms: Math.round(now - p.t0), velo: p.veil, app: Math.round((p.tApply ?? tFrame) - p.t0), cuadro: Math.round(now - tFrame), cuadros: p.frames });
+    });
+  });
+
   useEffect(() => {
     let cancelled = false;
+    const ready = env === 'estudio' || !!comps.current[env as Outdoor];
+    if (env !== shown) pending.current = { to: env, t0: performance.now(), veil: !ready, frames: 0 };
     const apply = (next: EnvId) => {
       if (cancelled) return;
-      viewer()?.crossfade(650);
+      // Con el velo puesto (escena que se preparó en el acto) el velo hace la transición; si no,
+      // fundido cruzado desde el último cuadro.
+      if (ready) viewer()?.crossfade(650);
+      if (pending.current) pending.current.tApply = performance.now();
       setCargoScene(next);
       setShown(next);
       invalidate();

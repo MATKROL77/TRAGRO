@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
 import { brand, groupDef, ral } from '@/core/catalog';
 import { useStore } from '@/state/store';
+import { markLoad } from '@/state/loadProgress';
 import { markActive } from './activity';
 import type { AnimState } from './build';
 import { upgradeMaterials } from './ktx';
@@ -18,6 +19,9 @@ import { refineControl, refineState } from '@/render-kit/refine/ProgressiveRefin
 import { viewer } from './viewerApi';
 import { buildStats } from '@/render-kit/debug/frameStats';
 import { applyShadowBudget } from '@/render-kit/quality/shadowBudget';
+
+/** Primer modelo armado (se reutiliza mientras la escena inicial espera recursos). */
+let firstModel: { key: string; model: TrailerModel } | null = null;
 
 /** Modelo actual (para cámaras, hotspots y capturas). */
 export const currentModel: { value: TrailerModel | null } = { value: null };
@@ -79,7 +83,19 @@ export function TrailerObject() {
     if (buildTimes.length > 400) buildTimes.shift();
     return m;
   };
-  const [model, setModel] = useState<TrailerModel>(() => build(cfgRef.current));
+  // El primer armado se guarda: si la escena todavía espera recursos (Suspense), React vuelve a
+  // renderizar este componente y no hay que armar el modelo otra vez.
+  const [model, setModel] = useState<TrailerModel>(() => {
+    const k = geometryKey(cfgRef.current);
+    if (firstModel && firstModel.key === k) return firstModel.model;
+    const m = build(cfgRef.current);
+    firstModel = { key: k, model: m };
+    markLoad('modelo', 1);
+    return m;
+  });
+  useEffect(() => {
+    if (firstModel?.model === model) firstModel = null;
+  }, [model]);
   const wanted = useRef(key);
   useEffect(() => {
     wanted.current = key;

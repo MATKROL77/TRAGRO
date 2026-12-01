@@ -7,6 +7,8 @@ import { tierSettings } from '@/render-kit/quality/tiers';
 
 /** En celulares el HDRI del estudio va a 256 px (131 KB en lugar de 390 KB). */
 const SMALL = typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 900px), (pointer: coarse)').matches;
+/** HDRI del estudio (lo descarga antes, con progreso, la pantalla de carga). */
+export const STUDIO_HDR = SMALL ? '/assets/hdri/studio_256.hdr' : '/assets/hdri/studio_512.hdr';
 
 /**
  * Tamaño del cubo de entorno: igual al del exterior (PMREM de un HDRI de 1k = 256).
@@ -71,7 +73,7 @@ export function Studio({ visible = true }: { visible?: boolean }) {
       <Backdrop top={STUDIO_BG_TOP} bottom={STUDIO_BG_BOTTOM} />
       <Floor color="#d8d1c5" />
       {/* HDRI de estudio local + softboxes para dibujar reflejos largos sobre la caja. */}
-      <Environment files={SMALL ? '/assets/hdri/studio_256.hdr' : '/assets/hdri/studio_512.hdr'} resolution={ENV_CUBE} frames={1} environmentIntensity={0.62} environmentRotation={[0, Math.PI * 0.62, 0]}>
+      <Environment files={STUDIO_HDR} resolution={ENV_CUBE} frames={1} environmentIntensity={0.62} environmentRotation={[0, Math.PI * 0.62, 0]}>
         <Lightformer form="rect" intensity={5} color="#ffffff" position={[0, 14, 0]} rotation-x={Math.PI / 2} scale={[34, 5, 1]} />
         <Lightformer form="rect" intensity={1.15} color="#fff4e6" position={[10, 6, 22]} rotation-y={Math.PI} scale={[26, 6, 1]} />
         <Lightformer form="rect" intensity={1.3} color="#e6eeff" position={[-24, 6, -4]} rotation-y={Math.PI / 2} scale={[16, 8, 1]} />

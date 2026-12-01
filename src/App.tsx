@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { LazyMotion, domAnimation } from 'framer-motion';
-import { useProgress } from '@react-three/drei';
 import { brand } from './core/catalog';
 import { HTML_LANG, useI18n } from './i18n';
 import { useStore } from './state/store';
@@ -12,6 +11,7 @@ import { HotspotCard } from './ui/HotspotCard';
 import { Icon } from './ui/Icon';
 import { MobileBar } from './ui/MobileBar';
 import { LoadingScreen } from './ui/LoadingScreen';
+import { loadProgress, onLoadProgress } from './state/loadProgress';
 import { Notices } from './ui/Notices';
 import { PriceHead } from './ui/PriceHead';
 import { Button, Modal } from './ui/primitives';
@@ -143,14 +143,10 @@ function ViewerHint() {
 
 function Loader() {
   const ready = useStore((s) => s.ready);
-  const { progress, active, total } = useProgress();
-  const [shown, setShown] = useState(5);
-  useEffect(() => {
-    // Progreso real: descarga de assets (hasta 88 %), construcción del modelo y primer cuadro.
-    const target = ready ? 100 : total === 0 ? 8 : active ? 8 + progress * 0.8 : 92;
-    setShown((p) => Math.max(p, target));
-  }, [progress, active, total, ready]);
-  return <LoadingScreen progress={shown} done={ready} />;
+  // Progreso real (src/state/loadProgress.ts): descargas críticas, modelo armado y primer cuadro.
+  const [shown, setShown] = useState(() => loadProgress());
+  useEffect(() => onLoadProgress((p) => setShown((prev) => Math.max(prev, p))), []);
+  return <LoadingScreen progress={ready ? 100 : Math.min(99, shown)} done={ready} />;
 }
 
 export function App() {

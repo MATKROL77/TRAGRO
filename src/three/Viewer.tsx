@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useProgress } from '@react-three/drei';
 import type { OrbitControls as OrbitImpl } from 'three-stdlib';
 import { useStore } from '@/state/store';
 import { isActive } from './activity';
@@ -11,6 +10,8 @@ import { composerRef } from './composerRef';
 import { Hotspots } from './Hotspots';
 import { Preloader } from './Preloader';
 import { Scene } from './Scene';
+import { STUDIO_HDR } from './Studio';
+import { markLoad, prefetchCritical } from '@/state/loadProgress';
 import { Tractor } from './Tractor';
 import { TrailerObject, buildTimes, currentModel } from './TrailerObject';
 import { registerViewer, type SnapshotOptions } from './viewerApi';
@@ -31,7 +32,10 @@ import { tierSettings } from '@/render-kit/quality/tiers';
 let snapAcc: FrameAccumulator | null = null;
 
 // El postprocesado (≈160 KB) se baja aparte, en paralelo con el HDRI: no pesa en la carga inicial.
-const Effects = lazy(() => import('./Effects'));
+const loadEffects = () => import('./Effects');
+const Effects = lazy(loadEffects);
+// Descargas críticas de la primera imagen, con progreso real para el cartel de carga.
+if (typeof window !== 'undefined') prefetchCritical(STUDIO_HDR, loadEffects);
 // Panel de rendimiento: solo con ?debug=1 (chunk aparte, no entra en el bundle principal).
 const PerfOverlay = lazy(() => import('@/render-kit/debug/PerfOverlay'));
 // Camión circulando en la ruta: se carga con la escena (chunk aparte).
@@ -407,14 +411,18 @@ function RouteMount() {
   ) : null;
 }
 
-/** Avisa a la UI cuando el primer cuadro completo ya está en pantalla. */
+/**
+ * Avisa a la UI cuando el semi completo ya está en pantalla. Está dentro del mismo Suspense que la
+ * escena y el equipo: sus cuadros solo cuentan cuando todo eso ya se dibuja. Lo que carga después
+ * (texturas KTX2, otras escenas) no lo demora.
+ */
 function ReadySignal() {
   const done = useRef(false);
   const frames = useRef(0);
-  const { active } = useProgress();
   useFrame(() => {
-    if (done.current || active) return;
+    if (done.current || !currentModel.value) return;
     frames.current++;
+    markLoad('cuadro', frames.current / 2);
     if (frames.current >= 2) {
       done.current = true;
       (window as unknown as { __readyAt: number }).__readyAt = performance.now();
@@ -459,6 +467,21 @@ export function Viewer() {
         ) : null}
       </Canvas>
       <canvas ref={overlay} className="viewer-fade" aria-hidden="true" />
+      <SceneVeil />
+    </div>
+  );
+}
+
+/**
+ * Velo de transición: si se pide una escena que todavía no terminó de prepararse, el visor se
+ * funde enseguida a un fondo neutro con un indicador (nunca queda la escena vieja congelada) y se
+ * descubre con un fundido cuando la nueva está lista.
+ */
+function SceneVeil() {
+  const on = useStore((s) => s.ui.cargandoEntorno);
+  return (
+    <div className={`scene-veil ${on ? 'is-on' : ''}`} aria-hidden="true" data-testid="velo-escena">
+      <span className="scene-veil-spin" />
     </div>
   );
 }
