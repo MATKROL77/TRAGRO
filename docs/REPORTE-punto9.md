@@ -73,13 +73,37 @@ El mixer queda en ~45 % del ancho: es más alto que ancho y el encuadre no corta
 - Panel de Campo compacto (≤ 56 px, una fila) en ventanas de < 600 px de alto o < 900 px de ancho:
   `sembradora-campo-mobile.png`.
 - `?maquina=X` sin `cfg` abre la última configuración guardada de esa máquina, o la recomendada.
-- Verificación (`node tools/report/verify-idle.mjs`, resultado en `docs/capturas/reporte/verificacion.json`): con la
-  ventana visible y con foco, quieto en Estudio el refinado arranca a ~0,8–1,3 s de quietud de la escena, hotspots y
-  etiquetas se ocultan tras 1 s de puntero quieto y vuelven al mover el puntero (~20–200 ms); arrastrar corta el
-  refinado. Contraste de la luz de estudio (sembradora): luminancia p5 65 · p50 201 · p95 244, fondo 194.
-- Dos errores encontrados y corregidos al verificar: el ruido de punto flotante de OrbitControls cortaba el refinado
-  para siempre (ahora se compara con tolerancia) y la inercia de la cámara dependía de los cuadros por segundo (con
-  pocos fps duraba muchos segundos; ahora dura lo mismo a cualquier fps).
+- Verificación (`node tools/report/verify-idle.mjs`, resultado en `docs/capturas/reporte/verificacion.json`), con la
+  ventana visible y con foco, después de un arrastre corto:
+
+  | Máquina | Refinado arranca tras (quietud) | Cuadro (software) | Etiquetas se ocultan tras puntero quieto | Vuelven al mover | Arrastre corta el refinado | Luminancia p5–p95 |
+  |---|---|---|---|---|---|---|
+  | Sembradora | 1,71 s | 0,61 s | 6,5 s | 20 ms | sí | 65–244 |
+  | Cabezal | 0,97 s | 0,50 s | 5,6 s | 200 ms | sí | 91–244 |
+  | Pulverizadora | 1,80 s | 0,39 s | 5,4 s | 220 ms | sí | 189–244 |
+  | Tolva | 0,88 s | 0,43 s | 5,1 s | 20 ms | sí | 90–244 |
+  | Mixer | 0,93 s | 0,48 s | 5,5 s | 160 ms | sí | 70–244 |
+
+  El refinado espera 0,8 s de escena quieta (medido desde el inicio del cuadro); lo que se ve por encima es la cola
+  de cuadros del renderizador por software (el navegador no arranca un cuadro hasta terminar de dibujar los
+  anteriores en la CPU). Las etiquetas se ocultan cuando hay 1 s de puntero quieto **y** el refinado ya tiene 2
+  muestras: acá eso tarda 4–6 s porque cada muestra es un cuadro de ~0,5 s; con GPU es ~1 s. Fondo de estudio:
+  luminancia 191–195. La pulverizadora tiene poco contraste porque casi todo el encuadre es el tanque blanco y un
+  botalón fino.
+- Errores encontrados y corregidos al verificar: el ruido de punto flotante de OrbitControls cortaba el refinado para
+  siempre (ahora se compara con tolerancia); la inercia de la cámara dependía de los cuadros por segundo (con pocos
+  fps duraba muchos segundos; ahora dura lo mismo a cualquier fps); si llegaba un cuadro antes de los 0,8 s el
+  refinado perdía un ciclo (ahora reprograma la espera), y la espera se contaba desde el fin del dibujo y no desde el
+  inicio del cuadro.
+
+## Pruebas
+
+- `npm run typecheck`, `npm run lint`, `npm test` (77 pruebas, incluye `tests/scene-state.test.ts`): OK.
+- `npx playwright test e2e/flow.spec.ts e2e/machines.spec.ts e2e/screens.spec.ts`: 14 pasan, 3 omitidas por diseño
+  (variantes de celular), 1 falló y se corrigió: el flujo esperaba cotas al plegar en Estudio, que el punto 5 sacó;
+  ahora verifica que no aparecen y que se prenden con "Transport dimensions" (pasa). Las capturas de referencia de
+  `screenshots/` se regeneraron con los modelos nuevos.
+- `node scripts/lod-check.mjs`: las 5 máquinas < 5 %. `node tools/report/cad-e2e.mjs`: pasa.
 
 ## Capturas
 

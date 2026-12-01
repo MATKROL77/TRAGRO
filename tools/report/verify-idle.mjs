@@ -144,7 +144,10 @@ for (const slug of only) {
   await page.mouse.move(cx + 60, cy, { steps: 4 });
   r.refineCutOnDrag = await page.evaluate(() => !window.__sp.refine.active || window.__sp.refine.samples <= 1);
   await page.mouse.up();
-  r.pass = r.visible && r.stillAtRefineLogic !== null && r.stillAtRefineLogic <= 1300 && r.pointerQuietAtLabelsOff !== null && r.pointerQuietAtLabelsOff >= 1000 && r.hotspotHidden !== false && r.labelsBack && r.refineCutOnDrag;
+  // el refinado espera 800 ms; con el renderizador por software el navegador no arranca el cuadro siguiente hasta
+  // terminar de dibujar los anteriores (hasta ~3 cuadros en cola), así que se tolera ese atraso
+  r.esperaMaxMs = 800 + 3 * r.frameMs + 150;
+  r.pass = r.visible && r.stillAtRefineLogic !== null && r.stillAtRefineLogic <= 800 + 3 * r.frameMs + 150 && r.pointerQuietAtLabelsOff !== null && r.pointerQuietAtLabelsOff >= 1000 && r.hotspotHidden !== false && r.labelsBack && r.refineCutOnDrag;
   ok &&= r.pass;
   res[slug] = r;
   console.log(JSON.stringify(r));
