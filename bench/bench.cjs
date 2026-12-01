@@ -87,6 +87,8 @@ function initScript() {
 
 /** Marca el comienzo de una acción: descarta lo medido antes. */
 let cdpSession = null;
+/** Nombres de los métodos de WebGL2RenderingContext (se leen de la página al empezar). */
+let GL_NAMES = new Set();
 async function mark(page) {
   if (CPU && cdpSession) await cdpSession.send('Profiler.start').catch(() => undefined);
   return page.evaluate(() => {
@@ -140,15 +142,19 @@ function jsTasks(profile) {
     const cf = byId.get(id).callFrame;
     const f = cf.functionName;
     if (f === '(idle)' || f === '(program)' || f === '(root)') return f;
-    return !cf.url && HARNESS.has(f) ? 'harness' : 'js';
+    if (!cf.url && HARNESS.has(f)) return 'harness';
+    // Llamadas WebGL: trabajo nativo (con dibujo por software esperan al rasterizador). No cuentan,
+    // pero tampoco cortan el tramo de JavaScript que las rodea.
+    return !cf.url && GL_NAMES.has(f) ? 'gl' : 'js';
   };
   let best = { ms: 0, from: 0, to: 0 };
   let cur = null;
   for (let i = 0; i < profile.samples.length; i++) {
     const dt = profile.timeDeltas[i] || 0;
-    if (kind(profile.samples[i]) === 'js') {
+    const k = kind(profile.samples[i]);
+    if (k === 'js' || k === 'gl') {
       if (!cur) cur = { ms: 0, from: i, to: i };
-      cur.ms += dt / 1000;
+      if (k === 'js') cur.ms += dt / 1000;
       cur.to = i;
       if (cur.ms > best.ms) best = { ...cur };
     } else cur = null;
@@ -157,6 +163,7 @@ function jsTasks(profile) {
   const self = new Map();
   for (let i = best.from; i <= best.to && best.ms > 0; i++) {
     let q = profile.samples[i];
+    if (kind(q) === 'gl') continue;
     // Sube hasta una función con nombre del código propio (no de three/react) si la hay.
     let label = null;
     for (let k = q; k != null && !label; k = parent.get(k)) {
@@ -376,6 +383,7 @@ async function runProfile(browser, prof) {
   const results = [];
   const t0 = Date.now();
   await page.goto(BASE + '/', { waitUntil: 'load' });
+  GL_NAMES = new Set(await page.evaluate(() => [...Object.getOwnPropertyNames(WebGL2RenderingContext.prototype), ...Object.getOwnPropertyNames(WebGLRenderingContext.prototype)]));
   await page.waitForFunction(() => window.__store && window.__store.getState().ready, null, { timeout: 300000 });
   const carga = await page.evaluate(() => {
     const nav = performance.getEntriesByType('navigation')[0];
@@ -453,13 +461,16 @@ async function runProfile(browser, prof) {
     await step(page, results, 'ruta: 20 s circulando', () => sleep(20000), { min: 0, max: 1, quiet: 0 });
     await step(page, results, 'ruta: Ver en acción (frena + abre)', async () => {
       await page.locator('[data-testid="tb-accion"]').click();
-      await page.waitForFunction(() => (window.__vehicle?.state ?? '') === 'ABIERTO', null, { timeout: 60000 }).catch(() => undefined);
+      await page.waitForFunction(() => (window.__vehicle?.state ?? '') === 'ABIERTO', null, { timeout: 120000 }).catch(() => undefined);
     }, { min: 0, max: 1, quiet: 0 });
+    results[results.length - 1].estadoCamion = await page.evaluate(() => ({ estado: window.__vehicle?.state }));
     await step(page, results, 'ruta: volver a cerrar (cierra + arranca)', async () => {
       await page.locator('[data-testid="tb-accion"]').click();
-      await page.waitForFunction(() => (window.__vehicle?.state ?? '') === 'CIRCULANDO', null, { timeout: 60000 }).catch(() => undefined);
+      await page.waitForFunction(() => (window.__vehicle?.state ?? '') === 'CIRCULANDO', null, { timeout: 120000 }).catch(() => undefined);
     }, { min: 0, max: 1, quiet: 0 });
+    results[results.length - 1].estadoCamion = await page.evaluate(() => ({ estado: window.__vehicle?.state, historia: window.__vehicle?.history?.slice(-8) }));
     await step(page, results, 'ruta: 10 s circulando', () => sleep(10000), { min: 0, max: 1, quiet: 0 });
+    results[results.length - 1].estadoCamion = await page.evaluate(() => ({ estado: window.__vehicle?.state, km: window.__vehicle?.speedKmh }));
     // Manejar: acelerar y doblar con el teclado (W + A, después W + D), y soltar.
     await step(page, results, 'ruta: Manejar 8 s (W/A/D)', async () => {
       const btn = page.locator('[data-testid="tb-manejar"]');

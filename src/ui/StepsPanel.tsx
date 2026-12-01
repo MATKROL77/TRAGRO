@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { groupsForType, steps, types } from '@/core/catalog';
 import { priceIfType, startingPriceUsd } from '@/core/pricing';
 import { isGroupVisible } from '@/core/rules';
@@ -17,17 +17,8 @@ function StepTipo() {
   const tipo = config.tipo;
   const setTipo = useStore((s) => s.setTipo);
   const hidePrices = useStore((s) => s.ui.preciosOcultos);
-  // Cada tarjeta muestra el precio que va a quedar al elegirla, con lo que ya se configuró. Se
-  // calcula en un render diferido (interrumpible): al cambiar de tipo, el cambio se ve enseguida y
-  // los precios de las 8 tarjetas llegan en una tarea aparte (los mismos valores).
-  const deferred = useDeferredValue(config);
-  const { precios, desde } = useMemo(
-    () => ({
-      precios: Object.fromEntries(types.map((ty) => [ty.id, priceIfType(deferred, ty.id)])) as Record<string, number>,
-      desde: Object.fromEntries(types.map((ty) => [ty.id, startingPriceUsd(ty.id)])) as Record<string, number>,
-    }),
-    [deferred],
-  );
+  // Cada tarjeta muestra el precio que va a quedar al elegirla, con lo que ya se configuró.
+  const precios = useMemo(() => Object.fromEntries(types.map((ty) => [ty.id, priceIfType(config, ty.id)])), [config]);
   return (
     <div className="tipo-grid" role="radiogroup" aria-label={t('paso.tipo.titulo')}>
       {types.map((ty) => (
@@ -37,7 +28,7 @@ function StepTipo() {
           {hidePrices ? null : (
             <span className="desde" title={t('tipo.precioAyuda')}>
               {/* Sin cambios propios es el precio de partida ("desde"); con cambios, el que va a quedar al elegirlo. */}
-              {Math.abs(precios[ty.id] - desde[ty.id]) < 0.5 ? `${t('tipo.desde')} ` : null}
+              {Math.abs(precios[ty.id] - startingPriceUsd(ty.id)) < 0.5 ? `${t('tipo.desde')} ` : null}
               <strong data-testid={`precio-tipo-${ty.id}`}>{money(precios[ty.id])}</strong>
             </span>
           )}

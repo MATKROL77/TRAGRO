@@ -80,7 +80,13 @@ export function Scene() {
       return;
     }
     const id = env;
-    if (!comps.current[id]) useStore.getState().setUi({ cargandoEntorno: true });
+    // Ya preparada y montada (lo normal): el cambio es inmediato. Antes pasaba igual por import() y
+    // prepare…(), promesas ya resueltas que igual tardaban unos cuadros en volver.
+    if (comps.current[id]) {
+      apply(id);
+      return;
+    }
+    useStore.getState().setUi({ cargandoEntorno: true });
     loadScene(id, gl, camera)
       .then((C) => {
         comps.current[id] = C;

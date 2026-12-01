@@ -6,6 +6,7 @@
  */
 import * as THREE from 'three';
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
+import type { HdrOut } from './hdrWorker';
 import { loadKtx } from './ktx';
 
 const BASE = import.meta.env.BASE_URL;
@@ -54,6 +55,44 @@ export interface Assets {
 
 let assets: Assets | null = null;
 
+/**
+ * .hdr decodificado en un worker (misma salida que RGBELoader en media precisión). Si el worker no
+ * está disponible, cae a RGBELoader en el hilo principal.
+ */
+function loadHdrOffThread(url: string): Promise<THREE.DataTexture> {
+  const abs = new URL(url, window.location.href).href;
+  return new Promise<THREE.DataTexture>((resolve, reject) => {
+    let worker: Worker;
+    try {
+      worker = new Worker(new URL('./hdrWorker.ts', import.meta.url), { type: 'module' });
+    } catch {
+      new RGBELoader().loadAsync(url).then(resolve, reject);
+      return;
+    }
+    worker.onmessage = (e: MessageEvent<HdrOut>) => {
+      worker.terminate();
+      const m = e.data;
+      if (m.error || !m.data || !m.width || !m.height) {
+        new RGBELoader().loadAsync(url).then(resolve, reject);
+        return;
+      }
+      const t = new THREE.DataTexture(m.data as Uint16Array<ArrayBuffer>, m.width, m.height, THREE.RGBAFormat, THREE.HalfFloatType);
+      t.colorSpace = THREE.LinearSRGBColorSpace;
+      t.minFilter = THREE.LinearFilter;
+      t.magFilter = THREE.LinearFilter;
+      t.generateMipmaps = false;
+      t.flipY = true;
+      t.needsUpdate = true;
+      resolve(t);
+    };
+    worker.onerror = () => {
+      worker.terminate();
+      new RGBELoader().loadAsync(url).then(resolve, reject);
+    };
+    worker.postMessage({ url: abs });
+  });
+}
+
 export function outdoorAssets(): Assets | null {
   return assets;
 }
@@ -67,7 +106,7 @@ export function preloadOutdoor(gl: THREE.WebGLRenderer): Promise<void> {
       const t0 = performance.now();
       const mark = (label: string) => import.meta.env.DEV && console.log(`[t] exterior ${label}: ${Math.round(performance.now() - t0)} ms`);
       const [hdr, sky, asphaltC, asphaltN, asphaltR, fieldC, fieldN, gravelC, gravelN] = await Promise.all([
-        new RGBELoader().loadAsync(`${BASE}assets/hdri/sky_1k.hdr`),
+        loadHdrOffThread(`${BASE}assets/hdri/sky_1k.hdr`),
         new THREE.TextureLoader().loadAsync(`${BASE}assets/hdri/sky_4k.jpg`),
         loadKtx(gl, 'asphalt_color', { anisotropy: aniso }),
         loadKtx(gl, 'asphalt_normal', { anisotropy: aniso }),

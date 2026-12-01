@@ -459,9 +459,14 @@ export const routeUniforms = { uTravel: { value: new THREE.Vector2(0, ROAD.z(0))
 let built: Built | null = null;
 let preparing: Promise<Built> | null = null;
 
-function buildRoute(a: Assets, vegetation: number): Built {
+/**
+ * Arma la Ruta de a partes, cediendo el hilo principal entre una y otra (en una sola tarea eran
+ * ~75 ms con CPU de escritorio): ruido del suelo, cielo y suelo, árboles, costado, cultivos y cerco.
+ */
+async function buildRoute(a: Assets, vegetation: number, pause: () => Promise<void>): Promise<Built> {
   const haze: HazeUniforms = { uHaze: { value: hazeColor() }, uHazeDist: { value: HAZE_DIST } };
   const macro = grayTexture(fbm(256, 99, 4, 5, 0.5), 256, 256);
+  await pause();
   const group = new THREE.Group();
   group.name = 'ruta';
 
@@ -474,11 +479,15 @@ function buildRoute(a: Assets, vegetation: number): Built {
   const ground = new THREE.Mesh(groundGeo, makeGroundMaterial(a, macro, haze));
   ground.receiveShadow = true;
   ground.frustumCulled = false;
+  await pause();
 
   const trees = buildTreeLines(haze);
+  await pause();
   const roadside = buildRoadside(haze);
+  await pause();
   const crops = buildCrops(haze);
   crops.setDensity(vegetation);
+  await pause();
   group.add(sky, ground, ...buildFence(haze), ...buildPoles(haze), ...crops.objects, ...trees.objects, ...roadside.objects);
   // Sombras ajustadas al conjunto (18 m) alrededor del origen, donde siempre está el camión.
   const sun = createSunLights(group, [4, 0, 1.8], [16, 11]);
@@ -497,7 +506,7 @@ export function prepareRoute(gl: THREE.WebGLRenderer, camera: THREE.Camera, vege
     preparing = (async () => {
       await preloadOutdoor(gl);
       await whenIdle(1500);
-      const b = buildRoute(outdoorAssets()!, vegetation);
+      const b = await buildRoute(outdoorAssets()!, vegetation, () => whenIdle(500));
       await whenIdle(1500);
       uploadTextures(gl, b.group, [b.env]);
       await whenIdle(1500);

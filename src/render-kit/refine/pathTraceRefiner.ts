@@ -312,6 +312,19 @@ export class PathTraceRefiner {
     step('materiales');
     await yieldIdle();
     stepT = performance.now();
+    {
+      // Tabla de muestreo estratificado: la biblioteca la arma y la baraja entera (~1 M índices) en la
+      // primera muestra. Se hace acá, en un momento ocioso, y no en el primer cuadro del path tracer.
+      const mat = (pt as unknown as { _pathTracer: { material: { bounces: number; transmissiveBounces: number; stratifiedTexture: { init: (a: number, b: number) => void; next: () => void } } } })._pathTracer.material;
+      mat.stratifiedTexture.init(20, mat.bounces + mat.transmissiveBounces + 5);
+      step('tabla de muestreo');
+      await yieldIdle();
+      stepT = performance.now();
+      mat.stratifiedTexture.next();
+      step('barajado de la tabla');
+      await yieldIdle();
+      stepT = performance.now();
+    }
     // Entorno: equirectangular en la GPU con lectura asíncrona y tablas de muestreo en el worker
     // (la biblioteca lo hace todo en el hilo principal: medio segundo trabado).
     await this.prepareEnvironment(src.environment);
