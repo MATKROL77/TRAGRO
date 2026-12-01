@@ -1,0 +1,2341 @@
+{
+ "url": "https://surco-configurador.matiascolimodio.workers.dev",
+ "query": "",
+ "date": "2026-12-01T01:09:47.841Z",
+ "runs": [
+  {
+   "profile": "desktop",
+   "run": 1,
+   "marks": {
+    "js-ready": 1664,
+    "manifest": 1720,
+    "lod2-visible": 5708,
+    "lod0-visible": 17965,
+    "interactive": 8753
+   },
+   "derived": {
+    "js-ready": 1720,
+    "manifest": 1421,
+    "first-model": 8206,
+    "lod2-visible": 8206,
+    "lod0-visible": 17979,
+    "interactive": 8206
+   },
+   "errors": [],
+   "requests": [
+    {
+     "url": "/",
+     "start": 0,
+     "end": 764,
+     "kb": 2
+    },
+    {
+     "url": "/assets/index-CF9Ig4KB.js",
+     "start": 768,
+     "end": 1481,
+     "kb": 99
+    },
+    {
+     "url": "/assets/three-BoeI5aBY.js",
+     "start": 769,
+     "end": 1462,
+     "kb": 258
+    },
+    {
+     "url": "/assets/r3f-C9fZHdtV.js",
+     "start": 769,
+     "end": 1637,
+     "kb": 304
+    },
+    {
+     "url": "/assets/index-BUDqL479.css",
+     "start": 769,
+     "end": 1032,
+     "kb": 15
+    },
+    {
+     "url": "/models/umbral/manifest.json",
+     "start": 773,
+     "end": 1421,
+     "kb": 6
+    },
+    {
+     "url": "/models/umbral/row_unit.lod2.glb",
+     "start": 773,
+     "end": 1573,
+     "kb": 283
+    },
+    {
+     "url": "/models/umbral/tanks.lod2.glb",
+     "start": 773,
+     "end": 1858,
+     "kb": 92
+    },
+    {
+     "url": "/models/umbral/frame.lod2.glb",
+     "start": 773,
+     "end": 1766,
+     "kb": 306
+    },
+    {
+     "url": "/models/umbral/header_parts.lod2.glb",
+     "start": 773,
+     "end": 1735,
+     "kb": 170
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod2.glb",
+     "start": 774,
+     "end": 1828,
+     "kb": 177
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod2.glb",
+     "start": 774,
+     "end": 2231,
+     "kb": 162
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod2.glb",
+     "start": 774,
+     "end": 1996,
+     "kb": 124
+    },
+    {
+     "url": "/hdri/studio.hdr",
+     "start": 774,
+     "end": 2266,
+     "kb": 305
+    },
+    {
+     "url": "/basis/basis_transcoder.wasm",
+     "start": 774,
+     "end": 2344,
+     "kb": 243
+    },
+    {
+     "url": "/basis/basis_transcoder.js",
+     "start": 774,
+     "end": 2130,
+     "kb": 16
+    },
+    {
+     "url": "/assets/Viewer-DjOIY1gQ.js",
+     "start": 1670,
+     "end": 2280,
+     "kb": 44
+    },
+    {
+     "url": "/brand/logo-umbral.svg",
+     "start": 1719,
+     "end": 2340,
+     "kb": 1
+    },
+    {
+     "url": "/posters/sembradora.jpg",
+     "start": 1719,
+     "end": 2279,
+     "kb": 34
+    },
+    {
+     "url": "/assets/inter-latin-wght-normal-C2S99t-D.woff2",
+     "start": 1723,
+     "end": 1950,
+     "kb": 48
+    },
+    {
+     "url": "/assets/manrope-latin-wght-normal-DWlqe-xm.woff2",
+     "start": 1727,
+     "end": 1922,
+     "kb": 25
+    },
+    {
+     "url": "/assets/inter-cyrillic-wght-normal-CMZtQduZ.woff2",
+     "start": 1735,
+     "end": 2049,
+     "kb": 19
+    },
+    {
+     "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAAAeElEQVRYR+2XSwqAMAxE",
+     "start": 2490,
+     "end": 2490,
+     "kb": 0
+    },
+    {
+     "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAIwCAYAAAABNmBHAAAgAElEQVR4Xuy9CbhlV1kt",
+     "start": 2491,
+     "end": 2491,
+     "kb": 0
+    },
+    {
+     "url": "/textures/plate_color.ktx2",
+     "start": 2522,
+     "end": 2769,
+     "kb": 54
+    },
+    {
+     "url": "/textures/plate_normal.ktx2",
+     "start": 2522,
+     "end": 2906,
+     "kb": 275
+    },
+    {
+     "url": "/textures/plate_rough.ktx2",
+     "start": 2523,
+     "end": 2864,
+     "kb": 72
+    },
+    {
+     "url": "/models/umbral/row_unit.lod2.mask.ktx2",
+     "start": 3497,
+     "end": 3796,
+     "kb": 117
+    },
+    {
+     "url": "/models/umbral/frame.lod2.mask.ktx2",
+     "start": 3511,
+     "end": 3716,
+     "kb": 131
+    },
+    {
+     "url": "/models/umbral/tanks.lod2.mask.ktx2",
+     "start": 3534,
+     "end": 3734,
+     "kb": 99
+    },
+    {
+     "url": "/models/umbral/decals.ktx2",
+     "start": 3550,
+     "end": 3767,
+     "kb": 51
+    },
+    {
+     "url": "/models/umbral/row_unit.lod0.glb",
+     "start": 8753,
+     "end": 9067,
+     "kb": 468
+    },
+    {
+     "url": "/models/umbral/row_unit.lod1.glb",
+     "start": 8754,
+     "end": 9074,
+     "kb": 316
+    },
+    {
+     "url": "/models/umbral/tanks.lod0.glb",
+     "start": 8754,
+     "end": 8985,
+     "kb": 163
+    },
+    {
+     "url": "/models/umbral/frame.lod0.glb",
+     "start": 8754,
+     "end": 9147,
+     "kb": 1012
+    },
+    {
+     "url": "/models/umbral/header_parts.lod0.glb",
+     "start": 8754,
+     "end": 9729,
+     "kb": 405
+    },
+    {
+     "url": "/models/umbral/header_parts.lod1.glb",
+     "start": 8754,
+     "end": 9564,
+     "kb": 305
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod0.glb",
+     "start": 8754,
+     "end": 9362,
+     "kb": 502
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod1.glb",
+     "start": 8754,
+     "end": 9641,
+     "kb": 430
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod0.glb",
+     "start": 8755,
+     "end": 9517,
+     "kb": 543
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod1.glb",
+     "start": 8755,
+     "end": 9485,
+     "kb": 479
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod0.glb",
+     "start": 8755,
+     "end": 9744,
+     "kb": 376
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod1.glb",
+     "start": 8755,
+     "end": 9766,
+     "kb": 318
+    },
+    {
+     "url": "blob:/896062f6-7baf-437b-b035-cdeb9d199c0a",
+     "start": 8765,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/896062f6-7baf-437b-b035-cdeb9d199c0a",
+     "start": 8767,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/896062f6-7baf-437b-b035-cdeb9d199c0a",
+     "start": 8768,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/896062f6-7baf-437b-b035-cdeb9d199c0a",
+     "start": 9745,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "/assets/FieldScene-DyY8B-7r.js",
+     "start": 11311,
+     "end": 11492,
+     "kb": 8
+    },
+    {
+     "url": "/assets/fieldDetail-u3Ps77oZ.js",
+     "start": 11323,
+     "end": 11517,
+     "kb": 8
+    },
+    {
+     "url": "/models/umbral/row_unit.lod0.mask.ktx2",
+     "start": 11331,
+     "end": 11772,
+     "kb": 328
+    },
+    {
+     "url": "/models/umbral/row_unit.lod1.mask.ktx2",
+     "start": 11918,
+     "end": 12218,
+     "kb": 116
+    },
+    {
+     "url": "/models/umbral/frame.lod0.mask.ktx2",
+     "start": 12490,
+     "end": 12795,
+     "kb": 301
+    },
+    {
+     "url": "/models/umbral/tractor.lod2.glb",
+     "start": 13083,
+     "end": 13394,
+     "kb": 242
+    },
+    {
+     "url": "/models/umbral/tanks.lod0.mask.ktx2",
+     "start": 13093,
+     "end": 13359,
+     "kb": 277
+    },
+    {
+     "url": "/textures/soil_color.ktx2",
+     "start": 13608,
+     "end": 13966,
+     "kb": 238
+    },
+    {
+     "url": "/textures/soil_normal.ktx2",
+     "start": 13609,
+     "end": 13937,
+     "kb": 332
+    },
+    {
+     "url": "/textures/soil_rough.ktx2",
+     "start": 13609,
+     "end": 13976,
+     "kb": 194
+    },
+    {
+     "url": "/hdri/sky.hdr",
+     "start": 14649,
+     "end": 15013,
+     "kb": 334
+    },
+    {
+     "url": "/models/umbral/tractor.lod0.glb",
+     "start": 15747,
+     "end": 16195,
+     "kb": 1042
+    },
+    {
+     "url": "/models/umbral/tractor.lod2.mask.ktx2",
+     "start": 16828,
+     "end": 17070,
+     "kb": 124
+    },
+    {
+     "url": "/models/umbral/tractor.lod0.mask.ktx2",
+     "start": 17981,
+     "end": 18232,
+     "kb": 266
+    }
+   ]
+  },
+  {
+   "profile": "desktop",
+   "run": 2,
+   "marks": {
+    "js-ready": 306,
+    "manifest": 696,
+    "lod2-visible": 3963,
+    "lod0-visible": 15173,
+    "interactive": 6837
+   },
+   "derived": {
+    "js-ready": 695,
+    "manifest": 288,
+    "first-model": 6329,
+    "lod2-visible": 6329,
+    "lod0-visible": 15190,
+    "interactive": 6329
+   },
+   "errors": [],
+   "requests": [
+    {
+     "url": "/",
+     "start": 0,
+     "end": 76,
+     "kb": 2
+    },
+    {
+     "url": "/assets/index-CF9Ig4KB.js",
+     "start": 81,
+     "end": 264,
+     "kb": 99
+    },
+    {
+     "url": "/assets/three-BoeI5aBY.js",
+     "start": 81,
+     "end": 201,
+     "kb": 258
+    },
+    {
+     "url": "/assets/r3f-C9fZHdtV.js",
+     "start": 81,
+     "end": 265,
+     "kb": 304
+    },
+    {
+     "url": "/assets/index-BUDqL479.css",
+     "start": 82,
+     "end": 214,
+     "kb": 15
+    },
+    {
+     "url": "/models/umbral/manifest.json",
+     "start": 88,
+     "end": 288,
+     "kb": 6
+    },
+    {
+     "url": "/models/umbral/row_unit.lod2.glb",
+     "start": 88,
+     "end": 354,
+     "kb": 283
+    },
+    {
+     "url": "/models/umbral/tanks.lod2.glb",
+     "start": 88,
+     "end": 410,
+     "kb": 92
+    },
+    {
+     "url": "/models/umbral/frame.lod2.glb",
+     "start": 89,
+     "end": 374,
+     "kb": 306
+    },
+    {
+     "url": "/models/umbral/header_parts.lod2.glb",
+     "start": 89,
+     "end": 362,
+     "kb": 170
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod2.glb",
+     "start": 89,
+     "end": 426,
+     "kb": 177
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod2.glb",
+     "start": 89,
+     "end": 431,
+     "kb": 162
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod2.glb",
+     "start": 89,
+     "end": 496,
+     "kb": 124
+    },
+    {
+     "url": "/hdri/studio.hdr",
+     "start": 89,
+     "end": 697,
+     "kb": 305
+    },
+    {
+     "url": "/basis/basis_transcoder.wasm",
+     "start": 89,
+     "end": 644,
+     "kb": 243
+    },
+    {
+     "url": "/basis/basis_transcoder.js",
+     "start": 91,
+     "end": 602,
+     "kb": 16
+    },
+    {
+     "url": "/assets/Viewer-DjOIY1gQ.js",
+     "start": 311,
+     "end": 543,
+     "kb": 44
+    },
+    {
+     "url": "/brand/logo-umbral.svg",
+     "start": 694,
+     "end": 782,
+     "kb": 1
+    },
+    {
+     "url": "/posters/sembradora.jpg",
+     "start": 694,
+     "end": 1179,
+     "kb": 34
+    },
+    {
+     "url": "/assets/inter-latin-wght-normal-C2S99t-D.woff2",
+     "start": 706,
+     "end": 812,
+     "kb": 48
+    },
+    {
+     "url": "/assets/manrope-latin-wght-normal-DWlqe-xm.woff2",
+     "start": 709,
+     "end": 819,
+     "kb": 25
+    },
+    {
+     "url": "/assets/inter-cyrillic-wght-normal-CMZtQduZ.woff2",
+     "start": 714,
+     "end": 839,
+     "kb": 19
+    },
+    {
+     "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAAAeElEQVRYR+2XSwqAMAxE",
+     "start": 1006,
+     "end": 1006,
+     "kb": 0
+    },
+    {
+     "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAIwCAYAAAABNmBHAAAgAElEQVR4Xuy9CbhlV1kt",
+     "start": 1007,
+     "end": 1007,
+     "kb": 0
+    },
+    {
+     "url": "/textures/plate_color.ktx2",
+     "start": 1043,
+     "end": 1148,
+     "kb": 54
+    },
+    {
+     "url": "/textures/plate_normal.ktx2",
+     "start": 1044,
+     "end": 1163,
+     "kb": 275
+    },
+    {
+     "url": "/textures/plate_rough.ktx2",
+     "start": 1044,
+     "end": 1168,
+     "kb": 72
+    },
+    {
+     "url": "/models/umbral/row_unit.lod2.mask.ktx2",
+     "start": 1882,
+     "end": 2012,
+     "kb": 117
+    },
+    {
+     "url": "/models/umbral/frame.lod2.mask.ktx2",
+     "start": 1899,
+     "end": 2008,
+     "kb": 131
+    },
+    {
+     "url": "/models/umbral/tanks.lod2.mask.ktx2",
+     "start": 1923,
+     "end": 1996,
+     "kb": 99
+    },
+    {
+     "url": "/models/umbral/decals.ktx2",
+     "start": 1940,
+     "end": 2014,
+     "kb": 51
+    },
+    {
+     "url": "/models/umbral/row_unit.lod0.glb",
+     "start": 6838,
+     "end": 7050,
+     "kb": 468
+    },
+    {
+     "url": "/models/umbral/row_unit.lod1.glb",
+     "start": 6838,
+     "end": 6929,
+     "kb": 316
+    },
+    {
+     "url": "/models/umbral/tanks.lod0.glb",
+     "start": 6838,
+     "end": 6926,
+     "kb": 163
+    },
+    {
+     "url": "/models/umbral/frame.lod0.glb",
+     "start": 6838,
+     "end": 7047,
+     "kb": 1012
+    },
+    {
+     "url": "/models/umbral/header_parts.lod0.glb",
+     "start": 6838,
+     "end": 7038,
+     "kb": 405
+    },
+    {
+     "url": "/models/umbral/header_parts.lod1.glb",
+     "start": 6838,
+     "end": 7033,
+     "kb": 305
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod0.glb",
+     "start": 6838,
+     "end": 7130,
+     "kb": 502
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod1.glb",
+     "start": 6839,
+     "end": 7136,
+     "kb": 430
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod0.glb",
+     "start": 6839,
+     "end": 7157,
+     "kb": 543
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod1.glb",
+     "start": 6839,
+     "end": 7206,
+     "kb": 479
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod0.glb",
+     "start": 6839,
+     "end": 7383,
+     "kb": 376
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod1.glb",
+     "start": 6839,
+     "end": 7368,
+     "kb": 318
+    },
+    {
+     "url": "blob:/21c4910b-a60a-4bbb-a2ef-855fc29d006f",
+     "start": 7776,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/21c4910b-a60a-4bbb-a2ef-855fc29d006f",
+     "start": 7777,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/21c4910b-a60a-4bbb-a2ef-855fc29d006f",
+     "start": 7778,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/21c4910b-a60a-4bbb-a2ef-855fc29d006f",
+     "start": 7790,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "/assets/FieldScene-DyY8B-7r.js",
+     "start": 8834,
+     "end": 8931,
+     "kb": 8
+    },
+    {
+     "url": "/assets/fieldDetail-u3Ps77oZ.js",
+     "start": 8837,
+     "end": 8975,
+     "kb": 8
+    },
+    {
+     "url": "/models/umbral/row_unit.lod0.mask.ktx2",
+     "start": 8842,
+     "end": 8980,
+     "kb": 328
+    },
+    {
+     "url": "/models/umbral/row_unit.lod1.mask.ktx2",
+     "start": 9879,
+     "end": 9990,
+     "kb": 116
+    },
+    {
+     "url": "/models/umbral/frame.lod0.mask.ktx2",
+     "start": 9884,
+     "end": 10075,
+     "kb": 301
+    },
+    {
+     "url": "/textures/soil_color.ktx2",
+     "start": 11007,
+     "end": 11097,
+     "kb": 238
+    },
+    {
+     "url": "/textures/soil_normal.ktx2",
+     "start": 11007,
+     "end": 11253,
+     "kb": 332
+    },
+    {
+     "url": "/textures/soil_rough.ktx2",
+     "start": 11007,
+     "end": 11212,
+     "kb": 194
+    },
+    {
+     "url": "/models/umbral/tanks.lod0.mask.ktx2",
+     "start": 11391,
+     "end": 11502,
+     "kb": 277
+    },
+    {
+     "url": "/models/umbral/tractor.lod2.glb",
+     "start": 11919,
+     "end": 12095,
+     "kb": 242
+    },
+    {
+     "url": "/hdri/sky.hdr",
+     "start": 11923,
+     "end": 12114,
+     "kb": 334
+    },
+    {
+     "url": "/models/umbral/tractor.lod0.glb",
+     "start": 13564,
+     "end": 13696,
+     "kb": 1042
+    },
+    {
+     "url": "/models/umbral/tractor.lod2.mask.ktx2",
+     "start": 14083,
+     "end": 14214,
+     "kb": 124
+    },
+    {
+     "url": "/models/umbral/tractor.lod0.mask.ktx2",
+     "start": 15839,
+     "end": 15934,
+     "kb": 266
+    }
+   ]
+  },
+  {
+   "profile": "desktop",
+   "run": 3,
+   "marks": {
+    "js-ready": 314,
+    "manifest": 623,
+    "lod2-visible": 3907,
+    "lod0-visible": 15304,
+    "interactive": 6864
+   },
+   "derived": {
+    "js-ready": 623,
+    "manifest": 266,
+    "first-model": 6356,
+    "lod2-visible": 6356,
+    "lod0-visible": 15319,
+    "interactive": 6356
+   },
+   "errors": [],
+   "requests": [
+    {
+     "url": "/",
+     "start": 0,
+     "end": 89,
+     "kb": 2
+    },
+    {
+     "url": "/assets/index-CF9Ig4KB.js",
+     "start": 94,
+     "end": 220,
+     "kb": 99
+    },
+    {
+     "url": "/assets/three-BoeI5aBY.js",
+     "start": 94,
+     "end": 207,
+     "kb": 258
+    },
+    {
+     "url": "/assets/r3f-C9fZHdtV.js",
+     "start": 94,
+     "end": 271,
+     "kb": 304
+    },
+    {
+     "url": "/assets/index-BUDqL479.css",
+     "start": 94,
+     "end": 187,
+     "kb": 15
+    },
+    {
+     "url": "/models/umbral/manifest.json",
+     "start": 102,
+     "end": 266,
+     "kb": 6
+    },
+    {
+     "url": "/models/umbral/row_unit.lod2.glb",
+     "start": 102,
+     "end": 291,
+     "kb": 283
+    },
+    {
+     "url": "/models/umbral/tanks.lod2.glb",
+     "start": 102,
+     "end": 299,
+     "kb": 92
+    },
+    {
+     "url": "/models/umbral/frame.lod2.glb",
+     "start": 102,
+     "end": 416,
+     "kb": 306
+    },
+    {
+     "url": "/models/umbral/header_parts.lod2.glb",
+     "start": 102,
+     "end": 346,
+     "kb": 170
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod2.glb",
+     "start": 102,
+     "end": 424,
+     "kb": 177
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod2.glb",
+     "start": 102,
+     "end": 377,
+     "kb": 162
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod2.glb",
+     "start": 102,
+     "end": 429,
+     "kb": 124
+    },
+    {
+     "url": "/hdri/studio.hdr",
+     "start": 102,
+     "end": 490,
+     "kb": 305
+    },
+    {
+     "url": "/basis/basis_transcoder.wasm",
+     "start": 103,
+     "end": 725,
+     "kb": 243
+    },
+    {
+     "url": "/basis/basis_transcoder.js",
+     "start": 103,
+     "end": 476,
+     "kb": 16
+    },
+    {
+     "url": "/assets/Viewer-DjOIY1gQ.js",
+     "start": 319,
+     "end": 619,
+     "kb": 44
+    },
+    {
+     "url": "/brand/logo-umbral.svg",
+     "start": 622,
+     "end": 691,
+     "kb": 1
+    },
+    {
+     "url": "/posters/sembradora.jpg",
+     "start": 622,
+     "end": 759,
+     "kb": 34
+    },
+    {
+     "url": "/assets/inter-latin-wght-normal-C2S99t-D.woff2",
+     "start": 634,
+     "end": 766,
+     "kb": 48
+    },
+    {
+     "url": "/assets/manrope-latin-wght-normal-DWlqe-xm.woff2",
+     "start": 638,
+     "end": 707,
+     "kb": 25
+    },
+    {
+     "url": "/assets/inter-cyrillic-wght-normal-CMZtQduZ.woff2",
+     "start": 641,
+     "end": 1005,
+     "kb": 19
+    },
+    {
+     "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAAAeElEQVRYR+2XSwqAMAxE",
+     "start": 867,
+     "end": 867,
+     "kb": 0
+    },
+    {
+     "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAIwCAYAAAABNmBHAAAgAElEQVR4Xuy9CbhlV1kt",
+     "start": 868,
+     "end": 868,
+     "kb": 0
+    },
+    {
+     "url": "/textures/plate_color.ktx2",
+     "start": 894,
+     "end": 1062,
+     "kb": 54
+    },
+    {
+     "url": "/textures/plate_normal.ktx2",
+     "start": 895,
+     "end": 1152,
+     "kb": 275
+    },
+    {
+     "url": "/textures/plate_rough.ktx2",
+     "start": 895,
+     "end": 1010,
+     "kb": 72
+    },
+    {
+     "url": "/models/umbral/row_unit.lod2.mask.ktx2",
+     "start": 1762,
+     "end": 1880,
+     "kb": 117
+    },
+    {
+     "url": "/models/umbral/frame.lod2.mask.ktx2",
+     "start": 1784,
+     "end": 1926,
+     "kb": 131
+    },
+    {
+     "url": "/models/umbral/tanks.lod2.mask.ktx2",
+     "start": 1805,
+     "end": 1902,
+     "kb": 99
+    },
+    {
+     "url": "/models/umbral/decals.ktx2",
+     "start": 1820,
+     "end": 1935,
+     "kb": 51
+    },
+    {
+     "url": "/models/umbral/row_unit.lod0.glb",
+     "start": 6872,
+     "end": 6959,
+     "kb": 468
+    },
+    {
+     "url": "/models/umbral/row_unit.lod1.glb",
+     "start": 6872,
+     "end": 6976,
+     "kb": 316
+    },
+    {
+     "url": "/models/umbral/tanks.lod0.glb",
+     "start": 6872,
+     "end": 6996,
+     "kb": 163
+    },
+    {
+     "url": "/models/umbral/frame.lod0.glb",
+     "start": 6872,
+     "end": 6994,
+     "kb": 1012
+    },
+    {
+     "url": "/models/umbral/header_parts.lod0.glb",
+     "start": 6872,
+     "end": 7033,
+     "kb": 405
+    },
+    {
+     "url": "/models/umbral/header_parts.lod1.glb",
+     "start": 6872,
+     "end": 7064,
+     "kb": 305
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod0.glb",
+     "start": 6872,
+     "end": 7102,
+     "kb": 502
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod1.glb",
+     "start": 6872,
+     "end": 7165,
+     "kb": 430
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod0.glb",
+     "start": 6872,
+     "end": 7103,
+     "kb": 543
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod1.glb",
+     "start": 6873,
+     "end": 7150,
+     "kb": 479
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod0.glb",
+     "start": 6873,
+     "end": 7407,
+     "kb": 376
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod1.glb",
+     "start": 6873,
+     "end": 7449,
+     "kb": 318
+    },
+    {
+     "url": "blob:/0cb41bf3-1b70-4d37-be2e-47840a9729dd",
+     "start": 6875,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/0cb41bf3-1b70-4d37-be2e-47840a9729dd",
+     "start": 6877,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/0cb41bf3-1b70-4d37-be2e-47840a9729dd",
+     "start": 6878,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/0cb41bf3-1b70-4d37-be2e-47840a9729dd",
+     "start": 7757,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "/assets/FieldScene-DyY8B-7r.js",
+     "start": 8810,
+     "end": 8902,
+     "kb": 8
+    },
+    {
+     "url": "/assets/fieldDetail-u3Ps77oZ.js",
+     "start": 8810,
+     "end": 8889,
+     "kb": 8
+    },
+    {
+     "url": "/models/umbral/row_unit.lod0.mask.ktx2",
+     "start": 8812,
+     "end": 8893,
+     "kb": 328
+    },
+    {
+     "url": "/models/umbral/row_unit.lod1.mask.ktx2",
+     "start": 9883,
+     "end": 9956,
+     "kb": 116
+    },
+    {
+     "url": "/models/umbral/frame.lod0.mask.ktx2",
+     "start": 10505,
+     "end": 10588,
+     "kb": 301
+    },
+    {
+     "url": "/models/umbral/tractor.lod2.glb",
+     "start": 11009,
+     "end": 11094,
+     "kb": 242
+    },
+    {
+     "url": "/textures/soil_color.ktx2",
+     "start": 11011,
+     "end": 11080,
+     "kb": 238
+    },
+    {
+     "url": "/textures/soil_normal.ktx2",
+     "start": 11011,
+     "end": 11100,
+     "kb": 332
+    },
+    {
+     "url": "/textures/soil_rough.ktx2",
+     "start": 11012,
+     "end": 11090,
+     "kb": 194
+    },
+    {
+     "url": "/models/umbral/tanks.lod0.mask.ktx2",
+     "start": 11426,
+     "end": 11507,
+     "kb": 277
+    },
+    {
+     "url": "/hdri/sky.hdr",
+     "start": 11982,
+     "end": 12213,
+     "kb": 334
+    },
+    {
+     "url": "/models/umbral/tractor.lod0.glb",
+     "start": 13149,
+     "end": 13277,
+     "kb": 1042
+    },
+    {
+     "url": "/models/umbral/tractor.lod2.mask.ktx2",
+     "start": 14225,
+     "end": 14361,
+     "kb": 124
+    },
+    {
+     "url": "/models/umbral/tractor.lod0.mask.ktx2",
+     "start": 15323,
+     "end": 15493,
+     "kb": 266
+    }
+   ]
+  },
+  {
+   "profile": "mobile",
+   "run": 1,
+   "marks": {
+    "js-ready": 1717,
+    "manifest": 2063,
+    "lod2-visible": 6648,
+    "lod0-visible": 19971,
+    "interactive": 9104
+   },
+   "derived": {
+    "js-ready": 1769,
+    "manifest": 358,
+    "first-model": 8911,
+    "lod2-visible": 8911,
+    "lod0-visible": 20100,
+    "interactive": 8911
+   },
+   "errors": [],
+   "requests": [
+    {
+     "url": "/",
+     "start": 0,
+     "end": 80,
+     "kb": 2
+    },
+    {
+     "url": "/assets/index-CF9Ig4KB.js",
+     "start": 115,
+     "end": 342,
+     "kb": 99
+    },
+    {
+     "url": "/assets/three-BoeI5aBY.js",
+     "start": 117,
+     "end": 1304,
+     "kb": 258
+    },
+    {
+     "url": "/assets/r3f-C9fZHdtV.js",
+     "start": 118,
+     "end": 1607,
+     "kb": 304
+    },
+    {
+     "url": "/assets/index-BUDqL479.css",
+     "start": 118,
+     "end": 264,
+     "kb": 15
+    },
+    {
+     "url": "/models/umbral/manifest.json",
+     "start": 122,
+     "end": 357,
+     "kb": 6
+    },
+    {
+     "url": "/models/umbral/row_unit.lod2.glb",
+     "start": 122,
+     "end": 1722,
+     "kb": 283
+    },
+    {
+     "url": "/models/umbral/tanks.lod2.glb",
+     "start": 122,
+     "end": 849,
+     "kb": 92
+    },
+    {
+     "url": "/models/umbral/frame.lod2.glb",
+     "start": 122,
+     "end": 2114,
+     "kb": 306
+    },
+    {
+     "url": "/models/umbral/header_parts.lod2.glb",
+     "start": 122,
+     "end": 1484,
+     "kb": 170
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod2.glb",
+     "start": 122,
+     "end": 1933,
+     "kb": 177
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod2.glb",
+     "start": 123,
+     "end": 2270,
+     "kb": 162
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod2.glb",
+     "start": 123,
+     "end": 2152,
+     "kb": 124
+    },
+    {
+     "url": "/hdri/studio.hdr",
+     "start": 123,
+     "end": 2697,
+     "kb": 305
+    },
+    {
+     "url": "/basis/basis_transcoder.wasm",
+     "start": 123,
+     "end": 2652,
+     "kb": 243
+    },
+    {
+     "url": "/basis/basis_transcoder.js",
+     "start": 123,
+     "end": 2092,
+     "kb": 16
+    },
+    {
+     "url": "/assets/Viewer-DjOIY1gQ.js",
+     "start": 1736,
+     "end": 2494,
+     "kb": 44
+    },
+    {
+     "url": "/brand/logo-umbral.svg",
+     "start": 1962,
+     "end": 2390,
+     "kb": 1
+    },
+    {
+     "url": "/posters/sembradora.jpg",
+     "start": 1962,
+     "end": 2511,
+     "kb": 34
+    },
+    {
+     "url": "/assets/inter-latin-wght-normal-C2S99t-D.woff2",
+     "start": 1970,
+     "end": 2367,
+     "kb": 48
+    },
+    {
+     "url": "/assets/manrope-latin-wght-normal-DWlqe-xm.woff2",
+     "start": 1985,
+     "end": 2306,
+     "kb": 25
+    },
+    {
+     "url": "/assets/inter-cyrillic-wght-normal-CMZtQduZ.woff2",
+     "start": 1990,
+     "end": 2316,
+     "kb": 19
+    },
+    {
+     "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAAAeElEQVRYR+2XSwqAMAxE",
+     "start": 3057,
+     "end": 3057,
+     "kb": 0
+    },
+    {
+     "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAIwCAYAAAABNmBHAAAgAElEQVR4Xuy9CbhlV1kt",
+     "start": 3059,
+     "end": 3060,
+     "kb": 0
+    },
+    {
+     "url": "/textures/plate_color.ktx2",
+     "start": 3953,
+     "end": 4233,
+     "kb": 54
+    },
+    {
+     "url": "/textures/plate_normal.ktx2",
+     "start": 3956,
+     "end": 4763,
+     "kb": 275
+    },
+    {
+     "url": "/textures/plate_rough.ktx2",
+     "start": 3956,
+     "end": 4145,
+     "kb": 72
+    },
+    {
+     "url": "/models/umbral/row_unit.lod2.mask.ktx2",
+     "start": 3993,
+     "end": 4366,
+     "kb": 117
+    },
+    {
+     "url": "/models/umbral/frame.lod2.mask.ktx2",
+     "start": 4066,
+     "end": 4523,
+     "kb": 131
+    },
+    {
+     "url": "/models/umbral/tanks.lod2.mask.ktx2",
+     "start": 4156,
+     "end": 4598,
+     "kb": 99
+    },
+    {
+     "url": "/models/umbral/decals.ktx2",
+     "start": 4233,
+     "end": 4504,
+     "kb": 51
+    },
+    {
+     "url": "/models/umbral/row_unit.lod0.glb",
+     "start": 9116,
+     "end": 11410,
+     "kb": 468
+    },
+    {
+     "url": "/models/umbral/row_unit.lod1.glb",
+     "start": 9116,
+     "end": 10618,
+     "kb": 316
+    },
+    {
+     "url": "/models/umbral/tanks.lod0.glb",
+     "start": 9117,
+     "end": 9802,
+     "kb": 163
+    },
+    {
+     "url": "/models/umbral/frame.lod0.glb",
+     "start": 9117,
+     "end": 14042,
+     "kb": 1012
+    },
+    {
+     "url": "/models/umbral/header_parts.lod0.glb",
+     "start": 9117,
+     "end": 11748,
+     "kb": 405
+    },
+    {
+     "url": "/models/umbral/header_parts.lod1.glb",
+     "start": 9117,
+     "end": 11258,
+     "kb": 305
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod0.glb",
+     "start": 9117,
+     "end": 12547,
+     "kb": 502
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod1.glb",
+     "start": 9118,
+     "end": 13010,
+     "kb": 430
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod0.glb",
+     "start": 9118,
+     "end": 13962,
+     "kb": 543
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod1.glb",
+     "start": 9118,
+     "end": 13874,
+     "kb": 479
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod0.glb",
+     "start": 9120,
+     "end": 13735,
+     "kb": 376
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod1.glb",
+     "start": 9120,
+     "end": 13997,
+     "kb": 318
+    },
+    {
+     "url": "blob:/4b1f4ed9-17e1-4ea8-baa0-53d865f5ea68",
+     "start": 9390,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/4b1f4ed9-17e1-4ea8-baa0-53d865f5ea68",
+     "start": 9394,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/4b1f4ed9-17e1-4ea8-baa0-53d865f5ea68",
+     "start": 9398,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/4b1f4ed9-17e1-4ea8-baa0-53d865f5ea68",
+     "start": 9402,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "/assets/FieldScene-DyY8B-7r.js",
+     "start": 14099,
+     "end": 14187,
+     "kb": 8
+    },
+    {
+     "url": "/assets/fieldDetail-u3Ps77oZ.js",
+     "start": 14100,
+     "end": 14312,
+     "kb": 8
+    },
+    {
+     "url": "/models/umbral/row_unit.lod0.mask.ktx2",
+     "start": 14109,
+     "end": 14680,
+     "kb": 328
+    },
+    {
+     "url": "/models/umbral/row_unit.lod1.mask.ktx2",
+     "start": 14502,
+     "end": 14786,
+     "kb": 116
+    },
+    {
+     "url": "/textures/soil_color.ktx2",
+     "start": 14627,
+     "end": 15403,
+     "kb": 238
+    },
+    {
+     "url": "/textures/soil_normal.ktx2",
+     "start": 14629,
+     "end": 15431,
+     "kb": 332
+    },
+    {
+     "url": "/textures/soil_rough.ktx2",
+     "start": 14630,
+     "end": 15212,
+     "kb": 194
+    },
+    {
+     "url": "/hdri/sky.hdr",
+     "start": 16707,
+     "end": 17657,
+     "kb": 334
+    },
+    {
+     "url": "/models/umbral/tractor.lod2.glb",
+     "start": 16723,
+     "end": 17519,
+     "kb": 242
+    },
+    {
+     "url": "/models/umbral/frame.lod0.mask.ktx2",
+     "start": 16728,
+     "end": 17563,
+     "kb": 301
+    },
+    {
+     "url": "/models/umbral/tanks.lod0.mask.ktx2",
+     "start": 17459,
+     "end": 17855,
+     "kb": 277
+    },
+    {
+     "url": "/models/umbral/tractor.lod0.glb",
+     "start": 17819,
+     "end": 18969,
+     "kb": 1042
+    },
+    {
+     "url": "/models/umbral/tractor.lod2.mask.ktx2",
+     "start": 18137,
+     "end": 18434,
+     "kb": 124
+    },
+    {
+     "url": "/models/umbral/tractor.lod0.mask.ktx2",
+     "start": 19437,
+     "end": 19770,
+     "kb": 266
+    },
+    {
+     "url": "/assets/RoadScene-b2pKSFUF.js",
+     "start": 21194,
+     "end": -1,
+     "kb": 0
+    }
+   ]
+  },
+  {
+   "profile": "mobile",
+   "run": 2,
+   "marks": {
+    "js-ready": 1678,
+    "manifest": 3228,
+    "lod2-visible": 7597,
+    "lod0-visible": 20375,
+    "interactive": 10191
+   },
+   "derived": {
+    "js-ready": 2884,
+    "manifest": 481,
+    "first-model": 10024,
+    "lod2-visible": 10024,
+    "lod0-visible": 20414,
+    "interactive": 10024
+   },
+   "errors": [],
+   "requests": [
+    {
+     "url": "/",
+     "start": 0,
+     "end": 90,
+     "kb": 2
+    },
+    {
+     "url": "/assets/index-CF9Ig4KB.js",
+     "start": 113,
+     "end": 384,
+     "kb": 99
+    },
+    {
+     "url": "/assets/three-BoeI5aBY.js",
+     "start": 114,
+     "end": 1037,
+     "kb": 258
+    },
+    {
+     "url": "/assets/r3f-C9fZHdtV.js",
+     "start": 114,
+     "end": 1569,
+     "kb": 304
+    },
+    {
+     "url": "/assets/index-BUDqL479.css",
+     "start": 114,
+     "end": 261,
+     "kb": 15
+    },
+    {
+     "url": "/models/umbral/manifest.json",
+     "start": 116,
+     "end": 481,
+     "kb": 6
+    },
+    {
+     "url": "/models/umbral/row_unit.lod2.glb",
+     "start": 116,
+     "end": 2067,
+     "kb": 283
+    },
+    {
+     "url": "/models/umbral/tanks.lod2.glb",
+     "start": 116,
+     "end": 1140,
+     "kb": 92
+    },
+    {
+     "url": "/models/umbral/frame.lod2.glb",
+     "start": 117,
+     "end": 2103,
+     "kb": 306
+    },
+    {
+     "url": "/models/umbral/header_parts.lod2.glb",
+     "start": 117,
+     "end": 1492,
+     "kb": 170
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod2.glb",
+     "start": 117,
+     "end": 2056,
+     "kb": 177
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod2.glb",
+     "start": 117,
+     "end": 2061,
+     "kb": 162
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod2.glb",
+     "start": 117,
+     "end": 2138,
+     "kb": 124
+    },
+    {
+     "url": "/hdri/studio.hdr",
+     "start": 117,
+     "end": 2548,
+     "kb": 305
+    },
+    {
+     "url": "/basis/basis_transcoder.wasm",
+     "start": 117,
+     "end": 2598,
+     "kb": 243
+    },
+    {
+     "url": "/basis/basis_transcoder.js",
+     "start": 117,
+     "end": 2167,
+     "kb": 16
+    },
+    {
+     "url": "/assets/Viewer-DjOIY1gQ.js",
+     "start": 1691,
+     "end": 2374,
+     "kb": 44
+    },
+    {
+     "url": "/brand/logo-umbral.svg",
+     "start": 3101,
+     "end": 3187,
+     "kb": 1
+    },
+    {
+     "url": "/posters/sembradora.jpg",
+     "start": 3101,
+     "end": 3234,
+     "kb": 34
+    },
+    {
+     "url": "/assets/inter-latin-wght-normal-C2S99t-D.woff2",
+     "start": 3110,
+     "end": 3352,
+     "kb": 48
+    },
+    {
+     "url": "/assets/manrope-latin-wght-normal-DWlqe-xm.woff2",
+     "start": 3125,
+     "end": 3239,
+     "kb": 25
+    },
+    {
+     "url": "/assets/inter-cyrillic-wght-normal-CMZtQduZ.woff2",
+     "start": 3130,
+     "end": 3563,
+     "kb": 19
+    },
+    {
+     "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAAAeElEQVRYR+2XSwqAMAxE",
+     "start": 3868,
+     "end": 3868,
+     "kb": 0
+    },
+    {
+     "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAIwCAYAAAABNmBHAAAgAElEQVR4Xuy9CbhlV1kt",
+     "start": 3869,
+     "end": 3871,
+     "kb": 0
+    },
+    {
+     "url": "/textures/plate_color.ktx2",
+     "start": 3977,
+     "end": 4251,
+     "kb": 54
+    },
+    {
+     "url": "/textures/plate_normal.ktx2",
+     "start": 3980,
+     "end": 4425,
+     "kb": 275
+    },
+    {
+     "url": "/textures/plate_rough.ktx2",
+     "start": 3981,
+     "end": 4240,
+     "kb": 72
+    },
+    {
+     "url": "/models/umbral/row_unit.lod2.mask.ktx2",
+     "start": 4839,
+     "end": 5027,
+     "kb": 117
+    },
+    {
+     "url": "/models/umbral/frame.lod2.mask.ktx2",
+     "start": 4920,
+     "end": 5194,
+     "kb": 131
+    },
+    {
+     "url": "/models/umbral/tanks.lod2.mask.ktx2",
+     "start": 5007,
+     "end": 5282,
+     "kb": 99
+    },
+    {
+     "url": "/models/umbral/decals.ktx2",
+     "start": 5096,
+     "end": 5274,
+     "kb": 51
+    },
+    {
+     "url": "/models/umbral/row_unit.lod0.glb",
+     "start": 10204,
+     "end": 12410,
+     "kb": 468
+    },
+    {
+     "url": "/models/umbral/row_unit.lod1.glb",
+     "start": 10206,
+     "end": 11723,
+     "kb": 316
+    },
+    {
+     "url": "/models/umbral/tanks.lod0.glb",
+     "start": 10206,
+     "end": 10814,
+     "kb": 163
+    },
+    {
+     "url": "/models/umbral/frame.lod0.glb",
+     "start": 10206,
+     "end": 15134,
+     "kb": 1012
+    },
+    {
+     "url": "/models/umbral/header_parts.lod0.glb",
+     "start": 10207,
+     "end": 12775,
+     "kb": 405
+    },
+    {
+     "url": "/models/umbral/header_parts.lod1.glb",
+     "start": 10207,
+     "end": 12361,
+     "kb": 305
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod0.glb",
+     "start": 10207,
+     "end": 13571,
+     "kb": 502
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod1.glb",
+     "start": 10207,
+     "end": 14094,
+     "kb": 430
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod0.glb",
+     "start": 10207,
+     "end": 15048,
+     "kb": 543
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod1.glb",
+     "start": 10209,
+     "end": 14876,
+     "kb": 479
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod0.glb",
+     "start": 10209,
+     "end": 14747,
+     "kb": 376
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod1.glb",
+     "start": 10209,
+     "end": 15061,
+     "kb": 318
+    },
+    {
+     "url": "blob:/f4da4584-8aa3-40ca-aa93-6290f50b5ff2",
+     "start": 10216,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/f4da4584-8aa3-40ca-aa93-6290f50b5ff2",
+     "start": 10222,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/f4da4584-8aa3-40ca-aa93-6290f50b5ff2",
+     "start": 10510,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/f4da4584-8aa3-40ca-aa93-6290f50b5ff2",
+     "start": 10513,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "/assets/FieldScene-DyY8B-7r.js",
+     "start": 15208,
+     "end": 15356,
+     "kb": 8
+    },
+    {
+     "url": "/assets/fieldDetail-u3Ps77oZ.js",
+     "start": 15211,
+     "end": 15348,
+     "kb": 8
+    },
+    {
+     "url": "/models/umbral/row_unit.lod0.mask.ktx2",
+     "start": 15225,
+     "end": 15627,
+     "kb": 328
+    },
+    {
+     "url": "/textures/soil_color.ktx2",
+     "start": 15819,
+     "end": 16505,
+     "kb": 238
+    },
+    {
+     "url": "/textures/soil_normal.ktx2",
+     "start": 15821,
+     "end": 16597,
+     "kb": 332
+    },
+    {
+     "url": "/textures/soil_rough.ktx2",
+     "start": 15821,
+     "end": 16396,
+     "kb": 194
+    },
+    {
+     "url": "/models/umbral/row_unit.lod1.mask.ktx2",
+     "start": 17932,
+     "end": 18146,
+     "kb": 116
+    },
+    {
+     "url": "/hdri/sky.hdr",
+     "start": 18086,
+     "end": 18868,
+     "kb": 334
+    },
+    {
+     "url": "/models/umbral/tractor.lod2.glb",
+     "start": 18101,
+     "end": 18592,
+     "kb": 242
+    },
+    {
+     "url": "/models/umbral/frame.lod0.mask.ktx2",
+     "start": 18414,
+     "end": 19106,
+     "kb": 301
+    },
+    {
+     "url": "/models/umbral/tanks.lod0.mask.ktx2",
+     "start": 18751,
+     "end": 19386,
+     "kb": 277
+    },
+    {
+     "url": "/models/umbral/tractor.lod0.glb",
+     "start": 18910,
+     "end": 20298,
+     "kb": 1042
+    },
+    {
+     "url": "/models/umbral/tractor.lod2.mask.ktx2",
+     "start": 19685,
+     "end": 19998,
+     "kb": 124
+    },
+    {
+     "url": "/models/umbral/tractor.lod0.mask.ktx2",
+     "start": 20460,
+     "end": 20894,
+     "kb": 266
+    }
+   ]
+  },
+  {
+   "profile": "mobile",
+   "run": 3,
+   "marks": {
+    "js-ready": 1732,
+    "manifest": 2109,
+    "lod2-visible": 6756,
+    "lod0-visible": 19344,
+    "interactive": 9286
+   },
+   "derived": {
+    "js-ready": 1799,
+    "manifest": 465,
+    "first-model": 9095,
+    "lod2-visible": 9095,
+    "lod0-visible": 19392,
+    "interactive": 9095
+   },
+   "errors": [],
+   "requests": [
+    {
+     "url": "/",
+     "start": 0,
+     "end": 92,
+     "kb": 2
+    },
+    {
+     "url": "/assets/index-CF9Ig4KB.js",
+     "start": 120,
+     "end": 535,
+     "kb": 99
+    },
+    {
+     "url": "/assets/three-BoeI5aBY.js",
+     "start": 120,
+     "end": 1377,
+     "kb": 258
+    },
+    {
+     "url": "/assets/r3f-C9fZHdtV.js",
+     "start": 121,
+     "end": 1607,
+     "kb": 304
+    },
+    {
+     "url": "/assets/index-BUDqL479.css",
+     "start": 121,
+     "end": 270,
+     "kb": 15
+    },
+    {
+     "url": "/models/umbral/manifest.json",
+     "start": 131,
+     "end": 465,
+     "kb": 6
+    },
+    {
+     "url": "/models/umbral/row_unit.lod2.glb",
+     "start": 132,
+     "end": 1689,
+     "kb": 283
+    },
+    {
+     "url": "/models/umbral/tanks.lod2.glb",
+     "start": 132,
+     "end": 1096,
+     "kb": 92
+    },
+    {
+     "url": "/models/umbral/frame.lod2.glb",
+     "start": 133,
+     "end": 2051,
+     "kb": 306
+    },
+    {
+     "url": "/models/umbral/header_parts.lod2.glb",
+     "start": 134,
+     "end": 1561,
+     "kb": 170
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod2.glb",
+     "start": 135,
+     "end": 2073,
+     "kb": 177
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod2.glb",
+     "start": 135,
+     "end": 2271,
+     "kb": 162
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod2.glb",
+     "start": 135,
+     "end": 2298,
+     "kb": 124
+    },
+    {
+     "url": "/hdri/studio.hdr",
+     "start": 136,
+     "end": 2717,
+     "kb": 305
+    },
+    {
+     "url": "/basis/basis_transcoder.wasm",
+     "start": 137,
+     "end": 2676,
+     "kb": 243
+    },
+    {
+     "url": "/basis/basis_transcoder.js",
+     "start": 137,
+     "end": 2413,
+     "kb": 16
+    },
+    {
+     "url": "/assets/Viewer-DjOIY1gQ.js",
+     "start": 1763,
+     "end": 2533,
+     "kb": 44
+    },
+    {
+     "url": "/brand/logo-umbral.svg",
+     "start": 1987,
+     "end": 2421,
+     "kb": 1
+    },
+    {
+     "url": "/posters/sembradora.jpg",
+     "start": 1987,
+     "end": 2614,
+     "kb": 34
+    },
+    {
+     "url": "/assets/inter-latin-wght-normal-C2S99t-D.woff2",
+     "start": 1996,
+     "end": 2336,
+     "kb": 48
+    },
+    {
+     "url": "/assets/manrope-latin-wght-normal-DWlqe-xm.woff2",
+     "start": 2009,
+     "end": 2282,
+     "kb": 25
+    },
+    {
+     "url": "/assets/inter-cyrillic-wght-normal-CMZtQduZ.woff2",
+     "start": 2014,
+     "end": 2408,
+     "kb": 19
+    },
+    {
+     "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAAAeElEQVRYR+2XSwqAMAxE",
+     "start": 3158,
+     "end": 3158,
+     "kb": 0
+    },
+    {
+     "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAIwCAYAAAABNmBHAAAgAElEQVR4Xuy9CbhlV1kt",
+     "start": 3159,
+     "end": 3161,
+     "kb": 0
+    },
+    {
+     "url": "/textures/plate_color.ktx2",
+     "start": 4098,
+     "end": 4293,
+     "kb": 54
+    },
+    {
+     "url": "/textures/plate_normal.ktx2",
+     "start": 4101,
+     "end": 4906,
+     "kb": 275
+    },
+    {
+     "url": "/textures/plate_rough.ktx2",
+     "start": 4102,
+     "end": 4343,
+     "kb": 72
+    },
+    {
+     "url": "/models/umbral/row_unit.lod2.mask.ktx2",
+     "start": 4137,
+     "end": 4776,
+     "kb": 117
+    },
+    {
+     "url": "/models/umbral/frame.lod2.mask.ktx2",
+     "start": 4236,
+     "end": 4810,
+     "kb": 131
+    },
+    {
+     "url": "/models/umbral/tanks.lod2.mask.ktx2",
+     "start": 4316,
+     "end": 4795,
+     "kb": 99
+    },
+    {
+     "url": "/models/umbral/decals.ktx2",
+     "start": 4381,
+     "end": 4706,
+     "kb": 51
+    },
+    {
+     "url": "/models/umbral/row_unit.lod0.glb",
+     "start": 9297,
+     "end": 11671,
+     "kb": 468
+    },
+    {
+     "url": "/models/umbral/row_unit.lod1.glb",
+     "start": 9297,
+     "end": 10800,
+     "kb": 316
+    },
+    {
+     "url": "/models/umbral/tanks.lod0.glb",
+     "start": 9298,
+     "end": 9990,
+     "kb": 163
+    },
+    {
+     "url": "/models/umbral/frame.lod0.glb",
+     "start": 9299,
+     "end": 14205,
+     "kb": 1012
+    },
+    {
+     "url": "/models/umbral/header_parts.lod0.glb",
+     "start": 9299,
+     "end": 12301,
+     "kb": 405
+    },
+    {
+     "url": "/models/umbral/header_parts.lod1.glb",
+     "start": 9299,
+     "end": 11320,
+     "kb": 305
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod0.glb",
+     "start": 9299,
+     "end": 12729,
+     "kb": 502
+    },
+    {
+     "url": "/models/umbral/sprayer_parts.lod1.glb",
+     "start": 9301,
+     "end": 13152,
+     "kb": 430
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod0.glb",
+     "start": 9301,
+     "end": 14107,
+     "kb": 543
+    },
+    {
+     "url": "/models/umbral/cart_parts.lod1.glb",
+     "start": 9301,
+     "end": 14149,
+     "kb": 479
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod0.glb",
+     "start": 9302,
+     "end": 14181,
+     "kb": 376
+    },
+    {
+     "url": "/models/umbral/mixer_parts.lod1.glb",
+     "start": 9302,
+     "end": 14221,
+     "kb": 318
+    },
+    {
+     "url": "blob:/61c8daef-5779-4123-aa3a-e7a5dc53463f",
+     "start": 9565,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/61c8daef-5779-4123-aa3a-e7a5dc53463f",
+     "start": 9570,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/61c8daef-5779-4123-aa3a-e7a5dc53463f",
+     "start": 9575,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "blob:/61c8daef-5779-4123-aa3a-e7a5dc53463f",
+     "start": 9579,
+     "end": -1,
+     "kb": 0
+    },
+    {
+     "url": "/assets/FieldScene-DyY8B-7r.js",
+     "start": 14304,
+     "end": 14395,
+     "kb": 8
+    },
+    {
+     "url": "/assets/fieldDetail-u3Ps77oZ.js",
+     "start": 14304,
+     "end": 14427,
+     "kb": 8
+    },
+    {
+     "url": "/models/umbral/row_unit.lod0.mask.ktx2",
+     "start": 14312,
+     "end": 14765,
+     "kb": 328
+    },
+    {
+     "url": "/models/umbral/row_unit.lod1.mask.ktx2",
+     "start": 14716,
+     "end": 14896,
+     "kb": 116
+    },
+    {
+     "url": "/textures/soil_color.ktx2",
+     "start": 14836,
+     "end": 15533,
+     "kb": 238
+    },
+    {
+     "url": "/textures/soil_normal.ktx2",
+     "start": 14838,
+     "end": 15619,
+     "kb": 332
+    },
+    {
+     "url": "/textures/soil_rough.ktx2",
+     "start": 14839,
+     "end": 15489,
+     "kb": 194
+    },
+    {
+     "url": "/hdri/sky.hdr",
+     "start": 16814,
+     "end": 17768,
+     "kb": 334
+    },
+    {
+     "url": "/models/umbral/frame.lod0.mask.ktx2",
+     "start": 16831,
+     "end": 17720,
+     "kb": 301
+    },
+    {
+     "url": "/models/umbral/tractor.lod2.glb",
+     "start": 16952,
+     "end": 17760,
+     "kb": 242
+    },
+    {
+     "url": "/models/umbral/tanks.lod0.mask.ktx2",
+     "start": 17405,
+     "end": 17954,
+     "kb": 277
+    },
+    {
+     "url": "/models/umbral/tractor.lod0.glb",
+     "start": 18036,
+     "end": 19186,
+     "kb": 1042
+    },
+    {
+     "url": "/models/umbral/tractor.lod2.mask.ktx2",
+     "start": 18629,
+     "end": 19000,
+     "kb": 124
+    },
+    {
+     "url": "/models/umbral/tractor.lod0.mask.ktx2",
+     "start": 19595,
+     "end": 19935,
+     "kb": 266
+    }
+   ]
+  }
+ ]
+}
