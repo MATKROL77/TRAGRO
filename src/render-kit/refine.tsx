@@ -31,6 +31,8 @@ export const refineState = {
   pending: false,
   /** pedir que la acumulación empiece de cero sin contar como "movimiento" (p. ej. cambio de LOD) */
   restart: false,
+  /** diagnóstico: qué cortó el último refinado ('cam' o la firma de la escena) */
+  why: '',
 };
 
 const halton = (i: number, b: number) => {
@@ -53,6 +55,11 @@ interface Props {
   /** firma extra de la escena (cambia → reinicia): modelo, pose, configuración… */
   signature: () => string;
 }
+
+const nearlyEqual = (a: THREE.Matrix4, b: THREE.Matrix4) => {
+  for (let i = 0; i < 16; i++) if (Math.abs(a.elements[i] - b.elements[i]) > 1e-6) return false;
+  return true;
+};
 
 const vert = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 
@@ -133,8 +140,11 @@ export function ProgressiveRefine({ enabled, target, delay = 800, lightJitter = 
     // ¿cambió algo? (posición de cámara, fov/aspecto, o la firma de la escena)
     const cam = camera as THREE.PerspectiveCamera;
     const sig = `${signature()}|${cam.fov}|${cam.aspect}|${size.width}x${size.height}|${gl.getPixelRatio()}`;
-    const camChanged = !s.lastCam.equals(camera.matrixWorld);
+    // con tolerancia: OrbitControls recalcula la posición cada cuadro y deja ruido de punto flotante (~1e-12) que
+    // no se ve pero cortaba el refinado para siempre
+    const camChanged = !nearlyEqual(s.lastCam, camera.matrixWorld);
     if (camChanged || sig !== s.lastSig) {
+      refineState.why = camChanged ? 'cam' : `${s.lastSig} → ${sig}`;
       s.lastCam.copy(camera.matrixWorld);
       s.lastSig = sig;
       reset(now);

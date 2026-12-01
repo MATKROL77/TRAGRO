@@ -17,7 +17,7 @@ await MeshoptEncoder.ready;
 await MeshoptDecoder.ready;
 export const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
 
-export const MATERIALS = ['paint_main', 'paint_accent', 'paint_dark', 'metal_bare', 'metal_disc', 'metal_plate', 'cast_iron', 'galvanized', 'chrome', 'rubber', 'hose', 'cable', 'plastic', 'plastic_hopper', 'paint_rim', 'glass', 'decal', 'light_amber', 'light_red', 'light_lens', 'tractor_body'];
+export const MATERIALS = ['paint_main', 'paint_accent', 'paint_dark', 'metal_bare', 'metal_disc', 'metal_plate', 'cast_iron', 'galvanized', 'chrome', 'rubber', 'hose', 'cable', 'plastic', 'plastic_hopper', 'paint_rim', 'glass', 'decal', 'light_amber', 'light_red', 'light_lens', 'tractor_body', 'poly_white'];
 
 export function tris(doc) {
   let total = 0;

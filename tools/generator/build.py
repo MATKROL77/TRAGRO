@@ -20,7 +20,7 @@ sys.path.insert(0, HERE)
 
 import bpy  # noqa: E402
 from mathutils import Matrix  # noqa: E402
-from gen import core, rowunit, tanks, frame, tractor  # noqa: E402
+from gen import core, rowunit, tanks, frame, tractor, machines  # noqa: E402
 from gen.core import build_object, empty, set_parent, tri_count, M3  # noqa: E402
 
 QS = {0: 0.8, 1: 0.45, 2: 0.18}
@@ -40,6 +40,7 @@ def argv():
     p.add_argument('--lods', default='0,1,2')
     p.add_argument('--decals', default='')
     p.add_argument('--fast', action='store_true', help='horneado rápido (pruebas)')
+    p.add_argument('--machine', default='', help='máquina nueva (header, sprayer, cart, mixer): genera <máquina>_parts')
     return p.parse_args(a)
 
 
@@ -89,16 +90,27 @@ def finish(meshes, roots, out_dir, name, lod, res, spec, fast, ground_y=0.0, pas
     t0 = time.time()
     core.uv_maps(meshes)
     b = spec.get('bake', {})
-    core.bake_masks(meshes, res, os.path.join(out_dir, f'{name}.lod{lod}.mask.png'), samples=4 if fast else b.get('aoSamples', 24),
+    png = os.path.join(out_dir, f'{name}.lod{lod}.mask.png')
+    core.bake_masks(meshes, res, png, samples=4 if fast else b.get('aoSamples', 24),
                     ground_y=ground_y, ao_passes=passes, dirt_h=dirt_h)
     remove_occluders()
+    # LOD1/LOD2: la máscara se hereda del LOD0 (misma oclusión, desgaste y tierra al cambiar de nivel)
+    glb0 = os.path.join(out_dir, f'{name}.lod0.glb')
+    png0 = os.path.join(out_dir, f'{name}.lod0.mask.png')
+    if lod > 0 and os.path.exists(glb0) and os.path.exists(png0):
+        n = core.transfer_masks(meshes, lod, glb0, png0, png)
+        log(f'{name} LOD{lod}: máscara heredada del LOD0 en {n} piezas')
+        with open(os.path.join(out_dir, f'{name}.lod{lod}.transfer'), 'w') as f:
+            f.write(str(n))
     core.export_glb(roots + meshes, os.path.join(out_dir, f'{name}.lod{lod}.glb'))
     log(f'{name} LOD{lod}: {sum(tri_count(m) for m in meshes)} tri · {time.time() - t0:.1f}s')
 
 
 def mask_res(spec, lod):
     base = spec.get('bake', {}).get('aoResolution', 1024)
-    return {0: base, 1: base // 2, 2: base // 4}[lod]
+    # LOD2 a la mitad (no a un cuarto): con 256 px las piezas finas (discos, resortes) perdían la oclusión
+    # horneada y se veían más claras que en el LOD0
+    return {0: base, 1: base // 2, 2: base // 2}[lod]
 
 
 # ------------------------------------------------------------------ cuerpo de siembra
@@ -142,7 +154,11 @@ def row_unit(spec, out_dir, lods, fast):
         worst = worst_case(counts, per_mod)
         target = budget[lod] * (1.0 if lod == 0 else 0.97)
         # LOD0: sólo se simplifican las piezas de revolución (discos y ruedas); resortes, bulones y caños no
-        cand = [o for o in meshes if lod > 0]
+        # LOD1/2: no se deciman las piezas que giran (discos, ruedas): ya bajan segmentos con q, y el decimado
+        # les dejaba normales que reflejaban el cielo (se veían plateadas)
+        # tampoco las piezas chicas (tolvas, tapas, caños de ≤ 160 triángulos): ya son cajas mínimas y el decimado
+        # las deformaba (tapas corridas, tolvas torcidas en el LOD2)
+        cand = [o for o in meshes if lod > 0 and '__spin' not in o.name and tri_count(o) > 160]
         if lod == 0 and worst > target:
             log(f'AVISO row_unit LOD0: {worst} tri en el peor caso (presupuesto {budget[0]})')
         r = 1.0
@@ -153,11 +169,16 @@ def row_unit(spec, out_dir, lods, fast):
                 spin_w = worst_case({m: sum(tri_count(o) for o in obs if o in cand) for m, (obs, _, _) in per_mod.items()}, per_mod)
                 r *= max(0.3, 1 - (worst - target) / max(1, spin_w))
             else:
-                r *= max(0.1, target / worst)
+                # piso 0,35: más abajo el decimado rompe la forma (y si no alcanza, se avisa y queda arriba del presupuesto)
+                r = max(0.35, r * max(0.1, target / worst))
             decimate(cand, r)
             counts = {m: sum(tri_count(o) for o in obs) for m, (obs, _, _) in per_mod.items()}
             worst = worst_case(counts, per_mod)
             log(f'row_unit LOD{lod}: decimado {r:.2f} → {worst} tri en el peor caso')
+            if lod > 0 and r <= 0.35:
+                break
+        if lod > 0 and worst > target:
+            log(f'AVISO row_unit LOD{lod}: {worst} tri en el peor caso (presupuesto {budget[lod]})')
         meta['tris'][f'LOD{lod}'] = {'worstCase': worst, 'byModule': counts}
         if lod == lods[0]:
             meta['modules'] = [{'name': m, 'group': g, 'options': o} for (m, g, _, o) in mods]
@@ -193,12 +214,17 @@ def worst_case(counts, per_mod):
 
 # ------------------------------------------------------------------ tanques
 
+# tanques: el LOD2 con el detalle del LOD1 (biseles y paneles): con q = 0,18 quedaba una caja lisa sin los
+# rebajes oscuros del LOD0 y se veía más clara al cambiar de nivel (son 2 piezas grandes, el costo es chico)
+TANK_Q = {0: QS[0], 1: QS[1], 2: QS[1]}
+
+
 def tanks_group(spec, out_dir, lods, fast):
     meta = {'nodes': [], 'deform': tanks.deform_meta(), 'tris': {}}
     for lod in lods:
         core.reset(spec['seed'])
-        core.set_detail(lod)
-        q = QS[lod]
+        core.set_detail(min(lod, 1))
+        q = TANK_Q[lod]
         roots, meshes, passes = [], [], []
         for kind in ('seed', 'fert'):
             name, parts = tanks.tank_nodes(spec, q, kind)
@@ -325,6 +351,45 @@ def tractor_group(spec, out_dir, lods, fast):
     return meta
 
 
+# ------------------------------------------------------------------ máquinas nuevas
+
+def machine_group(spec, out_dir, lods, fast, machine):
+    """Grupo de piezas de una máquina nueva: cada nodo se hornea solo (es una pieza de referencia que el
+    configurador repite, escala y ubica según la configuración)."""
+    fn = machines.MACHINES[machine]
+    name = f'{machine}_parts'
+    meta = {'nodes': [], 'tris': {}, 'machine': machine}
+    for lod in lods:
+        core.reset(spec['seed'])
+        core.set_detail(lod)
+        q = QS[lod]
+        nodes = fn(spec, q)
+        meshes, roots, passes = [], [], []
+        for (nm, pieces, pivot, props) in nodes:
+            pieces = [p for p in pieces if p is not None]
+            if pivot is not None:
+                for p in pieces:
+                    p.transform(pivot)
+                e = empty(f'{nm}__LOD{lod}', matrix=pivot, **props)
+                roots.append(e)
+                ob = build_object(f'{nm}__LOD{lod}__mesh', pieces, pivot)
+                ob['noDirt'] = 1
+                set_parent(ob, e)
+            else:
+                ob = build_object(f'{nm}__LOD{lod}', pieces)
+                for k, v in props.items():
+                    ob[k] = v
+            meshes.append(ob)
+            passes.append(([ob], [ob]))
+        total = sum(tri_count(o) for o in meshes)
+        meta['tris'][f'LOD{lod}'] = {'total': total, 'byNode': {o.name.split('__')[0]: tri_count(o) for o in meshes}}
+        if lod == lods[0]:
+            meta['nodes'] = [n[0] for n in nodes]
+        log(f'{name} LOD{lod}: {total} tri en {len(nodes)} piezas')
+        finish(meshes, roots, out_dir, name, lod, mask_res(spec, lod), spec, fast, ground_y=-0.6, passes=passes, dirt_h=0.35)
+    return meta
+
+
 def main():
     a = argv()
     spec = json.load(open(a.spec))
@@ -337,6 +402,11 @@ def main():
     if os.path.exists(meta_path):
         metas = json.load(open(meta_path))
     t0 = time.time()
+    if a.machine:
+        metas[f'{a.machine}_parts'] = machine_group(spec, a.out, lods, a.fast, a.machine)
+        json.dump(metas, open(meta_path, 'w'), indent=1)
+        log(f'listo en {time.time() - t0:.0f}s')
+        return
     if not only or 'row_unit' in only:
         metas['row_unit'] = row_unit(spec, a.out, lods, a.fast)
     if not only or 'tanks' in only:

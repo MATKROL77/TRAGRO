@@ -38,6 +38,10 @@ export interface AppState {
   step: number;
   scene: SceneId;
   pose: 'work' | 'transport';
+  /** el usuario plegó a mano ("Plegar para transporte"): al cambiar de escena no se despliega sola */
+  poseManual: boolean;
+  /** botón de cotas: mostrar las medidas de transporte también fuera de Ruta */
+  showDims: boolean;
   sowing: boolean;
   detail: boolean;
   exploded: boolean;
@@ -92,12 +96,13 @@ export interface AppState {
   setStep: (n: number) => void;
   setScene: (s: SceneId) => void;
   setPose: (p: 'work' | 'transport') => void;
+  setPoseManual: (p: 'work' | 'transport') => void;
   setSowing: (b: boolean) => void;
   setDetail: (b: boolean) => void;
   setExploded: (b: boolean) => void;
   requestCam: (p: CamPreset, instant?: boolean) => void;
   focus: (zone: string) => void;
-  toggle: (k: 'autoFocus' | 'showTractor' | 'showHotspots' | 'hidePrices') => void;
+  toggle: (k: 'autoFocus' | 'showTractor' | 'showHotspots' | 'hidePrices' | 'showDims') => void;
   setStubble: (s: 'wheat' | 'soy' | 'maize') => void;
   setQuality: (q: Quality) => void;
   openModal: (m: ModalId) => void;
@@ -134,6 +139,8 @@ export const useStore = create<AppState>((set, get) => ({
   step: 0,
   scene: 'studio',
   pose: 'work',
+  poseManual: false,
+  showDims: false,
   sowing: false,
   detail: false,
   exploded: false,
@@ -183,7 +190,7 @@ export const useStore = create<AppState>((set, get) => ({
     const saved = { ...get().configsByFamily, [cur.family]: cur };
     const next = saved[f] ?? createDefaultConfig(f);
     const config = resolve(next).config;
-    set({ config, configsByFamily: saved, notice: null, desiredRows: config.rows, step: 0, scene: 'studio', pose: 'work', sowing: false, detail: false, exploded: false, hotspot: null, panelTab: 'config' });
+    set({ config, configsByFamily: saved, notice: null, desiredRows: config.rows, step: 0, scene: 'studio', pose: 'work', poseManual: false, sowing: false, detail: false, exploded: false, hotspot: null, panelTab: 'config' });
     get().requestCam('front34');
   },
   setModel: (id) => {
@@ -246,10 +253,19 @@ export const useStore = create<AppState>((set, get) => ({
     }
     if (scene === 'field') {
       s.pose = 'work';
+      s.poseManual = false;
       s.sowing = true;
-    } else if (scene !== 'road') s.sowing = false;
+    } else if (scene !== 'road') {
+      s.sowing = false;
+      // de Ruta a Estudio: vuelve a posición de trabajo, salvo que el usuario haya plegado a mano
+      if (!get().poseManual) s.pose = 'work';
+    }
     set(s);
     get().requestCam(scene === 'field' ? 'ground' : 'front34');
+  },
+  setPoseManual: (pose) => {
+    set({ poseManual: pose === 'transport' });
+    get().setPose(pose);
   },
   setPose: (pose) => set({ pose, sowing: get().scene === 'road' ? pose === 'transport' && get().sowing : pose === 'transport' ? false : get().sowing }),
   setSowing: (sowing) => {

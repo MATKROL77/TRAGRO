@@ -11,6 +11,18 @@
  */
 import * as THREE from 'three';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { BASIS, prefetch } from '../boot/preload';
+
+/**
+ * Archivos precargados al arrancar (boot/preload) entregados a los FileLoader de three por su caché, así el
+ * KTX2Loader y el RGBELoader no los vuelven a pedir. `text`: el cargador los espera como texto (el .js).
+ */
+export async function primeThreeCache(url: string, text = false): Promise<void> {
+  if (THREE.Cache.get(url) !== undefined) return;
+  const buf = await prefetch(url);
+  THREE.Cache.enabled = true;
+  THREE.Cache.add(url, text ? new TextDecoder().decode(buf) : buf);
+}
 
 let ktx2: KTX2Loader | null = null;
 let ktx2Failed = false;
@@ -27,12 +39,20 @@ export function initTextures(renderer: THREE.WebGLRenderer, transcoderPath = `${
     pending.splice(0).forEach((fn) => fn());
     return;
   }
-  try {
-    ktx2 = new KTX2Loader().setTranscoderPath(transcoderPath).detectSupport(renderer);
-  } catch {
-    ktx2Failed = true;
-  }
-  pending.splice(0).forEach((fn) => fn());
+  // el transcoder (js + wasm) ya viene en camino desde el arranque: se espera (tope 4 s) y se entrega por caché
+  const ready = Promise.all([primeThreeCache(BASIS[0], true), primeThreeCache(BASIS[1])]).catch(() => undefined);
+  const timeout = new Promise((r) => setTimeout(r, 4000));
+  void Promise.race([ready, timeout]).then(() => {
+    if (ktx2 || ktx2Failed) return;
+    try {
+      ktx2 = new KTX2Loader().setTranscoderPath(transcoderPath).detectSupport(renderer);
+      // arrancar los workers ya (no recién con la primera textura)
+      void ktx2.init();
+    } catch {
+      ktx2Failed = true;
+    }
+    pending.splice(0).forEach((fn) => fn());
+  });
 }
 
 /** Cargador KTX2 compartido (para GLTFLoader.setKTX2Loader); null hasta `initTextures`. */

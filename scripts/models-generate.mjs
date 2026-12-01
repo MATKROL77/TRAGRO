@@ -14,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { ensureDir } from './lib/model-post.mjs';
-import { finalize, makeDecals, validate } from './lib/pipeline.mjs';
+import { finalize, finalizeMachine, makeDecals, validate } from './lib/pipeline.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
@@ -28,7 +28,9 @@ if (!specPath) {
   process.exit(1);
 }
 const spec = JSON.parse(readFileSync(specPath, 'utf8'));
-validate(spec, JSON.parse(readFileSync('specs/schema.json', 'utf8')));
+// spec de máquina nueva (cabezal, pulverizadora, tolva, mixer): piezas de referencia en la biblioteca de la marca
+const machine = spec.machine ?? null;
+if (!machine) validate(spec, JSON.parse(readFileSync('specs/schema.json', 'utf8')));
 const brand = spec.brand.id;
 const RAW = join('models/gen', brand);
 const OUT = join('public/models', brand);
@@ -37,13 +39,13 @@ ensureDir(OUT);
 const t0 = Date.now();
 
 
-/* 2. atlas de calcomanías */
-const cells = await makeDecals(spec, RAW, OUT);
+/* 2. atlas de calcomanías (las máquinas nuevas usan el de la marca) */
+const cells = machine ? JSON.parse(readFileSync(join(RAW, 'decals.json'), 'utf8')).cells : await makeDecals(spec, RAW, OUT);
 
 /* ---------------------------------------------------------------- 3. Blender */
 function blenderCmd() {
   const script = resolve('tools/generator/build.py');
-  const rest = ['--spec', resolve(specPath), '--out', resolve(RAW), '--lods', lods, ...(only ? ['--only', only] : []), ...(fast ? ['--fast'] : [])];
+  const rest = ['--spec', resolve(specPath), '--out', resolve(RAW), '--lods', lods, ...(only ? ['--only', only] : []), ...(fast ? ['--fast'] : []), ...(machine ? ['--machine', machine] : [])];
   if (process.env.BLENDER) return [process.env.BLENDER, ['-b', '--factory-startup', '--python-exit-code', '1', '-P', script, '--', ...rest]];
   const py = process.env.BPY_PYTHON ?? (existsSync('tools/.venv311/bin/python') ? 'tools/.venv311/bin/python' : 'python3.11');
   return [py, [script, ...rest]];
@@ -59,5 +61,18 @@ if (!skipBlender) {
   }
 }
 
-/* 4. compresión + manifest */
-await finalize({ spec, specPath, RAW, OUT, cells, t0 });
+/* 4. compresión + manifest (una máquina nueva se suma al manifest existente de la marca) */
+if (machine) await finalizeMachine({ spec, specPath, RAW, OUT, machine, t0 });
+else await finalize({ spec, specPath, RAW, OUT, cells, t0 });
+
+/* 5. control de calidad: mismos colores en LOD0/1/2 (falla el build) e imagen de carga desde el LOD0 */
+if (!args.includes('--no-check')) {
+  const slug = machine ? spec.slug : 'sembradora';
+  const r = spawnSync('node', ['scripts/lod-check.mjs', '--only', slug], { stdio: 'inherit' });
+  if (r.status !== 0) {
+    console.error('✗ LODs inconsistentes: el build de modelos falla.');
+    process.exit(1);
+  }
+  const p = spawnSync('node', ['tools/report/posters.mjs', '--only', slug], { stdio: 'inherit' });
+  if (p.status !== 0) console.warn('⚠ no se pudo generar la imagen de carga');
+}

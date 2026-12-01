@@ -26,7 +26,7 @@ export function boxCorners(b: THREE.Box3): THREE.Vector3[] {
  * Encuadra un conjunto de puntos (esquinas de cada pieza) desde una dirección: calcula la distancia
  * para que todos entren en la parte libre de la pantalla (descontando la UI) y centra lo que se ve.
  */
-export function fitPoints(pts: THREE.Vector3[], dir: THREE.Vector3, aspect: number, pads: Pads = NO_PADS, margin = 1.1, minDist = 3): Shot {
+export function fitPoints(pts: THREE.Vector3[], dir: THREE.Vector3, aspect: number, pads: Pads = NO_PADS, margin = 1.1, minDist = 3, marginY = margin): Shot {
   const box = new THREE.Box3().setFromPoints(pts);
   const d0 = dir.clone().normalize();
   const fwd = d0.clone().negate();
@@ -44,7 +44,7 @@ export function fitPoints(pts: THREE.Vector3[], dir: THREE.Vector3, aspect: numb
     for (const p of pts) {
       o.copy(p).sub(target);
       const z = o.dot(d0);
-      d = Math.max(d, z + (Math.abs(o.dot(right)) * margin) / (tanH * fx), z + (Math.abs(o.dot(up)) * margin) / (tanV * fy));
+      d = Math.max(d, z + (Math.abs(o.dot(right)) * margin) / (tanH * fx), z + (Math.abs(o.dot(up)) * marginY) / (tanV * fy));
     }
     // centrar la silueta (en pantalla) y repetir
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
@@ -149,6 +149,14 @@ export function presetShot(p: CamPreset, aspect: number, scene: string, opts: Sh
     return xs[Math.floor(xs.length / 2)] ?? 0;
   })();
   const narrow = aspect < 1;
+  // máquinas nuevas: encuadre por caja para que ocupe ~70 % del ancho útil (sin la distancia mínima de 6 m
+  // pensada para la sembradora, que dejaba chicas a la tolva y al mixer); el alto nunca se corta
+  const gm = runtime.model;
+  if (gm && !isSeederModel(gm) && (p === 'front34' || p === 'side' || p === 'rear')) {
+    const zs = scene === 'road' ? -0.9 : scene === 'field' ? -0.75 : 1;
+    const dir = p === 'side' ? new THREE.Vector3(1, 0.22, 0.12) : p === 'rear' ? new THREE.Vector3(0.22, 0.42, -0.9) : new THREE.Vector3(0.62, 0.36, 0.8 * zs);
+    return fitPoints(pts, dir, aspect, pads, 1 / 0.7, 2.5, 1.06);
+  }
   switch (p) {
     case 'side':
       return fitPoints(pts, new THREE.Vector3(1, 0.22, 0.12), aspect, pads, 1.08);
@@ -368,6 +376,10 @@ export function CameraRig() {
     const rotate = idle && !prefersReducedMotion() && !tween.current && !st.sowing;
     c.autoRotate = rotate;
     c.autoRotateSpeed = 0.35;
+    // amortiguación independiente de los cuadros por segundo: 0,08 por cuadro a 60 fps. Con pocos cuadros (celular
+    // lento, renderizado por software) la inercia termina en el mismo tiempo y no en muchos segundos, así el
+    // refinado de Estudio arranca al quedarse quieto
+    c.dampingFactor = 1 - Math.pow(1 - 0.08, Math.min(Math.max(dt, 1 / 120), 0.25) * 60);
     c.update();
     if (rotate) invalidate();
   });

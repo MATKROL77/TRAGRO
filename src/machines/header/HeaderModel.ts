@@ -102,11 +102,14 @@ export class HeaderModel extends GenericMachine {
       parts.push({ g: this.wingL, x0: -L.width / 2, x1: -hinge, ox: -hinge });
       parts.push({ g: this.wingR, x0: hinge, x1: L.width / 2, ox: hinge });
     } else parts.push({ g: center, x0: -L.width / 2, x1: L.width / 2, ox: 0 });
+    // piezas del generador (biblioteca de la marca) si están cargadas; si no, geometría procedural
+    this.useGlb = this.glbLod() !== null;
     for (const p of parts) {
       const b = this.batch(p.g);
       const oy = p.g === center ? 0 : -HDIM.height;
       const oz = p.g === center ? 0 : -0.06;
-      this.buildSection(b, p.x0 - p.ox, p.x1 - p.ox, p.ox, oy, oz, p.g);
+      if (this.useGlb) this.buildSectionGlb(p.x0 - p.ox, p.x1 - p.ox, p.ox, oy, oz, p.g, p.g === center);
+      else this.buildSection(b, p.x0 - p.ox, p.x1 - p.ox, p.ox, oy, oz, p.g);
       b.flush();
     }
     // bisagras y cilindros de plegado
@@ -119,8 +122,8 @@ export class HeaderModel extends GenericMachine {
       }
       b.flush();
     }
-    // picadores: un solo InstancedMesh (giran todos juntos)
-    if (L.chopper) {
+    // picadores: un solo InstancedMesh (giran todos juntos); con las piezas del generador van en el cuerpo
+    if (L.chopper && !this.useGlb) {
       const blade = this.track(roundedBox(Math.min(0.5, L.spacing * 0.8), 0.018, 0.07, 0.006));
       this.chop = new THREE.InstancedMesh(blade, m.steel, L.rows);
       this.chop.castShadow = true;
@@ -139,6 +142,51 @@ export class HeaderModel extends GenericMachine {
     const dR = this.anchor('decal-r', this.hdr, V(Math.min(1.6, L.width / 4), 0.82, -0.005));
     dR.rotation.y = Math.PI;
     dR.userData.w = 0.95;
+  }
+
+  private useGlb = false;
+
+  /**
+   * Tramo con las piezas del generador: cuerpos de surco, rolos y picadores instanciados por surco, puntones
+   * de chapa escalados al espaciado, extremos, pared y sinfín por metro (estirados al ancho del tramo).
+   */
+  private buildSectionGlb(x0: number, x1: number, ox: number, oy: number, oz: number, parent: THREE.Group, isCenter: boolean) {
+    const L = this.L;
+    const W = x1 - x0;
+    const xc = (x0 + x1) / 2;
+    const P = (x: number, y: number, z: number) => V(x, y + oy, z + oz);
+    const M = (pos: THREE.Vector3, sx = 1) => new THREE.Matrix4().compose(pos, new THREE.Quaternion(), V(sx, 1, 1));
+    this.glbNode('hd_wall_1m', parent, P(xc, 0, 0), undefined, V(W, 1, 1));
+    const aug = new THREE.Group();
+    aug.position.copy(P(xc, 0.62, 0.48));
+    parent.add(aug);
+    const gx = xc + ox;
+    if (Math.abs(gx) < 0.01) {
+      this.glbNode('hd_auger_1m_L', aug, V(-W / 4, 0, 0), undefined, V(W / 2, 1, 1));
+      this.glbNode('hd_auger_1m_R', aug, V(W / 4, 0, 0), undefined, V(W / 2, 1, 1));
+    } else this.glbNode(gx > 0 ? 'hd_auger_1m_R' : 'hd_auger_1m_L', aug, V(0, 0, 0), undefined, V(W, 1, 1));
+    this.augers.push(aug);
+    const rows = L.rowX.map((x) => x - ox).filter((x) => x > x0 - 1e-6 && x < x1 + 1e-6);
+    const rm = rows.map((xr) => M(P(xr, 0, 0)));
+    this.glbInstances('hd_row_unit', parent, rm);
+    this.glbInstances(L.spiked ? 'hd_rolls_spiked' : 'hd_rolls_knife', parent, rm, false);
+    if (L.chopper) this.glbInstances('hd_chopper', parent, rm);
+    // puntones (escalados al espaciado) y extremos
+    const sp = L.spacing;
+    const kind = L.crop === 'sunflower' ? 'hd_snout_sunflower' : 'hd_snout_maize';
+    const ws = Math.max(0.22, sp - 0.17) / 0.355;
+    const snouts: THREE.Matrix4[] = [];
+    for (let j = 0; j <= L.rows; j++) {
+      const gxj = L.rowX[0] - sp / 2 + j * sp;
+      const lx = gxj - ox;
+      if (lx < x0 - 1e-6 || lx > x1 + 1e-6) continue;
+      if (ox !== 0 && Math.abs(Math.abs(gxj) - L.hingeX) < 1e-6) continue;
+      if (j === 0) this.glbNode('hd_divider_L', parent, P(lx, 0, 0));
+      else if (j === L.rows) this.glbNode('hd_divider_R', parent, P(lx, 0, 0));
+      else snouts.push(M(P(lx, 0, 0), ws));
+    }
+    this.glbInstances(kind, parent, snouts);
+    if (isCenter) this.glbNode('hd_main_drive', parent, P(0, 0, 0));
   }
 
   /** Arma un tramo del cabezal entre x0 y x1 (coordenadas locales del grupo), ox = desplazamiento del grupo. */
@@ -254,7 +302,7 @@ export class HeaderModel extends GenericMachine {
     // ejes y ruedas (rueda chica de carro)
     for (const z of [-len / 2 + 0.55, len / 2 - 0.55]) {
       this.axle(b, -1.05, 1.05, 0.38, z, 0.045);
-      for (const s of [-1, 1]) this.wheel(this.trailer, V(s * 1.05, 0.38, z), 0.38, 0.2, s);
+      for (const s of [-1, 1]) if (!this.glbWheel(s < 0 ? 'hd_trailer_wheel_L' : 'hd_trailer_wheel_R', this.trailer, V(s * 1.05, 0.38, z), 0.38)) this.wheel(this.trailer, V(s * 1.05, 0.38, z), 0.38, 0.2, s);
     }
     // luces traseras y cartel de "carga ancha"
     for (const s of [-1, 1]) b.box(0.18, 0.08, 0.04, m.lightRed, V(s * 0.85, deck - 0.05, -len / 2 - 0.03), undefined, 0.01);

@@ -102,10 +102,13 @@ export class MixerModel extends GenericMachine {
   private feeds: THREE.Mesh[] = [];
   private door: THREE.Object3D | null = null;
   private spinT = 0;
+  /** piezas del generador cargadas (si no, geometría procedural) */
+  private useGlb = false;
 
   constructor(cfg: Configuration, mats: MaterialSet) {
     super(cfg, mats);
     this.L = mixerLayout(cfg);
+    this.useGlb = this.glbLod() !== null;
     const top = this.L.vertical ? this.buildVertical() : this.buildHorizontal();
     this.buildChassis(top);
     this.applyPose(0, true);
@@ -117,10 +120,20 @@ export class MixerModel extends GenericMachine {
     const b = this.batch();
     const y0 = MDIM.baseY;
     const feed = feedMaterial();
+    this.useGlb = this.glbLod() !== null;
     for (let i = 0; i < L.tubs.length; i++) {
       const T = L.tubs[i];
       const rT = T.top / 2;
       const rB = T.bottom / 2;
+      const ks = V(T.top / 2.47, T.h / 2.37, T.top / 2.47);
+      // batea de chapa reforzada y tornillo vertical del generador (escalados a la tina)
+      if (this.useGlb && this.glbNode('mx_tub', this.root, V(0, y0, T.z), undefined, ks)) {
+        const rot = this.group(this.root, V(0, y0 + 0.02, T.z), `auger${i}`);
+        this.glbNode('mx_screw', rot, V(0, -0.02, 0), undefined, ks);
+        this.rotors.push({ obj: rot, axis: 'y', dir: i % 2 ? -1 : 1 });
+        this.feedFor(T, y0, feed);
+        continue;
+      }
       // tina: afuera pintada, adentro oscura (dos tornos), aro superior y fondo
       const prof = [new THREE.Vector2(rB, 0), new THREE.Vector2(rT, T.h)];
       const outer = new THREE.LatheGeometry(prof, 48);
@@ -146,7 +159,17 @@ export class MixerModel extends GenericMachine {
         this.mesh(roundedBox(0.2, 0.025, 0.07, 0.006), m.chrome, rot, V(Math.cos(a) * r, t * hA * 0.95 + 0.04, Math.sin(a) * r), [0, -a, 0.2]);
       }
       this.rotors.push({ obj: rot, axis: 'y', dir: i % 2 ? -1 : 1 });
-      // mezcla vista desde arriba: cono bajo con la textura, gira con el sinfín
+      this.feedFor(T, y0, feed);
+    }
+    b.flush();
+    return this.afterTubs(y0);
+  }
+
+  /** Mezcla vista desde arriba: cono bajo con la textura, gira con el sinfín. */
+  private feedFor(T: { top: number; bottom: number; h: number; z: number }, y0: number, feed: THREE.Material) {
+    {
+      const rT = T.top / 2;
+      const rB = T.bottom / 2;
       const fy = T.h * 0.56;
       const fr = (rB + (rT - rB) * 0.56) * 0.97;
       const feedGeo = new THREE.ConeGeometry(fr, 0.3, 40, 3, true).translate(0, 0.15, 0);
@@ -154,7 +177,11 @@ export class MixerModel extends GenericMachine {
       fm.userData.noBounds = true;
       this.feeds.push(fm);
     }
-    b.flush();
+  }
+
+  private afterTubs(y0: number): number {
+    void y0;
+    const L = this.L;
     const T0 = L.tubs[L.tubs.length - 1];
     this.anchor('hs-mxAugers', this.root, V(0, MDIM.baseY + T0.h + 0.1, T0.z));
     for (const s of [-1, 1]) {
@@ -226,7 +253,16 @@ export class MixerModel extends GenericMachine {
     b.box(0.16, 0.12, 0.4, m.steel, V(0, 0.48, L.hitchZ - 0.15), undefined, 0.02);
     b.box(0.1, 0.45, 0.1, m.steel, V(0, 0.25, L.hitchZ - 0.9), undefined, 0.01);
     // reductores (vertical) o transmisión (horizontal) y cardán
-    b.bar(V(0, 0.55, L.hitchZ - 0.3), V(0, y0 - 0.1, front - 0.2), 0.04, m.steel);
+    // cardán: del generador (con protecciones) o barra procedural
+    {
+      const a = V(0, 0.55, L.hitchZ - 0.3);
+      const c = V(0, y0 - 0.1, front - 0.2);
+      const g = new THREE.Group();
+      g.position.copy(a).add(c).multiplyScalar(0.5);
+      g.quaternion.setFromUnitVectors(V(0, 0, 1), c.clone().sub(a).normalize());
+      this.root.add(g);
+      if (!(this.useGlb && this.glbNode('mx_cardan', g, V(), undefined, V(1, 1, a.distanceTo(c) / 1.6)))) b.bar(a, c, 0.04, m.steel);
+    }
     if (L.vertical) for (const T of L.tubs) b.add(new THREE.CylinderGeometry(0.26, 0.3, 0.3, 20), m.paintDark, V(0, y0 - 0.18, T.z));
     // eje y ruedas (tándem desde 22 m³)
     const R = MDIM.wheelR;
@@ -234,7 +270,7 @@ export class MixerModel extends GenericMachine {
     const axZ = L.volume >= 22 ? [-0.62, 0.62] : [0];
     for (const z of axZ) {
       this.axle(b, -halfW, halfW, R, z, 0.06);
-      for (const s of [-1, 1]) this.wheel(this.root, V(s * halfW, R, z), R, 0.3, s);
+      for (const s of [-1, 1]) if (!(this.useGlb && this.glbWheel(s < 0 ? 'mx_wheel_L' : 'mx_wheel_R', this.root, V(s * halfW, R, z), R))) this.wheel(this.root, V(s * halfW, R, z), R, 0.3, s);
     }
     for (const s of [-1, 1]) b.box(0.18, y0 - R + 0.05, 0.22, m.paintMain, V(s * 0.42, (y0 + R) / 2 - 0.08, 0), undefined, 0.02);
     // descarga
@@ -246,7 +282,7 @@ export class MixerModel extends GenericMachine {
     this.root.add(door);
     this.door = door;
     const dw = Math.min(1.1, L.vertical ? T0!.bottom * 0.6 : 1.1);
-    this.mesh(roundedBox(0.04, 0.55, dw, 0.01), m.paintAccent, door, V(0, 0.28, 0));
+    if (!(this.useGlb && this.glbNode('mx_door', door, V(), undefined, V(1, 1, dw)))) this.mesh(roundedBox(0.04, 0.55, dw, 0.01), m.paintAccent, door, V(0, 0.28, 0));
     b.box(0.08, 0.06, dw + 0.12, m.steel, V(-sideX - 0.05, y0 + 0.88, doorZ), undefined, 0.01);
     if (L.discharge === 'doorSide') {
       // tobogán corto debajo de la puerta
@@ -259,17 +295,25 @@ export class MixerModel extends GenericMachine {
       belt.rotation.set(0, front ? 0 : 0, front ? 0.12 : 0.12);
       this.root.add(belt);
       const len = front ? 2.6 : 1.4;
+      const kx = len / 1.4;
+      const cx = front ? 0 : -0.3;
+      if (this.useGlb && this.glbNode('mx_belt', belt, V(cx + 0.3 * kx, 0, 0), undefined, V(kx, 1, 1))) {
+        /* cinta del generador */
+      } else {
       this.mesh(roundedBox(len, 0.06, 0.62, 0.01), beltMaterial(), belt, V(-len / 2 + (front ? len / 2 : 0.4), 0.08, 0));
       this.mesh(roundedBox(len + 0.1, 0.16, 0.06, 0.01), m.paintMain, belt, V(-len / 2 + (front ? len / 2 : 0.4), 0.1, 0.34));
       this.mesh(roundedBox(len + 0.1, 0.16, 0.06, 0.01), m.paintMain, belt, V(-len / 2 + (front ? len / 2 : 0.4), 0.1, -0.34));
       for (const x of [-len + (front ? len / 2 : 0.4), front ? len / 2 : 0.4]) this.mesh(cylinderX(0.07, 0.04, 12).rotateZ(Math.PI / 2).rotateX(Math.PI / 2), m.steel, belt, V(x, 0.08, 0));
+      }
     }
     this.anchor('hs-mxDischarge', this.root, V(-sideX - 0.3, y0 + 0.7, doorZ));
     // balanza: indicador en un mástil adelante
     if (L.scale) {
       b.bar(V(0.55, y0, front + 0.15), V(0.55, top - 0.2, front + 0.15), 0.03, m.paintDark);
-      b.box(0.36, 0.26, 0.09, m.paintDark, V(0.55, top - 0.05, front + 0.2), undefined, 0.02);
-      b.box(0.28, 0.16, 0.01, m.glass, V(0.55, top - 0.04, front + 0.25), undefined, 0.003);
+      if (!(this.useGlb && this.glbNode('mx_scale_display', this.root, V(0.55, top - 0.05, front + 0.2)))) {
+        b.box(0.36, 0.26, 0.09, m.paintDark, V(0.55, top - 0.05, front + 0.2), undefined, 0.02);
+        b.box(0.28, 0.16, 0.01, m.glass, V(0.55, top - 0.04, front + 0.25), undefined, 0.003);
+      }
       for (const z of axZ) for (const s of [-1, 1]) b.box(0.1, 0.1, 0.14, m.galvanized, V(s * 0.42, y0 - 0.22, z + 0.25), undefined, 0.01);
     }
     this.anchor('hs-mxScale', this.root, V(0.55, top + 0.1, front + 0.2));

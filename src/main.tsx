@@ -1,3 +1,7 @@
+// primero: pedidos del camino crítico del 3D en paralelo con el resto del JS (efecto al importar)
+import './boot/preload';
+// el visor 3D (chunk aparte) se pide ya, en paralelo con el resto del arranque
+void import('./three/Viewer');
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import '@fontsource-variable/inter';

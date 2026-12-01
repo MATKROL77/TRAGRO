@@ -18,6 +18,8 @@ import { ProgressiveRefine, refineState } from '../render-kit/refine';
 import { QUALITY_PRESETS, detectQuality, fpsBounds, higher, isMobileDevice, lower } from '../render-kit/quality';
 import { SceneWarmup, type WarmupStats } from '../render-kit/warmup';
 import { Line } from '@react-three/drei';
+import { useGlb } from './glb/library';
+import { useLoadPhase } from './loadPhase';
 
 const FieldScene = lazy(() => import('./FieldScene'));
 const RoadScene = lazy(() => import('./RoadScene'));
@@ -30,6 +32,7 @@ const DebugTools = DEBUG ? lazy(() => import('../render-kit/debug/DebugTools')) 
 function StoreInvalidator() {
   const { invalidate, gl, scene } = useThree();
   useEffect(() => {
+    performance.mark('canvas-ready');
     runtime.invalidate = invalidate;
     initTextures(gl);
     const dbg = (window as unknown as { __sp?: Record<string, unknown> }).__sp;
@@ -52,22 +55,14 @@ function StoreInvalidator() {
   return null;
 }
 
-function Ready() {
-  const setViewerReady = useStore((s) => s.setViewerReady);
-  useEffect(() => {
-    const id = requestAnimationFrame(() => requestAnimationFrame(() => setViewerReady(true)));
-    return () => cancelAnimationFrame(id);
-  }, [setViewerReady]);
-  return null;
-}
-
 function SceneSwitch() {
   const scene = useStore((s) => s.scene);
   const detail = useStore((s) => s.detail);
   const override = useStore((s) => s.studioOverride);
   const studio = scene === 'studio' || override;
   useEffect(() => {
-    setWear(1, studio ? 0.45 : 0.75);
+    // en Estudio la tierra y el polvo se ven (bordes gastados, tierra abajo) sin ensuciar de más
+    setWear(1, studio ? 0.62 : 0.8);
   }, [studio]);
   return (
     <>
@@ -102,6 +97,8 @@ function Warmup() {
 }
 function WarmupInner() {
   const scene = useStore((s) => s.scene);
+  // no compite con la primera carga: espera a que la máquina completa (LOD0) esté en pantalla
+  const loaded = useGlb((s) => s.failed || s.stage === 'full');
   const detail = useStore((s) => s.detail);
   const override = useStore((s) => s.studioOverride);
   const targets = useMemo(
@@ -123,7 +120,7 @@ function WarmupInner() {
   return (
     <SceneWarmup
       targets={targets}
-      paused={scene !== 'studio' || detail || override}
+      paused={scene !== 'studio' || detail || override || !loaded}
       extraObjects={() => (runtime.model ? [runtime.model.root] : [])}
       onDone={(s: WarmupStats[]) => {
         runtime.warmup = s;
@@ -217,7 +214,10 @@ function Refine() {
 export default function Viewer() {
   const quality = useStore((s) => s.quality);
   const scene = useStore((s) => s.scene);
-  const maxDpr = Math.min(QUALITY_PRESETS[quality].dpr, typeof window !== 'undefined' ? window.devicePixelRatio : 1);
+  // hasta que la máquina está en pantalla y el hilo se libera, se dibuja a resolución 1×: los primeros cuadros
+  // (compilación + primer dibujo) cuestan la mitad; después sube a la del nivel de calidad
+  const interactive = useLoadPhase((s) => s.interactive);
+  const maxDpr = interactive ? Math.min(QUALITY_PRESETS[quality].dpr, typeof window !== 'undefined' ? window.devicePixelRatio : 1) : 1;
   return (
     <Canvas
       shadows="soft"
@@ -238,7 +238,6 @@ export default function Viewer() {
         {scene !== 'field' && <TransportDims />}
         <Hotspots />
         <LabelVisibility />
-        <Ready />
         <Warmup />
       </Suspense>
       <CameraRig />

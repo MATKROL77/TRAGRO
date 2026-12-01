@@ -1,0 +1,52 @@
+{
+ "brand": "cliente-demo",
+ "manifest": {
+  "generator": "tools/cad-import (sembradora-4s.step)",
+  "groups": {
+   "row_unit": [
+    "LOD0 2583 tri",
+    "LOD1 2583 tri",
+    "LOD2 861 tri"
+   ]
+  }
+ },
+ "cadReport": {
+  "source": "sembradora-4s.step",
+  "parts": 213,
+  "groups": {
+   "row_unit": {
+    "parts": 50,
+    "instances": 4,
+    "spacingM": 0.7
+   }
+  },
+  "seconds": 104.6
+ },
+ "desktop": {
+  "stage": "full",
+  "failed": false,
+  "glbMeshes": 31,
+  "glbRequests": [
+   "200 row_unit.lod2.glb",
+   "200 row_unit.lod2.mask.ktx2",
+   "200 row_unit.lod0.glb",
+   "200 row_unit.lod1.glb",
+   "200 row_unit.lod0.mask.ktx2",
+   "200 row_unit.lod1.mask.ktx2"
+  ]
+ },
+ "mobile": {
+  "stage": "full",
+  "failed": false,
+  "glbMeshes": 31,
+  "glbRequests": [
+   "200 row_unit.lod2.glb",
+   "200 row_unit.lod2.mask.ktx2",
+   "200 row_unit.lod1.glb",
+   "200 row_unit.lod0.glb",
+   "200 row_unit.lod0.mask.ktx2",
+   "200 row_unit.lod1.mask.ktx2"
+  ]
+ },
+ "pass": true
+}

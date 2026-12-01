@@ -1,3 +1,4 @@
+import os
 """
 Núcleo del generador paramétrico (Blender sin interfaz, bpy).
 
@@ -57,6 +58,8 @@ MATERIAL_DEFS = {
     'paint_rim': ('#c9ccd0', 0.4, 0.45, {}),
     'cable': ('#0d0d0d', 0.0, 0.55, {}),
     'light_lens': ('#f4f7fa', 0.0, 0.1, {'emit': '#fff4dc'}),
+    # polietileno rotomoldeado blanco (tanques de pulverizadora)
+    'poly_white': ('#f1eee6', 0.0, 0.42, {}),
 }
 
 
@@ -664,6 +667,116 @@ def bake_masks(obs, res, out_png, samples=24, ao_distance=0.35, ground_y=0.0, di
     bpy.data.images.remove(out)
     for o in obs:
         o.data.uv_layers.active = o.data.uv_layers['UVMap']
+
+
+def transfer_masks(obs, lod, glb0, png0, png_out):
+    """
+    Máscara de un LOD bajo heredada del LOD0: para cada pieza se proyecta la máscara horneada del LOD0 (misma
+    pieza, mismo lugar) sobre el UV 'AO' del LOD bajo con un horneado "selected to active". Así la oclusión, el
+    desgaste y la tierra coinciden entre niveles de detalle (no se re-hornean sobre geometría simplificada).
+    Las piezas sin par en el LOD0 conservan su horneado propio.
+    """
+    import numpy as np
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=glb0)
+    src = {o.name: o for o in bpy.data.objects if o not in before and o.type == 'MESH'}
+    for o in src.values():
+        if len(o.data.uv_layers) > 1:
+            o.data.uv_layers[1].name = 'AO0'
+        o.hide_render = False
+    img0 = bpy.data.images.load(png0)
+    img0.colorspace_settings.name = 'Non-Color'
+    # canales empaquetados: el alfa (polvo) no debe multiplicar al color (AO, desgaste, tierra)
+    img0.alpha_mode = 'CHANNEL_PACKED'
+
+    def emit(name, alpha):
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        nt = m.node_tree
+        for n in list(nt.nodes):
+            nt.nodes.remove(n)
+        out = nt.nodes.new('ShaderNodeOutputMaterial')
+        em = nt.nodes.new('ShaderNodeEmission')
+        tex = nt.nodes.new('ShaderNodeTexImage')
+        tex.image = img0
+        uv = nt.nodes.new('ShaderNodeUVMap')
+        uv.uv_map = 'AO0'
+        nt.links.new(uv.outputs[0], tex.inputs[0])
+        nt.links.new(tex.outputs['Alpha' if alpha else 'Color'], em.inputs['Color'])
+        nt.links.new(em.outputs[0], out.inputs[0])
+        return m
+
+    cur = bpy.data.images.load(png_out)
+    cur.colorspace_settings.name = 'Non-Color'
+    cur.alpha_mode = 'CHANNEL_PACKED'
+    res = cur.size[0]
+    base = np.array(cur.pixels[:], dtype=np.float32).reshape(res, res, 4)
+    rgb = bpy.data.images.new('t_rgb', res, res, float_buffer=False)
+    rgb.colorspace_settings.name = 'Non-Color'
+    rgb.pixels = base.ravel().tolist()
+    al = bpy.data.images.new('t_a', res, res, float_buffer=False)
+    al.colorspace_settings.name = 'Non-Color'
+    a4 = np.repeat(base[:, :, 3:4], 4, axis=2)
+    a4[:, :, 3] = 1
+    al.pixels = a4.ravel().tolist()
+    sc = bpy.context.scene
+    sc.cycles.samples = 1
+    sc.render.bake.use_selected_to_active = True
+    sc.render.bake.cage_extrusion = 0.03
+    sc.render.bake.max_ray_distance = 0.12
+    # sin margen: se hornea pieza por pieza sobre el mismo atlas y el margen de una pisaba las islas vecinas ya
+    # horneadas (en el LOD2 el atlas es de media resolución y las islas quedan a pocos píxeles); los texeles fuera
+    # de las islas conservan el margen del horneado propio
+    margin0 = sc.render.bake.margin
+    sc.render.bake.margin = 0
+    pairs = []
+    for t in obs:
+        s0 = src.get(t.name.replace(f'__LOD{lod}', '__LOD0'))
+        if s0 is not None and t.data.polygons:
+            pairs.append((t, s0))
+    m_rgb, m_a = emit('xfer_rgb', False), emit('xfer_a', True)
+    for img, mat in ((rgb, m_rgb), (al, m_a)):
+        for t, s0 in pairs:
+            for slot in s0.material_slots:
+                slot.material = mat
+            if not s0.material_slots:
+                s0.data.materials.append(mat)
+            for slot in t.material_slots:
+                nt = slot.material.node_tree
+                n = nt.nodes.get('__bake__') or nt.nodes.new('ShaderNodeTexImage')
+                n.name = '__bake__'
+                n.image = img
+                nt.nodes.active = n
+            select_only([s0, t])
+            bpy.context.view_layer.objects.active = t
+            t.data.uv_layers.active = t.data.uv_layers['AO']
+            bpy.ops.object.bake(type='EMIT', use_clear=False, use_selected_to_active=True)
+    sc.render.bake.use_selected_to_active = False
+    sc.render.bake.margin = margin0
+    for t in obs:
+        for slot in t.material_slots:
+            n = slot.material.node_tree.nodes.get('__bake__')
+            if n:
+                slot.material.node_tree.nodes.remove(n)
+        t.data.uv_layers.active = t.data.uv_layers['UVMap']
+    px_rgb = np.array(rgb.pixels[:], dtype=np.float32).reshape(res, res, 4)
+    px_a = np.array(al.pixels[:], dtype=np.float32).reshape(res, res, 4)
+    out = np.concatenate([px_rgb[:, :, :3], px_a[:, :, :1]], axis=2)
+    if os.environ.get('XFER_DEBUG'):
+        ch = np.abs(out - base).max(axis=2) > 0.004
+        print(f'[xfer] px cambiados {ch.mean():.3f} · src {len(src)} · pares {len(pairs)} · '
+              f'sin par {[t.name for t in obs if t not in [p[0] for p in pairs]][:12]} · src {sorted(src)[:12]}')
+        m = ch
+        print('[xfer] medias base', base[m].mean(axis=0).round(3), 'out', out[m].mean(axis=0).round(3))
+    cur.pixels = np.clip(out, 0, 1).ravel().tolist()
+    cur.filepath_raw = png_out
+    cur.file_format = 'PNG'
+    cur.save()
+    for o in src.values():
+        bpy.data.objects.remove(o)
+    for im in (img0, rgb, al, cur):
+        bpy.data.images.remove(im)
+    return len(pairs)
 
 
 def export_glb(obs, path):

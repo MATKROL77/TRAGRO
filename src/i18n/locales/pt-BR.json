@@ -1087,7 +1087,8 @@
     "drive": "Andar na estrada",
     "folding": "Dobrando…",
     "unfolding": "Abrindo…",
-    "refining": "Refinando a imagem…"
+    "refining": "Refinando a imagem…",
+    "dims": "Cotas de transporte"
   },
   "hotspots": {
     "coulter": {

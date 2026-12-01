@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import type { Configuration } from '../../domain/types';
 import type { MaterialSet } from '../../three/materials';
 import { cylinderX, mergeAll, roundedBox, wheelSet, type WheelGeos } from '../seeder/parts';
+import { getParts, lodFor, partMesh, type GlbPart } from '../../three/glb/library';
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -165,6 +166,62 @@ export abstract class GenericMachine {
   axle(b: Batch, x0: number, x1: number, y: number, z: number, r = 0.05) {
     b.add(cylinderX(r, Math.abs(x1 - x0), 12), this.mats.steel, V((x0 + x1) / 2, y, z));
   }
+  /* ------------------------------------------------------------ piezas del generador (biblioteca GLB) */
+
+  /** grupo de la biblioteca de la marca con las piezas de esta máquina (`<familia>_parts`) */
+  protected get glbGroupName() {
+    return `${this.family}_parts`;
+  }
+  /** nivel de detalle cargado (2 → 0), o null si la biblioteca no tiene esta máquina: se usa lo procedural */
+  protected glbLod(): number | null {
+    return lodFor(this.glbGroupName, 0);
+  }
+  protected glbParts(name: string): GlbPart[] | null {
+    const lod = this.glbLod();
+    if (lod === null) return null;
+    const p = getParts(this.glbGroupName, lod, `${name}__LOD${lod}`);
+    return p && p.length ? p : null;
+  }
+  /** Copia de una pieza (geometría y materiales compartidos de la biblioteca: no se liberan). */
+  glbNode(name: string, parent: THREE.Object3D, pos?: THREE.Vector3, rot?: THREE.Euler, scale?: THREE.Vector3, cast = true): THREE.Group | null {
+    const parts = this.glbParts(name);
+    if (!parts) return null;
+    const g = new THREE.Group();
+    g.name = name;
+    for (const p of parts) g.add(partMesh(p, cast));
+    if (pos) g.position.copy(pos);
+    if (rot) g.rotation.copy(rot);
+    if (scale) g.scale.copy(scale);
+    parent.add(g);
+    return g;
+  }
+  /**
+   * Una pieza repetida muchas veces (cuerpos de surco, puntones, picos): un InstancedMesh por parte con las
+   * matrices dadas (en coordenadas de `parent`). Devuelve false si la biblioteca no la tiene.
+   */
+  glbInstances(name: string, parent: THREE.Object3D, matrices: THREE.Matrix4[], cast = true): boolean {
+    const parts = this.glbParts(name);
+    if (!parts || !matrices.length) return !!parts;
+    const m = new THREE.Matrix4();
+    for (const p of parts) {
+      const im = new THREE.InstancedMesh(p.geometry, p.material, matrices.length);
+      matrices.forEach((mx, i) => im.setMatrixAt(i, m.multiplyMatrices(mx, p.matrix)));
+      im.castShadow = cast;
+      im.receiveShadow = true;
+      im.userData.glb = true;
+      im.computeBoundingSphere();
+      im.computeBoundingBox();
+      parent.add(im);
+    }
+    return true;
+  }
+  /** Rueda del generador (con su lado) registrada para rodar; null si no está en la biblioteca. */
+  glbWheel(name: string, parent: THREE.Object3D, pos: THREE.Vector3, r: number): THREE.Group | null {
+    const g = this.glbNode(name, parent, pos);
+    if (g) this.wheels.push({ obj: g, r });
+    return g;
+  }
+
   /** calcomanía de marca en las anclas `decal-*` (ancho en userData.w) */
   setDecal(texture: THREE.Texture | null) {
     for (const m of this.decalMeshes) m.removeFromParent();

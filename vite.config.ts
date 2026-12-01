@@ -1,9 +1,10 @@
 /// <reference types="vitest" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { preloadCritical } from './scripts/vite-preload.mjs';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), preloadCritical()],
   build: {
     target: 'es2020',
     sourcemap: false,

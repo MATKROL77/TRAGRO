@@ -1087,7 +1087,8 @@
     "drive": "Drive on the road",
     "folding": "Folding…",
     "unfolding": "Unfolding…",
-    "refining": "Refining image…"
+    "refining": "Refining image…",
+    "dims": "Transport dimensions"
   },
   "hotspots": {
     "coulter": {

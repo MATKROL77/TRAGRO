@@ -38,9 +38,24 @@ export function isMobileDevice(): boolean {
   return /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
 }
 
-/** Estimación inmediata (sin red), para el primer cuadro: celular → medio, escritorio → alto. */
+const GPU_KEY = 'umbral:gpu';
+
+/** Resultado de detect-gpu de una visita anterior (se guarda en localStorage). */
+export function cachedGpu(): DetectedGpu | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(GPU_KEY) ?? 'null') as DetectedGpu | null;
+    return v && LEVELS.includes(v.level) && LEVELS.includes(v.max) ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Nivel del primer cuadro, sin esperar a la detección: el de la visita anterior si existe; si no, medio
+ * (después se ajusta cuando responde detect-gpu y con el PerformanceMonitor).
+ */
 export function quickGuess(): QualityLevel {
-  return isMobileDevice() ? 'medium' : 'high';
+  return cachedGpu()?.level ?? 'medium';
 }
 
 export interface DetectedGpu { level: QualityLevel; max: QualityLevel; tier: number; gpu: string; mobile: boolean }
@@ -50,6 +65,20 @@ export interface DetectedGpu { level: QualityLevel; max: QualityLevel; tier: num
  * tier 0–1 → bajo · tier 2 → medio · tier 3 → alto. En celulares el máximo es medio.
  */
 export async function detectQuality(benchmarksURL: string): Promise<DetectedGpu> {
+  const hit = cachedGpu();
+  if (hit) return hit;
+  const r = await detectUncached(benchmarksURL);
+  if (r.tier >= 0) {
+    try {
+      localStorage.setItem(GPU_KEY, JSON.stringify(r));
+    } catch {
+      /* navegación privada */
+    }
+  }
+  return r;
+}
+
+async function detectUncached(benchmarksURL: string): Promise<DetectedGpu> {
   const mobile = isMobileDevice();
   try {
     const { getGPUTier } = await import('detect-gpu');
@@ -60,8 +89,7 @@ export async function detectQuality(benchmarksURL: string): Promise<DetectedGpu>
     if (LEVELS.indexOf(level) > LEVELS.indexOf(max)) level = max;
     return { level, max, tier, gpu: r.gpu ?? 'desconocida', mobile: mobile || !!r.isMobile };
   } catch {
-    const level = quickGuess();
-    return { level, max: mobile ? 'medium' : 'high', tier: -1, gpu: 'desconocida', mobile };
+    return { level: 'medium', max: mobile ? 'medium' : 'high', tier: -1, gpu: 'desconocida', mobile };
   }
 }
 

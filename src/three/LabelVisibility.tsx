@@ -6,7 +6,7 @@ import { captureState } from './capture';
 
 /**
  * Oculta hotspots y etiquetas 3D (clase `labels-off` en <body>) mientras:
- *  - se refina o se muestra la imagen refinada y el puntero lleva 1,5 s quieto,
+ *  - se refina o se muestra la imagen refinada y el puntero lleva 1 s quieto,
  *  - hay una captura en curso (vistas del Resumen y del PDF),
  *  - el Resumen está abierto.
  */
@@ -25,7 +25,7 @@ export function LabelVisibility() {
   }, []);
   useFrame(() => {
     const st = useStore.getState();
-    const refined = refineState.active && refineState.samples > 1 && performance.now() - lastPointer.current > 1500;
+    const refined = refineState.active && refineState.samples > 1 && performance.now() - lastPointer.current > 1000;
     const v = captureState.busy || captureState.lock || st.modal === 'summary' || refined;
     if (v !== off.current) {
       off.current = v;
@@ -36,7 +36,7 @@ export function LabelVisibility() {
   useEffect(() => {
     const id = window.setInterval(() => {
       const st = useStore.getState();
-      const refined = refineState.active && refineState.samples > 1 && performance.now() - lastPointer.current > 1500;
+      const refined = refineState.active && refineState.samples > 1 && performance.now() - lastPointer.current > 1000;
       const v = captureState.busy || captureState.lock || st.modal === 'summary' || refined;
       if (v !== off.current) {
         off.current = v;

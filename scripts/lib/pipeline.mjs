@@ -6,6 +6,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { compressGlb, encodeTexture, MATERIALS } from './model-post.mjs';
+import { addAoStats } from './ao-stats.mjs';
 
 export function validate(obj, schema, path = 'spec') {
   const errs = [];
@@ -96,6 +97,11 @@ export async function makeDecals(spec, RAW, OUT) {
 
 
 /** GLB crudos + máscaras → public/models/<marca>/ comprimidos + manifest.json. */
+/** LOD con la máscara heredada del LOD0 (el generador deja `<grupo>.lod<n>.transfer`): no se recalibra el AO. */
+function transferOf(RAW, g, lod) {
+  return lod > 0 && existsSync(join(RAW, `${g}.lod${lod}.transfer`)) ? { transfer: true } : {};
+}
+
 export async function finalize({ spec, specPath, RAW, OUT, cells, source, t0 = Date.now() }) {
   const brand = spec.brand.id;
 const meta = JSON.parse(readFileSync(join(RAW, 'meta.json'), 'utf8'));
@@ -108,7 +114,7 @@ const meta = JSON.parse(readFileSync(join(RAW, 'meta.json'), 'utf8'));
       const out = join(OUT, `${g}.lod${lod}.glb`);
       const r = await compressGlb(raw, out);
       const m = await encodeTexture(join(RAW, `${g}.lod${lod}.mask.png`), join(OUT, `${g}.lod${lod}.mask`));
-      levels.push({ lod, file: `${g}.lod${lod}.glb`, mask: `${g}.lod${lod}.mask`, bytes: r.bytes, maskBytes: { ktx2: m.ktx2, webp: m.webp }, triangles: r.tris });
+      levels.push({ lod, file: `${g}.lod${lod}.glb`, mask: `${g}.lod${lod}.mask`, bytes: r.bytes, maskBytes: { ktx2: m.ktx2, webp: m.webp }, triangles: r.tris, ...transferOf(RAW, g, lod) });
       if (r.unknownMaterials.length) console.log(`  ⚠ ${g} LOD${lod}: materiales fuera del contrato: ${r.unknownMaterials.join(', ')}`);
       console.log(`  ${g} LOD${lod}: ${(r.bytes / 1024).toFixed(0)} KB · ${r.tris.toLocaleString('es-AR')} tri · máscara ${(m.ktx2 / 1024).toFixed(0)} KB`);
     }
@@ -158,7 +164,53 @@ const meta = JSON.parse(readFileSync(join(RAW, 'meta.json'), 'utf8'));
       full: Object.values(groups).flatMap((g) => g.lods.filter((l) => l.lod !== 2).map((l) => l.file)),
     },
   };
+  // conservar las máquinas nuevas ya generadas (otros specs) al regenerar la sembradora
+  const prevPath = join(OUT, 'manifest.json');
+  if (existsSync(prevPath)) {
+    const prev = JSON.parse(readFileSync(prevPath, 'utf8'));
+    for (const [k, v] of Object.entries(prev.groups ?? {})) if (k.endsWith('_parts') && !manifest.groups[k]) manifest.groups[k] = v;
+    manifest.machines = { ...(prev.machines ?? {}), seeder: Object.keys(groups).filter((k) => k !== 'tractor') };
+    manifest.load = {
+      first: Object.values(manifest.groups).flatMap((x) => x.lods.filter((l) => l.lod === 2).map((l) => l.file)),
+      full: Object.values(manifest.groups).flatMap((x) => x.lods.filter((l) => l.lod !== 2).map((l) => l.file)),
+    };
+  }
   writeFileSync(join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 1));
+  await addAoStats(RAW, OUT, Object.keys(groups));
   const total = Object.values(groups).flatMap((g) => g.lods).reduce((a, l) => a + l.bytes + l.maskBytes.ktx2, 0);
   console.log(`✓ ${OUT}/manifest.json · ${(total / 1024 / 1024).toFixed(2)} MB en total · ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+}
+
+/**
+ * Máquina nueva: comprime sólo su grupo (`<máquina>_parts`) y lo suma al manifest existente de la marca, con
+ * la lista de grupos de cada máquina (`machines`), sin tocar los grupos de la sembradora ni del tractor.
+ */
+export async function finalizeMachine({ spec, specPath, RAW, OUT, machine, t0 = Date.now() }) {
+  const g = `${machine}_parts`;
+  const meta = JSON.parse(readFileSync(join(RAW, 'meta.json'), 'utf8'))[g] ?? {};
+  const levels = [];
+  for (const lod of [0, 1, 2]) {
+    const raw = join(RAW, `${g}.lod${lod}.glb`);
+    if (!existsSync(raw)) continue;
+    const out = join(OUT, `${g}.lod${lod}.glb`);
+    const r = await compressGlb(raw, out);
+    const m = await encodeTexture(join(RAW, `${g}.lod${lod}.mask.png`), join(OUT, `${g}.lod${lod}.mask`));
+    levels.push({ lod, file: `${g}.lod${lod}.glb`, mask: `${g}.lod${lod}.mask`, bytes: r.bytes, maskBytes: { ktx2: m.ktx2, webp: m.webp }, triangles: r.tris, ...transferOf(RAW, g, lod) });
+    if (r.unknownMaterials.length) console.log(`  ⚠ ${g} LOD${lod}: materiales fuera del contrato: ${r.unknownMaterials.join(', ')}`);
+    console.log(`  ${g} LOD${lod}: ${(r.bytes / 1024).toFixed(0)} KB · ${r.tris.toLocaleString('es-AR')} tri · máscara ${(m.ktx2 / 1024).toFixed(0)} KB`);
+  }
+  const mp = join(OUT, 'manifest.json');
+  const manifest = JSON.parse(readFileSync(mp, 'utf8'));
+  manifest.groups[g] = { ...meta, spec: specPath, lods: levels };
+  manifest.machines ??= { seeder: Object.keys(manifest.groups).filter((k) => !k.endsWith('_parts') && k !== 'tractor') };
+  manifest.machines[machine] = [g];
+  manifest.materials = MATERIALS;
+  manifest.load = {
+    first: Object.values(manifest.groups).flatMap((x) => x.lods.filter((l) => l.lod === 2).map((l) => l.file)),
+    full: Object.values(manifest.groups).flatMap((x) => x.lods.filter((l) => l.lod !== 2).map((l) => l.file)),
+  };
+  writeFileSync(mp, JSON.stringify(manifest, null, 1));
+  await addAoStats(RAW, OUT, [g]);
+  const total = levels.reduce((a, l) => a + l.bytes + l.maskBytes.ktx2, 0);
+  console.log(`✓ ${g}: ${(total / 1024 / 1024).toFixed(2)} MB · manifest actualizado · ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }

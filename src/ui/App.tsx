@@ -7,6 +7,7 @@ import { ConfigPanel } from './ConfigPanel';
 import { PerformancePanel } from './PerformancePanel';
 import { PriceHeader } from './BottomBar';
 import { MachineSelector } from './MachineSelector';
+import { LoadMarks } from './LoadMarks';
 import { useMediaQuery } from './hooks';
 import { IconCompare } from './icons';
 import { DetailLegend, HotspotCard, LoadingScreen, NoWebGL, NoticeToast, SimPanel, ViewerToolbar, CaptureProgress } from './ViewerUI';
@@ -104,6 +105,7 @@ export function App() {
             <NoWebGL />
           )}
           {embed && <div className="embed-lu"><LangUnitControls /></div>}
+          <LoadMarks />
           <ViewerToolbar />
           <SimPanel />
           <CaptureProgress />

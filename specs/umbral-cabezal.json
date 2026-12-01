@@ -1,0 +1,40 @@
+{
+  "$comment": "Cabezal maicero / girasolero: piezas de referencia para el configurador (tools/generator/gen/machines.py). npm run models:build -- --spec specs/umbral-cabezal.json",
+  "brand": {
+    "id": "umbral",
+    "name": "Umbral_exp",
+    "short": "UX",
+    "logo": "public/brand/logo-umbral.svg",
+    "colors": {
+      "main": {
+        "ral": "brand",
+        "hex": "#1E4D5C",
+        "name": "Azul petróleo Umbral"
+      },
+      "accent": {
+        "ral": "brand-accent",
+        "hex": "#E8792B",
+        "name": "Naranja Umbral"
+      },
+      "dark": {
+        "hex": "#22272b"
+      }
+    },
+    "decals": {
+      "serialPrefix": "UX",
+      "warningTexts": [
+        "PELIGRO · NO SUBIR",
+        "MANTENER DISTANCIA",
+        "PUNTO DE ENGRASE"
+      ],
+      "reflective": true
+    }
+  },
+  "seed": 20261128,
+  "machine": "header",
+  "slug": "cabezal",
+  "bake": {
+    "aoResolution": 1024,
+    "aoSamples": 24
+  }
+}

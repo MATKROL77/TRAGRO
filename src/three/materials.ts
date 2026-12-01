@@ -127,8 +127,8 @@ export function getMaterials(): MaterialSet {
       roughnessMap: discRoughness(),
       envMapIntensity: 1.1,
     }),
-    // metal desnudo (ejes, chapas, cuchillas): metálico puro, rugosidad 0,25–0,4 con rayones
-    steel: new THREE.MeshStandardMaterial({ color: '#9a9ea3', metalness: 1, roughness: 1, roughnessMap: metalScratches() }),
+    // metal desnudo (ejes, chapas, cuchillas): metálico puro; el mapa de rayones promedia ~0,32 → rugosidad 0,35–0,45
+    steel: new THREE.MeshStandardMaterial({ color: '#9a9ea3', metalness: 1, roughness: 1.25, roughnessMap: metalScratches() }),
     castIron: new THREE.MeshStandardMaterial({ color: '#3d4043', metalness: 0.55, roughness: 0.62 }),
     chrome: new THREE.MeshStandardMaterial({ color: '#f2f4f6', metalness: 1, roughness: 0.07, envMapIntensity: 1.4 }),
     rubber: new THREE.MeshStandardMaterial({ color: '#171717', metalness: 0, roughness: 0.88, normalMap: rubberSidewallNormal(), normalScale: new THREE.Vector2(0.4, 0.4) }),
@@ -137,7 +137,7 @@ export function getMaterials(): MaterialSet {
     hose: new THREE.MeshStandardMaterial({ color: '#141414', metalness: 0, roughness: 0.58 }),
     seedHose: new THREE.MeshPhysicalMaterial({ color: '#2b2f33', metalness: 0, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.3 }),
     plastic: new THREE.MeshStandardMaterial({ color: '#1d1f21', metalness: 0, roughness: 0.48 }),
-    galvanized: new THREE.MeshStandardMaterial({ color: '#b7bcc1', metalness: 0.85, roughness: 0.42 }),
+    galvanized: new THREE.MeshStandardMaterial({ color: '#b7bcc1', metalness: 0.85, roughness: 0.45 }),
     rimGrey: new THREE.MeshStandardMaterial({ color: '#c9ccd0', metalness: 0.4, roughness: 0.45 }),
     plate: new THREE.MeshStandardMaterial({ color: '#c3c7cb', metalness: 0.85, roughness: 0.45 }),
     glass: new THREE.MeshPhysicalMaterial({ color: '#1a2a33', metalness: 0.1, roughness: 0.05, transparent: true, opacity: 0.55, envMapIntensity: 1.5 }),

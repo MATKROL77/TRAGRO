@@ -44,7 +44,8 @@
   "light_amber",
   "light_red",
   "light_lens",
-  "tractor_body"
+  "tractor_body",
+  "poly_white"
  ],
  "textures": {
   "masks": "R = AO · G = desgaste de bordes · B = tierra · A = polvo (UV1)",
@@ -282,7 +283,7 @@
    "budget": [
     8000,
     3000,
-    800
+    2400
    ],
    "tris": {
     "LOD0": {
@@ -314,59 +315,59 @@
      }
     },
     "LOD1": {
-     "worstCase": 2887,
+     "worstCase": 3696,
      "byModule": {
-      "linkage": 276,
-      "body": 208,
-      "coulter_spring": 34,
-      "seed_tube": 39,
-      "discs": 188,
-      "gauge": 476,
-      "firmer": 38,
-      "fert_inline": 38,
-      "fert_side": 140,
-      "hopper_mini": 66,
-      "downforce_spring": 96,
-      "downforce_air": 158,
-      "coulter_turbo": 300,
-      "coulter_wavy": 202,
-      "meter_chain": 444,
-      "meter_shaft": 234,
-      "meter_pneumatic": 204,
-      "meter_electric": 321,
-      "closing_rubber": 420,
-      "closing_castiron": 468,
-      "closing_spiked": 408,
-      "hopper_ind_60": 118,
-      "hopper_ind_80": 118
+      "linkage": 156,
+      "body": 116,
+      "coulter_spring": 160,
+      "seed_tube": 64,
+      "discs": 304,
+      "gauge": 776,
+      "firmer": 64,
+      "fert_inline": 64,
+      "fert_side": 290,
+      "hopper_mini": 108,
+      "downforce_spring": 120,
+      "downforce_air": 88,
+      "coulter_turbo": 488,
+      "coulter_wavy": 328,
+      "meter_chain": 252,
+      "meter_shaft": 132,
+      "meter_pneumatic": 116,
+      "meter_electric": 182,
+      "closing_rubber": 630,
+      "closing_castiron": 710,
+      "closing_spiked": 614,
+      "hopper_ind_60": 196,
+      "hopper_ind_80": 196
      }
     },
     "LOD2": {
-     "worstCase": 757,
+     "worstCase": 3270,
      "byModule": {
-      "linkage": 96,
-      "body": 52,
-      "coulter_spring": 10,
-      "seed_tube": 8,
-      "discs": 56,
-      "gauge": 122,
-      "firmer": 10,
-      "fert_inline": 8,
-      "fert_side": 39,
-      "hopper_mini": 16,
-      "downforce_spring": 28,
-      "downforce_air": 30,
-      "coulter_turbo": 104,
-      "coulter_wavy": 70,
-      "meter_chain": 62,
-      "meter_shaft": 46,
-      "meter_pneumatic": 38,
-      "meter_electric": 42,
-      "closing_rubber": 146,
-      "closing_castiron": 118,
-      "closing_spiked": 126,
-      "hopper_ind_60": 22,
-      "hopper_ind_80": 22
+      "linkage": 156,
+      "body": 84,
+      "coulter_spring": 100,
+      "seed_tube": 40,
+      "discs": 272,
+      "gauge": 776,
+      "firmer": 40,
+      "fert_inline": 40,
+      "fert_side": 240,
+      "hopper_mini": 76,
+      "downforce_spring": 248,
+      "downforce_air": 140,
+      "coulter_turbo": 488,
+      "coulter_wavy": 328,
+      "meter_chain": 102,
+      "meter_shaft": 74,
+      "meter_pneumatic": 60,
+      "meter_electric": 68,
+      "closing_rubber": 612,
+      "closing_castiron": 492,
+      "closing_spiked": 532,
+      "hopper_ind_60": 112,
+      "hopper_ind_80": 112
      }
     }
    },
@@ -375,34 +376,39 @@
      "lod": 0,
      "file": "row_unit.lod0.glb",
      "mask": "row_unit.lod0.mask",
-     "bytes": 478464,
+     "bytes": 478408,
      "maskBytes": {
-      "ktx2": 335548,
-      "webp": 335690
+      "ktx2": 335058,
+      "webp": 336086
      },
-     "triangles": 14116
+     "triangles": 14116,
+     "aoMean": 0.4707
     },
     {
      "lod": 1,
      "file": "row_unit.lod1.glb",
      "mask": "row_unit.lod1.mask",
-     "bytes": 331588,
+     "bytes": 322540,
      "maskBytes": {
-      "ktx2": 121271,
-      "webp": 127754
+      "ktx2": 117713,
+      "webp": 118614
      },
-     "triangles": 4994
+     "triangles": 6154,
+     "transfer": true,
+     "aoMean": 0.5001
     },
     {
      "lod": 2,
      "file": "row_unit.lod2.glb",
      "mask": "row_unit.lod2.mask",
-     "bytes": 222748,
+     "bytes": 289352,
      "maskBytes": {
-      "ktx2": 32985,
-      "webp": 29604
+      "ktx2": 119173,
+      "webp": 118520
      },
-     "triangles": 1271
+     "triangles": 5192,
+     "transfer": true,
+     "aoMean": 0.5042
     }
    ]
   },
@@ -490,7 +496,7 @@
      "fert_tank__LOD0__hardware32": 40
     },
     "LOD2": {
-     "hopper_central__LOD2__body": 180,
+     "hopper_central__LOD2__body": 212,
      "hopper_central__LOD2__ribs": 48,
      "hopper_central__LOD2__hardware0": 20,
      "hopper_central__LOD2__hardware1": 12,
@@ -500,14 +506,14 @@
      "hopper_central__LOD2__hardware5": 28,
      "hopper_central__LOD2__hardware6": 28,
      "hopper_central__LOD2__hardware7": 12,
-     "hopper_central__LOD2__hardware8": 12,
-     "hopper_central__LOD2__hardware9": 20,
+     "hopper_central__LOD2__hardware8": 44,
+     "hopper_central__LOD2__hardware9": 68,
      "hopper_central__LOD2__hardware10": 12,
      "hopper_central__LOD2__hardware11": 12,
-     "fert_tank__LOD2__body": 92,
+     "fert_tank__LOD2__body": 124,
      "fert_tank__LOD2__ribs": 48,
-     "fert_tank__LOD2__hardware0": 36,
-     "fert_tank__LOD2__hardware1": 36,
+     "fert_tank__LOD2__hardware0": 108,
+     "fert_tank__LOD2__hardware1": 52,
      "fert_tank__LOD2__hardware2": 12,
      "fert_tank__LOD2__hardware3": 12,
      "fert_tank__LOD2__hardware4": 12,
@@ -515,8 +521,8 @@
      "fert_tank__LOD2__hardware6": 12,
      "fert_tank__LOD2__hardware7": 12,
      "fert_tank__LOD2__hardware8": 12,
-     "fert_tank__LOD2__hardware9": 36,
-     "fert_tank__LOD2__hardware10": 36,
+     "fert_tank__LOD2__hardware9": 108,
+     "fert_tank__LOD2__hardware10": 52,
      "fert_tank__LOD2__hardware11": 12,
      "fert_tank__LOD2__hardware12": 12,
      "fert_tank__LOD2__hardware13": 12,
@@ -524,8 +530,8 @@
      "fert_tank__LOD2__hardware15": 12,
      "fert_tank__LOD2__hardware16": 12,
      "fert_tank__LOD2__hardware17": 12,
-     "fert_tank__LOD2__hardware18": 12,
-     "fert_tank__LOD2__hardware19": 20,
+     "fert_tank__LOD2__hardware18": 44,
+     "fert_tank__LOD2__hardware19": 68,
      "fert_tank__LOD2__hardware20": 12,
      "fert_tank__LOD2__hardware21": 12
     }
@@ -540,18 +546,21 @@
       "ktx2": 282817,
       "webp": 308024
      },
-     "triangles": 4096
+     "triangles": 4096,
+     "aoMean": 0.6165
     },
     {
      "lod": 2,
      "file": "tanks.lod2.glb",
      "mask": "tanks.lod2.mask",
-     "bytes": 85464,
+     "bytes": 93748,
      "maskBytes": {
-      "ktx2": 35186,
-      "webp": 39010
+      "ktx2": 100817,
+      "webp": 104966
      },
-     "triangles": 952
+     "triangles": 1352,
+     "transfer": true,
+     "aoMean": 0.7675
     }
    ]
   },
@@ -641,14 +650,14 @@
      "end_kit_R__LOD2": 78,
      "ladder__LOD2": 160,
      "serial_plate__LOD2": 14,
-     "wheel_transport_L__LOD2": 284,
-     "wheel_transport_R__LOD2": 284,
-     "wheel_transport_flotation_L__LOD2": 284,
-     "wheel_transport_flotation_R__LOD2": 284,
-     "wheel_carriage_L__LOD2": 284,
-     "wheel_carriage_R__LOD2": 284,
-     "wheel_carriage_flotation_L__LOD2": 284,
-     "wheel_carriage_flotation_R__LOD2": 284
+     "wheel_transport_L__LOD2": 572,
+     "wheel_transport_R__LOD2": 572,
+     "wheel_transport_flotation_L__LOD2": 596,
+     "wheel_transport_flotation_R__LOD2": 596,
+     "wheel_carriage_L__LOD2": 548,
+     "wheel_carriage_R__LOD2": 548,
+     "wheel_carriage_flotation_L__LOD2": 572,
+     "wheel_carriage_flotation_R__LOD2": 572
     }
    },
    "lods": [
@@ -656,23 +665,25 @@
      "lod": 0,
      "file": "frame.lod0.glb",
      "mask": "frame.lod0.mask",
-     "bytes": 1035884,
+     "bytes": 1035820,
      "maskBytes": {
-      "ktx2": 307372,
-      "webp": 376744
+      "ktx2": 307258,
+      "webp": 376666
      },
-     "triangles": 39110
+     "triangles": 39110,
+     "aoMean": 0.4578
     },
     {
      "lod": 2,
      "file": "frame.lod2.glb",
      "mask": "frame.lod2.mask",
-     "bytes": 222480,
+     "bytes": 312584,
      "maskBytes": {
-      "ktx2": 37233,
-      "webp": 37132
+      "ktx2": 133833,
+      "webp": 191472
      },
-     "triangles": 4162
+     "triangles": 6466,
+     "aoMean": 0.5268
     }
    ]
   },
@@ -680,7 +691,7 @@
    "tris": {
     "LOD0": 50464,
     "LOD1": 24336,
-    "LOD2": 5396
+    "LOD2": 6932
    },
    "budget": [
     80000,
@@ -692,34 +703,457 @@
      "lod": 0,
      "file": "tractor.lod0.glb",
      "mask": "tractor.lod0.mask",
-     "bytes": 1066428,
+     "bytes": 1066484,
      "maskBytes": {
-      "ktx2": 271796,
-      "webp": 326382
+      "ktx2": 271775,
+      "webp": 326198
      },
-     "triangles": 50464
+     "triangles": 50464,
+     "aoMean": 0.5596
     },
     {
      "lod": 1,
      "file": "tractor.lod1.glb",
      "mask": "tractor.lod1.mask",
-     "bytes": 661504,
+     "bytes": 661484,
      "maskBytes": {
-      "ktx2": 117767,
-      "webp": 144378
+      "ktx2": 117762,
+      "webp": 144326
      },
-     "triangles": 24336
+     "triangles": 24336,
+     "aoMean": 0.5539
     },
     {
      "lod": 2,
      "file": "tractor.lod2.glb",
      "mask": "tractor.lod2.mask",
-     "bytes": 189500,
+     "bytes": 247268,
      "maskBytes": {
-      "ktx2": 37549,
-      "webp": 39182
+      "ktx2": 125904,
+      "webp": 164698
      },
-     "triangles": 5396
+     "triangles": 6932,
+     "aoMean": 0.6016
+    }
+   ]
+  },
+  "header_parts": {
+   "nodes": [
+    "hd_row_unit",
+    "hd_rolls_spiked",
+    "hd_rolls_knife",
+    "hd_chopper",
+    "hd_snout_maize",
+    "hd_snout_sunflower",
+    "hd_divider_L",
+    "hd_divider_R",
+    "hd_wall_1m",
+    "hd_auger_1m_R",
+    "hd_auger_1m_L",
+    "hd_main_drive",
+    "hd_trailer_wheel_L",
+    "hd_trailer_wheel_R"
+   ],
+   "tris": {
+    "LOD0": {
+     "total": 14616,
+     "byNode": {
+      "hd_row_unit": 3200,
+      "hd_rolls_spiked": 1016,
+      "hd_rolls_knife": 584,
+      "hd_chopper": 244,
+      "hd_snout_maize": 439,
+      "hd_snout_sunflower": 535,
+      "hd_divider_L": 423,
+      "hd_divider_R": 423,
+      "hd_wall_1m": 344,
+      "hd_auger_1m_R": 314,
+      "hd_auger_1m_L": 314,
+      "hd_main_drive": 324,
+      "hd_trailer_wheel_L": 3228,
+      "hd_trailer_wheel_R": 3228
+     }
+    },
+    "LOD1": {
+     "total": 9103,
+     "byNode": {
+      "hd_row_unit": 1308,
+      "hd_rolls_spiked": 560,
+      "hd_rolls_knife": 344,
+      "hd_chopper": 100,
+      "hd_snout_maize": 174,
+      "hd_snout_sunflower": 239,
+      "hd_divider_L": 180,
+      "hd_divider_R": 180,
+      "hd_wall_1m": 230,
+      "hd_auger_1m_R": 176,
+      "hd_auger_1m_L": 176,
+      "hd_main_drive": 204,
+      "hd_trailer_wheel_L": 2616,
+      "hd_trailer_wheel_R": 2616
+     }
+    },
+    "LOD2": {
+     "total": 3714,
+     "byNode": {
+      "hd_row_unit": 1204,
+      "hd_rolls_spiked": 368,
+      "hd_rolls_knife": 152,
+      "hd_chopper": 100,
+      "hd_snout_maize": 85,
+      "hd_snout_sunflower": 153,
+      "hd_divider_L": 117,
+      "hd_divider_R": 117,
+      "hd_wall_1m": 102,
+      "hd_auger_1m_R": 88,
+      "hd_auger_1m_L": 88,
+      "hd_main_drive": 92,
+      "hd_trailer_wheel_L": 524,
+      "hd_trailer_wheel_R": 524
+     }
+    }
+   },
+   "machine": "header",
+   "lods": [
+    {
+     "lod": 0,
+     "file": "header_parts.lod0.glb",
+     "mask": "header_parts.lod0.mask",
+     "bytes": 413632,
+     "maskBytes": {
+      "ktx2": 326061,
+      "webp": 420508
+     },
+     "triangles": 14616,
+     "aoMean": 0.6748
+    },
+    {
+     "lod": 1,
+     "file": "header_parts.lod1.glb",
+     "mask": "header_parts.lod1.mask",
+     "bytes": 312012,
+     "maskBytes": {
+      "ktx2": 116091,
+      "webp": 136794
+     },
+     "triangles": 9103,
+     "aoMean": 0.679
+    },
+    {
+     "lod": 2,
+     "file": "header_parts.lod2.glb",
+     "mask": "header_parts.lod2.mask",
+     "bytes": 173232,
+     "maskBytes": {
+      "ktx2": 112110,
+      "webp": 134320
+     },
+     "triangles": 3714,
+     "aoMean": 0.6945
+    }
+   ]
+  },
+  "sprayer_parts": {
+   "nodes": [
+    "sp_tank",
+    "sp_rinse_tank",
+    "sp_handwash",
+    "sp_pump",
+    "sp_filter",
+    "sp_valve",
+    "sp_truss_1m",
+    "sp_nozzle",
+    "sp_hinge",
+    "sp_foam",
+    "sp_gps",
+    "sp_wheel_L",
+    "sp_wheel_R"
+   ],
+   "tris": {
+    "LOD0": {
+     "total": 17658,
+     "byNode": {
+      "sp_tank": 1848,
+      "sp_rinse_tank": 240,
+      "sp_handwash": 224,
+      "sp_pump": 644,
+      "sp_filter": 332,
+      "sp_valve": 100,
+      "sp_truss_1m": 380,
+      "sp_nozzle": 164,
+      "sp_hinge": 136,
+      "sp_foam": 296,
+      "sp_gps": 262,
+      "sp_wheel_L": 6516,
+      "sp_wheel_R": 6516
+     }
+    },
+    "LOD1": {
+     "total": 12898,
+     "byNode": {
+      "sp_tank": 744,
+      "sp_rinse_tank": 140,
+      "sp_handwash": 96,
+      "sp_pump": 360,
+      "sp_filter": 252,
+      "sp_valve": 92,
+      "sp_truss_1m": 180,
+      "sp_nozzle": 140,
+      "sp_hinge": 120,
+      "sp_foam": 148,
+      "sp_gps": 106,
+      "sp_wheel_L": 5260,
+      "sp_wheel_R": 5260
+     }
+    },
+    "LOD2": {
+     "total": 3452,
+     "byNode": {
+      "sp_tank": 480,
+      "sp_rinse_tank": 76,
+      "sp_handwash": 96,
+      "sp_pump": 172,
+      "sp_filter": 76,
+      "sp_valve": 60,
+      "sp_truss_1m": 116,
+      "sp_nozzle": 140,
+      "sp_hinge": 88,
+      "sp_foam": 40,
+      "sp_gps": 76,
+      "sp_wheel_L": 1016,
+      "sp_wheel_R": 1016
+     }
+    }
+   },
+   "machine": "sprayer",
+   "lods": [
+    {
+     "lod": 0,
+     "file": "sprayer_parts.lod0.glb",
+     "mask": "sprayer_parts.lod0.mask",
+     "bytes": 513284,
+     "maskBytes": {
+      "ktx2": 342704,
+      "webp": 401740
+     },
+     "triangles": 17658,
+     "aoMean": 0.6307
+    },
+    {
+     "lod": 1,
+     "file": "sprayer_parts.lod1.glb",
+     "mask": "sprayer_parts.lod1.mask",
+     "bytes": 439448,
+     "maskBytes": {
+      "ktx2": 129061,
+      "webp": 161948
+     },
+     "triangles": 12898,
+     "aoMean": 0.6594
+    },
+    {
+     "lod": 2,
+     "file": "sprayer_parts.lod2.glb",
+     "mask": "sprayer_parts.lod2.mask",
+     "bytes": 180504,
+     "maskBytes": {
+      "ktx2": 121468,
+      "webp": 145972
+     },
+     "triangles": 3452,
+     "aoMean": 0.6937
+    }
+   ]
+  },
+  "cart_parts": {
+   "nodes": [
+    "ct_hopper",
+    "ct_gate",
+    "ct_auger_1m",
+    "ct_spout",
+    "ct_auger_hinge",
+    "ct_walking_beam",
+    "ct_leaf_spring",
+    "ct_scale_display",
+    "ct_wheel_L",
+    "ct_wheel_R"
+   ],
+   "tris": {
+    "LOD0": {
+     "total": 20688,
+     "byNode": {
+      "ct_hopper": 3476,
+      "ct_gate": 324,
+      "ct_auger_1m": 520,
+      "ct_spout": 368,
+      "ct_auger_hinge": 412,
+      "ct_walking_beam": 716,
+      "ct_leaf_spring": 352,
+      "ct_scale_display": 80,
+      "ct_wheel_L": 7220,
+      "ct_wheel_R": 7220
+     }
+    },
+    "LOD1": {
+     "total": 15196,
+     "byNode": {
+      "ct_hopper": 1828,
+      "ct_gate": 124,
+      "ct_auger_1m": 384,
+      "ct_spout": 188,
+      "ct_auger_hinge": 216,
+      "ct_walking_beam": 280,
+      "ct_leaf_spring": 168,
+      "ct_scale_display": 80,
+      "ct_wheel_L": 5964,
+      "ct_wheel_R": 5964
+     }
+    },
+    "LOD2": {
+     "total": 3432,
+     "byNode": {
+      "ct_hopper": 612,
+      "ct_gate": 92,
+      "ct_auger_1m": 108,
+      "ct_spout": 80,
+      "ct_auger_hinge": 92,
+      "ct_walking_beam": 104,
+      "ct_leaf_spring": 72,
+      "ct_scale_display": 48,
+      "ct_wheel_L": 1112,
+      "ct_wheel_R": 1112
+     }
+    }
+   },
+   "machine": "cart",
+   "lods": [
+    {
+     "lod": 0,
+     "file": "cart_parts.lod0.glb",
+     "mask": "cart_parts.lod0.mask",
+     "bytes": 555436,
+     "maskBytes": {
+      "ktx2": 318175,
+      "webp": 364670
+     },
+     "triangles": 20688,
+     "aoMean": 0.7682
+    },
+    {
+     "lod": 1,
+     "file": "cart_parts.lod1.glb",
+     "mask": "cart_parts.lod1.mask",
+     "bytes": 489856,
+     "maskBytes": {
+      "ktx2": 124859,
+      "webp": 147896
+     },
+     "triangles": 15196,
+     "aoMean": 0.7749
+    },
+    {
+     "lod": 2,
+     "file": "cart_parts.lod2.glb",
+     "mask": "cart_parts.lod2.mask",
+     "bytes": 165136,
+     "maskBytes": {
+      "ktx2": 118469,
+      "webp": 141920
+     },
+     "triangles": 3432,
+     "aoMean": 0.8438
+    }
+   ]
+  },
+  "mixer_parts": {
+   "nodes": [
+    "mx_tub",
+    "mx_screw",
+    "mx_scale_display",
+    "mx_door",
+    "mx_belt",
+    "mx_cardan",
+    "mx_wheel_L",
+    "mx_wheel_R"
+   ],
+   "tris": {
+    "LOD0": {
+     "total": 13226,
+     "byNode": {
+      "mx_tub": 1256,
+      "mx_screw": 694,
+      "mx_scale_display": 108,
+      "mx_door": 144,
+      "mx_belt": 516,
+      "mx_cardan": 372,
+      "mx_wheel_L": 5068,
+      "mx_wheel_R": 5068
+     }
+    },
+    "LOD1": {
+     "total": 9602,
+     "byNode": {
+      "mx_tub": 600,
+      "mx_screw": 306,
+      "mx_scale_display": 108,
+      "mx_door": 80,
+      "mx_belt": 336,
+      "mx_cardan": 244,
+      "mx_wheel_L": 3964,
+      "mx_wheel_R": 3964
+     }
+    },
+    "LOD2": {
+     "total": 2524,
+     "byNode": {
+      "mx_tub": 360,
+      "mx_screw": 180,
+      "mx_scale_display": 76,
+      "mx_door": 80,
+      "mx_belt": 96,
+      "mx_cardan": 84,
+      "mx_wheel_L": 824,
+      "mx_wheel_R": 824
+     }
+    }
+   },
+   "machine": "mixer",
+   "lods": [
+    {
+     "lod": 0,
+     "file": "mixer_parts.lod0.glb",
+     "mask": "mixer_parts.lod0.mask",
+     "bytes": 383896,
+     "maskBytes": {
+      "ktx2": 294848,
+      "webp": 272546
+     },
+     "triangles": 13226,
+     "aoMean": 0.8258
+    },
+    {
+     "lod": 1,
+     "file": "mixer_parts.lod1.glb",
+     "mask": "mixer_parts.lod1.mask",
+     "bytes": 324928,
+     "maskBytes": {
+      "ktx2": 114467,
+      "webp": 118962
+     },
+     "triangles": 9602,
+     "aoMean": 0.8244
+    },
+    {
+     "lod": 2,
+     "file": "mixer_parts.lod2.glb",
+     "mask": "mixer_parts.lod2.mask",
+     "bytes": 126600,
+     "maskBytes": {
+      "ktx2": 109225,
+      "webp": 109300
+     },
+     "triangles": 2524,
+     "aoMean": 0.8672
     }
    ]
   }
@@ -1583,7 +2017,11 @@
    "row_unit.lod2.glb",
    "tanks.lod2.glb",
    "frame.lod2.glb",
-   "tractor.lod2.glb"
+   "tractor.lod2.glb",
+   "header_parts.lod2.glb",
+   "sprayer_parts.lod2.glb",
+   "cart_parts.lod2.glb",
+   "mixer_parts.lod2.glb"
   ],
   "full": [
    "row_unit.lod0.glb",
@@ -1591,7 +2029,38 @@
    "tanks.lod0.glb",
    "frame.lod0.glb",
    "tractor.lod0.glb",
-   "tractor.lod1.glb"
+   "tractor.lod1.glb",
+   "header_parts.lod0.glb",
+   "header_parts.lod1.glb",
+   "sprayer_parts.lod0.glb",
+   "sprayer_parts.lod1.glb",
+   "cart_parts.lod0.glb",
+   "cart_parts.lod1.glb",
+   "mixer_parts.lod0.glb",
+   "mixer_parts.lod1.glb"
+  ]
+ },
+ "machines": {
+  "seeder": [
+   "row_unit",
+   "tanks",
+   "frame",
+   "header_parts",
+   "sprayer_parts",
+   "cart_parts",
+   "mixer_parts"
+  ],
+  "header": [
+   "header_parts"
+  ],
+  "sprayer": [
+   "sprayer_parts"
+  ],
+  "cart": [
+   "cart_parts"
+  ],
+  "mixer": [
+   "mixer_parts"
   ]
  }
 }

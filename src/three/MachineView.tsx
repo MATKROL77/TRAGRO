@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { addAfterEffect, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useStore } from '../state/store';
@@ -13,7 +13,8 @@ import { prefersReducedMotion } from './motion';
 import { captureState } from './capture';
 import { refineState } from '../render-kit/refine';
 import { snapshotFade } from '../render-kit/screenFade';
-import { startGlbLoading, useGlb } from './glb/library';
+import { useLoadPhase } from './loadPhase';
+import { GLB_ENABLED, loadFull, machineGroups, mark, startGlbLoading, useGlb } from './glb/library';
 
 /** distancia (m) hasta la que un cuerpo de siembra usa el detalle completo, por calidad */
 const LOD_DIST = { high: 12, medium: 8, low: 5 } as const;
@@ -40,8 +41,22 @@ export function MachineView() {
   const { invalidate, gl, camera, scene } = useThree();
   const family = getFamily(config.family);
   // etapa de la biblioteca GLB de la marca (procedural → LOD2 → completo): cada etapa reconstruye la máquina
-  const glbStage = useGlb((s) => (s.failed ? 'none' : s.stage));
-  const sig = `${family.id}:${family.signature(config)}|${glbStage}`;
+  const glbStage = useGlb((s) => (s.failed ? 'none' : s.stages[config.family] ?? 'none'));
+  const glbFailed = useGlb((s) => s.failed);
+  const glbManifest = useGlb((s) => s.manifest);
+  // la biblioteca de la máquina activa se pide enseguida (los buffers ya vienen en camino desde el arranque)
+  useEffect(() => {
+    startGlbLoading(config.family);
+  }, [config.family]);
+  // primera máquina: se espera el LOD2 (llega en ~1 s) en vez de armar primero la procedural y reemplazarla;
+  // si tarda más de 4 s, se muestra la procedural igual
+  const [waitedOut, setWaitedOut] = useState(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => setWaitedOut(true), 4000);
+    return () => window.clearTimeout(id);
+  }, []);
+  const waitGlb = !runtime.model && GLB_ENABLED && !glbFailed && !waitedOut && (!glbManifest || (glbStage === 'none' && machineGroups(config.family).length > 0));
+  const sig = waitGlb ? 'wait' : `${family.id}:${family.signature(config)}|${glbStage}`;
   const stageRef = useRef(glbStage);
   const mats = useMemo(() => getMaterials(), []);
 
@@ -54,6 +69,7 @@ export function MachineView() {
   // pantalla hasta que la nueva está lista, así ningún cuadro se traba al cambiar una opción.
   const job = useRef<{ model: AnyModel; steps: Iterator<void>; cpu: number; maxSlice: number; fade: boolean } | null>(null);
   useEffect(() => {
+    if (sig === 'wait') return;
     const prev = runtime.model;
     // cambio de etapa de carga (no de opción): el modelo nuevo entra con un fundido de 300 ms
     const fade = stageRef.current !== glbStage && !!prev;
@@ -83,10 +99,12 @@ export function MachineView() {
       return;
     }
     const t0 = performance.now();
+    mark('model-build-start');
     const m = family.create(cfg, mats, prev as never) as unknown as AnyModel;
     m.setContext(useStore.getState().scene);
     runtime.lastRebuildMs = performance.now() - t0;
     runtime.lastRebuildMaxSliceMs = runtime.lastRebuildMs;
+    mark('model-built');
     swapIn(m, prev);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sig]);
@@ -102,12 +120,35 @@ export function MachineView() {
     runtime.model = m;
     if (!prev) {
       useStore.getState().requestCam(useStore.getState().scene === 'field' ? 'ground' : 'front34', true);
-      // con la máquina procedural ya en pantalla, se carga la biblioteca GLB de la marca en tiempo ocioso
       runtime.readyAt = performance.now();
-      startGlbLoading();
     }
+    // marcas de carga y siguiente etapa, después del primer cuadro dibujado con este modelo
+    const fam = useStore.getState().config.family;
+    const stage = useGlb.getState().failed ? 'none' : useGlb.getState().stages[fam] ?? 'none';
+    const off = addAfterEffect(() => {
+      off();
+      if (!useStore.getState().viewerReady) useStore.getState().setViewerReady(true);
+      if (stage === 'lod2') {
+        mark('lod2-visible');
+        loadFull(fam);
+      } else if (stage === 'full') {
+        mark('lod2-visible');
+        mark('lod0-visible');
+      } else if (!GLB_ENABLED || useGlb.getState().failed) {
+        mark('lod2-visible');
+      }
+      if (performance.getEntriesByName('lod2-visible').length && !useLoadPhase.getState().visible) {
+        useLoadPhase.setState({ visible: true });
+        const ric = (window as unknown as { requestIdleCallback?: (f: () => void, o?: object) => void }).requestIdleCallback;
+        (ric ?? ((f: () => void) => setTimeout(f, 50)))(() => {
+          mark('interactive');
+          useLoadPhase.setState({ interactive: true });
+          runtime.invalidate();
+        }, { timeout: 1000 });
+      }
+    });
     // si cambió el ancho (surcos, espaciado, modelo, transporte), reencuadrar la máquina entera
-    else if (isSeederModel(m) && isSeederModel(prev) ? Math.abs(m.layout.barLength - prev.layout.barLength) > 0.2 || m.layout.transport !== prev.layout.transport : Math.abs(widthOf(m) - widthOf(prev)) > 0.2) {
+    if (prev && (isSeederModel(m) && isSeederModel(prev) ? Math.abs(m.layout.barLength - prev.layout.barLength) > 0.2 || m.layout.transport !== prev.layout.transport : Math.abs(widthOf(m) - widthOf(prev)) > 0.2)) {
       const st = useStore.getState();
       if (st.scene !== 'field' && !st.detail) window.setTimeout(() => useStore.getState().focus('overview'), 450);
     }

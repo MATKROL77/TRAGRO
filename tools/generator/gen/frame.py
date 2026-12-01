@@ -203,7 +203,7 @@ def wheel(spec, q, R, W, label, side, big_lugs=True, rim_frac=0.55, rim_mat='pai
     rim_r = R * rim_frac
     lug_h = 0.024 if R < 0.6 else 0.06
     n = lugs_n or max(16, int(2 * PI * R / 0.1))
-    P = [tire(R, W, rim_r, 'rubber', q, squareness=0.7, lugs=n if q > 0.3 else 0, lug_h=lug_h, chevron=chevron, lug_w=0.03 if R < 0.6 else 0.07)]
+    P = [tire(R, W, rim_r, 'rubber', q, squareness=0.7, lugs=(n if q > 0.3 else max(10, n // 2)), lug_h=lug_h, chevron=chevron, lug_w=0.03 if R < 0.6 else 0.07)]
     P.append(spoked_rim(rim_r, W * 0.82, rim_mat, q, spokes=6 if R < 0.6 else 8, hub_r=0.07 if R < 0.6 else 0.13, dish=W * 0.12))
     # maza y bulones de rueda
     hub_r = 0.07 if R < 0.6 else 0.13

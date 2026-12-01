@@ -12,6 +12,7 @@ import { HorizontalBlurShader, VerticalBlurShader } from 'three-stdlib';
 import { Environment, useEnvironment, type EnvironmentProps } from '@react-three/drei';
 import * as THREE from 'three';
 import { useWarmup } from './warmup';
+import { primeThreeCache } from './textures';
 
 export function useExposure(value: number) {
   const gl = useThree((s) => s.gl);
@@ -172,7 +173,25 @@ export const SKY_FOG = (color: string, density: number) => new THREE.FogExp2(col
  * la escena se regenera el PMREM y se recompilan sus shaders). Con el mapa cargado por la caché de
  * `useEnvironment` y pasado por `map`, la textura y su PMREM quedan vivos entre visitas.
  */
+const primed = new Map<string, { done: boolean; p: Promise<void> }>();
+/** Suspende hasta que el archivo precargado al arrancar está en la caché de three (no se descarga dos veces). */
+function usePrimed(url: string) {
+  let e = primed.get(url);
+  if (!e) {
+    const entry = { done: false, p: Promise.resolve() };
+    entry.p = primeThreeCache(url)
+      .catch(() => undefined)
+      .then(() => {
+        entry.done = true;
+      });
+    primed.set(url, entry);
+    e = entry;
+  }
+  if (!e.done) throw e.p;
+}
+
 export function SharedEnvironment({ files, ...rest }: { files: string } & Omit<EnvironmentProps, 'files' | 'map'>) {
+  usePrimed(files);
   const map = useEnvironment({ files });
   return <Environment map={map} {...rest} />;
 }

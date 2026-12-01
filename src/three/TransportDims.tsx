@@ -102,12 +102,16 @@ export function TransportDims() {
   const lang = useStore((s) => s.lang);
   const profile = useStore((s) => s.transportProfile);
   const detail = useStore((s) => s.detail);
+  const scene = useStore((s) => s.scene);
+  // las cotas (y sus líneas) se ven sólo en Ruta o con el botón de cotas activado
+  const showDims = useStore((s) => s.showDims);
+  const allowed = scene === 'road' || showDims;
   const t = useT();
   const [visible, setVisible] = useState(false);
   const vis = useRef(false);
   useFrame(() => {
     const m = runtime.model;
-    const v = !!m && pose === 'transport' && m.state.poseT > 0.985 && !detail;
+    const v = allowed && !!m && pose === 'transport' && m.state.poseT > 0.985 && !detail;
     if (v !== vis.current) {
       vis.current = v;
       setVisible(v);

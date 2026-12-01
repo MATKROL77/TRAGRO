@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import { isSeederModel, runtime } from './runtime';
+import { useLoadPhase } from './loadPhase';
 import { extentOf } from '../machines/registry';
 import { useStore } from '../state/store';
 import { QUALITY_PRESETS } from '../render-kit/quality';
@@ -157,7 +158,8 @@ export function StudioScene() {
   });
   useExposure(1.0);
   const quality = useStore((s) => s.quality);
-  const contact = quality !== 'low';
+  const interactive = useLoadPhase((s) => s.interactive);
+  const contact = quality !== 'low' && interactive;
   const detail = useStore((s) => s.detail);
   const base = import.meta.env.BASE_URL;
   const formers = (

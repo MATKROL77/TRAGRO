@@ -83,6 +83,8 @@ export class CartModel extends GenericMachine {
   truckFill = 0.05;
   private time = 0;
   private showTruck = false;
+  /** piezas del generador cargadas (si no, geometría procedural) */
+  private useGlb = false;
 
   constructor(cfg: Configuration, mats: MaterialSet) {
     super(cfg, mats);
@@ -102,15 +104,20 @@ export class CartModel extends GenericMachine {
     const top = CDIM.baseY + h;
     const vert = 0.55;
     const b = this.batch();
+    this.useGlb = this.glbLod() !== null;
+    const glb = this.useGlb;
+    // tolva de chapa nervada del generador (referencia 20 t, escalada a la capacidad) o procedural
+    const hopperGlb = glb && !!this.glbNode('ct_hopper', this.root, V(0, CDIM.baseY, 0), undefined, V(w / 2.75, h / 2.28, l / 6.87));
+    if (hopperGlb) for (const z of [l * 0.22, -l * 0.22]) this.glbNode('ct_gate', this.root, V(0, CDIM.baseY, z));
     // tolva: parte recta arriba + V hacia el sinfín inferior (afuera pintada, adentro oscura)
-    for (const inward of [false, true]) {
+    if (!hopperGlb) for (const inward of [false, true]) {
       const mat = inward ? m.paintDark : m.paintMain;
       const k = inward ? 0.985 : 1;
       b.add(frustumWalls(w * k, l * k, w * k, l * k, vert, inward), mat, V(0, top, 0));
       b.add(frustumWalls(w * k, l * k, 0.5, l * 0.9, h - vert, inward), mat, V(0, top - vert, 0));
     }
     // borde superior, franja de color y refuerzos verticales
-    for (const s of [-1, 1]) {
+    if (!hopperGlb) for (const s of [-1, 1]) {
       b.box(w + 0.06, 0.08, 0.06, m.paintAccent, V(0, top + 0.02, s * (l / 2 + 0.02)), undefined, 0.01);
       b.box(0.06, 0.08, l + 0.06, m.paintAccent, V(s * (w / 2 + 0.02), top + 0.02, 0), undefined, 0.01);
       b.box(0.02, 0.16, l * 0.98, m.paintAccent, V(s * (w / 2 + 0.012), top - 0.22, 0), undefined, 0.005);
@@ -133,16 +140,22 @@ export class CartModel extends GenericMachine {
     const xs = L.dual ? [L.track / 2 - tw / 2 - 0.04, L.track / 2 + tw / 2 + 0.04] : [L.track / 2];
     for (const z of axZ) {
       this.axle(b, -xs[xs.length - 1], xs[xs.length - 1], R, z, 0.08);
-      for (const s of [-1, 1]) for (const x of xs) this.wheel(this.root, V(s * x, R, z), R, tw, s);
+      for (const s of [-1, 1]) for (const x of xs) if (!(glb && this.glbWheel(s < 0 ? 'ct_wheel_L' : 'ct_wheel_R', this.root, V(s * x, R, z), R))) this.wheel(this.root, V(s * x, R, z), R, tw, s);
     }
-    if (L.axles === 2) for (const s of [-1, 1]) b.box(0.14, 0.2, 2.2, m.paintMain, V(s * 0.55, R + 0.1, 0), undefined, 0.02);
+    // suspensión: balancín tándem con elásticos o elástico del eje simple (generador)
+    for (const s of [-1, 1]) {
+      if (glb && this.glbNode(L.axles === 2 ? 'ct_walking_beam' : 'ct_leaf_spring', this.root, V(s * (L.axles === 2 ? 0.55 : 0.38), R + (L.axles === 2 ? 0.1 : 0.16), 0))) continue;
+      if (L.axles === 2) b.box(0.14, 0.2, 2.2, m.paintMain, V(s * 0.55, R + 0.1, 0), undefined, 0.02);
+    }
     for (const s of [-1, 1]) b.box(0.2, CDIM.baseY - R - 0.05, 0.25, m.paintMain, V(s * 0.38, (CDIM.baseY + R) / 2 - 0.05, 0), undefined, 0.02);
     // balanza: celdas de carga e indicador al frente
     if (L.scale) {
       for (const z of [...axZ.map((z) => z), l / 2 - 0.6]) for (const s of [-1, 1]) b.box(0.12, 0.1, 0.16, m.galvanized, V(s * 0.38, CDIM.baseY - 0.02, z), undefined, 0.01);
       b.bar(V(w / 2 - 0.25, top - 0.4, l / 2 + 0.03), V(w / 2 - 0.25, top + 0.25, l / 2 + 0.03), 0.025, m.paintDark);
-      b.box(0.34, 0.24, 0.08, m.paintDark, V(w / 2 - 0.25, top + 0.34, l / 2 + 0.05), undefined, 0.02);
-      b.box(0.26, 0.15, 0.01, m.glass, V(w / 2 - 0.25, top + 0.35, l / 2 + 0.095), undefined, 0.003);
+      if (!(glb && this.glbNode('ct_scale_display', this.root, V(w / 2 - 0.25, top + 0.34, l / 2 + 0.05)))) {
+        b.box(0.34, 0.24, 0.08, m.paintDark, V(w / 2 - 0.25, top + 0.34, l / 2 + 0.05), undefined, 0.02);
+        b.box(0.26, 0.15, 0.01, m.glass, V(w / 2 - 0.25, top + 0.35, l / 2 + 0.095), undefined, 0.003);
+      }
     }
     // lona enrollable: arcos y rollo a la derecha
     if (L.tarp) {
@@ -189,8 +202,21 @@ export class CartModel extends GenericMachine {
     const base = V(...P.base);
     const hinge = V(...P.hinge);
     const b = this.batch();
-    b.bar(base, hinge, r, m.paintMain);
-    b.add(new THREE.CylinderGeometry(r * 1.25, r * 1.25, 0.18, 18), m.paintAccent, hinge.clone().add(V(0, -0.1, 0)));
+    const R0 = 16 * 0.0254 / 2 + 0.02; // radio de referencia del tubo del generador
+    const k = r / R0;
+    let lowerGlb = false;
+    if (this.useGlb) {
+      // tramo inferior del generador: tubo de 1 m de referencia orientado de la base a la bisagra
+      const g = new THREE.Group();
+      g.position.copy(base);
+      g.quaternion.setFromUnitVectors(V(0, 1, 0), hinge.clone().sub(base).normalize());
+      this.root.add(g);
+      lowerGlb = !!this.glbNode('ct_auger_1m', g, V(), undefined, V(k, base.distanceTo(hinge), k));
+    }
+    if (!lowerGlb) {
+      b.bar(base, hinge, r, m.paintMain);
+      b.add(new THREE.CylinderGeometry(r * 1.25, r * 1.25, 0.18, 18), m.paintAccent, hinge.clone().add(V(0, -0.1, 0)));
+    }
     // apoyo del tramo plegado (atrás, sobre el borde izquierdo)
     const fold = V(...P.folded);
     b.bar(V(-L.hopper.w / 2, CDIM.baseY + L.hopper.h - 0.2, fold.z + 0.4), V(fold.x, fold.y - r, fold.z + 0.4), 0.04, m.paintMain, true);
@@ -198,13 +224,17 @@ export class CartModel extends GenericMachine {
     // tramo superior: tubo a lo largo de +Y local, desde la bisagra
     this.upper.position.copy(hinge);
     this.root.add(this.upper);
-    this.mesh(new THREE.CylinderGeometry(r, r, P.upper, 20).translate(0, P.upper / 2, 0), this.mats.paintMain, this.upper);
-    this.mesh(new THREE.CylinderGeometry(r * 1.25, r * 1.25, 0.14, 18), m.paintAccent, this.upper, V(0, 0.07, 0));
+    if (!(this.useGlb && this.glbNode('ct_auger_1m', this.upper, V(), undefined, V(k, P.upper, k)) && this.glbNode('ct_auger_hinge', this.upper, V(), undefined, V(k, k, k)))) {
+      this.mesh(new THREE.CylinderGeometry(r, r, P.upper, 20).translate(0, P.upper / 2, 0), this.mats.paintMain, this.upper);
+      this.mesh(new THREE.CylinderGeometry(r * 1.25, r * 1.25, 0.14, 18), m.paintAccent, this.upper, V(0, 0.07, 0));
+    }
     // boca: codo hacia abajo y deflector
     this.spout.position.set(0, P.upper, 0);
     this.upper.add(this.spout);
-    this.mesh(new THREE.CylinderGeometry(r * 0.9, r * 1.1, 0.55, 18), m.paintAccent, this.spout, V(0, -0.2, 0));
-    this.mesh(roundedBox(r * 2.6, 0.06, r * 2.6, 0.01), m.paintDark, this.spout, V(0, -0.5, 0));
+    if (!(this.useGlb && this.glbNode('ct_spout', this.spout, V(), undefined, V(k, 1, k)))) {
+      this.mesh(new THREE.CylinderGeometry(r * 0.9, r * 1.1, 0.55, 18), m.paintAccent, this.spout, V(0, -0.2, 0));
+      this.mesh(roundedBox(r * 2.6, 0.06, r * 2.6, 0.01), m.paintDark, this.spout, V(0, -0.5, 0));
+    }
     this.dOpen.set(P.spout[0] - P.hinge[0], P.spout[1] - P.hinge[1], P.spout[2] - P.hinge[2]).normalize();
     this.dFold.set(P.folded[0] - P.hinge[0], P.folded[1] - P.hinge[1], P.folded[2] - P.hinge[2]).normalize();
     this.qOpen.setFromUnitVectors(V(0, 1, 0), this.dOpen);

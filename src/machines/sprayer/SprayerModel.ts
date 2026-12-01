@@ -47,9 +47,15 @@ export class SprayerModel extends GenericMachine {
     this.applyPose(0, true);
   }
 
+  /** piezas del generador cargadas (si no, geometría procedural) */
+  private useGlb = false;
+  private nozzleMats = new Map<THREE.Object3D, THREE.Matrix4[]>();
+
   private buildChassis() {
     const L = this.L;
     const m = this.mats;
+    this.useGlb = this.glbLod() !== null;
+    const glb = this.useGlb;
     const b = this.batch();
     const T = L.tank;
     const cy = SDIM.chassisY;
@@ -68,42 +74,57 @@ export class SprayerModel extends GenericMachine {
       const fender = new THREE.CylinderGeometry(SDIM.wheelR + 0.12, SDIM.wheelR + 0.12, 0.44, 24, 1, true, -Math.PI * 0.42, Math.PI * 0.84);
       fender.rotateZ(Math.PI / 2);
       b.add(fender, m.paintMain, V(s * SDIM.track / 2, SDIM.wheelR, 0));
-      this.wheel(this.root, V(s * SDIM.track / 2, SDIM.wheelR, 0), SDIM.wheelR, 0.34, s);
+      const wp = V(s * SDIM.track / 2, SDIM.wheelR, 0);
+      if (!(glb && this.glbWheel(s < 0 ? 'sp_wheel_L' : 'sp_wheel_R', this.root, wp, SDIM.wheelR))) this.wheel(this.root, wp, SDIM.wheelR, 0.34, s);
     }
-    // tanque principal (polietileno) con tapa, cinchas y visor de nivel
-    const r = Math.min(T.w, T.h) * 0.38;
-    b.add(roundedBox(T.w, T.h, T.l, r, 6), tankMat!, V(0, T.y + T.h / 2, T.z));
-    b.add(new THREE.CylinderGeometry(0.22, 0.24, 0.12, 24), m.paintDark, V(0, T.y + T.h + 0.04, T.z + T.l * 0.2));
-    for (const z of [T.z - T.l * 0.3, T.z + T.l * 0.3]) {
-      const strap = new THREE.TorusGeometry(T.w * 0.52, 0.018, 6, 40, Math.PI);
-      b.add(strap, m.paintDark, V(0, T.y + T.h * 0.42, z));
+    // tanque principal (polietileno rotomoldeado) con tapa, cinchas y visor de nivel
+    if (!(glb && this.glbNode('sp_tank', this.root, V(0, T.y, T.z), undefined, V(T.w / 1.6, T.h / 1.34, T.l / 1.9)))) {
+      const r = Math.min(T.w, T.h) * 0.38;
+      b.add(roundedBox(T.w, T.h, T.l, r, 6), tankMat!, V(0, T.y + T.h / 2, T.z));
+      b.add(new THREE.CylinderGeometry(0.22, 0.24, 0.12, 24), m.paintDark, V(0, T.y + T.h + 0.04, T.z + T.l * 0.2));
+      for (const z of [T.z - T.l * 0.3, T.z + T.l * 0.3]) {
+        const strap = new THREE.TorusGeometry(T.w * 0.52, 0.018, 6, 40, Math.PI);
+        b.add(strap, m.paintDark, V(0, T.y + T.h * 0.42, z));
+      }
+      b.box(0.04, T.h * 0.7, 0.05, m.glass, V(T.w / 2 + 0.005, T.y + T.h * 0.5, T.z + T.l * 0.42), undefined, 0.01);
     }
-    b.box(0.04, T.h * 0.7, 0.05, m.glass, V(T.w / 2 + 0.005, T.y + T.h * 0.5, T.z + T.l * 0.42), undefined, 0.01);
     // pasarela, escalera y baranda al costado derecho
     b.box(0.42, 0.04, Math.min(1.6, T.l), m.galvanized, V(T.w / 2 + 0.24, T.y + T.h - 0.55, T.z + T.l * 0.1), undefined, 0.01);
     for (let k = 0; k < 5; k++) b.box(0.36, 0.03, 0.12, m.galvanized, V(T.w / 2 + 0.24, 0.55 + k * ((T.y + T.h - 1.1) / 5), front - 0.15), undefined, 0.01);
     b.bar(V(T.w / 2 + 0.44, T.y + T.h - 0.55, T.z - T.l * 0.3), V(T.w / 2 + 0.44, T.y + T.h + 0.35, T.z - T.l * 0.3), 0.02, m.galvanized);
     b.bar(V(T.w / 2 + 0.44, T.y + T.h + 0.35, T.z - T.l * 0.3), V(T.w / 2 + 0.44, T.y + T.h + 0.35, T.z + T.l * 0.45), 0.02, m.galvanized);
     // bomba, filtros y mangueras (adelante, abajo)
-    b.add(cylinderX(0.14, 0.32, 18), m.paintAccent, V(0, cy - 0.2, front + 0.35));
-    for (const x of [-0.3, 0.3]) b.add(new THREE.CylinderGeometry(0.07, 0.07, 0.3, 14), m.plastic, V(x, cy + 0.15, front + 0.18));
+    if (!(glb && this.glbNode('sp_pump', this.root, V(0, cy - 0.2, front + 0.35)))) b.add(cylinderX(0.14, 0.32, 18), m.paintAccent, V(0, cy - 0.2, front + 0.35));
+    for (const x of [-0.3, 0.3]) if (!(glb && this.glbNode('sp_filter', this.root, V(x, cy, front + 0.18)))) b.add(new THREE.CylinderGeometry(0.07, 0.07, 0.3, 14), m.plastic, V(x, cy + 0.15, front + 0.18));
+    // colector de válvulas de sección (una por sección; pico a pico: un bloque por cada 6 picos)
+    if (glb) {
+      const nv = L.sections > 0 ? L.sections : Math.ceil(L.nozzles / 6);
+      const span = Math.min(0.8, nv * 0.13);
+      for (let i = 0; i < nv; i++) this.glbNode('sp_valve', this.root, V(-span / 2 + (span * (i + 0.5)) / nv, cy + 0.08, SDIM.boomZ + 0.62));
+    }
     b.bar(V(0, cy - 0.2, front + 0.2), V(0, cy - 0.15, SDIM.boomZ + 0.3), 0.025, m.hose);
     // tanque de agua limpia y lavamanos
-    if (L.clean) {
+    if (L.clean && glb && this.glbNode('sp_rinse_tank', this.root, V(0, T.y + 0.06, front + 0.32), undefined, V((T.w * 0.86) / 1.3, 1, 1))) {
+      this.glbNode('sp_handwash', this.root, V(-0.62, cy + 0.1, front + 0.55));
+    } else if (L.clean) {
       b.add(roundedBox(T.w * 0.86, 0.48, 0.55, 0.14, 4), tankMat!, V(0, T.y + 0.3, front + 0.32));
       b.add(roundedBox(0.28, 0.36, 0.24, 0.06, 3), tankMat!, V(-0.62, cy + 0.28, front + 0.55));
       b.add(new THREE.CylinderGeometry(0.018, 0.018, 0.12, 8), m.chrome, V(-0.62, cy + 0.06, front + 0.62));
       b.box(0.1, 0.02, 0.05, m.paintAccent, V(-0.62, cy + 0.02, front + 0.66), undefined, 0.005);
     }
     // marcador de espuma: tanque y compresor
-    if (L.foam) {
+    if (L.foam && glb && this.glbNode('sp_foam', this.root, V(0.62, cy + 0.11, front + 0.5))) {
+      /* marcador de espuma del generador */
+    } else if (L.foam) {
       b.add(new THREE.CylinderGeometry(0.2, 0.2, 0.62, 20), tankMat!, V(0.62, cy + 0.42, front + 0.5));
       b.box(0.3, 0.22, 0.25, m.paintDark, V(0.62, cy + 0.02, front + 0.5), undefined, 0.03);
     }
     // monitor / antena GPS en un mástil adelante del tanque
     const mastY = T.y + T.h + 0.55;
     b.bar(V(0, T.y + T.h - 0.2, front + 0.05), V(0, mastY, front + 0.05), 0.03, m.paintDark);
-    if (L.computer === 'gps') {
+    if (L.computer === 'gps' && glb && this.glbNode('sp_gps', this.root, V(0, mastY, front + 0.05))) {
+      /* antena del generador */
+    } else if (L.computer === 'gps') {
       const dome = new THREE.SphereGeometry(0.13, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2);
       b.add(dome, m.plastic, V(0, mastY, front + 0.05));
       b.add(new THREE.CylinderGeometry(0.14, 0.14, 0.04, 20), m.paintDark, V(0, mastY - 0.01, front + 0.05));
@@ -184,14 +205,20 @@ export class SprayerModel extends GenericMachine {
         bo.flush();
       } else bi.bar(V(seg0, 0, 0), V(seg0 + 0.25, 0.12, 0), 0.02, m.paintAccent);
       bi.flush();
+      if (this.useGlb) this.glbNode('sp_hinge', inner, V(0, -0.05, 0.05));
       this.wings.push({ inner, outer, side });
     }
+    // portapicos del generador: un InstancedMesh por parte y tramo
+    for (const [parent, mats] of this.nozzleMats) this.glbInstances('sp_nozzle', parent, mats, false);
+    this.nozzleMats.clear();
   }
 
   /** Reticulado del botalón entre x0 y x1 (caño de pulverización abajo). */
   private truss(b: Batch, x0: number, x1: number, h0: number, h1: number, dz = 0) {
     const m = this.mats;
     const len = x1 - x0;
+    // tramo reticulado del generador (1 m de referencia, estirado al largo y a la altura del tramo)
+    if (this.useGlb && this.glbNode('sp_truss_1m', b.parent, V(x0, 0, dz), undefined, V(len, (h0 + h1) / 2 / 0.42, 1))) return;
     const top = (x: number) => h0 + ((h1 - h0) * (x - x0)) / Math.max(1e-6, len);
     b.add(cylinderX(0.035, len, 10), m.paintMain, V((x0 + x1) / 2, 0.06, dz));
     b.bar(V(x0, top(x0), dz), V(x1, top(x1), dz), 0.028, m.paintMain, true);
@@ -208,6 +235,12 @@ export class SprayerModel extends GenericMachine {
   /** Portapicos: cuerpo, antigoteo y pastilla (color según el pico). */
   private nozzle(b: Batch, x: number, dz = 0) {
     const m = this.mats;
+    if (this.useGlb) {
+      const l = this.nozzleMats.get(b.parent) ?? [];
+      l.push(new THREE.Matrix4().makeTranslation(x, 0, dz));
+      this.nozzleMats.set(b.parent, l);
+      return;
+    }
     b.add(new THREE.CylinderGeometry(0.016, 0.016, 0.07, 8), m.paintDark, V(x, -0.06, dz - 0.05));
     b.add(new THREE.CylinderGeometry(0.012, 0.008, 0.03, 8), m.paintAccent, V(x, -0.11, dz - 0.05));
   }

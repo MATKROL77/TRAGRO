@@ -197,7 +197,7 @@ def spoked_rim(r_out, width, mat, q=1.0, spokes=5, hub_r=0.035, flange=0.012, di
     p = Piece(bm, mat)
     if r_out <= 0.3:
         bmesh.ops.recalc_face_normals(p.bm, faces=p.bm.faces)
-    plate = annulus_plate(hub_r, r_out - 0.002, 0.006, mat, q, segs=S(40 if r_out > 0.3 else 10, q, 10), windows=spokes if (q > 0.3 and spokes) else 0, win_r=(hub_r + (r_out - hub_r) * 0.3, hub_r + (r_out - hub_r) * 0.8), win_frac=0.55)
+    plate = annulus_plate(hub_r, r_out - 0.002, 0.006, mat, q, segs=S(40 if r_out > 0.3 else 10, q, 10), windows=spokes if (q > 0.15 and spokes) else 0, win_r=(hub_r + (r_out - hub_r) * 0.3, hub_r + (r_out - hub_r) * 0.8), win_frac=0.55)
     plate.at((dish - 0.003, 0, 0))
     _append(p.bm, plate.bm)
     return p
@@ -263,18 +263,17 @@ def bellows(r, h, mat, q=1.0, folds=2):
 
 
 def spring_between(a, b, radius, wire, turns, mat, q=1.0):
-    """Resorte helicoidal real entre dos puntos (q bajo: cilindro)."""
+    """Resorte helicoidal real entre dos puntos. En los LOD bajos sigue siendo una hélice (con menos lados y
+    vueltas): un cilindro macizo del radio del resorte se veía como un caño del color de la pintura y la
+    imagen "saltaba" al cargar el LOD0."""
     a, b = Vector(a), Vector(b)
     L = (b - a).length
-    if q < 0.5:
-        p = Piece(bm_cyl(radius, L, 6 if q < 0.3 else 8), mat)
-        p.transform(Matrix.Rotation(math.radians(90), 4, 'Z'))  # X → Y
+    if q < 0.3:
+        p = helix(radius, wire * 1.15, min(turns, 3), L, mat, per_turn=4, sides=3)
+    elif q < 0.5:
+        p = helix(radius, wire * 1.1, turns, L, mat, per_turn=5, sides=3)
     else:
         p = helix(radius, wire, turns, L, mat, per_turn=8, sides=4)
-        if q < 0.7:
-            pass
-    if q < 0.5:
-        p.transform(Matrix.Translation((0, L / 2, 0)))
     rot = Vector((0, 1, 0)).rotation_difference((b - a).normalized())
     return p.transform(Matrix.Translation(a) @ rot.to_matrix().to_4x4())
 

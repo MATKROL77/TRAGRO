@@ -31,6 +31,7 @@ export function ViewerToolbar() {
   const detail = useStore((s) => s.detail);
   const showTractor = useStore((s) => s.showTractor);
   const showHotspots = useStore((s) => s.showHotspots);
+  const showDims = useStore((s) => s.showDims);
   const autoFocus = useStore((s) => s.autoFocus);
   const family = useStore((s) => s.config.family);
   const seeder = family === 'seeder';
@@ -58,7 +59,7 @@ export function ViewerToolbar() {
 
   const fold = () => {
     const next = pose === 'work' ? 'transport' : 'work';
-    st().setPose(next);
+    st().setPoseManual(next);
     if (scene === 'field' && next === 'transport') st().setScene('studio');
     touchInteraction();
     // encuadra las dos posiciones mientras se mueve y reencuadra al terminar
@@ -139,6 +140,7 @@ export function ViewerToolbar() {
           <div className="pop pop-up pop-right" role="menu">
             <label className="pop-check"><input type="checkbox" checked={showTractor} onChange={() => st().toggle('showTractor')} /> {t('toolbar.tractor')}</label>
             <label className="pop-check"><input type="checkbox" checked={showHotspots} onChange={() => st().toggle('showHotspots')} /> {t('toolbar.hotspots')}</label>
+            <label className="pop-check"><input type="checkbox" checked={showDims} onChange={() => st().toggle('showDims')} data-testid="dims-toggle" /> {t('toolbar.dims')}</label>
             <label className="pop-check"><input type="checkbox" checked={autoFocus} onChange={() => st().toggle('autoFocus')} /> {t('toolbar.autoFocus')}</label>
           </div>
         )}
@@ -293,8 +295,8 @@ function MachineSimPanel() {
   return (
     <div className={`sim${sowing ? '' : ' is-paused'}`}>
       <div className="sim-kpis">
-        {kpis.map((x) => (
-          <div key={x.k}><span>{x.k}</span><strong>{x.v}</strong></div>
+        {kpis.map((x, i) => (
+          <div key={x.k} className={i >= 3 ? 'sim-k-extra' : undefined}><span>{x.k}</span><strong>{x.v}</strong></div>
         ))}
       </div>
       {!sowing && <div className="sim-section ok"><span>{t(`families.${config.family}.play`)} ▶</span></div>}
@@ -339,7 +341,7 @@ function SeederSimPanel() {
       <div className="sim-kpis">
         <div><span>{t('sim.speed')}</span><strong>{f.q(speedKmh, 'speed', 1)}</strong></div>
         <div><span>{t('sim.haH')}</span><strong>{f.q(haH, 'areaRate', 2)}</strong></div>
-        <div><span>{t('sim.seedsPerM')}</span><strong><span className="seed-dot" style={{ background: crop.color }} aria-hidden /> {f.n(f.conv(field.seedsPerM, 'perLength'), 1)}</strong></div>
+        <div className="sim-k-extra"><span>{t('sim.seedsPerM')}</span><strong><span className="seed-dot" style={{ background: crop.color }} aria-hidden /> {f.n(f.conv(field.seedsPerM, 'perLength'), 1)}</strong></div>
         <div><span>{t('sim.rowsActive')}</span><strong>{runtime.sim.activeRows || rows}/{rows}</strong></div>
       </div>
       <div className="sim-rows" aria-hidden>
@@ -446,7 +448,8 @@ export function PoseBadge() {
 export function LoadingScreen() {
   const t = useT();
   const family = useStore((s) => s.config.family);
-  const poster = family === 'seeder' ? 'poster.jpg' : `poster-${slugOf(family)}.jpg`;
+  // imagen de carga renderizada desde el LOD0 de cada máquina (tools/report/posters.mjs, en models:build)
+  const poster = `posters/${slugOf(family)}.jpg`;
   const ready = useStore((s) => s.viewerReady);
   const { progress, active } = useProgress();
   const [gone, setGone] = useState(false);
@@ -548,7 +551,7 @@ function SeederSilhouette() {
 export function NoWebGL() {
   const t = useT();
   const family = useStore((s) => s.config.family);
-  const poster = family === 'seeder' ? null : `poster-${slugOf(family)}.jpg`;
+  const poster = `posters/${slugOf(family)}.jpg`;
   return (
     <div className="nowebgl" role="note">
       {poster ? (

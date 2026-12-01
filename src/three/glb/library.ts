@@ -12,25 +12,38 @@ import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { create } from 'zustand';
 import { glbMaterial } from './glbMaterials';
+import { BOOT_BRAND, BOOT_GLB, groupsFor, manifestJson, mark, prefetch } from '../../boot/preload';
 
 export type GlbStage = 'none' | 'lod2' | 'full';
 
-interface LodInfo { lod: number; file: string; mask: string; bytes: number; triangles: number }
+interface LodInfo { lod: number; file: string; mask: string; bytes: number; triangles: number; aoMean?: number; transfer?: boolean }
 export interface Manifest {
   version: number;
   brand: { id: string; name: string };
   textures: { decals: { file: string; cells: Record<string, number[]> } };
   groups: Record<string, { lods: LodInfo[]; modules?: { name: string; group: string; options: Record<string, unknown> }[]; deform?: TankDeform; [k: string]: unknown }>;
   models: Record<string, { name: string; anchors: Record<string, unknown> }>;
+  /** grupos de cada máquina (familia del catálogo) */
+  machines?: Record<string, string[]>;
 }
 export interface TankDeform { refWidthM: number; refHeightM: number; marginXM: number; bandYM: [number, number] }
 
-const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams();
-export const BRAND = params.get('brand') ?? (import.meta.env.VITE_BRAND as string | undefined) ?? 'umbral';
-export const GLB_ENABLED = params.get('glb') !== '0';
+export const BRAND = BOOT_BRAND;
+export const GLB_ENABLED = BOOT_GLB;
 const base = () => `${import.meta.env.BASE_URL}models/${BRAND}/`;
 
-export const useGlb = create<{ stage: GlbStage; failed: boolean; version: number }>(() => ({ stage: 'none', failed: false, version: 0 }));
+/**
+ * Estado de la biblioteca: `stages[familia]` = qué tiene cargado esa máquina (none → lod2 → full);
+ * `stage` = el de la máquina activa (compatibilidad); `manifest` = ya se sabe qué grupos tiene cada máquina.
+ */
+export const useGlb = create<{ stage: GlbStage; stages: Record<string, GlbStage>; family: string; manifest: boolean; failed: boolean; version: number }>(() => ({
+  stage: 'none',
+  stages: {},
+  family: 'seeder',
+  manifest: false,
+  failed: false,
+  version: 0,
+}));
 // gancho para pruebas automatizadas (etapa de carga de la biblioteca GLB)
 if (typeof window !== 'undefined') {
   const sp = (window as unknown as { __sp?: Record<string, unknown> }).__sp;
@@ -58,10 +71,21 @@ export function hasGroup(group: string, lod: number) {
   return scenes.has(`${group}.lod${lod}`);
 }
 
+/** ?lod=0|1|2: fuerza un nivel de detalle (diagnóstico y prueba de consistencia entre LODs). */
+const FORCE_LOD = (() => {
+  const v = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('lod') : null;
+  return v === '0' || v === '1' || v === '2' ? Number(v) : null;
+})();
+
 /** Nivel de detalle a usar para un grupo según la etapa de carga (`want`: el ideal). */
 export function lodFor(group: string, want: 0 | 1 | 2): number | null {
   const st = useGlb.getState();
   if (st.failed || st.stage === 'none') return null;
+  if (FORCE_LOD !== null && st.stage === 'full') {
+    if (hasGroup(group, FORCE_LOD)) return FORCE_LOD;
+    // el grupo no tiene ese nivel (p. ej. LOD1 del bastidor): el más cercano
+    for (const k of FORCE_LOD === 1 ? [0, 2] : FORCE_LOD === 0 ? [1, 2] : [1, 0]) if (hasGroup(group, k)) return k;
+  }
   if (st.stage === 'full' && hasGroup(group, want)) return want;
   if (hasGroup(group, 0) && st.stage === 'full') return 0;
   return hasGroup(group, 2) ? 2 : null;
@@ -70,7 +94,9 @@ export function lodFor(group: string, want: 0 | 1 | 2): number | null {
 async function loadFile(group: string, info: LodInfo) {
   const key = `${group}.lod${info.lod}`;
   if (scenes.has(key)) return;
-  const gltf: GLTF = await gltfLoader().loadAsync(base() + info.file);
+  // el buffer ya viene pedido desde el arranque (boot/preload): se parsea sin volver a descargar
+  const buf = await prefetch(base() + info.file);
+  const gltf: GLTF = await gltfLoader().parseAsync(buf, base());
   gltf.scene.updateMatrixWorld(true);
   // marcar los nodos de malla (su matriz incluye la de-cuantización de meshopt; las de los empties no)
   const json = gltf.parser.json as { nodes?: { mesh?: number }[] };
@@ -84,45 +110,85 @@ async function loadFile(group: string, info: LodInfo) {
   scenes.set(key, gltf.scene);
 }
 
-let started = false;
-/** Arranca la carga progresiva (en tiempo ocioso). `tractor`: incluir el tractor (Campo/Ruta). */
-export function startGlbLoading() {
-  if (started || !GLB_ENABLED) return;
-  started = true;
-  const idle = (fn: () => void) => ((window as unknown as { requestIdleCallback?: (f: () => void, o?: object) => void }).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 200)))(fn, { timeout: 1500 });
-  idle(async () => {
+const idle = (fn: () => void, timeout = 1500) => ((window as unknown as { requestIdleCallback?: (f: () => void, o?: object) => void }).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 120)))(fn, { timeout });
+
+function setStage(family: string, stage: GlbStage) {
+  useGlb.setState((s) => {
+    const stages = { ...s.stages, [family]: stage };
+    return { stages, stage: stages[s.family] ?? 'none', version: s.version + 1 };
+  });
+}
+
+/** Grupos de una máquina (vacío si la marca no la tiene en su biblioteca: se usa la geometría procedural). */
+export function machineGroups(family: string): string[] {
+  return manifest ? groupsFor(manifest, family) : [];
+}
+
+const lod2Pending = new Map<string, Promise<void>>();
+/**
+ * Carga el LOD2 de la máquina (enseguida: los buffers ya están en camino desde el arranque). El LOD0/LOD1
+ * se piden con `loadFull()` una vez que el LOD2 está en pantalla.
+ */
+export function startGlbLoading(family = 'seeder') {
+  if (!GLB_ENABLED) return;
+  useGlb.setState((s) => ({ family, stage: s.stages[family] ?? 'none' }));
+  if (lod2Pending.has(family)) return;
+  const p = (async () => {
     try {
-      const r = await fetch(base() + 'manifest.json');
-      if (!r.ok) throw new Error(`manifest ${r.status}`);
-      manifest = (await r.json()) as Manifest;
-      const machine = Object.keys(manifest.groups).filter((g) => g !== 'tractor');
-      const pick = (lods: number[], groups: string[]) =>
-        groups.flatMap((g) => manifest!.groups[g].lods.filter((l) => lods.includes(l.lod)).map((l) => [g, l] as const));
-      // 1) livianos de la máquina
-      await Promise.all(pick([2], machine).map(([g, l]) => loadFile(g, l)));
-      useGlb.setState((s) => ({ stage: 'lod2', version: s.version + 1 }));
-      // 2) completos de la máquina; 3) tractor (Campo/Ruta) en tiempo ocioso
-      await Promise.all(pick([0, 1], machine).map(([g, l]) => loadFile(g, l)));
-      useGlb.setState((s) => ({ stage: 'full', version: s.version + 1 }));
-      if (manifest.groups.tractor) {
-        idle(async () => {
-          try {
-            for (const lod of [2, 0]) {
-              const l = manifest!.groups.tractor.lods.find((x) => x.lod === lod);
-              if (l) await loadFile('tractor', l);
-              useGlb.setState((s) => ({ version: s.version + 1 }));
-            }
-          } catch (e) {
-            console.warn('[glb] tractor: se usa el procedural', e);
-          }
-        });
+      manifest ??= await manifestJson<Manifest>();
+      if (!useGlb.getState().manifest) useGlb.setState({ manifest: true });
+      const groups = groupsFor(manifest, family);
+      if (!groups.length) {
+        // la marca no trae esta máquina: queda la geometría procedural (lista ya, sin etapas)
+        setStage(family, 'full');
+        return;
       }
+      await Promise.all(groups.flatMap((g) => manifest!.groups[g].lods.filter((l) => l.lod === 2).map((l) => loadFile(g, l))));
+      mark('glb-lod2-parsed');
+      setStage(family, 'lod2');
     } catch (e) {
       console.warn('[glb] no se pudo cargar la biblioteca de la marca; se usa la geometría procedural', e);
       useGlb.setState({ failed: true });
     }
+  })();
+  lod2Pending.set(family, p);
+}
+
+const fullPending = new Set<string>();
+/** LOD0/LOD1 de la máquina en tiempo ocioso (y después el tractor para Campo/Ruta). */
+export function loadFull(family: string) {
+  if (!GLB_ENABLED || !manifest || fullPending.has(family)) return;
+  fullPending.add(family);
+  idle(async () => {
+    try {
+      const groups = groupsFor(manifest!, family);
+      await Promise.all(groups.flatMap((g) => manifest!.groups[g].lods.filter((l) => l.lod !== 2).map((l) => loadFile(g, l))));
+      setStage(family, 'full');
+      loadTractor();
+    } catch (e) {
+      console.warn('[glb] LOD0: se queda el LOD2', e);
+    }
   });
 }
+
+let tractorStarted = false;
+function loadTractor() {
+  if (tractorStarted || !manifest?.groups.tractor) return;
+  tractorStarted = true;
+  idle(async () => {
+    try {
+      for (const lod of [2, 0]) {
+        const l = manifest!.groups.tractor.lods.find((x) => x.lod === lod);
+        if (l) await loadFile('tractor', l);
+        useGlb.setState((s) => ({ version: s.version + 1 }));
+      }
+    } catch (e) {
+      console.warn('[glb] tractor: se usa el procedural', e);
+    }
+  });
+}
+
+export { mark };
 
 /* ------------------------------------------------------------------ piezas */
 
@@ -259,6 +325,24 @@ export function nodeGroup(group: string, lod: number, rootName: string): THREE.G
 export function nodeMatrix(group: string, lod: number, name: string): THREE.Matrix4 | null {
   const o = scenes.get(`${group}.lod${lod}`)?.getObjectByName(name);
   return o ? o.matrixWorld.clone() : null;
+}
+
+/**
+ * Intensidad del AO horneado de una máscara para que su oclusión media iguale a la del LOD0 del mismo grupo
+ * (los LOD bajos hornean una oclusión más suave: sin esto la máquina "saltaba" de tono al cambiar de nivel).
+ */
+const NO_AO = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('ao') === '0';
+export function aoIntensity(mask: string): number {
+  if (NO_AO) return 0; // ?ao=0: diagnóstico (sin la oclusión horneada)
+  for (const g of Object.values(manifest?.groups ?? {})) {
+    const l = g.lods.find((x) => x.mask === mask);
+    if (!l) continue;
+    const l0 = g.lods.find((x) => x.lod === 0);
+    // máscara heredada del LOD0 (transfer): ya tiene la oclusión del LOD0, no se recalibra
+    if (!l0 || l === l0 || l.transfer || l.aoMean === undefined || l0.aoMean === undefined) return 1;
+    return Math.min(1.8, Math.max(0.6, (1 - l0.aoMean) / Math.max(0.02, 1 - l.aoMean)));
+  }
+  return 1;
 }
 
 export const decalCells = () => manifest?.textures.decals.cells ?? {};
