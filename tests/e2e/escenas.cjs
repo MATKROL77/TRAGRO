@@ -7,12 +7,12 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { ROOT, launch, setUi, sleep, Report, BASE_URL } = require('./lib.cjs');
+const { ROOT, launch, sleep, Report, BASE_URL } = require('./lib.cjs');
 
 const DIR = path.join(ROOT, 'docs', 'capturas', 'escenas');
 const LIMIT = { escritorio: 600, celular: 1500 };
 
-async function open(browser, perfil) {
+async function abrir(browser, perfil) {
   const ctx = await browser.newContext(perfil === 'celular' ? { viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   const errors = [];
@@ -45,7 +45,7 @@ async function run() {
   for (const perfil of ['escritorio', 'celular']) {
     // En frío: clic en Exterior apenas el semi está en pantalla.
     {
-      const { page, ctx, errors } = await open(browser, perfil);
+      const { page, ctx, errors } = await abrir(browser, perfil);
       const r = await cambiar(page, 'exterior', path.join(DIR, `${perfil}-frio-transicion.png`));
       report.data[`${perfil}-frio`] = r;
       report.ok(`${perfil} · en frío: Exterior con velo de transición (${r.ms} ms hasta la escena)`, r.velo || r.ms <= LIMIT[perfil], `velo ${r.velo}`);
@@ -53,7 +53,7 @@ async function run() {
       await ctx.close();
     }
     // Con la precarga hecha.
-    const { page, ctx, errors } = await open(browser, perfil);
+    const { page, ctx, errors } = await abrir(browser, perfil);
     await page.waitForFunction(() => !!window.__precargaLista, null, { timeout: 300000 });
     await sleep(1000);
     const tiempos = {};
