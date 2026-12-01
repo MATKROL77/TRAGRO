@@ -355,19 +355,41 @@ export function diamondPlateNormal(): THREE.Texture {
 }
 
 /** Tejido de lona de PVC. */
+/**
+ * Lona de PVC: trama del tejido (fina) más arrugas y pliegues largos de la tela tensada, en un solo
+ * mapa repetible (1 unidad UV ≈ 0,5 m). Los pliegues son crestas suaves estiradas en una dirección
+ * dominante con algo de diagonal, como las que deja la tensión entre arcos y correas.
+ */
 export function tarpNormal(): THREE.Texture {
   return cached('tarpN', () => {
-    const S = 128;
+    const S = 512;
     const h = new Float32Array(S * S);
-    const n = fbm(S, 5, 4, 3, 0.5);
+    const n = fbm(S, 5, 4, 4, 0.5);
+    const big = fbm(S, 41, 2, 3, 0.55);
+    const rand = rng(913);
+    // Pliegues: crestas periódicas (repetibles) con dirección casi a lo largo y fase propia.
+    const folds = Array.from({ length: 9 }, () => {
+      const fx = 1 + Math.floor(rand() * 2);
+      const fy = Math.floor(rand() * 3) - 1;
+      return { fx, fy: fy === 0 && fx === 0 ? 1 : fy, ph: rand() * Math.PI * 2, amp: 0.35 + rand() * 0.65, sharp: 2 + rand() * 4 };
+    });
     for (let y = 0; y < S; y++) {
       for (let x = 0; x < S; x++) {
-        const wx = Math.sin((x / S) * Math.PI * 2 * 16);
-        const wy = Math.sin((y / S) * Math.PI * 2 * 16);
-        h[y * S + x] = 0.5 + 0.2 * wx * wy + 0.12 * (Math.abs(wx) - Math.abs(wy)) + 0.2 * n[y * S + x];
+        const u = x / S;
+        const v = y / S;
+        const wx = Math.sin(u * Math.PI * 2 * 64);
+        const wy = Math.sin(v * Math.PI * 2 * 64);
+        const weave = 0.16 * wx * wy + 0.09 * (Math.abs(wx) - Math.abs(wy));
+        let crease = 0;
+        for (const f of folds) {
+          const t = Math.sin((u * f.fy + v * f.fx) * Math.PI * 2 + f.ph + 2.4 * big[y * S + x]);
+          // Cresta angosta (pliegue) con valle ancho.
+          crease += f.amp * Math.pow(0.5 + 0.5 * t, f.sharp);
+        }
+        h[y * S + x] = 0.5 + weave + 0.11 * crease + 0.14 * n[y * S + x] + 0.25 * big[y * S + x];
       }
     }
-    return normalFromHeights(h, S, S, 2.4);
+    return normalFromHeights(h, S, S, 3.2);
   });
 }
 

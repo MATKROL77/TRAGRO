@@ -77,6 +77,8 @@ describe('tipos originales sin cambios', () => {
       return;
     }
     const ref = JSON.parse(fs.readFileSync(FILE, 'utf8')) as Record<string, unknown>;
+    // Precio, ficha y validaciones: idénticos siempre. La geometría (claves geo.*) solo cambia con
+    // mejoras visuales pedidas a propósito, y entonces se regenera la referencia.
     for (const k of Object.keys(ref)) expect([k, now[k]]).toEqual([k, ref[k]]);
   }, 120000);
 });

@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import type { Layout } from '@/core/layout';
 import type { Assembly } from '../kit/asm';
-import { bar, box, boxUV, cChannelZ, cyl, extrudeSide, iBeam, pipe, rbox, rod, type P2 } from '../kit/geo';
+import { bar, box, boxUV, cChannelZ, cyl, extrudeSide, geoMode, iBeam, pipe, rbox, rod, stubGeometry, type P2 } from '../kit/geo';
 
 export const MAIN_DEPTH = 0.42;
 
@@ -76,6 +76,7 @@ export function buildTwinRailChassis(asm: Assembly, L: Layout, opts: { throughBe
 
   buildKingpin(asm, L, 2 * rz + 0.7);
   buildServiceConnections(asm, xF + 0.016, top - dNeck / 2 - 0.005);
+  buildSafetyChains(asm, xF - 0.04, top - dNeck + 0.02, L.W / 2 - 0.35);
   buildAirTanks(asm, L, yMain + 0.2);
 
   return { frameBottomY: yMain, legTopY: top - 0.03, legZ: rz + 0.17 };
@@ -285,4 +286,40 @@ function joinery(asm: Assembly, x: number, y: number, rz: number, h: number, w: 
     // Cordones de soldadura (filete) a lo largo de los dos bordes del ala, contra el alma.
     for (const dx of [-w / 2, w / 2]) asm.add('chassisPaint', rod({ x: x + dx, y: y - h / 2 + 0.01, z: s * (rz - 0.012) }, { x: x + dx, y: y + h / 2 - 0.01, z: s * (rz - 0.012) }, 0.0045, 5));
   }
+}
+
+/**
+ * Cadenas de seguridad guardadas en el frente del chasis: eslabones reales (toroides alternados)
+ * colgando en catenaria entre dos ganchos.
+ */
+function buildSafetyChains(asm: Assembly, x: number, y: number, z: number): void {
+  if (geoMode.stub) {
+    asm.add('galvanized', stubGeometry());
+    return;
+  }
+  const link = new THREE.TorusGeometry(0.014, 0.0042, 5, 10);
+  link.scale(1.45, 1, 1);
+  const parts: THREE.BufferGeometry[] = [];
+  for (const s of [1, -1]) {
+    const z0 = s * z;
+    const z1 = s * (z - 0.34);
+    const n = 13;
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n;
+      const zz = z0 + (z1 - z0) * t;
+      // Catenaria: cuelga 9 cm en el medio.
+      const yy = y - 0.09 * Math.sin(Math.PI * t);
+      const g = link.clone();
+      g.rotateY(Math.PI / 2);
+      if (i % 2) g.rotateZ(Math.PI / 2);
+      const dz = (z1 - z0) / n;
+      const dy = -0.09 * Math.PI * Math.cos(Math.PI * t) / n;
+      g.rotateX(-Math.atan2(dy, dz));
+      g.translate(x, yy, zz);
+      parts.push(g);
+    }
+    for (const zz of [z0, z1]) parts.push(new THREE.CylinderGeometry(0.008, 0.008, 0.06, 6).rotateX(Math.PI / 2).translate(x + 0.02, y + 0.005, zz));
+  }
+  link.dispose();
+  asm.add('galvanized', ...parts);
 }

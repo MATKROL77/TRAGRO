@@ -117,6 +117,10 @@ export function buildAccessories(ctx: BuildCtx): void {
     asm.add('plastic', rbox(len - 0.07, h - 0.08, 0.016, p.x, y - 0.005, fz, 0.008));
     asm.add('galvanized', rbox(len - 0.1, 0.014, 0.012, p.x, y - h / 2 + 0.05, fz + p.side * 0.006, 0.003));
     for (const dx of [-len / 2 + 0.16, len / 2 - 0.16]) asm.add('galvanized', rbox(0.05, 0.085, 0.02, p.x + dx, y + h / 2 - 0.07, fz + p.side * 0.008, 0.004));
+    // Bisagra a piano (caño con nudillos) y cerradura con llave.
+    asm.add('galvanized', cyl(0.008, len - 0.12, 'x', p.x, y - h / 2 + 0.05, fz + p.side * 0.016, 8));
+    for (let k = 0; k < 5; k++) asm.add('galvanized', cyl(0.011, 0.012, 'x', p.x - (len - 0.14) / 2 + ((len - 0.14) * k) / 4, y - h / 2 + 0.05, fz + p.side * 0.016, 8));
+    asm.add('chrome', cyl(0.013, 0.016, 'z', p.x, y + h / 2 - 0.07, fz + p.side * 0.014, 12));
     hangers(p.x, len, p.side, frameY, topY, z);
     if (i === 0) ctx.anchors.cajon = [p.x, y, p.side * zFace];
   }

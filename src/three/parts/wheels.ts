@@ -258,6 +258,8 @@ const _e = new THREE.Euler();
 const _p = new THREE.Vector3();
 const _s = new THREE.Vector3(1, 1, 1);
 const _mat = new THREE.Matrix4();
+const _s2 = new THREE.Vector3();
+const _qi = new THREE.Quaternion();
 
 function poseMatrix(p: WheelPose, dy: number): THREE.Matrix4 {
   // Rueda exterior: tal cual (o girada 180° en Y para el otro lado). Interior: dada vuelta.
@@ -292,6 +294,18 @@ export function createWheelSet(poses: WheelPose[], dual: boolean, aluminium: boo
   }
   tire.name = 'wheels:tire';
   rim.name = 'wheels:rim';
+  // Sombra de contacto bajo cada rueda que apoya (los auxilios no).
+  const grounded = poses.filter((p) => !p.euler);
+  const blobGeo = new THREE.PlaneGeometry(1, 1);
+  blobGeo.rotateX(-Math.PI / 2);
+  const blob = new THREE.InstancedMesh(blobGeo, mats.contactBlob, Math.max(1, grounded.length));
+  blob.count = grounded.length;
+  blob.frustumCulled = false;
+  blob.castShadow = false;
+  blob.receiveShadow = false;
+  blob.renderOrder = 1;
+  blob.name = 'wheels:contacto';
+  const tireW = dual ? 0.3 : 0.39;
 
   const lift = new Map<number, number>();
   let roll = 0;
@@ -312,12 +326,20 @@ export function createWheelSet(poses: WheelPose[], dual: boolean, aluminium: boo
       hub.setMatrixAt(i, m);
       nuts.setMatrixAt(i, m);
     });
+    grounded.forEach((p, i) => {
+      // Eje levantado: la rueda no toca el piso y su sombra de contacto desaparece.
+      const up = (lift.get(p.axle) ?? 0) > 0.02;
+      _p.set(p.x, 0.006, p.z);
+      _s2.set(up ? 1e-4 : 0.95, 1, up ? 1e-4 : tireW * 2.1);
+      blob.setMatrixAt(i, _mat.compose(_p, _qi, _s2));
+    });
     for (const o of objects) o.instanceMatrix.needsUpdate = true;
+    blob.instanceMatrix.needsUpdate = true;
   };
   apply();
 
   return {
-    objects,
+    objects: [...objects, blob],
     setDetail: (d) => {
       const g = wheelGeometry(dual, d);
       if (tire.geometry === g.tire) return;
@@ -339,6 +361,10 @@ export function createWheelSet(poses: WheelPose[], dual: boolean, aluminium: boo
       lift.set(axle, dy);
       apply();
     },
-    dispose: () => objects.forEach((o) => o.dispose()),
+    dispose: () => {
+      objects.forEach((o) => o.dispose());
+      blob.dispose();
+      blobGeo.dispose();
+    },
   };
 }

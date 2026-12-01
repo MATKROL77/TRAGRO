@@ -17,19 +17,36 @@ export interface RollTarpOptions {
 }
 
 const SKIRT = 0.12;
+/** Comba entre arcos (m) y ondulación de la tela (m). */
+const SAG = 0.075;
+const WRINKLE = 0.007;
 
 export class RollTarp {
   readonly group = new THREE.Group();
   private tarp: THREE.Mesh;
   private roll: THREE.Mesh;
   private o: RollTarpOptions;
-  private nu = 30;
+  private nu = 36;
   private nx: number;
   private last = -1;
+  /** Ondulación fija por vértice (la tela no queda perfectamente lisa entre arcos). */
+  private noise: Float32Array;
 
   constructor(o: RollTarpOptions, mats: MaterialSet) {
     this.o = o;
-    this.nx = Math.max(4, Math.round((o.x1 - o.x0) / o.bowSpacing) * 4);
+    this.nx = Math.max(4, Math.round((o.x1 - o.x0) / o.bowSpacing) * 8);
+    this.noise = new Float32Array((this.nx + 1) * (this.nu + 1));
+    let seed = 1234567;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+    const ph = [rnd() * 6, rnd() * 6, rnd() * 6];
+    for (let i = 0; i <= this.nx; i++) {
+      for (let j = 0; j <= this.nu; j++) {
+        const u = i / this.nx;
+        const v = j / this.nu;
+        // Pliegues suaves en diagonal + un poco de ruido.
+        this.noise[i * (this.nu + 1) + j] = 0.55 * Math.sin(u * 37 + v * 9 + ph[0]) * Math.sin(v * 13 + ph[1]) + 0.3 * Math.sin(u * 71 - v * 17 + ph[2]) + 0.15 * rnd();
+      }
+    }
     const count = (this.nu + 1) * (this.nx + 1);
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
@@ -63,8 +80,58 @@ export class RollTarp {
     this.roll.castShadow = true;
     this.roll.name = 'tarpRoll';
     this.group.add(this.tarp, this.roll);
+    this.addHem(mats);
     this.update(0);
   }
+
+  /**
+   * Borde fijo de la lona: dobladillo (cordón), ojales cada 40 cm y correas tensoras elásticas
+   * cada 1,2 m que bajan a los ganchos del costado. Son piezas fijas (no se enrollan).
+   */
+  private addHem(mats: MaterialSet): void {
+    const { x0, x1 } = this.o;
+    const p = this.point(-SKIRT, new THREE.Vector2());
+    const len = x1 - x0;
+    const hem = new THREE.CylinderGeometry(0.011, 0.011, len, 8, 1);
+    hem.rotateZ(Math.PI / 2);
+    hem.translate((x0 + x1) / 2, p.y + 0.004, p.x - 0.004);
+    const hemMesh = new THREE.Mesh(hem, mats.lona);
+    hemMesh.name = 'tarpHem';
+    const eyeGeo = new THREE.TorusGeometry(0.011, 0.0035, 6, 12);
+    eyeGeo.rotateY(Math.PI / 2);
+    const nEye = Math.max(2, Math.floor(len / 0.4));
+    const eyes = new THREE.InstancedMesh(eyeGeo, mats.chrome, nEye);
+    const strapGeo = new THREE.BoxGeometry(0.025, 0.17, 0.006);
+    const nStrap = Math.max(2, Math.floor(len / 1.2));
+    const straps = new THREE.InstancedMesh(strapGeo, mats.rubber, nStrap);
+    const hookGeo = new THREE.BoxGeometry(0.035, 0.03, 0.02);
+    const hooks = new THREE.InstancedMesh(hookGeo, mats.galvanized, nStrap);
+    const m = new THREE.Matrix4();
+    for (let i = 0; i < nEye; i++) {
+      m.makeTranslation(x0 + (len * (i + 0.5)) / nEye, p.y + 0.03, p.x - 0.009);
+      eyes.setMatrixAt(i, m);
+    }
+    for (let i = 0; i < nStrap; i++) {
+      const x = x0 + (len * (i + 0.5)) / nStrap;
+      m.makeTranslation(x, p.y - 0.06, p.x - 0.004);
+      straps.setMatrixAt(i, m);
+      m.makeTranslation(x, p.y - 0.15, p.x + 0.004);
+      hooks.setMatrixAt(i, m);
+    }
+    for (const o of [eyes, straps, hooks]) {
+      o.castShadow = true;
+      o.frustumCulled = false;
+    }
+    eyes.name = 'tarpEyelets';
+    straps.name = 'tarpStraps';
+    hooks.name = 'tarpHooks';
+    this.extra.push(hem, eyeGeo, strapGeo, hookGeo);
+    this.extraInst.push(eyes, straps, hooks);
+    this.group.add(hemMesh, eyes, straps, hooks);
+  }
+
+  private extra: THREE.BufferGeometry[] = [];
+  private extraInst: THREE.InstancedMesh[] = [];
 
   /** Punto del recorrido de la lona: s<0 faldón fijo, 0..1 sobre los arcos, >1 apoyo del rollo. */
   point(s: number, out: THREE.Vector2): THREE.Vector2 {
@@ -93,13 +160,16 @@ export class RollTarp {
     for (let i = 0; i <= this.nx; i++) {
       const x = x0 + ((x1 - x0) * i) / this.nx;
       const frac = (((x - x0) / bowSpacing) % 1 + 1) % 1;
-      const sagX = Math.sin(Math.PI * frac) ** 2;
+      // Comba entre arcos: la tela apoya en cada arco (cresta marcada) y cuelga entre ellos.
+      const sagX = Math.pow(Math.sin(Math.PI * frac), 1.4);
       for (let j = 0; j <= this.nu; j++) {
         const s = -SKIRT + ((sEnd + SKIRT) * j) / this.nu;
         this.point(s, p);
         const w = s > 0 && s < 1 ? Math.sin(Math.PI * s) : 0;
-        // Comba entre arcos (más marcada en el centro del techo).
-        pos.setXYZ(i * (this.nu + 1) + j, x, p.y + 0.012 - 0.048 * sagX * w * w, p.x);
+        const k = i * (this.nu + 1) + j;
+        // Más comba en el centro del techo; ondulación de la tela entre arcos (nada sobre el arco).
+        const y = p.y + 0.012 - SAG * sagX * w * w + WRINKLE * this.noise[k] * sagX * (0.4 + 0.6 * w);
+        pos.setXYZ(k, x, y, p.x);
       }
     }
     pos.needsUpdate = true;
@@ -114,8 +184,13 @@ export class RollTarp {
   dispose(): void {
     this.tarp.geometry.dispose();
     this.roll.geometry.dispose();
+    this.extra.forEach((g) => g.dispose());
+    this.extraInst.forEach((i) => i.dispose());
   }
 }
+
+/** Filas de vértices de la lona del sider (abajo, medio, arriba…). */
+const CURTAIN_ROWS = 5;
 
 export interface CurtainOptions {
   x0: number;
@@ -151,29 +226,33 @@ export class PleatCurtain {
     this.n = strapsCount * 2;
     const cols = this.n + 1;
 
-    // Lona: dos filas de vértices (arriba y abajo).
+    // Lona: filas de vértices de abajo a arriba (la del medio deja que la tela haga panza).
+    const R = CURTAIN_ROWS;
     const geo = new THREE.BufferGeometry();
-    const pos = new Float32Array(cols * 2 * 3);
-    const rest = new Float32Array(cols * 2 * 3);
-    const uv = new Float32Array(cols * 2 * 2);
+    const pos = new Float32Array(cols * R * 3);
+    const rest = new Float32Array(cols * R * 3);
+    const uv = new Float32Array(cols * R * 2);
     const idx: number[] = [];
     for (let i = 0; i < cols; i++) {
       const x = o.x0 + ((o.x1 - o.x0) * i) / this.n;
-      for (let r = 0; r < 2; r++) {
-        const k = i * 2 + r;
+      for (let r = 0; r < R; r++) {
+        const k = i * R + r;
+        const y = o.y0 + ((o.y1 - o.y0) * r) / (R - 1);
         rest[k * 3] = x;
-        rest[k * 3 + 1] = r === 0 ? o.y0 : o.y1;
+        rest[k * 3 + 1] = y;
         rest[k * 3 + 2] = o.z;
         uv[k * 2] = (x - o.x0) / 0.6;
-        uv[k * 2 + 1] = r === 0 ? 0 : (o.y1 - o.y0) / 0.6;
+        uv[k * 2 + 1] = (y - o.y0) / 0.6;
       }
       if (i < this.n) {
-        const a = i * 2;
-        const b = a + 1;
-        const c = a + 2;
-        const d = a + 3;
-        if (o.side === 1) idx.push(a, c, b, b, c, d);
-        else idx.push(a, b, c, b, d, c);
+        for (let r = 0; r < R - 1; r++) {
+          const a = i * R + r;
+          const b = a + 1;
+          const c = a + R;
+          const d = c + 1;
+          if (o.side === 1) idx.push(a, c, b, b, c, d);
+          else idx.push(a, b, c, b, d, c);
+        }
       }
     }
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -230,13 +309,19 @@ export class PleatCurtain {
     const depth = Math.min(0.14, Math.sqrt(Math.max(0, seg * seg - seg * k * (seg * k))) * 0.55) + 0.006;
     const drop = 0.07 * release;
     const outB = 0.03 * release;
+    const R = CURTAIN_ROWS;
     for (let i = 0; i <= this.n; i++) {
       // Anclada atrás (x0): el borde delantero viaja hacia el marco trasero.
       const x = o.x0 + ((len * i) / this.n) * k;
       const out = i % 2 === 1 ? 1 : 0;
       const z = o.z + o.side * depth * out;
-      pos.setXYZ(i * 2, x, o.y0, z);
-      pos.setXYZ(i * 2 + 1, x, o.y1, z);
+      for (let r = 0; r < R; r++) {
+        const v = r / (R - 1);
+        // Panza de la tela entre correas (donde está la correa la lona queda tirante): máxima a media
+        // altura y mayor con las hebillas sueltas.
+        const belly = Math.sin(Math.PI * v) * (0.007 + 0.025 * release) * (1 - out);
+        pos.setXYZ(i * R + r, x, o.y0 + (o.y1 - o.y0) * v, z + o.side * belly);
+      }
       if (out) {
         const s = (i - 1) / 2;
         const hw = 0.024;

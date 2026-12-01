@@ -65,7 +65,9 @@ export type MatKey =
   | 'liquid'
   | 'container'
   | 'hazardPanel'
-  | 'hazardDiamond';
+  | 'hazardDiamond'
+  // Sombra de contacto bajo cada rueda (todas las escenas).
+  | 'contactBlob';
 
 export type MaterialSet = Record<MatKey, THREE.Material>;
 
@@ -146,6 +148,34 @@ function softDot(): THREE.Texture {
 function std(p: THREE.MeshStandardMaterialParameters): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial(p);
 }
+/**
+ * Sombra de contacto de cada rueda: mancha suave alargada en el sentido de la marcha, más oscura
+ * justo bajo la huella. No la ve el path tracer (él calcula la suya).
+ */
+function contactBlobMaterial(): THREE.MeshBasicMaterial {
+  const S = 64;
+  const c = document.createElement('canvas');
+  c.width = S;
+  c.height = S;
+  const g = c.getContext('2d');
+  if (g) {
+    // En escala de grises y opaco: alphaMap lee el canal verde (con transparencia el borde saldría duro).
+    g.fillStyle = '#000';
+    g.fillRect(0, 0, S, S);
+    const grd = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    grd.addColorStop(0, '#fff');
+    grd.addColorStop(0.25, '#ccc');
+    grd.addColorStop(0.6, '#383838');
+    grd.addColorStop(1, '#000');
+    g.fillStyle = grd;
+    g.fillRect(0, 0, S, S);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  const m = new THREE.MeshBasicMaterial({ color: '#000000', alphaMap: tex, transparent: true, opacity: 0.42, depthWrite: false, toneMapped: false });
+  m.userData.noPathTrace = true;
+  return m;
+}
+
 function phys(p: THREE.MeshPhysicalMaterialParameters): THREE.MeshPhysicalMaterial {
   return new THREE.MeshPhysicalMaterial(p);
 }
@@ -248,8 +278,9 @@ export function createMaterials(): MaterialLibrary {
     color: '#bb1e10',
     roughness: 0.38,
     metalness: 0.0,
-    clearcoat: 0.42,
-    clearcoatRoughness: 0.14,
+    // Barniz con reflejo nítido del entorno (HDRI): se lee "pintura de fábrica" sin refinado.
+    clearcoat: 0.72,
+    clearcoatRoughness: 0.07,
     clearcoatNormalMap: orangePeelNormal(),
     clearcoatNormalScale: new THREE.Vector2(0.045, 0.045),
     roughnessMap: wear,
@@ -273,14 +304,14 @@ export function createMaterials(): MaterialLibrary {
   });
 
   // Lona de PVC: tejido con brillo rasante (sheen) y trama en el relieve.
-  const lona = phys({ color: '#1b1c1e', roughness: 0.74, metalness: 0, sheen: 0.28, sheenRoughness: 0.6, sheenColor: new THREE.Color('#5c6066'), normalMap: tarpN, normalScale: new THREE.Vector2(0.55, 0.55), side: THREE.DoubleSide });
+  const lona = phys({ color: '#1b1c1e', roughness: 0.68, metalness: 0, sheen: 0.55, sheenRoughness: 0.5, sheenColor: new THREE.Color('#7a7f87'), normalMap: tarpN, normalScale: new THREE.Vector2(0.9, 0.9), side: THREE.DoubleSide });
   addLivery(lona, livery);
 
   const lens = (color: string, emissive: string) =>
     phys({ color, roughness: 0.18, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, emissive, emissiveIntensity: 0.0, transmission: 0, ior: 1.5 });
 
   const tire = (label: string) =>
-    std({ color: '#ffffff', map: tireColor(), roughness: 0.88, metalness: 0, normalMap: tireNormal(label), normalScale: new THREE.Vector2(1.5, 1.5) });
+    std({ color: '#ffffff', map: tireColor(), roughness: 0.88, metalness: 0, normalMap: tireNormal(label), normalScale: new THREE.Vector2(2.1, 2.1) });
 
   const mats: MaterialSet = {
     bodyPaint,
@@ -332,6 +363,7 @@ export function createMaterials(): MaterialLibrary {
     container: phys({ color: '#1f4f8a', roughness: 0.52, metalness: 0.1, clearcoat: 0.15, clearcoatRoughness: 0.4, roughnessMap: wear, side: THREE.DoubleSide }),
     hazardPanel: std({ color: '#ffffff', map: hazardPanels(), roughness: 0.55, metalness: 0 }),
     hazardDiamond: std({ color: '#ffffff', map: hazardDiamonds(), roughness: 0.55, metalness: 0, side: THREE.DoubleSide }),
+    contactBlob: contactBlobMaterial(),
   };
   addLivery(mats.container as THREE.MeshStandardMaterial, livery);
 
