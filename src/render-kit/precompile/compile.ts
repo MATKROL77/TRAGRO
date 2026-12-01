@@ -31,7 +31,9 @@ function compileInTarget(gl: THREE.WebGLRenderer, object: THREE.Object3D, camera
   const prev = gl.getRenderTarget();
   gl.setRenderTarget(toScreen ? null : compileTarget);
   try {
-    if (r.compileAsync) return r.compileAsync(object, camera, targetScene);
+    // Sin la extensión, compileAsync compila igual en el acto (y three avisa en la consola que falta):
+    // se usa compile directamente.
+    if (r.compileAsync && gl.extensions.has('KHR_parallel_shader_compile')) return r.compileAsync(object, camera, targetScene);
     gl.compile(object, camera, targetScene ?? undefined);
     return Promise.resolve();
   } finally {
@@ -139,4 +141,98 @@ export function warmScene(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: T
     gl.shadowMap.autoUpdate = autoUpdate;
     items.forEach(([o], i) => (o.visible = saved[i]));
   }
+}
+
+let warmTarget: THREE.WebGLRenderTarget | null = null;
+const WARM_LAYER = 31;
+
+/**
+ * Primer uso de piezas que empiezan ocultas (grano, chorro y polvo de la descarga): three sube sus
+ * buffers y lee los uniformes del programa recién en el cuadro en que aparecen, y ese cuadro se
+ * alargaba. Acá se dibujan una vez, solas (capa propia), en un render target de 1×1 del mismo tipo
+ * que el del postprocesado, con las luces y el entorno reales: quedan listas sin que se vea nada.
+ * Devuelve cuántas piezas preparó.
+ */
+export function warmHidden(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, root: THREE.Object3D): number {
+  const objs: THREE.Object3D[] = [];
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!o.visible && (m.isMesh || (o as THREE.Points).isPoints) && !m.geometry?.userData?.stub) objs.push(o);
+  });
+  if (objs.length) warmObjects(gl, scene, camera, objs);
+  return objs.length;
+}
+
+/**
+ * Dibuja solo `objs` (visibles y en una capa propia), con las luces y el entorno de `scene`, en un
+ * render target de 1×1 del mismo tipo que el del postprocesado. Lo deja todo como estaba.
+ */
+export function warmObjects(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, objs: THREE.Object3D[]): void {
+  if (!warmTarget) warmTarget = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
+  const saved = objs.map((o) => [o, o.visible, o.layers.mask] as const);
+  const lights: [THREE.Object3D, number][] = [];
+  scene.traverse((o) => {
+    if ((o as THREE.Light).isLight) {
+      lights.push([o, o.layers.mask]);
+      o.layers.enable(WARM_LAYER);
+    }
+  });
+  for (const o of objs) {
+    o.visible = true;
+    o.layers.set(WARM_LAYER);
+  }
+  const cam = camera.clone();
+  cam.layers.set(WARM_LAYER);
+  const prev = gl.getRenderTarget();
+  const autoShadows = gl.shadowMap.autoUpdate;
+  gl.shadowMap.autoUpdate = false;
+  try {
+    gl.setRenderTarget(warmTarget);
+    gl.render(scene, cam);
+  } finally {
+    gl.setRenderTarget(prev);
+    gl.shadowMap.autoUpdate = autoShadows;
+    for (const [o, v, mask] of saved) {
+      o.visible = v;
+      o.layers.mask = mask;
+    }
+    for (const [o, mask] of lights) o.layers.mask = mask;
+  }
+}
+
+/**
+ * Primer uso de cada material (lectura de uniformes del programa y subida de sus texturas), de a
+ * tramos cortos en momentos ociosos. compileAsync deja los programas compilados, pero three recién
+ * lee sus uniformes y sube las texturas la primera vez que dibuja con ellos: eso caía en el cuadro
+ * del primer cambio a cada tipo. `budgetMs` es el tiempo máximo de cada tramo.
+ */
+export async function warmMaterials(gl: THREE.WebGLRenderer, camera: THREE.Camera, scene: THREE.Scene, materials: THREE.Material[], yieldFn: () => Promise<void>, budgetMs = 6): Promise<number> {
+  const holder = new THREE.Group();
+  holder.name = 'calentamiento';
+  const meshes: THREE.Mesh[] = [];
+  for (const m of new Set(materials)) {
+    const mesh = new THREE.Mesh(tri, m);
+    const im = new THREE.InstancedMesh(tri, m, 1);
+    for (const x of [mesh, im]) {
+      x.castShadow = x.receiveShadow = true;
+      x.frustumCulled = false;
+      x.visible = false;
+      holder.add(x);
+      meshes.push(x);
+    }
+  }
+  scene.add(holder);
+  try {
+    let i = 0;
+    while (i < meshes.length) {
+      const t0 = performance.now();
+      // Uno por vez hasta agotar el presupuesto del tramo.
+      while (i < meshes.length && performance.now() - t0 < budgetMs) warmObjects(gl, scene, camera, [meshes[i++]]);
+      if (i < meshes.length) await yieldFn();
+    }
+  } finally {
+    scene.remove(holder);
+    for (const x of meshes) if ((x as THREE.InstancedMesh).isInstancedMesh) (x as THREE.InstancedMesh).dispose();
+  }
+  return meshes.length / 2;
 }

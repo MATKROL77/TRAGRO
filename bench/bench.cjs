@@ -133,9 +133,14 @@ function jsTasks(profile) {
   const byId = new Map(profile.nodes.map((n) => [n.id, n]));
   const parent = new Map();
   for (const n of profile.nodes) for (const c of n.children || []) parent.set(c, n.id);
+  // Funciones del propio Playwright (serialización de lo que devuelven las consultas de la prueba):
+  // no son del configurador y no cuentan.
+  const HARNESS = new Set(['innerSerialize', 'serialize', 'serializeAsCallArgument', 'isTypedArray', 'isError', '_promiseAwareJsonValueNoThrow', 'jsonValue']);
   const kind = (id) => {
-    const f = byId.get(id).callFrame.functionName;
-    return f === '(idle)' || f === '(program)' || f === '(root)' ? f : 'js';
+    const cf = byId.get(id).callFrame;
+    const f = cf.functionName;
+    if (f === '(idle)' || f === '(program)' || f === '(root)') return f;
+    return !cf.url && HARNESS.has(f) ? 'harness' : 'js';
   };
   let best = { ms: 0, from: 0, to: 0 };
   let cur = null;

@@ -16,6 +16,7 @@ import { geoMode } from './kit/geo';
 import { requestBuffers, warmUpBuilder } from './modelBuilder';
 import { applyAO, onAO, requestAO } from './aoBaker';
 import { refineControl, refineState } from '@/render-kit/refine/ProgressiveRefine';
+import { warmHidden } from '@/render-kit/precompile/compile';
 import { viewer } from './viewerApi';
 import { buildStats } from '@/render-kit/debug/frameStats';
 import { applyShadowBudget } from '@/render-kit/quality/shadowBudget';
@@ -157,6 +158,19 @@ export function TrailerObject() {
       }),
     [invalidate],
   );
+
+  // Piezas que aparecen recién en "Ver en acción" (grano, chorro, polvo): se preparan en un momento
+  // ocioso para que el primer cuadro de la descarga no cargue con su primer uso.
+  const scene = useThree((s) => s.scene);
+  const cam = useThree((s) => s.camera);
+  useEffect(() => {
+    const w = window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    const go = () => {
+      if (currentModel.value === model) warmHidden(gl, scene, cam, model.root);
+    };
+    const id = w.requestIdleCallback ? w.requestIdleCallback(go, { timeout: 4000 }) : window.setTimeout(go, 1500);
+    return () => (w.cancelIdleCallback ? w.cancelIdleCallback(id) : window.clearTimeout(id));
+  }, [model, gl, scene, cam]);
 
   useEffect(() => {
     currentModel.value = model;

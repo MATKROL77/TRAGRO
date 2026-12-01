@@ -13,9 +13,10 @@ fs.mkdirSync(DIR, { recursive: true });
 
 /** Registra el progreso del cartel de carga, el momento en que se va y los bytes bajados hasta ver el semi. */
 function loadProbe() {
-  window.__carga = { pasos: [], fundido: null, fuera: null };
+  window.__carga = { pasos: [], fundido: null, fuera: null, cuadros: [] };
   const t0 = performance.now();
   const tick = () => {
+    window.__carga.cuadros.push(Math.round(performance.now() - t0));
     const el = document.querySelector('.loading');
     const pct = el ? Number(el.getAttribute('aria-valuenow')) : null;
     const c = window.__carga;
@@ -71,14 +72,18 @@ async function run() {
   await page.waitForFunction(() => window.__carga.fuera != null, null, { timeout: 15000 }).catch(() => undefined);
   const carga = await page.evaluate(() => window.__carga);
   await shot(page, 'carga-2-semi-visible');
-  report.data.carga = { readyAt, ...carga, bytes };
+  report.data.carga = { readyAt, pasos: carga.pasos, fundido: carga.fundido, fuera: carga.fuera, bytes };
   const pcts = carga.pasos.map((p) => p[1]);
   const before = carga.pasos.filter(([t]) => t < readyAt);
   // No se queda clavado: entre muestras del cartel nunca pasan más de 10 s sin que suba.
   let maxStall = 0;
   for (let i = 1; i < carga.pasos.length; i++) maxStall = Math.max(maxStall, carga.pasos[i][0] - carga.pasos[i - 1][0]);
   report.ok('carga: el porcentaje avanza (sin quedar fijo más de 10 s)', pcts.length >= 3 && maxStall < 10000, `${pcts.join(' → ')} % · mayor pausa ${maxStall} ms`);
-  report.ok('carga: el cartel se funde apenas el semi está completo', carga.fundido != null && carga.fundido - readyAt < 400, `semi listo ${readyAt} ms · fundido ${carga.fundido} ms · fuera ${carga.fuera} ms`);
+  // "Apenas": a más tardar en el cuadro siguiente al que muestra el semi completo (con dibujo por
+  // software un cuadro dura ~0,5 s; con GPU, 16 ms).
+  const cuadrosHastaFundido = carga.cuadros.filter((t) => t > readyAt && t <= carga.fundido).length;
+  report.data.carga.cuadrosHastaFundido = cuadrosHastaFundido;
+  report.ok('carga: el cartel se funde apenas el semi está completo (≤ 2 cuadros)', carga.fundido != null && cuadrosHastaFundido <= 2, `semi listo ${readyAt} ms · fundido ${carga.fundido} ms (${cuadrosHastaFundido} cuadro/s después) · fuera ${carga.fuera} ms`);
   report.ok('carga: ≤ 6 MB hasta ver el semi en el Estudio', bytes.transfer <= 6 * 1024 * 1024, `${(bytes.transfer / 1048576).toFixed(2)} MB transferidos (${(bytes.decoded / 1048576).toFixed(2)} MB sin comprimir) en ${bytes.pedidos} pedidos`);
   void before;
 
@@ -165,7 +170,8 @@ async function run() {
     return { panel, out };
   };
   let ch = await choques();
-  report.ok('debug: el panel está arriba a la derecha del visor', ch.panel && ch.panel.top < 160 && ch.panel.right > 1440 * 0.7, JSON.stringify(ch.panel));
+  const stage = await rect(dpage, '.stage');
+  report.ok('debug: el panel está arriba a la derecha del visor', ch.panel && stage && ch.panel.top - stage.top < 40 && Math.abs(stage.right - ch.panel.right) < 24, `panel ${JSON.stringify(ch.panel)} · visor ${JSON.stringify(stage)}`);
   report.ok('debug: el panel abierto no tapa controles (Estudio)', ch.out.length === 0, ch.out.join(', '));
   await dpage.screenshot({ path: path.join(DIR, 'debug-1-abierto-estudio.png') });
   await dpage.evaluate(() => window.__store.getState().setUi({ env: 'ruta', tractor: true }));

@@ -468,7 +468,12 @@ export function Viewer() {
         performance={{ min: 1, max: 1, debounce: 400 }}
         gl={{ antialias: false, powerPreference: 'high-performance', toneMapping: THREE.NoToneMapping, stencil: false, alpha: false }}
         camera={{ fov: FOV, near: 0.25, far: 900, position: [12, 4.2, 12.5] }}
-        onCreated={({ gl }) => gl.setClearColor('#e3ddd3')}
+        onCreated={({ gl }) => {
+          gl.setClearColor('#e3ddd3');
+          // Fuera de ?debug no se pide el registro de compilación de cada programa: esa consulta
+          // espera a que el driver termine de compilar y trababa el primer uso de cada material.
+          gl.debug.checkShaderErrors = DEBUG || import.meta.env.DEV;
+        }}
       >
         <Quality />
         <Suspense fallback={null}>

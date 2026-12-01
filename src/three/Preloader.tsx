@@ -9,8 +9,8 @@
 import { useEffect } from 'react';
 import { useThree } from '@react-three/fiber';
 import { useStore } from '@/state/store';
-import { compileMaterials, warmScene } from '@/render-kit/precompile/compile';
-import { idleQueue, saveData } from '@/render-kit/scheduling/idle';
+import { compileMaterials, warmMaterials, warmScene } from '@/render-kit/precompile/compile';
+import { idleQueue, saveData, whenIdle } from '@/render-kit/scheduling/idle';
 import { materialLibrary } from './materialsLib';
 import { tierSettings } from '@/render-kit/quality/tiers';
 import { cabGlassIsHigh, setCabGlassQuality, tractorMaterials } from './parts/tractor';
@@ -56,6 +56,12 @@ export function Preloader() {
         // Ruedas de detalle bajo (para cuando la cámara se aleja) listas de antemano.
         prepareWheelDetail();
         log(`shaders del equipo: ${n} programas nuevos`);
+      },
+      async () => {
+        if (cancelled) return;
+        // Primer uso de cada material (uniformes y texturas), de a tramos de 6 ms.
+        const k = await warmMaterials(gl, camera, scene, [...Object.values(materialLibrary().mats), ...tractorMaterials()], () => whenIdle(500));
+        log(`primer uso de ${k} materiales listo`);
       },
       async () => {
         if (cancelled || saveData()) return;
