@@ -13,7 +13,7 @@ import { Scene } from './Scene';
 import { STUDIO_HDR } from './Studio';
 import { markLoad, prefetchCritical } from '@/state/loadProgress';
 import { Tractor } from './Tractor';
-import { TrailerObject, buildTimes, currentModel } from './TrailerObject';
+import { TrailerObject, animState, buildTimes, currentModel } from './TrailerObject';
 import { registerViewer, type SnapshotOptions } from './viewerApi';
 
 import { installFrameStats } from '@/render-kit/debug/frameStats';
@@ -314,6 +314,14 @@ function Bridge({ overlay }: { overlay: React.RefObject<HTMLCanvasElement> }) {
       }, __frameloop: (m: 'always' | 'demand' | 'never') => get().setFrameloop(m), __canvas: () => get().gl.domElement, __refine: refineState });
     if (DEBUG || BENCH) (window as unknown as { __progKeys: unknown }).__progKeys = () => (get().gl.info.programs ?? []).map((pr) => `${pr.name}|${pr.cacheKey}`);
     (window as unknown as { __viewer: unknown }).__viewer = { stats: () => ({ ...get().gl.info.memory, ...lastInfo.current, fps: fps.current.value, frames: fps.current.total, programs: get().gl.info.programs?.length ?? 0, buildMs: buildTimes.slice(), modelTriangles: currentModel.value?.stats.triangles ?? 0, modelMeshes: currentModel.value?.stats.meshes ?? 0, modelKey: currentModel.value?.key ?? '', worker: { ...workerStats } }), camera: () => { const c = get().controls as unknown as OrbitImpl | null; return { position: get().camera.position.toArray(), target: c?.target.toArray(), autoRotate: c?.autoRotate ?? false, autoRotateSpeed: c?.autoRotateSpeed ?? 0, enabled: c?.enabled ?? false }; },
+      // Pose de un nodo animado del semi y estado de la animación (pruebas de "Ver en acción").
+      node: (name: string) => {
+        const n = currentModel.value?.root.getObjectByName(name);
+        return n ? { position: n.position.toArray(), rotation: [n.rotation.x, n.rotation.y, n.rotation.z], visible: n.visible } : null;
+      },
+      anim: () => ({ ...animState.current, actionSeconds: currentModel.value?.actionSeconds ?? 0 }),
+      // Puntos de interés del semi en reposo (encuadres de las capturas de verificación).
+      anchors: () => ({ ...(currentModel.value?.anchors ?? {}) }),
       // Rectángulo del semi en pantalla (coordenadas normalizadas -1..1, y hacia arriba): para comprobar encuadres.
       screenBox: () => {
         const root = currentModel.value?.root;

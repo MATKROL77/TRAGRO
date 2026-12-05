@@ -33,7 +33,7 @@ export interface BuiltAssembly {
  * Piezas chicas o planas que no aportan sombra visible: no entran en la pasada de
  * sombras (menos draw calls por cuadro).
  */
-const NO_SHADOW: MatKey[] = ['lensRed', 'lensAmber', 'lensWhite', 'lensTurnL', 'lensTurnR', 'reflex', 'plate', 'speed', 'flapPrint', 'glass'];
+const NO_SHADOW: MatKey[] = ['lensRed', 'lensAmber', 'lensWhite', 'lensTurnL', 'lensTurnR', 'lensWarn', 'reflex', 'plate', 'speed', 'flapPrint', 'glass'];
 
 /** Materiales cuya geometría lleva el atributo de proyección del logo/texto. */
 const LIVERY_MATS: MatKey[] = ['bodyPaint', 'lona', 'container'];
@@ -139,6 +139,8 @@ export class Assembly {
   private buckets = new Map<string, Bucket>();
   private extras: { node: string; object: THREE.Object3D }[] = [];
   private current = 'root';
+  /** Material que reemplaza a otro en todo lo que se agregue (chasis galvanizado). */
+  readonly remap: Partial<Record<MatKey, MatKey>> = {};
 
   /** Declara un nodo móvil (grupo) con su pivote en coordenadas del semi. */
   node(name: string, parent = 'root', pivot: [number, number, number] = [0, 0, 0]): this {
@@ -158,6 +160,7 @@ export class Assembly {
   }
 
   add(mat: MatKey, ...geos: (THREE.BufferGeometry | THREE.BufferGeometry[] | null | undefined)[]): this {
+    mat = this.remap[mat] ?? mat;
     const key = `${this.current}|${mat}`;
     let b = this.buckets.get(key);
     if (!b) {

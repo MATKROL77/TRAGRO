@@ -164,8 +164,24 @@ export function buildAccessories(ctx: BuildCtx): void {
       if (len < 1.1) continue;
       const xc = (f.x0 + f.x1) / 2;
       const z = f.side * (zFace - 0.02);
-      for (const y of [0.56, 0.86]) asm.add('aluBrushed', rbox(len, 0.1, 0.028, xc, y, z, 0.008));
       const posts = Math.max(2, Math.round(len / 1.3) + 1);
+      if (sel.protLaterales === 'aluminio') {
+        // Reforzadas de aluminio: dos perfiles extruidos más altos (con nervios y canal para la
+        // cinta reflectiva), tapas plásticas en las puntas y soportes de aluminio fundido.
+        for (const y of [0.52, 0.84]) {
+          asm.add('aluBrushed', rbox(len, 0.15, 0.04, xc, y, z, 0.01));
+          for (const dy of [-0.045, 0.045]) asm.add('aluBrushed', rbox(len - 0.01, 0.012, 0.012, xc, y + dy, z + f.side * 0.024, 0.004));
+          asm.add('blackSteel', box(len - 0.02, 0.03, 0.006, xc, y, z + f.side * 0.021));
+          for (const e of [-1, 1]) asm.add('plastic', rbox(0.03, 0.155, 0.045, xc + e * (len / 2 + 0.012), y, z, 0.012));
+        }
+        for (let i = 0; i < posts; i++) {
+          const x = xc - len / 2 + 0.12 + ((len - 0.24) * i) / (posts - 1);
+          asm.add('aluBrushed', rbox(0.07, frameY - 0.44, 0.05, x, (frameY + 0.44) / 2, z - f.side * 0.04, 0.008));
+          for (const y of [0.52, 0.84]) asm.add('galvanized', cyl(0.012, 0.012, 'z', x, y, z + f.side * 0.024, 6));
+        }
+        continue;
+      }
+      for (const y of [0.56, 0.86]) asm.add('aluBrushed', rbox(len, 0.1, 0.028, xc, y, z, 0.008));
       for (let i = 0; i < posts; i++) {
         const x = xc - len / 2 + 0.12 + ((len - 0.24) * i) / (posts - 1);
         asm.add('chassisPaint', rbox(0.05, frameY - 0.48, 0.04, x, (frameY + 0.48) / 2, z - f.side * 0.035, 0.005));

@@ -346,7 +346,9 @@ export function TrailerObject() {
       const cur = a[k as 'accion'];
       const target = targets[k];
       if (cur === target) continue;
-      const step = fast ? 1 : SPEED[k] * dt * (reduced ? 5 : 1);
+      // "Ver en acción" con plataforma elevadora dura lo que tarda de verdad (≈ 30 s): su propio reloj.
+      const speed = k === 'accion' ? 1 / model.actionSeconds : SPEED[k];
+      const step = fast ? 1 : speed * dt * (reduced ? 5 : 1);
       a[k as 'accion'] = Math.abs(target - cur) <= step ? target : cur + Math.sign(target - cur) * step;
       moving = true;
     }

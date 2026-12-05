@@ -49,6 +49,21 @@
             "en": "The retractable lift stows under the floor and keeps the rear doors.",
             "ru": "Убирающийся гидроборт прячется под пол, задние двери сохраняются."
           }
+        },
+        {
+          "cuando": {
+            "tipo": "plataforma",
+            "plataformaElevadora": [
+              "rebatible",
+              "retractil"
+            ]
+          },
+          "texto": {
+            "es": "En la plataforma, la elevadora ocupa el lugar de la baranda trasera: el resto de las barandas no cambia.",
+            "pt": "Na carga seca, a elevatória ocupa o lugar da lateral traseira: as demais laterais não mudam.",
+            "en": "On the flatbed, the tail lift takes the place of the rear drop side: the other drop sides stay the same.",
+            "ru": "На платформе гидроборт занимает место заднего борта: остальные борта не меняются."
+          }
         }
       ],
       "opciones": [
@@ -397,6 +412,14 @@
       "despuesDe": "camaraRetroceso",
       "paso": "accesorios",
       "tipo": "seleccion",
+      "tipos": [
+        "plataforma",
+        "furgon",
+        "termico",
+        "portacontenedor",
+        "cisterna",
+        "equipo"
+      ],
       "foco": "chasis",
       "name": {
         "es": "Protecciones laterales",
@@ -416,10 +439,10 @@
             "ru": "Стальная (штатная)"
           },
           "desc": {
-            "es": "Perfiles de acero pintados.",
-            "pt": "Perfis de aço pintados.",
-            "en": "Painted steel profiles.",
-            "ru": "Окрашенные стальные профили."
+            "es": "Perfiles de acero galvanizado sobre soportes pintados.",
+            "pt": "Perfis de aço galvanizado sobre suportes pintados.",
+            "en": "Galvanised steel profiles on painted brackets.",
+            "ru": "Оцинкованные стальные профили на окрашенных кронштейнах."
           }
         },
         {

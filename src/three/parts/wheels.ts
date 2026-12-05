@@ -276,8 +276,53 @@ function poseMatrix(p: WheelPose, dy: number): THREE.Matrix4 {
   return _mat.compose(_p, _q, _s);
 }
 
+const tpmsCache = new Map<string, THREE.BufferGeometry>();
+
+/**
+ * Sensores de presión a rosca en las válvulas (control de presión de neumáticos): vástago y
+ * sensor en la llanta exterior; en las duales, además, el de la interior con su extensión, que
+ * asoma por el lado opuesto del disco. Mismo marco que la maza: gira con la rueda.
+ */
+function tpmsGeometry(dual: boolean): THREE.BufferGeometry {
+  const key = dual ? 'dual' : 'single';
+  let g = tpmsCache.get(key);
+  if (g) return g;
+  const mount = dual ? -0.17 : 0.12;
+  const dir = mount < 0 ? 1 : -1;
+  const r = 0.243;
+  const zDisc = mount + dir * 0.1 * smoothstep(0.185, 0.266, r);
+  const parts: THREE.BufferGeometry[] = [];
+  const valve = (a: number, ext: boolean) => {
+    const x = Math.cos(a) * r;
+    const y = Math.sin(a) * r;
+    const stem = new THREE.CylinderGeometry(0.0055, 0.0065, 0.03, 8);
+    stem.rotateX(Math.PI / 2);
+    stem.translate(x, y, zDisc + 0.015);
+    const body = new THREE.CylinderGeometry(0.0165, 0.0175, 0.04, 14);
+    body.rotateX(Math.PI / 2);
+    body.translate(x, y, zDisc + 0.05);
+    const cap = new THREE.CylinderGeometry(0.011, 0.0165, 0.008, 14);
+    cap.rotateX(Math.PI / 2);
+    cap.translate(x, y, zDisc + 0.074);
+    parts.push(stem, body, cap);
+    if (ext) {
+      // Extensión de la válvula de la rueda interior: entra por el agujero del disco.
+      const hose = new THREE.CylinderGeometry(0.0045, 0.0045, 0.16, 6);
+      hose.rotateX(Math.PI / 2);
+      hose.translate(x, y, zDisc - 0.08);
+      parts.push(hose);
+    }
+  };
+  valve(0, false);
+  if (dual) valve(Math.PI, true);
+  g = mergeGeometries(parts.map((p) => p.toNonIndexed()), false)!;
+  parts.forEach((p) => p.dispose());
+  tpmsCache.set(key, g);
+  return g;
+}
+
 /** Crea los InstancedMesh para un conjunto de ruedas del mismo tipo. */
-export function createWheelSet(poses: WheelPose[], dual: boolean, aluminium: boolean, mats: MaterialSet): WheelSet {
+export function createWheelSet(poses: WheelPose[], dual: boolean, aluminium: boolean, mats: MaterialSet, opts: { tpms?: boolean } = {}): WheelSet {
   const geo = wheelGeometry(dual);
   const outer = poses.filter((p) => !p.inner && !p.euler);
   const tire = new THREE.InstancedMesh(geo.tire, dual ? mats.tireDual : mats.tireSingle, poses.length);
@@ -287,6 +332,13 @@ export function createWheelSet(poses: WheelPose[], dual: boolean, aluminium: boo
   hub.count = outer.length;
   nuts.count = outer.length;
   const objects = [tire, rim, hub, nuts];
+  // Sensores en las válvulas (solo ruedas que apoyan: el auxilio no lleva).
+  const tpms = opts.tpms ? new THREE.InstancedMesh(tpmsGeometry(dual), mats.plastic, Math.max(1, outer.length)) : null;
+  if (tpms) {
+    tpms.count = outer.length;
+    tpms.name = 'wheels:tpms';
+    objects.push(tpms);
+  }
   for (const o of objects) {
     o.castShadow = true;
     o.receiveShadow = true;
@@ -325,6 +377,7 @@ export function createWheelSet(poses: WheelPose[], dual: boolean, aluminium: boo
       const m = poseMatrix(rolled(p), lift.get(p.axle) ?? 0);
       hub.setMatrixAt(i, m);
       nuts.setMatrixAt(i, m);
+      tpms?.setMatrixAt(i, m);
     });
     grounded.forEach((p, i) => {
       // Eje levantado: la rueda no toca el piso y su sombra de contacto desaparece.

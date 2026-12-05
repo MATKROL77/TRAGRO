@@ -60,31 +60,7 @@ export function buildTermico(ctx: BuildCtx): void {
   }
 
   // --- Equipo de frío frontal (genérico, sin marca) ----------------------------------------------
-  const own = sel.equipoFrio !== 'sinMotor';
-  const ud = tm.unitDepth;
-  const uh = own ? 1.75 : 1.3;
-  const uw = own ? 2.05 : 1.8;
-  const uy = top - 0.12 - uh / 2;
-  const ux = x1 + ud / 2;
-  asm.add('whitePlastic', rbox(ud, uh, uw, ux, uy, 0, 0.06));
-  // Rejillas del condensador y ventiladores.
-  asm.add('plastic', rbox(0.02, uh * 0.42, uw * 0.8, x1 + ud + 0.004, uy + uh * 0.2, 0, 0.01));
-  for (const dz of own ? [-0.42, 0.42] : [0]) {
-    asm.add('plastic', cyl(0.27, 0.02, 'x', x1 + ud + 0.012, uy + uh * 0.2, dz, 28));
-    asm.add('blackSteel', cyl(0.05, 0.03, 'x', x1 + ud + 0.02, uy + uh * 0.2, dz, 12));
-    for (let k = 0; k < 5; k++) asm.add('blackSteel', box(0.006, 0.5, 0.012).rotateX((k * Math.PI) / 5).translate(x1 + ud + 0.022, uy + uh * 0.2, dz));
-  }
-  asm.add('plastic', rbox(0.02, uh * 0.25, uw * 0.6, x1 + ud + 0.004, uy - uh * 0.28, 0, 0.01));
-  if (own) {
-    // Panel de control, tanque de gasoil del equipo y escape.
-    asm.add('blackSteel', rbox(0.03, 0.18, 0.28, x1 + ud + 0.006, uy - uh * 0.05, uw / 2 - 0.3, 0.01));
-    const tx = L.landingX - 0.75;
-    asm.add('aluBrushed', rbox(0.7, 0.42, 0.5, tx, L.deckY - 0.4, -(hw - 0.3), 0.06));
-    asm.add('blackSteel', cyl(0.06, 0.05, 'y', tx + 0.2, L.deckY - 0.17, -(hw - 0.3), 14));
-    ctx.slots.push({ side: -1, x0: tx - 0.4, x1: tx + 0.4 });
-    asm.add('blackSteel', pipe([[x1 + ud * 0.5, uy - uh / 2, uw / 2 - 0.15], [x1 + ud * 0.5, uy - uh / 2 - 0.12, uw / 2 - 0.05]], 0.025, 8));
-  }
-  ctx.anchors.equipoFrio = [x1 + ud, uy + uh * 0.2, 0.5];
+  buildReeferUnit(ctx, { x1, top, own: sel.equipoFrio !== 'sinMotor', ud: tm.unitDepth, tankX: L.landingX - 0.75 });
 
   // --- Marco trasero, puertas y bisagras -----------------------------------------------------------
   for (const s of [1, -1]) asm.add('galvanized', rbox(0.1, top - fy + 0.04, 0.1, x0 + 0.05, (fy + top) / 2, s * (hw - 0.05), 0.012));
@@ -162,4 +138,38 @@ export function buildTermico(ctx: BuildCtx): void {
   ctx.anchors.interior = [0, fy + H * 0.5, 0];
   ctx.livery = { side: [0, fy + H / 2 + 0.02, Math.min(L.L - 2.2, 9.5), H - 0.6], front: null };
   ctx.marking = { y: fy - 0.09, z: hw, x0: x0 + 0.1, x1: x1 - 0.1 };
+}
+
+/**
+ * Equipo de frío frontal genérico (sin marca): carcasa, rejillas del condensador con ventiladores y,
+ * con motor propio, panel de control, tanque de gasoil bajo el chasis y escape. También lo usa el
+ * furgón con caja isotérmica.
+ */
+export function buildReeferUnit(ctx: BuildCtx, o: { x1: number; top: number; own: boolean; ud: number; tankX: number }): void {
+  const { asm, L } = ctx;
+  const { x1, top, own, ud } = o;
+  const hw = L.W / 2;
+  const uh = own ? 1.75 : 1.3;
+  const uw = own ? 2.05 : 1.8;
+  const uy = top - 0.12 - uh / 2;
+  const ux = x1 + ud / 2;
+  asm.add('whitePlastic', rbox(ud, uh, uw, ux, uy, 0, 0.06));
+  // Rejillas del condensador y ventiladores.
+  asm.add('plastic', rbox(0.02, uh * 0.42, uw * 0.8, x1 + ud + 0.004, uy + uh * 0.2, 0, 0.01));
+  for (const dz of own ? [-0.42, 0.42] : [0]) {
+    asm.add('plastic', cyl(0.27, 0.02, 'x', x1 + ud + 0.012, uy + uh * 0.2, dz, 28));
+    asm.add('blackSteel', cyl(0.05, 0.03, 'x', x1 + ud + 0.02, uy + uh * 0.2, dz, 12));
+    for (let k = 0; k < 5; k++) asm.add('blackSteel', box(0.006, 0.5, 0.012).rotateX((k * Math.PI) / 5).translate(x1 + ud + 0.022, uy + uh * 0.2, dz));
+  }
+  asm.add('plastic', rbox(0.02, uh * 0.25, uw * 0.6, x1 + ud + 0.004, uy - uh * 0.28, 0, 0.01));
+  if (own) {
+    // Panel de control, tanque de gasoil del equipo y escape.
+    asm.add('blackSteel', rbox(0.03, 0.18, 0.28, x1 + ud + 0.006, uy - uh * 0.05, uw / 2 - 0.3, 0.01));
+    const tx = o.tankX;
+    asm.add('aluBrushed', rbox(0.7, 0.42, 0.5, tx, L.deckY - 0.4, -(hw - 0.3), 0.06));
+    asm.add('blackSteel', cyl(0.06, 0.05, 'y', tx + 0.2, L.deckY - 0.17, -(hw - 0.3), 14));
+    ctx.slots.push({ side: -1, x0: tx - 0.4, x1: tx + 0.4 });
+    asm.add('blackSteel', pipe([[x1 + ud * 0.5, uy - uh / 2, uw / 2 - 0.15], [x1 + ud * 0.5, uy - uh / 2 - 0.12, uw / 2 - 0.05]], 0.025, 8));
+  }
+  ctx.anchors.equipoFrio = [x1 + ud, uy + uh * 0.2, 0.5];
 }

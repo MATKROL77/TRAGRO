@@ -186,6 +186,13 @@ export function poseFor(id: string, model: TrailerModel, f: Framing): Pose {
       const bmax = new THREE.Vector3(L.rearX + 7, L.totalHeight, L.W / 2 + 1.4);
       return fitBox(new THREE.Vector3(-1, 0.2, 0.55), bmin, bmax, new THREE.Vector3(L.rearX + 1.5, L.totalHeight * 0.48, 0));
     }
+    case 'accion-elevadora': {
+      // 3/4 desde atrás y del lado de la botonera: la plataforma, el piso y la carga que baja.
+      const reach = 3.4;
+      const bmin = new THREE.Vector3(L.rearX - reach - 1.2, 0, -L.W / 2 - 0.3);
+      const bmax = new THREE.Vector3(L.rearX + 2.2, L.floorY + Math.min(L.H, 2.4), L.W / 2 + 0.5);
+      return fitBox(new THREE.Vector3(-0.8, 0.26, 0.62), bmin, bmax, new THREE.Vector3(L.rearX - 1.4, L.floorY * 0.62, 0));
+    }
     case 'accion-sider': {
       // De costado, apenas desde atrás: la lona se recoge y los parantes se corren.
       const bmin = new THREE.Vector3(L.rearX - 0.2, 0, -L.W / 2);

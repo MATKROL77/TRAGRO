@@ -67,7 +67,10 @@ export type MatKey =
   | 'hazardPanel'
   | 'hazardDiamond'
   // Sombra de contacto bajo cada rueda (todas las escenas).
-  | 'contactBlob';
+  | 'contactBlob'
+  // Equipamiento: luces intermitentes de la plataforma elevadora y piel del operario de demostración.
+  | 'lensWarn'
+  | 'skin';
 
 export type MaterialSet = Record<MatKey, THREE.Material>;
 
@@ -339,6 +342,8 @@ export function createMaterials(): MaterialLibrary {
     lensWhite: lens('#e9eef2', '#ffffff'),
     lensTurnL: lens('#c46a05', '#ff8a00'),
     lensTurnR: lens('#c46a05', '#ff8a00'),
+    lensWarn: lens('#c46a05', '#ff9a10'),
+    skin: std({ color: '#b98262', roughness: 0.62, metalness: 0 }),
     redPaint: phys({ color: '#b8171b', roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2 }),
     yellowPaint: std({ color: '#e6a400', roughness: 0.5, metalness: 0 }),
     whitePlastic: std({ color: '#e8e8e3', roughness: 0.55, metalness: 0 }),

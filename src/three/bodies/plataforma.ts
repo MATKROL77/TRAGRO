@@ -78,18 +78,11 @@ export function buildPlataforma(ctx: BuildCtx): void {
     }
   }
 
-  // Baranda trasera.
-  asm.node('barRear', 'sprung', [x0 + 0.02, fy + 0.004, 0]);
-  asm.into('barRear');
-  const rw = L.W - 0.19;
-  asm.add('bodyPaint', box(0.004, H - 0.09, rw - 0.03, x0 + 0.032, fy + H / 2, 0));
-  asm.add('bodyPaint', rbox(0.042, 0.06, rw, x0 + 0.026, fy + 0.036, 0, 0.008), rbox(0.046, 0.07, rw, x0 + 0.026, fy + H - 0.036, 0, 0.01));
-  for (let r = 1; r <= 2; r++) asm.add('bodyPaint', rbox(0.024, 0.075, rw - 0.06, x0 + 0.018, fy + 0.06 + ((H - 0.13) * r) / 3, 0, 0.01));
-  for (const dz of [-rw / 2 + 0.024, rw / 2 - 0.024]) asm.add('bodyPaint', rbox(0.042, H - 0.02, 0.036, x0 + 0.026, fy + H / 2 + 0.005, dz, 0.008));
-  for (const dz of [-0.8, 0, 0.8]) asm.add('galvanized', cyl(0.015, 0.11, 'z', x0 + 0.004, fy + 0.006, dz, 8));
-  for (const dz of [-rw / 2 + 0.07, rw / 2 - 0.07]) asm.add('galvanized', rbox(0.02, 0.05, 0.1, x0 - 0.004, fy + H - 0.1, dz, 0.005));
+  // Baranda trasera (con plataforma elevadora, la plataforma ocupa su lugar).
+  const lift = sel.plataformaElevadora === 'rebatible' || sel.plataformaElevadora === 'retractil';
+  if (!lift) buildRearRail(ctx);
   // Orden de rebatido: lado derecho de atrás hacia adelante, trasera y lado izquierdo.
-  const order = [...panels.filter((p) => p.s === 1), { name: 'barRear', kind: 'rear' as const, s: 0 }, ...panels.filter((p) => p.s === -1)];
+  const order = [...panels.filter((p) => p.s === 1), ...(lift ? [] : [{ name: 'barRear', kind: 'rear' as const, s: 0 }]), ...panels.filter((p) => p.s === -1)];
 
   ctx.anchors.caja = [0, fy + H / 2, hw];
   ctx.livery = { side: [0, fy + H / 2, Math.min(L.L - 1.6, 9), H - 0.14], front: [0, fy + hF * 0.5, 1.7, hF - 0.5] };
@@ -106,4 +99,20 @@ export function buildPlataforma(ctx: BuildCtx): void {
       else node.rotation.x = p.s * t * FOLD;
     });
   });
+}
+
+function buildRearRail(ctx: BuildCtx): void {
+  const { asm, L } = ctx;
+  const fy = L.floorY;
+  const H = L.H;
+  const x0 = L.rearX;
+  asm.node('barRear', 'sprung', [x0 + 0.02, fy + 0.004, 0]);
+  asm.into('barRear');
+  const rw = L.W - 0.19;
+  asm.add('bodyPaint', box(0.004, H - 0.09, rw - 0.03, x0 + 0.032, fy + H / 2, 0));
+  asm.add('bodyPaint', rbox(0.042, 0.06, rw, x0 + 0.026, fy + 0.036, 0, 0.008), rbox(0.046, 0.07, rw, x0 + 0.026, fy + H - 0.036, 0, 0.01));
+  for (let r = 1; r <= 2; r++) asm.add('bodyPaint', rbox(0.024, 0.075, rw - 0.06, x0 + 0.018, fy + 0.06 + ((H - 0.13) * r) / 3, 0, 0.01));
+  for (const dz of [-rw / 2 + 0.024, rw / 2 - 0.024]) asm.add('bodyPaint', rbox(0.042, H - 0.02, 0.036, x0 + 0.026, fy + H / 2 + 0.005, dz, 0.008));
+  for (const dz of [-0.8, 0, 0.8]) asm.add('galvanized', cyl(0.015, 0.11, 'z', x0 + 0.004, fy + 0.006, dz, 8));
+  for (const dz of [-rw / 2 + 0.07, rw / 2 - 0.07]) asm.add('galvanized', rbox(0.02, 0.05, 0.1, x0 - 0.004, fy + H - 0.1, dz, 0.005));
 }

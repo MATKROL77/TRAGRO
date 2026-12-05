@@ -24,6 +24,8 @@ import type { MaterialSet } from './materials';
 import { buildAccessories } from './parts/accessories';
 import { buildLandingGear, buildPerimeterFrame, buildRearEnd, buildSideMarking, buildTwinRailChassis } from './parts/chassis';
 import { BELLOWS_HEIGHT, LIFT_HEIGHT, buildRunningGear } from './parts/running';
+import { buildCommonEquipment } from './parts/equipamiento';
+import { buildLiftGate, type LiftAction } from './parts/elevadora';
 import { createWheelSet, type WheelPose } from './parts/wheels';
 
 export interface TrailerModel {
@@ -44,6 +46,8 @@ export interface TrailerModel {
   /** Detalle de las ruedas según la distancia de la cámara. */
   setWheelDetail: (d: 'high' | 'low') => void;
   setBody: (pitch: number, roll: number, heave: number) => void;
+  /** Duración de "Ver en acción" (s): 3,3 s salvo equipamiento con secuencia propia (plataforma elevadora). */
+  actionSeconds: number;
   /** Mallas fusionadas (para que el worker extraiga sus buffers). */
   buckets: Map<string, THREE.Mesh>;
   dispose: () => void;
@@ -57,7 +61,22 @@ export function geometryKey(cfg: Config): string {
   const keys = ['largo', 'alto', 'ejes', 'suspension', 'ruedas', 'ejeElevable', 'bocas', 'accionamientoLona', 'porton', 'cobertor', 'piso', 'modulosBaranda', 'amarre', 'variante', 'parantes', 'tablillas', 'techo', 'tensado', 'pisoFurgon', 'puertas', 'cajon', 'portaauxilio', 'tanqueAgua', 'matafuego', 'pasarela', 'lucesLed', 'faldones'];
   // Los tipos nuevos suman sus propias claves (los originales conservan exactamente la suya).
   const extra = NEW_KEYS[cfg.tipo];
-  return cfg.tipo + '|' + keys.map((k) => s[k] ?? '').join('|') + (extra ? '|' + extra.map((k) => s[k] ?? '').join('|') : '') + (geoMode.lowDetail ? '|b' : '|a');
+  return cfg.tipo + '|' + keys.map((k) => s[k] ?? '').join('|') + (extra ? '|' + extra.map((k) => s[k] ?? '').join('|') : '') + equipKey(cfg) + (geoMode.lowDetail ? '|b' : '|a');
+}
+
+/** Equipamiento que cambia la geometría: solo entra en la clave si no está en su valor de serie (las claves de siempre no cambian). */
+const EQUIP_GEO_KEYS = ['plataformaElevadora', 'capElevadora', 'mandoElevadora', 'bascula', 'presionNeumaticos', 'patas', 'chasisGalvanizado', 'gps', 'camaraRetroceso', 'protLaterales', 'rampas', 'twistlocks', 'guinche', 'kitAmarre', 'puertaLateral', 'isotermica', 'kitAmarreSider', 'portapallets', 'sinfin', 'portonNeumatico'];
+const EQUIP_DEFAULTS = new Set<unknown>([undefined, 'sin', false, 0, '1500', 'botonera', 'estandar', 'acero']);
+function equipKey(cfg: Config): string {
+  const parts = EQUIP_GEO_KEYS.filter((k) => !EQUIP_DEFAULTS.has(cfg.sel[k])).map((k) => `${k}=${String(cfg.sel[k])}`);
+  return parts.length ? '|' + parts.join(',') : '';
+}
+
+/** Plataforma elevadora elegida (solo furgón, sider y plataforma con barandas). */
+export function liftKind(cfg: Config): 'rebatible' | 'retractil' | null {
+  if (cfg.tipo !== 'furgon' && cfg.tipo !== 'plataforma') return null;
+  const v = cfg.sel.plataformaElevadora;
+  return v === 'rebatible' || v === 'retractil' ? v : null;
 }
 
 const NEW_KEYS: Partial<Record<Config['tipo'], string[]>> = {
@@ -97,6 +116,8 @@ export function buildTrailer(cfg: Config, mats: MaterialSet, buffers?: ModelBuff
 function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
   const L = computeLayout(cfg);
   const asm = new Assembly();
+  // Chasis galvanizado en caliente: todo lo que iba con la pintura del chasis pasa a zinc.
+  if (cfg.sel.chasisGalvanizado === true) asm.remap.chassisPaint = 'galvanized';
   asm.node('sprung', 'root', [0, 0, 0]);
 
   const chassis = L.tipo === 'tolva' ? buildPerimeterFrame(asm, L) : buildTwinRailChassis(asm, L, { throughBeams: L.tipo === 'plataforma' || L.tipo === 'furgon' || L.tipo === 'termico' || L.tipo === 'equipo' });
@@ -120,7 +141,7 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
   };
 
   const gear = buildRunningGear(asm, L, chassis.frameBottomY, { flapPrint: cfg.sel.faldones === true });
-  buildLandingGear(asm, L, chassis, chassis.frameBottomY);
+  buildLandingGear(asm, L, chassis, chassis.frameBottomY, cfg.sel.patas === 'dosVelocidades');
 
   if (L.tipo === 'tolva') buildTolva(ctx);
   else if (L.tipo === 'batea') buildBatea(ctx);
@@ -130,15 +151,21 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
   else if (L.tipo === 'portacontenedor') buildPortacontenedor(ctx);
   else if (L.tipo === 'equipo') buildEquipo(ctx);
   else buildFurgon(ctx);
+  // Hasta acá, lo que abre la propia caja; con plataforma elevadora eso ocupa solo el primer tramo de "Ver en acción".
+  const nBody = ctx.updaters.length;
+  const lift = liftKind(cfg);
+  const action: LiftAction | null = lift ? buildLiftGate(ctx, lift) : null;
 
   const extraLights = cfg.sel.lucesLed === true;
   const beamH = L.tipo === 'tolva' ? 0.3 : 0.2;
+  const beamY = L.deckY - beamH / 2 - (L.tipo === 'tolva' ? 0 : 0.01);
   buildRearEnd(asm, L, {
-    beamY: L.deckY - beamH / 2 - (L.tipo === 'tolva' ? 0 : 0.01),
+    beamY,
     beamH,
     frameBottomY: L.tipo === 'tolva' ? L.deckY - 0.3 : L.deckY - 0.24,
     // En los tipos sin caja trasera las luces de trabajo van sobre el travesaño de cola.
     workLights: extraLights ? (L.tipo === 'cisterna' || L.tipo === 'portacontenedor' || L.tipo === 'equipo' ? L.deckY + 0.1 : L.bodyTopY - 0.12) : null,
+    lift: lift !== null,
   });
   if (cfg.sel.faldones === true) {
     // Impresión sobre los barreros traseros.
@@ -151,15 +178,18 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
     }
   }
   buildSideMarking(asm, ctx.marking.x0, ctx.marking.x1, ctx.marking.y, ctx.marking.z, { extraLights, node: ctx.marking.node });
+  // Antes que los accesorios: el indicador de la báscula reserva su lugar en el lateral.
+  buildCommonEquipment(ctx, { beamY, beamH, lift: lift !== null });
   buildAccessories(ctx);
 
   // Ruedas (instanciadas) + auxilios.
   const poses: WheelPose[] = [...gear.wheelPoses];
   for (const sp of ctx.spares) poses.push({ x: sp.x, y: sp.y, z: sp.z, side: 1, axle: -1, euler: sp.euler });
-  const wheels = createWheelSet(poses, L.dual, L.aluminium, mats);
+  const wheels = createWheelSet(poses, L.dual, L.aluminium, mats, { tpms: cfg.sel.presionNeumaticos === true });
   for (const o of wheels.objects) asm.attach(o, 'root');
 
   ctx.anchors.pernoRey = [L.kingpinX, L.kingpinY - 0.05, 0];
+  ctx.anchors.patas = [L.landingX, 0.85, chassis.legZ + 0.12];
   ctx.anchors.suspension = [L.axles[Math.min(1, L.axles.length - 1)].x - 0.1, L.wheelR + 0.18, L.railZ + 0.25];
   ctx.anchors.ruedas = [L.axles[0].x, L.wheelR, L.W / 2];
   ctx.anchors.ejes = [(L.axles[0].x + L.axles[L.axles.length - 1].x) / 2, L.wheelR, L.W / 2];
@@ -174,6 +204,7 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
   const liftIndex = L.axles.findIndex((a) => a.lifted);
 
   const body = { pitch: 0, roll: 0, heave: 0 };
+  const bodyAnim: AnimState = { accion: 0, lona: 0, susp: 0, elevado: 0, patas: 0, time: 0, dt: 0 };
   let suspY = 0;
   const applyBody = () => {
     nodes.sprung.position.y = suspY + body.heave;
@@ -192,7 +223,16 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
       const b = nodes[`bellows${i}`];
       if (b) b.scale.y = Math.max(0.35, (BELLOWS_HEIGHT + s - lift) / BELLOWS_HEIGHT);
     });
-    for (const u of ctx.updaters) u(a, nodes);
+    if (action) {
+      bodyAnim.accion = action.bodyEnd > 0 ? Math.min(1, a.accion / action.bodyEnd) : 0;
+      bodyAnim.lona = a.lona;
+      bodyAnim.susp = a.susp;
+      bodyAnim.elevado = a.elevado;
+      bodyAnim.patas = a.patas;
+      bodyAnim.time = a.time;
+      bodyAnim.dt = a.dt;
+    }
+    ctx.updaters.forEach((u, i) => u(action && i < nBody ? bodyAnim : a, nodes));
   };
 
   return {
@@ -212,6 +252,7 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
       body.heave = heave;
       applyBody();
     },
+    actionSeconds: action ? action.seconds : 1 / 0.3,
     layout: L,
     anchors: ctx.anchors,
     livery: ctx.livery,

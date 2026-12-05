@@ -149,7 +149,9 @@ export function ProgressiveRefine({ enabled, settings, isBusy, focus, idleMs = 8
     if (s.stop || moved || isBusy() || refineState.suspended) {
       const why = s.stop ? 'interacción o cambio' : moved ? 'cámara' : refineState.suspended ? 'captura' : 'ocupado';
       s.stop = false;
-      if (s.refining || moved) stop(why);
+      // También si ya había convergido: la escena cambió (una animación con la cámara quieta) y el
+      // promedio guardado quedó viejo; seguir mostrándolo congelaba la imagen.
+      if (s.refining || s.done || moved) stop(why);
       return;
     }
     if (!s.refining) return;

@@ -25,6 +25,22 @@ function variants(): [string, Config][] {
   out.push(['portacontenedor 2 × 20', applyChange(defaultConfig('portacontenedor'), 'configContenedor', '2x20').config]);
   out.push(['hormigonera', applyChange(defaultConfig('equipo'), 'equipoTipo', 'hormigonera').config]);
   out.push(['plataforma de equipos', applyChange(applyChange(defaultConfig('equipo'), 'equipoTipo', 'modular').config, 'modTanque', true).config]);
+  // Plataforma elevadora trasera (rebatible y retráctil) en los tres cuerpos que la llevan.
+  for (const [n, base] of [['furgón', defaultConfig('furgon')], ['sider', sider], ['plataforma', defaultConfig('plataforma')]] as const) {
+    for (const k of ['rebatible', 'retractil']) out.push([`${n} con elevadora ${k}`, applyChange(base, 'plataformaElevadora', k).config]);
+  }
+  // Equipamiento común (báscula, presión, GPS, cámara, patas, chasis galvanizado, defensas de aluminio).
+  const comun: [string, string | boolean][] = [['bascula', true], ['presionNeumaticos', true], ['gps', true], ['camaraRetroceso', true], ['patas', 'dosVelocidades'], ['chasisGalvanizado', true], ['protLaterales', 'aluminio']];
+  for (const tipo of ['tolva', 'batea', 'plataforma', 'furgon', 'cisterna', 'termico', 'portacontenedor', 'equipo'] as const) {
+    let c = defaultConfig(tipo);
+    for (const [k, v] of comun) c = applyChange(c, k, v).config;
+    out.push([`${tipo} con equipamiento común`, c]);
+  }
+  // Equipamiento por tipo.
+  const con = (base: Config, ch: [string, string | boolean][]) => ch.reduce((c, [k, v]) => applyChange(c, k, v).config, base);
+  out.push(['furgón con puerta lateral', con(defaultConfig('furgon'), [['puertaLateral', true]])]);
+  out.push(['furgón isotérmico con puerta lateral y portapallets', con(defaultConfig('furgon'), [['isotermica', true], ['puertaLateral', true], ['portapallets', true]])]);
+  out.push(['sider con kit de amarre y portapallets', con(sider, [['kitAmarreSider', true], ['portapallets', true]])]);
   return out;
 }
 

@@ -165,7 +165,7 @@ function buildAirTanks(asm: Assembly, L: Layout, y: number, lengthwise = false):
 }
 
 /** Patas de apoyo telescópicas con zapata, eje de mando y manivela. */
-export function buildLandingGear(asm: Assembly, L: Layout, info: ChassisInfo, bracePointY: number): void {
+export function buildLandingGear(asm: Assembly, L: Layout, info: ChassisInfo, bracePointY: number, twoSpeed = false): void {
   const x = L.landingX;
   const zl = info.legZ;
   const topY = info.legTopY;
@@ -174,7 +174,13 @@ export function buildLandingGear(asm: Assembly, L: Layout, info: ChassisInfo, br
   for (const s of [1, -1]) {
     const z = s * zl;
     asm.into('sprung');
-    asm.add('chassisPaint', rbox(0.118, topY - outerBottom, 0.118, x, (topY + outerBottom) / 2, z, 0.008));
+    if (twoSpeed) {
+      // Reforzadas: tubo exterior más grueso, placa de montaje doble y cartelas.
+      asm.add('chassisPaint', rbox(0.14, topY - outerBottom, 0.14, x, (topY + outerBottom) / 2, z, 0.01));
+      asm.add('chassisPaint', rbox(0.024, 0.46, 0.3, x - 0.082, topY - 0.25, z, 0.005));
+      for (const dz of [-0.075, 0.075]) asm.add('chassisPaint', extrudeSide([[x - 0.07, topY - 0.02], [x + 0.07, topY - 0.02], [x + 0.07, topY - 0.2]], 0.012, z + dz));
+      for (const dy of [0.08, 0.2, 0.32]) for (const dz of [-0.09, 0.09]) asm.add('blackSteel', cyl(0.013, 0.012, 'x', x - 0.098, topY - dy, z + dz, 6));
+    } else asm.add('chassisPaint', rbox(0.118, topY - outerBottom, 0.118, x, (topY + outerBottom) / 2, z, 0.008));
     asm.add('chassisPaint', rbox(0.02, 0.34, 0.26, x - 0.07, topY - 0.19, z, 0.004));
     // Arriostres: longitudinal al chasis y cruz entre patas.
     asm.add('chassisPaint', bar({ x: x - 0.04, y: outerBottom + 0.08, z }, { x: x - 0.85, y: bracePointY + 0.03, z: z - s * 0.02 }, 0.012, 0.06));
@@ -190,9 +196,23 @@ export function buildLandingGear(asm: Assembly, L: Layout, info: ChassisInfo, br
   // Caja reductora y manivela del lado derecho.
   const gz = zl + 0.1;
   const gy = outerBottom + 0.36;
-  asm.add('blackSteel', rbox(0.15, 0.2, 0.09, x + 0.02, gy, gz - 0.02, 0.008));
-  asm.add('galvanized', pipe([[x + 0.02, gy, gz], [x + 0.02, gy, gz + 0.13], [x + 0.02, gy - 0.24, gz + 0.13], [x + 0.02, gy - 0.24, gz + 0.26]], 0.012, 8));
-  asm.add('rubber', cyl(0.019, 0.12, 'z', x + 0.02, gy - 0.24, gz + 0.215, 10));
+  if (twoSpeed) {
+    // Caja de dos velocidades (más grande, con la palanca de cambio: eje que se empuja o tira)
+    // y manivela larga con mango giratorio.
+    asm.add('blackSteel', rbox(0.2, 0.26, 0.13, x + 0.02, gy, gz, 0.012));
+    asm.add('blackSteel', cyl(0.06, 0.03, 'z', x + 0.02, gy + 0.05, gz + 0.075, 18));
+    for (const [dx, dy] of [[-0.08, 0.11], [0.08, 0.11], [-0.08, -0.11], [0.08, -0.11]]) asm.add('galvanized', cyl(0.01, 0.012, 'z', x + 0.02 + dx, gy + dy, gz + 0.068, 6));
+    asm.add('galvanized', cyl(0.014, 0.1, 'z', x + 0.02, gy + 0.05, gz + 0.13, 10));
+    asm.add('redPaint', cyl(0.026, 0.035, 'z', x + 0.02, gy + 0.05, gz + 0.19, 12));
+    asm.add('galvanized', pipe([[x + 0.02, gy - 0.05, gz + 0.06], [x + 0.02, gy - 0.05, gz + 0.16], [x + 0.02, gy - 0.36, gz + 0.16], [x + 0.02, gy - 0.36, gz + 0.3]], 0.014, 8));
+    asm.add('rubber', cyl(0.022, 0.13, 'z', x + 0.02, gy - 0.36, gz + 0.245, 12));
+    // Soporte de la manivela (gancho al larguero).
+    asm.add('galvanized', pipe([[x + 0.02, gy - 0.36, gz + 0.3], [x + 0.02, gy - 0.3, gz + 0.32], [x + 0.02, gy - 0.22, gz + 0.3]], 0.006, 6));
+  } else {
+    asm.add('blackSteel', rbox(0.15, 0.2, 0.09, x + 0.02, gy, gz - 0.02, 0.008));
+    asm.add('galvanized', pipe([[x + 0.02, gy, gz], [x + 0.02, gy, gz + 0.13], [x + 0.02, gy - 0.24, gz + 0.13], [x + 0.02, gy - 0.24, gz + 0.26]], 0.012, 8));
+    asm.add('rubber', cyl(0.019, 0.12, 'z', x + 0.02, gy - 0.24, gz + 0.215, 10));
+  }
 }
 
 export interface RearOptions {
@@ -202,6 +222,8 @@ export interface RearOptions {
   /** Fijación de los soportes del paragolpes. */
   frameBottomY: number;
   workLights?: number | null;
+  /** Con plataforma elevadora: luces en dos grupos a los costados (los brazos pasan por el medio), patente y cartel debajo, y sin paragolpes (lo trae la plataforma). */
+  lift?: boolean;
 }
 
 /** Cola: travesaño de luces LED, patente, cartel de velocidad y paragolpes. */
@@ -209,7 +231,10 @@ export function buildRearEnd(asm: Assembly, L: Layout, o: RearOptions): void {
   asm.into('sprung');
   const x = L.rearX;
   const w = L.W - 0.06;
-  asm.add('chassisPaint', rbox(0.1, o.beamH, w, x + 0.045, o.beamY, 0, 0.01));
+  if (o.lift) {
+    const wc = L.W / 2 - 0.03 - 0.6;
+    for (const s of [1, -1]) asm.add('chassisPaint', rbox(0.1, o.beamH, wc, x + 0.045, o.beamY, s * (0.6 + wc / 2), 0.01));
+  } else asm.add('chassisPaint', rbox(0.1, o.beamH, w, x + 0.045, o.beamY, 0, 0.01));
 
   for (const s of [1, -1]) {
     const zc = s * (L.W / 2 - 0.36);
@@ -229,13 +254,20 @@ export function buildRearEnd(asm: Assembly, L: Layout, o: RearOptions): void {
     asm.add('lensRed', rbox(0.06, 0.03, 0.012, x + 0.09, o.beamY, s * (L.W / 2 + 0.004), 0.004));
   }
 
-  // Patente con luz y cartel de velocidad máxima.
-  asm.add('plate', box(0.004, 0.13, 0.4, x - 0.008, o.beamY, 0));
-  asm.add('blackSteel', rbox(0.012, 0.15, 0.43, x - 0.002, o.beamY, 0, 0.004), rbox(0.03, 0.02, 0.2, x - 0.02, o.beamY + 0.085, 0, 0.004));
-  const sign = new THREE.PlaneGeometry(0.21, 0.21);
+  // Patente con luz y cartel de velocidad máxima (con plataforma elevadora, colgados de los grupos de luces).
+  const plateY = o.lift ? o.beamY - o.beamH / 2 - 0.1 : o.beamY;
+  const plateZ = o.lift ? -0.93 : 0;
+  if (o.lift) asm.add('blackSteel', rbox(0.02, 0.1, 0.05, x + 0.01, plateY + 0.08, plateZ, 0.004), rbox(0.02, 0.12, 0.05, x + 0.01, plateY + 0.06, 0.93, 0.004));
+  asm.add('plate', box(0.004, 0.13, 0.4, x - 0.008, plateY, plateZ));
+  asm.add('blackSteel', rbox(0.012, 0.15, 0.43, x - 0.002, plateY, plateZ, 0.004), rbox(0.03, 0.02, 0.2, x - 0.02, plateY + 0.085, plateZ, 0.004));
+  const sign = geoMode.stub ? stubGeometry() : new THREE.PlaneGeometry(0.21, 0.21);
   sign.rotateY(-Math.PI / 2);
-  sign.translate(x - 0.011, o.beamY, 0.38);
+  sign.translate(x - 0.011, o.lift ? plateY - 0.03 : o.beamY, o.lift ? 0.93 : 0.38);
   asm.add('speed', sign);
+  if (o.lift) {
+    if (o.workLights !== undefined && o.workLights !== null) workLights(asm, L, o.workLights);
+    return;
+  }
 
   // Paragolpes antiempotramiento con cinta reflectiva.
   const by = 0.5;
@@ -249,12 +281,15 @@ export function buildRearEnd(asm: Assembly, L: Layout, o: RearOptions): void {
     asm.add('plastic', rbox(0.014, 0.1, 0.1, bx, by, s * (L.W / 2 - 0.115), 0.004));
   }
 
-  if (o.workLights !== undefined && o.workLights !== null) {
-    for (const s of [1, -1]) {
-      const z = s * (L.W / 2 - 0.2);
-      asm.add('blackSteel', rbox(0.06, 0.09, 0.13, x - 0.02, o.workLights, z, 0.01));
-      asm.add('lensWhite', rbox(0.012, 0.07, 0.11, x - 0.052, o.workLights, z, 0.004));
-    }
+  if (o.workLights !== undefined && o.workLights !== null) workLights(asm, L, o.workLights);
+}
+
+function workLights(asm: Assembly, L: Layout, y: number): void {
+  const x = L.rearX;
+  for (const s of [1, -1]) {
+    const z = s * (L.W / 2 - 0.2);
+    asm.add('blackSteel', rbox(0.06, 0.09, 0.13, x - 0.02, y, z, 0.01));
+    asm.add('lensWhite', rbox(0.012, 0.07, 0.11, x - 0.052, y, z, 0.004));
   }
 }
 
