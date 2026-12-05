@@ -193,6 +193,19 @@ export function poseFor(id: string, model: TrailerModel, f: Framing): Pose {
       const bmax = new THREE.Vector3(L.rearX + 2.2, L.floorY + Math.min(L.H, 2.4), L.W / 2 + 0.5);
       return fitBox(new THREE.Vector3(-0.8, 0.26, 0.62), bmin, bmax, new THREE.Vector3(L.rearX - 1.4, L.floorY * 0.62, 0));
     }
+    case 'accion-rampas': {
+      // 3/4 desde atrás: las rampas que bajan y la máquina que se acerca y sube.
+      const bmin = new THREE.Vector3(L.rearX - 6.8, 0, -L.W / 2 - 0.4);
+      const bmax = new THREE.Vector3(L.rearX + 3.2, L.floorY + 2.5, L.W / 2 + 0.4);
+      return fitBox(new THREE.Vector3(-0.7, 0.3, 0.75), bmin, bmax, new THREE.Vector3(L.rearX - 1.6, L.floorY * 0.8, 0));
+    }
+    case 'accion-sinfin': {
+      // Desde adelante y del lado derecho: el brazo que gira y el grano que cae en el carro.
+      const a = anchor('sinfin', [L.frontX, 2, L.W / 2]);
+      const bmin = new THREE.Vector3(a.x - 3.2, 0, -L.W / 2);
+      const bmax = new THREE.Vector3(a.x + 0.4, L.totalHeight + 0.5, a.z + 5.8);
+      return fitBox(new THREE.Vector3(1, 0.4, 0.55), bmin, bmax, new THREE.Vector3(a.x - 1.4, L.totalHeight * 0.45, a.z + 2.4));
+    }
     case 'accion-sider': {
       // De costado, apenas desde atrás: la lona se recoge y los parantes se corren.
       const bmin = new THREE.Vector3(L.rearX - 0.2, 0, -L.W / 2);

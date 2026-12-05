@@ -226,7 +226,8 @@ export function buildTolva(ctx: BuildCtx): void {
   });
 
   // --- Escalera frontal y pasarela ---------------------------------------------------
-  const lz = hw - 0.42;
+  // Con sinfín el elevador ocupa la esquina derecha: la escalera pasa al lado izquierdo.
+  const lz = sel.sinfin === true ? -(hw - 0.42) : hw - 0.42;
   const lx = x1 + 0.075;
   const ly0 = railY - 0.25;
   const ly1 = yT + 0.1;
