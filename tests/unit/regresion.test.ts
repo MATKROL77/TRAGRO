@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as THREE from 'three';
-import { groupsForType, optionsFor } from '@/core/catalog';
+import { EQUIP_GROUP_IDS, groupsForType, optionsFor } from '@/core/catalog';
 import { priceBreakdown } from '@/core/pricing';
 import { applyChange, defaultConfig } from '@/core/rules';
 import { computeSpecs } from '@/core/specs';
@@ -55,8 +55,10 @@ function snapshot(): Record<string, unknown> {
   for (const [name, cfg] of variants()) {
     const p = priceBreakdown(cfg);
     const s = computeSpecs(cfg);
+    // El equipamiento agregado (equipamiento.json) suma claves propias en su valor de serie: no cuentan.
+    const sel = Object.fromEntries(Object.entries(cfg.sel).filter(([k]) => !EQUIP_GROUP_IDS.includes(k)));
     out[name] = {
-      sel: cfg.sel,
+      sel,
       precio: Math.round(p.totalUsd * 100) / 100,
       lineas: p.lines.map((l) => [l.key, Math.round(l.usd * 100) / 100, l.label.es]),
       specs: JSON.parse(JSON.stringify(s)),

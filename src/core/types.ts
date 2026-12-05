@@ -46,6 +46,10 @@ export interface GroupDef {
   /** Unidad de un `rango`: m (por defecto), L, t o m3. */
   unidad?: string;
   visibleSi?: Cond[];
+  /** Línea explicativa bajo el grupo cuando se cumple la condición (equipamiento.json). */
+  notas?: { cuando: Cond; texto: Tx }[];
+  /** Interruptor de vista (no se cotiza) para mostrar u ocultar una carga de demostración. */
+  demo?: Tx;
 }
 
 export interface TypeDef {

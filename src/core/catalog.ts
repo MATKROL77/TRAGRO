@@ -8,6 +8,7 @@ import rulesJson from '@/config/rules.json';
 import legalJson from '@/config/legal.json';
 import brandJson from '@/config/brand.json';
 import coloresJson from '@/config/colores.json';
+import equipamientoJson from '@/config/equipamiento.json';
 import type {
   Cond,
   GroupDef,
@@ -29,7 +30,38 @@ export const TYPE_IDS: TypeId[] = ['tolva', 'batea', 'plataforma', 'furgon', 'ci
 
 export const steps = catalogJson.pasos as StepDef[];
 export const types = catalogJson.tipos as unknown as TypeDef[];
-export const groups = catalogJson.grupos as unknown as GroupDef[];
+
+/**
+ * Equipamiento agregado (src/config/equipamiento.json): grupos, precios y reglas en un solo archivo.
+ * Cada grupo se ubica después del que indica `despuesDe` (orden del panel); `ocultar` agrega
+ * condiciones de visibilidad a grupos existentes (las puertas con la plataforma rebatible).
+ */
+interface EquipFile {
+  elevadora: { espesorRebatibleM: number; anchoM: number; fondoM: number; velocidadBajadaMs: number };
+  grupos: (GroupDef & { despuesDe?: string })[];
+  precios: PricingFile['opciones'];
+  reglas: { requiere: RequireRule[]; noDisponible: UnavailableRule[] };
+  ocultar: { grupo: string; visibleSi: Cond[] }[];
+}
+export const equipamiento = equipamientoJson as unknown as EquipFile;
+
+function mergeGroups(base: GroupDef[], extra: EquipFile): GroupDef[] {
+  const out = base.map((g) => ({ ...g }));
+  for (const { despuesDe, ...g } of extra.grupos) {
+    const i = despuesDe ? out.findIndex((x) => x.id === despuesDe) : -1;
+    if (i >= 0) out.splice(i + 1, 0, g);
+    else out.push(g);
+  }
+  for (const o of extra.ocultar) {
+    const g = out.find((x) => x.id === o.grupo);
+    if (g) g.visibleSi = [...(g.visibleSi ?? []), ...o.visibleSi];
+  }
+  return out;
+}
+
+export const groups = mergeGroups(catalogJson.grupos as unknown as GroupDef[], equipamiento);
+/** Grupos agregados por equipamiento.json (sus ids). */
+export const EQUIP_GROUP_IDS = equipamiento.grupos.map((g) => g.id);
 export const hotspotDefs = catalogJson.hotspots as unknown as HotspotDef[];
 export const ralColors = coloresJson.colores as RalColor[];
 
@@ -42,14 +74,19 @@ export interface PricingFile {
   /** Rangos con precio propio (además de largo y alto): (valor − ref) × usdPorUnidad. */
   rangos?: Record<string, { ref: number; usdPorUnidad: number }>;
 }
-export const pricing = pricingJson as unknown as PricingFile;
+export const pricing = { ...(pricingJson as unknown as PricingFile), opciones: { ...(pricingJson as unknown as PricingFile).opciones, ...equipamiento.precios } } as PricingFile;
 
 export interface RulesFile {
   dimensiones: Record<TypeId, { largo: RangeDef; alto: RangeDef } & Record<string, RangeDef>>;
   requiere: RequireRule[];
   noDisponible: UnavailableRule[];
 }
-export const rules = rulesJson as unknown as RulesFile;
+const rulesBase = rulesJson as unknown as RulesFile;
+export const rules: RulesFile = {
+  ...rulesBase,
+  requiere: [...rulesBase.requiere, ...equipamiento.reglas.requiere],
+  noDisponible: [...rulesBase.noDisponible, ...equipamiento.reglas.noDisponible],
+};
 
 export interface LegalFile {
   _aviso: string;

@@ -66,9 +66,14 @@ export function checkTitleKey(c: LegalCheck): string {
 }
 
 /** Texto de un aviso técnico (panel insuficiente, módulos superpuestos…). */
-export function avisoText(a: TechAviso, lang: Lang): string {
+export function avisoText(a: TechAviso, lang: Lang, u?: UnitFmt): string {
   const t = (key: string, params?: Record<string, string | number>) => translate(lang, key, params);
   const p: Record<string, string | number> = { ...a.params };
+  // Medidas en metros (plataforma elevadora rebatible): en el formato y las unidades elegidas.
+  for (const k of ['totalM', 'limiteM', 'excesoM']) {
+    const v = a.params[k];
+    if (typeof v === 'number') p[k.slice(0, -1)] = u ? u.len(v) : `${formatNumber(lang, v, 2)} m`;
+  }
   if (a.params.temperatura !== undefined) p.temperatura = pick(groupDef('temperatura')?.opciones?.find((o) => o.id === a.params.temperatura)?.name, lang);
   if (a.params.a) p.a = t(`modulo.${a.params.a}`);
   if (a.params.b) p.b = t(`modulo.${a.params.b}`).toLowerCase();
@@ -79,6 +84,12 @@ export function avisoText(a: TechAviso, lang: Lang): string {
 export function extraRow(e: SpecExtra, u: UnitFmt, lang: Lang): TechRow {
   const [key, n] = e.key.split('.');
   const label = translate(lang, `tec.extra.${key}`, n ? { n } : undefined);
+  if (e.unit === 'txt') {
+    // Equipamiento agregado: fila de texto con sus números en el formato del idioma.
+    const p: Record<string, string | number> = { nombre: pick(e.tx, lang).toLowerCase() };
+    for (const [k, v] of Object.entries(e.params ?? {})) p[k] = typeof v === 'number' ? (k === 'menos' ? u.vol(v) : u.num(v)) : v;
+    return { key: `extra.${e.key}`, label, value: translate(lang, `tec.extra.${key}.valor`, p) };
+  }
   const value = e.unit === 'L' ? u.lit(e.value) : e.unit === 'm3' ? u.vol(e.value) : e.unit === 't' ? u.ton(e.value) : e.unit === 'm' ? u.len(e.value) : e.unit === 'mm' ? `${u.num(e.value)} mm` : u.num(e.value);
   return { key: `extra.${e.key}`, label, value };
 }
@@ -141,7 +152,12 @@ export function techRows(config: Config, lang: Lang, specs: Specs = computeSpecs
     { key: 'cargaUtil', label: t('tec.cargaUtil'), value: u.kg(specs.cargaUtilKg) },
     { key: 'plazo', label: t('tec.plazo'), value: t('comun.dias', { n: specs.plazoDias }) },
   );
-  for (const e of specs.extra ?? []) out.push(extraRow(e, u, lang));
+  for (const e of specs.extra ?? []) {
+    const r = extraRow(e, u, lang);
+    // La báscula de a bordo va al lado de la carga útil.
+    if (e.key === 'bascula') out.splice(out.findIndex((x) => x.key === 'cargaUtil') + 1, 0, r);
+    else out.push(r);
+  }
   return out;
 }
 

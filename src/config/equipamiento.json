@@ -1,0 +1,1084 @@
+{
+  "_nota": "Plataforma elevadora trasera y equipamiento opcional agregado en diciembre de 2026. Un solo archivo: grupos del panel (textos en es, pt, en y ru), peso (kg, en cada opción), precio (USD sin IVA, en 'precios'), fuente de cada valor (en 'fuentes') y reglas de compatibilidad. PRECIOS Y PESOS ORIENTATIVOS DE MERCADO: VERIFICAR CON EL FABRICANTE antes de publicar. Se cargan en src/core/catalog.ts junto con catalog.json, pricing.json y rules.json.",
+  "elevadora": {
+    "_nota": "Medidas de la plataforma elevadora para el 3D y la ficha.",
+    "espesorRebatibleM": 0.09,
+    "anchoM": 2.45,
+    "fondoM": 2.0,
+    "velocidadBajadaMs": 0.15,
+    "_fuente": "Plataforma de aluminio de 45 a 85 mm de espesor (perfil Bär RAP45-85, lbw-shop.de; planchas BAplan2 de 45 mm, transportengineer.org.uk) más el bastidor: ~90 mm plegada. Verificar con el fabricante."
+  },
+  "grupos": [
+    {
+      "id": "plataformaElevadora",
+      "despuesDe": "puertas",
+      "paso": "especificos",
+      "tipo": "seleccion",
+      "tipos": [
+        "furgon",
+        "plataforma"
+      ],
+      "foco": "trasera",
+      "name": {
+        "es": "Plataforma elevadora trasera",
+        "pt": "Plataforma elevatória traseira",
+        "en": "Rear tail lift",
+        "ru": "Задний гидроборт"
+      },
+      "notas": [
+        {
+          "cuando": {
+            "tipo": "furgon",
+            "plataformaElevadora": "rebatible"
+          },
+          "texto": {
+            "es": "La rebatible vertical cierra la parte trasera: reemplaza a las puertas traseras, por eso no se muestra el grupo Puertas.",
+            "pt": "A rebatível vertical fecha a traseira: substitui as portas traseiras, por isso o grupo Portas não aparece.",
+            "en": "The fold-up lift closes the rear: it replaces the rear doors, so the Doors group is hidden.",
+            "ru": "Откидной гидроборт закрывает задний проём и заменяет задние двери, поэтому группа «Двери» скрыта."
+          }
+        },
+        {
+          "cuando": {
+            "tipo": "furgon",
+            "plataformaElevadora": "retractil"
+          },
+          "texto": {
+            "es": "La retráctil se guarda debajo del piso y convive con las puertas traseras.",
+            "pt": "A retrátil fica guardada sob o piso e convive com as portas traseiras.",
+            "en": "The retractable lift stows under the floor and keeps the rear doors.",
+            "ru": "Убирающийся гидроборт прячется под пол, задние двери сохраняются."
+          }
+        }
+      ],
+      "opciones": [
+        {
+          "id": "sin",
+          "estandar": true,
+          "pesoKg": 0,
+          "name": {
+            "es": "Sin plataforma elevadora",
+            "pt": "Sem plataforma elevatória",
+            "en": "No tail lift",
+            "ru": "Без гидроборта"
+          },
+          "desc": {
+            "es": "Carga y descarga con autoelevador o en muelle.",
+            "pt": "Carga e descarga com empilhadeira ou em doca.",
+            "en": "Loading with a forklift or at a dock.",
+            "ru": "Погрузка вилочным погрузчиком или с рампы."
+          }
+        },
+        {
+          "id": "rebatible",
+          "pesoKg": 430,
+          "plazoDias": 12,
+          "name": {
+            "es": "Rebatible vertical",
+            "pt": "Rebatível vertical",
+            "en": "Fold-up (vertical)",
+            "ru": "Откидной вертикальный"
+          },
+          "desc": {
+            "es": "Se pliega contra la parte trasera y hace de cierre. Suma su espesor al largo.",
+            "pt": "Dobra-se contra a traseira e faz o fechamento. Soma sua espessura ao comprimento.",
+            "en": "Folds up against the rear and closes it. Adds its thickness to the length.",
+            "ru": "Складывается к задней части и служит закрытием. Добавляет свою толщину к длине."
+          }
+        },
+        {
+          "id": "retractil",
+          "pesoKg": 610,
+          "plazoDias": 15,
+          "name": {
+            "es": "Retráctil bajo chasis",
+            "pt": "Retrátil sob o chassi",
+            "en": "Retractable under the chassis",
+            "ru": "Убирающийся под раму"
+          },
+          "desc": {
+            "es": "Se guarda debajo del piso; convive con las puertas traseras.",
+            "pt": "Fica guardada sob o piso; convive com as portas traseiras.",
+            "en": "Stows under the floor; works with the rear doors.",
+            "ru": "Убирается под пол; работает вместе с задними дверями."
+          }
+        }
+      ]
+    },
+    {
+      "id": "capElevadora",
+      "despuesDe": "plataformaElevadora",
+      "paso": "especificos",
+      "tipo": "seleccion",
+      "tipos": [
+        "furgon",
+        "plataforma"
+      ],
+      "foco": "trasera",
+      "visibleSi": [
+        {
+          "plataformaElevadora": [
+            "rebatible",
+            "retractil"
+          ]
+        }
+      ],
+      "name": {
+        "es": "Capacidad de la plataforma elevadora",
+        "pt": "Capacidade da plataforma elevatória",
+        "en": "Tail lift capacity",
+        "ru": "Грузоподъёмность гидроборта"
+      },
+      "opciones": [
+        {
+          "id": "1500",
+          "estandar": true,
+          "pesoKg": 0,
+          "name": {
+            "es": "1.500 kg",
+            "pt": "1.500 kg",
+            "en": "1,500 kg",
+            "ru": "1 500 кг"
+          },
+          "desc": {
+            "es": "Pallets, tambores y máquinas livianas.",
+            "pt": "Paletes, tambores e máquinas leves.",
+            "en": "Pallets, drums and light machines.",
+            "ru": "Паллеты, бочки и лёгкие машины."
+          }
+        },
+        {
+          "id": "2000",
+          "pesoKg": 120,
+          "name": {
+            "es": "2.000 kg",
+            "pt": "2.000 kg",
+            "en": "2,000 kg",
+            "ru": "2 000 кг"
+          },
+          "desc": {
+            "es": "Brazos y cilindros reforzados.",
+            "pt": "Braços e cilindros reforçados.",
+            "en": "Reinforced arms and cylinders.",
+            "ru": "Усиленные рычаги и цилиндры."
+          }
+        },
+        {
+          "id": "2500",
+          "pesoKg": 190,
+          "name": {
+            "es": "2.500 kg",
+            "pt": "2.500 kg",
+            "en": "2,500 kg",
+            "ru": "2 500 кг"
+          },
+          "desc": {
+            "es": "Para carga pesada: plataforma y mecanismo más robustos.",
+            "pt": "Para carga pesada: plataforma e mecanismo mais robustos.",
+            "en": "Heavy duty: sturdier platform and mechanism.",
+            "ru": "Для тяжёлых грузов: более прочная платформа и механизм."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mandoElevadora",
+      "despuesDe": "capElevadora",
+      "paso": "especificos",
+      "tipo": "seleccion",
+      "tipos": [
+        "furgon",
+        "plataforma"
+      ],
+      "foco": "trasera",
+      "visibleSi": [
+        {
+          "plataformaElevadora": [
+            "rebatible",
+            "retractil"
+          ]
+        }
+      ],
+      "name": {
+        "es": "Accionamiento de la plataforma",
+        "pt": "Acionamento da plataforma",
+        "en": "Tail lift control",
+        "ru": "Управление гидробортом"
+      },
+      "opciones": [
+        {
+          "id": "botonera",
+          "estandar": true,
+          "pesoKg": 0,
+          "name": {
+            "es": "Botonera trasera",
+            "pt": "Botoeira traseira",
+            "en": "Rear control box",
+            "ru": "Задний пульт"
+          },
+          "desc": {
+            "es": "Con cable espiralado, al costado de la plataforma.",
+            "pt": "Com cabo espiral, ao lado da plataforma.",
+            "en": "With a coiled cable, next to the platform.",
+            "ru": "Со спиральным кабелем, сбоку от платформы."
+          }
+        },
+        {
+          "id": "remoto",
+          "pesoKg": 1,
+          "name": {
+            "es": "Control remoto inalámbrico",
+            "pt": "Controle remoto sem fio",
+            "en": "Wireless remote control",
+            "ru": "Беспроводной пульт"
+          },
+          "desc": {
+            "es": "Además de la botonera: se maneja desde cualquier lado.",
+            "pt": "Além da botoeira: opera de qualquer lado.",
+            "en": "On top of the control box: operate from anywhere.",
+            "ru": "В дополнение к пульту: управление с любой стороны."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bascula",
+      "despuesDe": "ejeElevable",
+      "paso": "rodado",
+      "tipo": "interruptor",
+      "foco": "ejes",
+      "pesoKg": 4,
+      "plazoDias": 4,
+      "name": {
+        "es": "Báscula de a bordo",
+        "pt": "Balança embarcada",
+        "en": "On-board weighing",
+        "ru": "Бортовые весы"
+      },
+      "desc": {
+        "es": "Indicador de peso con sensores en los fuelles de la suspensión neumática.",
+        "pt": "Indicador de peso com sensores nas bolsas da suspensão pneumática.",
+        "en": "Weight indicator with sensors on the air suspension bags.",
+        "ru": "Индикатор веса с датчиками в пневмоподушках подвески."
+      }
+    },
+    {
+      "id": "presionNeumaticos",
+      "despuesDe": "bascula",
+      "paso": "rodado",
+      "tipo": "interruptor",
+      "foco": "ruedas",
+      "pesoKg": 2,
+      "name": {
+        "es": "Control de presión de neumáticos",
+        "pt": "Monitoramento de pressão dos pneus",
+        "en": "Tyre pressure monitoring",
+        "ru": "Контроль давления в шинах"
+      },
+      "desc": {
+        "es": "Un sensor en cada válvula y un indicador a la vista del chofer.",
+        "pt": "Um sensor em cada válvula e um indicador à vista do motorista.",
+        "en": "A sensor on every valve and an indicator the driver can see.",
+        "ru": "Датчик на каждом вентиле и индикатор, видимый водителю."
+      }
+    },
+    {
+      "id": "patas",
+      "despuesDe": "presionNeumaticos",
+      "paso": "rodado",
+      "tipo": "seleccion",
+      "foco": "chasis",
+      "name": {
+        "es": "Patas de apoyo",
+        "pt": "Pés de apoio",
+        "en": "Landing legs",
+        "ru": "Опорные стойки"
+      },
+      "opciones": [
+        {
+          "id": "estandar",
+          "estandar": true,
+          "pesoKg": 0,
+          "name": {
+            "es": "Estándar",
+            "pt": "Padrão",
+            "en": "Standard",
+            "ru": "Стандартные"
+          },
+          "desc": {
+            "es": "Las de serie, con manivela.",
+            "pt": "As de série, com manivela.",
+            "en": "The standard ones, with a crank.",
+            "ru": "Штатные, с рукояткой."
+          }
+        },
+        {
+          "id": "dosVelocidades",
+          "pesoKg": 12,
+          "plazoDias": 3,
+          "name": {
+            "es": "Reforzadas de dos velocidades",
+            "pt": "Reforçadas de duas velocidades",
+            "en": "Reinforced, two-speed",
+            "ru": "Усиленные, двухскоростные"
+          },
+          "desc": {
+            "es": "Caja de dos velocidades: baja rápido sin carga y despacio con carga.",
+            "pt": "Caixa de duas velocidades: desce rápido sem carga e devagar com carga.",
+            "en": "Two-speed gearbox: fast when unloaded, slow under load.",
+            "ru": "Двухскоростной редуктор: быстро без нагрузки и медленно под нагрузкой."
+          }
+        }
+      ]
+    },
+    {
+      "id": "chasisGalvanizado",
+      "despuesDe": "patas",
+      "paso": "rodado",
+      "tipo": "interruptor",
+      "foco": "chasis",
+      "pesoKg": 180,
+      "plazoDias": 10,
+      "name": {
+        "es": "Chasis galvanizado en caliente",
+        "pt": "Chassi galvanizado a quente",
+        "en": "Hot-dip galvanized chassis",
+        "ru": "Горячеоцинкованная рама"
+      },
+      "desc": {
+        "es": "Inmersión en zinc en lugar de pintura: no se oxida en caminos salinos ni con fertilizante.",
+        "pt": "Imersão em zinco no lugar da pintura: não enferruja com sal nem com fertilizante.",
+        "en": "Zinc dip instead of paint: no rust from road salt or fertiliser.",
+        "ru": "Цинкование вместо покраски: не ржавеет от соли и удобрений."
+      }
+    },
+    {
+      "id": "gps",
+      "despuesDe": "lucesLed",
+      "paso": "accesorios",
+      "tipo": "interruptor",
+      "foco": "chasis",
+      "pesoKg": 1,
+      "name": {
+        "es": "GPS con telemetría",
+        "pt": "GPS com telemetria",
+        "en": "GPS with telematics",
+        "ru": "GPS с телеметрией"
+      },
+      "desc": {
+        "es": "Caja en el chasis con antena: ubicación, recorrido y aperturas.",
+        "pt": "Caixa no chassi com antena: localização, trajeto e aberturas.",
+        "en": "Box on the chassis with antenna: location, route and openings.",
+        "ru": "Блок на раме с антенной: местоположение, маршрут и открытия."
+      }
+    },
+    {
+      "id": "camaraRetroceso",
+      "despuesDe": "gps",
+      "paso": "accesorios",
+      "tipo": "interruptor",
+      "foco": "trasera",
+      "pesoKg": 6,
+      "name": {
+        "es": "Cámara de retroceso con sensores",
+        "pt": "Câmera de ré com sensores",
+        "en": "Reversing camera with sensors",
+        "ru": "Камера заднего вида с датчиками"
+      },
+      "desc": {
+        "es": "Cámara en el travesaño trasero y sensores de distancia.",
+        "pt": "Câmera na travessa traseira e sensores de distância.",
+        "en": "Camera on the rear crossmember and distance sensors.",
+        "ru": "Камера на задней поперечине и датчики расстояния."
+      }
+    },
+    {
+      "id": "protLaterales",
+      "despuesDe": "camaraRetroceso",
+      "paso": "accesorios",
+      "tipo": "seleccion",
+      "foco": "chasis",
+      "name": {
+        "es": "Protecciones laterales",
+        "pt": "Proteções laterais",
+        "en": "Side underrun guards",
+        "ru": "Боковая защита"
+      },
+      "opciones": [
+        {
+          "id": "acero",
+          "estandar": true,
+          "pesoKg": 0,
+          "name": {
+            "es": "De acero (de serie)",
+            "pt": "De aço (de série)",
+            "en": "Steel (standard)",
+            "ru": "Стальная (штатная)"
+          },
+          "desc": {
+            "es": "Perfiles de acero pintados.",
+            "pt": "Perfis de aço pintados.",
+            "en": "Painted steel profiles.",
+            "ru": "Окрашенные стальные профили."
+          }
+        },
+        {
+          "id": "aluminio",
+          "pesoKg": -45,
+          "plazoDias": 3,
+          "name": {
+            "es": "Reforzadas de aluminio",
+            "pt": "Reforçadas de alumínio",
+            "en": "Reinforced aluminium",
+            "ru": "Усиленная алюминиевая"
+          },
+          "desc": {
+            "es": "Perfiles extruidos más altos y livianos: no se oxidan.",
+            "pt": "Perfis extrudados mais altos e leves: não enferrujam.",
+            "en": "Taller, lighter extruded profiles that don't rust.",
+            "ru": "Более высокие и лёгкие профили, не ржавеют."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rampas",
+      "despuesDe": "amarre",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "plataforma"
+      ],
+      "foco": "trasera",
+      "pesoKg": 180,
+      "plazoDias": 8,
+      "name": {
+        "es": "Rampas traseras para máquinas",
+        "pt": "Rampas traseiras para máquinas",
+        "en": "Rear machine ramps",
+        "ru": "Задние трапы для техники"
+      },
+      "desc": {
+        "es": "Dos rampas rebatibles para subir máquinas compactas.",
+        "pt": "Duas rampas rebatíveis para subir máquinas compactas.",
+        "en": "Two fold-down ramps to drive compact machines on.",
+        "ru": "Два откидных трапа для заезда компактной техники."
+      }
+    },
+    {
+      "id": "twistlocks",
+      "despuesDe": "rampas",
+      "paso": "especificos",
+      "tipo": "seleccion",
+      "tipos": [
+        "plataforma"
+      ],
+      "foco": "lateral",
+      "demo": {
+        "es": "Mostrar contenedor de demostración",
+        "pt": "Mostrar contêiner de demonstração",
+        "en": "Show demo container",
+        "ru": "Показать демонстрационный контейнер"
+      },
+      "name": {
+        "es": "Twistlocks para contenedor",
+        "pt": "Twistlocks para contêiner",
+        "en": "Container twistlocks",
+        "ru": "Твистлоки для контейнера"
+      },
+      "opciones": [
+        {
+          "id": "sin",
+          "estandar": true,
+          "pesoKg": 0,
+          "name": {
+            "es": "Sin twistlocks",
+            "pt": "Sem twistlocks",
+            "en": "No twistlocks",
+            "ru": "Без твистлоков"
+          }
+        },
+        {
+          "id": "20",
+          "pesoKg": 40,
+          "plazoDias": 4,
+          "name": {
+            "es": "Para 20'",
+            "pt": "Para 20'",
+            "en": "For 20'",
+            "ru": "Для 20'"
+          },
+          "desc": {
+            "es": "4 esquineros embutidos en el piso.",
+            "pt": "4 cantoneiras embutidas no piso.",
+            "en": "4 corner locks recessed in the floor.",
+            "ru": "4 угловых замка, утопленных в пол."
+          }
+        },
+        {
+          "id": "40",
+          "pesoKg": 40,
+          "plazoDias": 4,
+          "name": {
+            "es": "Para 40'",
+            "pt": "Para 40'",
+            "en": "For 40'",
+            "ru": "Для 40'"
+          },
+          "desc": {
+            "es": "4 esquineros embutidos en el piso.",
+            "pt": "4 cantoneiras embutidas no piso.",
+            "en": "4 corner locks recessed in the floor.",
+            "ru": "4 угловых замка, утопленных в пол."
+          }
+        },
+        {
+          "id": "2040",
+          "pesoKg": 80,
+          "plazoDias": 5,
+          "name": {
+            "es": "Para 20' y 40'",
+            "pt": "Para 20' e 40'",
+            "en": "For 20' and 40'",
+            "ru": "Для 20' и 40'"
+          },
+          "desc": {
+            "es": "8 esquineros: un 40' o un 20'.",
+            "pt": "8 cantoneiras: um 40' ou um 20'.",
+            "en": "8 corner locks: one 40' or one 20'.",
+            "ru": "8 замков: один 40' или один 20'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "guinche",
+      "despuesDe": "twistlocks",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "plataforma"
+      ],
+      "foco": "frente",
+      "pesoKg": 120,
+      "plazoDias": 6,
+      "name": {
+        "es": "Guinche frontal",
+        "pt": "Guincho frontal",
+        "en": "Front winch",
+        "ru": "Передняя лебёдка"
+      },
+      "desc": {
+        "es": "Malacate de 8 t en el frente con su cable, para subir máquinas o cargas.",
+        "pt": "Guincho de 8 t na frente com seu cabo, para subir máquinas ou cargas.",
+        "en": "8 t winch at the front with its cable, to pull machines or loads on.",
+        "ru": "Лебёдка 8 т спереди с тросом для затаскивания техники и грузов."
+      }
+    },
+    {
+      "id": "kitAmarre",
+      "despuesDe": "guinche",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "plataforma"
+      ],
+      "foco": "lateral",
+      "pesoKg": 20,
+      "name": {
+        "es": "Kit de amarre",
+        "pt": "Kit de amarração",
+        "en": "Lashing kit",
+        "ru": "Комплект крепления"
+      },
+      "desc": {
+        "es": "10 cintas con trinquete de 5 t y cantoneras para los cantos de la carga.",
+        "pt": "10 cintas com catraca de 5 t e cantoneiras para as quinas da carga.",
+        "en": "10 ratchet straps rated 5 t and corner protectors for the load edges.",
+        "ru": "10 стяжных ремней 5 т и уголки для краёв груза."
+      }
+    },
+    {
+      "id": "puertaLateral",
+      "despuesDe": "mandoElevadora",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "furgon"
+      ],
+      "foco": "lateral",
+      "pesoKg": 90,
+      "plazoDias": 6,
+      "name": {
+        "es": "Puerta lateral",
+        "pt": "Porta lateral",
+        "en": "Side door",
+        "ru": "Боковая дверь"
+      },
+      "desc": {
+        "es": "Una hoja en el lateral derecho para cargar sin abrir atrás.",
+        "pt": "Uma folha na lateral direita para carregar sem abrir atrás.",
+        "en": "One leaf on the right side to load without opening the rear.",
+        "ru": "Одна створка справа, чтобы грузить, не открывая задние двери."
+      }
+    },
+    {
+      "id": "isotermica",
+      "despuesDe": "puertaLateral",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "furgon"
+      ],
+      "foco": "frente",
+      "pesoKg": 2070,
+      "plazoDias": 20,
+      "name": {
+        "es": "Caja isotérmica con equipo de frío",
+        "pt": "Caixa isotérmica com equipamento de frio",
+        "en": "Insulated box with reefer unit",
+        "ru": "Изотермический кузов с холодильной установкой"
+      },
+      "desc": {
+        "es": "Paneles de 100 mm, equipo de frío en el frente y cortinas de PVC en la puerta trasera.",
+        "pt": "Painéis de 100 mm, equipamento de frio na frente e cortinas de PVC na porta traseira.",
+        "en": "100 mm panels, front reefer unit and PVC strip curtains at the rear door.",
+        "ru": "Панели 100 мм, холодильная установка спереди и ПВХ-завеса на задней двери."
+      }
+    },
+    {
+      "id": "kitAmarreSider",
+      "despuesDe": "isotermica",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "furgon"
+      ],
+      "foco": "lateral",
+      "pesoKg": 65,
+      "name": {
+        "es": "Kit de amarre",
+        "pt": "Kit de amarração",
+        "en": "Lashing kit",
+        "ru": "Комплект крепления"
+      },
+      "desc": {
+        "es": "Rieles de amarre en el piso y cintas con trinquete.",
+        "pt": "Trilhos de amarração no piso e cintas com catraca.",
+        "en": "Floor lashing rails and ratchet straps.",
+        "ru": "Такелажные рельсы в полу и стяжные ремни."
+      }
+    },
+    {
+      "id": "portapallets",
+      "despuesDe": "protLaterales",
+      "paso": "accesorios",
+      "tipo": "interruptor",
+      "tipos": [
+        "furgon"
+      ],
+      "foco": "chasis",
+      "pesoKg": 260,
+      "name": {
+        "es": "Portapallets",
+        "pt": "Porta-paletes",
+        "en": "Pallet box",
+        "ru": "Ящик для поддонов"
+      },
+      "desc": {
+        "es": "Cajón bajo el chasis para llevar pallets vacíos.",
+        "pt": "Caixa sob o chassi para levar paletes vazios.",
+        "en": "Box under the chassis to carry empty pallets.",
+        "ru": "Ящик под рамой для пустых поддонов."
+      }
+    },
+    {
+      "id": "sinfin",
+      "despuesDe": "accionamientoLona",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "tolva"
+      ],
+      "foco": "lateral",
+      "pesoKg": 800,
+      "plazoDias": 15,
+      "name": {
+        "es": "Descarga lateral con sinfín",
+        "pt": "Descarga lateral com rosca sem-fim",
+        "en": "Side unloading auger",
+        "ru": "Боковая выгрузка шнеком"
+      },
+      "desc": {
+        "es": "Tubo plegable al costado: descarga a un acoplado o a la rejilla sin moverse.",
+        "pt": "Tubo dobrável na lateral: descarrega num reboque ou na moega sem se mover.",
+        "en": "Folding tube on the side: unloads into a grain cart or the pit without moving.",
+        "ru": "Складная труба сбоку: выгрузка в прицеп или приёмную яму без перестановки."
+      }
+    },
+    {
+      "id": "portonNeumatico",
+      "despuesDe": "porton",
+      "paso": "especificos",
+      "tipo": "interruptor",
+      "tipos": [
+        "batea"
+      ],
+      "foco": "trasera",
+      "pesoKg": 22,
+      "plazoDias": 5,
+      "name": {
+        "es": "Apertura del portón desde la cabina",
+        "pt": "Abertura da tampa pela cabine",
+        "en": "Tailgate opening from the cab",
+        "ru": "Открытие борта из кабины"
+      },
+      "desc": {
+        "es": "Cilindros neumáticos en el portón: al volcar se abre solo.",
+        "pt": "Cilindros pneumáticos na tampa: ao bascular abre sozinha.",
+        "en": "Air cylinders on the tailgate: it opens by itself when tipping.",
+        "ru": "Пневмоцилиндры на борту: при опрокидывании открывается сам."
+      }
+    }
+  ],
+  "precios": {
+    "plataformaElevadora": {
+      "sin": 0,
+      "rebatible": 7500,
+      "retractil": 9500
+    },
+    "capElevadora": {
+      "1500": 0,
+      "2000": 1250,
+      "2500": 2500
+    },
+    "mandoElevadora": {
+      "botonera": 0,
+      "remoto": 900
+    },
+    "bascula": 900,
+    "presionNeumaticos": 1000,
+    "patas": {
+      "estandar": 0,
+      "dosVelocidades": 350
+    },
+    "chasisGalvanizado": 3800,
+    "gps": 300,
+    "camaraRetroceso": 1200,
+    "protLaterales": {
+      "acero": 0,
+      "aluminio": 650
+    },
+    "rampas": 3300,
+    "twistlocks": {
+      "sin": 0,
+      "20": 1100,
+      "40": 1100,
+      "2040": 2100
+    },
+    "guinche": 4500,
+    "kitAmarre": 450,
+    "puertaLateral": 2800,
+    "isotermica": 46400,
+    "kitAmarreSider": 2300,
+    "portapallets": 1900,
+    "sinfin": 12000,
+    "portonNeumatico": 1150
+  },
+  "fuentes": {
+    "_nota": "Precio en USD sin IVA, colocado; peso instalado. 'estimado': sin lista pública, calculado a partir de los valores de referencia citados (1 EUR ≈ 1,16 USD, 1 GBP ≈ 1,33 USD; importación y colocación suman 20-40 %). Verificar con el fabricante.",
+    "plataformaElevadora": {
+      "fuente": "Pesos: Hiab DEL S1500G (360 kg); Palfinger MBB C 2000 L / C 2500 L (565-690 kg); Dhollandia DH-SO (520 kg); Palfinger MBB R 1500 SK / R 2000 LM / R 2500 L (640-795 kg). Precio: Tommy Gate TKT 7.098-9.352 USD de lista (iteparts.com); las retráctiles cuestan 20-30 % más.",
+      "url": "https://www.palfinger.com/gb/en/our-products/material-and-cargo-handling-solutions/tail-lifts",
+      "mercado": "UE/EE. UU. 2026",
+      "estimado": true,
+      "nota": "Verificar con el fabricante."
+    },
+    "capElevadora": {
+      "fuente": "Diferencias de precio y peso entre las versiones de 1.500, 2.000 y 2.500 kg de las mismas líneas (Palfinger MBB C/R, Dhollandia DH-LM/SO).",
+      "url": "https://www.palfinger.com/gb/en/our-products/material-and-cargo-handling-solutions/tail-lifts",
+      "mercado": "UE 2026",
+      "estimado": true,
+      "nota": "Verificar con el fabricante."
+    },
+    "mandoElevadora": {
+      "fuente": "Kit remoto Zepro T21 725 EUR + IVA; Bär EasyRTX 689 EUR + IVA (lbw-shop.de).",
+      "url": "https://www.lbw-shop.de",
+      "mercado": "DE 2026",
+      "estimado": false,
+      "nota": "Verificar con el fabricante."
+    },
+    "bascula": {
+      "fuente": "Air-Weigh QuickWeigh 328,95 USD (raneystruckparts.com); LoadMaxx neumática 1.293 USD (fleetmarketplace.hubinternational.com). En Argentina, Wabco SmartBoard con balanza referencial: a cotizar.",
+      "url": "https://fleetmarketplace.hubinternational.com/en/products/loadmaxx-169/",
+      "mercado": "EE. UU. 2025-26",
+      "estimado": false,
+      "nota": "Verificar con el fabricante."
+    },
+    "presionNeumaticos": {
+      "fuente": "Tuson TPMS, 12 sensores de válvula 899 USD (mrtrailer.com).",
+      "url": "https://www.mrtrailer.com/tuson-tpms",
+      "mercado": "EE. UU. 2026",
+      "estimado": false,
+      "nota": "Verificar con el fabricante."
+    },
+    "patas": {
+      "fuente": "JOST Modul (dos velocidades) 1.331 AUD el par (maxiparts.com.au); SAF Hercules ~38,7 kg por pata (lvt.hu). Reforzadas (JOST Modul C): diferencia estimada.",
+      "url": "https://www.jostinternational.com",
+      "mercado": "AU/UE 2026",
+      "estimado": true,
+      "nota": "Verificar con el fabricante."
+    },
+    "chasisGalvanizado": {
+      "fuente": "Galvanizado en caliente 1.000-2.400 USD por t de acero (latestcost.com); el zinc suma 3-5 % del peso (finishing.com). Chasis de 3,5-4,5 t de acero.",
+      "url": "https://latestcost.com/galvanizing-steel-costs-pricing/",
+      "mercado": "EE. UU. 2026",
+      "estimado": true,
+      "nota": "Verificar con el fabricante."
+    },
+    "gps": {
+      "fuente": "Teltonika FMC650 157,50 USD, 199 g (gridconnect.com) más colocación. Abono aparte: 10-25 USD/mes.",
+      "url": "https://www.gridconnect.com",
+      "mercado": "EE. UU. 2026",
+      "estimado": true,
+      "nota": "Verificar con el fabricante."
+    },
+    "camaraRetroceso": {
+      "fuente": "Kits profesionales (Brigade Backsense, a cotizar) frente a kits inalámbricos de 90-160 USD (walmart.com). Para semi hace falta cable espiralado o enlace inalámbrico al tractor.",
+      "url": "https://www.brigade-electronics.com",
+      "mercado": "EE. UU. 2026",
+      "estimado": true,
+      "nota": "Verificar con el fabricante."
+    },
+    "protLaterales": {
+      "fuente": "Largueros antiempotramiento de aluminio (hydro.com, sin precio): par de aluminio 1.000-1.500 USD contra 450-700 USD el de acero; 35-55 kg contra 75-110 kg.",
+      "url": "https://www.hydro.com/en/aluminium/industries/transportation/trailers",
+      "mercado": "UE",
+      "estimado": true,
+      "nota": "Verificar con el fabricante."
+    },
+    "rampas": {
+      "fuente": "Par de rampas de aluminio 3,05 m, 20.000 lb por eje: 3.146,99 USD (discountramps.com).",
+      "url": "https://www.discountramps.com",
+      "mercado": "EE. UU. 2026",
+      "estimado": false,
+      "nota": "Verificar con el fabricante."
+    },
+    "twistlocks": {
+      "fuente": "Twistlocks soldables 52,50 USD c/u (zoro.com, Mytee CTL-WX4); retráctiles embutidos 150-300 USD c/u y 8-12 kg (tandemloc.com, finsterwalder.eu).",
+      "url": "https://www.tandemloc.com",
+      "mercado": "EE. UU./UE 2026",
+      "estimado": true,
+      "nota": "Verificar con el fabricante."
+    },
+    "guinche": {
+      "fuente": "Ramsey H-400 hidráulico 10.000 lb 2.312 USD, 68 kg (zips.com); para 8 t, planetario hidráulico 4.000-6.000 USD y 100-150 kg.",
+      "url": "https://www.zips.com",
+      "mercado": "EE. UU. 2026",
+      "estimado": true,
+      "nota": "Verificar con el fabricante."
+    },
+    "kitAmarre": {
+      "fuente": "Cinta con trinquete 50 mm 28,91-39,95 EUR (ebay.de, bauhaus.info) por 10, más cantoneras.",
+      "url": "https://www.bauhaus.info",
+      "mercado": "DE 2026",
+      "estimado": false,
+      "nota": "Verificar con el fabricante."
+    },
+    "kitAmarreSider": {
+      "fuente": "Riel de amarre ~40 EUR por m (reimo.com) en 2 × 13,6 m más 20 cintas; rieles de semi 2-3 kg por m.",
+      "url": "https://www.reimo.com",
+      "mercado": "DE 2026",
+      "estimado": true,
+      "nota": "Verificar con el fabricante."
+    },
+    "puertaLateral": {
+      "fuente": "Puerta lateral opcional en furgones (cargobull.com, SKO City); hoja de ~1,2 × 2,1 m.",
+      "url": "https://www.cargobull.com",
+      "mercado": "UE",
+      "estimado": true,
+      "nota": "Verificar con el fabricante."
+    },
+    "isotermica": {
+      "fuente": "Equipo de frío Thermo King / Carrier 27.000-33.000 USD y ~900 kg (usatruckerchoice, gomotive.com); paneles aislados +12.000-20.000 USD y +800-1.500 kg; cortinas de PVC para frío 289,95 USD (globalindustrial.com).",
+      "url": "https://gomotive.com/blog/reefer-vs-dry-van/",
+      "mercado": "EE. UU. 2026",
+      "estimado": true,
+      "nota": "Verificar con el fabricante."
+    },
+    "portapallets": {
+      "fuente": "Chereau Palletbox EVO galvanizado, ~345 kg (chereau.com); una fabricación local pesa y cuesta menos.",
+      "url": "https://www.chereau.com",
+      "mercado": "UE 2024",
+      "estimado": true,
+      "nota": "Verificar con el fabricante."
+    },
+    "sinfin": {
+      "fuente": "Sinfín Westfield 10\" × 36' 5.450 USD (beavervalleysupply.com); tolvas autodescargables argentinas completas 52.000-78.000 USD (agroads.com.ar, agrofy.com.ar).",
+      "url": "https://www.agrofy.com.ar",
+      "mercado": "EE. UU./AR 2024-26",
+      "estimado": true,
+      "nota": "Verificar con el fabricante."
+    },
+    "portonNeumatico": {
+      "fuente": "Kit de cilindro neumático para portón Velvac 101003 502-950 USD (velvac.com); en semi, 2 cilindros, válvula en cabina y línea de aire.",
+      "url": "https://www.velvac.com",
+      "mercado": "EE. UU. 2026",
+      "estimado": true,
+      "nota": "Verificar con el fabricante."
+    }
+  },
+  "reglas": {
+    "requiere": [
+      {
+        "id": "bascula-neumatica",
+        "si": {
+          "bascula": true
+        },
+        "entonces": {
+          "suspension": "neumatica"
+        },
+        "aviso": {
+          "es": "Pasamos la suspensión a neumática: la báscula de a bordo mide la presión de los fuelles.",
+          "pt": "Mudamos a suspensão para pneumática: a balança embarcada mede a pressão das bolsas.",
+          "en": "We switched to air suspension: on-board weighing reads the air bag pressure.",
+          "ru": "Мы переключили подвеску на пневматическую: бортовые весы измеряют давление в подушках."
+        },
+        "motivo": {
+          "es": "La báscula de a bordo necesita suspensión neumática.",
+          "pt": "A balança embarcada precisa de suspensão pneumática.",
+          "en": "On-board weighing needs air suspension.",
+          "ru": "Бортовым весам нужна пневмоподвеска."
+        }
+      }
+    ],
+    "noDisponible": [
+      {
+        "id": "rampas-elevadora",
+        "opcion": {
+          "rampas": true
+        },
+        "cuando": {
+          "plataformaElevadora": [
+            "rebatible",
+            "retractil"
+          ]
+        },
+        "alternativa": false,
+        "aviso": {
+          "es": "Sacamos las rampas: la plataforma elevadora ocupa la parte trasera.",
+          "pt": "Tiramos as rampas: a plataforma elevatória ocupa a traseira.",
+          "en": "We removed the ramps: the tail lift takes the rear end.",
+          "ru": "Мы убрали трапы: задняя часть занята гидробортом."
+        },
+        "motivo": {
+          "es": "No aplica con plataforma elevadora: ocupa la parte trasera.",
+          "pt": "Não se aplica com plataforma elevatória: ela ocupa a traseira.",
+          "en": "Not available with a tail lift: it takes the rear end.",
+          "ru": "Недоступно с гидробортом: он занимает заднюю часть."
+        }
+      },
+      {
+        "id": "puerta-lateral-sider",
+        "opcion": {
+          "puertaLateral": true
+        },
+        "cuando": {
+          "variante": "sider"
+        },
+        "alternativa": false,
+        "aviso": {
+          "es": "Sacamos la puerta lateral: el Sider ya abre todo el costado.",
+          "pt": "Tiramos a porta lateral: o Sider já abre toda a lateral.",
+          "en": "We removed the side door: the curtain-sider already opens the whole side.",
+          "ru": "Мы убрали боковую дверь: у шторного полуприцепа открывается весь борт."
+        },
+        "motivo": {
+          "es": "Solo para Furgón de paneles: el Sider ya abre todo el costado.",
+          "pt": "Só para Baú de painéis: o Sider já abre toda a lateral.",
+          "en": "Panel van only: the curtain-sider already opens the whole side.",
+          "ru": "Только для фургона: у шторного открывается весь борт."
+        }
+      },
+      {
+        "id": "isotermica-sider",
+        "opcion": {
+          "isotermica": true
+        },
+        "cuando": {
+          "variante": "sider"
+        },
+        "alternativa": false,
+        "aviso": {
+          "es": "Sacamos la caja isotérmica: la lona del Sider no aísla.",
+          "pt": "Tiramos a caixa isotérmica: a lona do Sider não isola.",
+          "en": "We removed the insulated box: a curtain does not insulate.",
+          "ru": "Мы убрали изотермический кузов: штора не утепляет."
+        },
+        "motivo": {
+          "es": "Solo para Furgón de paneles: la lona del Sider no aísla.",
+          "pt": "Só para Baú de painéis: a lona do Sider não isola.",
+          "en": "Panel van only: a curtain does not insulate.",
+          "ru": "Только для фургона: штора не утепляет."
+        }
+      },
+      {
+        "id": "amarre-sider-furgon",
+        "opcion": {
+          "kitAmarreSider": true
+        },
+        "cuando": {
+          "variante": "furgon"
+        },
+        "alternativa": false,
+        "aviso": {
+          "es": "Sacamos el kit de amarre: es para el Sider.",
+          "pt": "Tiramos o kit de amarração: é para o Sider.",
+          "en": "We removed the lashing kit: it is for the curtain-sider.",
+          "ru": "Мы убрали комплект крепления: он для шторного."
+        },
+        "motivo": {
+          "es": "Solo para Sider: en el furgón de paneles la carga se traba por dentro.",
+          "pt": "Só para Sider: no baú de painéis a carga é travada por dentro.",
+          "en": "Curtain-sider only: a panel van secures the load inside.",
+          "ru": "Только для шторного: в фургоне груз крепится внутри."
+        }
+      },
+      {
+        "id": "porton-neumatico-libro",
+        "opcion": {
+          "portonNeumatico": true
+        },
+        "cuando": {
+          "porton": "libro"
+        },
+        "alternativa": false,
+        "aviso": {
+          "es": "Sacamos la apertura neumática: el portón de doble hoja abre a mano.",
+          "pt": "Tiramos a abertura pneumática: a tampa de duas folhas abre à mão.",
+          "en": "We removed the air opener: the barn-door tailgate opens by hand.",
+          "ru": "Мы убрали пневмооткрытие: двустворчатый борт открывается вручную."
+        },
+        "motivo": {
+          "es": "Para el portón basculante: el de doble hoja abre a mano hacia los costados.",
+          "pt": "Para a tampa basculante: a de duas folhas abre à mão para os lados.",
+          "en": "For the top-hinged tailgate: the barn-door one opens sideways by hand.",
+          "ru": "Для откидного борта: двустворчатый открывается вручную в стороны."
+        }
+      }
+    ]
+  },
+  "ocultar": [
+    {
+      "grupo": "puertas",
+      "visibleSi": [
+        {
+          "plataformaElevadora": [
+            "sin",
+            "retractil"
+          ]
+        }
+      ]
+    }
+  ]
+}

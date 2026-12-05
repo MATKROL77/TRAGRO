@@ -9,6 +9,7 @@ import { moduleIssues, modularTankLiters } from './equipo';
 import { combinationLength, computeLayout, type Layout } from './layout';
 import { compartments, tankGeometry } from './tank';
 import { counts, isGroupVisible } from './rules';
+import { equipSpecs } from './equipSpecs';
 import type { Config, Level, Per, Tx } from './types';
 
 export interface TareLine {
@@ -44,7 +45,11 @@ export interface TechAviso {
 export interface SpecExtra {
   key: string;
   value: number;
-  unit: 'L' | 'm3' | 'u' | 't' | 'mm' | 'm';
+  /** `txt`: fila de texto (equipamiento agregado): el valor sale de `tec.extra.<key>.valor` con `params`. */
+  unit: 'L' | 'm3' | 'u' | 't' | 'mm' | 'm' | 'txt';
+  params?: Record<string, string | number>;
+  /** Nombre de la opción elegida (se pone en `{nombre}`). */
+  tx?: Tx;
 }
 
 export interface Specs {
@@ -254,6 +259,13 @@ export function computeSpecs(cfg: Config): Specs {
   }
 
   const level = checks.reduce<Level>((acc, ch) => worst(acc, ch.level), 'ok');
+  // Equipamiento agregado: solo suma campos si hay algo elegido (los tipos de siempre no cambian).
+  const eq = equipSpecs(cfg, layout, checks);
+  const eqFields: Partial<Specs> = {};
+  if (eq.extra.length || eq.avisos.length) {
+    eqFields.extra = [...(nuevo?.extra ?? []), ...eq.extra];
+    eqFields.avisos = [...(nuevo?.avisos ?? []), ...eq.avisos];
+  }
 
   return {
     layout,
@@ -278,6 +290,7 @@ export function computeSpecs(cfg: Config): Specs {
     checks,
     level,
     ...(nuevo ? { cargaLlenaKg: nuevo.cargaLlenaKg, densidadKgM3: nuevo.densidad, avisos: nuevo.avisos, extra: nuevo.extra } : {}),
+    ...eqFields,
   };
 }
 

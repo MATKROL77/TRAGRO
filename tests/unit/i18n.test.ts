@@ -58,7 +58,8 @@ describe('traducciones de la interfaz', () => {
 
 describe('textos del catálogo en inglés y ruso', () => {
   const all = new Set<string>();
-  const add = (t?: { es: string } | null) => t?.es && all.add(t.es);
+  // Los textos que traen su inglés y su ruso en línea (equipamiento.json) no necesitan diccionario.
+  const add = (t?: { es: string; en?: string; ru?: string } | null) => t?.es && !(t.en?.trim() && t.ru?.trim()) && all.add(t.es);
   steps.forEach((s) => add(s.name));
   types.forEach((t) => [t.name, t.desc, t.altoLabel].forEach(add));
   groups.forEach((g) => {
@@ -70,7 +71,7 @@ describe('textos del catálogo en inglés y ruso', () => {
   const walk = (o: unknown): void => {
     if (o && typeof o === 'object') {
       const r = o as Record<string, unknown>;
-      if (typeof r.es === 'string' && typeof r.pt === 'string') all.add(r.es);
+      if (typeof r.es === 'string' && typeof r.pt === 'string' && !(typeof r.en === 'string' && typeof r.ru === 'string')) all.add(r.es);
       Object.values(r).forEach(walk);
     }
   };

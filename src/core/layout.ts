@@ -9,6 +9,10 @@
 import { containerPlan, drumPlan, equipoTipo, mastPlan, modulePlan, type ContainerPlan, type DrumPlan, type EquipoTipo, type MastPlan, type ModulePlan } from './equipo';
 import { tankGeometry, type TankGeo } from './tank';
 import type { Config, TypeId } from './types';
+import equipamientoJson from '@/config/equipamiento.json';
+
+/** Espesor de la plataforma elevadora rebatible plegada (m). */
+export const LIFT_FOLD_M = equipamientoJson.elevadora.espesorRebatibleM;
 
 export const WIDTH = 2.6;
 export const KINGPIN_PLATE_Y = 1.26;
@@ -89,6 +93,9 @@ const KINGPIN_SETBACK: Record<TypeId, number> = { tolva: 1.1, batea: 1.1, plataf
 const REAR_OVERHANG: Record<TypeId, number> = { tolva: 0.95, batea: 0.9, plataforma: 1.25, furgon: 1.25, cisterna: 1.05, termico: 1.25, portacontenedor: 1.3, equipo: 1.3 };
 const DECK_Y: Record<TypeId, number> = { tolva: 1.55, batea: 1.36, plataforma: 1.38, furgon: 1.38, cisterna: 1.3, termico: 1.24, portacontenedor: 1.25, equipo: 1.38 };
 
+/** Espesor extra de pared de la caja isotérmica del furgón (paneles de 100 mm contra los de serie). */
+export const ISO_EXTRA_M = 0.08;
+
 const GROUP_SPACING = 1.3;
 const SPREAD_SPACING = 2.45;
 
@@ -137,7 +144,8 @@ export function computeLayout(cfg: Config): Layout {
   let bodyTopY = deckY;
   let totalHeight = deckY;
   let frontExtra = 0;
-  const rearExtra = 0.06;
+  // Plataforma elevadora rebatible: plegada contra la cola, suma su espesor al largo.
+  const rearExtra = 0.06 + (cfg.sel.plataformaElevadora === 'rebatible' ? LIFT_FOLD_M : 0);
   let volumeM3: number | null = null;
   let areaM2 = (L - 0.1) * (WIDTH - 0.1);
   let tolva: TolvaLayout | undefined;
@@ -226,6 +234,16 @@ export function computeLayout(cfg: Config): Layout {
     totalHeight = bodyTopY;
     volumeM3 = (L - 0.15) * (WIDTH - 0.12) * H;
     areaM2 = (L - 0.15) * (WIDTH - 0.12);
+    if (tipo === 'furgon' && cfg.sel.isotermica === true && cfg.sel.variante !== 'sider') {
+      // Caja isotérmica: paneles de 100 mm (8 cm más por lado que los de serie) y equipo de frío al frente.
+      const t = ISO_EXTRA_M;
+      const Li = L - 0.15 - 2 * t;
+      const Wi = WIDTH - 0.12 - 2 * t;
+      const Hi = H - 1.5 * t;
+      volumeM3 = Li * Wi * Hi;
+      areaM2 = Li * Wi;
+      frontExtra = 0.42;
+    }
   }
 
   return {

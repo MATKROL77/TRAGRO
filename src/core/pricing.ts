@@ -2,7 +2,7 @@
  * Cálculo de precio: base por tipo + deltas de cada opción (USD, sin IVA).
  * Todos los valores salen de src/config/pricing.json (valores de DEMO).
  */
-import { groupDef, groupsForType, pricing, rangeFor, typeDef } from './catalog';
+import { EQUIP_GROUP_IDS, groupDef, groupsForType, pricing, rangeFor, typeDef } from './catalog';
 import { changeType, counts, defaultConfig, isGroupVisible } from './rules';
 import type { Config, GroupDef, Per, Tx, TypeId, Value } from './types';
 
@@ -61,6 +61,20 @@ export function optionPriceUsd(cfg: Config, g: GroupDef, value: Value): number {
 const tx = (es: string, pt: string): Tx => ({ es, pt });
 const m = (n: number) => n.toFixed(2).replace('.', ',');
 
+/** "Rebatible vertical · capacidad 2.000 kg" en los cuatro idiomas (renglón de la plataforma elevadora). */
+function liftDetail(cfg: Config, name: Tx): Tx {
+  const cap = groupDef('capElevadora')?.opciones?.find((o) => o.id === cfg.sel.capElevadora)?.name;
+  if (!cap) return name;
+  const word: Tx = { es: 'capacidad', pt: 'capacidade', en: 'capacity', ru: 'грузоподъёмность' };
+  const out: Tx = { es: `${name.es} · ${word.es} ${cap.es}` };
+  for (const l of ['pt', 'en', 'ru'] as const) {
+    const n = name[l];
+    const c = cap[l];
+    if (n && c) out[l] = `${n} · ${word[l]} ${c}`;
+  }
+  return out;
+}
+
 export function priceBreakdown(cfg: Config): PriceBreakdown {
   const t = typeDef(cfg.tipo);
   const p = pricing.tipos[cfg.tipo];
@@ -103,7 +117,9 @@ export function priceBreakdown(cfg: Config): PriceBreakdown {
     if (g.tipo === 'seleccion') {
       const opt = g.opciones?.find((o) => o.id === value);
       if (!opt) continue;
-      lines.push({ key: g.id, label: g.name, detail: opt.name, usd, estandar: opt.estandar === true && usd === 0, paso: g.paso });
+      // Equipamiento agregado en su valor de serie ("sin plataforma elevadora", patas estándar…): no es un renglón.
+      if (opt.estandar === true && usd === 0 && EQUIP_GROUP_IDS.includes(g.id)) continue;
+      lines.push({ key: g.id, label: g.name, detail: g.id === 'plataformaElevadora' ? liftDetail(cfg, opt.name) : opt.name, usd, estandar: opt.estandar === true && usd === 0, paso: g.paso });
     } else if (g.tipo === 'interruptor') {
       if (value !== true) continue;
       lines.push({ key: g.id, label: g.name, detail: tx('Incluido', 'Incluído'), usd, estandar: false, paso: g.paso });

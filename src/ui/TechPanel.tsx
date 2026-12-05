@@ -104,11 +104,23 @@ export function TechBody({ s }: { s: Specs }) {
           <dt>{t('tec.cargaUtil')}</dt>
           <dd>{kg(s.cargaUtilKg)}</dd>
         </div>
+        {(s.extra ?? [])
+          .filter((e) => e.key === 'bascula')
+          .map((e) => {
+            // Báscula de a bordo: al lado del cálculo de carga útil.
+            const r = extraRow(e, i18n, i18n.lang);
+            return (
+              <div className="fila" key={r.key} data-extra={e.key}>
+                <dt>{r.label}</dt>
+                <dd>{r.value}</dd>
+              </div>
+            );
+          })}
         <div className="fila">
           <dt>{t('tec.plazo')}</dt>
           <dd>{t('comun.dias', { n: s.plazoDias })}</dd>
         </div>
-        {(s.extra ?? []).map((e) => {
+        {(s.extra ?? []).filter((e) => e.key !== 'bascula').map((e) => {
           const r = extraRow(e, i18n, i18n.lang);
           return (
             <div className="fila" key={r.key} data-extra={e.key}>

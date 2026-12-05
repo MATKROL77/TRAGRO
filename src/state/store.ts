@@ -45,6 +45,8 @@ export interface UiState {
   vendedor: boolean;
   embed: boolean;
   luces: boolean;
+  /** Cargas de demostración visibles (contenedor sobre los twistlocks…); false oculta. */
+  demos?: Record<string, boolean>;
   calidad: Quality;
   /** El usuario fijó la calidad con ?calidad=...: no se ajusta sola. */
   calidadFija: boolean;

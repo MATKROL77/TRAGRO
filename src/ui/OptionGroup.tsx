@@ -1,4 +1,4 @@
-import { optionsFor } from '@/core/catalog';
+import { matches, optionsFor } from '@/core/catalog';
 import { deltaVsCurrent, optionPriceUsd, rangeHasPrice } from '@/core/pricing';
 import { effectiveRange, optionState } from '@/core/rules';
 import { rangeFor, typeDef } from '@/core/catalog';
@@ -22,6 +22,8 @@ export function OptionGroup({ group }: { group: GroupDef }) {
   const setOption = useStore((s) => s.setOption);
   const hidePrices = useStore((s) => s.ui.preciosOcultos);
   const value = cfg.sel[group.id];
+  const demos = useStore((s) => s.ui.demos);
+  const setUi = useStore((s) => s.setUi);
   const name = group.id === 'alto' ? tx(typeDef(cfg.tipo).altoLabel) : tx(group.name);
   const set = (v: string | number | boolean) => setOption(group.id, v, group.foco ?? 'ninguno');
 
@@ -39,11 +41,35 @@ export function OptionGroup({ group }: { group: GroupDef }) {
       {avisos.map((a) => (
         <p key={a.id} className="legal-warn aviso-tecnico" role="alert" data-testid={`aviso-${a.id}`}>
           <Icon name="alerta" size={16} />
-          <span>{avisoText(a, i18n.lang)}</span>
+          <span>{avisoText(a, i18n.lang, i18n)}</span>
         </p>
       ))}
     </>
   ) : null;
+
+  // Línea que explica una compatibilidad (equipamiento agregado) y vista de la carga de demostración.
+  const ctx = { ...cfg.sel, tipo: cfg.tipo };
+  const notas = (group.notas ?? []).filter((n) => matches(n.cuando, ctx));
+  const notaEl = notas.length ? (
+    <>
+      {notas.map((n, i) => (
+        <p key={i} className="group-help range-note" data-testid={`nota-${group.id}`}>
+          <Icon name="info" size={14} style={{ verticalAlign: '-2px', marginRight: 4 }} />
+          {tx(n.texto)}
+        </p>
+      ))}
+    </>
+  ) : null;
+  const demoOn = demos?.[group.id] !== false;
+  const demoEl =
+    group.demo && value !== undefined && value !== false && value !== 'sin' && value !== 0 ? (
+      <div className={`row-option ${demoOn ? 'is-on' : ''}`} data-demo={group.id}>
+        <span className="nombre">{tx(group.demo)}</span>
+        <span className="ctrl">
+          <Switch checked={demoOn} onChange={(v) => setUi({ demos: { ...demos, [group.id]: v } })} label={tx(group.demo)} />
+        </span>
+      </div>
+    ) : null;
 
   if (group.tipo === 'reparto') return <RepartoEditor group={group} />;
 
@@ -151,6 +177,8 @@ export function OptionGroup({ group }: { group: GroupDef }) {
             );
           })}
         </div>
+        {notaEl}
+        {demoEl}
         {avisoEl}
       </section>
     );
@@ -177,6 +205,8 @@ export function OptionGroup({ group }: { group: GroupDef }) {
             <span className="tag tag-price">{money(usd, true)}</span>
           </span>
         )}
+        {notaEl}
+        {avisoEl}
       </div>
     );
   }

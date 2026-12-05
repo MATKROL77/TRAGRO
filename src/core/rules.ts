@@ -201,6 +201,8 @@ const sameValue = (a: Value | undefined, b: Value | undefined) => (typeof a === 
 
 /** Elecciones que se intentan conservar al cambiar de tipo (si el tipo nuevo las admite). */
 const CARRY = ['largo', 'alto', 'ejes', 'ejeElevable', 'suspension', 'ruedas', 'llantas', 'frenos', 'colorLona', 'cajon', 'portaauxilio', 'tanqueAgua', 'matafuego', 'lucesLed', 'faldones', 'tractor'];
+// Equipamiento agregado que vale para todos los tipos: también se conserva.
+CARRY.push('bascula', 'presionNeumaticos', 'patas', 'chasisGalvanizado', 'gps', 'camaraRetroceso', 'protLaterales');
 
 /**
  * Cambia el tipo de semirremolque conservando todo lo compatible: ejes, rodado, frenos,
