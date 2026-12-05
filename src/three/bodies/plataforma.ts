@@ -78,8 +78,8 @@ export function buildPlataforma(ctx: BuildCtx): void {
     }
   }
 
-  // Baranda trasera (con plataforma elevadora, la plataforma ocupa su lugar).
-  const lift = sel.plataformaElevadora === 'rebatible' || sel.plataformaElevadora === 'retractil';
+  // Baranda trasera (con plataforma elevadora o rampas, ocupan su lugar).
+  const lift = sel.plataformaElevadora === 'rebatible' || sel.plataformaElevadora === 'retractil' || sel.rampas === true;
   if (!lift) buildRearRail(ctx);
   // Orden de rebatido: lado derecho de atrás hacia adelante, trasera y lado izquierdo.
   const order = [...panels.filter((p) => p.s === 1), ...(lift ? [] : [{ name: 'barRear', kind: 'rear' as const, s: 0 }]), ...panels.filter((p) => p.s === -1)];

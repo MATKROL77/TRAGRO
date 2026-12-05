@@ -183,6 +183,14 @@ export function TrailerObject() {
     };
   }, [model, invalidate]);
 
+  // Cargas de demostración (contenedor sobre los twistlocks, carga del kit de amarre).
+  const demos = useStore((s) => s.ui.demos);
+  useEffect(() => {
+    model.setDemos(demos ?? {});
+    markActive();
+    invalidate();
+  }, [model, demos, invalidate]);
+
   // Color del grano / material según "Producto a cargar" (Datos técnicos).
   const carga = config.sel.carga;
   useEffect(() => {

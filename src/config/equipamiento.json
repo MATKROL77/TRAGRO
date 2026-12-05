@@ -486,7 +486,21 @@
         "pt": "Duas rampas rebatíveis para subir máquinas compactas.",
         "en": "Two fold-down ramps to drive compact machines on.",
         "ru": "Два откидных трапа для заезда компактной техники."
-      }
+      },
+      "notas": [
+        {
+          "cuando": {
+            "tipo": "plataforma",
+            "rampas": true
+          },
+          "texto": {
+            "es": "Paradas en la cola, las rampas ocupan el lugar de la baranda trasera; en «Ver en acción» sube una mini excavadora de demostración.",
+            "pt": "Em pé na traseira, as rampas ocupam o lugar da lateral traseira; em «Ver em ação» sobe uma miniescavadeira de demonstração.",
+            "en": "Standing at the rear, the ramps take the place of the rear drop side; «See it in action» drives a demo mini excavator up.",
+            "ru": "В поднятом положении трапы занимают место заднего борта; по кнопке «В действии» по ним заезжает демонстрационный мини-экскаватор."
+          }
+        }
+      ]
     },
     {
       "id": "twistlocks",
@@ -607,6 +621,12 @@
         "plataforma"
       ],
       "foco": "lateral",
+      "demo": {
+        "es": "Mostrar carga de demostración",
+        "pt": "Mostrar carga de demonstração",
+        "en": "Show demo load",
+        "ru": "Показать демонстрационный груз"
+      },
       "pesoKg": 20,
       "name": {
         "es": "Kit de amarre",
@@ -1087,6 +1107,34 @@
           "pt": "Para a tampa basculante: a de duas folhas abre à mão para os lados.",
           "en": "For the top-hinged tailgate: the barn-door one opens sideways by hand.",
           "ru": "Для откидного борта: двустворчатый открывается вручную в стороны."
+        }
+      },
+      {
+        "id": "guinche-contenedor-40",
+        "opcion": {
+          "guinche": true
+        },
+        "cuando": {
+          "twistlocks": [
+            "40",
+            "2040"
+          ],
+          "largo": {
+            "lt": 13
+          }
+        },
+        "alternativa": false,
+        "aviso": {
+          "es": "Sacamos el guinche: con menos de 13 m no queda lugar entre el frontal y un contenedor de 40'.",
+          "pt": "Tiramos o guincho: com menos de 13 m não sobra espaço entre a frente e um contêiner de 40'.",
+          "en": "We removed the winch: under 13 m there is no room between the headboard and a 40' container.",
+          "ru": "Мы убрали лебёдку: при длине менее 13 м между передним бортом и 40-футовым контейнером нет места."
+        },
+        "motivo": {
+          "es": "Con twistlocks para 40' hace falta un largo de 13 m o más.",
+          "pt": "Com twistlocks para 40' é preciso um comprimento de 13 m ou mais.",
+          "en": "With 40' twistlocks it needs a length of 13 m or more.",
+          "ru": "С твистлоками для 40' нужна длина от 13 м."
         }
       }
     ]

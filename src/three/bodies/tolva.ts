@@ -258,7 +258,10 @@ export function buildTolva(ctx: BuildCtx): void {
   // Por cada boca: granos instanciados (estirados según la velocidad, como se ven al caer),
   // una cinta de "chorro" que se lee a distancia, un montón chico y polvo leve al golpear.
   const PER = 240;
-  const total = PER * t.hoppers.length;
+  // Con sinfín el grano sale por la boca del brazo (las compuertas de abajo quedan cerradas).
+  const auger = sel.sinfin === true ? buildAuger(ctx) : null;
+  const outlets = auger ? [{ x: 0, y: 0, z: 0 }] : t.hoppers.map((h) => ({ x: h.x, y: t.mouthY - 0.02, z: 0 }));
+  const total = PER * outlets.length;
   const grainGeo = new THREE.IcosahedronGeometry(0.018, 0);
   const grains = new THREE.InstancedMesh(grainGeo, mats.grain, total);
   grains.frustumCulled = false;
@@ -298,7 +301,7 @@ export function buildTolva(ctx: BuildCtx): void {
     streamGeo.setIndex(idx);
     streamGeo.computeVertexNormals();
   }
-  const streams = t.hoppers.map((h) => {
+  const streams = outlets.map((h) => {
     const m = new THREE.Mesh(streamGeo, mats.grainStream);
     m.position.set(h.x, 0, 0);
     m.scale.set(0.0001, 1, 0.0001);
@@ -311,7 +314,7 @@ export function buildTolva(ctx: BuildCtx): void {
   // Montículos bajo cada boca (en el predio, chicos y sobre la rejilla).
   const pileGeo = new THREE.ConeGeometry(0.62, 0.36, 20, 1, true);
   pileGeo.translate(0, 0.18, 0);
-  const piles = t.hoppers.map((h) => {
+  const piles = outlets.map((h) => {
     const p = new THREE.Mesh(pileGeo, mats.grain);
     p.position.set(h.x, 0, 0);
     p.scale.setScalar(0.0001);
@@ -319,12 +322,14 @@ export function buildTolva(ctx: BuildCtx): void {
     asm.attach(p, 'root');
     return p;
   });
-  const pileSize = new Float32Array(t.hoppers.length);
+  const pileSize = new Float32Array(outlets.length);
+  // En el carro de demostración el montón es más grande que sobre la rejilla.
+  const [pileR, pileH] = auger ? [1.9, 2.4] : [1, 1];
   // Polvo: puntos suaves que nacen donde pega el chorro, suben, se abren y se apagan.
   const DUST = 26;
-  const dustPos = new Float32Array(DUST * t.hoppers.length * 3);
-  const dustAge = new Float32Array(DUST * t.hoppers.length).fill(-1);
-  const dustVel = new Float32Array(DUST * t.hoppers.length * 3);
+  const dustPos = new Float32Array(DUST * outlets.length * 3);
+  const dustAge = new Float32Array(DUST * outlets.length).fill(-1);
+  const dustVel = new Float32Array(DUST * outlets.length * 3);
   const dustGeo = new THREE.BufferGeometry();
   dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
   const dust = new THREE.Points(dustGeo, mats.grainDust);
@@ -352,33 +357,38 @@ export function buildTolva(ctx: BuildCtx): void {
   ctx.updaters.push((a, nodes) => {
     alive = 0;
     flowing = false;
-    t.hoppers.forEach((h, i) => {
-      const open = stage(a.accion, i * 0.08, 0.75 + i * 0.08);
+    t.hoppers.forEach((_, i) => {
+      const open = auger ? 0 : stage(a.accion, i * 0.08, 0.75 + i * 0.08);
       const g = nodes[`gate${i}`];
       const w = nodes[`hw${i}`];
       if (g) g.position.z = (g.userData.rest as THREE.Vector3).z + open * GATE_TRAVEL;
       if (w) w.rotation.z = -open * Math.PI * 5;
+    });
+    if (auger) auger.update(a.accion, nodes, outlets[0]);
+    outlets.forEach((h, i) => {
+      const open = auger ? auger.flow(a.accion) : stage(a.accion, i * 0.08, 0.75 + i * 0.08);
 
       // En la ruta el equipo va vacío: no cae grano.
       const emit = open > 0.18 && cargoFx.grain;
       if (emit) flowing = true;
-      const spread = 0.05 + open * 0.2;
+      const spread = auger ? 0.05 : 0.05 + open * 0.2;
       const dt = Math.min(a.dt, 0.05);
-      const floorY = cargoFx.pileY;
-      const pileTop = (r: number) => floorY + pileSize[i] * cargoFx.pileMax * 0.3 * Math.max(0, 1 - r / (0.6 * (0.35 + pileSize[i] * cargoFx.pileMax * 0.65)));
+      const floorY = auger ? auger.bedY : cargoFx.pileY;
+      const pMax = auger ? 1 : cargoFx.pileMax;
+      const pileTop = (r: number) => floorY + pileSize[i] * pMax * 0.3 * pileH * Math.max(0, 1 - r / (0.6 * pileR * (0.35 + pileSize[i] * pMax * 0.65)));
       for (let k = 0; k < PER; k++) {
         const j = i * PER + k;
         if (gy[j] < 0) {
           // Nace una fracción por cuadro: chorro continuo, no una tanda.
           if (!emit || rnd() > 0.16 + open * 0.3) continue;
-          gy[j] = t.mouthY - 0.02 - rnd() * 0.05;
+          gy[j] = h.y - rnd() * 0.05;
           gv[j] = 0.4 + rnd() * 0.5;
           gx[j] = h.x + (rnd() - 0.5) * 2 * spread;
-          gz[j] = (rnd() - 0.5) * 2 * (0.06 + open * 0.24);
+          gz[j] = h.z + (rnd() - 0.5) * 2 * (auger ? 0.05 : 0.06 + open * 0.24);
         }
         gv[j] += 9.8 * dt;
         gy[j] -= gv[j] * dt;
-        if (gy[j] <= pileTop(Math.hypot(gx[j] - h.x, gz[j])) + 0.01) {
+        if (gy[j] <= pileTop(Math.hypot(gx[j] - h.x, gz[j] - h.z)) + 0.01) {
           gy[j] = -1;
           grains.setMatrixAt(j, hide);
           continue;
@@ -391,19 +401,20 @@ export function buildTolva(ctx: BuildCtx): void {
       }
       // Cinta del chorro: de la boca al montón, con vetas que bajan.
       const st = streams[i];
-      const top = t.mouthY - 0.03;
+      const top = h.y - 0.01;
       const bottom = pileTop(0);
       st.visible = emit;
       if (emit) {
-        st.position.set(h.x, bottom, 0);
-        st.scale.set(0.1 + open * 0.34, Math.max(0.01, top - bottom), 0.1 + open * 0.34);
+        const wS = auger ? 0.1 + open * 0.06 : 0.1 + open * 0.34;
+        st.position.set(h.x, bottom, h.z);
+        st.scale.set(wS, Math.max(0.01, top - bottom), wS);
       }
       // El montículo crece mientras descarga y desaparece al cerrar.
-      pileSize[i] = emit && cargoFx.grainPiles ? Math.min(1, pileSize[i] + dt * 0.16) : a.accion <= 0.001 || !cargoFx.grainPiles ? Math.max(0, pileSize[i] - dt * 0.9) : pileSize[i];
+      pileSize[i] = emit && cargoFx.grainPiles ? Math.min(1, pileSize[i] + dt * (auger ? 0.09 : 0.16)) : a.accion <= 0.001 || !cargoFx.grainPiles ? Math.max(0, pileSize[i] - dt * 0.9) : pileSize[i];
       if (pileSize[i] > 0.001 && !emit && a.accion <= 0.001) flowing = true;
-      const sc = Math.max(0.0001, pileSize[i] * cargoFx.pileMax);
-      piles[i].position.y = floorY;
-      piles[i].scale.set(0.35 + sc * 0.65, sc, 0.35 + sc * 0.65);
+      const sc = Math.max(0.0001, pileSize[i] * pMax);
+      piles[i].position.set(h.x, floorY, h.z);
+      piles[i].scale.set((0.35 + sc * 0.65) * pileR, sc * pileH, (0.35 + sc * 0.65) * pileR);
       piles[i].visible = pileSize[i] > 0.002;
       // Polvo (alta y media): nace donde pega el chorro, sube y se abre.
       for (let k = 0; k < DUST; k++) {
@@ -418,7 +429,7 @@ export function buildTolva(ctx: BuildCtx): void {
           const r = 0.1 + rnd() * 0.25;
           dustPos[j * 3] = h.x + Math.cos(ang) * r;
           dustPos[j * 3 + 1] = bottom + 0.05;
-          dustPos[j * 3 + 2] = Math.sin(ang) * r;
+          dustPos[j * 3 + 2] = h.z + Math.sin(ang) * r;
           dustVel[j * 3] = Math.cos(ang) * (0.25 + rnd() * 0.3);
           dustVel[j * 3 + 1] = 0.18 + rnd() * 0.3;
           dustVel[j * 3 + 2] = Math.sin(ang) * (0.25 + rnd() * 0.3);
@@ -443,4 +454,161 @@ export function buildTolva(ctx: BuildCtx): void {
     // Sin granos en el aire no se dibuja (ni cuenta triángulos).
     grains.visible = alive > 0;
   });
+}
+
+/** Brazo del sinfín (m), radio del tubo y tiempos de "Ver en acción" con sinfín. */
+const ARM_LEN = 4.5;
+const TUBE_R = 0.1;
+const AUGER_SECONDS = 14;
+
+interface Auger {
+  /** Altura del piso del carro de demostración (donde se forma el montón). */
+  bedY: number;
+  /** Caudal 0..1 por la boca del brazo. */
+  flow: (p: number) => number;
+  /** Mueve el brazo y deja en `out` la boca de salida (coordenadas del semi). */
+  update: (p: number, nodes: Record<string, THREE.Group>, out: { x: number; y: number; z: number }) => void;
+}
+
+/**
+ * Descarga lateral con sinfín: un sinfín interno al pie de los embudos lleva el grano al elevador
+ * de la esquina delantera derecha (dentro del radio de giro, no suma largo). El brazo de descarga
+ * viaja apoyado sobre el larguero superior derecho; en "Ver en acción" se levanta, gira 90° hacia
+ * la derecha y descarga en un carro tolva de demostración (en la ruta va vacío: sin carro ni grano).
+ */
+function buildAuger(ctx: BuildCtx): Auger {
+  const { asm, L } = ctx;
+  const t = L.tolva!;
+  const railY = t.railY;
+  const yT = railY + L.H;
+  const hw = L.W / 2;
+  const x1 = L.frontX;
+  const xp = x1 + 0.2;
+  const zp = hw - 0.1;
+  const yp = yT + 0.27;
+  const yb = railY - 0.42;
+  asm.into('sprung');
+  // Bajada desde el sinfín interno, caño hasta el pie del elevador y el elevador vertical.
+  asm.add('galvanized', cyl(0.09, railY - yb, 'y', x1 - 0.12, (railY + yb) / 2, 0.35, 18));
+  asm.add('galvanized', rod({ x: x1 - 0.12, y: yb, z: 0.35 }, { x: xp, y: yb, z: zp }, 0.09, 18));
+  asm.add('blackSteel', rbox(0.3, 0.3, 0.3, xp, yb, zp, 0.03), rbox(0.24, 0.24, 0.24, x1 - 0.12, yb, 0.35, 0.03));
+  asm.add('galvanized', cyl(0.11, yp - 0.28 - yb, 'y', xp, (yp - 0.28 + yb) / 2, zp, 20));
+  for (let y = yb + 0.6; y < yp - 0.4; y += 0.8) asm.add('galvanized', cyl(0.125, 0.03, 'y', xp, y, zp, 20));
+  // Soportes del elevador al frente de la caja.
+  for (const y of [railY + 0.3, yT - 0.3]) asm.add('chassisPaint', rbox(0.2, 0.06, 0.05, x1 + 0.1, y, zp - 0.02, 0.008), rbox(0.03, 0.14, 0.16, xp, y, zp, 0.008));
+  // Corona de giro.
+  asm.add('blackSteel', cyl(0.16, 0.06, 'y', xp, yp - 0.26, zp, 24));
+  // Caballete donde apoya el brazo en viaje, sobre el larguero superior derecho.
+  const xc = xp - ARM_LEN + 0.6;
+  for (const dx of [-0.08, 0.08]) asm.add('galvanized', rbox(0.04, 0.2, 0.04, xc + dx, yT + 0.06, zp, 0.006));
+  asm.add('galvanized', rbox(0.24, 0.03, 0.26, xc, yp - TUBE_R - 0.02, zp, 0.006));
+  asm.add('rubber', rbox(0.2, 0.02, 0.2, xc, yp - TUBE_R - 0.005, zp, 0.006));
+
+  // --- Torreta (gira) y brazo (se eleva) -------------------------------------------------------
+  asm.node('augerSwing', 'sprung', [xp, yp, zp]);
+  asm.into('augerSwing');
+  asm.add('blackSteel', rbox(0.34, 0.42, 0.3, xp, yp - 0.04, zp, 0.03));
+  // Motor hidráulico arriba de la caja de engranajes, con sus mangueras.
+  asm.add('blackSteel', cyl(0.07, 0.16, 'y', xp + 0.04, yp + 0.25, zp, 16));
+  for (const dz of [-0.04, 0.04]) asm.add('rubber', pipe([[xp + 0.04, yp + 0.33, zp + dz], [xp + 0.2, yp + 0.3, zp + dz], [xp + 0.22, yp - 0.3, zp + dz], [xp + 0.12, yp - 0.6, zp + dz * 2]], 0.011, 6, true));
+  // Cilindro de elevación: camisa (gira con la torreta) y vástago.
+  const B = { x: xp - 0.12, y: yp - 0.5 };
+  const A0 = { x: xp - 1.1, y: yp - TUBE_R - 0.04 };
+  const len0 = Math.hypot(A0.x - B.x, A0.y - B.y);
+  const ang0 = Math.atan2(A0.y - B.y, A0.x - B.x);
+  const cylLen = len0 * 0.6;
+  asm.add('blackSteel', rbox(0.1, 0.1, 0.12, B.x, B.y, zp, 0.01));
+  asm.node('augerCyl', 'augerSwing', [B.x, B.y, zp]);
+  asm.into('augerCyl');
+  asm.add('blackSteel', rod({ x: B.x, y: B.y, z: zp }, { x: B.x + Math.cos(ang0) * cylLen, y: B.y + Math.sin(ang0) * cylLen, z: zp }, 0.04, 12));
+  asm.node('augerRod', 'augerCyl', [B.x, B.y, zp]);
+  asm.into('augerRod');
+  asm.add('chrome', rod({ x: B.x + Math.cos(ang0) * (cylLen - 0.05), y: B.y + Math.sin(ang0) * (cylLen - 0.05), z: zp }, { x: A0.x, y: A0.y, z: zp }, 0.022, 10));
+  // Brazo: tubo con bridas, reticulado inferior, codo y manga de descarga.
+  asm.node('augerArm', 'augerSwing', [xp, yp, zp]);
+  asm.into('augerArm');
+  const xe = xp - ARM_LEN;
+  asm.add('galvanized', cyl(TUBE_R, ARM_LEN - 0.12, 'x', xp - (ARM_LEN + 0.12) / 2, yp, zp, 20));
+  for (let x = xp - 0.3; x > xe + 0.2; x -= 1.4) asm.add('galvanized', cyl(TUBE_R + 0.018, 0.035, 'x', x, yp, zp, 20));
+  asm.add('blackSteel', rbox(0.12, 0.06, 0.1, A0.x, A0.y - 0.01, zp, 0.008));
+  for (const dz of [-0.06, 0.06]) asm.add('galvanized', pipe([[xp - 0.4, yp - TUBE_R, zp + dz], [xp - ARM_LEN / 2, yp - TUBE_R - 0.18, zp + dz], [xe + 0.3, yp - TUBE_R, zp + dz]], 0.012, 6));
+  for (let k = 1; k < 6; k++) {
+    const x = xp - 0.4 - ((ARM_LEN - 0.7) * k) / 6;
+    const sag = 0.18 * Math.sin((k / 6) * Math.PI);
+    asm.add('galvanized', cyl(0.008, sag, 'y', x, yp - TUBE_R - sag / 2, zp, 6));
+  }
+  // Codo y manga hacia abajo, con la boca de goma.
+  asm.add('galvanized', cyl(TUBE_R + 0.01, 0.22, 'y', xe + 0.06, yp - 0.1, zp, 20), cyl(TUBE_R + 0.02, 0.06, 'x', xe + 0.1, yp, zp, 20));
+  asm.add('rubber', cyl(TUBE_R + 0.015, 0.22, 'y', xe + 0.06, yp - 0.32, zp, 20, TUBE_R + 0.005));
+  asm.add('lensAmber', box(0.012, 0.05, 0.08, xe + 0.0, yp + 0.02, zp + TUBE_R));
+  asm.into('sprung');
+  ctx.anchors.sinfin = [xp, yT - 0.6, zp + 0.15];
+
+  // --- Carro tolva de demostración (aparece en "Ver en acción") ---------------------------------
+  const cz = zp + ARM_LEN * Math.cos(0.14);
+  const cx = xp - 0.7;
+  const bedY = 1.0;
+  const cw = 2.3;
+  const cl = 4.2;
+  const ch = 1.5;
+  asm.node('augerCart', 'sprung', [cx, 0, cz]);
+  asm.into('augerCart');
+  for (const s of [1, -1]) {
+    asm.add('redPaint', rbox(cl, ch, 0.05, cx, bedY + ch / 2 - 0.05, cz + s * (cw / 2), 0.012));
+    asm.add('redPaint', rbox(0.05, ch, cw, cx + s * (cl / 2), bedY + ch / 2 - 0.05, cz, 0.012));
+    asm.add('blackSteel', rbox(cl + 0.06, 0.06, 0.08, cx, bedY + ch - 0.04, cz + s * (cw / 2), 0.01));
+    // Ruedas grandes y el eje.
+    asm.add('rubber', cyl(0.62, 0.45, 'z', cx - 0.3, 0.62, cz + s * (cw / 2 + 0.32), 28));
+    asm.add('redPaint', cyl(0.36, 0.47, 'z', cx - 0.3, 0.62, cz + s * (cw / 2 + 0.32), 20));
+    for (let k = 0; k < 8; k++) {
+      const a = (k / 8) * Math.PI * 2;
+      asm.add('rubber', box(0.08, 0.05, 0.46, cx - 0.3 + Math.cos(a) * 0.6, 0.62 + Math.sin(a) * 0.6, cz + s * (cw / 2 + 0.32)));
+    }
+  }
+  asm.add('redPaint', box(cl - 0.1, 0.04, cw - 0.08, cx, bedY, cz));
+  asm.add('blackSteel', cyl(0.07, cw + 0.5, 'z', cx - 0.3, 0.62, cz, 12));
+  asm.add('blackSteel', rbox(cl - 0.4, 0.14, 0.14, cx, bedY - 0.12, cz - 0.6, 0.01), rbox(cl - 0.4, 0.14, 0.14, cx, bedY - 0.12, cz + 0.6, 0.01));
+  // Lanza de tiro con su pie.
+  asm.add('blackSteel', rod({ x: cx + cl / 2 - 0.2, y: bedY - 0.1, z: cz - 0.6 }, { x: cx + cl / 2 + 1.4, y: 0.55, z: cz }, 0.05, 10), rod({ x: cx + cl / 2 - 0.2, y: bedY - 0.1, z: cz + 0.6 }, { x: cx + cl / 2 + 1.4, y: 0.55, z: cz }, 0.05, 10));
+  asm.add('blackSteel', cyl(0.04, 0.5, 'y', cx + cl / 2 + 1.3, 0.28, cz, 10), rbox(0.2, 0.03, 0.2, cx + cl / 2 + 1.3, 0.015, cz, 0.006));
+  asm.into('sprung');
+
+  ctx.actionSeconds = AUGER_SECONDS;
+  const pose = (p: number) => {
+    const raise = stage(p, 0, 0.1);
+    const swing = stage(p, 0.08, 0.42);
+    const lift = stage(p, 0.4, 0.52);
+    return { theta: swing * (Math.PI / 2), phi: -(raise * 0.06 + lift * 0.08) };
+  };
+  return {
+    bedY: bedY + 0.03,
+    flow: (p) => stage(p, 0.52, 0.62),
+    update: (p, nodes, out) => {
+      const { theta, phi } = pose(p);
+      const sw = nodes.augerSwing;
+      const arm = nodes.augerArm;
+      if (sw) sw.rotation.y = theta;
+      if (arm) arm.rotation.z = phi;
+      // Cilindro: la camisa apunta al enganche del brazo y el vástago sale lo que haga falta.
+      const ax = xp + (A0.x - xp) * Math.cos(phi) - (A0.y - yp) * Math.sin(phi);
+      const ay = yp + (A0.x - xp) * Math.sin(phi) + (A0.y - yp) * Math.cos(phi);
+      const c = nodes.augerCyl;
+      const r = nodes.augerRod;
+      if (c) c.rotation.z = Math.atan2(ay - B.y, ax - B.x) - ang0;
+      if (r) {
+        const d = Math.hypot(ax - B.x, ay - B.y) - len0;
+        r.position.set(Math.cos(ang0) * d, Math.sin(ang0) * d, 0);
+      }
+      const cart = nodes.augerCart;
+      if (cart) cart.visible = p > 0 && cargoFx.grain;
+      // Boca: punta del brazo y 0,45 m de manga hacia abajo (en el marco del brazo).
+      const lx = -ARM_LEN + 0.06;
+      const ly = -0.45;
+      const bx = lx * Math.cos(phi) - ly * Math.sin(phi);
+      const by = lx * Math.sin(phi) + ly * Math.cos(phi);
+      out.x = xp + bx * Math.cos(theta);
+      out.y = yp + by;
+      out.z = zp - bx * Math.sin(theta);
+    },
+  };
 }

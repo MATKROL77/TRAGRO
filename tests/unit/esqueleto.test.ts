@@ -41,6 +41,10 @@ function variants(): [string, Config][] {
   out.push(['furgón con puerta lateral', con(defaultConfig('furgon'), [['puertaLateral', true]])]);
   out.push(['furgón isotérmico con puerta lateral y portapallets', con(defaultConfig('furgon'), [['isotermica', true], ['puertaLateral', true], ['portapallets', true]])]);
   out.push(['sider con kit de amarre y portapallets', con(sider, [['kitAmarreSider', true], ['portapallets', true]])]);
+  out.push(['plataforma con rampas, twistlocks 20/40, guinche y kit de amarre', con(defaultConfig('plataforma'), [['rampas', true], ['twistlocks', '2040'], ['guinche', true], ['kitAmarre', true]])]);
+  out.push(['plataforma con twistlocks 20', con(defaultConfig('plataforma'), [['twistlocks', '20']])]);
+  out.push(['tolva con sinfín y pasarela', con(defaultConfig('tolva'), [['sinfin', true], ['pasarela', true]])]);
+  out.push(['batea con apertura neumática del portón', con(defaultConfig('batea'), [['portonNeumatico', true]])]);
   return out;
 }
 

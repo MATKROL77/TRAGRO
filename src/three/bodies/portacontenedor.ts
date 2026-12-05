@@ -83,7 +83,7 @@ export function buildPortacontenedor(ctx: BuildCtx): void {
 }
 
 /** Contenedor ISO: laterales corrugados, techo, frente, puertas con barras, rieles y esquineros. */
-function buildContainer(ctx: BuildCtx, x0: number, x1: number, y0: number, h: number): void {
+export function buildContainer(ctx: BuildCtx, x0: number, x1: number, y0: number, h: number): void {
   const { asm } = ctx;
   const len = x1 - x0;
   const cx = (x0 + x1) / 2;

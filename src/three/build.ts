@@ -49,6 +49,8 @@ export interface BuildCtx {
   busy: (() => boolean)[];
   /** Reciben el ángulo girado por las ruedas en la ruta (tambor de la hormigonera). */
   rollers: ((wheelAngle: number, nodes: Record<string, THREE.Group>) => void)[];
+  /** Duración propia de "Ver en acción" (s) para equipamiento con secuencia más larga (sinfín). */
+  actionSeconds?: number;
 }
 
 export const ease = (t: number): number => {

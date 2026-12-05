@@ -26,6 +26,8 @@ import { buildLandingGear, buildPerimeterFrame, buildRearEnd, buildSideMarking, 
 import { BELLOWS_HEIGHT, LIFT_HEIGHT, buildRunningGear } from './parts/running';
 import { buildCommonEquipment } from './parts/equipamiento';
 import { buildLiftGate, type LiftAction } from './parts/elevadora';
+import { buildRamps } from './parts/rampas';
+import { buildPlatformEquipment } from './parts/plataformaEquip';
 import { createWheelSet, type WheelPose } from './parts/wheels';
 
 export interface TrailerModel {
@@ -41,6 +43,8 @@ export interface TrailerModel {
   /** true mientras haya partículas u otra animación propia en curso. */
   isBusy: () => boolean;
   setAluminium: (alu: boolean) => void;
+  /** Cargas de demostración visibles por grupo (false oculta); ver ui.demos. */
+  setDemos: (d: Record<string, boolean>) => void;
   /** Ruta: ángulo girado por las ruedas y movimiento de la carrocería (cabeceo, rolido, subir/bajar). */
   setWheelRoll: (angle: number) => void;
   /** Detalle de las ruedas según la distancia de la cámara. */
@@ -154,7 +158,9 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
   // Hasta acá, lo que abre la propia caja; con plataforma elevadora eso ocupa solo el primer tramo de "Ver en acción".
   const nBody = ctx.updaters.length;
   const lift = liftKind(cfg);
-  const action: LiftAction | null = lift ? buildLiftGate(ctx, lift) : null;
+  const ramps = !lift && L.tipo === 'plataforma' && cfg.sel.rampas === true;
+  const action: LiftAction | null = lift ? buildLiftGate(ctx, lift) : ramps ? buildRamps(ctx) : null;
+  if (L.tipo === 'plataforma') buildPlatformEquipment(ctx);
 
   const extraLights = cfg.sel.lucesLed === true;
   const beamH = L.tipo === 'tolva' ? 0.3 : 0.2;
@@ -203,6 +209,23 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
   const air = L.suspension === 'neumatica';
   const liftIndex = L.axles.findIndex((a) => a.lifted);
 
+  // Cargas de demostración (contenedor, carga con el kit de amarre): las muestra u oculta el panel.
+  // Durante "Ver en acción" con secuencia propia (rampas, elevadora) se ocultan: la carga es otra.
+  const demoNodes = Object.keys(nodes).filter((n) => n.startsWith('demo_'));
+  const demoState: Record<string, boolean> = {};
+  let acting = false;
+  const applyDemos = () => {
+    const containerOn = nodes.demo_twistlocks !== undefined && demoState.twistlocks !== false;
+    for (const n of demoNodes) {
+      const id = n.slice(5);
+      let on = demoState[id] !== false && !(action && acting);
+      // El contenedor ocupa el piso: la carga del kit de amarre se ve sin él.
+      if (id === 'kitAmarre' && containerOn) on = false;
+      nodes[n].visible = on;
+    }
+  };
+  applyDemos();
+
   const body = { pitch: 0, roll: 0, heave: 0 };
   const bodyAnim: AnimState = { accion: 0, lona: 0, susp: 0, elevado: 0, patas: 0, time: 0, dt: 0 };
   let suspY = 0;
@@ -233,6 +256,10 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
       bodyAnim.dt = a.dt;
     }
     ctx.updaters.forEach((u, i) => u(action && i < nBody ? bodyAnim : a, nodes));
+    if (demoNodes.length && (a.accion > 0) !== acting) {
+      acting = a.accion > 0;
+      applyDemos();
+    }
   };
 
   return {
@@ -240,6 +267,11 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
     key: geometryKey(cfg),
     buckets: built.buckets,
     setAluminium: (alu: boolean) => wheels.setAluminium(alu),
+    setDemos: (d: Record<string, boolean>) => {
+      for (const k of Object.keys(demoState)) delete demoState[k];
+      Object.assign(demoState, d);
+      applyDemos();
+    },
     setWheelRoll: (angle: number) => {
       wheels.setRoll(angle);
       // Piezas que giran con el avance (tambor de la hormigonera).
@@ -252,7 +284,7 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
       body.heave = heave;
       applyBody();
     },
-    actionSeconds: action ? action.seconds : 1 / 0.3,
+    actionSeconds: action ? action.seconds : (ctx.actionSeconds ?? 1 / 0.3),
     layout: L,
     anchors: ctx.anchors,
     livery: ctx.livery,

@@ -12,6 +12,11 @@ import { cargoFx } from '../cargoFx';
 
 export const TIP_ANGLE = (45 * Math.PI) / 180;
 const STAGES = 5;
+/** Apertura extra (rad) que dan los cilindros neumáticos al portón. */
+const PNEU_OPEN = 0.95;
+/** Palanca del portón (sobre la bisagra) y punto fijo de los cilindros, relativos a la bisagra. */
+const LEVER = 0.22;
+const PNEU_BASE = { dx: 0.74, dy: 0.07 };
 
 export function buildBatea(ctx: BuildCtx): void {
   const { asm, L, sel, mats } = ctx;
@@ -23,6 +28,9 @@ export function buildBatea(ctx: BuildCtx): void {
   const x1 = L.frontX;
   const rz = L.railZ;
   const libro = sel.porton === 'libro';
+  // Apertura neumática desde la cabina (solo portón basculante).
+  const pneu = !libro && sel.portonNeumatico === true;
+  let aimPneu: ((nodes: Record<string, THREE.Group>, rel: number) => void) | null = null;
   const pivot: [number, number, number] = [x0 + 0.42, L.deckY + 0.03, 0];
 
   asm.node('bed', 'sprung', pivot);
@@ -145,6 +153,7 @@ export function buildBatea(ctx: BuildCtx): void {
       asm.add('chrome', cyl(0.022, 0.06, 'z', x0 + 0.01, top + 0.03, s * (hw + 0.07), 12));
     }
     asm.into('bed');
+    if (pneu) aimPneu = buildPneumaticGate(ctx, { x0, x1, top, hw });
     // Trabas automáticas inferiores.
     for (const z of [-0.62, 0.62]) asm.add('chassisPaint', rbox(0.14, 0.07, 0.05, x0 + 0.05, fy - 0.05, z, 0.008), rbox(0.03, 0.1, 0.05, x0 - 0.02, fy - 0.02, z, 0.006));
   } else {
@@ -256,8 +265,11 @@ export function buildBatea(ctx: BuildCtx): void {
       if (nodes.gateL) nodes.gateL.rotation.y = -open;
       if (nodes.gateR) nodes.gateR.rotation.y = open;
     } else if (nodes.gate) {
-      // Cuelga libre: se mantiene vertical mientras la cuba se inclina.
-      nodes.gate.rotation.z = -tip * 1.04;
+      // Cuelga libre: se mantiene vertical mientras la cuba se inclina. Con apertura neumática,
+      // los cilindros además lo abren hacia arriba apenas empieza el vuelco.
+      const rel = -tip * 1.04 - (pneu ? stage(a.accion, 0, 0.16) * PNEU_OPEN : 0);
+      nodes.gate.rotation.z = rel;
+      aimPneu?.(nodes, rel);
     }
     tarp?.update(Math.max(a.lona, stage(a.accion, 0, 0.18)));
 
@@ -292,4 +304,69 @@ export function buildBatea(ctx: BuildCtx): void {
     }
     eye.position.y = offset + Lb + 0.02;
   });
+}
+
+/**
+ * Apertura neumática del portón desde la cabina: una palanca sobre cada bisagra, un cilindro de aire
+ * por lado (camisa de aluminio y vástago cromado) fijado a la cuba, la electroválvula en el frente y
+ * las mangueras por el borde superior. Al volcar, los cilindros abren el portón solos.
+ */
+function buildPneumaticGate(ctx: BuildCtx, o: { x0: number; x1: number; top: number; hw: number }): (nodes: Record<string, THREE.Group>, rel: number) => void {
+  const { asm } = ctx;
+  const hx = o.x0 + 0.01;
+  const hy = o.top + 0.03;
+  const bx = hx + PNEU_BASE.dx;
+  const by = hy + PNEU_BASE.dy;
+  const len0 = Math.hypot(hx - bx, hy + LEVER - by);
+  const ang0 = Math.atan2(hy + LEVER - by, hx - bx);
+  const body = 0.42;
+  for (const s of [1, -1]) {
+    const z = s * (o.hw + 0.1);
+    const tag = s === 1 ? 'R' : 'L';
+    // Palanca soldada al portón, arriba de la bisagra.
+    asm.into('gate');
+    asm.add('chassisPaint', rbox(0.06, LEVER + 0.05, 0.02, hx, hy + LEVER / 2, z, 0.006));
+    asm.add('chrome', cyl(0.016, 0.05, 'z', hx, hy + LEVER, z, 10));
+    // Soporte fijo en la cuba.
+    asm.into('bed');
+    asm.add('chassisPaint', rbox(0.1, 0.12, 0.05, bx + 0.02, by - 0.02, z - s * 0.03, 0.008));
+    // Cilindro: camisa que apunta a la palanca y vástago que entra o sale.
+    asm.node(`pneuCyl${tag}`, 'bed', [bx, by, z]);
+    asm.into(`pneuCyl${tag}`);
+    asm.add('aluBrushed', tfCyl(bx, by, z, ang0, 0.012, body, 0.034));
+    asm.add('blackSteel', tfCyl(bx, by, z, ang0, 0, 0.03, 0.04), tfCyl(bx, by, z, ang0, body - 0.02, 0.03, 0.04));
+    asm.node(`pneuRod${tag}`, `pneuCyl${tag}`, [bx, by, z]);
+    asm.into(`pneuRod${tag}`);
+    asm.add('chrome', tfCyl(bx, by, z, ang0, body - 0.04, len0 - body + 0.04, 0.014));
+    // Manguera de aire por el borde superior hasta la electroválvula del frente.
+    asm.into('bed');
+    asm.add('rubber', pipe([[bx + 0.05, by + 0.02, z], [bx + 0.3, o.top + 0.06, z - s * 0.02], [o.x1 - 0.3, o.top + 0.06, z - s * 0.02], [o.x1 - 0.06, o.top - 0.12, s * (o.hw - 0.1)]], 0.007, 5, true));
+  }
+  // Electroválvula con su caja en el frente de la cuba (se comanda desde la cabina).
+  asm.add('blackSteel', rbox(0.1, 0.16, 0.24, o.x1 - 0.02, o.top - 0.2, 0, 0.012));
+  asm.add('aluBrushed', rbox(0.04, 0.08, 0.14, o.x1 + 0.05, o.top - 0.2, 0, 0.008));
+  for (const s of [1, -1]) asm.add('rubber', pipe([[o.x1 + 0.05, o.top - 0.2, s * 0.05], [o.x1 + 0.06, o.top - 0.12, s * 0.4], [o.x1 - 0.06, o.top - 0.12, s * (o.hw - 0.1)]], 0.007, 5, true));
+  ctx.anchors.portonNeumatico = [o.x0 + 0.4, o.top + 0.1, o.hw + 0.12];
+  asm.into('bed');
+  // Apunta los cilindros a la palanca del portón (ángulo `rel` del portón respecto de la cuba).
+  return (nodes, rel) => {
+    const lx = hx - LEVER * Math.sin(rel);
+    const ly = hy + LEVER * Math.cos(rel);
+    const ang = Math.atan2(ly - by, lx - bx);
+    const d = Math.hypot(lx - bx, ly - by) - len0;
+    for (const tag of ['R', 'L']) {
+      const c = nodes[`pneuCyl${tag}`];
+      const r = nodes[`pneuRod${tag}`];
+      if (c) c.rotation.z = ang - ang0;
+      if (r) r.position.set(Math.cos(ang0) * d, Math.sin(ang0) * d, 0);
+    }
+  };
+}
+
+/** Cilindro a lo largo del ángulo `ang` (en el plano XY) desde (x, y): de `from` a `from + len`. */
+function tfCyl(x: number, y: number, z: number, ang: number, from: number, len: number, r: number): THREE.BufferGeometry {
+  const g = cyl(r, len, 'x', 0, 0, 0, 14);
+  g.translate(from + len / 2, 0, 0);
+  g.rotateZ(ang);
+  return g.translate(x, y, z);
 }
