@@ -20,8 +20,6 @@ mkdirSync(out, { recursive: true });
 /** Piezas: id de Poly Haven → nodos que se conservan (por prefijo) → nombre de salida. */
 export const PIECES = [
   // la malla trae el alfa en un mapa aparte (wire_alpha): se une al color base y el material pasa a MASK
-  { id: 'modular_chainlink_fence', name: 'fence_panel', keep: ['modular_chainlink_fence_double'], alpha: { material: 'modular_chainlink_fence_wire', map: 'wire_alpha' } },
-  { id: 'modular_chainlink_fence', name: 'fence_post', keep: ['modular_chainlink_fence_post'], exact: true },
   // pieza de fondo: texturas a 512 px también en medium/high (presupuesto de high)
   { id: 'concrete_road_barrier', name: 'road_barrier', keep: [''], maxSize: 512 },
   { id: 'old_tyre', name: 'tyre', keep: [''] },

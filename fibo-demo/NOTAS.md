@@ -104,6 +104,13 @@ Decisiones, supuestos y desvíos respecto de `docs/fibo/investigacion-fibo-colle
 - **Planta (primera versión):** una sola escalera (+X) desde la losa a una plataforma de servicio que rodea el tambor, con rellano y baranda con rodapié; escalera del silo en dos tramos con descanso lateral y jaulas que no lo atraviesan; logo fibo en la virola superior; la cinta nace bajo la compuerta (supuesto: `conveyor_inlet.x = 0` en F/FS/FP); agua conectada.
 - **Agua — supuestos a confirmar con fibo:** publicado: tanque de 3 cámaras y reciclaje en circuito cerrado. Supuesto: desagüe del lavado por caño a la cámara 1, rebalse por escotaduras alternadas, bomba sumergible en la cámara 3 y cañería de retorno al mezclador, turbidez distinta por cámara.
 
+## Cielo nuevo y escala (feedback del cliente)
+
+- El fondo proyectado al piso (`GroundedSkybox` con "driving_school") estiraba todo lo que no era piso (árboles, un pórtico) y lo volvía gigante al lado de la planta: la planta parecía de juguete. Se reemplazó por un cielo en el infinito, el HDRI CC0 "kloofendal_48d_partly_cloudy" (Poly Haven): sol a 48°, nubes y una ciudad **lejana** en el horizonte, así que la escala se lee bien.
+- Todo lo que queda debajo del horizonte es 3D: playón de asfalto alrededor del predio y un campo de pasto seco (foto aérea CC0 "aerial_grass_rock", 15 m por repetición, con antirrepetición y variación en shader) de 2,6 km de radio que se funde con la franja del horizonte de la foto. Bruma lineal 140–2600 m hacia el tono del horizonte (#9ba0ae): no toca el predio.
+- Se quitó el receptor de sombras (ShadowMaterial): ahora las sombras caen sobre el playón y el campo.
+- Plano lejano de la cámara: 3000 m (cercano 0,25 m).
+- Escalera del silo: el descanso ya no atraviesa el tramo inferior; arranca al costado (paso lateral entre los parantes prolongados 1,1 m) y el tramo superior apoya sobre el descanso.
 ## Etapa v2 — Planta realista (sesión "planta", rama `claude/demo-fibo-planta`)
 
 Referencias visuales (solo miradas, no incluidas en el repo): foto principal de fibo Collect (silo blanco, cinta con manga negra, kiosco), foto de Videbaek (planta amarilla, plataforma y escalera del lado del tanque) y render del FP + Inliner.

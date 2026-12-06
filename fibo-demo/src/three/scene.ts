@@ -2,7 +2,7 @@
 // compileAsync antes de mostrar, calidad adaptativa y presets de cámara.
 import {
   NeutralToneMapping, BoxGeometry, Color, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh,
-  MeshBasicMaterial, MeshStandardMaterial, PCFShadowMap, PlaneGeometry, ShadowMaterial, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, Vector3, WebGLRenderer, type Object3D, type Texture,
+  MeshStandardMaterial, PCFShadowMap, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, Vector3, WebGLRenderer, type Object3D, type Texture,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -15,8 +15,7 @@ import { buildPlant } from './build-plant';
 import { buildContactShadows, buildDimensions, buildPad, buildVehicle } from './build-site';
 import { buildRoad, buildYard, buildYardProps, yardRect } from './build-yard';
 import { buildTruck } from './build-truck';
-import { GROUND, HORIZON, loadKtx, loadModels, loadSky, resetModels, resetSky, SKY_ROT, SUN_COLOR, SUN_DIR, type Models, type Sky } from './env-assets';
-import { GroundedSkybox } from 'three/examples/jsm/objects/GroundedSkybox.js';
+import { HORIZON, loadKtx, loadModels, loadSky, resetModels, resetSky, SKY_ROT, SUN_COLOR, SUN_DIR, STUDIO_SUN_DIR, type Models, type Sky } from './env-assets';
 import { MaterialLib } from './materials';
 import type { Post } from './post';
 import { collisionBoxes, collisions, computePlan, type Box2, type Plan } from './plan';
@@ -54,7 +53,7 @@ const PP_Y = 0.6;
 /** Fondo del modo Studio (color de interfaz, no dato del producto). */
 const STUDIO_BG = '#eceeed';
 /** Intensidades calibradas con AgX (escena, no producto). */
-const LIGHT = { site: { sun: 3.1, env: 0.9, hemi: 0.12, color: '#fffaf4' }, studio: { sun: 2.8, env: 0.7, hemi: 0.3, color: '#fffaf3' } };
+const LIGHT = { site: { sun: 3.6, env: 1.15, hemi: 0.12, color: '#fffaf4' }, studio: { sun: 2.8, env: 0.7, hemi: 0.3, color: '#fffaf3' } };
 const r2 = (n: number) => Math.round(n * 20) / 20;
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
@@ -116,7 +115,7 @@ export class FiboScene {
 
   constructor(private readonly stage: HTMLElement, private readonly cfg: FiboConfig, private readonly events: SceneEvents, choice: QualityChoice, probeGpu: string) {
     const vc = cfg.visual_details.camera;
-    this.camera = new PerspectiveCamera(vc.fov, 1, 0.1, 600);
+    this.camera = new PerspectiveCamera(vc.fov, 1, 0.25, 3000);
     this.choice = choice;
     const hw = readHardware();
     hw.gpu = probeGpu;
@@ -237,7 +236,6 @@ export class FiboScene {
       // El entorno PMREM del cielo pertenece al contexto anterior.
       this.sky = null;
       resetSky();
-      if (this.skybox) { this.scene.remove(this.skybox); this.skybox.geometry.dispose(); (this.skybox.material as MeshBasicMaterial).dispose(); this.skybox = null; }
       if (this.ready) this.loadMedia();
     }
     if (this.view) this.applyAtmosphere();
@@ -549,58 +547,33 @@ export class FiboScene {
   private models: Models | null = null;
   /** Se incrementa con cada MaterialLib nueva (cambio de tier, manual o automático). */
   private libGen = 0;
-  /** Foto del predio proyectada al piso (Site). */
-  private skybox: GroundedSkybox | null = null;
-  /** Receptor de sombras sobre el piso de la foto (solo tiers con sombras). */
-  private catcher: Mesh | null = null;
   private applyAtmosphere(): void {
     const site = this.view?.environment !== 'studio';
     const fog = this.scene.fog as Fog;
     const L = site ? LIGHT.site : LIGHT.studio;
-    if (this.sky && !this.skybox) {
-      const sb = new GroundedSkybox(this.sky.background, GROUND.height, GROUND.radius, 96);
-      const m = sb.material as MeshBasicMaterial;
-      m.toneMapped = false;
-      m.fog = false;
-      sb.position.y = GROUND.height - 0.02; // piso de la foto 2 cm bajo la losa
-      sb.rotation.y = SKY_ROT;
-      sb.renderOrder = -10;
-      sb.userData.noAO = true;
-      sb.name = 'grounded-skybox';
-      this.skybox = sb;
-      this.scene.add(sb);
-    }
-    if (!this.catcher) {
-      // ShadowMaterial: opacidad calibrada con las sombras de los neumáticos y postes de la foto (supuesto visual).
-      const c = new Mesh(new PlaneGeometry(GROUND.radius * 1.4, GROUND.radius * 1.4).rotateX(-Math.PI / 2), new ShadowMaterial({ opacity: 0.42, color: 0x1a1612 }));
-      c.position.y = -0.015;
-      c.receiveShadow = true;
-      c.renderOrder = -5;
-      c.userData.noAO = true;
-      c.name = 'shadow-catcher';
-      this.catcher = c;
-      this.scene.add(c);
-    }
-    if (this.skybox) this.skybox.visible = site;
-    this.catcher.visible = site && this.settings.shadows;
     if (site) {
-      this.scene.background = new Color(HORIZON);
+      // cielo en el infinito (la ciudad del horizonte queda lejos: escala real); el piso hasta el horizonte es 3D
+      this.scene.background = this.sky ? this.sky.background : new Color(HORIZON);
+      this.scene.backgroundRotation.set(0, this.sky ? SKY_ROT : 0, 0);
       this.scene.environment = this.sky ? this.sky.env : this.envTex;
       this.scene.environmentRotation.set(0, this.sky ? SKY_ROT : 0, 0);
-      // la foto ya trae la profundidad: sin bruma propia
+      // bruma aérea: nada en el predio (≤ 60 m); el campo lejano toma el tono del horizonte de la foto
       fog.color.set(HORIZON);
-      fog.near = 2000; fog.far = 4000;
+      fog.near = 140; fog.far = 2600;
     } else {
       this.scene.background = new Color(STUDIO_BG);
+      this.scene.backgroundRotation.set(0, 0, 0);
       this.scene.environment = this.envTex;
       this.scene.environmentRotation.set(0, 0, 0);
       fog.color.set(STUDIO_BG);
       fog.near = 70; fog.far = 160;
     }
-    this.scene.environmentIntensity = L.env;
+    // en low el entorno sale del JPG tonemapeado (más oscuro que el HDR): se compensa (calibrado con la sonda)
+    this.scene.environmentIntensity = L.env * (site && this.sky && !this.sky.fromHdr ? 1.25 : 1);
     this.sun.intensity = L.sun;
     this.sun.color.set(L.color);
     this.hemi.intensity = L.hemi;
+    this.fitShadowCamera(); // la luz principal de Studio no es el sol del cielo
   }
 
   /** Después del primer frame: cielo HDRI y texturas KTX2 del tier (desde KV). */
@@ -639,14 +612,15 @@ export class FiboScene {
 
   /** Ajusta el frustum de la sombra del sol a la planta + el patio, en espacio de luz (incluye lo alto: silo, mástiles). */
   private fitShadowCamera(): void {
-    if (!this.settings.shadows) return;
+    if (!this.plan) return;
     const c = this.plan.content, y = yardRect(this.plan);
     const xMin = Math.min(c.xMin, y.xMin), xMax = Math.max(c.xMax, y.xMax), zMin = Math.min(c.zMin, y.zMin), zMax = Math.max(c.zMax, y.zMax);
     const cx = (xMin + xMax) / 2, cz = (zMin + zMax) / 2;
     const top = Math.max(this.plan.maxHeight, 8.5) + 0.5;
     this.sun.target.position.set(cx, 0, cz);
-    this.sun.position.set(cx, 0, cz).addScaledVector(SUN_DIR, 80);
+    this.sun.position.set(cx, 0, cz).addScaledVector(this.view?.environment === 'studio' ? STUDIO_SUN_DIR : SUN_DIR, 80);
     this.sun.target.updateMatrixWorld();
+    if (!this.settings.shadows) return;
     const view = new Matrix4().lookAt(this.sun.position, this.sun.target.position, new Vector3(0, 1, 0));
     view.setPosition(this.sun.position);
     view.invert();
@@ -702,13 +676,20 @@ export class FiboScene {
       case 'plant': {
         const pb = p.plantBox;
         bx = box(pb.xMin, pb.xMax, p.rimTop, pb.zMin, pb.zMax);
-        az = -150; el = 24;
+        az = -150; el = 17;
+        break;
+      }
+      case 'mixing': {
+        // Paso "Mixing & water": plataforma, escalera y tanque de agua están del lado −X
+        const pb = p.plantBox;
+        bx = box(pb.xMin - 1.5, pb.xMax, p.rimTop, pb.zMin, pb.zMax);
+        az = -168; el = 17;
         break;
       }
       case 'conveyor': {
         const c = p.conveyor;
         bx = box(c.inlet.x - 1, c.endX + 1, c.outletY + 0.6, c.inlet.z - 3, c.inlet.z + 3);
-        az = -100; el = 28;
+        az = -100; el = 18;
         break;
       }
       case 'cement': {
@@ -723,8 +704,15 @@ export class FiboScene {
         for (const y of [0, ref.h]) for (const [dx, dz] of [[-ref.w / 2, -ref.l / 2], [ref.w / 2, -ref.l / 2], [-ref.w / 2, ref.l / 2], [ref.w / 2, ref.l / 2]]) pts.push(new Vector3(v.x + dx, y, v.z + dz));
         let mz = 0, mx = 0;
         for (const q of pts) { mx += q.x; mz += q.z; }
-        const dirC = this.dirFrom(-110, this.camera.aspect < 0.85 ? 30 : 22);
+        const dirC = this.dirFrom(-110, this.camera.aspect < 0.85 ? 22 : 15);
         return this.framed(pts, new Vector3(mx / pts.length, top * 0.35, mz / pts.length), dirC, 1);
+      }
+      case 'inlet': {
+        // Arranque de la cinta bajo la compuerta del mezclador: toma baja, entre las patas de la planta.
+        const c = p.conveyor;
+        bx = box(c.inlet.x - 1.2, c.inlet.x + 2.4, c.inlet.y + 1.4, c.inlet.z - 1.2, c.inlet.z + 1.2);
+        az = -70; el = 8; fill = 0.9;
+        break;
       }
       case 'kiosk': {
         const k = p.kiosk;
@@ -753,10 +741,10 @@ export class FiboScene {
         break;
     }
     // En vertical (celular) la huella en planta limita el ancho: más elevación aprovecha el alto.
-    if (this.camera.aspect < 0.85 && name !== 'kiosk') el += vc.portrait_extra_elevation_deg;
+    if (this.camera.aspect < 0.85 && name !== 'kiosk' && name !== 'inlet') el += vc.portrait_extra_elevation_deg;
     const dir = this.dirFrom(az, el);
     const target = new Vector3((bx.min.x + bx.max.x) / 2, bx.max.y * 0.45, (bx.min.z + bx.max.z) / 2);
-    if (name === 'overview' || !['plant', 'conveyor', 'cement', 'kiosk', 'silo', 'vehicle'].includes(name)) {
+    if (name === 'overview' || !['plant', 'mixing', 'conveyor', 'inlet', 'cement', 'kiosk', 'silo', 'vehicle'].includes(name)) {
       // Conjunto planta + cinta + vehículo + kiosco (+ techo del silo); no el predio ni los equipos sueltos.
       const plantTop = Math.max(p.rimTop, this.cfg.parts.mixer.drive_top_y.value, p.inliner?.height ?? 0);
       const pts: Vector3[] = [];
@@ -771,7 +759,7 @@ export class FiboScene {
       for (const [dx, dz] of [[-r, -r], [r, -r], [-r, r], [r, r]]) pts.push(new Vector3(s.x + dx, top, s.z + dz));
       let mx = 0, mz = 0;
       for (const q of pts) { mx += q.x; mz += q.z; }
-      return this.framed(pts, new Vector3(mx / pts.length, plantTop * 0.6, mz / pts.length), dir, fill);
+      return this.framed(pts, new Vector3(mx / pts.length, plantTop * 0.6, mz / pts.length), dir, fill * 0.94); // margen arriba: cielo sobre el silo
     }
     return this.framed(bx, target, dir, fill);
   }

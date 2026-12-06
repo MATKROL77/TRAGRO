@@ -129,3 +129,58 @@ export function addRadialFade(mat: MeshStandardMaterial, u: { value: { x: number
       }`);
   });
 }
+
+/**
+ * Antirrepetición para pisos grandes: mezcla el mapa con una segunda lectura girada y a otra escala, con un peso
+ * de ruido en espacio de mundo (las repeticiones de 15 m dejan de verse en el campo). Llamar después de
+ * addMacroVariation (reemplaza el include de map_fragment).
+ */
+export function addAntiTile(mat: MeshStandardMaterial): void {
+  patchMaterial(mat, 'anti-tile', (shader) => {
+    worldVarying(shader);
+    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#ifdef USE_MAP
+      {
+        vec4 rkA = texture2D(map, vMapUv);
+        vec4 rkB = texture2D(map, mat2(0.8, -0.6, 0.6, 0.8) * vMapUv * 0.37 + vec2(0.13, 0.71));
+        float rkW = smoothstep(0.3, 0.7, rkFbm(vec3(vRkWorld.x, 0.0, vRkWorld.z) * 0.035));
+        diffuseColor *= mix(rkA, rkB, rkW);
+      }
+      #endif`);
+  });
+}
+
+/**
+ * Lectura real de un playón de asfalto (espacio de mundo, sin texturas extra): paños de reparación rectangulares
+ * de borde nítido (grilla de 7 m, ~1 de cada 4 celdas), fisuras finas (ruido "ridged" atenuado por zonas) y manchas
+ * de humedad grandes. Barato: un par de ruidos por fragmento.
+ */
+export function addAsphaltWear(mat: MeshStandardMaterial): void {
+  patchMaterial(mat, 'asphalt-wear', (shader) => {
+    worldVarying(shader);
+    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+    {
+      vec2 w = vRkWorld.xz;
+      // paños de reparación: rectángulo dentro de una celda de 7 m
+      vec2 cell = floor(w / 7.0);
+      float h = rkHash(vec3(cell, 4.2));
+      vec2 f = fract(w / 7.0);
+      vec2 lo = vec2(0.12, 0.15) + 0.2 * vec2(rkHash(vec3(cell, 1.3)), rkHash(vec3(cell, 2.7)));
+      vec2 hi = lo + vec2(0.35, 0.3) + 0.25 * vec2(rkHash(vec3(cell, 5.1)), rkHash(vec3(cell, 6.6)));
+      float inside = step(lo.x, f.x) * step(f.x, hi.x) * step(lo.y, f.y) * step(f.y, hi.y);
+      float patchK = inside * step(0.74, h);
+      diffuseColor.rgb *= mix(1.0, h > 0.87 ? 0.72 : 1.12, patchK);
+      // borde sellado del paño (línea oscura de 4 cm)
+      vec2 e = min(abs(f - lo), abs(f - hi)) * 7.0;
+      float edge = step(0.74, h) * step(lo.x - 0.006, f.x) * step(f.x, hi.x + 0.006) * step(lo.y - 0.006, f.y) * step(f.y, hi.y + 0.006) * (1.0 - smoothstep(0.02, 0.045, min(e.x, e.y)));
+      diffuseColor.rgb *= 1.0 - 0.45 * edge;
+      // fisuras: ruido ridged fino, solo en algunas zonas
+      float n = rkNoise(vec3(w * 0.9, 0.0)) * 0.6 + rkNoise(vec3(w * 2.3, 3.0)) * 0.4;
+      float crack = 1.0 - smoothstep(0.0, 0.018, abs(n - 0.5));
+      crack *= smoothstep(0.55, 0.75, rkNoise(vec3(w * 0.08, 7.0)));
+      diffuseColor.rgb *= 1.0 - 0.55 * crack;
+      // manchas de humedad / aceite grandes
+      float stain = smoothstep(0.62, 0.8, rkFbm(vec3(w * 0.05, 11.0)));
+      diffuseColor.rgb *= 1.0 - 0.22 * stain;
+    }`);
+  });
+}

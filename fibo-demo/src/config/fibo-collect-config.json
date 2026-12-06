@@ -3780,7 +3780,8 @@
       "dimensions": "Dimensions",
       "driver": "Driver's view",
       "close_menu": "Close menu",
-      "credits": "Credits"
+      "credits": "Credits",
+      "inlet": "Conveyor inlet"
     },
     "units": {
       "m": "m",
@@ -3933,8 +3934,8 @@
       "intro": "Third-party media used in this demo. The fibo plant is modelled in code from public fibo intercon data.",
       "close": "Close",
       "items": {
-        "env": "Site photo: “Driving School” HDRI by Sergej Majboroda, Poly Haven (CC0).",
-        "models": "Fence, road barriers, tyres, utility box, security camera, barrels, crates and cement bags: Poly Haven models (CC0).",
+        "env": "Sky: “Kloofendal 48d Partly Cloudy” HDRI by Greg Zaal, Poly Haven (CC0). Field: “Aerial Grass Rock” texture by Rob Tuytel, Poly Haven (CC0).",
+        "models": "Road barriers, tyres, utility box, security camera, barrels, crates and cement bags: Poly Haven models (CC0).",
         "tex": "Asphalt, gravel, galvanized steel and diamond plate textures: ambientCG (CC0).",
         "basis": "Basis Universal transcoder: Binomial LLC (Apache 2.0).",
         "font": "Noto Sans: Google (SIL Open Font License 1.1).",
@@ -4094,11 +4095,11 @@
       "min_distance": 6,
       "max_distance": 110,
       "azimuth_deg": -32,
-      "elevation_deg": 12,
+      "elevation_deg": 8,
       "fit_margin": 1.08,
       "min_polar_margin_deg": 3,
       "azimuth_deg_fp": -64,
-      "portrait_extra_elevation_deg": 8,
+      "portrait_extra_elevation_deg": 5,
       "kiosk_fill": 0.72
     },
     "colors": {
@@ -4147,7 +4148,7 @@
         "water",
         "winter"
       ],
-      "camera": "plant"
+      "camera": "mixing"
     },
     {
       "id": "cement",
