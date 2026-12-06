@@ -3781,7 +3781,9 @@
       "driver": "Driver's view",
       "close_menu": "Close menu",
       "credits": "Credits",
-      "inlet": "Conveyor inlet"
+      "inlet": "Conveyor inlet",
+      "action": "See it in action",
+      "action_stop": "Stop"
     },
     "units": {
       "m": "m",

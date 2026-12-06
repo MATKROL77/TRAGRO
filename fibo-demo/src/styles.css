@@ -121,9 +121,14 @@ button { -webkit-tap-highlight-color: transparent; }
 .tb-sep { width: 1px; height: 24px; background: var(--c-grey-light); margin: 0 4px; flex: none; }
 .tb-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 13px; background: transparent; color: var(--c-primary); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color var(--t), color var(--t); }
 .tb-btn.tb-icon { padding: 0; justify-content: center; }
+/* "See it in action": acción principal del visor */
 .tb-btn.tb-icon .tb-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .tb-btn:hover { background: rgb(0 61 51 / 0.07); }
 .tb-btn[aria-pressed='true'], .tb-btn[aria-expanded='true'] { background: var(--c-primary); color: var(--c-white); }
+/* "See it in action": acción principal del visor (después del hover genérico, que no la apaga) */
+.tb-btn.tb-action, .tb-btn.tb-action:hover { background: var(--c-accent); color: var(--c-white); }
+.tb-btn.tb-action:hover { filter: brightness(1.06); }
+.tb-btn.tb-action[aria-pressed='true'] { background: var(--c-primary); }
 .tb-seg { display: inline-flex; padding: 2px; gap: 2px; background: rgb(0 61 51 / 0.06); border-radius: 13px; }
 .seg-btn { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--c-primary); font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color var(--t), box-shadow var(--t); }
 .seg-btn[aria-pressed='true'], .seg-btn[aria-checked='true'] { background: var(--c-white); box-shadow: var(--shadow-sm), 0 0 0 1px rgb(0 61 51 / 0.12); }

@@ -14,6 +14,7 @@ export interface ToolbarHandlers {
   onCapture(): void;
   onFullscreen(): void;
   onCredits(opener: HTMLElement): void;
+  onAction(): void;
 }
 
 const PRESETS = ['overview', 'plant', 'conveyor', 'inlet', 'kiosk', 'silo'];
@@ -116,6 +117,9 @@ export function mountToolbar(root: HTMLElement, cfg: FiboConfig, view: ViewState
   morePop.append(credits);
   popover(moreBtn, morePop);
 
+  // "See it in action": ciclo de carga del vehículo (botón destacado; vuelve a "play" al terminar)
+  const action = btn('tb-action', 'play', t(cfg, 'view.action'), { id: 'action-btn', 'aria-pressed': 'false' });
+  action.addEventListener('click', () => handlers.onAction());
   const capture = btn('tb-icon', 'image', t(cfg, 'view.capture'), { id: 'capture-btn' });
   capture.addEventListener('click', () => handlers.onCapture());
   const full = btn('tb-icon', 'fullscreen', t(cfg, 'view.fullscreen'), { id: 'fullscreen-btn', 'aria-pressed': 'false' });
@@ -123,6 +127,7 @@ export function mountToolbar(root: HTMLElement, cfg: FiboConfig, view: ViewState
   if (!document.fullscreenEnabled) full.hidden = true;
 
   const bar = h('div', { class: 'tb', role: 'toolbar', 'aria-label': t(cfg, 'view.toolbar_label') },
+    action, h('span', { class: 'tb-sep', 'aria-hidden': 'true' }),
     h('div', { class: 'tb-anchor' }, camBtn, camPop),
     h('span', { class: 'tb-sep', 'aria-hidden': 'true' }), seg,
     h('span', { class: 'tb-sep', 'aria-hidden': 'true' }), dims, veh,
@@ -143,5 +148,12 @@ export function mountToolbar(root: HTMLElement, cfg: FiboConfig, view: ViewState
       full.querySelector('.tb-text')!.textContent = label;
     },
     hide() { root.hidden = true; },
+    setAction(on: boolean) {
+      action.setAttribute('aria-pressed', String(on));
+      const label = t(cfg, on ? 'view.action_stop' : 'view.action');
+      action.setAttribute('aria-label', label);
+      action.title = label;
+      action.innerHTML = `${icon(on ? 'stop' : 'play', 20)}<span class="tb-text">${label}</span>`;
+    },
   };
 }

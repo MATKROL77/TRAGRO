@@ -490,6 +490,18 @@ async function captures(browser) {
   await page.evaluate(() => window.__fibo.camera('vehicle'));
   await settle(page, 3500);
   await page.screenshot({ path: `${shots}/desktop-pickup-lateral.png` });
+  // "See it in action": el botón arranca el ciclo, el montón de hormigón crece en la caja y al terminar vuelve el reposo
+  await page.click('#action-btn');
+  await page.waitForTimeout(4500);
+  const mid = await page.evaluate(() => ({ pressed: document.getElementById('action-btn').getAttribute('aria-pressed'), running: window.__fibo.actionRunning() }));
+  await page.screenshot({ path: `${shots}/desktop-see-it-in-action.png` });
+  await page.waitForTimeout(6500);
+  const end = await page.evaluate(() => ({ pressed: document.getElementById('action-btn').getAttribute('aria-pressed'), running: window.__fibo.actionRunning(), heap: window.__fibo.heapScale() }));
+  const fa = Number((await page.evaluate(() => window.__fibo.debug().frames))[0]);
+  await page.waitForTimeout(1500);
+  const fb = Number((await page.evaluate(() => window.__fibo.debug().frames))[0]);
+  check(mid.pressed === 'true' && mid.running && end.pressed === 'false' && !end.running && end.heap > 0.3 && fb - fa <= 2,
+    `See it in action: corre (${mid.running}), termina (${!end.running}), montón ${end.heap?.toFixed?.(2)} m, ${fb - fa} frames en reposo después`);
   // Overview activo y cambio a FP2200: el preset se vuelve a aplicar con el ángulo de FP
   await camera(page, 'overview');
   await settle(page, 1500);

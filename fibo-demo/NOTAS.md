@@ -124,3 +124,11 @@ Referencias visuales (solo miradas, no incluidas en el repo): foto principal de 
 - **Colores.** Se quitaron los grises azulados (`hopper_dark`, `vibrator_motor`, `conveyor_frame`, cubierta del generador) de las piezas de la planta. Evidencia en fotos: motorreductores azules (cintas de pesaje, tornillo), vibradores rojos, tapa amarilla del tambor motriz, manga y capota negras, bastidor de cinta y escalera del silo galvanizados, barandas de la plataforma del color de la planta. **Sin evidencia → gris neutro o galvanizado (supuesto):** accionamiento del mezclador, compuerta, placas base, cilindro hidráulico, generador. El color elegido en el paso 6 se aplica a: tolvas, bastidor, mezclador, silo, tanque, barandas y escalera de la plataforma.
 - **Rótulo del silo.** Rótulo tipográfico "fibo" provisorio (sin isotipo: el logo oficial no está autorizado) en la virola superior, uno centrado a −20° (F/FS) o −32° (FP) del eje +X, de modo que el arco de ≈95° cubre el carril y la vista inicial, y otro del lado opuesto. Sin banda alrededor.
 - El galvanizado KTX2 (tier high) se ve con UV en metros ×3 en las chapas largas (`Kit.boxM`): a 1:1 la flor del galvanizado parecía madera.
+
+## Fase 5 (primera entrega): "See it in action" y entrada de cámara
+
+- Botón destacado "See it in action" en la barra del visor (primero a la izquierda). Ciclo de 9,5 s: cámara propia ("action": caja del vehículo y manga, desde el lado libre del carril), cinta en marcha, chorro de hormigón desde la boca de la manga (1,2–7,6 s) y montón de hormigón fresco que crece en la caja (1,5–7,9 s; medio elipsoide irregular de ≈ 1,7 × 2,6 × 0,42 m, supuesto). Se puede cortar con el mismo botón ("Stop"); el montón queda hasta el próximo cambio. Si el vehículo estaba oculto, se muestra.
+- Movimiento reducido: sin animación; se muestra el resultado final (montón lleno) en la misma cámara.
+- Entrada de cámara al cargar: desde más lejos y girada ~30° hasta la vista inicial en 1,9 s (no con movimiento reducido ni en navegadores automatizados, para que los tests sean deterministas).
+- Render on demand: el loop corre solo durante el ciclo; al terminar vuelve a 0 frames en reposo (test e2e).
+- Pendiente de esta fase: áridos sobre la cinta, giro del mezclador, ruedas animables, preset a la altura del conductor con los ojos de la cabina LCT.

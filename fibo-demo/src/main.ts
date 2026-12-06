@@ -104,6 +104,19 @@ const toolbar = mountToolbar($('view-tools'), CONFIG, view, {
     a.remove();
   },
   onCredits(opener) { void import('./ui/dialogs').then((d) => d.openCredits(CONFIG, opener)); },
+  onAction() {
+    if (!scene) return;
+    if (scene.actionRunning) { scene.stopAction(true); return; }
+    hideHelp();
+    if (!view.show_vehicle) {
+      view.show_vehicle = true;
+      document.querySelector('[data-view=show_vehicle]')?.setAttribute('aria-pressed', 'true');
+      scene.update(sel, view);
+    }
+    toolbar.setAction(true);
+    live.textContent = t(CONFIG, 'view.action');
+    void scene.playAction();
+  },
   onFullscreen() {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void viewer.requestFullscreen?.().catch(() => undefined);
@@ -199,6 +212,8 @@ refresh();
   look(pos: number[], target: number[]) { scene?.lookAt(pos, target); },
   plan() { return scene?.planInfo(); },
   camera(name: string) { scene?.setCameraPreset(name); },
+  actionRunning() { return !!scene?.actionRunning; },
+  heapScale() { return scene?.heapHeight ?? 0; },
   step(i: number) { steps.go(i); },
   debug() { return scene?.debug(); },
   pose() { return scene?.cameraPose(); },
@@ -236,6 +251,7 @@ function load3d() {
           document.documentElement.dataset.scene = 'ready';
         },
         onCameraChange(name) { toolbar.setCamera(name); },
+        onActionEnd() { toolbar.setAction(false); },
         onInteract: hideHelp,
       });
     })

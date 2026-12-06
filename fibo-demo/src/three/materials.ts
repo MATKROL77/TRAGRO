@@ -14,7 +14,7 @@ export type MatKey =
   // planta v2 (colores de las fotos oficiales o neutros, ver NOTAS.md)
   | 'steel' | 'gearBlue' | 'vibRed' | 'rubberDS' | 'capYellow' | 'siloLabel' | 'chequer' | 'kioskWhite' | 'signRound' | 'hose'
   | 'yard' | 'grass' | 'curb' | 'block' | 'fenceMesh' | 'flag' | 'sign' | 'hazard' | 'laneDecal' | 'foliage' | 'bark' | 'shed' | 'shedRoof' | 'lamp'
-  | 'tree' | 'tuft' | 'dryGrass' | 'grime' | 'waterDirty' | 'waterMid' | 'lot' | 'field' | 'bedSteel' | 'wetSpot' | 'sandStain' | 'alu' | 'aluDark' | 'tailLight';
+  | 'tree' | 'tuft' | 'dryGrass' | 'grime' | 'waterDirty' | 'waterMid' | 'lot' | 'field' | 'bedSteel' | 'wetSpot' | 'sandStain' | 'freshConcrete' | 'alu' | 'aluDark' | 'tailLight';
 
 export class MaterialLib {
   readonly m: Record<MatKey, Material>;
@@ -90,6 +90,8 @@ export class MaterialLib {
       // caja volcadora: aluminio de las barandas y faros traseros (colores de escena)
       // piso de la caja: chapa de acero lisa, gastada por la carga (sin textura: nada de manchas poligonales)
       bedSteel: std('#8a8d8f', 0.48, 0.8),
+      // hormigón fresco de "See it in action" (húmedo: poco rugoso)
+      freshConcrete: std('#7a7771', 0.34, 0),
       // zona mojada junto al lavado y manchas de áridos junto a las tolvas (calcos en el piso)
       wetSpot: std('#3b3c3b', 0.06, 0, { alphaMap: groundFade, transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }),
       sandStain: std('#b9a684', 1, 0, { alphaMap: groundFade, transparent: true, opacity: 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }),
