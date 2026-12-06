@@ -47,7 +47,9 @@ function watch(page, errors) {
 }
 
 const LAUNCH = { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] };
-const total = (page) => page.locator('#price-total').innerText();
+const total = (page) => page.locator('#price-total').getAttribute('data-total');
+const step = (page, id) => page.locator(`[data-step=${id}]`).click();
+const camera = async (page, name) => { await page.locator('#cam-btn').click(); await page.locator(`[data-camera=${name}]`).click(); };
 const settle = (page, ms = 900) => page.waitForTimeout(ms);
 const ready = (page) => page.waitForFunction(() => document.documentElement.dataset.sceneApi === 'ready' || document.documentElement.dataset.scene === 'fallback', null, { timeout: 90000 });
 
@@ -64,7 +66,7 @@ async function desktop(browser) {
   await ready(page);
   check(await page.evaluate(() => document.documentElement.dataset.scene) === 'ready', `escena 3D lista en ${Date.now() - t0} ms`);
   check(await page.locator('#price-disclaimer').innerText() === 'Indicative price, subject to confirmation by fibo', 'disclaimer exacto visible');
-  check(!(await page.locator('#opt-fs_application').isVisible()) && !(await page.locator('#opt-inliner_config').isVisible()), 'F1200: "Application" e Inliner ocultos');
+  check(!(await page.locator('#row-fs_application').isVisible()) && !(await page.locator('#row-inliner_config').isVisible()), 'F1200: "Application" e Inliner ocultos');
   check(await page.evaluate(() => JSON.stringify(window.__fibo.collisions())) === '[]', 'F1200 por defecto: ninguna pieza atraviesa otra');
   check((await page.locator('meta[name=robots]').getAttribute('content')).includes('noindex'), 'meta robots noindex');
   await settle(page, 1500);
@@ -72,40 +74,45 @@ async function desktop(browser) {
 
   // Casos de precio de la sección D
   await page.locator('label[for="opt-model-FP1200"]').click();
-  await page.locator('#opt-inliner_config').selectOption('15x3');
+  await page.locator('label[for="opt-inliner_config-15x3"]').click();
   check(await total(page) === '€278,500', 'FP1200 + 15x3 = €278,500');
   await settle(page, 1500);
   await page.screenshot({ path: `${shots}/desktop-2-fp-inliner.png` });
 
   await page.locator('label[for="opt-model-F1200"]').click();
+  await step(page, 'aggregates');
   await page.locator('label[for="opt-hopper_extended_sides"]').click();
   check(await total(page) === '€282,200', 'F1200 + laterales extendidos = €282,200');
   await page.locator('label[for="opt-hopper_extended_sides"]').click();
 
-  await page.locator('#opt-conveyor_length').selectOption('14');
-  await page.locator('#opt-conveyor_type').selectOption('fixed_800');
-  check(await page.locator('#opt-conveyor_length').inputValue() === '12', 'fixed_800 con 14 m se ajusta a 12 m');
+  await step(page, 'cement');
+  await page.locator('label[for="opt-conveyor_length-14"]').click();
+  await page.locator('label[for="opt-conveyor_type-fixed_800"]').click();
+  check(await page.locator('#opt-conveyor_length-12').isChecked(), 'fixed_800 con 14 m se ajusta a 12 m');
   check((await page.locator('#live').innerText()).includes('12 m'), 'aviso de ajuste en la región aria-live');
   check(await total(page) === '€266,500', 'fixed_800 + 12 m = 275.000 − 11.000 + 2.500');
-  const lines = await page.locator('#price-lines li').allInnerTexts();
+  const lines = await page.locator('#price-lines li').allTextContents();
   check(lines.some((l) => /[−-]€11,000/.test(l)) && lines.some((l) => l.includes('€2,500')), 'desglose muestra −€11,000 y €2,500');
   check(await page.locator('#opt-minimix_kit').isDisabled(), 'mini mix deshabilitado sin cinta hidráulica');
-  await page.locator('#opt-conveyor_type').selectOption('hydraulic_1000');
+  await page.locator('label[for="opt-conveyor_type-hydraulic_1000"]').click();
 
   // FS + silo 57
+  await step(page, 'model');
   await page.locator('label[for="opt-model-FS1200"]').click();
-  check(await page.locator('#opt-fs_application').isVisible(), 'FS muestra el select de aplicación');
-  await page.locator('#opt-silo_size').selectOption('57');
+  check(await page.locator('#row-fs_application').isVisible(), 'FS muestra las tarjetas de aplicación');
+  await step(page, 'cement');
+  await page.locator('label[for="opt-silo_size-57"]').click();
   await settle(page, 1500);
   await page.screenshot({ path: `${shots}/desktop-3-fs.png` });
-  await page.locator('[data-camera=silo]').click();
+  await camera(page, 'silo');
   await settle(page, 1800);
   await page.screenshot({ path: `${shots}/desktop-4-silo-57.png` });
-  await page.locator('[data-camera=overview]').click();
-  await page.locator('[data-view=show_dimensions]').check();
+  await camera(page, 'overview');
+  await page.locator('[data-view=show_dimensions]').click();
+  check(await page.locator('[data-view=show_dimensions]').getAttribute('aria-pressed') === 'true', 'botón de cotas presionado');
   await settle(page, 1800);
   await page.screenshot({ path: `${shots}/desktop-5-cotas.png` });
-  await page.locator('[data-view=show_dimensions]').uncheck();
+  await page.locator('[data-view=show_dimensions]').click();
 
   // Choques en la escena real con todos los opcionales de sitio
   const heavy = { telescopic_chute: true, generator: true, big_bag_silo: true, additive_pumps: 4, recycled_water_pump: true, ph_neutraliser: true, extra_water_storage: true, vibrators: 8 };
@@ -125,23 +132,28 @@ async function desktop(browser) {
   const models = ['FS1200', 'F1800', 'FP1800'];
   let changes = 0, mismatches = 0;
   for (const m of models) {
+    await step(page, 'model');
     await page.locator(`label[for="opt-model-${m}"]`).click();
-    const selects = await page.locator('#options select:visible').all();
-    for (const s of selects) {
-      if (await s.isDisabled()) continue;
-      const values = await s.locator('option:not([disabled])').evaluateAll((os) => os.map((o) => o.value));
-      for (const v of values) { await s.selectOption(v); changes++; }
+    for (const sid of ['aggregates', 'mixing', 'cement', 'payment', 'finish']) {
+      await step(page, sid);
+      const sec = `#options [data-step-sec=${sid}]`;
+      const radios = await page.locator(`${sec} .opt-card input`).evaluateAll((xs) => xs.map((x) => x.id));
+      for (const rid of radios) {
+        if (await page.locator(`#${rid}`).isDisabled()) continue;
+        await page.locator(`label[for="${rid}"]`).click(); changes++;
+      }
+      const checks = await page.locator(`${sec} .check-card:not(.is-included) input`).evaluateAll((xs) => xs.map((x) => x.id));
+      for (const cid of checks) {
+        if (await page.locator(`#${cid}`).isDisabled()) continue;
+        await page.locator(`label[for="${cid}"]`).click(); changes++;
+      }
+      for (const b of await page.locator(`${sec} .qty-btn.inc`).all()) {
+        if (await b.isDisabled()) continue;
+        await b.click(); changes++;
+      }
+      if (sid === 'cement' && !(await page.locator('#opt-discharge_height').isDisabled())) await page.locator('#opt-discharge_height').fill('3.4');
+      for (const sw of await page.locator(`${sec} .swatch`).all()) { await sw.click(); changes++; }
     }
-    for (const c of await page.locator('#options input[type=checkbox]:visible').all()) {
-      if (await c.isDisabled()) continue;
-      await c.click(); changes++;
-    }
-    for (const b of await page.locator('#options .stepper button:last-child').all()) {
-      if (await b.isDisabled()) continue;
-      await b.click(); changes++;
-    }
-    await page.locator('#opt-discharge_height').fill('3.4').catch(() => {});
-    for (const sw of await page.locator('#options .swatch').all()) { await sw.click(); changes++; }
     const shown = await total(page);
     const expected = await page.evaluate(() => new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(window.__fibo.total));
     if (shown !== expected) mismatches++;
@@ -155,6 +167,7 @@ async function desktop(browser) {
   await page.goto(BASE + '/');
   await ready(page);
   await page.locator('label[for="opt-model-F1200"]').click();
+  await step(page, 'aggregates');
   await page.locator('label[for="opt-hopper_extended_sides"]').click();
   await page.locator('#quote-button').click();
   const dlg = page.locator('dialog.quote');
@@ -188,8 +201,39 @@ async function desktop(browser) {
   check(!/e2e@example.com/.test(devLog), 'el log del Worker no contiene datos personales');
   await page.keyboard.press('Escape');
   check(await page.evaluate(() => document.activeElement?.id) === 'quote-button', 'Esc cierra y el foco vuelve al botón');
-  await page.locator('#price-lines').scrollIntoViewIfNeeded();
+  await page.locator('#price-details-btn').click();
+  await page.locator('#price-details').waitFor();
+  await settle(page, 400);
   await page.screenshot({ path: `${shots}/desktop-7-precio.png` });
+  await page.keyboard.press('Escape');
+
+  // Comparar, resumen, compartir y datos técnicos
+  await page.locator('#compare-fab').click();
+  await page.locator('#compare').waitFor();
+  check(await page.locator('#compare thead th').count() === 9, 'comparador: 8 modelos en columnas');
+  await settle(page, 400);
+  await page.screenshot({ path: `${shots}/desktop-8-comparar.png` });
+  await page.locator('[data-select-model=FP1800]').click();
+  check(await page.evaluate(() => window.__fibo.selection.model) === 'FP1800', 'comparador: "Select this model" cambia el modelo');
+  await page.locator('#summary-button').click();
+  await page.locator('#summary-modal').waitFor();
+  check((await page.locator('#summary-modal dd[data-key=model]').innerText()).startsWith('FP1800'), 'resumen modal con el modelo elegido');
+  await settle(page, 400);
+  await page.screenshot({ path: `${shots}/desktop-9-resumen.png` });
+  await page.locator('#summary-share').click();
+  await page.locator('#share-modal').waitFor();
+  const shared = await page.locator('#share-url').inputValue();
+  check(shared.includes('model=FP1800'), `enlace para compartir con la configuración (${shared.slice(shared.indexOf('?'))})`);
+  await page.keyboard.press('Escape');
+  const p2 = await ctx.newPage();
+  await p2.goto(shared);
+  await p2.locator('#price-total').waitFor();
+  check(await p2.evaluate(() => window.__fibo.selection.model) === 'FP1800' && await total(p2) === await total(page), 'el enlace abre la misma configuración y precio');
+  await p2.close();
+  await page.locator('#tab-technical').click();
+  check(await page.locator('#pane-technical tbody tr').count() >= 12 && await page.locator('#pane-technical .status').count() >= 12, 'datos técnicos con estado por fila');
+  await page.screenshot({ path: `${shots}/desktop-10-datos-tecnicos.png` });
+  await page.locator('#tab-configure').click();
 
   // API: origen ajeno y honeypot
   const r403 = await fetch(BASE + '/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example' }, body: '{}' });
@@ -223,14 +267,20 @@ async function mobile(browser) {
   await page.evaluate(() => window.__fibo.view({ show_dimensions: true }));
   await settle(page, 1500);
   await page.screenshot({ path: `${shots}/mobile-4-cotas.png` });
-  await page.locator('.price-toggle').click();
-  await settle(page, 300);
+  check(await page.locator('#bar-disclaimer').isVisible(), 'celular: barra inferior con disclaimer');
+  await page.locator('.bar-price').click();
+  await page.locator('#price-details').waitFor();
+  await settle(page, 400);
   await page.screenshot({ path: `${shots}/mobile-5-precio.png` });
-  await page.locator('.price-toggle').click();
-  await page.locator('#quote-button').click();
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => window.__fibo.step(1));
+  await settle(page, 1500);
+  await page.screenshot({ path: `${shots}/mobile-7-paso-aridos.png`, fullPage: true });
+  await page.evaluate(() => window.__fibo.step(5));
+  await page.locator('#bar-primary').click();
   await page.locator('dialog.quote').waitFor();
   await page.screenshot({ path: `${shots}/mobile-6-cotizacion.png` });
-  const small = await page.evaluate(() => [...document.querySelectorAll('button, select, .model-card span, .swatch span, input[type=range]')]
+  const small = await page.evaluate(() => [...document.querySelectorAll('button, .card-body, .swatch, .check-card, input[type=range]')]
     .filter((e) => e.offsetParent && getComputedStyle(e).visibility !== 'hidden')
     .map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && (r.height < 43.5 || r.width < 43.5)).length);
   check(small === 0, `objetivos táctiles ≥ 44 px (${small} más chicos)`);
@@ -274,9 +324,11 @@ async function resilience(browser) {
   await settle(page, 2000);
   const d1 = await frames();
   check(d1 === d0, `tras arrastrar la cámara: 0 frames entre 1,5 y 3,5 s (${d1 - d0})`);
-  await page.locator('[data-view=auto_rotate]').check();
+  await page.locator('#more-btn').click();
+  await page.locator('[data-view=auto_rotate]').click();
   await settle(page, 1200);
-  await page.locator('[data-view=auto_rotate]').uncheck();
+  await page.locator('[data-view=auto_rotate]').click();
+  await page.keyboard.press('Escape');
   await settle(page, 1500);
   const r0 = await frames();
   await settle(page, 2000);
@@ -311,7 +363,7 @@ async function resilience(browser) {
   await p3.waitForFunction(() => document.documentElement.dataset.scene === 'fallback', null, { timeout: 30000 });
   check((await p3.locator('.placeholder-text').innerText()).startsWith('Your browser cannot display the 3D view'), 'sin WebGL: ui.app.webgl_fallback');
   await p3.locator('label[for="opt-model-FP1200"]').click();
-  check(await p3.locator('#price-total').innerText() === '€278,500', 'sin WebGL: el configurador sigue funcionando');
+  check(await p3.locator('#price-total').getAttribute('data-total') === '€278,500', 'sin WebGL: el configurador sigue funcionando');
   check(e3.length === 0, 'sin WebGL: cero errores de consola');
   await nogl.close();
 }
@@ -329,7 +381,7 @@ async function captures(browser) {
   await settle(page, 3500);
   await page.screenshot({ path: `${shots}/desktop-1-inicial-high.png` });
   for (const cam of ['plant', 'conveyor', 'kiosk']) {
-    await page.locator(`[data-camera=${cam}]`).click();
+    await camera(page, cam);
     await settle(page, 3500);
     await page.screenshot({ path: `${shots}/desktop-vista-${cam}.png` });
   }
@@ -337,7 +389,7 @@ async function captures(browser) {
   await settle(page, 3500);
   await page.screenshot({ path: `${shots}/desktop-pickup-lateral.png` });
   // Overview activo y cambio a FP2200: el preset se vuelve a aplicar con el ángulo de FP
-  await page.locator('[data-camera=overview]').click();
+  await camera(page, 'overview');
   await settle(page, 1500);
   await page.locator('label[for="opt-model-FP2200"]').click();
   await settle(page, 5000);

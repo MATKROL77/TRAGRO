@@ -1,15 +1,18 @@
-// Entrada del shell: panel, precio, resumen y barra de vista funcionan sin esperar al 3D.
-// La escena se importa después (chunk diferido) y la cotización al abrir el diálogo.
+// Entrada del shell: panel por pasos, tarjeta de precio, barra del visor y barra móvil funcionan sin
+// esperar al 3D. La escena se importa después (chunk diferido); cotización y modales al abrirlos.
 import './styles.css';
 import { CONFIG } from './config';
 import type { OptionValue, Selection } from './config/types';
 import { computePrice, type PriceResult } from './core/price';
 import { normalize } from './core/rules';
 import { setStrictText, t } from './core/text';
-import { mountPanel } from './ui/panel';
-import { mountPrice } from './ui/price-view';
+import { h } from './ui/dom';
+import { icon } from './ui/icons';
+import { mountPriceCard } from './ui/price-card';
+import { mountSteps } from './ui/steps-panel';
 import { mountSummary } from './ui/summary-view';
-import { mountViewTools } from './ui/view-tools';
+import { mountToolbar } from './ui/toolbar';
+import { decodeSelection, encodeSelection } from './ui/url-state';
 import type { FiboScene, ViewState } from './three/scene-entry';
 
 if (import.meta.env.PROD) setStrictText(false);
@@ -33,36 +36,110 @@ function storedQuality(): ViewState['quality'] {
   } catch { return 'auto'; }
 }
 
-let sel: Selection = normalize(CONFIG, {}).selection;
+let sel: Selection = normalize(CONFIG, decodeSelection(CONFIG, location.search)).selection;
 let price: PriceResult = computePrice(sel, CONFIG);
-const view: ViewState = { ...CONFIG.defaults.view, quality: storedQuality() } as ViewState;
+const view: ViewState = { ...CONFIG.defaults.view, environment: 'site', quality: storedQuality() } as ViewState;
 let scene: FiboScene | null = null;
+const state = () => ({ sel, price });
 
-const panel = mountPanel($('options') as HTMLFormElement, CONFIG, { onChange: setOption });
-const priceView = mountPrice($('pricebox'), CONFIG, live);
-const summaryView = mountSummary($('summary'), CONFIG, toast);
-const viewTools = mountViewTools($('view-tools'), CONFIG, view, {
+// ---------- Acciones compartidas ----------
+function openQuote(opener: HTMLElement) {
+  void import('./ui/quote').then(({ openQuote: open }) => open(CONFIG, state, opener));
+}
+function shareUrl() { return `${location.origin}${location.pathname}${encodeSelection(CONFIG, sel)}`; }
+function openShare(opener: HTMLElement) {
+  void import('./ui/dialogs').then((d) => d.openShare(CONFIG, shareUrl(), opener, toast));
+}
+function openSummary(opener: HTMLElement) {
+  void import('./ui/dialogs').then((d) => d.openSummary(CONFIG, state, { onQuote: openQuote, onShare: openShare }, opener, toast));
+}
+function openCompare(opener: HTMLElement) {
+  void import('./ui/dialogs').then((d) => d.openCompare(CONFIG, state, (m) => setOption('model', m), opener));
+}
+
+// ---------- Panel por pasos ----------
+const steps = mountSteps($('panel'), CONFIG, {
+  onChange: setOption,
+  onStep(_i, camera) {
+    view.camera = camera;
+    scene?.setCameraPreset(camera);
+    toolbar.setCamera(camera);
+    syncBarPrimary();
+  },
+  onQuote: openQuote,
+});
+const summaryView = mountSummary(steps.summaryRoot, CONFIG, toast);
+
+// ---------- Precio ----------
+const viewer = $('viewer');
+const priceCard = mountPriceCard($('overlay'), CONFIG, live, {
+  onSummary: openSummary,
+  onQuote: openQuote,
+  onBarPrimary(opener) {
+    if (steps.current < steps.count - 1) steps.go(steps.current + 1);
+    else openQuote(opener);
+  },
+});
+function syncBarPrimary() {
+  priceCard.setBarPrimary(steps.current < steps.count - 1 ? t(CONFIG, 'nav.next') : t(CONFIG, 'quote.button'));
+}
+steps.onStepChange(syncBarPrimary);
+syncBarPrimary();
+
+// ---------- Barra del visor ----------
+const toolbar = mountToolbar($('view-tools'), CONFIG, view, {
   onCamera(name) { view.camera = name; scene?.setCameraPreset(name); },
   onToggle(key, value) { view[key] = value; scene?.update(sel, view); },
+  onEnvironment(env) { view.environment = env; scene?.update(sel, view); },
   onQuality(q) {
     view.quality = q;
     try { localStorage.setItem(QUALITY_KEY, q); } catch { /* sin storage */ }
     scene?.update(sel, view);
   },
+  onCapture() {
+    if (!scene) return;
+    const a = h('a', { href: scene.capture(), download: `fibo-collect-${String(sel.model)}.png` });
+    document.body.append(a);
+    a.click();
+    a.remove();
+  },
+  onFullscreen() {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void viewer.requestFullscreen?.().catch(() => undefined);
+  },
 });
+document.addEventListener('fullscreenchange', () => toolbar.setFullscreen(document.fullscreenElement === viewer));
 
-/** Precio, desglose, resumen y panel se actualizan en el mismo frame del input; el 3D después. */
+// Comparar (FAB) y compartir (cabecera)
+const compareBtn = $('compare-fab') as HTMLButtonElement;
+compareBtn.innerHTML = `${icon('compare', 18)}<span>${t(CONFIG, 'compare.button')}</span>`;
+compareBtn.addEventListener('click', () => openCompare(compareBtn));
+const shareBtn = $('share-button') as HTMLButtonElement;
+shareBtn.innerHTML = `${icon('share', 18)}<span>${t(CONFIG, 'share.button')}</span>`;
+shareBtn.addEventListener('click', () => openShare(shareBtn));
+
+// Ayuda de gestos hasta la primera interacción
+const help = $('help-pill');
+const hideHelp = () => help.classList.add('is-gone');
+viewer.addEventListener('wheel', hideHelp, { once: true, passive: true });
+
+// ---------- Estado ----------
+let urlTimer = 0;
+/** Precio, panel y resumen se actualizan en el mismo frame del input; el 3D después. */
 function refresh() {
   price = computePrice(sel, CONFIG);
-  priceView.update(price);
+  priceCard.update(price, sel);
   summaryView.update(sel, price);
-  panel.update(sel);
+  steps.update(sel);
   scene?.update(sel, view);
+  clearTimeout(urlTimer);
+  urlTimer = window.setTimeout(() => {
+    try { history.replaceState(null, '', `${location.pathname}${encodeSelection(CONFIG, sel)}`); } catch { /* sin history */ }
+  }, 250);
 }
 
 function setOption(id: string, value: OptionValue) {
-  const prev = sel;
-  const r = normalize(CONFIG, { ...sel, [id]: value }, prev);
+  const r = normalize(CONFIG, { ...sel, [id]: value }, sel);
   sel = r.selection;
   if (r.notices.length) {
     const msg = r.notices.map((n) => n.message).join(' ');
@@ -74,17 +151,12 @@ function setOption(id: string, value: OptionValue) {
 
 refresh();
 
-// Cotización: el formulario se carga al abrir el diálogo.
-const quoteButton = priceView.quoteButton;
-quoteButton.addEventListener('click', () => {
-  void import('./ui/quote').then(({ openQuote }) => openQuote(CONFIG, () => ({ sel, price }), quoteButton));
-});
-
 // Gancho de pruebas (e2e): aplicar selección/vista y leer estado.
 (window as unknown as { __fibo: unknown }).__fibo = {
   set(input: Partial<Selection>) { sel = normalize(CONFIG, { ...sel, ...input }, sel).selection; refresh(); },
   view(v: Partial<ViewState>) { Object.assign(view, v); refresh(); },
   camera(name: string) { scene?.setCameraPreset(name); },
+  step(i: number) { steps.go(i); },
   debug() { return scene?.debug(); },
   pose() { return scene?.cameraPose(); },
   collisions() { return scene?.collisions(); },
@@ -92,24 +164,37 @@ quoteButton.addEventListener('click', () => {
   get total() { return price.total; },
 };
 
-// Escena 3D diferida.
+// ---------- Escena 3D diferida ----------
 const stage = $('stage');
 const placeholder = $('placeholder');
+const bar = $('load-bar');
+const progress = (pct: number) => {
+  bar.style.setProperty('--p', String(pct / 100));
+  bar.setAttribute('aria-valuenow', String(Math.round(pct)));
+};
 function fallback() {
   placeholder.classList.add('is-fallback');
   placeholder.querySelector('.placeholder-text')!.textContent = t(CONFIG, 'app.webgl_fallback');
-  viewTools.hide();
+  bar.hidden = true;
+  toolbar.hide();
+  help.hidden = true;
   document.documentElement.dataset.scene = 'fallback';
 }
 function load3d() {
+  progress(12);
   import('./three/scene-entry')
-    .then(({ mountScene }) => mountScene(stage, CONFIG, sel, view, {
-      onFirstFrame() {
-        placeholder.classList.add('is-hidden');
-        document.documentElement.dataset.scene = 'ready';
-      },
-      onCameraChange(name) { viewTools.setCamera(name); },
-    }))
+    .then(({ mountScene }) => {
+      progress(45);
+      return mountScene(stage, CONFIG, sel, view, {
+        onFirstFrame() {
+          progress(100);
+          placeholder.classList.add('is-hidden');
+          document.documentElement.dataset.scene = 'ready';
+        },
+        onCameraChange(name) { toolbar.setCamera(name); },
+        onInteract: hideHelp,
+      });
+    })
     .then((s) => {
       if (!s) { fallback(); return; }
       scene = s;

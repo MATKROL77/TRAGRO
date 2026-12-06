@@ -24,6 +24,8 @@ export interface ViewState {
   auto_rotate: boolean;
   quality: QualityChoice;
   camera: string;
+  /** 'site': predio con suelo y carril; 'studio': fondo neutro, solo la estación. */
+  environment: 'site' | 'studio';
 }
 
 export interface SceneEvents {
@@ -31,12 +33,16 @@ export interface SceneEvents {
   onFirstFrame?(): void;
   /** El usuario movió la cámara a mano: ningún preset queda activo. */
   onCameraChange?(name: string | null): void;
+  /** Primera interacción del usuario con la cámara (oculta la ayuda). */
+  onInteract?(): void;
 }
 
 type Slot = 'ground' | 'pad' | 'lane' | 'contact' | 'plant' | 'conveyor' | 'silo' | 'kiosk' | 'water' | 'extras' | 'vehicle' | 'dims';
 const SLOTS: Slot[] = ['ground', 'pad', 'lane', 'contact', 'plant', 'conveyor', 'silo', 'kiosk', 'water', 'extras', 'vehicle', 'dims'];
 const INTRO: Slot[] = ['plant', 'silo', 'kiosk', 'water', 'extras', 'conveyor'];
 
+/** Fondo del modo Studio (color de interfaz, no dato del producto). */
+const STUDIO_BG = '#eceeed';
 const r2 = (n: number) => Math.round(n * 20) / 20;
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
@@ -193,7 +199,7 @@ export class FiboScene {
     controls.screenSpacePanning = false;
     controls.autoRotateSpeed = 0.6;
     controls.addEventListener('change', () => this.requestRender());
-    controls.addEventListener('start', () => { this.interacting = true; this.camTween = null; this.activePreset = null; this.events.onCameraChange?.(null); this.requestRender(); });
+    controls.addEventListener('start', () => { this.events.onInteract?.(); this.interacting = true; this.camTween = null; this.activePreset = null; this.events.onCameraChange?.(null); this.requestRender(); });
     controls.addEventListener('end', () => { this.interacting = false; this.releaseTime = performance.now(); this.applyPendingTier(); });
     if (target) controls.target.copy(target);
     this.controls = controls;
@@ -414,6 +420,12 @@ export class FiboScene {
     if (veh) veh.visible = this.view.show_vehicle;
     const dims = this.slots.dims.group;
     if (dims) dims.visible = this.view.show_dimensions;
+    const site = this.view.environment !== 'studio';
+    for (const k of ['ground', 'lane'] as const) { const g = this.slots[k].group; if (g) g.visible = site; }
+    const bg = new Color(site ? this.cfg.visual_details.colors.background : STUDIO_BG);
+    (this.scene.background as Color).copy(bg);
+    (this.scene.fog as Fog).color.copy(bg);
+    this.renderer.shadowMap.needsUpdate = true;
     this.labels.domElement.style.display = this.view.show_dimensions ? '' : 'none';
   }
 
@@ -613,6 +625,12 @@ export class FiboScene {
   }
 
   // ---------- Loop ----------
+
+  /** Captura PNG del frame actual (render síncrono + toDataURL en la misma tarea). */
+  capture(): string {
+    this.renderNow(true);
+    return this.renderer.domElement.toDataURL('image/png');
+  }
 
   requestRender = (): void => {
     if (this.raf || !this.ready || this.disposed || this.contextLost || document.hidden) return;

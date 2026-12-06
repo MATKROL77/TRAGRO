@@ -68,7 +68,7 @@ function shellFromConfig(): Plugin {
           .replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
         return html
           .replace('%brand-css%', `:root{${vars}}`)
-          .replace('%logo-svg%', () => logo)
+          .replaceAll('%logo-svg%', () => logo)
           .replace(/%ui\.([\w.]+)%/g, (_m, p: string) => esc(uiText(cfg, p)));
       },
     },

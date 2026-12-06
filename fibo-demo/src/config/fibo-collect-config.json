@@ -3395,7 +3395,10 @@
       "skip_to_options": "Skip to options",
       "skip_to_summary": "Skip to summary",
       "brand_name": "fibo intercon",
-      "logo_alt": "fibo intercon"
+      "logo_alt": "fibo intercon",
+      "loading_progress": "Loading 3D view",
+      "share_short": "Share",
+      "concept": "Concept demo"
     },
     "groups": {
       "model": "Plant model",
@@ -3663,7 +3666,10 @@
       "indicative": "Indicative price",
       "details": "Price details",
       "summary": "Summary",
-      "close_details": "Close price details"
+      "close_details": "Close price details",
+      "collapse": "Collapse price card",
+      "expand": "Expand price card",
+      "total_label": "Indicative total"
     },
     "summary": {
       "heading": "Configuration summary",
@@ -3690,7 +3696,10 @@
       "conveyor_format": "{type}, {length} m, outlet at {height} m",
       "dimensions_format": "{w} × {h} × {l} m",
       "power_format": "{kva} kVA, {amps} A, {voltage}",
-      "footprint_format": "{w} × {l} m ({area} m²)"
+      "footprint_format": "{w} × {l} m ({area} m²)",
+      "close": "Close",
+      "breakdown": "Price breakdown",
+      "share": "Share"
     },
     "quote": {
       "button": "Request a quote",
@@ -3763,7 +3772,8 @@
       "help": "Drag to rotate · Scroll or pinch to zoom",
       "vehicle": "Vehicle",
       "dimensions": "Dimensions",
-      "driver": "Driver's view"
+      "driver": "Driver's view",
+      "close_menu": "Close menu"
     },
     "units": {
       "m": "m",
@@ -3783,7 +3793,11 @@
       "increase": "Increase {label}",
       "max": "Max. {max}",
       "selected": "Selected",
-      "unit_each": "{price} each"
+      "unit_each": "{price} each",
+      "inliner_boxes": "{boxes} × {volume} m³",
+      "inliner_total": "{total} m³ storage",
+      "standard": "Standard",
+      "locked": "Always included"
     },
     "tabs": {
       "configure": "Configure",
@@ -3853,14 +3867,25 @@
       },
       "hoppers_value": "{count} hoppers",
       "inliner_value": "Inliner, {min}–{max} boxes",
-      "storage_inliner": "{min}–{max} m³"
+      "storage_inliner": "{min}–{max} m³",
+      "mixer_value": "{value} L",
+      "output_value": "{min}–{max} m³/h",
+      "storage_value": "{value} m³",
+      "weight_value": "{value} kg",
+      "power_value": "{value} kVA",
+      "site_value": "{w} × {l} m",
+      "estimated": "Estimated",
+      "close": "Close",
+      "feature": "Specification"
     },
     "share": {
       "button": "Share",
       "title": "Share this configuration",
       "intro": "Anyone with this link opens the same configuration.",
       "copy": "Copy link",
-      "copied": "Link copied"
+      "copied": "Link copied",
+      "close": "Close",
+      "link_label": "Configuration link"
     },
     "tech": {
       "heading": "Technical data",
@@ -3884,7 +3909,16 @@
         "estimado": "Estimated",
         "supuesto": "Assumption",
         "no publicado": "Not published"
-      }
+      },
+      "col_item": "Item",
+      "col_value": "Value",
+      "col_status": "Status",
+      "motor_format": "{value} kW",
+      "litres_format": "{value} L",
+      "kg_format": "{value} kg",
+      "kva_format": "{value} kVA",
+      "belt_format": "{type}, {length} m",
+      "sources": "Sources"
     }
   },
   "visual_details": {

@@ -56,7 +56,7 @@
     "F": {
       "generator": {
         "x": -4.6,
-        "z": 4.0
+        "z": 4
       }
     },
     "FS": {
@@ -94,7 +94,7 @@
     "mixer": {
       "drum_support_y": 1.2,
       "platform_thickness": 0.05,
-      "railing_height": 1.0,
+      "railing_height": 1,
       "railing_post_spacing": 0.9,
       "rail_tube_d": 0.042,
       "stair_rung_spacing": 0.25,
@@ -111,7 +111,7 @@
       "funnel_inlet": {
         "w": 1.15,
         "h": 0.55,
-        "l": 1.0
+        "l": 1
       },
       "funnel_outlet": {
         "w": 0.7,
@@ -188,24 +188,24 @@
     "site": {
       "ground_size": 150,
       "lane_marking_width": 0.12,
-      "dash_length": 2.0,
-      "dash_gap": 2.0,
+      "dash_length": 2,
+      "dash_gap": 2,
       "stop_line_width": 0.35,
       "contact_shadow_opacity": 0.55,
       "piece_clearance": 0.3,
-      "stair_access": 1.0,
+      "stair_access": 1,
       "service_aisle": 0.8
     },
     "bypass_conveyor": {
-      "length": 8.0,
-      "outlet_y": 3.0,
+      "length": 8,
+      "outlet_y": 3,
       "belt_width": 0.65,
       "from_inliner_ratio": 0.5
     },
     "big_bag": {
       "frame_section": 0.1,
       "bag_top_ratio": 0.92,
-      "cone_height": 1.0
+      "cone_height": 1
     },
     "ibc": {
       "cage_tube": 0.03,
@@ -257,7 +257,10 @@
   "ui": {
     "app": {
       "brand_name": "fibo intercon",
-      "logo_alt": "fibo intercon"
+      "logo_alt": "fibo intercon",
+      "loading_progress": "Loading 3D view",
+      "share_short": "Share",
+      "concept": "Concept demo"
     },
     "price": {
       "option_value": "{label}: {value}",
@@ -269,7 +272,10 @@
       "indicative": "Indicative price",
       "details": "Price details",
       "summary": "Summary",
-      "close_details": "Close price details"
+      "close_details": "Close price details",
+      "collapse": "Collapse price card",
+      "expand": "Expand price card",
+      "total_label": "Indicative total"
     },
     "summary": {
       "application": "Application",
@@ -281,7 +287,10 @@
       "conveyor_format": "{type}, {length} m, outlet at {height} m",
       "dimensions_format": "{w} × {h} × {l} m",
       "power_format": "{kva} kVA, {amps} A, {voltage}",
-      "footprint_format": "{w} × {l} m ({area} m²)"
+      "footprint_format": "{w} × {l} m ({area} m²)",
+      "close": "Close",
+      "breakdown": "Price breakdown",
+      "share": "Share"
     },
     "view": {
       "quality_medium": "Medium",
@@ -307,7 +316,8 @@
       "help": "Drag to rotate · Scroll or pinch to zoom",
       "vehicle": "Vehicle",
       "dimensions": "Dimensions",
-      "driver": "Driver's view"
+      "driver": "Driver's view",
+      "close_menu": "Close menu"
     },
     "quote": {
       "honeypot_label": "Leave this field empty",
@@ -323,7 +333,11 @@
       "increase": "Increase {label}",
       "max": "Max. {max}",
       "selected": "Selected",
-      "unit_each": "{price} each"
+      "unit_each": "{price} each",
+      "inliner_boxes": "{boxes} × {volume} m³",
+      "inliner_total": "{total} m³ storage",
+      "standard": "Standard",
+      "locked": "Always included"
     },
     "tabs": {
       "configure": "Configure",
@@ -393,14 +407,25 @@
       },
       "hoppers_value": "{count} hoppers",
       "inliner_value": "Inliner, {min}–{max} boxes",
-      "storage_inliner": "{min}–{max} m³"
+      "storage_inliner": "{min}–{max} m³",
+      "mixer_value": "{value} L",
+      "output_value": "{min}–{max} m³/h",
+      "storage_value": "{value} m³",
+      "weight_value": "{value} kg",
+      "power_value": "{value} kVA",
+      "site_value": "{w} × {l} m",
+      "estimated": "Estimated",
+      "close": "Close",
+      "feature": "Specification"
     },
     "share": {
       "button": "Share",
       "title": "Share this configuration",
       "intro": "Anyone with this link opens the same configuration.",
       "copy": "Copy link",
-      "copied": "Link copied"
+      "copied": "Link copied",
+      "close": "Close",
+      "link_label": "Configuration link"
     },
     "tech": {
       "heading": "Technical data",
@@ -424,7 +449,16 @@
         "estimado": "Estimated",
         "supuesto": "Assumption",
         "no publicado": "Not published"
-      }
+      },
+      "col_item": "Item",
+      "col_value": "Value",
+      "col_status": "Status",
+      "motor_format": "{value} kW",
+      "litres_format": "{value} L",
+      "kg_format": "{value} kg",
+      "kva_format": "{value} kVA",
+      "belt_format": "{type}, {length} m",
+      "sources": "Sources"
     }
   },
   "steps": [
