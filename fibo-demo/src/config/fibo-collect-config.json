@@ -63,10 +63,10 @@
         "reason": "Plantillas del resumen."
       },
       {
-        "path": "ui.view.dimension_labels, ui.view.quality_medium, ui.view.hide_options",
+        "path": "ui.view.dimension_labels, ui.view.quality_medium, ui.view.hide_options, ui.view.toolbar_label, ui.controls.*",
         "status": "supuesto",
         "source": null,
-        "reason": "Etiquetas de cotas y del selector de calidad."
+        "reason": "Etiquetas de cotas, de la barra de vista y de los botones del stepper."
       },
       {
         "path": "ui.app.brand_name, ui.app.logo_alt",
@@ -3744,7 +3744,8 @@
         "conveyor_length": "Conveyor {value} m",
         "outlet_height": "Outlet {value} m",
         "inliner_length": "Inliner {value} m"
-      }
+      },
+      "toolbar_label": "View options"
     },
     "units": {
       "m": "m",
@@ -3758,6 +3759,11 @@
     "footer": {
       "sources": "Sources: fibo intercon brochures, datasheets and website.",
       "privacy": "Your details are used only to answer this quote request."
+    },
+    "controls": {
+      "decrease": "Decrease {label}",
+      "increase": "Increase {label}",
+      "max": "Max. {max}"
     }
   },
   "visual_details": {

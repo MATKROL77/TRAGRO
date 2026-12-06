@@ -33,10 +33,10 @@
         "reason": "Plantillas del resumen."
       },
       {
-        "path": "ui.view.dimension_labels, ui.view.quality_medium, ui.view.hide_options",
+        "path": "ui.view.dimension_labels, ui.view.quality_medium, ui.view.hide_options, ui.view.toolbar_label, ui.controls.*",
         "status": "supuesto",
         "source": null,
-        "reason": "Etiquetas de cotas y del selector de calidad."
+        "reason": "Etiquetas de cotas, de la barra de vista y de los botones del stepper."
       },
       {
         "path": "ui.app.brand_name, ui.app.logo_alt",
@@ -273,7 +273,8 @@
         "conveyor_length": "Conveyor {value} m",
         "outlet_height": "Outlet {value} m",
         "inliner_length": "Inliner {value} m"
-      }
+      },
+      "toolbar_label": "View options"
     },
     "quote": {
       "honeypot_label": "Leave this field empty",
@@ -283,6 +284,11 @@
       "email_contact_heading": "Contact details",
       "email_consent_given": "Consent to be contacted: yes",
       "email_totals_differ": "Note: the client total ({client}) differs from the server total ({server})."
+    },
+    "controls": {
+      "decrease": "Decrease {label}",
+      "increase": "Increase {label}",
+      "max": "Max. {max}"
     }
   }
 }

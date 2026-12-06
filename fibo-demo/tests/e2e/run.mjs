@@ -1,0 +1,231 @@
+// e2e con Playwright contra el Worker local (wrangler dev + D1 local).
+// Verifica: cero errores de consola, cambio de cada opción, precios de la sección D,
+// envío de cotización (guardado en D1) y capturas desktop/celular.
+import { spawn, execSync } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const shots = resolve(root, 'docs/capturas');
+mkdirSync(shots, { recursive: true });
+const PORT = 8799;
+const BASE = `http://127.0.0.1:${PORT}`;
+const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' };
+const failures = [];
+const check = (ok, msg) => { if (ok) console.log(`  ✓ ${msg}`); else { console.log(`  ✗ ${msg}`); failures.push(msg); } };
+
+console.log('D1 local: migraciones');
+execSync('npx wrangler d1 migrations apply fibo-collect-demo-quotes --local', { cwd: root, env, stdio: 'ignore' });
+console.log('Levantando wrangler dev…');
+const dev = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(PORT), '--ip', '127.0.0.1', '--show-interactive-dev-session=false'], { cwd: root, env, stdio: ['ignore', 'pipe', 'pipe'] });
+let devLog = '';
+dev.stdout.on('data', (d) => { devLog += d; });
+dev.stderr.on('data', (d) => { devLog += d; });
+const stopDev = () => { try { dev.kill('SIGTERM'); } catch { /* */ } };
+process.on('exit', stopDev);
+
+async function waitServer() {
+  for (let i = 0; i < 90; i++) {
+    try { const r = await fetch(BASE + '/'); if (r.ok) return; } catch { /* */ }
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  console.log(devLog.slice(-2000));
+  throw new Error('wrangler dev no respondió');
+}
+
+const IGNORED = [/GL Driver Message/i, /KHR_parallel_shader_compile/i, /GPU stall due to ReadPixels/i];
+function watch(page, errors) {
+  page.on('console', (m) => { if (m.type() === 'error' && !IGNORED.some((r) => r.test(m.text()))) errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+}
+
+const LAUNCH = { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] };
+const total = (page) => page.locator('#price-total').innerText();
+const settle = (page, ms = 900) => page.waitForTimeout(ms);
+const ready = (page) => page.waitForFunction(() => document.documentElement.dataset.sceneApi === 'ready' || document.documentElement.dataset.scene === 'fallback', null, { timeout: 90000 });
+
+async function desktop(browser) {
+  console.log('\nDesktop 1440×900');
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors);
+  const t0 = Date.now();
+  await page.goto(BASE + '/');
+  await page.locator('#price-total').waitFor();
+  check(await total(page) === '€275,000', `shell interactivo con precio por defecto en ${Date.now() - t0} ms`);
+  await ready(page);
+  check(await page.evaluate(() => document.documentElement.dataset.scene) === 'ready', `escena 3D lista en ${Date.now() - t0} ms`);
+  check(await page.locator('#price-disclaimer').innerText() === 'Indicative price, subject to confirmation by fibo', 'disclaimer exacto visible');
+  check((await page.locator('meta[name=robots]').getAttribute('content')).includes('noindex'), 'meta robots noindex');
+  await settle(page, 1500);
+  await page.screenshot({ path: `${shots}/desktop-1-inicial.png` });
+
+  // Casos de precio de la sección D
+  await page.locator('label[for="opt-model-FP1200"]').click();
+  await page.locator('#opt-inliner_config').selectOption('15x3');
+  check(await total(page) === '€278,500', 'FP1200 + 15x3 = €278,500');
+  await settle(page, 1500);
+  await page.screenshot({ path: `${shots}/desktop-2-fp-inliner.png` });
+
+  await page.locator('label[for="opt-model-F1200"]').click();
+  await page.locator('label[for="opt-hopper_extended_sides"]').click();
+  check(await total(page) === '€282,200', 'F1200 + laterales extendidos = €282,200');
+  await page.locator('label[for="opt-hopper_extended_sides"]').click();
+
+  await page.locator('#opt-conveyor_length').selectOption('14');
+  await page.locator('#opt-conveyor_type').selectOption('fixed_800');
+  check(await page.locator('#opt-conveyor_length').inputValue() === '12', 'fixed_800 con 14 m se ajusta a 12 m');
+  check((await page.locator('#live').innerText()).includes('12 m'), 'aviso de ajuste en la región aria-live');
+  check(await total(page) === '€266,500', 'fixed_800 + 12 m = 275.000 − 11.000 + 2.500');
+  const lines = await page.locator('#price-lines li').allInnerTexts();
+  check(lines.some((l) => /[−-]€11,000/.test(l)) && lines.some((l) => l.includes('€2,500')), 'desglose muestra −€11,000 y €2,500');
+  check(await page.locator('#opt-minimix_kit').isDisabled(), 'mini mix deshabilitado sin cinta hidráulica');
+  await page.locator('#opt-conveyor_type').selectOption('hydraulic_1000');
+
+  // FS + silo 57
+  await page.locator('label[for="opt-model-FS1200"]').click();
+  check(await page.locator('#opt-fs_application').isVisible(), 'FS muestra el select de aplicación');
+  await page.locator('#opt-silo_size').selectOption('57');
+  await settle(page, 1500);
+  await page.screenshot({ path: `${shots}/desktop-3-fs.png` });
+  await page.locator('[data-camera=silo]').click();
+  await settle(page, 1800);
+  await page.screenshot({ path: `${shots}/desktop-4-silo-57.png` });
+  await page.locator('[data-camera=overview]').click();
+  await page.locator('[data-view=show_dimensions]').check();
+  await settle(page, 1800);
+  await page.screenshot({ path: `${shots}/desktop-5-cotas.png` });
+  await page.locator('[data-view=show_dimensions]').uncheck();
+
+  // Cambiar cada opción y comparar el total visible con computePrice
+  console.log('  recorriendo todas las opciones…');
+  const models = ['FS1200', 'F1800', 'FP1800'];
+  let changes = 0, mismatches = 0;
+  for (const m of models) {
+    await page.locator(`label[for="opt-model-${m}"]`).click();
+    const selects = await page.locator('#options select:visible').all();
+    for (const s of selects) {
+      if (await s.isDisabled()) continue;
+      const values = await s.locator('option:not([disabled])').evaluateAll((os) => os.map((o) => o.value));
+      for (const v of values) { await s.selectOption(v); changes++; }
+    }
+    for (const c of await page.locator('#options input[type=checkbox]:visible').all()) {
+      if (await c.isDisabled()) continue;
+      await c.click(); changes++;
+    }
+    for (const b of await page.locator('#options .stepper button:last-child').all()) {
+      if (await b.isDisabled()) continue;
+      await b.click(); changes++;
+    }
+    await page.locator('#opt-discharge_height').fill('3.4').catch(() => {});
+    for (const sw of await page.locator('#options .swatch').all()) { await sw.click(); changes++; }
+    const shown = await total(page);
+    const expected = await page.evaluate(() => new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(window.__fibo.total));
+    if (shown !== expected) mismatches++;
+  }
+  await settle(page, 2500);
+  check(changes > 60 && mismatches === 0, `${changes} cambios de opción; total visible = computePrice`);
+  const dbg = await page.evaluate(() => window.__fibo.debug());
+  check(dbg && dbg.plant.length > 5, `escena reconstruida tras los cambios (tier ${dbg?.tier?.[0]})`);
+
+  // Cotización
+  await page.goto(BASE + '/');
+  await ready(page);
+  await page.locator('label[for="opt-model-F1200"]').click();
+  await page.locator('label[for="opt-hopper_extended_sides"]').click();
+  await page.locator('#quote-button').click();
+  const dlg = page.locator('dialog.quote');
+  await dlg.waitFor();
+  await page.locator('dialog.quote button[type=submit]').click();
+  check(await page.locator('#q-name-err').isVisible() && await page.locator('#q-consent-err').isVisible(), 'validación del formulario');
+  check(await page.evaluate(() => document.activeElement?.id) === 'q-name', 'foco en el primer campo inválido');
+  await page.fill('#q-name', 'E2E Test');
+  await page.fill('#q-company', 'E2E Ltd');
+  await page.fill('#q-email', 'e2e@example.com');
+  await page.fill('#q-country', 'Denmark');
+  await page.fill('#q-message', 'Automated test');
+  await page.locator('label[for="q-consent"]').click();
+  await page.screenshot({ path: `${shots}/desktop-6-cotizacion.png` });
+  await page.locator('dialog.quote button[type=submit]').click();
+  await page.locator('.quote-status.ok').waitFor({ timeout: 15000 });
+  const okText = await page.locator('.quote-status.ok').innerText();
+  const id = (okText.match(/[0-9a-f-]{36}/) ?? [])[0];
+  check(!!id, `cotización enviada (id ${id})`);
+  if (id) {
+    const out = execSync(`npx wrangler d1 execute fibo-collect-demo-quotes --local --json --command "SELECT server_total, client_total, totals_differ, status FROM quotes WHERE id = '${id}'"`, { cwd: root, env, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
+    const row = JSON.parse(out)[0].results[0];
+    check(row && row.server_total === 282200 && row.client_total === 282200 && row.totals_differ === 0 && row.status === 'new', 'pedido guardado en D1 con total del servidor');
+  }
+  for (let i = 0; i < 20 && !/quote email not configured/.test(devLog); i++) await settle(page, 250);
+  check(/quote email not configured/.test(devLog) && !/e2e@example.com/.test(devLog), 'sin destinatario: advertencia en el log sin datos personales');
+  await page.keyboard.press('Escape');
+  check(await page.evaluate(() => document.activeElement?.id) === 'quote-button', 'Esc cierra y el foco vuelve al botón');
+  await page.locator('#price-lines').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${shots}/desktop-7-precio.png` });
+
+  // API: origen ajeno y honeypot
+  const r403 = await fetch(BASE + '/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example' }, body: '{}' });
+  check(r403.status === 403, 'API rechaza otro origen (403)');
+  const robots = await (await fetch(BASE + '/robots.txt')).text();
+  const head = await fetch(BASE + '/');
+  check(robots.includes('Disallow: /') && (head.headers.get('x-robots-tag') ?? '').includes('noindex'), 'robots.txt y X-Robots-Tag noindex');
+
+  check(errors.length === 0, `cero errores de consola${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
+  await ctx.close();
+}
+
+async function mobile(browser) {
+  console.log('\nCelular 390 px');
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors);
+  await page.goto(BASE + '/');
+  await ready(page);
+  await settle(page, 1500);
+  await page.screenshot({ path: `${shots}/mobile-1-inicial.png` });
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  check(!overflow, 'sin scroll horizontal a 390 px');
+  await page.evaluate(() => window.__fibo.set({ model: 'FP1200', inliner_config: '15x3' }));
+  await settle(page, 1800);
+  await page.screenshot({ path: `${shots}/mobile-2-fp-inliner.png` });
+  await page.evaluate(() => window.__fibo.set({ model: 'FS1200', silo_size: '57' }));
+  await settle(page, 1800);
+  await page.screenshot({ path: `${shots}/mobile-3-fs-silo-57.png` });
+  await page.evaluate(() => window.__fibo.view({ show_dimensions: true }));
+  await settle(page, 1500);
+  await page.screenshot({ path: `${shots}/mobile-4-cotas.png` });
+  await page.locator('.price-toggle').click();
+  await settle(page, 300);
+  await page.screenshot({ path: `${shots}/mobile-5-precio.png` });
+  await page.locator('.price-toggle').click();
+  await page.locator('#quote-button').click();
+  await page.locator('dialog.quote').waitFor();
+  await page.screenshot({ path: `${shots}/mobile-6-cotizacion.png` });
+  const small = await page.evaluate(() => [...document.querySelectorAll('button, select, .model-card span, .swatch span, input[type=range]')]
+    .filter((e) => e.offsetParent && getComputedStyle(e).visibility !== 'hidden')
+    .map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && (r.height < 43.5 || r.width < 43.5)).length);
+  check(small === 0, `objetivos táctiles ≥ 44 px (${small} más chicos)`);
+  check(errors.length === 0, `cero errores de consola${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
+  await ctx.close();
+}
+
+try {
+  await waitServer();
+  const browser = await chromium.launch(LAUNCH);
+  await desktop(browser);
+  await mobile(browser);
+  await browser.close();
+} catch (e) {
+  failures.push(String(e?.stack ?? e));
+  console.error(e);
+} finally {
+  stopDev();
+}
+console.log(failures.length ? `\ne2e: FALLA (${failures.length})` : '\ne2e: OK');
+process.exit(failures.length ? 1 : 0);

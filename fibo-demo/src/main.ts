@@ -1,25 +1,28 @@
-// Hito 2: shell + precio/resumen por defecto + escena 3D diferida.
+// Entrada del shell: panel, precio, resumen y barra de vista funcionan sin esperar al 3D.
+// La escena se importa después (chunk diferido) y la cotización al abrir el diálogo.
 import './styles.css';
 import { CONFIG } from './config';
-import type { Selection } from './config/types';
-import { computePrice } from './core/price';
+import type { OptionValue, Selection } from './config/types';
+import { computePrice, type PriceResult } from './core/price';
 import { normalize } from './core/rules';
 import { t } from './core/text';
+import { mountPanel } from './ui/panel';
 import { mountPrice } from './ui/price-view';
 import { mountSummary } from './ui/summary-view';
+import { mountViewTools } from './ui/view-tools';
 import type { FiboScene, ViewState } from './three/scene-entry';
 
-const live = document.getElementById('live')!;
-const toastEl = document.getElementById('toast')!;
+const $ = (id: string) => document.getElementById(id)!;
+const live = $('live');
+const toastEl = $('toast');
 let toastTimer = 0;
-const toast = (msg: string) => {
+function toast(msg: string) {
   toastEl.textContent = msg;
   toastEl.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => { toastEl.hidden = true; }, 2600);
-};
+  toastTimer = window.setTimeout(() => { toastEl.hidden = true; }, 3200);
+}
 
-let sel: Selection = normalize(CONFIG, {}).selection;
 const QUALITY_KEY = 'fibo-collect-quality';
 function storedQuality(): ViewState['quality'] {
   try {
@@ -27,30 +30,73 @@ function storedQuality(): ViewState['quality'] {
     return q === 'low' || q === 'high' || q === 'auto' ? q : 'auto';
   } catch { return 'auto'; }
 }
+
+let sel: Selection = normalize(CONFIG, {}).selection;
+let price: PriceResult = computePrice(sel, CONFIG);
 const view: ViewState = { ...CONFIG.defaults.view, quality: storedQuality() } as ViewState;
-const priceView = mountPrice(document.getElementById('pricebox')!, CONFIG, live);
-const summaryView = mountSummary(document.getElementById('summary')!, CONFIG, toast);
 let scene: FiboScene | null = null;
 
+const panel = mountPanel($('options') as HTMLFormElement, CONFIG, { onChange: setOption });
+const priceView = mountPrice($('pricebox'), CONFIG, live);
+const summaryView = mountSummary($('summary'), CONFIG, toast);
+const viewTools = mountViewTools($('view-tools'), CONFIG, view, {
+  onCamera(name) { view.camera = name; scene?.setCameraPreset(name); },
+  onToggle(key, value) { view[key] = value; scene?.update(sel, view); },
+  onQuality(q) {
+    view.quality = q;
+    try { localStorage.setItem(QUALITY_KEY, q); } catch { /* sin storage */ }
+    scene?.update(sel, view);
+  },
+});
+
+/** Precio, desglose, resumen y panel se actualizan en el mismo frame del input; el 3D después. */
 function refresh() {
-  const price = computePrice(sel, CONFIG);
+  price = computePrice(sel, CONFIG);
   priceView.update(price);
   summaryView.update(sel, price);
+  panel.update(sel);
   scene?.update(sel, view);
 }
+
+function setOption(id: string, value: OptionValue) {
+  const prev = sel;
+  const r = normalize(CONFIG, { ...sel, [id]: value }, prev);
+  sel = r.selection;
+  if (r.notices.length) {
+    const msg = r.notices.map((n) => n.message).join(' ');
+    live.textContent = msg;
+    toast(msg);
+  }
+  refresh();
+}
+
 refresh();
 
-// Gancho de pruebas: aplicar una selección desde la consola o el e2e.
+// Cotización: el formulario se carga al abrir el diálogo.
+const quoteButton = priceView.quoteButton;
+quoteButton.addEventListener('click', () => {
+  void import('./ui/quote').then(({ openQuote }) => openQuote(CONFIG, () => ({ sel, price }), quoteButton));
+});
+
+// Gancho de pruebas (e2e): aplicar selección/vista y leer estado.
 (window as unknown as { __fibo: unknown }).__fibo = {
   set(input: Partial<Selection>) { sel = normalize(CONFIG, { ...sel, ...input }, sel).selection; refresh(); },
+  view(v: Partial<ViewState>) { Object.assign(view, v); refresh(); },
   camera(name: string) { scene?.setCameraPreset(name); },
   debug() { return scene?.debug(); },
-  view(v: Partial<ViewState>) { Object.assign(view, v); refresh(); },
   get selection() { return sel; },
+  get total() { return price.total; },
 };
 
-const stage = document.getElementById('stage')!;
-const placeholder = document.getElementById('placeholder')!;
+// Escena 3D diferida.
+const stage = $('stage');
+const placeholder = $('placeholder');
+function fallback() {
+  placeholder.classList.add('is-fallback');
+  placeholder.querySelector('.placeholder-text')!.textContent = t(CONFIG, 'app.webgl_fallback');
+  viewTools.hide();
+  document.documentElement.dataset.scene = 'fallback';
+}
 function load3d() {
   import('./three/scene-entry')
     .then(({ mountScene }) => mountScene(stage, CONFIG, sel, view, {
@@ -58,23 +104,19 @@ function load3d() {
         placeholder.classList.add('is-hidden');
         document.documentElement.dataset.scene = 'ready';
       },
+      onCameraChange(name) { viewTools.setCamera(name); },
     }))
     .then((s) => {
-      if (!s) {
-        placeholder.classList.add('is-fallback');
-        placeholder.querySelector('.placeholder-text')!.textContent = t(CONFIG, 'app.webgl_fallback');
-        document.documentElement.dataset.scene = 'fallback';
-        return;
-      }
+      if (!s) { fallback(); return; }
       scene = s;
       scene.update(sel, view);
       document.documentElement.dataset.sceneApi = 'ready';
     })
-    .catch((e) => {
-      console.error(e);
-      placeholder.classList.add('is-fallback');
-      placeholder.querySelector('.placeholder-text')!.textContent = t(CONFIG, 'app.webgl_fallback');
+    .catch((e: unknown) => {
+      console.warn('3D view unavailable', e);
+      fallback();
     });
 }
-if (document.readyState === 'complete') requestAnimationFrame(() => setTimeout(load3d, 0));
-else addEventListener('load', () => requestAnimationFrame(() => setTimeout(load3d, 0)), { once: true });
+const start = () => requestAnimationFrame(() => setTimeout(load3d, 0));
+if (document.readyState === 'complete') start();
+else addEventListener('load', start, { once: true });

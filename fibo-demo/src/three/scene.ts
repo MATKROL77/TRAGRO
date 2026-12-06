@@ -28,6 +28,8 @@ export interface ViewState {
 export interface SceneEvents {
   onTierChange?(tier: Tier, choice: QualityChoice): void;
   onFirstFrame?(): void;
+  /** El usuario movió la cámara a mano: ningún preset queda activo. */
+  onCameraChange?(name: string | null): void;
 }
 
 type Slot = 'ground' | 'pad' | 'lane' | 'contact' | 'plant' | 'conveyor' | 'silo' | 'kiosk' | 'water' | 'extras' | 'vehicle' | 'dims';
@@ -159,7 +161,7 @@ export class FiboScene {
     controls.screenSpacePanning = false;
     controls.autoRotateSpeed = 0.6;
     controls.addEventListener('change', () => this.requestRender());
-    controls.addEventListener('start', () => { this.interacting = true; this.camTween = null; this.requestRender(); });
+    controls.addEventListener('start', () => { this.interacting = true; this.camTween = null; this.events.onCameraChange?.(null); this.requestRender(); });
     controls.addEventListener('end', () => { this.interacting = false; this.applyPendingTier(); });
     if (target) controls.target.copy(target);
     this.controls = controls;

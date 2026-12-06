@@ -30,6 +30,11 @@ export function money(cfg: FiboConfig, value: number): string {
   return nf(cfg.pricing.locale, { style: 'currency', currency: cfg.pricing.currency, maximumFractionDigits: 0 }).format(value);
 }
 
+/** Diferencia de precio con signo (+€1,800 · −€11,000). */
+export function moneyDelta(cfg: FiboConfig, value: number): string {
+  return nf(cfg.pricing.locale, { style: 'currency', currency: cfg.pricing.currency, maximumFractionDigits: 0, signDisplay: 'exceptZero' }).format(value);
+}
+
 /** Número con separadores del locale de precios (1,200 · 2.4). */
 export function num(cfg: FiboConfig, value: number, maxDecimals = 2): string {
   return nf(cfg.pricing.locale, { maximumFractionDigits: maxDecimals }).format(value);
