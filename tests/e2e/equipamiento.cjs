@@ -88,8 +88,10 @@ async function run() {
       const nom = nombres(k, v);
       const enDetalle = despues.detalle.some((l) => nom.some((n) => norm(l).includes(norm(n))));
       const g = EQ.grupos.find((x) => x.id === k);
-      const pesoEsperado = g?.pesoKg ?? null;
-      report.ok(`${caso.nombre}: ${k} en Datos técnicos (tara ${tara0} → ${tara1} kg, carga útil ${cu0} → ${cu1} kg, largo ${largo0} → ${largo1})`, tara1 >= tara0 && despues.checks.length > 0, `validaciones: ${despues.checks.length}${enDetalle ? ' · en el detalle de tara' : ''}`);
+      const pesoEsperado = g?.opciones?.find((o) => o.id === String(v))?.pesoKg ?? g?.pesoKg ?? null;
+      // Una opción más liviana que la de serie (protecciones de aluminio) baja la tara y sube la carga útil.
+      const sentido = pesoEsperado !== null && pesoEsperado < 0 ? tara1 <= tara0 && cu1 >= cu0 : tara1 >= tara0 && cu1 <= cu0;
+      report.ok(`${caso.nombre}: ${k} en Datos técnicos (tara ${tara0} → ${tara1} kg, carga útil ${cu0} → ${cu1} kg, largo ${largo0} → ${largo1})`, sentido && despues.checks.length > 0, `validaciones: ${despues.checks.length}${enDetalle ? ' · en el detalle de tara' : ''}`);
       filasCaso.push({ opcion: k, valor: v, tara: [tara0, tara1], cargaUtil: [cu0, cu1], largoTotal: [largo0, largo1], enDetalleTara: enDetalle, extra: despues.extra.filter((e) => !antes.extra.includes(e)), validaciones: despues.checks, pesoGrupoKg: pesoEsperado });
       antes = despues;
     }

@@ -1,0 +1,684 @@
+[
+  {
+    "caso": "furgón con elevadora rebatible",
+    "tipo": "furgon",
+    "filas": [
+      {
+        "opcion": "plataformaElevadora",
+        "valor": "rebatible",
+        "tara": [
+          9040,
+          9470
+        ],
+        "cargaUtil": [
+          31560,
+          31130
+        ],
+        "largoTotal": [
+          "14,56 m",
+          "14,65 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "elevadora: Plataforma elevadoracapacidad 1.500 kg (rebatible vertical)"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,99 m / 4,10 mTe quedan 11 cm hasta el alto máximo.",
+          "Largo con tractor18,40 m / 18,60 mCon un tractor 6×2 el conjunto queda a 0,20 m del largo máximo.",
+          "Peso bruto máximo del conjunto49,5 tTractor 6×2 + semi Trídem (tres ejes juntos): tope legal del conjunto."
+        ],
+        "pesoGrupoKg": null
+      },
+      {
+        "opcion": "capElevadora",
+        "valor": "2500",
+        "tara": [
+          9470,
+          9660
+        ],
+        "cargaUtil": [
+          31130,
+          30940
+        ],
+        "largoTotal": [
+          "14,65 m",
+          "14,65 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "elevadora: Plataforma elevadoracapacidad 2.500 kg (rebatible vertical)"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,99 m / 4,10 mTe quedan 11 cm hasta el alto máximo.",
+          "Largo con tractor18,40 m / 18,60 mCon un tractor 6×2 el conjunto queda a 0,20 m del largo máximo.",
+          "Peso bruto máximo del conjunto49,5 tTractor 6×2 + semi Trídem (tres ejes juntos): tope legal del conjunto."
+        ],
+        "pesoGrupoKg": null
+      },
+      {
+        "opcion": "mandoElevadora",
+        "valor": "remoto",
+        "tara": [
+          9660,
+          9660
+        ],
+        "cargaUtil": [
+          30940,
+          30940
+        ],
+        "largoTotal": [
+          "14,65 m",
+          "14,65 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "mandoElevadora: Mando de la plataformabotonera y control remoto inalámbrico"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,99 m / 4,10 mTe quedan 11 cm hasta el alto máximo.",
+          "Largo con tractor18,40 m / 18,60 mCon un tractor 6×2 el conjunto queda a 0,20 m del largo máximo.",
+          "Peso bruto máximo del conjunto49,5 tTractor 6×2 + semi Trídem (tres ejes juntos): tope legal del conjunto."
+        ],
+        "pesoGrupoKg": null
+      }
+    ],
+    "faltanResumen": [],
+    "faltanPdf": [],
+    "faltanMensaje": [],
+    "link": 195
+  },
+  {
+    "caso": "sider con elevadora retráctil",
+    "tipo": "furgon",
+    "filas": [
+      {
+        "opcion": "plataformaElevadora",
+        "valor": "retractil",
+        "tara": [
+          8620,
+          9230
+        ],
+        "cargaUtil": [
+          31980,
+          31370
+        ],
+        "largoTotal": [
+          "14,56 m",
+          "14,56 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "elevadora: Plataforma elevadoracapacidad 1.500 kg (retráctil bajo chasis)"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,99 m / 4,10 mTe quedan 11 cm hasta el alto máximo.",
+          "Largo con tractor18,31 m / 18,60 mCon un tractor 6×2 el conjunto entra con 0,29 m de margen.",
+          "Peso bruto máximo del conjunto49,5 tTractor 6×2 + semi Trídem (tres ejes juntos): tope legal del conjunto."
+        ],
+        "pesoGrupoKg": null
+      }
+    ],
+    "faltanResumen": [],
+    "faltanPdf": [],
+    "faltanMensaje": [],
+    "link": 176
+  },
+  {
+    "caso": "plataforma con elevadora rebatible",
+    "tipo": "plataforma",
+    "filas": [
+      {
+        "opcion": "plataformaElevadora",
+        "valor": "rebatible",
+        "tara": [
+          7890,
+          8320
+        ],
+        "cargaUtil": [
+          38710,
+          38280
+        ],
+        "largoTotal": [
+          "14,56 m",
+          "14,65 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "elevadora: Plataforma elevadoracapacidad 1.500 kg (rebatible vertical)"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total2,84 m / 4,10 mTe quedan 126 cm hasta el alto máximo.",
+          "Largo con tractor18,40 m / 18,60 mCon un tractor 6×2 el conjunto queda a 0,20 m del largo máximo.",
+          "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto."
+        ],
+        "pesoGrupoKg": null
+      }
+    ],
+    "faltanResumen": [],
+    "faltanPdf": [],
+    "faltanMensaje": [],
+    "link": 155
+  },
+  {
+    "caso": "tolva con equipamiento común y sinfín",
+    "tipo": "tolva",
+    "filas": [
+      {
+        "opcion": "bascula",
+        "valor": true,
+        "tara": [
+          8250,
+          8360
+        ],
+        "cargaUtil": [
+          38350,
+          38240
+        ],
+        "largoTotal": [
+          "10,16 m",
+          "10,16 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "bascula: Báscula de a bordocarga medida en tiempo real"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,87 m / 4,10 mTe quedan 23 cm hasta el alto máximo.",
+          "Largo con tractor14,01 m / 18,60 mCon un tractor 6×2 el conjunto entra con 4,59 m de margen.",
+          "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto.",
+          "Caja llena de soja34,1 t / 38,2 tPodés llenar la caja: te sobran 4,2 t de carga útil."
+        ],
+        "pesoGrupoKg": 4
+      },
+      {
+        "opcion": "presionNeumaticos",
+        "valor": true,
+        "tara": [
+          8360,
+          8360
+        ],
+        "cargaUtil": [
+          38240,
+          38240
+        ],
+        "largoTotal": [
+          "10,16 m",
+          "10,16 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "presionNeumaticos: Control de presión de neumáticos12 sensores e indicador"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,87 m / 4,10 mTe quedan 23 cm hasta el alto máximo.",
+          "Largo con tractor14,01 m / 18,60 mCon un tractor 6×2 el conjunto entra con 4,59 m de margen.",
+          "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto.",
+          "Caja llena de soja34,1 t / 38,2 tPodés llenar la caja: te sobran 4,2 t de carga útil."
+        ],
+        "pesoGrupoKg": 2
+      },
+      {
+        "opcion": "patas",
+        "valor": "dosVelocidades",
+        "tara": [
+          8360,
+          8370
+        ],
+        "cargaUtil": [
+          38240,
+          38230
+        ],
+        "largoTotal": [
+          "10,16 m",
+          "10,16 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "patas: Patas de apoyoreforzadas de dos velocidades"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,87 m / 4,10 mTe quedan 23 cm hasta el alto máximo.",
+          "Largo con tractor14,01 m / 18,60 mCon un tractor 6×2 el conjunto entra con 4,59 m de margen.",
+          "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto.",
+          "Caja llena de soja34,1 t / 38,2 tPodés llenar la caja: te sobran 4,2 t de carga útil."
+        ],
+        "pesoGrupoKg": null
+      },
+      {
+        "opcion": "chasisGalvanizado",
+        "valor": true,
+        "tara": [
+          8370,
+          8550
+        ],
+        "cargaUtil": [
+          38230,
+          38050
+        ],
+        "largoTotal": [
+          "10,16 m",
+          "10,16 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "chasisGalvanizado: Chasisgalvanizado en caliente"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,87 m / 4,10 mTe quedan 23 cm hasta el alto máximo.",
+          "Largo con tractor14,01 m / 18,60 mCon un tractor 6×2 el conjunto entra con 4,59 m de margen.",
+          "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto.",
+          "Caja llena de soja34,1 t / 38,1 tPodés llenar la caja: te sobran 4,0 t de carga útil."
+        ],
+        "pesoGrupoKg": 180
+      },
+      {
+        "opcion": "gps",
+        "valor": true,
+        "tara": [
+          8550,
+          8550
+        ],
+        "cargaUtil": [
+          38050,
+          38050
+        ],
+        "largoTotal": [
+          "10,16 m",
+          "10,16 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "gps: GPS con telemetríacaja con antena en el chasis"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,87 m / 4,10 mTe quedan 23 cm hasta el alto máximo.",
+          "Largo con tractor14,01 m / 18,60 mCon un tractor 6×2 el conjunto entra con 4,59 m de margen.",
+          "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto.",
+          "Caja llena de soja34,1 t / 38,1 tPodés llenar la caja: te sobran 4,0 t de carga útil."
+        ],
+        "pesoGrupoKg": 1
+      },
+      {
+        "opcion": "camaraRetroceso",
+        "valor": true,
+        "tara": [
+          8550,
+          8560
+        ],
+        "cargaUtil": [
+          38050,
+          38040
+        ],
+        "largoTotal": [
+          "10,16 m",
+          "10,16 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "camaraRetroceso: Cámara de retrocesoen el travesaño trasero, con 4 sensores"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,87 m / 4,10 mTe quedan 23 cm hasta el alto máximo.",
+          "Largo con tractor14,01 m / 18,60 mCon un tractor 6×2 el conjunto entra con 4,59 m de margen.",
+          "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto.",
+          "Caja llena de soja34,1 t / 38,0 tPodés llenar la caja: te sobran 4,0 t de carga útil."
+        ],
+        "pesoGrupoKg": 6
+      },
+      {
+        "opcion": "sinfin",
+        "valor": true,
+        "tara": [
+          8560,
+          9360
+        ],
+        "cargaUtil": [
+          38040,
+          37240
+        ],
+        "largoTotal": [
+          "10,16 m",
+          "10,16 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "sinfin: Descarga lateralsinfín plegable"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,87 m / 4,10 mTe quedan 23 cm hasta el alto máximo.",
+          "Largo con tractor14,01 m / 18,60 mCon un tractor 6×2 el conjunto entra con 4,59 m de margen.",
+          "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto.",
+          "Caja llena de soja34,1 t / 37,2 tPodés llenar la caja: te sobran 3,2 t de carga útil."
+        ],
+        "pesoGrupoKg": 800
+      }
+    ],
+    "faltanResumen": [],
+    "faltanPdf": [],
+    "faltanMensaje": [],
+    "link": 265
+  },
+  {
+    "caso": "plataforma con rampas, twistlocks, guinche y kit de amarre",
+    "tipo": "plataforma",
+    "filas": [
+      {
+        "opcion": "rampas",
+        "valor": true,
+        "tara": [
+          7890,
+          8070
+        ],
+        "cargaUtil": [
+          38710,
+          38530
+        ],
+        "largoTotal": [
+          "14,56 m",
+          "14,56 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "rampas: Rampas traseras2 rebatibles para máquinas"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total2,84 m / 4,10 mTe quedan 126 cm hasta el alto máximo.",
+          "Largo con tractor18,31 m / 18,60 mCon un tractor 6×2 el conjunto entra con 0,29 m de margen.",
+          "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto."
+        ],
+        "pesoGrupoKg": 180
+      },
+      {
+        "opcion": "twistlocks",
+        "valor": "2040",
+        "tara": [
+          8070,
+          8150
+        ],
+        "cargaUtil": [
+          38530,
+          38450
+        ],
+        "largoTotal": [
+          "14,56 m",
+          "14,56 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "twistlocks: Twistlocks8"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total2,84 m / 4,10 mTe quedan 126 cm hasta el alto máximo.",
+          "Largo con tractor18,31 m / 18,60 mCon un tractor 6×2 el conjunto entra con 0,29 m de margen.",
+          "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto."
+        ],
+        "pesoGrupoKg": null
+      },
+      {
+        "opcion": "guinche",
+        "valor": true,
+        "tara": [
+          8150,
+          8270
+        ],
+        "cargaUtil": [
+          38450,
+          38330
+        ],
+        "largoTotal": [
+          "14,56 m",
+          "14,56 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "guinche: Guinche frontal8 t, con cable"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total2,84 m / 4,10 mTe quedan 126 cm hasta el alto máximo.",
+          "Largo con tractor18,31 m / 18,60 mCon un tractor 6×2 el conjunto entra con 0,29 m de margen.",
+          "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto."
+        ],
+        "pesoGrupoKg": 120
+      },
+      {
+        "opcion": "kitAmarre",
+        "valor": true,
+        "tara": [
+          8270,
+          8290
+        ],
+        "cargaUtil": [
+          38330,
+          38310
+        ],
+        "largoTotal": [
+          "14,56 m",
+          "14,56 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "kitAmarre: Kit de amarre10 cintas con trinquete y cantoneras"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total2,84 m / 4,10 mTe quedan 126 cm hasta el alto máximo.",
+          "Largo con tractor18,31 m / 18,60 mCon un tractor 6×2 el conjunto entra con 0,29 m de margen.",
+          "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto."
+        ],
+        "pesoGrupoKg": 20
+      },
+      {
+        "opcion": "protLaterales",
+        "valor": "aluminio",
+        "tara": [
+          8290,
+          8240
+        ],
+        "cargaUtil": [
+          38310,
+          38360
+        ],
+        "largoTotal": [
+          "14,56 m",
+          "14,56 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "protLaterales: Protecciones lateralesaluminio reforzado"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total2,84 m / 4,10 mTe quedan 126 cm hasta el alto máximo.",
+          "Largo con tractor18,31 m / 18,60 mCon un tractor 6×2 el conjunto entra con 0,29 m de margen.",
+          "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto."
+        ],
+        "pesoGrupoKg": null
+      }
+    ],
+    "faltanResumen": [],
+    "faltanPdf": [],
+    "faltanMensaje": [],
+    "link": 220
+  },
+  {
+    "caso": "furgón con puerta lateral, isotérmica y portapallets",
+    "tipo": "furgon",
+    "filas": [
+      {
+        "opcion": "puertaLateral",
+        "valor": true,
+        "tara": [
+          9040,
+          9130
+        ],
+        "cargaUtil": [
+          31560,
+          31470
+        ],
+        "largoTotal": [
+          "14,56 m",
+          "14,56 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "puertaLateral: Puerta lateral1 hoja en el lateral derecho"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,99 m / 4,10 mTe quedan 11 cm hasta el alto máximo.",
+          "Largo con tractor18,31 m / 18,60 mCon un tractor 6×2 el conjunto entra con 0,29 m de margen.",
+          "Peso bruto máximo del conjunto49,5 tTractor 6×2 + semi Trídem (tres ejes juntos): tope legal del conjunto."
+        ],
+        "pesoGrupoKg": 90
+      },
+      {
+        "opcion": "isotermica",
+        "valor": true,
+        "tara": [
+          9130,
+          11200
+        ],
+        "cargaUtil": [
+          31470,
+          29400
+        ],
+        "largoTotal": [
+          "14,56 m",
+          "14,98 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "isotermica: Caja isotérmicapaneles de 100 mm y equipo de frío: 10,6 m³ menos de volumen"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,99 m / 4,10 mTe quedan 11 cm hasta el alto máximo.",
+          "Largo con tractor18,31 m / 18,60 mCon un tractor 6×2 el conjunto entra con 0,29 m de margen.",
+          "Peso bruto máximo del conjunto49,5 tTractor 6×2 + semi Trídem (tres ejes juntos): tope legal del conjunto."
+        ],
+        "pesoGrupoKg": 2070
+      },
+      {
+        "opcion": "portapallets",
+        "valor": true,
+        "tara": [
+          11200,
+          11460
+        ],
+        "cargaUtil": [
+          29400,
+          29140
+        ],
+        "largoTotal": [
+          "14,98 m",
+          "14,98 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "portapallets: Portapalletscajón bajo el chasis"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,99 m / 4,10 mTe quedan 11 cm hasta el alto máximo.",
+          "Largo con tractor18,31 m / 18,60 mCon un tractor 6×2 el conjunto entra con 0,29 m de margen.",
+          "Peso bruto máximo del conjunto49,5 tTractor 6×2 + semi Trídem (tres ejes juntos): tope legal del conjunto."
+        ],
+        "pesoGrupoKg": 260
+      }
+    ],
+    "faltanResumen": [],
+    "faltanPdf": [],
+    "faltanMensaje": [],
+    "link": 170
+  },
+  {
+    "caso": "sider con kit de amarre",
+    "tipo": "furgon",
+    "filas": [
+      {
+        "opcion": "kitAmarreSider",
+        "valor": true,
+        "tara": [
+          8620,
+          8690
+        ],
+        "cargaUtil": [
+          31980,
+          31910
+        ],
+        "largoTotal": [
+          "14,56 m",
+          "14,56 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "kitAmarreSider: Kit de amarrerieles en el piso y cintas con trinquete"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,99 m / 4,10 mTe quedan 11 cm hasta el alto máximo.",
+          "Largo con tractor18,31 m / 18,60 mCon un tractor 6×2 el conjunto entra con 0,29 m de margen.",
+          "Peso bruto máximo del conjunto49,5 tTractor 6×2 + semi Trídem (tres ejes juntos): tope legal del conjunto."
+        ],
+        "pesoGrupoKg": 65
+      }
+    ],
+    "faltanResumen": [],
+    "faltanPdf": [],
+    "faltanMensaje": [],
+    "link": 159
+  },
+  {
+    "caso": "batea con portón neumático",
+    "tipo": "batea",
+    "filas": [
+      {
+        "opcion": "portonNeumatico",
+        "valor": true,
+        "tara": [
+          8590,
+          8610
+        ],
+        "cargaUtil": [
+          38010,
+          37990
+        ],
+        "largoTotal": [
+          "9,96 m",
+          "9,96 m"
+        ],
+        "enDetalleTara": true,
+        "extra": [
+          "portonNeumatico: Portónapertura neumática desde la cabina"
+        ],
+        "validaciones": [
+          "Ancho2,60 m / 2,60 mEl ancho está dentro del máximo permitido.",
+          "Alto total3,24 m / 4,10 mTe quedan 86 cm hasta el alto máximo.",
+          "Largo con tractor13,51 m / 18,60 mCon un tractor 6×2 el conjunto entra con 5,09 m de margen.",
+          "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto.",
+          "Caja llena de soja24,8 t / 38,0 tPodés llenar la caja: te sobran 13,2 t de carga útil."
+        ],
+        "pesoGrupoKg": 22
+      }
+    ],
+    "faltanResumen": [],
+    "faltanPdf": [],
+    "faltanMensaje": [],
+    "link": 138
+  }
+]
