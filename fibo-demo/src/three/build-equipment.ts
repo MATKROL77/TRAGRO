@@ -193,8 +193,12 @@ export function buildWater(cfg: FiboConfig, sel: Selection, plan: Plan, lib: Mat
     else kit.boxOn('paint', sizeX - w * 2, h * 0.9, w * 0.8, x, 0, z + t * sizeZ);
   }
   kit.box('water', sizeX - w * 2, 0.01, sizeZ - w * 2, x, h - VT.water_below_top, z, 0, [0, 0, 0], { cast: false });
-  // borde
-  kit.box('darkMetal', sizeX + 0.04, 0.04, sizeZ + 0.04, x, h + 0.02, z, 0.01, [0, 0, 0], { cast: false });
+  // borde superior (marco, deja ver el agua y las 3 cámaras)
+  const lip = 0.08;
+  kit.box('darkMetal', sizeX + 0.04, 0.04, lip, x, h + 0.02, z - sizeZ / 2 + lip / 2 - 0.02, 0.01, [0, 0, 0], { cast: false });
+  kit.box('darkMetal', sizeX + 0.04, 0.04, lip, x, h + 0.02, z + sizeZ / 2 - lip / 2 + 0.02, 0.01, [0, 0, 0], { cast: false });
+  kit.box('darkMetal', lip, 0.04, sizeZ, x - sizeX / 2 + lip / 2 - 0.02, h + 0.02, z, 0.01, [0, 0, 0], { cast: false });
+  kit.box('darkMetal', lip, 0.04, sizeZ, x + sizeX / 2 - lip / 2 + 0.02, h + 0.02, z, 0.01, [0, 0, 0], { cast: false });
   // canaleta telescópica: desde la planta hasta el tanque
   if (plan.tank.chute) {
     const fromX = -plan.plantHalfWidth + 0.1, toX = x + sizeX / 2 - 0.3;

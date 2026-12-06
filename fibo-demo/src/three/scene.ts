@@ -459,8 +459,8 @@ export class FiboScene {
       }
       case 'conveyor': {
         const c = p.conveyor;
-        bx = box(c.inlet.x - 1, c.endX + 1, c.outletY + 0.6, c.inlet.z - 1.5, c.inlet.z + 1.5);
-        az = -62; el = 14;
+        bx = box(c.inlet.x - 1, c.endX + 1, c.outletY + 0.6, c.inlet.z - 3, c.inlet.z + 3);
+        az = -100; el = 28;
         break;
       }
       case 'kiosk': {

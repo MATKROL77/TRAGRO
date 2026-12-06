@@ -142,7 +142,7 @@ function hopperUnit(c: Ctx, zc: number, unitLen: number, frameW: number, hopperI
     kit.add(hopperGeometry(wx, lz, rimTop, straight, HU.outlet_y.value, VH.outlet_size, VH.outlet_size), 'paint', mat4(hx, 0, zc));
     // contenido
     if (cover === 'none') {
-      const heap = heapGeometry(wx - 0.12, lz - 0.12, 0.28, Math.max(4, Math.round(kit.segs / 4)));
+      const heap = heapGeometry(wx - 0.12, lz - 0.12, 0.36, Math.max(6, Math.round(kit.segs / 3)));
       kit.add(heap, hopperIndex.n % 2 === 0 ? 'sand' : 'gravel', mat4(hx, rimTop - VH.fill_below_rim, zc), { cast: false });
     }
     // vibrador en la pared exterior recta

@@ -3774,7 +3774,7 @@
     "hopper": {
       "straight_wall_height": 0.75,
       "outlet_size": 0.4,
-      "fill_below_rim": 0.5,
+      "fill_below_rim": 0.34,
       "logo_plate_w": 1.05,
       "logo_plate_h": 0.5,
       "corner_radius": 0.04,

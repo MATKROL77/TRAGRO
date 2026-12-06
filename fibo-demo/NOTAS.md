@@ -50,3 +50,9 @@ Decisiones, supuestos y desvíos respecto de `docs/fibo/investigacion-fibo-colle
 - Sin `KHR_parallel_shader_compile` (WebGL por software) la compilación se hace malla por malla en tareas de ≤ 30 ms y se fuerza el link del programa dentro de esa tarea; si no, el link cae en el primer frame.
 - Las texturas de canvas usan `willReadFrequently` para no forzar lecturas síncronas de la GPU al subirlas.
 - Lighthouse en este contenedor (Chromium con SwiftShader, sin GPU): Accessibility 100, Best practices 100, CLS 0, LCP 1,1 s, Performance 70 (mobile) / 72 (desktop). El puntaje de Performance lo baja el Total Blocking Time del render por software (compilar y dibujar en CPU). Con Long Animation Frames y CPU ×4 la tarea más larga medida es de ≈ 370 ms (primer frame). En un equipo con GPU esto no aplica; hay que medirlo en un celular real.
+
+## Pendiente
+
+- Logo vertical oficial (`fibointercon_logo.svg`): el sitio de fibo rechaza la descarga desde este entorno (406). Hoy se usa el isotipo oficial + nombre en Noto Sans. Falta autorización de fibo para usar la marca.
+- Email de cotizaciones: falta un destino verificado en Email Routing y completar `QUOTE_EMAIL_TO` / `QUOTE_EMAIL_FROM`.
+- Medir Performance en un celular real con GPU (en este contenedor el WebGL es por software).

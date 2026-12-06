@@ -119,6 +119,14 @@ export function buildVehicle(cfg: FiboConfig, lib: MaterialLib, tier: TierSettin
   // capó y paragolpes
   kit.box('pickup', wl - 0.02, 0.2, zFront - cabEnd, 0, bodyTop + 0.02, (cabEnd + zFront) / 2, 0.08);
   kit.box('darkMetal', wl + 0.02, 0.18, 0.12, 0, clr + 0.15, zFront - 0.02, 0.04);
+  // parrilla, faros y franja inferior oscura
+  kit.box('darkMetal', wl * 0.6, 0.16, 0.03, 0, bodyTop - 0.12, zFront - 0.04, 0.01);
+  for (const s of [-1, 1]) {
+    kit.box('marking', 0.26, 0.09, 0.03, s * (wl / 2 - 0.2), bodyTop - 0.08, zFront - 0.035, 0.015);
+    kit.box('darkMetal', 0.2, 0.12, 0.03, s * (wl / 2 - 0.18), bodyTop - 0.02, zRear + 0.02, 0.015);
+    kit.box('darkMetal', 0.04, 0.18, L - 1.0, s * (wl / 2 + 0.005), clr + 0.12, 0, 0.02);
+    kit.box('darkMetal', 0.12, 0.08, 0.1, s * (wl / 2 + 0.05), bodyTop + cabH * 0.55, cabEnd - 0.5, 0.02);
+  }
   kit.box('darkMetal', wl + 0.02, 0.16, 0.12, 0, clr + 0.15, zRear + 0.02, 0.04);
   // ruedas
   const wheels = [];
