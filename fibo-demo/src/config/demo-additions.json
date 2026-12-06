@@ -393,7 +393,7 @@
       "select": "Select this model",
       "current": "Current",
       "from": "from {price}",
-      "inliner_note": "+ Inliner",
+      "inliner_note": "incl. smallest Inliner ({config})",
       "rows": {
         "storage": "Aggregate storage",
         "hoppers": "Hoppers / boxes",

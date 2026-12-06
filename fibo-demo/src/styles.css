@@ -369,6 +369,7 @@ dialog.modal.wide { width: min(1260px, calc(100% - 32px)); }
 .cmp-actions td, .cmp-actions th { border-bottom: 0; }
 .cmp-actions .btn { width: 100%; padding: 0 8px; white-space: normal; line-height: 1.15; }
 .est-dot { display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: #d9a514; vertical-align: 1px; }
+.cmp-note { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; color: var(--muted); white-space: normal; }
 .cmp-legend .est-dot { margin-left: 0; }
 .cmp-legend { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
 

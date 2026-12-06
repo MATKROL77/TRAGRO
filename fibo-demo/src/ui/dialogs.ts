@@ -1,6 +1,7 @@
 // Modales diferidos (chunk aparte): comparar modelos, resumen de configuración y compartir.
 import type { FiboConfig, Model, Selection, Status } from '../config/types';
-import type { PriceResult } from '../core/price';
+import { fromPrice, type PriceResult } from '../core/price';
+import { inlinerNote } from './controls';
 import { buildSummary, summaryText } from '../core/summary';
 import { money, num, t } from '../core/text';
 import { h } from './dom';
@@ -19,8 +20,7 @@ export function openCompare(cfg: FiboConfig, state: State, onSelect: (model: str
   const inl = cfg.inliner.configs;
   const inlMin = Math.min(...inl.map((c) => c.boxes)), inlMax = Math.max(...inl.map((c) => c.boxes));
   const volMin = Math.min(...inl.map((c) => c.total_m3)), volMax = Math.max(...inl.map((c) => c.total_m3));
-  const inlPrice = Math.min(...Object.values(cfg.pricing.inliner_configs).map((p) => Number((p as { price?: number }).price ?? Infinity)));
-  type Cell = { text: string; status?: Status };
+  type Cell = { text: string; status?: Status; note?: string };
   const rows: [string, (mo: Model) => Cell][] = [
     ['hoppers', (mo) => ({ text: mo.family === 'FP' ? C('inliner_value', { min: inlMin, max: inlMax }) : C('hoppers_value', { count: mo.aggregate_hoppers.count }), status: mo.aggregate_hoppers.status })],
     ['storage', (mo) => ({ text: mo.family === 'FP' ? C('storage_inliner', { min: num(cfg, volMin), max: num(cfg, volMax) }) : C('storage_value', { value: num(cfg, mo.aggregate_hoppers.count * (mo.aggregate_hoppers.volume_m3 ?? 0), 1) }), status: mo.aggregate_hoppers.status })],
@@ -30,7 +30,7 @@ export function openCompare(cfg: FiboConfig, state: State, onSelect: (model: str
     ['weight', (mo) => ({ text: C('weight_value', { value: num(cfg, mo.weight_kg.value) }), status: mo.weight_kg.status })],
     ['power', (mo) => ({ text: C('power_value', { value: num(cfg, mo.power.kva) }), status: mo.power.status })],
     ['site', (mo) => ({ text: C('site_value', { w: num(cfg, mo.min_site_m.w), l: num(cfg, mo.min_site_m.l) }), status: mo.min_site_m.status })],
-    ['price', (mo) => ({ text: C('from', { price: money(cfg, cfg.pricing.models[mo.id].base + (mo.family === 'FP' && Number.isFinite(inlPrice) ? inlPrice : 0)) }) + (mo.family === 'FP' ? ` ${C('inliner_note')}` : ''), status: cfg.pricing.models[mo.id].status })],
+    ['price', (mo) => { const f = fromPrice(cfg, mo.id); return { text: C('from', { price: money(cfg, f.total) }), note: f.inliner ? inlinerNote(cfg, f.inliner) : undefined, status: cfg.pricing.models[mo.id].status }; }],
   ];
   // Modelo actual como primera columna de datos.
   const models = [...cfg.models].sort((a, b) => Number(b.id === current) - Number(a.id === current));
@@ -49,7 +49,7 @@ export function openCompare(cfg: FiboConfig, state: State, onSelect: (model: str
       const c = fn(mo);
       const est = c.status && c.status !== 'publicado';
       tr.append(h('td', { class: [mo.id === current ? 'is-current' : '', c.text !== curText ? 'is-diff' : ''].filter(Boolean).join(' ') || null },
-        c.text, est ? h('span', { class: 'est-dot', title: C('estimated'), 'aria-label': C('estimated'), role: 'img' }) : null));
+        c.text, est ? h('span', { class: 'est-dot', title: C('estimated'), 'aria-label': C('estimated'), role: 'img' }) : null, c.note ? h('small', { class: 'cmp-note', text: c.note }) : null));
     }
     tbody.append(tr);
   }

@@ -2,7 +2,7 @@
 // animado, cantidad con −/+, rango con relleno y marcas, muestras de color. Todos accesibles (radio,
 // checkbox y range nativos ocultos o estilizados) y con objetivos ≥ 44 px.
 import type { FiboConfig, OptionDef, OptionValue, Selection } from '../config/types';
-import { valueLabel } from '../core/price';
+import { fromPrice, valueLabel } from '../core/price';
 import { availability, hopperCount, modelOf, optionMax, valueAllowed } from '../core/rules';
 import { has, len, money, moneyDelta, num, t } from '../core/text';
 import { h } from './dom';
@@ -109,9 +109,8 @@ function modelCards(cfg: FiboConfig, opt: OptionDef, handlers: ControlHandlers):
     const r = h('input', { type: 'radio', name: 'model', value: String(v), id: `${id}-${v}`, class: 'vh' }) as HTMLInputElement;
     r.addEventListener('change', () => r.checked && handlers.onChange('model', String(v)));
     radios.push(r);
-    const base = cfg.pricing.models[String(v)].base;
-    const inl = m.family === 'FP' ? Math.min(...Object.values(cfg.pricing.inliner_configs).map((p) => Number((p as { price?: number }).price ?? Infinity))) : 0;
-    const from = t(cfg, 'compare.from', { price: money(cfg, base + (Number.isFinite(inl) ? inl : 0)) });
+    const fp = fromPrice(cfg, String(v));
+    const from = t(cfg, 'compare.from', { price: money(cfg, fp.total) }) + (fp.inliner ? ` · ${inlinerNote(cfg, fp.inliner)}` : '');
     grid.append(h('label', { class: 'model-card', for: `${id}-${v}` }, r,
       h('span', { class: 'card-body' },
         h('span', { class: 'card-top' },
@@ -322,4 +321,10 @@ function swatches(cfg: FiboConfig, opt: OptionDef, handlers: ControlHandlers, c:
       price.classList.toggle('muted', !(pr?.price && sel[opt.id] !== cfg.defaults[opt.id]));
     },
   };
+}
+
+/** "incl. smallest Inliner (3 × 15 m³)". */
+export function inlinerNote(cfg: FiboConfig, id: string): string {
+  const ic = cfg.inliner.configs.find((x) => x.id === id)!;
+  return t(cfg, 'compare.inliner_note', { config: t(cfg, 'controls.inliner_boxes', { boxes: ic.boxes, volume: num(cfg, ic.box_volume_m3) }) });
 }

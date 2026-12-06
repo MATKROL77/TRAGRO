@@ -76,3 +76,17 @@ describe('computePrice', () => {
     }
   });
 });
+
+describe('precio "from" (tarjetas de modelo y comparador)', () => {
+  it('es el total de computePrice de la configuración mínima de cada modelo', async () => {
+    const { fromPrice } = await import('../src/core/price');
+    for (const m of CONFIG.models) {
+      const f = fromPrice(CONFIG, m.id);
+      const options = m.family === 'FP' ? CONFIG.inliner.configs.map((c) => computePrice({ model: m.id, inliner_config: c.id }, CONFIG).total) : [computePrice({ model: m.id }, CONFIG).total];
+      expect(f.total).toBe(Math.min(...options));
+      if (m.family !== 'FP') expect(f.total).toBe(CONFIG.pricing.models[m.id].base);
+      else expect(f.inliner).not.toBeNull();
+    }
+    expect(fromPrice(CONFIG, 'FP1200')).toEqual({ total: 278500, inliner: '15x3' });
+  });
+});

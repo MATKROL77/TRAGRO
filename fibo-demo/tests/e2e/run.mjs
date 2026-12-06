@@ -225,6 +225,9 @@ async function desktop(browser) {
   await page.locator('#compare-fab').click();
   await page.locator('#compare').waitFor();
   check(await page.locator('#compare thead th').count() === 9, 'comparador: 8 modelos en columnas');
+  const fpFrom = await page.evaluate(() => [...document.querySelectorAll('#compare tbody tr')].find((r) => r.querySelector('th')?.textContent === 'Base price')?.textContent ?? '');
+  const cardFrom = await page.locator('label[for="opt-model-FP1200"] .from').innerText();
+  check(fpFrom.includes('from €278,500incl. smallest Inliner (3 × 15 m³)') && !fpFrom.includes('+ Inliner') && cardFrom.startsWith('from €278,500 · incl. smallest Inliner'), 'FP: "from" incluye el Inliner más chico (comparador y tarjeta)');
   await settle(page, 400);
   await page.screenshot({ path: `${shots}/desktop-8-comparar.png` });
   await page.locator('[data-select-model=FP1800]').click();

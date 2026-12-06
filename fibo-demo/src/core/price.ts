@@ -116,3 +116,18 @@ export function computePrice(config: Partial<Selection>, json: FiboConfig): Pric
   const total = lines.reduce((s, l) => s + l.amount, 0);
   return { model: model.id, lines, total };
 }
+
+/**
+ * Precio "desde" de un modelo: el total de computePrice con la configuración por defecto
+ * y, en FP, el Inliner que da el menor total (queda incluido en ese precio).
+ */
+export function fromPrice(json: FiboConfig, modelId: string): { total: number; inliner: string | null } {
+  const fam = json.models.find((m) => m.id === modelId)?.family;
+  const configs = fam === 'FP' ? json.inliner.configs.map((c) => c.id) : [null];
+  let best = { total: Infinity, inliner: null as string | null };
+  for (const inl of configs) {
+    const total = computePrice(inl ? { model: modelId, inliner_config: inl } : { model: modelId }, json).total;
+    if (total < best.total) best = { total, inliner: inl };
+  }
+  return best;
+}
