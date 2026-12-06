@@ -91,6 +91,8 @@ export class FiboScene {
   private readonly reduced = matchMedia('(prefers-reduced-motion: reduce)');
   private readonly tmpV = new Vector3();
   private readonly lastCamPos = new Vector3();
+  /** Momento en que terminó la interacción o se apagó la rotación: la cola del damping dura ≤ 1 s. */
+  private releaseTime = 0;
   private readonly lastCamTarget = new Vector3();
   private readonly ro: ResizeObserver;
 
@@ -192,7 +194,7 @@ export class FiboScene {
     controls.autoRotateSpeed = 0.6;
     controls.addEventListener('change', () => this.requestRender());
     controls.addEventListener('start', () => { this.interacting = true; this.camTween = null; this.activePreset = null; this.events.onCameraChange?.(null); this.requestRender(); });
-    controls.addEventListener('end', () => { this.interacting = false; this.applyPendingTier(); });
+    controls.addEventListener('end', () => { this.interacting = false; this.releaseTime = performance.now(); this.applyPendingTier(); });
     if (target) controls.target.copy(target);
     this.controls = controls;
     this.applyShadowSettings();
@@ -416,7 +418,9 @@ export class FiboScene {
   }
 
   private applyView(view: ViewState, initial: boolean): void {
+    const wasRotating = this.controls.autoRotate;
     this.controls.autoRotate = view.auto_rotate && !this.reduced.matches;
+    if (wasRotating && !this.controls.autoRotate) this.releaseTime = performance.now();
     if (!initial) this.applyVisibility();
   }
 
@@ -654,8 +658,14 @@ export class FiboScene {
       if (k >= 1) this.camTween = null;
       active = true;
     }
-    // Damping de OrbitControls: se corta la cola cuando el movimiento por frame es imperceptible
-    // (< 1 mm en posición y en target); si no, con pocos FPS dibuja varios segundos de más.
+    // Damping de OrbitControls (por frame): con pocos FPS la cola dura segundos. Se limita a 1 s desde que
+    // se suelta la cámara o se apaga la rotación, y se corta antes si el movimiento por frame es < 1 mm.
+    if (!this.interacting && !this.controls.autoRotate && this.releaseTime && now - this.releaseTime > 1000) {
+      const c = this.controls as unknown as { _sphericalDelta: { set(r: number, p: number, t: number): void }; _panOffset: Vector3 };
+      c._sphericalDelta.set(0, 0, 0);
+      c._panOffset.set(0, 0, 0);
+      this.releaseTime = 0;
+    }
     if (this.controls.update(dt)) {
       const moved = this.camera.position.distanceToSquared(this.lastCamPos) > 1e-6 || this.controls.target.distanceToSquared(this.lastCamTarget) > 1e-6;
       if (moved || this.interacting || this.controls.autoRotate) active = true;
