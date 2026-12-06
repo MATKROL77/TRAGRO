@@ -206,6 +206,8 @@ export class ActionSequence implements ActionApi {
   /** Mientras haya hormigón en escena el vehículo se muestra aunque el botón Vehicle esté apagado. */
   get needsVehicle(): boolean { return this.state !== 'idle'; }
   get time(): number { return this.t; }
+  /** Alto del montón (m; 0 sin montón). */
+  get heapHeight(): number { return this.state === 'idle' ? 0 : this.shape.H; }
   get duration(): number {
     if (this.state !== 'idle') return this.tl.end;
     const h = this.host;

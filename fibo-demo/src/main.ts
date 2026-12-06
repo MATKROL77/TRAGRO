@@ -91,7 +91,7 @@ syncBarPrimary();
 
 // ---------- Barra del visor ----------
 const toolbar = mountToolbar($('view-tools'), CONFIG, view, {
-  onAction() { action()?.toggle(); },
+  onAction() { hideHelp(); action()?.toggle(); },
   onCamera(name) { view.camera = name; scene?.setCameraPreset(name); },
   onToggle(key, value) { view[key] = value; scene?.update(sel, view); },
   onEnvironment(env) { view.environment = env; scene?.update(sel, view); },
@@ -211,6 +211,8 @@ refresh();
   look(pos: number[], target: number[]) { scene?.lookAt(pos, target); },
   plan() { return scene?.planInfo(); },
   camera(name: string) { scene?.setCameraPreset(name); },
+  actionRunning() { return !!scene?.actionRunning; },
+  heapScale() { return scene?.heapHeight ?? 0; },
   step(i: number) { steps.go(i); },
   debug() { return scene?.debug(); },
   pose() { return scene?.cameraPose(); },
@@ -257,6 +259,7 @@ function load3d() {
           document.documentElement.dataset.scene = 'ready';
         },
         onCameraChange(name) { toolbar.setCamera(name); },
+        onVehicleAvailable(ok) { toolbar.setVehicleAvailable(ok); },
         onInteract: hideHelp,
         onAction(e: ActionEvent) { toolbar.setAction(e); hud.update(e); },
       });

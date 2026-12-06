@@ -68,6 +68,43 @@ async function framingPerStep(page, label) {
 }
 const ready = (page) => page.waitForFunction(() => document.documentElement.dataset.sceneApi === 'ready' || document.documentElement.dataset.scene === 'fallback', null, { timeout: 90000 });
 
+/**
+ * Nunca un vehículo sustituto: desde el primer frame hasta scene=ready (y un rato después) el grupo del vehículo,
+ * si existe, tiene mallas del GLB real. Con el GLB bloqueado: sin vehículo y botón Vehicle deshabilitado.
+ * Con red lenta (4 s): el camión ya está en el primer frame. F, FS y FP; low y high.
+ */
+async function noPlaceholderVehicle(browser) {
+  const bad = [];
+  const cases = [];
+  for (const model of ['F1200', 'FS1200', 'FP1200']) for (const q of ['low', 'high']) cases.push([model, q, 'block']);
+  cases.push(['F1200', 'low', 'slow'], ['F1200', 'high', 'slow']);
+  for (const [model, q, mode] of cases) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await ctx.addInitScript((qq) => {
+      localStorage.setItem('fibo-collect-quality', qq);
+      window.__vehLog = [];
+      const f = () => { const s = window.__fiboScene; const v = s?.vehicleMeshes?.(); if (v) window.__vehLog.push(v.glb); requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    }, q);
+    await ctx.route(/\/models\/truck_/, async (route) => {
+      if (mode === 'block') return route.abort();
+      await new Promise((r) => setTimeout(r, 4000));
+      return route.continue();
+    });
+    const page = await ctx.newPage();
+    await page.goto(`${BASE}/?model=${model}`);
+    await ready(page);
+    await settle(page, 2500);
+    const r = await page.evaluate(() => ({ log: window.__vehLog, now: window.__fiboScene.vehicleMeshes(), disabled: document.querySelector('[data-view=show_vehicle]')?.disabled }));
+    const tag = `${model}/${q}/${mode}`;
+    if (r.log.some((g) => g === 0)) bad.push(`${tag}: malla de vehículo que no es del GLB`);
+    if (mode === 'block' && (r.now || !r.disabled)) bad.push(`${tag}: con el GLB bloqueado hay vehículo o el botón sigue activo`);
+    if (mode === 'slow' && (!r.now || r.now.glb === 0 || !r.log.length)) bad.push(`${tag}: con red lenta el camión no está desde el primer frame`);
+    await ctx.close();
+  }
+  check(bad.length === 0, `vehículo: nunca un sustituto (F/FS/FP × low/high, GLB bloqueado y red lenta)${bad.length ? ' — ' + bad.join(' | ') : ''}`);
+}
+
 async function desktop(browser) {
   console.log('\nDesktop 1440×900');
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -491,6 +528,19 @@ async function captures(browser) {
   await page.evaluate(() => window.__fibo.camera('vehicle'));
   await settle(page, 3500);
   await page.screenshot({ path: `${shots}/desktop-pickup-lateral.png` });
+  // "See it in action": el botón arranca el ciclo, el montón de hormigón crece en la caja y al terminar vuelve el reposo
+  await page.click('#action-btn');
+  await page.waitForTimeout(4500);
+  const mid = await page.evaluate(() => ({ pressed: document.getElementById('action-btn').getAttribute('aria-pressed'), running: window.__fibo.actionRunning() }));
+  await page.screenshot({ path: `${shots}/desktop-see-it-in-action.png` });
+  await page.waitForFunction(() => !window.__fibo.actionRunning(), null, { timeout: 30000 }); // la secuencia dura 11,75–12,75 s
+  await page.waitForTimeout(3000); // vuelta de la cámara y frame final
+  const end = await page.evaluate(() => ({ pressed: document.getElementById('action-btn').getAttribute('aria-pressed'), running: window.__fibo.actionRunning(), heap: window.__fibo.heapScale() }));
+  const fa = Number((await page.evaluate(() => window.__fibo.debug().frames))[0]);
+  await page.waitForTimeout(1500);
+  const fb = Number((await page.evaluate(() => window.__fibo.debug().frames))[0]);
+  check(mid.pressed === 'true' && mid.running && end.pressed === 'false' && !end.running && end.heap > 0.2 && fb - fa <= 2,
+    `See it in action: corre (${mid.running}), termina (${!end.running}), montón ${end.heap?.toFixed?.(2)} m, ${fb - fa} frames en reposo después`);
   // Overview activo y cambio a FP2200: el preset se vuelve a aplicar con el ángulo de FP
   await camera(page, 'overview');
   await settle(page, 1500);
@@ -506,6 +556,7 @@ async function captures(browser) {
 try {
   await waitServer();
   const browser = await chromium.launch(LAUNCH);
+  await noPlaceholderVehicle(browser);
   await desktop(browser);
   await captures(browser);
   await actionSuite(browser, { BASE, shots, check, watch, ready, settle });

@@ -162,5 +162,11 @@ export function mountToolbar(root: HTMLElement, cfg: FiboConfig, view: ViewState
       actBtn.innerHTML = `${icon(playing ? 'stop' : 'play', 20)}<span class="tb-text">${label}</span>`;
     },
     hide() { root.hidden = true; },
+    /** Sin camión real (GLB que no cargó): Vehicle y See it in action quedan deshabilitados. */
+    setVehicleAvailable(ok: boolean) {
+      for (const b of [veh, actBtn]) { b.disabled = !ok; b.setAttribute('aria-disabled', String(!ok)); }
+      if (!ok) veh.setAttribute('aria-pressed', 'false');
+      else veh.setAttribute('aria-pressed', String(view.show_vehicle));
+    },
   };
 }
