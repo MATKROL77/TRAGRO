@@ -106,7 +106,8 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
   const hopperHalf = ffs ? ffs.plant_frame_width / 2 + P.small_equipment.vibrator.d + 0.02 + V.hopper.rim_lip : 0;
   const stairInner = mixerSection.w / 2 + 0.02;
   const plusZBlocked = !!ffs && stairInner < hopperHalf && ffs.hopper_unit_z_centers.some((zc) => zc > 0);
-  const stairs: StairPlan[] = ([1, -1] as const).map((side) => {
+  // Una sola escalera (lado +X, desde la losa) a la plataforma de servicio que rodea el mezclador.
+  const stairs: StairPlan[] = ([1] as const).map((side) => {
     const atMinusZ = side > 0 || plusZBlocked;
     return {
       side,

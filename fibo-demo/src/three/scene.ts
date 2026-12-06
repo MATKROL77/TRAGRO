@@ -311,6 +311,18 @@ export class FiboScene {
     this.requestRender();
   }
 
+  /** Para capturas de revisión: posiciones clave del plan. */
+  planInfo(): Record<string, number[]> {
+    const p = this.plan;
+    return { silo: [p.silo.x, p.silo.z, p.silo.variant.diameter / 2, p.silo.variant.roof_y], stair: p.stairs.map((s) => [s.x, s.zTop, s.dir, s.topY]).flat(), inlet: [p.conveyor.inlet.x, p.conveyor.inlet.y, p.conveyor.inlet.z], end: [p.conveyor.endX, p.conveyor.outletY], vehicle: [p.vehicle.x, p.vehicle.z], tank: [p.tank.x, p.tank.z, p.tank.sizeX, p.tank.sizeZ], kiosk: [p.kiosk.x, p.kiosk.z], yard: Object.values(yardRect(p)) };
+  }
+
+  /** Para capturas de revisión: cámara en una posición exacta mirando a un punto. */
+  lookAt(pos: number[], target: number[]): void {
+    this.activePreset = null;
+    this.moveCamera(new Vector3(pos[0], pos[1], pos[2]), new Vector3(target[0], target[1], target[2]), true);
+  }
+
   /** Para pruebas: choques entre piezas en la configuración actual (debe ser []). */
   collisions(): string[] { return collisions(collisionBoxes(this.cfg, this.sel, this.plan)); }
 

@@ -36,11 +36,11 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   // patas con riostras
   const legs: [Vec, Vec][] = [];
   const braces: [Vec, Vec][] = [];
-  const lr = R * 0.9;
+  const legR = R * 0.9;
   const corners: [number, number][] = [];
   for (let i = 0; i < S.legs.value; i++) {
     const a = Math.PI / 4 + (i * Math.PI * 2) / S.legs.value;
-    corners.push([x + Math.cos(a) * lr, z + Math.sin(a) * lr]);
+    corners.push([x + Math.cos(a) * legR, z + Math.sin(a) * legR]);
   }
   for (const [cx, cz] of corners) legs.push([[cx, 0, cz], [cx, coneTop + 0.25, cz]]);
   for (let i = 0; i < corners.length; i++) {
@@ -52,46 +52,93 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   kit.bars('paint', legs, VS.leg_section);
   kit.bars('paint', braces, VS.brace_section);
   kit.inst(new CylinderGeometry(VS.leg_section * 1.3, VS.leg_section * 1.3, 0.04, 8), 'darkMetal', corners.map(([cx, cz]) => mat4(cx, 0.02, cz)), { cast: false });
-  // baranda del techo
+  // Escalera con jaula (lado +X/+Z, lejos de la cinta y del big bag): tramo inferior desde el piso hasta un
+  // descanso lateral con baranda; el tramo superior arranca desplazado sobre el descanso y llega a la
+  // baranda del techo por una abertura. Las jaulas no atraviesan el descanso.
   const rh = S.roof_railing_height.value;
-  const posts: [Vec, Vec][] = [];
+  const lw = VS.ladder_width / 2;
+  const lr = R + 0.22; // radio del eje de la escalera
+  const ry = coneTop + v.cylinder_height * VS.rest_platform_ratio;
+  const top = cylTop + rh;
+  const a1 = Math.PI / 4, shift = 0.95; // tramo superior corrido ~0,95 m en tangente
+  const a2 = a1 + shift / lr;
+  const at = (a: number, rad: number, y: number): Vec => [x + Math.cos(a) * rad, y, z + Math.sin(a) * rad];
+  const flight = (a: number, y0: number, y1: number, cage0: number, cage1: number) => {
+    const ux = Math.cos(a), uz = Math.sin(a), tx = -uz, tz = ux;
+    const lx = x + ux * lr, lz = z + uz * lr;
+    for (const sd of [-1, 1]) kit.bar('galv', [lx + tx * lw * sd, y0, lz + tz * lw * sd], [lx + tx * lw * sd, y1, lz + tz * lw * sd], 0.05);
+    const rungs: Matrix4[] = [];
+    for (let yy = y0 + 0.25; yy < y1 - 0.05; yy += VS.ladder_rung_spacing) rungs.push(mat4(lx, yy, lz, 0, Math.atan2(-tz, tx), Math.PI / 2));
+    kit.inst(new CylinderGeometry(0.016, 0.016, VS.ladder_width, 6), 'galv', rungs, { cast: false });
+    // soportes a la virola
+    for (let yy = Math.max(y0, coneTop) + 0.6; yy < y1 - 0.3; yy += 2.4) for (const sd of [-1, 1]) kit.bar('galv', [x + ux * (R + 0.01) + tx * lw * sd, yy, z + uz * (R + 0.01) + tz * lw * sd], [lx + tx * lw * sd, yy, lz + tz * lw * sd], 0.035);
+    if (cage1 - cage0 < 0.6) return;
+    const cx2 = lx + ux * VS.cage_radius * 0.8, cz2 = lz + uz * VS.cage_radius * 0.8;
+    const hoops: Matrix4[] = [];
+    for (let yy = cage0; yy <= cage1; yy += VS.cage_hoop_spacing) hoops.push(mat4(cx2, yy, cz2, Math.PI / 2, 0, -a - Math.PI / 2));
+    kit.inst(new TorusGeometry(VS.cage_radius, 0.018, 5, 16, Math.PI), 'galv', hoops, { cast: false });
+    const staves: [Vec, Vec][] = [];
+    for (let k = 0; k <= 4; k++) {
+      const an = -Math.PI / 2 + (k / 4) * Math.PI;
+      const ox = Math.cos(an) * VS.cage_radius, oz = Math.sin(an) * VS.cage_radius;
+      staves.push([[cx2 + ux * oz + tx * ox, cage0, cz2 + uz * oz + tz * ox], [cx2 + ux * oz + tx * ox, cage1, cz2 + uz * oz + tz * ox]]);
+    }
+    kit.bars('galv', staves, 0.03);
+  };
+  // tramo inferior: del piso al descanso, jaula desde cage_start_y hasta bajo el descanso; pasamanos 1,1 m arriba
+  flight(a1, 0.02, ry + 1.1, VS.cage_start_y, ry - 0.15);
+  // descanso lateral: entre el tramo inferior (al costado) y el pie del tramo superior
+  {
+    const t0 = -lw - 0.05, t1 = shift + lw + 0.35; // en metros a lo largo de la tangente desde a1
+    const r0 = R + 0.03, r1 = R + 1.0;
+    const am = a1 + ((t0 + t1) / 2) / lr;
+    const pc = at(am, (r0 + r1) / 2, ry);
+    kit.box('grating', t1 - t0, 0.05, r1 - r0, pc[0], ry - 0.025, pc[2], 0.01, [0, -am - Math.PI / 2, 0]);
+    // ménsulas
+    for (const tt of [t0 + 0.1, t1 - 0.1]) {
+      const aa = a1 + tt / lr;
+      kit.bar('paint', at(aa, R, ry - 0.05), at(aa, r1 - 0.05, ry - 0.05), 0.06);
+      kit.bar('paint', at(aa, R, ry - 0.7), at(aa, r1 - 0.05, ry - 0.06), 0.05);
+    }
+    // baranda: borde exterior y extremo lejano (el lado del tramo inferior queda abierto para pasar)
+    const rail: Vec[] = [at(a1 + (t0 + 0.55) / lr, r1 - 0.03, ry), at(a1 + (t1 - 0.03) / lr, r1 - 0.03, ry), at(a1 + (t1 - 0.03) / lr, r0 + 0.05, ry)];
+    const posts: [Vec, Vec][] = rail.map((p) => [p, [p[0], p[1] + 1.1, p[2]]]);
+    kit.bars('galv', posts, 0.04, true);
+    for (const f of [1.1, 0.55]) for (let i = 0; i < rail.length - 1; i++) kit.tube('galv', [rail[i][0], ry + f, rail[i][2]], [rail[i + 1][0], ry + f, rail[i + 1][2]], 0.02);
+    for (let i = 0; i < rail.length - 1; i++) {
+      const p0 = rail[i], p1 = rail[i + 1];
+      kit.box('galv', Math.hypot(p1[0] - p0[0], p1[2] - p0[2]), 0.12, 0.012, (p0[0] + p1[0]) / 2, ry + 0.06, (p0[2] + p1[2]) / 2, 0, [0, -Math.atan2(p1[2] - p0[2], p1[0] - p0[0]), 0], { cast: false });
+    }
+  }
+  // tramo superior: desde el descanso hasta la baranda del techo, jaula desde 2,2 m sobre el descanso
+  flight(a2, ry, top + 0.05, ry + 2.2, top - 0.25);
+  // baranda del techo con abertura frente a la escalera
+  const gap = (lw + 0.12) / (R - 0.05);
   const pc = Math.max(8, Math.round((Math.PI * 2 * R) / VS.railing_post_spacing));
-  for (let i = 0; i < pc; i++) {
-    const a = (i / pc) * Math.PI * 2;
-    const px = x + Math.cos(a) * (R - 0.05), pz = z + Math.sin(a) * (R - 0.05);
+  const posts: [Vec, Vec][] = [];
+  for (let i = 0; i <= pc; i++) {
+    const an = a2 + gap + (i / pc) * (Math.PI * 2 - 2 * gap);
+    const px = x + Math.cos(an) * (R - 0.05), pz = z + Math.sin(an) * (R - 0.05);
     posts.push([[px, cylTop, pz], [px, cylTop + rh, pz]]);
   }
   kit.bars('galv', posts, 0.04, true);
-  const ringsTop: Matrix4[] = [mat4(x, cylTop + rh, z, Math.PI / 2, 0, 0), mat4(x, cylTop + rh * 0.5, z, Math.PI / 2, 0, 0)];
-  kit.inst(new TorusGeometry(R - 0.05, 0.022, 6, segs), 'galv', ringsTop, { cast: false });
-  // escalera con jaula y descanso (orientada hacia +X/−Z, visible desde la vista inicial)
-  const la = -Math.PI / 5;
-  const ux = Math.cos(la), uz = Math.sin(la);
-  const lx = x + ux * (R + 0.22), lz = z + uz * (R + 0.22);
-  const tx = -uz, tz = ux; // tangente
-  const lw = VS.ladder_width / 2;
-  const top = cylTop + rh;
-  for (const s of [-1, 1]) kit.bar('galv', [lx + tx * lw * s, VS.cage_start_y - 2.2, lz + tz * lw * s], [lx + tx * lw * s, top, lz + tz * lw * s], 0.05);
-  const rungs: Matrix4[] = [];
-  for (let y = VS.cage_start_y - 2.0; y < top; y += VS.ladder_rung_spacing) rungs.push(mat4(lx, y, lz, 0, Math.atan2(-tz, tx), Math.PI / 2));
-  kit.inst(new CylinderGeometry(0.016, 0.016, VS.ladder_width, 6), 'galv', rungs, { cast: false });
-  // jaula: aros (semicírculos) y montantes
-  const hoops: Matrix4[] = [];
-  const cageX = lx + ux * VS.cage_radius * 0.8, cageZ = lz + uz * VS.cage_radius * 0.8;
-  for (let y = VS.cage_start_y; y <= top - 0.3; y += VS.cage_hoop_spacing) hoops.push(mat4(cageX, y, cageZ, Math.PI / 2, 0, -la - Math.PI / 2));
-  kit.inst(new TorusGeometry(VS.cage_radius, 0.018, 5, 16, Math.PI), 'galv', hoops, { cast: false });
-  const staves: [Vec, Vec][] = [];
-  for (let k = 0; k <= 4; k++) {
-    const a = -Math.PI / 2 + (k / 4) * Math.PI;
-    const ox = Math.cos(a) * VS.cage_radius, oz = Math.sin(a) * VS.cage_radius;
-    const wx = cageX + ux * oz + tx * ox, wz = cageZ + uz * oz + tz * ox;
-    staves.push([[wx, VS.cage_start_y, wz], [wx, top - 0.3, wz]]);
+  // aros de la baranda como arcos (TorusGeometry arranca en +X y gira hacia +Y; rotado a XZ)
+  const arc = new TorusGeometry(R - 0.05, 0.022, 6, segs, Math.PI * 2 - 2 * gap);
+  for (const yy of [cylTop + rh, cylTop + rh * 0.5]) kit.add(arc.clone(), 'galv', mat4(x, yy, z, Math.PI / 2, 0, a2 + gap), { cast: false });
+  // logo fibo grande en la virola superior, de cara a la calle y a la vista inicial (mismo recurso que las tolvas)
+  {
+    const vd = cfg.visual_details.hopper;
+    const lh = Math.min(1.7, v.cylinder_height * 0.22), lwid = lh * (vd.logo_plate_w / vd.logo_plate_h);
+    const arcLen = lwid / (R + 0.006);
+    const facing = -Math.PI / 4; // hacia +X/−Z
+    // CylinderGeometry: x = r·sin(θ), z = r·cos(θ) → θ = π/2 − azimut
+    const theta0 = Math.PI / 2 - facing - arcLen / 2;
+    const g = new CylinderGeometry(R + 0.006, R + 0.006, lh, 24, 1, true, theta0, arcLen);
+    // u del cilindro crece con θ (de −X a +X visto de frente, invertido): se espeja para leer bien
+    const uv = g.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i));
+    kit.add(g, 'logo', mat4(x, cylTop - lh / 2 - 0.45, z), { cast: false });
   }
-  kit.bars('galv', staves, 0.03);
-  // descanso intermedio
-  const ry = coneTop + v.cylinder_height * VS.rest_platform_ratio;
-  const ps = VS.rest_platform_size;
-  kit.box('grating', ps, 0.05, ps, lx + ux * 0.25, ry, lz + uz * 0.25, 0.01, [0, -la, 0]);
   // tornillo de cemento: salida del cono → boca del mezclador
   const SC = cfg.visual_details.screw;
   const d = plan.model.geometry_3d.mixer_drum_diameter;
@@ -185,14 +232,72 @@ export function buildWater(cfg: FiboConfig, _sel: Selection, plan: Plan, lib: Ma
   kit.boxOn('paint', w, h, sizeZ - w * 2, x - sizeX / 2 + w / 2, 0, z, 0.02);
   kit.boxOn('paint', w, h, sizeZ - w * 2, x + sizeX / 2 - w / 2, 0, z, 0.02);
   kit.boxOn('paint', sizeX, 0.06, sizeZ, x, 0, z);
-  // 3 cámaras
+  // 3 cámaras con tabiques de rebalse (escotadura alternada arriba) y agua distinta por cámara:
+  // 1 recibe el lavado (turbia), 2 decanta, 3 la más limpia (de ahí bombea). Turbidez y rebalses: supuesto.
   const ch = T.chambers.value;
+  const span = alongX ? sizeX : sizeZ;
+  const cross = (alongX ? sizeZ : sizeX) - w * 2;
+  const along = (t: number) => (alongX ? [x + t * span, z] : [x, z + t * span]) as [number, number];
+  const notch = 0.35;
   for (let i = 1; i < ch; i++) {
     const t = i / ch - 0.5;
-    if (alongX) kit.boxOn('paint', w * 0.8, h * 0.9, sizeZ - w * 2, x + t * sizeX, 0, z);
-    else kit.boxOn('paint', sizeX - w * 2, h * 0.9, w * 0.8, x, 0, z + t * sizeZ);
+    const [px, pz] = along(t);
+    const off = (i % 2 ? 1 : -1) * notch / 2; // la escotadura cambia de lado en cada tabique
+    const wh = h - VT.water_below_top - 0.04; // el tabique queda apenas bajo el nivel: rebalsa por la escotadura
+    if (alongX) {
+      kit.boxOn('paint', w * 0.8, h * 0.95, cross - notch, px, 0, pz + off, 0.01);
+      kit.boxOn('paint', w * 0.8, wh, notch, px, 0, pz - (cross - notch) / 2 * Math.sign(off) , 0.01);
+    } else {
+      kit.boxOn('paint', cross - notch, h * 0.95, w * 0.8, px + off, 0, pz, 0.01);
+      kit.boxOn('paint', notch, wh, w * 0.8, px - (cross - notch) / 2 * Math.sign(off), 0, pz, 0.01);
+    }
   }
-  kit.box('water', sizeX - w * 2, 0.01, sizeZ - w * 2, x, h - VT.water_below_top, z, 0, [0, 0, 0], { cast: false });
+  const wl = h - VT.water_below_top;
+  const keys = ['waterDirty', 'waterMid', 'water'] as const;
+  // la cámara 1 es la más cercana a la planta (la planta está en x = 0)
+  const nearFirst = (alongX ? x : z) < 0 ? 1 : -1;
+  for (let i = 0; i < ch; i++) {
+    const t = -0.5 + (i + 0.5) / ch;
+    const k = nearFirst > 0 ? ch - 1 - i : i; // índice de cámara según la cercanía a la planta
+    const [px, pz] = along(t);
+    const cw = span / ch - w;
+    kit.box(keys[Math.min(k, 2)], alongX ? cw : cross, 0.01, alongX ? cross : cw, px, wl - k * 0.015, pz, 0, [0, 0, 0], { cast: false });
+  }
+  // lodo decantado visible en el fondo de la cámara 1 (sin agua no se vería)
+  // conexión con la planta: desagüe del lavado → cámara 1; bomba sumergible en la cámara 3 → cañería al mezclador
+  {
+    const c1 = along(nearFirst > 0 ? 0.5 - 0.5 / ch : -0.5 + 0.5 / ch);
+    const c3 = along(nearFirst > 0 ? -0.5 + 0.5 / ch : 0.5 - 0.5 / ch);
+    const toPlant = -Math.sign(alongX ? x : z) || 1;
+    const edge = plan.plantHalfWidth - 0.05;
+    const mixY = cfg.parts.mixer.drum_top_y.value;
+    const supY = cfg.visual_details.mixer.drum_support_y;
+    const zr = alongX ? z + cross / 2 - 0.15 : c3[1];
+    const xr = alongX ? c3[0] : x + cross / 2 - 0.15;
+    // bomba sumergible (cuerpo + manija) y cañería de retorno, con soportes
+    kit.cyl('motor', 0.12, 0.12, 0.42, xr, wl - 0.25, zr, 'y', 12);
+    kit.tube('galv', [xr, wl - 0.04, zr], [xr, h + 0.35, zr], 0.03, 8);
+    const plantX = alongX ? -toPlant * edge * -1 : 0;
+    const route: [number, number, number][] = alongX
+      ? [[xr, h + 0.35, zr], [toPlant > 0 ? -edge : edge, h + 0.35, zr], [toPlant > 0 ? -edge : edge, mixY + 0.25, zr], [toPlant > 0 ? -edge * 0.3 : edge * 0.3, mixY + 0.25, zr * 0.2]]
+      : [[xr, h + 0.35, zr], [xr, h + 0.35, toPlant > 0 ? -edge : edge], [xr * 0.3, mixY + 0.25, toPlant > 0 ? -edge : edge]];
+    void plantX;
+    for (let i = 0; i < route.length - 1; i++) kit.tube('galv', route[i], route[i + 1], 0.03, 8);
+    for (let i = 1; i < route.length - 1; i++) kit.cyl('galv', 0.045, 0.045, 0.08, route[i][0], route[i][1], route[i][2], 'y', 8);
+    // soporte de la cañería a mitad de camino
+    const mid: [number, number, number] = [(route[0][0] + route[1][0]) / 2, h + 0.35, (route[0][2] + route[1][2]) / 2];
+    kit.bar('galv', [mid[0], 0, mid[2]], [mid[0], mid[1] - 0.03, mid[2]], 0.05);
+    kit.boxOn('darkMetal', 0.18, 0.02, 0.18, mid[0], 0, mid[2], 0);
+    // desagüe del lavado del mezclador a la cámara 1 (si no está la canaleta telescópica)
+    if (!plan.tank.chute) {
+      const zd = alongX ? z - cross / 2 + 0.2 : c1[1];
+      const xd = alongX ? c1[0] : x - cross / 2 + 0.2;
+      const pipe: [number, number, number][] = alongX
+        ? [[toPlant > 0 ? -0.35 : 0.35, supY - 0.35, zd * 0.15], [toPlant > 0 ? -edge : edge, supY - 0.35, zd], [xd, h + 0.25, zd], [xd, wl + 0.05, zd]]
+        : [[0, supY - 0.35, toPlant > 0 ? -0.35 : 0.35], [xd, supY - 0.35, toPlant > 0 ? -edge : edge], [xd, h + 0.25, zd], [xd, wl + 0.05, zd]];
+      for (let i = 0; i < pipe.length - 1; i++) kit.tube('darkMetal', pipe[i], pipe[i + 1], 0.06, 10);
+    }
+  }
   // borde superior (marco, deja ver el agua y las 3 cámaras)
   const lip = 0.08;
   kit.box('darkMetal', sizeX + 0.04, 0.04, lip, x, h + 0.02, z - sizeZ / 2 + lip / 2 - 0.02, 0.01, [0, 0, 0], { cast: false });

@@ -12,7 +12,7 @@ export type MatKey =
   | 'pickup' | 'glass' | 'tyre' | 'bigBag' | 'ibc' | 'generator' | 'motor' | 'coverAuto' | 'coverPvc'
   | 'logo' | 'darkMetal' | 'ghost' | 'shadow' | 'dimLine'
   | 'yard' | 'grass' | 'curb' | 'block' | 'fenceMesh' | 'flag' | 'sign' | 'hazard' | 'laneDecal' | 'foliage' | 'bark' | 'shed' | 'shedRoof' | 'lamp'
-  | 'tree' | 'tuft' | 'dryGrass' | 'grime';
+  | 'tree' | 'tuft' | 'dryGrass' | 'grime' | 'waterDirty' | 'waterMid';
 
 export class MaterialLib {
   readonly m: Record<MatKey, Material>;
@@ -75,7 +75,10 @@ export class MaterialLib {
       ground: std(V.ground, 1, 0, { map: groundMap, alphaMap: groundFade, transparent: true, depthWrite: false }),
       sand: std(V.sand, 1, 0, { map: sandMap }),
       gravel: std(V.gravel, 1, 0, { map: gravelMap }),
-      water: std(V.water, 0.15, 0.1),
+      water: std(V.water, 0.06, 0.1, { envMapIntensity: 1.4 }),
+      // cámaras de reciclaje: más turbia la que recibe el lavado (colores de escena, supuesto)
+      waterDirty: std('#6b665a', 0.2, 0.05),
+      waterMid: std('#55605c', 0.12, 0.08, { envMapIntensity: 1.2 }),
       grating: std(V.grating, 0.55, 0.6),
       pickup: std(V.pickup_body, 0.42, 0.35),
       glass: std(V.pickup_glass, 0.08, 0.6),

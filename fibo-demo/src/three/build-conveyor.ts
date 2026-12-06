@@ -1,6 +1,6 @@
 // Cinta de descarga: bastidor, banda, rodillos, embudos y apoyo (cilindro hidráulico o pata fija).
 // La cinta gira alrededor del inicio; el apoyo se recalcula sin asignaciones en cada frame del tween.
-import { BoxGeometry, CylinderGeometry, Group, Mesh, Quaternion, Vector3, type Material, type Object3D } from 'three';
+import { BoxGeometry, CylinderGeometry, Group, Mesh, PlaneGeometry, Quaternion, Vector3, type Material, type Object3D } from 'three';
 import type { FiboConfig } from '../config/types';
 import { funnelGeometry, Kit, mat4 } from './kit';
 import type { MaterialLib } from './materials';
@@ -64,11 +64,41 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
   kit.inst(new BoxGeometry(0.05, 0.05, fw), 'convFrame', xs, { cast: false });
   // embudo de entrada y de salida
   const fi = V.funnel_inlet, fo = V.funnel_outlet;
-  kit.add(funnelGeometry(fi.w, fi.l, bw * 0.75, fi.l * 0.6, fi.h), 'paint', mat4(fi.l / 2 + 0.1, 0.05, 0, 0, Math.PI / 2, 0));
+  kit.add(funnelGeometry(fi.w, fi.l, bw * 0.75, fi.l * 0.6, fi.h), 'galv', mat4(fi.l / 2 + 0.1, 0.05, 0, 0, Math.PI / 2, 0));
   // boca de descarga centrada en el fin de la cinta: cae sobre el centro de la caja de carga
   kit.add(funnelGeometry(fo.l, fo.w, fo.l * 0.6, fo.w * 0.6, fo.h), 'convFrame', mat4(L, -fo.h - 0.05, 0));
-  // capota de cabeza
-  kit.box('convFrame', 0.5, 0.25, fw, L - 0.1, 0.2, 0, 0.03);
+  // capota de cabeza curva con cortina de goma
+  {
+    const hood = new CylinderGeometry(0.42, 0.42, fw + 0.04, Math.max(10, Math.round(kit.segs / 2)), 1, true, 0, Math.PI);
+    kit.add(hood, 'convFrame', mat4(L - 0.05, 0.05, 0, Math.PI / 2, 0, Math.PI / 2));
+    for (const sd of [-1, 1]) kit.box('convFrame', 0.84, 0.42, 0.01, L - 0.05, 0.05 + 0.21, sd * (fw / 2 + 0.02), 0);
+    const strips = [];
+    for (let i = 0; i < 6; i++) strips.push(mat4(L - 0.46, 0.05 - 0.12, -fw / 2 + 0.1 + (i * (fw - 0.2)) / 5, 0, 0, 0));
+    kit.inst(new BoxGeometry(0.01, 0.3, (fw - 0.2) / 6), 'rubber', strips, { cast: false });
+  }
+  // motorreductor del tambor de cabeza (motor + caja de engranajes) del lado exterior
+  kit.box('motor', 0.32, 0.3, 0.22, L, -V.drum_d / 2 + 0.02, fw / 2 + 0.36, 0.03);
+  kit.box('darkMetal', 0.04, 0.4, 0.04, L - 0.25, -V.drum_d / 2 - 0.1, fw / 2 + 0.3, 0);
+  // guías de carga (chapa + goma) en la zona de la tolva
+  const skL = fi.l + 0.6;
+  for (const sd of [-1, 1]) {
+    kit.box('galv', skL, 0.22, 0.012, skL / 2 + 0.05, 0.14, sd * (bw / 2 - 0.08), 0);
+    kit.box('rubber', skL, 0.06, 0.012, skL / 2 + 0.05, 0.035, sd * (bw / 2 - 0.08), 0);
+  }
+  // rodillos de impacto bajo la carga y rodillos de retorno
+  const impact = [];
+  for (let i = 0; i < 4; i++) impact.push(mat4(0.25 + i * 0.3, -V.roller_d / 2 - 0.005, 0, Math.PI / 2, 0, 0));
+  kit.inst(new CylinderGeometry(V.roller_d / 2 + 0.01, V.roller_d / 2 + 0.01, bw * 0.98, Math.max(8, Math.round(kit.segs / 2))), 'rubber', impact, { cast: false });
+  const ret = [];
+  for (let i = 1; i < n; i += 2) ret.push(mat4(0.2 + (L - 0.4) * (i / n), -depth + 0.02 - V.roller_d / 2, 0, Math.PI / 2, 0, 0));
+  kit.inst(new CylinderGeometry(V.roller_d / 2, V.roller_d / 2, bw * 0.98, 8), 'galv', ret, { cast: false });
+  // tensor de cola: guías con tornillo a ambos lados del tambor de cola
+  for (const sd of [-1, 1]) {
+    kit.box('darkMetal', 0.42, 0.08, 0.06, 0.12, -V.drum_d / 2 + 0.02, sd * (fw / 2 + 0.03), 0.01);
+    kit.cyl('galv', 0.012, 0.012, 0.5, 0.3, -V.drum_d / 2 + 0.02, sd * (fw / 2 + 0.03), 'x', 6);
+  }
+  // guardas de malla en los puntos de atrape (cola y cabeza)
+  for (const xx of [0.15, L - 0.35]) for (const sd of [-1, 1]) kit.add(new PlaneGeometry(0.5, depth), 'fenceMesh', mat4(xx, -depth / 2, sd * (fw / 2 + 0.04)), { cast: false });
 
   const tilt = kit.build('conveyor');
   tilt.traverse((o) => { o.matrixAutoUpdate = false; o.updateMatrix(); });

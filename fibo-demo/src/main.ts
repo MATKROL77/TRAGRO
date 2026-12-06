@@ -194,6 +194,8 @@ refresh();
   /** view({...}) cambia el estado de la vista; view('plant') es un atajo de camera('plant'). */
   view(v: Partial<ViewState> | string) { if (typeof v === 'string') { scene?.setCameraPreset(v); return; } Object.assign(view, v); refresh(); },
   paintProbe() { return scene?.paintProbe(); },
+  look(pos: number[], target: number[]) { scene?.lookAt(pos, target); },
+  plan() { return scene?.planInfo(); },
   camera(name: string) { scene?.setCameraPreset(name); },
   step(i: number) { steps.go(i); },
   debug() { return scene?.debug(); },

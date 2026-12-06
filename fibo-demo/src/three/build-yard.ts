@@ -188,11 +188,11 @@ export function buildYardProps(_cfg: FiboConfig, plan: Plan, lib: MaterialLib, t
     kit.bars('galv', [[[gx - gw / 2, 0.15, z + off], [gx + gw / 2, 0.15, z + off]], [[gx - gw / 2, H + 0.05, z + off], [gx + gw / 2, H + 0.05, z + off]], [[gx - gw / 2, 0.15, z + off], [gx - gw / 2, H + 0.05, z + off]], [[gx + gw / 2, 0.15, z + off], [gx + gw / 2, H + 0.05, z + off]]], 0.05);
     for (const wx of [gx - gw / 2 + 0.3, gx + gw / 2 - 0.3]) kit.cyl('rubber', 0.08, 0.08, 0.05, wx, 0.1, z + off, 'z', 12);
   }
-  // mástiles con banderas fibo en la esquina del fondo (las vistas miran desde −z: no tapan la planta)
+  // mástiles con banderas fibo, uno a cada lado del portón de +Z (las vistas miran desde −Z: no tapan la planta)
   {
     const dirF = 1;
-    for (const [i, dx] of [[0, 1.2], [1, 2.6]] as const) {
-      const mxx = y.xMax - dx, z = y.zMax - 1.4;
+    for (const [i, mxx0] of [[0, gate0 - 1.1], [1, gate1 + 1.1]] as const) {
+      const mxx = mxx0, z = y.zMax - 1.2;
       kit.cyl('galv', 0.045, 0.07, SITE.mastH, mxx, SITE.mastH / 2, z, 'y', 12);
       kit.cyl('galv', 0.09, 0.09, 0.08, mxx, SITE.mastH + 0.04, z, 'y', 12);
       kit.boxOn('curb', 0.5, 0.25, 0.5, mxx, 0, z, 0.02);

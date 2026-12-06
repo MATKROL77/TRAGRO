@@ -1,5 +1,5 @@
 // Planta: F/FS (bastidor, tolvas, mezclador, módulo de extremo) o FP (cuerpo + Inliner).
-import { BoxGeometry, PlaneGeometry, type Group, type Matrix4 } from 'three';
+import { BoxGeometry, ExtrudeGeometry, Path, PlaneGeometry, Shape, type Group, type Matrix4 } from 'three';
 import type { FiboConfig, Selection } from '../config/types';
 import { heapGeometry, hopperGeometry, Kit, mat4, type Vec } from './kit';
 import type { MaterialLib } from './materials';
@@ -30,7 +30,7 @@ function legsAndBraces(c: Ctx, xs: number[], zs: number[], legTopY: number) {
 }
 
 /** Barandas: postes instanciados + pasamanos y rodapié. */
-function railing(c: Ctx, path: Vec[], height: number, postSpacing: number, tube: number) {
+function railing(c: Ctx, path: Vec[], height: number, postSpacing: number, tube: number, toe = false) {
   const posts: [Vec, Vec][] = [];
   for (let i = 0; i < path.length - 1; i++) {
     const a = path[i], b = path[i + 1];
@@ -43,6 +43,11 @@ function railing(c: Ctx, path: Vec[], height: number, postSpacing: number, tube:
       posts.push([p, [p[0], p[1] + height, p[2]]]);
     }
     for (const f of [1, 0.5]) c.kit.tube('galv', [a[0], a[1] + height * f, a[2]], [b[0], b[1] + height * f, b[2]], tube / 2);
+    if (toe) {
+      // rodapié de 12 cm
+      const len2 = Math.hypot(b[0] - a[0], b[2] - a[2]);
+      c.kit.box('galv', len2, 0.12, 0.012, (a[0] + b[0]) / 2, a[1] + 0.06, (a[2] + b[2]) / 2, 0, [0, -Math.atan2(b[2] - a[2], b[0] - a[0]), 0], { cast: false });
+    }
   }
   c.kit.bars('galv', posts, tube, true);
 }
@@ -89,27 +94,68 @@ function mixer(c: Ctx, cx: number, cz: number, sectionW: number, sectionL: numbe
   kit.box('darkMetal', ds.w, M.drive_top_y.value - top - 0.06 - 0.18, ds.d, dx, (top + 0.06 + M.drive_top_y.value - 0.18) / 2, cz, 0.04);
   kit.cyl('motor', ds.w * 0.42, ds.w * 0.42, 0.36, dx, M.drive_top_y.value - 0.18, cz, 'y', segs);
   kit.cyl('motor', ds.w * 0.3, ds.w * 0.3, 0.12, dx, M.drive_top_y.value - 0.06, cz, 'y', segs);
-  // compuerta de descarga hacia la cinta (+X)
+  // compuerta de descarga bajo el tambor, centrada sobre la tolva de recepción de la cinta, con faldones de goma
   const gate = VM.gate_size;
-  kit.box('paint', gate, supY - c.cfg.parts.conveyor.inlet_y.value - 0.35, gate, cx + d * 0.32, (supY + c.cfg.parts.conveyor.inlet_y.value + 0.35) / 2, cz, 0.03);
-  // plataforma lateral con baranda y escaleras
-  const pw = (sectionW - d) / 2 - 0.05;
-  if (pw > 0.25) {
-    for (const s of [-1, 1]) {
-      const px = cx + s * (d / 2 + 0.05 + pw / 2);
-      kit.box('grating', pw, VM.platform_thickness, sectionL - 0.1, px, supY - VM.platform_thickness / 2, cz, 0.01);
-      const ex = cx + s * (sectionW / 2 - 0.03);
-      const z0 = cz - sectionL / 2 + 0.05, z1 = cz + sectionL / 2 - 0.05;
-      const st = withStairs ? c.plan.stairs.find((x) => x.side === s) : undefined;
-      if (st) {
-        // hueco en la baranda donde llega la escalera
-        if (st.dir > 0) railing(c, [[ex, supY, st.zTop + 0.15], [ex, supY, z1]], VM.railing_height, VM.railing_post_spacing, VM.rail_tube_d);
-        else railing(c, [[ex, supY, z0], [ex, supY, st.zTop - 0.15]], VM.railing_height, VM.railing_post_spacing, VM.rail_tube_d);
-        stair(c, st);
-      } else {
-        railing(c, [[ex, supY, z0], [ex, supY, z1]], VM.railing_height, VM.railing_post_spacing, VM.rail_tube_d);
-      }
+  const conv = c.plan.conveyor, fi = cfg.visual_details.conveyor.funnel_inlet;
+  const funnelX = conv.inlet.x + 0.1 + fi.l / 2, funnelTop = conv.inlet.y + 0.05 + fi.h;
+  const gx = Math.max(cx - d / 2 + gate / 2 + 0.05, Math.min(cx + d / 2 - gate / 2 - 0.05, funnelX));
+  const gz = Math.max(cz - d / 2 + gate / 2, Math.min(cz + d / 2 - gate / 2, conv.inlet.z));
+  const drumBottom = top - h;
+  kit.box('paint', gate + 0.08, Math.max(0.06, drumBottom - funnelTop - 0.04), gate + 0.08, gx, (drumBottom + funnelTop + 0.04) / 2, gz, 0.02);
+  // actuador de la compuerta (cilindro neumático al costado)
+  kit.cyl('galv', 0.035, 0.035, 0.5, gx, drumBottom - 0.06, gz + gate / 2 + 0.12, 'x', 10);
+  // faldones de goma que entran en la tolva
+  for (const sd of [-1, 1]) {
+    kit.box('rubber', gate, 0.14, 0.012, gx, funnelTop - 0.03, gz + sd * (gate / 2 - 0.01), 0);
+    kit.box('rubber', 0.012, 0.14, gate, gx + sd * (gate / 2 - 0.01), funnelTop - 0.03, gz, 0);
+  }
+  // Plataforma de servicio a la altura del soporte del tambor: cubre la sección del mezclador (con el hueco
+  // del tambor), un rellano une la escalera (lado +X, desde la losa) y la baranda perimetral con rodapié
+  // cierra todo salvo la llegada de la escalera. Desde la plataforma se alcanza la tapa de inspección.
+  {
+    const W = sectionW, L = sectionL;
+    const th = VM.platform_thickness;
+    const shape = new Shape();
+    shape.moveTo(-W / 2, -L / 2); shape.lineTo(W / 2, -L / 2); shape.lineTo(W / 2, L / 2); shape.lineTo(-W / 2, L / 2); shape.closePath();
+    const hole = new Path();
+    hole.absarc(0, 0, d / 2 + 0.04, 0, Math.PI * 2, true);
+    shape.holes.push(hole);
+    const deck = new ExtrudeGeometry(shape, { depth: th, bevelEnabled: false, curveSegments: Math.max(12, Math.round(segs / 2)) });
+    deck.rotateX(Math.PI / 2);
+    kit.add(deck, 'grating', mat4(cx, supY, cz));
+    // vigas perimetrales del piso
+    for (const s2 of [-1, 1]) {
+      kit.box('paint', W, 0.12, 0.06, cx, supY - th - 0.06, cz + s2 * (L / 2 - 0.03), 0.01);
+      kit.box('paint', 0.06, 0.12, L, cx + s2 * (W / 2 - 0.03), supY - th - 0.06, cz, 0.01);
     }
+    const st = withStairs ? c.plan.stairs[0] : undefined;
+    const e = 0.04; // baranda apenas adentro del borde
+    let path: Vec[];
+    if (st) {
+      const xs2 = st.x + st.width / 2;
+      const zA = st.dir > 0 ? st.zTop : st.zTop - 0.9, zB = st.dir > 0 ? Math.min(st.zTop + 0.9, cz + L / 2) : st.zTop;
+      // rellano entre la escalera y la plataforma
+      kit.box('grating', xs2 - (cx + W / 2), th, zB - zA, (cx + W / 2 + xs2) / 2, supY - th / 2, (zA + zB) / 2, 0.01);
+      kit.box('paint', 0.06, 0.12, zB - zA, xs2 - 0.03, supY - th - 0.06, (zA + zB) / 2, 0.01);
+      // ménsula y pie del rellano hasta la losa
+      kit.bar('paint', [xs2 - 0.05, 0, zB - 0.05], [xs2 - 0.05, supY - th, zB - 0.05], 0.08);
+      kit.boxOn('darkMetal', 0.2, 0.02, 0.2, xs2 - 0.05, 0, zB - 0.05, 0);
+      // recorrido de la baranda: abre solo en la llegada de la escalera
+      const zIn = st.dir > 0 ? zA : zB, zOut = st.dir > 0 ? zB : zA;
+      path = [[xs2 - e, supY, zIn], [xs2 - e, supY, zOut], [cx + W / 2 - e, supY, zOut]];
+      if (st.dir > 0) path.push([cx + W / 2 - e, supY, cz + L / 2 - e], [cx - W / 2 + e, supY, cz + L / 2 - e], [cx - W / 2 + e, supY, cz - L / 2 + e], [cx + W / 2 - e, supY, cz - L / 2 + e], [cx + W / 2 - e, supY, zIn]);
+      else path.push([cx + W / 2 - e, supY, cz - L / 2 + e], [cx - W / 2 + e, supY, cz - L / 2 + e], [cx - W / 2 + e, supY, cz + L / 2 - e], [cx + W / 2 - e, supY, cz + L / 2 - e], [cx + W / 2 - e, supY, zIn]);
+      railing(c, path, VM.railing_height, VM.railing_post_spacing, VM.rail_tube_d, true);
+      stair(c, st);
+    } else {
+      path = [[cx - W / 2 + e, supY, cz - L / 2 + e], [cx + W / 2 - e, supY, cz - L / 2 + e], [cx + W / 2 - e, supY, cz + L / 2 - e], [cx - W / 2 + e, supY, cz + L / 2 - e], [cx - W / 2 + e, supY, cz - L / 2 + e]];
+      railing(c, path, VM.railing_height, VM.railing_post_spacing, VM.rail_tube_d, true);
+    }
+    // tapa de inspección del mezclador con manija, del lado de la escalera
+    const hx = cx + d * 0.25, hz = cz - d * 0.18;
+    kit.box('paint', 0.62, 0.05, 0.5, hx, top + 0.085, hz, 0.02);
+    kit.tube('galv', [hx - 0.12, top + 0.11, hz + 0.2], [hx + 0.12, top + 0.11, hz + 0.2], 0.012, 6);
+    kit.cyl('darkMetal', 0.025, 0.025, 0.5, hx - 0.31, top + 0.09, hz, 'z', 8);
   }
   // opcionales sobre el mezclador
   const SE = cfg.parts.small_equipment;

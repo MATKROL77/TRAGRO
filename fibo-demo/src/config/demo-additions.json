@@ -49,6 +49,12 @@
         "status": "supuesto",
         "source": null,
         "reason": "Estructura y textos de la interfaz v2 (brief v2, sección A)."
+      },
+      {
+        "path": "layouts.{F,FS,FP}.conveyor_inlet.x",
+        "value": 0.0,
+        "status": "supuesto",
+        "note": "La cinta nace bajo la compuerta del mezclador (feedback del cliente): la tolva de recepción queda centrada bajo la descarga. El plano estimado daba x = 1 (F/FS) y 0,3 (FP)."
       }
     ]
   },
@@ -57,18 +63,30 @@
       "generator": {
         "x": -4.6,
         "z": 4
+      },
+      "conveyor_inlet": {
+        "x": 0.0,
+        "z": 0.18
       }
     },
     "FS": {
       "generator": {
         "x": -4.6,
         "z": 3.5
+      },
+      "conveyor_inlet": {
+        "x": 0.0,
+        "z": 0.18
       }
     },
     "FP": {
       "recycling_tank": {
         "x": -2.34,
         "z": 0.27
+      },
+      "conveyor_inlet": {
+        "x": 0.0,
+        "z": 0
       }
     }
   },
@@ -110,7 +128,7 @@
       "pattern_period": 0.45,
       "funnel_inlet": {
         "w": 1.15,
-        "h": 0.55,
+        "h": 0.4,
         "l": 1
       },
       "funnel_outlet": {
