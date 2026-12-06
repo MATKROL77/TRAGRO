@@ -74,3 +74,12 @@ Decisiones, supuestos y desvíos respecto de `docs/fibo/investigacion-fibo-colle
 - Logo vertical oficial (`fibointercon_logo.svg`): el sitio responde 406 a descargas automáticas y descargarlo simulando un navegador fue bloqueado por los permisos de la sesión. Hoy se usa el isotipo oficial + nombre en Noto Sans. Si alguien deja el SVG en `src/assets/brand/fibointercon_logo.svg`, se integra en minutos. Falta autorización de fibo para usar la marca.
 - Email de cotizaciones: falta un destino verificado en Email Routing y completar `QUOTE_EMAIL_TO` / `QUOTE_EMAIL_FROM`.
 - Medir Performance en un celular real con GPU (en este contenedor el WebGL es por software).
+
+## Etapa v2 — Fase 1 (UX/UI)
+
+- Panel por pasos (6 pasos de `steps` en demo-additions.json, cada uno con su preset de cámara), pestaña "Technical data" con estado publicado/estimado por fila.
+- Controles propios: tarjetas radio (modelos con "from", Inliner con cajas, selects), filas con tilde SVG animado, cantidad −/+, rango con relleno/marcas/burbuja, muestras de color. Lo no disponible se explica dentro de la tarjeta.
+- Tarjeta de precio flotante (monto animado, `data-total` guarda el valor final), KPIs, detalle como popover (desktop) u hoja inferior (celular); barra fija inferior en celular.
+- Barra del visor flotante: Cameras, Site/Studio (Studio oculta suelo y carril; el color de fondo es de interfaz, no dato de producto), cotas, vehículo, menú ··· (rotación, calidad), PNG, pantalla completa. Compactación con container queries.
+- Comparador (8 modelos; "from" de FP = base + Inliner más barato), resumen modal, compartir: la selección viaja en la URL (solo valores distintos del default) y se reaplica al abrir.
+- Modales en chunk diferido (dialogs.js, 1,9 KB gzip). JS inicial 27,4 KB gzip.
