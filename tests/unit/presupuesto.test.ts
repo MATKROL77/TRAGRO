@@ -39,6 +39,34 @@ describe('presupuesto de triángulos (docs/model-spec.md)', () => {
   it('tractor: ≤ 120 k', () => {
     expect(triangles(buildTractor(TRACTOR, mats).root)).toBeLessThan(120_000);
   });
+  // Plataforma elevadora con su mecanismo (brazos, cilindros, topes, carro y rieles, botonera con
+  // cable espiralado, control remoto) en su versión más pesada (2.500 kg): ≤ 15 k. No cuenta la
+  // carga de demostración (operario, transpallet, pallet y tambores), que solo está en "Ver en acción".
+  it('plataforma elevadora con su mecanismo: ≤ 15 k', () => {
+    const sinPuertasNiDemo = (o: THREE.Object3D) => {
+      for (let p: THREE.Object3D | null = o; p; p = p.parent) if (/^door[LR]$|^liftCargo$/.test(p.name)) return true;
+      return false;
+    };
+    const tri = (root: THREE.Object3D) => {
+      let n = 0;
+      root.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (!m.isMesh || sinPuertasNiDemo(o)) return;
+        const g = m.geometry;
+        n += ((g.index ? g.index.count : g.getAttribute('position').count) / 3) * ((m as unknown as THREE.InstancedMesh).isInstancedMesh ? (m as unknown as THREE.InstancedMesh).count : 1);
+      });
+      return n;
+    };
+    const sider = applyChange(defaultConfig('furgon'), 'variante', 'sider').config;
+    for (const base of [defaultConfig('furgon'), sider, defaultConfig('plataforma')]) {
+      const t0 = tri(buildTrailer(base, mats).root);
+      for (const k of ['rebatible', 'retractil']) {
+        let c = applyChange(base, 'plataformaElevadora', k).config;
+        c = applyChange(applyChange(c, 'capElevadora', '2500').config, 'mandoElevadora', 'remoto').config;
+        expect(tri(buildTrailer(c, mats).root) - t0, `${base.tipo} ${base.sel.variante ?? ''} ${k}`).toBeLessThanOrEqual(15_000);
+      }
+    }
+  });
 });
 
 describe('oclusión ambiental por vértice', () => {

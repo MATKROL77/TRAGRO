@@ -31,10 +31,12 @@ export default function SummaryModal() {
   // Los renders se generan una sola vez, después de pintar el modal.
   useEffect(() => {
     const id = window.setTimeout(() => {
+      // "Generando vistas" hasta que llegan (antes se apagaba a los 90 ms y, mientras se generaban,
+      // aparecía el aviso de que no hay vistas en este dispositivo).
       void whenModelCurrent()
         .then(() => captureRenderSetRefined())
-        .then(setRenders);
-      setPending(false);
+        .then(setRenders, () => setRenders(null))
+        .finally(() => setPending(false));
     }, 90);
     return () => window.clearTimeout(id);
   }, []);

@@ -18,8 +18,8 @@ const CASOS = [
   { nombre: 'furgón con elevadora rebatible', tipo: 'furgon', opciones: [['plataformaElevadora', 'rebatible'], ['capElevadora', '2500'], ['mandoElevadora', 'remoto']] },
   { nombre: 'sider con elevadora retráctil', tipo: 'furgon', previas: [['variante', 'sider']], opciones: [['plataformaElevadora', 'retractil']] },
   { nombre: 'plataforma con elevadora rebatible', tipo: 'plataforma', opciones: [['plataformaElevadora', 'rebatible']] },
-  { nombre: 'tolva con equipamiento común y sinfín', tipo: 'tolva', opciones: [['bascula', true], ['presionNeumaticos', true], ['patas', 'dosVelocidades'], ['chasisGalvanizado', true], ['gps', true], ['camaraRetroceso', true], ['protLaterales', 'aluminio'], ['sinfin', true]] },
-  { nombre: 'plataforma con rampas, twistlocks, guinche y kit de amarre', tipo: 'plataforma', opciones: [['rampas', true], ['twistlocks', '2040'], ['guinche', true], ['kitAmarre', true]] },
+  { nombre: 'tolva con equipamiento común y sinfín', tipo: 'tolva', opciones: [['bascula', true], ['presionNeumaticos', true], ['patas', 'dosVelocidades'], ['chasisGalvanizado', true], ['gps', true], ['camaraRetroceso', true], ['sinfin', true]] },
+  { nombre: 'plataforma con rampas, twistlocks, guinche y kit de amarre', tipo: 'plataforma', opciones: [['rampas', true], ['twistlocks', '2040'], ['guinche', true], ['kitAmarre', true], ['protLaterales', 'aluminio']] },
   { nombre: 'furgón con puerta lateral, isotérmica y portapallets', tipo: 'furgon', opciones: [['puertaLateral', true], ['isotermica', true], ['portapallets', true]] },
   { nombre: 'sider con kit de amarre', tipo: 'furgon', previas: [['variante', 'sider']], opciones: [['kitAmarreSider', true]] },
   { nombre: 'batea con portón neumático', tipo: 'batea', opciones: [['portonNeumatico', true]] },
@@ -63,7 +63,8 @@ async function run() {
   const browser = await launch();
   const resultados = [];
 
-  for (const caso of CASOS) {
+  // CASO=texto: solo los casos cuyo nombre lo contiene (para repetir uno).
+  for (const caso of CASOS.filter((c) => !process.env.CASO || c.nombre.includes(process.env.CASO))) {
     console.log(`\n· ${caso.nombre}`);
     const { page, errors } = await openApp(browser, { url: `/?tipo=${caso.tipo}`, viewport: { width: 1440, height: 900 } });
     await setUi(page, { autoFoco: false, hotspots: false });
@@ -170,7 +171,14 @@ async function run() {
   const sinNuevas = EQ.grupos.map((g) => g.id).filter((id) => base.sel[id] !== undefined);
   report.ok('configuración por defecto: las opciones nuevas arrancan apagadas', sinNuevas.every((id) => base.sel[id] === false || ['sin', 'no', '1500', 'botonera', 'estandar', 'acero', 'simples', 'ninguno'].includes(String(base.sel[id])) || typeof base.sel[id] === 'string'), sinNuevas.map((id) => `${id}=${base.sel[id]}`).join(' '));
 
-  fs.writeFileSync(path.join(DOCS, 'verificacion.json'), JSON.stringify(resultados, null, 2));
+  // Con CASO se reemplazan solo esos casos en el archivo (en el orden de CASOS).
+  const file = path.join(DOCS, 'verificacion.json');
+  let todos = resultados;
+  if (process.env.CASO && fs.existsSync(file)) {
+    const prev = JSON.parse(fs.readFileSync(file, 'utf8')).filter((r) => !resultados.some((x) => x.caso === r.caso));
+    todos = [...prev, ...resultados].sort((a, b) => CASOS.findIndex((c) => c.nombre === a.caso) - CASOS.findIndex((c) => c.nombre === b.caso));
+  }
+  fs.writeFileSync(file, JSON.stringify(todos, null, 2));
   report.data = resultados;
   await browser.close();
   report.save();
