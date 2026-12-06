@@ -61,6 +61,14 @@ Decisiones, supuestos y desvíos respecto de `docs/fibo/investigacion-fibo-colle
 - Los avisos "GPU stall due to ReadPixels" no vienen del código del demo. Un canvas WebGL mínimo que solo hace `clear()` produce los mismos 4 avisos en Chromium headless con SwiftShader: es el compositor del navegador leyendo el canvas.
 - Logo oficial: el clasificador de permisos de la sesión bloqueó la descarga con User-Agent de navegador (saltea el bloqueo del sitio). Sigue pendiente (ver abajo).
 
+## Re-auditoría (pickup, encuadre, accesos)
+
+- Pickup doble cabina rehecha con proporciones de `visual_details.pickup` (supuesto visual): 5,3 × 1,9 × 1,8 m (largo, ancho y alto de `parts.site.reference_vehicle`), capó a 1,05 m, caja de 1,6 × 1,55 m con borde a 0,95 m, distancia entre ejes 3,2 m y ruedas de Ø 0,78 m. Perfil lateral extruido con parabrisas y luneta inclinados, ventanillas por puerta, pasaruedas, llantas y pintura gris medio.
+- Overview: FOV 26° (menos deformación de perspectiva en el primer plano), azimut −32° y elevación 26°. La planta y el silo quedan al centro y la pickup, a escala sobre el carril. Con la cámara del lado +Z el silo tapaba las tolvas, así que se descartó.
+- Al cambiar de familia con un preset activo, el preset se vuelve a aplicar con el azimut de esa familia (FP: −64°).
+- Zonas de acceso en el resolvedor (`visual_details.site.stair_access` = 1,0 m y `service_aisle` = 0,8 m): ≥ 1,0 m libre delante del pie de cada escalera, pasillo de 0,8 m alrededor del tanque (con el tanque extra) y del kiosco, y el carril libre (hasta la altura del vehículo). Las zonas pueden solaparse entre sí, pero ninguna pieza sólida puede invadirlas. El kiosco se aparta del carril hacia −X y el silo, hacia la planta si invade el carril.
+- La canaleta telescópica aleja el tanque 2 m de su posición ya resuelta.
+
 ## Pendiente
 
 - Logo vertical oficial (`fibointercon_logo.svg`): el sitio responde 406 a descargas automáticas y descargarlo simulando un navegador fue bloqueado por los permisos de la sesión. Hoy se usa el isotipo oficial + nombre en Noto Sans. Si alguien deja el SVG en `src/assets/brand/fibointercon_logo.svg`, se integra en minutos. Falta autorización de fibo para usar la marca.

@@ -80,6 +80,9 @@ export class FiboScene {
   private busy = false;
   private queued: { sel: Selection; view: ViewState } | null = null;
   private lastContent: Box2 | null = null;
+  /** Preset de cámara vigente (null si el usuario movió la cámara a mano). */
+  private activePreset: string | null = 'overview';
+  private lastFamily: string | null = null;
   private disposed = false;
   private contextLost = false;
   private firstFrameDone = false;
@@ -186,7 +189,7 @@ export class FiboScene {
     controls.screenSpacePanning = false;
     controls.autoRotateSpeed = 0.6;
     controls.addEventListener('change', () => this.requestRender());
-    controls.addEventListener('start', () => { this.interacting = true; this.camTween = null; this.events.onCameraChange?.(null); this.requestRender(); });
+    controls.addEventListener('start', () => { this.interacting = true; this.camTween = null; this.activePreset = null; this.events.onCameraChange?.(null); this.requestRender(); });
     controls.addEventListener('end', () => { this.interacting = false; this.applyPendingTier(); });
     if (target) controls.target.copy(target);
     this.controls = controls;
@@ -391,7 +394,8 @@ export class FiboScene {
     const c = this.plan.conveyor;
     const angle = this.rig?.angle ?? c.angle;
     const endX = c.inlet.x + Math.sqrt(Math.max(0, c.length ** 2 - (Math.sin(angle) * c.length) ** 2));
-    const dx = this.cfg.layouts[this.plan.family].kiosk.dx_from_conveyor_end;
+    // desplazamiento del kiosco respecto del fin de la cinta (layout + lo que haya corrido el resolvedor)
+    const dx = this.plan.kiosk.x - c.endX;
     const kiosk = this.slots.kiosk.group, lane = this.slots.lane.group, veh = this.slots.vehicle.group;
     if (kiosk) kiosk.position.set(endX + dx, 0, this.plan.kiosk.z);
     if (lane) lane.position.x = endX;
@@ -488,6 +492,14 @@ export class FiboScene {
         fill = vc.kiosk_fill;
         break;
       }
+      case 'vehicle': {
+        // solo para revisión (e2e): vista lateral de la pickup
+        const v = p.vehicle;
+        const ref = this.cfg.parts.site.reference_vehicle;
+        bx = box(v.x - ref.w / 2, v.x + ref.w / 2, ref.h, v.z - ref.l / 2, v.z + ref.l / 2);
+        az = 0; el = 4; fill = 0.8;
+        break;
+      }
       case 'silo': {
         const s = p.silo;
         const r = s.variant.diameter / 2 + 0.6;
@@ -534,6 +546,9 @@ export class FiboScene {
   }
 
   setCameraPreset(name: string, instant = false): void {
+    this.activePreset = name;
+    // Si hay una actualización en cola, encuadrar con la configuración más nueva.
+    if (this.queued) this.plan = computePlan(this.cfg, this.queued.sel);
     const pose = this.presetPose(name);
     this.moveCamera(pose.pos, pose.target, instant);
   }
@@ -556,10 +571,15 @@ export class FiboScene {
     const c = this.plan.content;
     const prev = this.lastContent;
     this.lastContent = { ...c };
+    const familyChanged = this.lastFamily !== null && this.lastFamily !== this.plan.family;
+    this.lastFamily = this.plan.family;
     if (!prev || !animate || this.interacting) return;
+    // Con un preset activo, un cambio de familia (o de envolvente) vuelve a aplicar el preset con su ángulo.
+    if (this.activePreset && familyChanged) { this.setCameraPreset(this.activePreset); return; }
     const diag = (b: Box2) => Math.hypot(b.xMax - b.xMin, b.zMax - b.zMin);
     const moved = Math.hypot((c.xMin + c.xMax - prev.xMin - prev.xMax) / 2, (c.zMin + c.zMax - prev.zMin - prev.zMax) / 2);
     if (Math.abs(diag(c) - diag(prev)) / diag(prev) < 0.15 && moved < diag(prev) * 0.12) return;
+    if (this.activePreset) { this.setCameraPreset(this.activePreset); return; }
     const dir = this.camera.position.clone().sub(this.controls.target).normalize();
     const pose = this.presetPose('overview');
     const dist = this.fitDistance({ min: new Vector3(c.xMin, 0, c.zMin), max: new Vector3(c.xMax, this.plan.maxHeight, c.zMax) }, pose.target, dir);

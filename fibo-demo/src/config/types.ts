@@ -211,8 +211,8 @@ export interface VisualDetails {
   screw: { outlet_y: number; inlet_y: number; inlet_offset_ratio: number };
   kiosk: { card_reader: Size3; rfid_reader: Size3; barcode_scanner: Size3; base_size: number };
   recycling_tank: { wall: number; water_below_top: number; chute_width: number; chute_drop: number };
-  pickup: { bed_length: number; cab_length: number; hood_length: number; wheel_d: number; wheel_w: number; ground_clearance: number };
-  site: { ground_size: number; lane_marking_width: number; dash_length: number; dash_gap: number; stop_line_width: number; contact_shadow_opacity: number; piece_clearance: number };
+  pickup: { bed_length: number; bed_inner_width: number; bed_rim_y: number; bed_floor_y: number; hood_y: number; wheelbase: number; front_axle_from_front: number; wheel_d: number; wheel_w: number; ground_clearance: number; windshield_base_from_front: number; roof_front_from_front: number; roof_rear_from_front: number; cab_rear_from_front: number; panel_thickness: number };
+  site: { stair_access: number; service_aisle: number; ground_size: number; lane_marking_width: number; dash_length: number; dash_gap: number; stop_line_width: number; contact_shadow_opacity: number; piece_clearance: number };
   bypass_conveyor: { length: number; outlet_y: number; belt_width: number; from_inliner_ratio: number };
   big_bag: { frame_section: number; bag_top_ratio: number; cone_height: number };
   ibc: { cage_tube: number; pallet_h: number };

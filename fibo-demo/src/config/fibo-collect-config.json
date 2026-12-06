@@ -3858,12 +3858,22 @@
       "chute_drop": 0.6
     },
     "pickup": {
-      "bed_length": 1.9,
-      "cab_length": 2,
-      "hood_length": 1.4,
+      "note": "Pickup doble cabina de referencia (supuesto visual). Largo, ancho y alto de parts.site.reference_vehicle.",
+      "bed_length": 1.6,
+      "bed_inner_width": 1.55,
+      "bed_rim_y": 0.95,
+      "bed_floor_y": 0.62,
+      "hood_y": 1.05,
+      "wheelbase": 3.2,
+      "front_axle_from_front": 0.95,
       "wheel_d": 0.78,
-      "wheel_w": 0.28,
-      "ground_clearance": 0.32
+      "wheel_w": 0.27,
+      "ground_clearance": 0.24,
+      "windshield_base_from_front": 1.7,
+      "roof_front_from_front": 2.35,
+      "roof_rear_from_front": 3.4,
+      "cab_rear_from_front": 3.55,
+      "panel_thickness": 0.05
     },
     "site": {
       "ground_size": 150,
@@ -3872,7 +3882,9 @@
       "dash_gap": 2,
       "stop_line_width": 0.35,
       "contact_shadow_opacity": 0.55,
-      "piece_clearance": 0.3
+      "piece_clearance": 0.3,
+      "stair_access": 1,
+      "service_aisle": 0.8
     },
     "bypass_conveyor": {
       "length": 8,
@@ -3898,11 +3910,11 @@
       "label_lift": 0.25
     },
     "camera": {
-      "fov": 35,
+      "fov": 26,
       "min_distance": 6,
-      "max_distance": 80,
-      "azimuth_deg": -38,
-      "elevation_deg": 18,
+      "max_distance": 110,
+      "azimuth_deg": -32,
+      "elevation_deg": 26,
       "fit_margin": 1.08,
       "min_polar_margin_deg": 3,
       "azimuth_deg_fp": -64,
@@ -3917,8 +3929,8 @@
       "water": "#3E5E62",
       "rubber": "#161616",
       "grating": "#8B9196",
-      "pickup_body": "#E9EBED",
-      "pickup_glass": "#1B242B",
+      "pickup_body": "#9EA4AA",
+      "pickup_glass": "#33434C",
       "tyre": "#1B1B1B",
       "big_bag": "#ECEBE5",
       "ibc_tank": "#EFEEE8",

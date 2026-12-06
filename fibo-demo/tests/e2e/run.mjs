@@ -313,10 +313,17 @@ async function captures(browser) {
     await settle(page, 3500);
     await page.screenshot({ path: `${shots}/desktop-vista-${cam}.png` });
   }
+  await page.evaluate(() => window.__fibo.camera('vehicle'));
+  await settle(page, 3500);
+  await page.screenshot({ path: `${shots}/desktop-pickup-lateral.png` });
+  // Overview activo y cambio a FP2200: el preset se vuelve a aplicar con el ángulo de FP
   await page.locator('[data-camera=overview]').click();
-  await page.locator('label[for="opt-model-FP1200"]').click();
-  await settle(page, 4500);
-  await page.screenshot({ path: `${shots}/desktop-fp-overview.png` });
+  await settle(page, 1500);
+  await page.locator('label[for="opt-model-FP2200"]').click();
+  await settle(page, 5000);
+  const az = await page.evaluate(() => { const p = window.__fibo.pose(); return Math.round(Math.atan2(p[2] - p[5], p[0] - p[3]) * 180 / Math.PI); });
+  check(Math.abs(az - (-64)) <= 3, `FP2200 tras cambiar de modelo: overview con el azimut de FP (${az}°)`);
+  await page.screenshot({ path: `${shots}/desktop-fp2200-overview.png` });
   check(errors.length === 0, `calidad alta: cero errores de consola${errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''}`);
   await ctx.close();
 }

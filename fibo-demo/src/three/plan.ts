@@ -168,14 +168,14 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
   const innerEdge = stairOverlapsZ ? -sw.x + sw.width / 2 : plantHalfWidth;
   const maxX = -(innerEdge + V.site.piece_clearance + sizeX / 2);
   if (tankX > maxX) tankX = maxX;
-  if (chute) tankX += P.recycling_tank.telescopic_chute_offset_x.value;
   const tank = { x: tankX, z: L.recycling_tank.z, sizeX, sizeZ, chute };
   // Accesorios del tanque: tanque extra contiguo por el extremo −X; bomba y neutralizador sobre el lado −Z,
   // lejos de la planta y de la escalera.
   const SE = P.small_equipment;
   const waterParts: Plan['waterParts'] = [];
   const gap = V.site.piece_clearance;
-  const sideZ = tank.z - sizeZ / 2 - gap;
+  // bomba y neutralizador fuera del pasillo de servicio del tanque
+  const sideZ = tank.z - sizeZ / 2 - V.site.service_aisle;
   if (sel.extra_water_storage === true) waterParts.push({ name: 'extra-tank', x: tankX - sizeX / 2 - SE.extra_water_tank.x / 2 - 0.05, z: tank.z, w: SE.extra_water_tank.x, d: SE.extra_water_tank.z, h: SE.extra_water_tank.h });
   if (sel.recycled_water_pump === true) waterParts.push({ name: 'pump', x: tankX + sizeX / 2 - SE.recycled_water_pump.w / 2, z: sideZ - SE.recycled_water_pump.d / 2, w: SE.recycled_water_pump.w, d: SE.recycled_water_pump.d, h: SE.recycled_water_pump.h });
   if (sel.ph_neutraliser === true) waterParts.push({ name: 'ph', x: tankX - sizeX / 2 + SE.ph_neutraliser.w / 2, z: sideZ - SE.ph_neutraliser.d / 2, w: SE.ph_neutraliser.w, d: SE.ph_neutraliser.d, h: SE.ph_neutraliser.h });
@@ -241,13 +241,15 @@ function envelope(cfg: FiboConfig, sel: Selection, p: Plan): void {
  * Resuelve choques corriendo las piezas movibles en un sentido fijo, en pasos de 10 cm, hasta que no toquen
  * nada fijo ni ya ubicado. La planta, sus escaleras, la cinta y el Inliner no se mueven.
  */
-const MOVABLE: { key: string; match: RegExp; move(p: Plan, d: number): void }[] = [
-  { key: 'silo', match: /^silo-/, move: (p, d) => { p.silo.z += d; } },
-  { key: 'tanque', match: /^(tanque|agua-)/, move: (p, d) => { p.tank.x -= d; for (const w of p.waterParts) w.x -= d; } },
+const MOVABLE: { key: string; match: RegExp; move(p: Plan, d: number, hits: string[]): void }[] = [
+  // el silo se aparta del carril hacia la planta; de lo demás, hacia +Z
+  { key: 'silo', match: /^silo-/, move: (p, d, hits) => { if (hits.some((h) => h.includes('carril'))) p.silo.x -= d; else p.silo.z += d; } },
+  { key: 'tanque', match: /^(tanque|agua-|pasillo-tanque)/, move: (p, d) => { p.tank.x -= d; for (const w of p.waterParts) w.x -= d; } },
   { key: 'ibc', match: /^ibc-/, move: (p, d) => { for (const b of p.ibcs) b.x -= d; } },
   { key: 'generador', match: /^generador$/, move: (p, d) => { if (p.generator) p.generator.x -= d; } },
   { key: 'big-bag', match: /^big-bag$/, move: (p, d) => { if (p.bigBag) p.bigBag.x -= d; } },
-  { key: 'kiosco', match: /^kiosco$/, move: (p, d) => { p.kiosk.z -= p.vehicle.dir * d; } },
+  // el kiosco se aparta del carril hacia −X; de lo demás, a lo largo del carril
+  { key: 'kiosco', match: /^(kiosco|pasillo-kiosco)$/, move: (p, d, hits) => { if (hits.some((h) => /carril/.test(h) && /kiosco$/.test(h.replace(/pasillo-kiosco/g, '')))) p.kiosk.x -= d; else p.kiosk.z -= p.vehicle.dir * d; } },
 ];
 
 function resolveOverlaps(cfg: FiboConfig, sel: Selection, plan: Plan): void {
@@ -260,8 +262,10 @@ function resolveOverlaps(cfg: FiboConfig, sel: Selection, plan: Plan): void {
       const others = boxes.filter((b) => !m.match.test(b.name) && placed(b.name, done));
       const hits = collisions([...mine, ...others]).filter((h) => h.split(' × ').some((n) => m.match.test(n)));
       if (!mine.length || !hits.length) break;
-      m.move(plan, 0.1);
+      m.move(plan, 0.1, hits);
     }
+    // Canaleta telescópica: el tanque se aleja 2 m (−X) de su posición ya libre de choques.
+    if (m.key === 'tanque' && plan.tank.chute) m.move(plan, -cfg.parts.recycling_tank.telescopic_chute_offset_x.value, []);
     done.add(m.key);
   }
 }
@@ -327,6 +331,20 @@ export function collisionBoxes(cfg: FiboConfig, sel: Selection, plan: Plan): Box
   }
   const ibc = P.small_equipment.additive_ibc;
   plan.ibcs.forEach((b, i) => add(`ibc-${i}`, b.x - ibc.w / 2, b.x + ibc.w / 2, 0, ibc.h, b.z - ibc.d / 2, b.z + ibc.d / 2));
+  // Zonas libres (no son sólidas: pueden solaparse entre sí, pero ninguna pieza puede invadirlas)
+  const acc = V.site.stair_access, aisle = V.site.service_aisle;
+  for (const st of plan.stairs) {
+    const foot = st.zTop - st.dir * st.run;
+    const z0 = st.dir > 0 ? foot - acc - 0.1 : foot + 0.1, z1 = st.dir > 0 ? foot - 0.1 : foot + acc + 0.1;
+    add(`acceso-escalera-${st.side > 0 ? '+x' : '-x'}`, st.x - st.width / 2, st.x + st.width / 2, 0, 2, z0, z1);
+  }
+  const ext = plan.waterParts.find((w) => w.name === 'extra-tank');
+  const tx0 = Math.min(t.x - t.sizeX / 2, ext ? ext.x - ext.w / 2 : Infinity);
+  add('pasillo-tanque', tx0 - aisle, t.x + t.sizeX / 2 + aisle, 0, 2, t.z - t.sizeZ / 2 - aisle, t.z + t.sizeZ / 2 + aisle);
+  add('pasillo-kiosco', k.x - P.kiosk.footprint.x / 2 - aisle, k.x + P.kiosk.footprint.x / 2 + aisle, 0, 2, k.z - P.kiosk.footprint.z / 2 - aisle, k.z + P.kiosk.footprint.z / 2 + aisle);
+  const ln = plan.lane;
+  add('carril', ln.x - ln.width / 2, ln.x + ln.width / 2, 0, P.site.reference_vehicle.h + 0.1, ln.zCenter - ln.length / 2, ln.zCenter + ln.length / 2);
+
   // cinta en tramos que siguen la pendiente
   const c = plan.conveyor;
   const n = 6;
@@ -342,7 +360,14 @@ export function collisionBoxes(cfg: FiboConfig, sel: Selection, plan: Plan): Box
 }
 
 /** Pares que se tocan a propósito: la cinta entra bajo el mezclador, las tolvas y las escaleras se apoyan en él. */
+const ZONE = /^(acceso-|pasillo-|carril$)/;
 const ALLOWED: [RegExp, RegExp][] = [
+  [ZONE, ZONE],
+  [/^pasillo-tanque$/, /^(tanque|agua-)/],
+  [/^pasillo-kiosco$/, /^kiosco$/],
+  [/^acceso-escalera/, /^escalera/],
+  // la cinta descarga sobre el carril (por encima de la caja de carga)
+  [/^carril$/, /^cinta$/],
   [/^cinta$/, /^mezclador$/],
   [/^tolvas/, /^mezclador$/],
   [/^escalera/, /^mezclador$/],
