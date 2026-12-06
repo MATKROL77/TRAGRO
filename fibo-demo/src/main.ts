@@ -7,12 +7,14 @@ import { computePrice, type PriceResult } from './core/price';
 import { normalize } from './core/rules';
 import { setStrictText, t } from './core/text';
 import { h } from './ui/dom';
+import { mountActionHud } from './ui/action-hud';
 import { icon } from './ui/icons';
 import { mountPriceCard } from './ui/price-card';
 import { mountSteps } from './ui/steps-panel';
 import { mountSummary } from './ui/summary-view';
 import { mountToolbar } from './ui/toolbar';
 import { decodeSelection, encodeSelection } from './ui/url-state';
+import type { ActionApi, ActionEvent } from './three/action-types';
 import type { FiboScene, ViewState } from './three/scene-entry';
 
 if (import.meta.env.PROD) setStrictText(false);
@@ -40,6 +42,7 @@ let sel: Selection = normalize(CONFIG, decodeSelection(CONFIG, location.search))
 let price: PriceResult = computePrice(sel, CONFIG);
 const view: ViewState = { ...CONFIG.defaults.view, environment: 'site', quality: storedQuality() } as ViewState;
 let scene: FiboScene | null = null;
+const action = (): ActionApi | undefined => scene?.action;
 const state = () => ({ sel, price });
 
 // ---------- Acciones compartidas ----------
@@ -88,6 +91,7 @@ syncBarPrimary();
 
 // ---------- Barra del visor ----------
 const toolbar = mountToolbar($('view-tools'), CONFIG, view, {
+  onAction() { hideHelp(); action()?.toggle(); },
   onCamera(name) { view.camera = name; scene?.setCameraPreset(name); },
   onToggle(key, value) { view[key] = value; scene?.update(sel, view); },
   onEnvironment(env) { view.environment = env; scene?.update(sel, view); },
@@ -104,25 +108,20 @@ const toolbar = mountToolbar($('view-tools'), CONFIG, view, {
     a.remove();
   },
   onCredits(opener) { void import('./ui/dialogs').then((d) => d.openCredits(CONFIG, opener)); },
-  onAction() {
-    if (!scene) return;
-    if (scene.actionRunning) { scene.stopAction(true); return; }
-    hideHelp();
-    if (!view.show_vehicle) {
-      view.show_vehicle = true;
-      document.querySelector('[data-view=show_vehicle]')?.setAttribute('aria-pressed', 'true');
-      scene.update(sel, view);
-    }
-    toolbar.setAction(true);
-    live.textContent = t(CONFIG, 'view.action');
-    void scene.playAction();
-  },
   onFullscreen() {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void viewer.requestFullscreen?.().catch(() => undefined);
   },
 });
 document.addEventListener('fullscreenchange', () => toolbar.setFullscreen(document.fullscreenElement === viewer));
+
+// See it in action: aviso del visor + región viva propia. Escape corta la secuencia si no hay un diálogo o popover que lo use.
+const hud = mountActionHud(viewer, CONFIG);
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || e.defaultPrevented || action()?.state !== 'playing') return;
+  if ((e.target as Element | null)?.closest?.('.popover') || document.querySelector('dialog[open], .popover:not([hidden])')) return;
+  action()?.stop();
+});
 
 // Comparar (FAB) y compartir (cabecera)
 const compareBtn = $('compare-fab') as HTMLButtonElement;
@@ -219,6 +218,15 @@ refresh();
   pose() { return scene?.cameraPose(); },
   collisions() { return scene?.collisions(); },
   frame() { return scene?.frameCheck(); },
+  action: {
+    play() { action()?.play(); },
+    stop() { action()?.stop(); },
+    seek(s: number) { action()?.seek(s); },
+    get state() { return action()?.state ?? 'idle'; },
+    get phase() { return action()?.phase ?? 'idle'; },
+    get time() { return action()?.time ?? 0; },
+    get duration() { return action()?.duration ?? 0; },
+  },
   get selection() { return sel; },
   get total() { return price.total; },
 };
@@ -252,8 +260,8 @@ function load3d() {
         },
         onCameraChange(name) { toolbar.setCamera(name); },
         onVehicleAvailable(ok) { toolbar.setVehicleAvailable(ok); },
-        onActionEnd() { toolbar.setAction(false); },
         onInteract: hideHelp,
+        onAction(e: ActionEvent) { toolbar.setAction(e); hud.update(e); },
       });
     })
     .then((s) => {

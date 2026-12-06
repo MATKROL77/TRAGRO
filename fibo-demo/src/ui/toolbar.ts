@@ -2,6 +2,7 @@
 // (auto-rotación y calidad), captura PNG y pantalla completa. Una fila; se compacta por niveles (CSS).
 import type { FiboConfig } from '../config/types';
 import { t } from '../core/text';
+import type { ActionEvent } from '../three/action-types';
 import type { ViewState } from '../three/scene';
 import { h } from './dom';
 import { icon } from './icons';
@@ -14,6 +15,7 @@ export interface ToolbarHandlers {
   onCapture(): void;
   onFullscreen(): void;
   onCredits(opener: HTMLElement): void;
+  /** "See it in action": arranca, corta o repite la secuencia de carga. */
   onAction(): void;
 }
 
@@ -41,6 +43,10 @@ export function mountToolbar(root: HTMLElement, cfg: FiboConfig, view: ViewState
     b.innerHTML = `${icon(ico, 20)}<span class="tb-text">${label}</span>`;
     return b;
   };
+
+  // See it in action (primero en la barra; setAction lo pasa a Stop / Play again)
+  const actBtn = btn('tb-action', 'play', t(cfg, 'action.button'), { id: 'action-btn', 'aria-pressed': 'false', 'data-state': 'idle' });
+  actBtn.addEventListener('click', () => handlers.onAction());
 
   // Cámaras
   const camBtn = btn('', 'camera', t(cfg, 'view.cameras'), { 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'cam-pop', id: 'cam-btn' });
@@ -117,9 +123,6 @@ export function mountToolbar(root: HTMLElement, cfg: FiboConfig, view: ViewState
   morePop.append(credits);
   popover(moreBtn, morePop);
 
-  // "See it in action": ciclo de carga del vehículo (botón destacado; vuelve a "play" al terminar)
-  const action = btn('tb-action', 'play', t(cfg, 'view.action'), { id: 'action-btn', 'aria-pressed': 'false' });
-  action.addEventListener('click', () => handlers.onAction());
   const capture = btn('tb-icon', 'image', t(cfg, 'view.capture'), { id: 'capture-btn' });
   capture.addEventListener('click', () => handlers.onCapture());
   const full = btn('tb-icon', 'fullscreen', t(cfg, 'view.fullscreen'), { id: 'fullscreen-btn', 'aria-pressed': 'false' });
@@ -127,7 +130,7 @@ export function mountToolbar(root: HTMLElement, cfg: FiboConfig, view: ViewState
   if (!document.fullscreenEnabled) full.hidden = true;
 
   const bar = h('div', { class: 'tb', role: 'toolbar', 'aria-label': t(cfg, 'view.toolbar_label') },
-    action, h('span', { class: 'tb-sep', 'aria-hidden': 'true' }),
+    actBtn, h('span', { class: 'tb-sep', 'aria-hidden': 'true' }),
     h('div', { class: 'tb-anchor' }, camBtn, camPop),
     h('span', { class: 'tb-sep', 'aria-hidden': 'true' }), seg,
     h('span', { class: 'tb-sep', 'aria-hidden': 'true' }), dims, veh,
@@ -147,19 +150,23 @@ export function mountToolbar(root: HTMLElement, cfg: FiboConfig, view: ViewState
       full.title = label;
       full.querySelector('.tb-text')!.textContent = label;
     },
+    /** Refleja el estado de la secuencia en el botón: idle → See it in action · playing → Stop · done → Play again. */
+    setAction(e: ActionEvent) {
+      if (actBtn.dataset.state === e.state) return;
+      const playing = e.state === 'playing';
+      const label = t(cfg, playing ? 'action.stop' : e.state === 'done' ? 'action.replay' : 'action.button');
+      actBtn.dataset.state = e.state;
+      actBtn.setAttribute('aria-pressed', String(playing));
+      actBtn.setAttribute('aria-label', label);
+      actBtn.title = label;
+      actBtn.innerHTML = `${icon(playing ? 'stop' : 'play', 20)}<span class="tb-text">${label}</span>`;
+    },
     hide() { root.hidden = true; },
     /** Sin camión real (GLB que no cargó): Vehicle y See it in action quedan deshabilitados. */
     setVehicleAvailable(ok: boolean) {
-      for (const b of [veh, action]) { b.disabled = !ok; b.setAttribute('aria-disabled', String(!ok)); }
+      for (const b of [veh, actBtn]) { b.disabled = !ok; b.setAttribute('aria-disabled', String(!ok)); }
       if (!ok) veh.setAttribute('aria-pressed', 'false');
       else veh.setAttribute('aria-pressed', String(view.show_vehicle));
-    },
-    setAction(on: boolean) {
-      action.setAttribute('aria-pressed', String(on));
-      const label = t(cfg, on ? 'view.action_stop' : 'view.action');
-      action.setAttribute('aria-label', label);
-      action.title = label;
-      action.innerHTML = `${icon(on ? 'stop' : 'play', 20)}<span class="tb-text">${label}</span>`;
     },
   };
 }

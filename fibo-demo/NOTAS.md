@@ -125,7 +125,22 @@ Referencias visuales (solo miradas, no incluidas en el repo): foto principal de 
 - **Rótulo del silo.** Rótulo tipográfico "fibo" provisorio (sin isotipo: el logo oficial no está autorizado) en la virola superior, uno centrado a −20° (F/FS) o −32° (FP) del eje +X, de modo que el arco de ≈95° cubre el carril y la vista inicial, y otro del lado opuesto. Sin banda alrededor.
 - El galvanizado KTX2 (tier high) se ve con UV en metros ×3 en las chapas largas (`Kit.boxM`): a 1:1 la flor del galvanizado parecía madera.
 
+## "See it in action" (sesión "acción", rama `claude/demo-fibo-accion`)
+
+- **Qué muestra.** Botón en la barra del visor que corre un ciclo de una carga: pesaje y mezcla (solo indicador de etapa: fibo no publica cómo sube el árido al mezclador y no se inventa mecánica), compuerta abierta y banda en marcha con la mezcla desde la tolva de recepción hasta el cabezal, caída por la manga a la caja del vehículo, corte con dos últimos goteos y montón final. El montón queda hasta que cambie la configuración, la calidad, se oculte el vehículo o se vuelva a correr.
+- **Datos reales:** el volumen de la amasada es la capacidad neta publicada del mezclador del modelo (`models[].mixer.net_l`: 0,8 / 1,2 / 1,47 m³…) y la velocidad de la banda es la publicada (1,6 m/s) cuando el recorrido entra en 1,8–2,8 s.
+- **Ilustrativo (supuestos, no datos de fibo):** todos los tiempos (pesaje 1,5 s, mezcla 2,3 s, descarga 4,4 s, cierre 1,5 s; total 11,75–12,75 s), el caudal, la velocidad de la banda en cintas largas (se acelera para que el recorrido no pase de 2,8 s), la forma del montón (talud tendido, alto/radio 0,36, con grumos) y el color del hormigón fresco (#85867d, rugosidad 0,4). El indicador lo dice: "Illustrative sequence".
+- **Sin dependencia de mallas.** Las posiciones salen de `plan`, del ángulo de la cinta y de los anclajes que exporta `build-conveyor.ts` (`ConveyorRig.anchors()`: cabezal y manga). El interior de la caja se deriva de `TRUCK.box` (`build-truck.ts`). Si la cinta no exportara anclajes, `action-plan.ts` calcula la manga con una copia de sus supuestos (`SOCK`).
+- **Vehículo oculto:** la secuencia lo muestra mientras corre y mientras quede el montón (el hormigón cae en una caja real, no en el piso); al quitar el montón vuelve a ocultarse. El botón Vehicle no cambia de estado.
+- **Cámara:** va a un encuadre general (mezclador, cinta y caja) del lado opuesto al silo y se acerca a la descarga mientras la mezcla viaja; al terminar o al cortar vuelve a donde estaba, salvo que el usuario la haya movido o haya elegido otra vista (en ese caso no se la saca de donde la dejó).
+- **Render a demanda:** la secuencia pide frames solo mientras corre; al terminar la escena vuelve a 0 frames (test unitario y e2e). Las sombras se actualizan uno de cada tres frames mientras hay hormigón en movimiento. Un cambio automático de tier pendiente se aplica al terminar, no en medio.
+- **Movimiento reducido:** sin animación ni vuelo de cámara: el botón muestra el estado final y lo anuncia en una región `aria-live` propia (`#action-live`), separada de la del precio.
+- **Salidas muy bajas:** con la altura de salida cerca del mínimo (1,4 m) el cabezal y la manga quedan por debajo del borde de la caja del camión (ya pasaba antes de esta función: lo resuelven la cinta o el vehículo). La secuencia igual corre: el montón rodea la boca de la manga.
+- **Presupuesto:** +5,4 KB gzip en el chunk de la escena, +0,9 KB de JS inicial, +0,3 KB de CSS (≈ 6,6 KB en total; tope 10); sin medios nuevos (la textura del hormigón se genera en código).
+
 ## Fase 5 (primera entrega): "See it in action" y entrada de cámara
+
+> La secuencia de esta primera entrega fue reemplazada por la de la sección anterior (`action.ts`); quedan sus nombres públicos (`playAction`, `stopAction`, `actionRunning`, `heapHeight`, `__fibo.actionRunning`, `__fibo.heapScale`) como delegados y el preset de cámara "action".
 
 - Botón destacado "See it in action" en la barra del visor (primero a la izquierda). Ciclo de 9,5 s: cámara propia ("action": caja del vehículo y manga, desde el lado libre del carril), cinta en marcha, chorro de hormigón desde la boca de la manga (1,2–7,6 s) y montón de hormigón fresco que crece en la caja (1,5–7,9 s; medio elipsoide irregular de ≈ 1,7 × 2,6 × 0,42 m, supuesto). Se puede cortar con el mismo botón ("Stop"); el montón queda hasta el próximo cambio. Si el vehículo estaba oculto, se muestra.
 - Movimiento reducido: sin animación; se muestra el resultado final (montón lleno) en la misma cámara.

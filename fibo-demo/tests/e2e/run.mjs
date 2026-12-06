@@ -6,6 +6,7 @@ import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { actionSuite } from './action.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -532,12 +533,13 @@ async function captures(browser) {
   await page.waitForTimeout(4500);
   const mid = await page.evaluate(() => ({ pressed: document.getElementById('action-btn').getAttribute('aria-pressed'), running: window.__fibo.actionRunning() }));
   await page.screenshot({ path: `${shots}/desktop-see-it-in-action.png` });
-  await page.waitForTimeout(6500);
+  await page.waitForFunction(() => !window.__fibo.actionRunning(), null, { timeout: 30000 }); // la secuencia dura 11,75–12,75 s
+  await page.waitForTimeout(3000); // vuelta de la cámara y frame final
   const end = await page.evaluate(() => ({ pressed: document.getElementById('action-btn').getAttribute('aria-pressed'), running: window.__fibo.actionRunning(), heap: window.__fibo.heapScale() }));
   const fa = Number((await page.evaluate(() => window.__fibo.debug().frames))[0]);
   await page.waitForTimeout(1500);
   const fb = Number((await page.evaluate(() => window.__fibo.debug().frames))[0]);
-  check(mid.pressed === 'true' && mid.running && end.pressed === 'false' && !end.running && end.heap > 0.3 && fb - fa <= 2,
+  check(mid.pressed === 'true' && mid.running && end.pressed === 'false' && !end.running && end.heap > 0.2 && fb - fa <= 2,
     `See it in action: corre (${mid.running}), termina (${!end.running}), montón ${end.heap?.toFixed?.(2)} m, ${fb - fa} frames en reposo después`);
   // Overview activo y cambio a FP2200: el preset se vuelve a aplicar con el ángulo de FP
   await camera(page, 'overview');
@@ -557,6 +559,7 @@ try {
   await noPlaceholderVehicle(browser);
   await desktop(browser);
   await captures(browser);
+  await actionSuite(browser, { BASE, shots, check, watch, ready, settle });
   await mobile(browser);
   await resilience(browser);
   await browser.close();

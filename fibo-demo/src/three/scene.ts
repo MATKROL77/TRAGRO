@@ -1,7 +1,7 @@
 // Controlador de la escena: renderer, cámara, render on demand, reconstrucción por subgrafos,
 // compileAsync antes de mostrar, calidad adaptativa y presets de cámara.
 import {
-  NeutralToneMapping, Box3, BoxGeometry, Color, CylinderGeometry, SphereGeometry, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh,
+  NeutralToneMapping, BoxGeometry, Color, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh,
   MeshStandardMaterial, PCFShadowMap, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, Vector3, WebGLRenderer, type Object3D, type Texture,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -9,13 +9,15 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import type { FiboConfig, Selection } from '../config/types';
 import { t } from '../core/text';
+import { ActionSequence } from './action';
+import type { ActionEvent } from './action-types';
 import { buildConveyor, type ConveyorRig } from './build-conveyor';
 import { buildExtras, buildKiosk, buildSilo, buildWater } from './build-equipment';
 import { buildPlant } from './build-plant';
 import { buildContactShadows, buildDimensions, buildPad } from './build-site';
 import { buildRoad, buildYard, buildYardProps, yardRect } from './build-yard';
 import { buildSurroundings } from './build-surroundings';
-import { buildTruck } from './build-truck';
+import { buildTruck, TRUCK } from './build-truck';
 import { HORIZON, loadKtx, loadModels, loadSky, resetModels, resetSky, SKY_ROT, SUN_COLOR, SUN_DIR, STUDIO_SUN_DIR, type Models, type Sky } from './env-assets';
 import { MaterialLib } from './materials';
 import type { Post } from './post';
@@ -39,6 +41,8 @@ export interface SceneEvents {
   onCameraChange?(name: string | null): void;
   /** Primera interacción del usuario con la cámara (oculta la ayuda). */
   onInteract?(): void;
+  /** "See it in action": cambió el estado o la etapa de la secuencia. */
+  onAction?(e: ActionEvent): void;
   /** Hay (o no) camión real para mostrar: el botón Vehicle lo refleja. */
   onVehicleAvailable?(available: boolean): void;
   /** Terminó (o se cortó) "See it in action". */
@@ -69,9 +73,6 @@ export const yieldTask = () => new Promise<void>((resolve) => {
 });
 
 interface CameraTween { from: Vector3; to: Vector3; fromT: Vector3; toT: Vector3; start: number; dur: number }
-/** "See it in action": tiempos del ciclo (s). */
-const ACTION = { total: 9.5, streamOn: 1.2, streamOff: 7.6, growFrom: 1.5, growTo: 7.9 };
-interface ActionState { start: number; stream: Mesh; heap: Mesh; from: Vector3; heapH: number }
 
 export class FiboScene {
   private renderer!: WebGLRenderer;
@@ -120,6 +121,8 @@ export class FiboScene {
   private releaseTime = 0;
   private readonly lastCamTarget = new Vector3();
   private readonly ro: ResizeObserver;
+  /** "See it in action": secuencia de carga (ver action.ts). */
+  readonly action: ActionSequence;
 
   constructor(private readonly stage: HTMLElement, private readonly cfg: FiboConfig, private readonly events: SceneEvents, choice: QualityChoice, probeGpu: string) {
     const vc = cfg.visual_details.camera;
@@ -147,6 +150,42 @@ export class FiboScene {
     this.ro.observe(stage);
     document.addEventListener('visibilitychange', this.onVisibility);
     this.reduced.addEventListener('change', this.applyMotionPrefs);
+    this.action = new ActionSequence({
+      cfg, scene: this.scene,
+      plan: () => this.plan,
+      rigAngle: () => this.rig?.angle ?? this.plan.conveyor.angle,
+      tier: () => this.settings,
+      bed: () => {
+        const B = TRUCK.box, P = cfg.visual_details.pickup;
+        return this.models?.truck
+          ? { floorY: B.floorY, halfW: B.outerW / 2 - 0.04, halfL: B.outerL / 2 - 0.06, sideH: B.sideH }
+          : { floorY: P.bed_floor_y, halfW: P.bed_inner_width / 2, halfL: P.bed_length / 2 - 0.1, sideH: P.bed_rim_y - P.bed_floor_y };
+      },
+      conveyor: () => this.rig?.anchors() ?? null,
+      reduced: () => this.reduced.matches,
+      aspect: () => this.camera.aspect,
+      requestRender: () => this.requestRender(),
+      shadowsDirty: () => { this.renderer.shadowMap.needsUpdate = true; },
+      beltMap: () => this.lib.beltMap,
+      compile: (o) => this.compile(o),
+      getCamera: () => ({ pos: this.camera.position.clone(), target: this.controls.target.clone(), preset: this.activePreset }),
+      setCamera: (pos, target) => {
+        this.camTween = null;
+        if (this.activePreset) { this.activePreset = null; this.events.onCameraChange?.(null); }
+        this.camera.position.copy(pos);
+        this.controls.target.copy(target);
+      },
+      flyTo: (pos, target, preset) => { this.activePreset = preset; this.events.onCameraChange?.(preset); this.moveCamera(pos.clone(), target.clone(), false); },
+      frame: (pts, az, el, fill) => {
+        const keep = this.framePts, c = new Vector3();
+        for (const q of pts) c.addScaledVector(q, 1 / pts.length);
+        const pose = this.framed(pts, c, this.dirFrom(az, el), fill);
+        this.framePts = keep;
+        return pose;
+      },
+      vehicleChanged: () => { if (this.ready) this.applyVisibility(); },
+      emit: (e) => { this.events.onAction?.(e); if (e.state !== 'playing') { this.events.onActionEnd?.(); this.applyPendingTier(); } },
+    });
   }
 
   get tier(): Tier { return this.settings.tier; }
@@ -263,7 +302,7 @@ export class FiboScene {
     controls.screenSpacePanning = false;
     controls.autoRotateSpeed = 0.6;
     controls.addEventListener('change', () => { this.clampCamera(); this.requestRender(); });
-    controls.addEventListener('start', () => { this.events.onInteract?.(); this.interacting = true; this.camTween = null; this.activePreset = null; this.events.onCameraChange?.(null); this.requestRender(); });
+    controls.addEventListener('start', () => { this.action.releaseCamera(); this.events.onInteract?.(); this.interacting = true; this.camTween = null; this.activePreset = null; this.events.onCameraChange?.(null); this.requestRender(); });
     controls.addEventListener('end', () => { this.interacting = false; this.releaseTime = performance.now(); this.applyPendingTier(); });
     if (target) controls.target.copy(target);
     this.controls = controls;
@@ -354,6 +393,7 @@ export class FiboScene {
 
   /** Para capturas de revisión: cámara en una posición exacta mirando a un punto. */
   lookAt(pos: number[], target: number[]): void {
+    this.action.releaseCamera();
     this.activePreset = null;
     this.moveCamera(new Vector3(pos[0], pos[1], pos[2]), new Vector3(target[0], target[1], target[2]), true);
   }
@@ -374,6 +414,7 @@ export class FiboScene {
     let cast = 0, recv = 0;
     this.scene.traverse((o) => { if ((o as Mesh).isMesh) { if (o.castShadow) cast++; if (o.receiveShadow) recv++; } });
     out.frames = [String(this.frames)];
+    out.action = [this.action.state, this.action.phase, `group:${!!this.scene.getObjectByName('action')}`, `vehicle:${!!this.slots.vehicle.group?.visible}`];
     out.shadowInfo = [`cast:${cast}`, `recv:${recv}`, `sun:${this.sun.position.toArray().map((n) => n.toFixed(1))}`, `cam:${this.sun.shadow.camera.left},${this.sun.shadow.camera.far}`, `calls:${this.renderer.info.render.calls}`];
     return out;
   }
@@ -404,8 +445,9 @@ export class FiboScene {
   }
 
   update(sel: Selection, view: ViewState): void {
-    if (this.action) this.stopAction(false);
     if (this.disposed) return;
+    // "See it in action": cualquier cambio corta la secuencia; el montón se quita si cambia la configuración, la calidad o se oculta el vehículo
+    if (this.sel) this.action.sceneChanged(JSON.stringify(sel) !== JSON.stringify(this.sel) || view.quality !== this.view.quality || (this.view.show_vehicle && !view.show_vehicle));
     if (this.busy) { this.queued = { sel, view }; return; }
     const prevSel = this.sel;
     this.sel = sel;
@@ -545,7 +587,7 @@ export class FiboScene {
 
   private applyVisibility(): void {
     const veh = this.slots.vehicle.group;
-    if (veh) veh.visible = this.view.show_vehicle;
+    if (veh) veh.visible = this.view.show_vehicle || this.action.needsVehicle;
     const dims = this.slots.dims.group;
     if (dims) dims.visible = this.view.show_dimensions;
     const site = this.view.environment !== 'studio';
@@ -832,104 +874,14 @@ export class FiboScene {
   }
 
   // ---------- "See it in action" ----------
-  private action: ActionState | null = null;
-  private heap: Mesh | null = null;
-
-  /** Ciclo corto: cinta en marcha, hormigón que cae por la manga y forma un montón en la caja del vehículo. */
+  // La secuencia vive en action.ts (this.action). Estos nombres de la primera versión siguen para main.ts y el e2e.
   async playAction(): Promise<void> {
     while (this.busy || this.queued) await new Promise((r) => setTimeout(r, 60));
-    this.stopAction(false);
-    const veh = this.slots.vehicle.group, conv = this.slots.conveyor.group;
-    if (!veh || !conv) { this.events.onActionEnd?.(); return; }
-    this.setCameraPreset('action');
-    // boca de la manga: la malla de goma más baja de la cinta (la manga cuelga vertical sobre la caja)
-    conv.updateMatrixWorld(true);
-    let from: Vector3 | null = null;
-    const bb = new Box3();
-    conv.traverse((o) => {
-      const m = o as Mesh;
-      if (!m.isMesh || m.material !== this.lib.m.rubberDS) return;
-      bb.setFromObject(m);
-      if (!from || bb.min.y < from.y) from = new Vector3((bb.min.x + bb.max.x) / 2, bb.min.y, (bb.min.z + bb.max.z) / 2);
-    });
-    const c = this.plan.conveyor;
-    const src: Vector3 = from ?? new Vector3(c.endX + 0.2, c.outletY - 1, c.inlet.z);
-    // montón de hormigón fresco: medio elipsoide irregular apoyado en el piso de la caja, hijo del vehículo
-    veh.updateMatrixWorld(true);
-    const floorY = (veh.userData.bedFloorY as number | undefined) ?? this.cfg.parts.site.reference_vehicle.bed_height;
-    const local = veh.worldToLocal(new Vector3(src.x, 0, src.z));
-    const g = new SphereGeometry(1, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2);
-    const pos = g.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-      const n = 1 + 0.06 * Math.sin(x * 9.1 + z * 5.3) + 0.05 * Math.sin(z * 11.7 - x * 3.1);
-      pos.setXYZ(i, x * n, y * (0.75 + 0.25 * n), z * n);
-    }
-    g.computeVertexNormals();
-    const heap = new Mesh(g, this.lib.m.freshConcrete);
-    heap.position.set(Math.max(-0.4, Math.min(0.4, local.x)), floorY, local.z);
-    heap.scale.set(0.001, 0.001, 0.001);
-    heap.castShadow = heap.receiveShadow = this.settings.shadows;
-    heap.name = 'action:heap';
-    veh.add(heap);
-    this.heap = heap;
-    const heapH = 0.42;
-    const stream = new Mesh(new CylinderGeometry(0.1, 0.13, 1, 14, 1, true).translate(0, -0.5, 0), this.lib.m.freshConcrete);
-    stream.position.copy(src);
-    stream.visible = false;
-    stream.name = 'action:stream';
-    this.scene.add(stream);
-    if (this.reduced.matches) {
-      // movimiento reducido: sin animación, el resultado final
-      heap.scale.set(0.85, heapH, 1.3);
-      this.scene.remove(stream); stream.geometry.dispose();
-      this.renderer.shadowMap.needsUpdate = true;
-      this.requestRender();
-      this.events.onActionEnd?.();
-      return;
-    }
-    this.action = { start: performance.now(), stream, heap, from: src, heapH };
-    this.requestRender();
+    this.action.play();
   }
-
-  private tickAction(now: number): void {
-    const a = this.action!;
-    const t = (now - a.start) / 1000;
-    const k = Math.min(1, Math.max(0, (t - ACTION.growFrom) / (ACTION.growTo - ACTION.growFrom)));
-    const e = k * k * (3 - 2 * k);
-    a.heap.scale.set(0.2 + 0.65 * e, Math.max(0.001, a.heapH * e), 0.3 + 1.0 * e);
-    a.heap.updateMatrixWorld();
-    const top = a.heap.getWorldPosition(new Vector3()).y + a.heap.scale.y;
-    const on = t > ACTION.streamOn && t < ACTION.streamOff;
-    a.stream.visible = on;
-    if (on) {
-      const fadeIn = Math.min(1, (t - ACTION.streamOn) / 0.25), fadeOut = Math.min(1, (ACTION.streamOff - t) / 0.3);
-      const w = Math.min(fadeIn, fadeOut) * (1 + 0.06 * Math.sin(now * 0.031));
-      a.stream.scale.set(w, Math.max(0.05, a.from.y - top), w);
-    }
-    if (t >= ACTION.total) this.stopAction(true);
-    else if (Math.floor(t * 4) !== Math.floor((t - 0.016) * 4)) this.renderer.shadowMap.needsUpdate = true;
-  }
-
-  /** Corta el ciclo (el montón queda si `keepHeap`). */
-  stopAction(keepHeap: boolean): void {
-    const a = this.action;
-    if (a) {
-      this.scene.remove(a.stream);
-      a.stream.geometry.dispose();
-      this.action = null;
-      this.renderer.shadowMap.needsUpdate = true;
-      this.events.onActionEnd?.();
-    }
-    if (!keepHeap && this.heap) {
-      this.heap.parent?.remove(this.heap);
-      this.heap.geometry.dispose();
-      this.heap = null;
-    }
-    this.requestRender();
-  }
-
-  get actionRunning(): boolean { return !!this.action; }
+  /** Corta el ciclo (el montón queda si `keepHeap` y ya había terminado). */
+  stopAction(keepHeap: boolean): void { if (this.action.playing || !keepHeap) this.action.stop(); }
+  get actionRunning(): boolean { return this.action.playing; }
   /** Para el e2e: mallas del grupo del vehículo (glb = cuántas vienen del GLB real). */
   vehicleMeshes(): { glb: number; names: string[] } | null {
     const g = this.slots.vehicle.group;
@@ -940,9 +892,11 @@ export class FiboScene {
     return { glb, names };
   }
   /** Alto del montón de hormigón (m; 0 sin montón). */
-  get heapHeight(): number { return this.heap ? this.heap.scale.y : 0; }
+  get heapHeight(): number { return this.action.heapHeight; }
 
   setCameraPreset(name: string, instant = false): void {
+    // elegir una vista (o cambiar de paso) corta la secuencia de "See it in action" sin devolver la cámara
+    if (this.action.playing) this.action.stop('camera'); else this.action.releaseCamera();
     this.activePreset = name;
     // Si hay una actualización en cola, encuadrar con la configuración más nueva.
     if (this.queued) this.plan = computePlan(this.cfg, this.queued.sel);
@@ -1084,6 +1038,7 @@ export class FiboScene {
       if (k >= 1) this.camTween = null;
       active = true;
     }
+    if (this.action.tick(now)) active = true;
     // Damping de OrbitControls (por frame): con pocos FPS la cola dura segundos. Se limita a 1 s desde que
     // se suelta la cámara o se apaga la rotación, y se corta antes si el movimiento por frame es < 1 mm.
     if (!this.interacting && !this.controls.autoRotate && this.releaseTime && now - this.releaseTime > 1000) {
@@ -1116,8 +1071,7 @@ export class FiboScene {
       }
       active = true;
     }
-    if (this.action) { this.tickAction(now); active = true; }
-    if ((this.settings.beltAnimation || this.action) && !this.reduced.matches && (active || this.interacting)) {
+    if (this.settings.beltAnimation && !this.reduced.matches && (active || this.interacting) && !this.action.playing) {
       const map = this.lib.beltMap;
       if (map) map.offset.x -= (this.cfg.parts.conveyor.belt_speed_ms.value * dt) / (this.cfg.visual_details.conveyor.pattern_period * 4);
     }
@@ -1146,7 +1100,7 @@ export class FiboScene {
   // ---------- Calidad ----------
 
   private applyPendingTier(): void {
-    if (!this.pendingTier || this.interacting || this.busy) return;
+    if (!this.pendingTier || this.interacting || this.busy || this.action.playing) return;
     const t = this.pendingTier;
     this.pendingTier = null;
     this.autoReduced = ORDER.indexOf(t) < ORDER.indexOf(this.initialTier);
@@ -1184,6 +1138,7 @@ export class FiboScene {
       this.loadMedia();
     }
     this.syncPost();
+    this.action.refreshTier();
     this.events.onTierChange?.(this.settings.tier, this.choice);
     this.requestRender();
   }
@@ -1236,6 +1191,7 @@ export class FiboScene {
 
   dispose(): void {
     this.disposed = true;
+    this.action.dispose();
     cancelAnimationFrame(this.raf);
     this.ro.disconnect();
     document.removeEventListener('visibilitychange', this.onVisibility);

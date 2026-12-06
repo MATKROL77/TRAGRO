@@ -140,6 +140,7 @@ export function validateConfig(json: Json): string[] {
     if (!cfg.parts.generator.size_by_kva[String(kva)]) errors.push(`parts.generator.size_by_kva.${kva} falta`);
   }
   for (const k of ['app.title', 'app.subtitle', 'app.demo_note', 'app.loading', 'app.webgl_fallback', 'app.skip_to_options', 'app.skip_to_summary', 'price.disclaimer', 'price.terms', 'price.base', 'price.inliner', 'price.total', 'price.included', 'price.line_quantity', 'price.per_hopper', 'price.option_value', 'price.live_region_update', 'quote.button', 'quote.success', 'quote.error', 'quote.sending', 'view.canvas_label', 'view.dimension_estimated_suffix', 'footer.sources', 'footer.privacy', 'badges.included', 'badges.not_available', 'messages.conveyor_length_adjusted', 'messages.minimix_requires_hydraulic']) str(k, cfg.ui);
+  for (const k of ['button', 'stop', 'replay', 'phase_batching', 'phase_mixing', 'phase_conveying', 'phase_discharging', 'phase_finishing', 'phase_done', 'batch', 'illustrative', 'live_start', 'live_done', 'live_stopped', 'live_reduced']) str(`action.${k}`, cfg.ui);
   if (!(isStr(cfg.pricing.locale) && cfg.pricing.currency === 'EUR')) errors.push('pricing.locale/currency');
   return errors;
 }
