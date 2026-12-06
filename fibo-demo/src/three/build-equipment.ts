@@ -1,5 +1,5 @@
 // Silo de cemento + tornillo, kiosco, tanque de reciclaje y opcionales de agua, big bag, grupo electrógeno e IBC.
-import { CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, PlaneGeometry, Shape, TorusGeometry, Vector2, type Matrix4 } from 'three';
+import { BoxGeometry, CircleGeometry, CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, PlaneGeometry, Shape, TorusGeometry, Vector2, type Matrix4 } from 'three';
 import type { FiboConfig, Selection } from '../config/types';
 import { Kit, mat4, type Vec } from './kit';
 import type { MaterialLib } from './materials';
@@ -189,7 +189,7 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   }
   // Cañería de carga neumática (del camión cisterna): sube por la virola con abrazaderas y entra por el techo
   {
-    const fa = facing - 1.95, pr = R + 0.11, r = 0.055;
+    const fa = a2 + (cageR + 0.1) / lr + 0.28, pr = R + 0.11, r = 0.055; // detrás de la escalera, lejos de la cinta
     const y0 = 1.25, y1 = cylTop + 0.45;
     const [px, , pz] = at(fa, pr, 0);
     kit.tube('galv', [px, y0, pz], [px, y1, pz], r, 10);
@@ -206,16 +206,44 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
     kit.bars('galv', clamps, 0.05, false, { cast: false });
     kit.bar('galv', at(fa, R * 0.75, coneTop - 0.5), [px, coneTop - 0.5, pz], 0.04, { cast: false });
   }
-  // tornillo de cemento: salida del cono → boca del mezclador
-  const SC = cfg.visual_details.screw;
-  const d = plan.model.geometry_3d.mixer_drum_diameter;
-  const dirX = -x, dirZ = -z;
-  const dl = Math.hypot(dirX, dirZ) || 1;
-  const ix = x + (dirX / dl) * (dl - d * SC.inlet_offset_ratio), iz = z + (dirZ / dl) * (dl - d * SC.inlet_offset_ratio);
-  const sd = cfg.parts.cement_screw.diameter.value;
-  kit.tube('galv', [x, SC.outlet_y, z], [ix, SC.inlet_y, iz], sd / 2, Math.max(8, Math.round(tier.segments / 2)));
-  kit.cyl('gearBlue', sd * 0.7, sd * 0.7, 0.35, x, SC.outlet_y - 0.05, z, 'y', 10);
-  kit.tube('steel', [ix, SC.inlet_y, iz], [ix, cfg.parts.mixer.drum_top_y.value + 0.06, iz], sd / 2 * 0.9, 10);
+  // Tornillo de cemento (sinfín tubular): boca bajo la válvula del silo, tramos con bridas abulonadas, soporte,
+  // motorreductor azul en el extremo de descarga y bajada con manga a la tapa del mezclador
+  {
+    const SC = cfg.visual_details.screw;
+    const d = plan.model.geometry_3d.mixer_drum_diameter;
+    const dl = Math.hypot(x, z) || 1;
+    const ux = -x / dl, uz = -z / dl;
+    const reach = dl - d * SC.inlet_offset_ratio;
+    const sr = cfg.parts.cement_screw.diameter.value / 2;
+    const ts = Math.max(8, Math.round(tier.segments / 2));
+    const pt = (t: number, back = 0): Vec => [x + ux * (reach * t - back), SC.outlet_y + (SC.inlet_y - SC.outlet_y) * t, z + uz * (reach * t - back)];
+    const p0 = pt(0, 0.35), p1 = pt(1, -0.3);
+    kit.tube('galv', p0, p1, sr, ts);
+    const flG = new CylinderGeometry(sr * 1.5, sr * 1.5, 0.03, ts);
+    const yaw = Math.atan2(-uz, ux), pitch = Math.atan2(SC.inlet_y - SC.outlet_y, reach);
+    const fl: Matrix4[] = [];
+    for (const t of [-0.35 / reach, 0.02, 0.5, 0.98, 1 + 0.3 / reach]) { const q = pt(t); fl.push(mat4(q[0], q[1], q[2], 0, yaw, Math.PI / 2 + pitch)); }
+    kit.inst(flG, 'galv', fl, { cast: false });
+    // válvula de cierre y boca de carga bajo el cono
+    kit.cyl('steel', r * 1.25, r * 1.25, 0.05, x, v.cone_tip_y - 0.03, z, 'y', 12);
+    kit.box('steel', r * 2.6, 0.07, r * 2.6, x, v.cone_tip_y - 0.09, z, 0.01);
+    kit.tube('galv', [x + r * 1.3, v.cone_tip_y - 0.09, z], [x + r * 1.3 + 0.28, v.cone_tip_y - 0.09, z], 0.012, 6);
+    kit.cyl('galv', r * 0.95, r * 0.95, Math.max(0.05, v.cone_tip_y - 0.12 - SC.outlet_y - sr * 0.6), x, (v.cone_tip_y - 0.12 + SC.outlet_y + sr * 0.6) / 2, z, 'y', 12);
+    // motorreductor en el extremo del lado del mezclador (después de la descarga)
+    const m0 = pt(1 + 0.3 / reach), m1 = pt(1 + 0.52 / reach), m2 = pt(1 + 0.92 / reach);
+    kit.tube('gearBlue', m0, m1, sr * 1.25, ts);
+    kit.tube('gearBlue', m1, m2, sr * 0.95, ts);
+    kit.tube('steel', m2, pt(1 + 0.98 / reach), sr * 1.02, ts);
+    // bajada a la tapa del mezclador: brida, manga flexible y brida sobre la tapa
+    const drop = pt(1), lidY = cfg.parts.mixer.drum_top_y.value + 0.04;
+    kit.cyl('galv', sr * 0.9, sr * 0.9, 0.12, drop[0], drop[1] - sr - 0.04, drop[2], 'y', ts);
+    kit.cyl('rubber', sr * 0.86, sr * 0.86, Math.max(0.05, drop[1] - sr - 0.1 - lidY - 0.06), drop[0], (drop[1] - sr - 0.1 + lidY + 0.06) / 2, drop[2], 'y', ts);
+    kit.cyl('galv', sr * 1.35, sr * 1.35, 0.03, drop[0], drop[1] - sr - 0.1, drop[2], 'y', ts, false, { cast: false });
+    kit.cyl('paint', sr * 1.35, sr * 1.35, 0.08, drop[0], lidY + 0.02, drop[2], 'y', ts);
+    // soporte a media luz: tensor a la pata del silo
+    const mid = pt(0.42);
+    kit.tube('galv', [mid[0], mid[1] + sr, mid[2]], [x, coneTop - 0.1, z], 0.012, 5, { cast: false });
+  }
   if (plan.bigBag) buildBigBag(kit, cfg, plan);
   return kit.build('silo');
 }
@@ -249,43 +277,89 @@ function buildBigBag(kit: Kit, cfg: FiboConfig, plan: Plan) {
 }
 
 export function buildKiosk(cfg: FiboConfig, sel: Selection, plan: Plan, lib: MaterialLib, tier: TierSettings): Group {
+  // Como en la foto principal: gabinete blanco sobre columna, con el panel del operador retirado dentro de una
+  // caja abierta al frente, visera rebatible sostenida por dos resortes a gas y cartel redondo de altura máxima.
   const kit = new Kit(lib, tier);
   const K = cfg.parts.kiosk;
   const VK = cfg.visual_details.kiosk;
   const ps = K.post_section.value;
-  const b = K.body;
   const sc = K.screen;
   const cy = K.screen_center_y.value;
-  // isla de hormigón
+  const W = K.hood.w * 0.95, H = 0.96, Dp = 0.5, th = 0.025;
+  const y0 = cy - H / 2 + 0.04, y1 = y0 + H;
+  const xf = Dp / 2, xb = -Dp / 2;
+  // isla de hormigón, placa base abulonada y columna
   kit.boxOn('concrete', K.footprint.x + 0.3, 0.15, K.footprint.z + 0.3, 0, 0, 0, 0.04);
-  kit.boxOn('steel', VK.base_size, 0.05, VK.base_size, 0, 0.15, 0, 0.01);
-  // poste hasta el techito
-  kit.box('kiosk', ps, K.hood.top_y - 0.15, ps, -b.d / 2 - ps / 2 + 0.02, 0.15 + (K.hood.top_y - 0.15) / 2, 0, 0.02);
-  // cuerpo (frente hacia +X, hacia el carril)
-  kit.box('kiosk', b.d, b.h, b.w, 0, cy, 0, 0.04);
-  kit.box('screenBezel', 0.012, sc.h + 0.05, sc.w + 0.05, b.d / 2 + 0.003, cy + 0.04, 0, 0.004);
-  kit.add(new PlaneGeometry(sc.w, sc.h), 'screen', mat4(b.d / 2 + 0.011, cy + 0.04, 0, 0, Math.PI / 2, 0), { cast: false });
-  // lector de tarjeta (siempre)
+  kit.boxOn('steel', VK.base_size, 0.016, VK.base_size, 0, 0.15, 0, 0);
+  const bolts: Matrix4[] = [];
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) bolts.push(mat4(sx * (VK.base_size / 2 - 0.05), 0.176, sz * (VK.base_size / 2 - 0.05)));
+  kit.inst(new CylinderGeometry(0.016, 0.016, 0.022, 6), 'galv', bolts, { cast: false });
+  kit.box('kioskWhite', ps * 1.3, y0 - 0.16, ps * 1.3, 0, (y0 + 0.16) / 2, 0, 0.015);
+  kit.box('kioskWhite', ps * 2.2, 0.03, ps * 2.2, 0, y0 - 0.015, 0, 0.008);
+  // caja: fondo, laterales, piso y techo
+  kit.box('kioskWhite', th, H, W, xb + th / 2, (y0 + y1) / 2, 0, 0.008);
+  for (const sz of [-1, 1]) kit.box('kioskWhite', Dp, H, th, 0, (y0 + y1) / 2, sz * (W / 2 - th / 2), 0.008);
+  kit.box('kioskWhite', Dp, th, W, 0, y0 + th / 2, 0, 0.008);
+  kit.box('kioskWhite', Dp, th, W, 0, y1 - th / 2, 0, 0.008);
+  // panel del operador, retirado e inclinado hacia el conductor
+  const px = xb + 0.2, tilt = 0.14;
+  kit.box('kiosk', 0.03, H - 0.1, W - 0.08, px, (y0 + y1) / 2, 0, 0.008, [0, 0, tilt]);
+  const onPanel = (dy: number, out: number): [number, number] => [px + 0.02 + out - dy * Math.sin(tilt), (y0 + y1) / 2 + dy * Math.cos(tilt)];
+  {
+    const [sx2, sy2] = onPanel(cy + 0.03 - (y0 + y1) / 2, 0);
+    kit.box('screenBezel', 0.014, sc.h + 0.05, sc.w + 0.05, sx2, sy2, -W * 0.14, 0.004, [0, 0, tilt]);
+    kit.add(new PlaneGeometry(sc.w, sc.h), 'screen', mat4(sx2 + 0.009, sy2, -W * 0.14, 0, Math.PI / 2, 0).multiply(mat4(0, 0, 0, -tilt, 0, 0)), { cast: false });
+  }
+  // lector de tarjeta (siempre), ranura de ticket, pulsadores y parada de emergencia (pulsadores: supuesto)
   const cr = VK.card_reader;
-  kit.box('screenBezel', cr.d, cr.h, cr.w, b.d / 2 + cr.d / 2, cy - b.h / 2 + cr.h / 2 + 0.03, b.w / 2 - cr.w / 2 - 0.04, 0.01);
+  {
+    const [bx2, by2] = onPanel(0.08, cr.d / 2);
+    kit.box('screenBezel', cr.d, cr.h, cr.w, bx2, by2, W * 0.24, 0.01, [0, 0, tilt]);
+    const [tx2, ty2] = onPanel(-0.12, 0.006);
+    kit.box('screenBezel', 0.012, 0.03, 0.16, tx2, ty2, W * 0.24, 0.003, [0, 0, tilt]);
+    const [ex, ey] = onPanel(-0.28, 0.02);
+    kit.cyl('capYellow', 0.045, 0.045, 0.03, ex, ey, W * 0.24, 'x', 12, false, { cast: false });
+    kit.cyl('vibRed', 0.03, 0.03, 0.035, ex + 0.03, ey, W * 0.24, 'x', 12, false, { cast: false });
+    const [gx, gy] = onPanel(-0.28, 0.012);
+    kit.cyl('hose', 0.022, 0.022, 0.02, gx, gy, W * 0.06, 'x', 10, false, { cast: false });
+  }
   if (sel.payment_rfid === true) {
     const rf = VK.rfid_reader;
-    kit.box('screenBezel', rf.d, rf.h, rf.w, b.d / 2 + rf.d / 2, cy - b.h / 2 + rf.h / 2 + 0.03, -b.w / 2 + rf.w / 2 + 0.04, 0.01);
-    kit.box('marking', 0.004, rf.h * 0.5, rf.w * 0.5, b.d / 2 + rf.d + 0.002, cy - b.h / 2 + rf.h / 2 + 0.03, -b.w / 2 + rf.w / 2 + 0.04);
+    const [bx2, by2] = onPanel(0.26, rf.d / 2);
+    kit.box('screenBezel', rf.d, rf.h, rf.w, bx2, by2, W * 0.24, 0.01, [0, 0, tilt]);
+    kit.box('marking', 0.004, rf.h * 0.5, rf.w * 0.5, bx2 + rf.d / 2 + 0.002, by2, W * 0.24, 0, [0, 0, tilt]);
   }
   if (sel.payment_pos_barcode === true) {
     const bc = VK.barcode_scanner;
-    kit.box('steel', bc.d, bc.h, bc.w, b.d / 2 + bc.d / 2, cy - b.h / 2 - bc.h / 2, 0, 0.012);
+    const [bx2, by2] = onPanel(-0.3, bc.d / 2);
+    kit.box('steel', bc.d, bc.h, bc.w, bx2, by2, -W * 0.14, 0.012, [0, 0, tilt]);
   }
-  // techito
-  kit.box('kiosk', K.hood.d, 0.07, K.hood.w, 0.08, K.hood.top_y - 0.035, 0, 0.025);
-  kit.box('steel', K.hood.d * 0.9, 0.012, K.hood.w * 0.9, 0.08, K.hood.top_y - 0.075, 0, 0.004);
+  // visera rebatible: bisagra en el canto superior del frente, levantada, con dos resortes a gas
+  {
+    const va = 0.3, vl = 0.62;
+    const hx = xf - 0.02, hy = y1 + 0.012;
+    kit.box('kioskWhite', vl, 0.022, W + 0.04, hx + (vl / 2) * Math.cos(va), hy + (vl / 2) * Math.sin(va), 0, 0.008, [0, 0, va]);
+    for (const sz of [-1, 1]) {
+      kit.box('kioskWhite', vl, 0.07, 0.02, hx + (vl / 2) * Math.cos(va), hy + (vl / 2) * Math.sin(va) - 0.035, sz * (W / 2 + 0.01), 0.004, [0, 0, va]);
+      kit.tube('galv', [xf - 0.12, y1 - 0.3, sz * (W / 2 - 0.045)], [hx + vl * 0.6 * Math.cos(va), hy + vl * 0.6 * Math.sin(va) - 0.03, sz * (W / 2 - 0.045)], 0.009, 6, { cast: false });
+    }
+    kit.cyl('steel', 0.012, 0.012, W, hx, hy, 0, 'z', 6, false, { cast: false });
+  }
+  // cartel redondo de altura máxima en el lateral que ve el conductor al llegar (la cifra es la de la foto oficial)
+  {
+    const side = -plan.vehicle.dir;
+    const g = new CircleGeometry(0.16, 24);
+    if (side < 0) g.rotateY(Math.PI);
+    kit.add(g, 'signRound', mat4(0.02, y1 - 0.24, side * (W / 2 + 0.004)), { cast: false });
+  }
   const g = kit.build('kiosk');
   g.position.set(plan.kiosk.x, 0, plan.kiosk.z);
   return g;
 }
 
 export function buildWater(cfg: FiboConfig, _sel: Selection, plan: Plan, lib: MaterialLib, tier: TierSettings): Group {
+  // Publicado por fibo: tanque de reciclado de 3 cámaras, filtros de lamelas y circuito cerrado. El resto
+  // (bomba sumergible, recorrido de la cañería, manguera de lavado, válvulas) es supuesto: ver NOTAS.md.
   const kit = new Kit(lib, tier);
   const T = cfg.parts.recycling_tank;
   const VT = cfg.visual_details.recycling_tank;
@@ -293,106 +367,188 @@ export function buildWater(cfg: FiboConfig, _sel: Selection, plan: Plan, lib: Ma
   const h = T.height.value;
   const w = VT.wall;
   const alongX = sizeX >= sizeZ;
-  // paredes
-  kit.boxOn('paint', sizeX, h, w, x, 0, z - sizeZ / 2 + w / 2, 0.02);
-  kit.boxOn('paint', sizeX, h, w, x, 0, z + sizeZ / 2 - w / 2, 0.02);
-  kit.boxOn('paint', w, h, sizeZ - w * 2, x - sizeX / 2 + w / 2, 0, z, 0.02);
-  kit.boxOn('paint', w, h, sizeZ - w * 2, x + sizeX / 2 - w / 2, 0, z, 0.02);
-  kit.boxOn('paint', sizeX, 0.06, sizeZ, x, 0, z);
-  // 3 cámaras con tabiques de rebalse (escotadura alternada arriba) y agua distinta por cámara:
-  // 1 recibe el lavado (turbia), 2 decanta, 3 la más limpia (de ahí bombea). Turbidez y rebalses: supuesto.
+  const span = alongX ? sizeX : sizeZ, width = alongX ? sizeZ : sizeX;
+  // Coordenadas locales del tanque: u a lo largo (crece hacia la planta), v a lo ancho.
+  const toPlant = (alongX ? x : z) < 0 ? 1 : -1;
+  const P = (u: number, y: number, vv: number): Vec => (alongX ? [x + toPlant * u, y, z + vv] : [x + vv, y, z + toPlant * u]);
+  const bx = (mat: Parameters<Kit['box']>[0], lu: number, hh: number, lv: number, u: number, y: number, vv: number, r = 0, opts?: { cast?: boolean }) => {
+    const p = P(u, y, vv);
+    kit.box(mat, alongX ? lu : lv, hh, alongX ? lv : lu, p[0], p[1], p[2], r, [0, 0, 0], opts);
+  };
+  const st = plan.stairs[0];
+  const e = st && st.zTop > 0 ? -1 : 1; // lado de la cañería: el extremo de la plataforma opuesto a la escalera
+  const ev = alongX ? e : -e; // ese mismo lado en la coordenada v del tanque
+  const hu = span / 2, hv = width / 2;
+  // patines, paredes con nervios, marco superior y cáncamos de izaje
+  for (const sv of [-1, 1]) bx('steel', span + 0.1, 0.05, 0.1, 0, 0.025, sv * (hv - 0.2), 0.008, { cast: false });
+  const y0 = 0.05;
+  bx('paint', span, h - y0, w, 0, (h + y0) / 2, -hv + w / 2, 0.012);
+  bx('paint', span, h - y0, w, 0, (h + y0) / 2, hv - w / 2, 0.012);
+  bx('paint', w, h - y0, width - w * 2, -hu + w / 2, (h + y0) / 2, 0, 0.012);
+  bx('paint', w, h - y0, width - w * 2, hu - w / 2, (h + y0) / 2, 0, 0.012);
+  bx('paint', span, 0.05, width, 0, y0 + 0.025, 0);
+  const ribs: Matrix4[] = [], ribsEnd: Matrix4[] = [];
+  const nRib = Math.max(3, Math.round(span / 0.6));
+  for (let i = 0; i <= nRib; i++) for (const sv of [-1, 1]) { const p = P(-hu + 0.04 + ((span - 0.08) * i) / nRib, (h + y0) / 2 - 0.03, sv * (hv + 0.02)); ribs.push(mat4(p[0], p[1], p[2])); }
+  for (const su of [-1, 1]) for (const vv of [-hv * 0.4, hv * 0.4]) { const p = P(su * (hu + 0.02), (h + y0) / 2 - 0.03, vv); ribsEnd.push(mat4(p[0], p[1], p[2])); }
+  kit.inst(kit.rboxGeom(alongX ? 0.05 : 0.04, h - y0 - 0.1, alongX ? 0.04 : 0.05, 0.008), 'paint', ribs, { cast: false });
+  kit.inst(kit.rboxGeom(alongX ? 0.04 : 0.05, h - y0 - 0.1, alongX ? 0.05 : 0.04, 0.008), 'paint', ribsEnd, { cast: false });
+  const lip = 0.09;
+  for (const sv of [-1, 1]) bx('paint', span + 0.06, 0.04, lip, 0, h + 0.005, sv * (hv - lip / 2 + 0.03), 0.01, { cast: false });
+  for (const su of [-1, 1]) bx('paint', lip, 0.04, width + 0.06, su * (hu - lip / 2 + 0.03), h + 0.005, 0, 0.01, { cast: false });
+  const eyes: Matrix4[] = [];
+  for (const su of [-1, 1]) for (const sv of [-1, 1]) { const p = P(su * (hu - 0.14), h + 0.085, sv * (hv - 0.02)); eyes.push(mat4(p[0], p[1], p[2], 0, alongX ? 0 : Math.PI / 2, 0)); }
+  kit.inst(new TorusGeometry(0.045, 0.014, 6, 12), 'steel', eyes, { cast: false });
+
+  // 3 cámaras con tabiques de rebalse (escotadura alternada) y agua cada vez más limpia: la 1 (junto a la
+  // planta) recibe el lavado, la 2 decanta con el paquete de lamelas, de la 3 se bombea.
   const ch = T.chambers.value;
-  const span = alongX ? sizeX : sizeZ;
-  const cross = (alongX ? sizeZ : sizeX) - w * 2;
-  const along = (t: number) => (alongX ? [x + t * span, z] : [x, z + t * span]) as [number, number];
+  const cross = width - w * 2;
   const notch = 0.35;
-  for (let i = 1; i < ch; i++) {
-    const t = i / ch - 0.5;
-    const [px, pz] = along(t);
-    const off = (i % 2 ? 1 : -1) * notch / 2; // la escotadura cambia de lado en cada tabique
-    const wh = h - VT.water_below_top - 0.04; // el tabique queda apenas bajo el nivel: rebalsa por la escotadura
-    if (alongX) {
-      kit.boxOn('paint', w * 0.8, h * 0.95, cross - notch, px, 0, pz + off, 0.01);
-      kit.boxOn('paint', w * 0.8, wh, notch, px, 0, pz - (cross - notch) / 2 * Math.sign(off) , 0.01);
-    } else {
-      kit.boxOn('paint', cross - notch, h * 0.95, w * 0.8, px + off, 0, pz, 0.01);
-      kit.boxOn('paint', notch, wh, w * 0.8, px - (cross - notch) / 2 * Math.sign(off), 0, pz, 0.01);
-    }
-  }
   const wl = h - VT.water_below_top;
+  const uOf = (k: number) => hu - (span * (k + 0.5)) / ch; // centro de la cámara k (0 = junto a la planta)
+  for (let i = 1; i < ch; i++) {
+    const u = hu - (span * i) / ch;
+    const off = (i % 2 ? 1 : -1) * notch / 2;
+    bx('paint', w * 0.8, h * 0.95 - y0, cross - notch, u, (h * 0.95 + y0) / 2, off, 0.01);
+    bx('paint', w * 0.8, wl - 0.04 - y0, notch, u, (wl - 0.04 + y0) / 2, -Math.sign(off) * (cross - notch) / 2, 0.01);
+  }
   const keys = ['waterDirty', 'waterMid', 'water'] as const;
-  // la cámara 1 es la más cercana a la planta (la planta está en x = 0)
-  const nearFirst = (alongX ? x : z) < 0 ? 1 : -1;
-  for (let i = 0; i < ch; i++) {
-    const t = -0.5 + (i + 0.5) / ch;
-    const k = nearFirst > 0 ? ch - 1 - i : i; // índice de cámara según la cercanía a la planta
-    const [px, pz] = along(t);
-    const cw = span / ch - w;
-    kit.box(keys[Math.min(k, 2)], alongX ? cw : cross, 0.01, alongX ? cross : cw, px, wl - k * 0.015, pz, 0, [0, 0, 0], { cast: false });
+  for (let k = 0; k < ch; k++) bx(keys[Math.min(k, 2)], span / ch - w, 0.01, cross, uOf(k), wl - k * 0.015, 0, 0, { cast: false });
+  if (ch >= 3) {
+    // paquete de lamelas inclinadas (publicado: "filters / lamellas") asomando en la cámara 2
+    const lam: Matrix4[] = [];
+    const cw = span / ch - w - 0.2;
+    for (let i = 0; i < 9; i++) { const p = P(uOf(1) - cw / 2 + (cw * (i + 0.5)) / 9, wl - 0.12, 0); lam.push(mat4(p[0], p[1], p[2], alongX ? 0 : toPlant * 0.6, 0, alongX ? toPlant * -0.6 : 0)); }
+    kit.inst(new BoxGeometry(alongX ? 0.006 : cross - 0.16, 0.36, alongX ? cross - 0.16 : 0.006), 'galv', lam, { cast: false });
   }
-  // lodo decantado visible en el fondo de la cámara 1 (sin agua no se vería)
-  // conexión con la planta: desagüe del lavado → cámara 1; bomba sumergible en la cámara 3 → cañería al mezclador
+
+  // Bomba sumergible en la cámara 3: cuerpo, asa y cadena de izaje; impulsión por el borde del tanque con
+  // soportes, válvula mariposa y bridas; puente de cañería sobre el pasillo y bajada a la tapa del mezclador
+  const pr = 0.032; // cañería DN50 (supuesto)
+  const pipe = (pts: Vec[], mat: Parameters<Kit['box']>[0] = 'galv', r = pr) => {
+    for (let i = 0; i < pts.length - 1; i++) kit.tube(mat, pts[i], pts[i + 1], r, 8);
+    // codos: esfera aproximada con un cilindro corto en cada quiebre
+    for (let i = 1; i < pts.length - 1; i++) kit.cyl(mat, r * 1.25, r * 1.25, r * 2.6, pts[i][0], pts[i][1], pts[i][2], 'y', 8, false, { cast: false });
+  };
+  const flange = (p: Vec, axis: 'x' | 'y' | 'z') => kit.cyl('galv', pr * 1.9, pr * 1.9, 0.024, p[0], p[1], p[2], axis, 10, false, { cast: false });
+  const uAxis: 'x' | 'z' = alongX ? 'x' : 'z';
   {
-    const c1 = along(nearFirst > 0 ? 0.5 - 0.5 / ch : -0.5 + 0.5 / ch);
-    const c3 = along(nearFirst > 0 ? -0.5 + 0.5 / ch : 0.5 - 0.5 / ch);
-    const toPlant = -Math.sign(alongX ? x : z) || 1;
-    const edge = plan.plantHalfWidth - 0.05;
-    const mixY = cfg.parts.mixer.drum_top_y.value;
-    const supY = cfg.visual_details.mixer.drum_support_y;
-    const zr = alongX ? z + cross / 2 - 0.15 : c3[1];
-    const xr = alongX ? c3[0] : x + cross / 2 - 0.15;
-    // bomba sumergible (cuerpo + manija) y cañería de retorno, con soportes
-    kit.cyl('steel', 0.12, 0.12, 0.42, xr, wl - 0.25, zr, 'y', 12);
-    kit.tube('galv', [xr, wl - 0.04, zr], [xr, h + 0.35, zr], 0.03, 8);
-    const plantX = alongX ? -toPlant * edge * -1 : 0;
-    const route: [number, number, number][] = alongX
-      ? [[xr, h + 0.35, zr], [toPlant > 0 ? -edge : edge, h + 0.35, zr], [toPlant > 0 ? -edge : edge, mixY + 0.25, zr], [toPlant > 0 ? -edge * 0.3 : edge * 0.3, mixY + 0.25, zr * 0.2]]
-      : [[xr, h + 0.35, zr], [xr, h + 0.35, toPlant > 0 ? -edge : edge], [xr * 0.3, mixY + 0.25, toPlant > 0 ? -edge : edge]];
-    void plantX;
-    for (let i = 0; i < route.length - 1; i++) kit.tube('galv', route[i], route[i + 1], 0.03, 8);
-    for (let i = 1; i < route.length - 1; i++) kit.cyl('galv', 0.045, 0.045, 0.08, route[i][0], route[i][1], route[i][2], 'y', 8);
-    // soporte de la cañería a mitad de camino
-    const mid: [number, number, number] = [(route[0][0] + route[1][0]) / 2, h + 0.35, (route[0][2] + route[1][2]) / 2];
-    kit.bar('galv', [mid[0], 0, mid[2]], [mid[0], mid[1] - 0.03, mid[2]], 0.05);
-    kit.boxOn('steel', 0.18, 0.02, 0.18, mid[0], 0, mid[2], 0);
-    // desagüe del lavado del mezclador a la cámara 1 (si no está la canaleta telescópica)
-    if (!plan.tank.chute) {
-      const zd = alongX ? z - cross / 2 + 0.2 : c1[1];
-      const xd = alongX ? c1[0] : x - cross / 2 + 0.2;
-      const pipe: [number, number, number][] = alongX
-        ? [[toPlant > 0 ? -0.35 : 0.35, supY - 0.35, zd * 0.15], [toPlant > 0 ? -edge : edge, supY - 0.35, zd], [xd, h + 0.25, zd], [xd, wl + 0.05, zd]]
-        : [[0, supY - 0.35, toPlant > 0 ? -0.35 : 0.35], [xd, supY - 0.35, toPlant > 0 ? -edge : edge], [xd, h + 0.25, zd], [xd, wl + 0.05, zd]];
-      for (let i = 0; i < pipe.length - 1; i++) kit.tube('steel', pipe[i], pipe[i + 1], 0.06, 10);
-    }
+    const u3 = uOf(ch - 1), vp = ev * (hv - 0.3);
+    const pump = P(u3, wl - 0.2, vp);
+    kit.cyl('steel', 0.11, 0.12, 0.4, pump[0], pump[1], pump[2], 'y', 12);
+    kit.cyl('gearBlue', 0.1, 0.1, 0.1, pump[0], wl + 0.03, pump[2], 'y', 12);
+    kit.add(new TorusGeometry(0.05, 0.01, 5, 10, Math.PI), 'steel', mat4(pump[0], wl + 0.08, pump[2], 0, alongX ? 0 : Math.PI / 2, 0), { cast: false });
+    const hook = P(u3, h + 0.06, ev * (hv - 0.04));
+    kit.tube('steel', [pump[0], wl + 0.13, pump[2]], hook, 0.006, 4, { cast: false });
+    const yr = h + 0.2; // sobre el marco del tanque
+    const vr = ev * (hv - 0.045);
+    const r1 = P(u3 + 0.14, wl - 0.05, vp), r2 = P(u3 + 0.14, yr, vp), r3 = P(u3 + 0.14, yr, vr), r4 = P(hu - 0.1, yr, vr);
+    const sv = plan.service;
+    const yb = sv.deckY + cfg.visual_details.mixer.railing_height + 0.2; // por encima de la baranda
+    const zEnd = e * (plan.mixerSection.l / 2 - 0.035);
+    const rD = plan.model.geometry_3d.mixer_drum_diameter / 2;
+    const r5 = P(hu - 0.1, yb, vr);
+    const b1: Vec = [sv.xOut + 0.035, yb, zEnd], b2: Vec = [-rD * 0.62, yb, zEnd], b3: Vec = [-rD * 0.62, yb, e * rD * 0.5];
+    const lid = cfg.parts.mixer.drum_top_y.value;
+    const b4: Vec = [b3[0], lid + 0.07, b3[2]];
+    pipe([r1, r2, r3, r4, r5, b1, b2, b3, b4]);
+    kit.cyl('paint', pr * 2.2, pr * 2.2, 0.06, b4[0], lid + 0.04, b4[2], 'y', 10);
+    flange([b4[0], lid + 0.09, b4[2]], 'y');
+    // bridas, válvula mariposa con palanca y soportes sobre el marco
+    const pv = P(hu - 0.55, yr, vr);
+    flange(P(u3 + 0.5, yr, vr), uAxis);
+    flange(P(hu - 0.42, yr, vr), uAxis);
+    flange(P(hu - 0.68, yr, vr), uAxis);
+    kit.cyl('gearBlue', pr * 1.7, pr * 1.7, 0.1, pv[0], pv[1], pv[2], uAxis, 10);
+    kit.tube('steel', [pv[0], pv[1], pv[2]], [pv[0], pv[1] + 0.14, pv[2]], 0.01, 5, { cast: false });
+    kit.box('vibRed', alongX ? 0.2 : 0.03, 0.02, alongX ? 0.03 : 0.2, pv[0], pv[1] + 0.15, pv[2], 0.004, [0, 0, 0], { cast: false });
+    const sup: [Vec, Vec][] = [];
+    const nSup = Math.max(2, Math.round((hu - 0.1 - u3) / 0.9));
+    for (let i = 0; i <= nSup; i++) { const u = u3 + 0.3 + ((hu - 0.35 - u3 - 0.3) * i) / nSup; sup.push([P(u, h + 0.02, vr), P(u, yr - pr, vr)]); }
+    kit.bars('galv', sup, 0.03, false, { cast: false });
+    // columna del puente en la esquina del tanque y ménsula en el poste de la plataforma
+    const col = P(hu + 0.06, 0, vr);
+    kit.bar('galv', col, [col[0], yb - 0.06, col[2]], 0.06);
+    kit.boxOn('steel', 0.18, 0.014, 0.18, col[0], 0, col[2], 0, { cast: false });
+    kit.bar('galv', [col[0], yb - 0.06, col[2]], [r5[0], yb - 0.06, r5[2]], 0.04, { cast: false });
+    kit.bar('paint', [b1[0], sv.deckY + cfg.visual_details.mixer.railing_height, zEnd], [b1[0], yb - pr, zEnd], 0.035, { cast: false });
+    kit.bar('paint', [b2[0], sv.deckY + cfg.visual_details.mixer.railing_height, zEnd], [b2[0], yb - pr, zEnd], 0.035, { cast: false });
+    // cable de la bomba: sube con la impulsión, sigue por el borde y baja al arrancador en la cabecera del tanque
+    const c0 = P(u3 + 0.05, wl + 0.08, vp), c1 = P(u3 + 0.05, h + 0.09, vr - ev * 0.05), c2 = P(hu - 0.02, h + 0.09, vr - ev * 0.05), c3 = P(hu + 0.035, h + 0.09, vr - ev * 0.05), c4 = P(hu + 0.035, 0.95, vr - ev * 0.2);
+    pipe([[pump[0], wl + 0.08, pump[2]], c0, c1, c2, c3, c4], 'rubber', 0.011);
+    const sb = P(hu + 0.08, 0.8, vr - ev * 0.2);
+    kit.box('kioskWhite', alongX ? 0.12 : 0.3, 0.38, alongX ? 0.3 : 0.12, sb[0], sb[1], sb[2], 0.012);
+    const kn = P(hu + 0.145, 0.86, vr - ev * 0.2);
+    kit.box('capYellow', 0.05, 0.05, 0.05, kn[0], kn[1], kn[2], 0.008, [0, 0, 0], { cast: false });
+    kit.cyl('vibRed', 0.016, 0.016, 0.03, kn[0] + (alongX ? toPlant * 0.03 : 0), kn[1], kn[2] + (alongX ? 0 : toPlant * 0.03), uAxis, 8, false, { cast: false });
   }
-  // borde superior (marco, deja ver el agua y las 3 cámaras)
-  const lip = 0.08;
-  kit.box('steel', sizeX + 0.04, 0.04, lip, x, h + 0.02, z - sizeZ / 2 + lip / 2 - 0.02, 0.01, [0, 0, 0], { cast: false });
-  kit.box('steel', sizeX + 0.04, 0.04, lip, x, h + 0.02, z + sizeZ / 2 - lip / 2 + 0.02, 0.01, [0, 0, 0], { cast: false });
-  kit.box('steel', lip, 0.04, sizeZ, x - sizeX / 2 + lip / 2 - 0.02, h + 0.02, z, 0.01, [0, 0, 0], { cast: false });
-  kit.box('steel', lip, 0.04, sizeZ, x + sizeX / 2 - lip / 2 + 0.02, h + 0.02, z, 0.01, [0, 0, 0], { cast: false });
+  // Manguera de lavado (verde, como en la foto de Videbaek): del desagüe del mezclador baja por la columna, cruza
+  // el pasillo por el piso bajo un pasacables y sube a la cámara 1. No va con la canaleta telescópica.
+  if (!plan.tank.chute) {
+    const rD = plan.model.geometry_3d.mixer_drum_diameter / 2;
+    const bot = cfg.parts.mixer.drum_top_y.value - cfg.parts.mixer.drum_height.value;
+    const lx = plan.mixerSection.w / 2 - 0.06, zc = -e * (plan.mixerSection.l / 2 - 0.2);
+    const end = P(hu, 0, -ev * (hv - 0.3));
+    const hose: Vec[] = [[-rD * 0.7, bot - 0.05, zc * 0.4], [-lx - 0.1, bot - 0.2, zc], [-lx - 0.1, 0.05, zc], [end[0] + toPlant * 0.12 * (alongX ? 1 : 0), 0.05, end[2] + (alongX ? 0 : toPlant * 0.12)], [end[0] + (alongX ? toPlant * 0.12 : 0), h + 0.12, end[2] + (alongX ? 0 : toPlant * 0.12)]];
+    const into = P(hu - 0.2, wl + 0.1, -ev * (hv - 0.3));
+    hose.push([into[0], h + 0.12, into[2]], into);
+    pipe(hose, 'hose', 0.038);
+    kit.cyl('galv', 0.05, 0.05, 0.08, hose[0][0], hose[0][1], hose[0][2], 'y', 8);
+    const a = hose[2], b = hose[3];
+    kit.box('capYellow', Math.abs(b[0] - a[0]) * 0.55 + 0.05, 0.07, Math.abs(b[2] - a[2]) * 0.55 + 0.3, (a[0] + b[0]) / 2, 0.035, (a[2] + b[2]) / 2, 0.02, [0, 0, 0], { cast: false });
+  }
+  // válvula de purga de lodos al pie de la cámara 1 (lado opuesto a la cañería)
+  {
+    const p = P(uOf(0), 0.2, -ev * (hv + 0.09));
+    kit.cyl('galv', 0.035, 0.035, 0.18, p[0], p[1], p[2], alongX ? 'z' : 'x', 8);
+    const q = P(uOf(0), 0.2, -ev * (hv + 0.2));
+    kit.cyl('steel', 0.05, 0.05, 0.07, q[0], q[1], q[2], alongX ? 'z' : 'x', 8);
+    kit.box('vibRed', alongX ? 0.16 : 0.025, 0.02, alongX ? 0.025 : 0.16, q[0], q[1] + 0.07, q[2], 0.004, [0, 0, 0], { cast: false });
+  }
   // canaleta telescópica: desde la planta hasta el tanque
   if (plan.tank.chute) {
-    const fromX = -plan.plantHalfWidth + 0.1, toX = x + sizeX / 2 - 0.3;
-    const y0 = 1.15, y1 = h + 0.1;
-    const len = Math.hypot(fromX - toX, y0 - y1);
-    const ang = Math.atan2(y0 - y1, fromX - toX);
-    const cx = (fromX + toX) / 2, cyy = (y0 + y1) / 2;
-    kit.box('galv', len, 0.03, VT.chute_width, cx, cyy, z, 0.01, [0, 0, ang]);
-    for (const s of [-1, 1]) kit.box('galv', len, 0.16, 0.02, cx, cyy + 0.07, z + s * VT.chute_width / 2, 0.005, [0, 0, ang]);
-    kit.bar('galv', [cx, 0, z + VT.chute_width / 2 + 0.05], [cx, cyy - 0.05, z + VT.chute_width / 2 + 0.05], 0.06);
+    const fromX = plan.service.xOut - 0.1 + 0.6, toX = x + sizeX / 2 - 0.3;
+    const cy0 = 0.95, cy1 = h + 0.1;
+    const len = Math.hypot(fromX - toX, cy0 - cy1);
+    const ang = Math.atan2(cy0 - cy1, fromX - toX);
+    const cx = (fromX + toX) / 2, cyy = (cy0 + cy1) / 2;
+    const zc = z - ev * 0.2;
+    kit.boxM('galv', len, 0.03, VT.chute_width, cx, cyy, zc, [0, 0, ang]);
+    for (const s of [-1, 1]) kit.boxM('galv', len, 0.16, 0.02, cx, cyy + 0.07, zc + s * VT.chute_width / 2, [0, 0, ang]);
+    kit.bar('galv', [cx, 0, zc + VT.chute_width / 2 + 0.05], [cx, cyy - 0.05, zc + VT.chute_width / 2 + 0.05], 0.06);
   }
   // Accesorios en las posiciones del plan (sin choques, ver plan.ts)
-  for (const w of plan.waterParts) {
-    if (w.name === 'pump') {
-      kit.boxOn('gearBlue', w.w, w.h, w.d, w.x, 0, w.z, 0.03);
-      kit.tube('galv', [w.x, w.h, w.z], [w.x, h + 0.1, z - sizeZ / 2 + 0.1], 0.03, 8);
-    } else if (w.name === 'ph') {
-      kit.boxOn('kiosk', w.w, w.h, w.d, w.x, 0, w.z, 0.04);
-      kit.box('screenBezel', 0.25, 0.2, 0.01, w.x, w.h * 0.7, w.z - w.d / 2 - 0.005);
+  for (const wp of plan.waterParts) {
+    if (wp.name === 'pump') {
+      // bomba centrífuga de agua reciclada: base, voluta, motor azul, aspiración al tanque e impulsión con brida
+      kit.boxOn('steel', wp.w, 0.05, wp.d, wp.x, 0, wp.z, 0.01);
+      kit.cyl('steel', wp.h * 0.42, wp.h * 0.42, 0.14, wp.x - wp.w * 0.28, 0.05 + wp.h * 0.45, wp.z, 'x', 14);
+      kit.cyl('gearBlue', wp.h * 0.3, wp.h * 0.3, wp.w * 0.5, wp.x + wp.w * 0.1, 0.05 + wp.h * 0.45, wp.z, 'x', 14);
+      kit.cyl('steel', wp.h * 0.32, wp.h * 0.32, 0.05, wp.x + wp.w * 0.37, 0.05 + wp.h * 0.45, wp.z, 'x', 14);
+      kit.box('steel', 0.1, 0.07, 0.1, wp.x + wp.w * 0.1, 0.05 + wp.h * 0.78, wp.z, 0.01);
+      const zw = z - sizeZ / 2;
+      pipe([[wp.x - wp.w * 0.28, 0.05 + wp.h * 0.45, wp.z], [wp.x - wp.w * 0.28, 0.05 + wp.h * 0.45, zw - 0.25], [wp.x - wp.w * 0.28, 0.35, zw - 0.25], [wp.x - wp.w * 0.28, 0.35, zw + 0.02]]);
+      flange([wp.x - wp.w * 0.28, 0.35, zw - 0.02], 'z');
+      kit.tube('galv', [wp.x - wp.w * 0.28, 0.05 + wp.h * 0.85, wp.z], [wp.x - wp.w * 0.28, 0.05 + wp.h * 1.3, wp.z], pr, 8);
+      flange([wp.x - wp.w * 0.28, 0.05 + wp.h * 1.3, wp.z], 'y');
+    } else if (wp.name === 'ph') {
+      // neutralizador de pH: gabinete con visor y bidón dosificador
+      kit.boxOn('kioskWhite', wp.w, wp.h, wp.d * 0.55, wp.x, 0, wp.z - wp.d * 0.2, 0.03);
+      kit.box('screenBezel', 0.22, 0.16, 0.01, wp.x, wp.h * 0.75, wp.z - wp.d * 0.2 - wp.d * 0.275 - 0.005);
+      kit.box('steel', 0.03, 0.14, 0.02, wp.x + wp.w * 0.36, wp.h * 0.5, wp.z - wp.d * 0.2 - wp.d * 0.275 - 0.01, 0.004);
+      kit.cyl('ibc', 0.14, 0.14, 0.45, wp.x, 0.225, wp.z + wp.d * 0.28, 'y', 12);
+      kit.cyl('vibRed', 0.04, 0.04, 0.03, wp.x, 0.465, wp.z + wp.d * 0.28, 'y', 8, false, { cast: false });
+      pipe([[wp.x, 0.4, wp.z + wp.d * 0.28], [wp.x, 0.4, z - sizeZ / 2 - 0.1], [wp.x, h + 0.1, z - sizeZ / 2 - 0.1], [wp.x, h + 0.1, z - sizeZ / 2 + 0.15]], 'hose', 0.012);
     } else {
-      kit.boxOn('paint', w.w, w.h, w.d, w.x, 0, w.z, 0.05);
-      kit.box('steel', w.w + 0.04, 0.04, w.d + 0.04, w.x, w.h + 0.02, w.z, 0.01);
+      // tanque de reserva: cuerpo con nervios, tapa y caño de interconexión
+      kit.boxOn('paint', wp.w, wp.h, wp.d, wp.x, 0, wp.z, 0.05);
+      kit.box('paint', wp.w + 0.05, 0.04, wp.d + 0.05, wp.x, wp.h + 0.01, wp.z, 0.012);
+      const rb: Matrix4[] = [];
+      for (let i = 0; i < 3; i++) for (const sz of [-1, 1]) rb.push(mat4(wp.x - wp.w / 2 + (wp.w * (i + 0.5)) / 3, wp.h / 2, wp.z + sz * (wp.d / 2 + 0.018)));
+      kit.inst(kit.rboxGeom(0.05, wp.h - 0.16, 0.036, 0.008), 'paint', rb, { cast: false });
+      kit.cyl('steel', 0.2, 0.2, 0.04, wp.x, wp.h + 0.05, wp.z, 'y', 14);
+      kit.tube('galv', [wp.x + wp.w / 2 - 0.02, 0.3, wp.z], [x - sizeX / 2 + 0.02, 0.3, wp.z], pr, 8);
     }
   }
   return kit.build('water');

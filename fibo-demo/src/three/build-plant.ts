@@ -120,10 +120,16 @@ function mixer(c: Ctx, W: number, Lz: number) {
   const fins: Matrix4[] = [];
   for (let i = 0; i < 5; i++) fins.push(mat4(dx, gearTop + 0.08 + i * ((mTop - gearTop - 0.24) / 4), 0));
   kit.inst(new CylinderGeometry(mr * 1.08, mr * 1.08, 0.012, Math.max(10, Math.round(segs / 2))), 'steel', fins, { cast: false });
-  kit.box('steel', 0.12, 0.12, 0.09, dx, (mTop + gearTop) / 2, mr + 0.04, 0.012);
+  kit.box('steel', 0.12, 0.12, 0.09, dx, (mTop + gearTop) / 2, -(mr + 0.04), 0.012);
+  // acometida eléctrica en caño: sube por la columna +X/−Z, sigue la viga y la virola hasta la caja de bornes
+  {
+    const zs = -Math.sqrt(Math.max(0.01, r * r - dx * dx)) - 0.03;
+    const pts: Vec[] = [[lx - 0.08, under - 0.06, -lz - 0.05], [lx - 0.08, ringTop + 0.03, -lz - 0.05], [dx, ringTop + 0.03, -lz - 0.05], [dx, ringTop + 0.03, zs], [dx, top + 0.1, zs], [dx, top + 0.1, -(mr + 0.04)], [dx, (mTop + gearTop) / 2 - 0.06, -(mr + 0.04)]];
+    for (let i = 0; i < pts.length - 1; i++) kit.tube('galv', pts[i], pts[i + 1], 0.014, 6, { cast: false });
+  }
   // tapa de inspección con bisagras, manija e interruptor de seguridad, del lado de la plataforma
   {
-    const ha = Math.PI + 0.85, hr = r * 0.6;
+    const ha = Math.PI + (plan.stairs[0].zTop > 0 ? -0.85 : 0.85), hr = r * 0.6;
     const hx = Math.cos(ha) * hr, hz = Math.sin(ha) * hr;
     kit.box('paint', 0.56, 0.05, 0.44, hx, top + 0.075, hz, 0.02, [0, -ha, 0]);
     kit.box('paint', 0.6, 0.02, 0.48, hx, top + 0.045, hz, 0.008, [0, -ha, 0], { cast: false });
@@ -236,7 +242,13 @@ function mixer(c: Ctx, W: number, Lz: number) {
   const SE = cfg.parts.small_equipment;
   if (c.sel.dust_filter === true) {
     const fz = d * 0.24, fx = d * 0.2;
-    kit.cyl('galv', SE.dust_filter.diameter / 2, SE.dust_filter.diameter / 2, SE.dust_filter.h, fx, top + 0.06 + SE.dust_filter.h / 2, fz, 'y', segs);
+    {
+      // UV en metros ×3: la flor del galvanizado no se estira sobre el cuerpo del filtro
+      const fg = new CylinderGeometry(SE.dust_filter.diameter / 2, SE.dust_filter.diameter / 2, SE.dust_filter.h, segs);
+      const fuv = fg.attributes.uv;
+      for (let i = 0; i < fuv.count; i++) fuv.setXY(i, fuv.getX(i) * SE.dust_filter.diameter * 9.4, fuv.getY(i) * SE.dust_filter.h * 3);
+      kit.add(fg, 'galv', mat4(fx, top + 0.06 + SE.dust_filter.h / 2, fz));
+    }
     kit.cyl('galv', SE.dust_filter.diameter / 2 + 0.03, SE.dust_filter.diameter / 2 + 0.03, 0.06, fx, top + 0.09 + SE.dust_filter.h, fz, 'y', segs);
   }
   if (c.sel.fibre_dispenser === true) {
@@ -263,20 +275,29 @@ function hopperUnit(c: Ctx, zc: number, unitLen: number, frameW: number, hopperI
   const lz = unitLen + over * 2;
   const r = VH.corner_radius;
   const cover = String(sel.hopper_cover);
+  const grid: Matrix4[] = [];
   for (let i = 0; i < perUnit; i++) {
     const hx = -frameW / 2 + wx * (i + 0.5);
     kit.add(hopperGeometry(wx, lz, rimTop, straight, HU.outlet_y.value, VH.outlet_size, VH.outlet_size), 'paint', mat4(hx, 0, zc));
     // contenido
     if (cover === 'none') {
-      const heap = heapGeometry(wx - 0.12, lz - 0.12, 0.36, Math.max(6, Math.round(kit.segs / 3)));
+      const heap = heapGeometry(wx - 0.12, lz - 0.12, 0.22, Math.max(6, Math.round(kit.segs / 3)));
       kit.add(heap, hopperIndex.n % 2 === 0 ? 'sand' : 'gravel', mat4(hx, rimTop - VH.fill_below_rim, zc), { cast: false });
+      // rejilla de protección sobre la boca (barras transversales + 2 largueros)
+      const nb = Math.max(4, Math.round(lz / 0.3));
+      for (let b = 1; b < nb; b++) grid.push(mat4(hx, rimTop - 0.05, zc - lz / 2 + (lz * b) / nb));
+      for (const gx of [-wx / 6, wx / 6]) kit.box('steel', 0.014, 0.04, lz - 0.08, hx + gx, rimTop - 0.075, zc, 0, [0, 0, 0], { cast: false });
     }
     // vibrador en la pared exterior recta
     const k = hopperIndex.n;
     if (k < Number(sel.vibrators)) {
       const v = cfg.parts.small_equipment.vibrator;
       const sx = i === 0 ? -1 : 1;
-      kit.box('vibRed', v.d, v.h, v.w, hx + sx * (wx / 2 + v.d / 2), yb + v.h / 2 + 0.08, zc - lz / 4, 0.03);
+      // vibrador: cuerpo rojo con tapas de las masas excéntricas y placa de fijación
+      const vx = hx + sx * (wx / 2 + v.d / 2), vy = yb + v.h / 2 + 0.08, vz = zc - lz / 4;
+      kit.cyl('vibRed', v.h * 0.46, v.h * 0.46, v.w * 0.62, vx, vy, vz, 'z', 12);
+      for (const se of [-1, 1]) kit.cyl('steel', v.h * 0.5, v.h * 0.5, v.w * 0.19, vx, vy, vz + se * v.w * 0.405, 'z', 12);
+      kit.box('steel', 0.02, v.h * 1.2, v.w * 0.7, hx + sx * (wx / 2 + 0.012), vy, vz, 0.004, [0, 0, 0], { cast: false });
     }
     if (k < Number(sel.bulk_bag_splitters)) {
       // cuchilla rompe-bolsas: perfil en A a lo largo de Z sobre la tolva
@@ -294,6 +315,7 @@ function hopperUnit(c: Ctx, zc: number, unitLen: number, frameW: number, hopperI
     }
     hopperIndex.n++;
   }
+  kit.inst(new BoxGeometry(wx - 0.1, 0.03, 0.014), 'steel', grid, { cast: false });
   // borde superior (labio) alrededor de la unidad
   const lip = VH.rim_lip;
   kit.box('paint', frameW + lip, lip, lip, 0, rimTop - lip / 2, zc - lz / 2, lip * 0.3);
@@ -369,12 +391,32 @@ async function buildFFS(c: Ctx) {
   const eh = cfg.parts.end_module.height.value;
   const ez = g.end_module_z_center;
   kit.boxOn('paint', em.x, eh, em.z, 0, 0, ez, 0.05);
-  kit.boxOn('steel', em.x + 0.04, 0.06, em.z + 0.04, 0, eh, ez, 0.02);
+  kit.boxM('chequer', em.x + 0.04, 0.04, em.z + 0.04, 0, eh + 0.02, ez);
   for (const sx of [-0.25, 0.25]) kit.box('steel', 0.01, eh * 0.75, 0.02, sx * em.x, eh * 0.48, ez + em.z / 2 + 0.006);
   kit.box('steel', em.x * 0.9, 0.3, 0.02, 0, eh * 0.18, ez + em.z / 2 + 0.006, 0.005);
-  // caja eléctrica en el extremo −Z
+  // Tablero eléctrico en el extremo −Z: gabinete claro con puerta, manija y seccionador, sobre ménsulas; bandeja
+  // portacables galvanizada por el lado +X hasta la sección del mezclador
   const eb = cfg.parts.electrical_box;
-  kit.box('kiosk', eb.size.w, eb.size.h, eb.size.d, fw / 2 - eb.size.w / 2 - 0.05, eb.bottom_y.value + eb.size.h / 2, g.plant_z_min - eb.size.d / 2 - 0.02, 0.02);
+  const ex = fw / 2 - eb.size.w / 2 - 0.05, ey = eb.bottom_y.value + eb.size.h / 2, ez2 = g.plant_z_min - eb.size.d / 2 - 0.04;
+  kit.box('kioskWhite', eb.size.w, eb.size.h, eb.size.d, ex, ey, ez2, 0.015);
+  kit.box('kioskWhite', eb.size.w - 0.04, eb.size.h - 0.04, 0.012, ex, ey, ez2 - eb.size.d / 2 - 0.004, 0.008, [0, 0, 0], { cast: false });
+  kit.box('steel', 0.02, 0.09, 0.02, ex - eb.size.w / 2 + 0.05, ey, ez2 - eb.size.d / 2 - 0.02, 0.004, [0, 0, 0], { cast: false });
+  kit.box('capYellow', 0.07, 0.07, 0.012, ex + 0.07, ey + 0.1, ez2 - eb.size.d / 2 - 0.014, 0.006, [0, 0, 0], { cast: false });
+  kit.cyl('vibRed', 0.022, 0.022, 0.03, ex + 0.07, ey + 0.1, ez2 - eb.size.d / 2 - 0.03, 'z', 10, false, { cast: false });
+  for (const sy of [-1, 1]) kit.box('steel', eb.size.w * 0.8, 0.03, 0.04, ex, ey + sy * (eb.size.h / 2 - 0.06), ez2 + eb.size.d / 2 + 0.02, 0, [0, 0, 0], { cast: false });
+  const trayX = fw / 2 + 0.07, trayY = under - 0.09;
+  const tz0 = g.plant_z_min - 0.04, tz1 = -g.mixer_section_length / 2 + 0.04;
+  kit.tube('rubber', [ex, eb.bottom_y.value, ez2], [ex, trayY + 0.03, ez2], 0.016, 6, { cast: false });
+  kit.tube('rubber', [ex, trayY + 0.03, ez2], [trayX, trayY + 0.03, tz0 + 0.05], 0.016, 6, { cast: false });
+  if (tz1 - tz0 > 0.3) {
+    const tl = tz1 - tz0, tm = (tz0 + tz1) / 2;
+    kit.boxM('galv', 0.12, 0.012, tl, trayX, trayY, tm, [0, 0, 0], { cast: false });
+    for (const sx of [-1, 1]) kit.boxM('galv', 0.01, 0.05, tl, trayX + sx * 0.06, trayY + 0.02, tm, [0, 0, 0], { cast: false });
+    for (const dx of [-0.03, 0, 0.03]) kit.tube('rubber', [trayX + dx, trayY + 0.022, tz0 + 0.05], [trayX + dx, trayY + 0.022, tz1], 0.011, 5, { cast: false });
+    const brk: Matrix4[] = [];
+    for (let i = 0; i <= Math.round(tl / 1.1); i++) brk.push(mat4(trayX - 0.03, trayY - 0.02, tz0 + 0.1 + ((tl - 0.2) * i) / Math.max(1, Math.round(tl / 1.1))));
+    kit.inst(new BoxGeometry(0.14, 0.03, 0.03), 'galv', brk, { cast: false });
+  }
 }
 
 async function buildFP(c: Ctx) {
@@ -385,7 +427,15 @@ async function buildFP(c: Ctx) {
   mixer(c, w, l);
   await c.pause();
   // gabinete técnico compacto en −Z
-  kit.boxOn('paint', Math.min(1.2, w * 0.5), 1.6, 0.5, -w / 4, 0, -l / 2 - 0.3, 0.04);
+  {
+    const gw = Math.min(1.2, w * 0.5), gx = Math.min(w / 4, w / 2 - gw / 2), gz = -l / 2 - 0.3;
+    kit.boxOn('paint', gw, 1.6, 0.5, gx, 0, gz, 0.04);
+    kit.boxM('chequer', gw + 0.03, 0.03, 0.53, gx, 1.615, gz);
+    for (const sd of [-0.5, 0.5]) kit.box('kioskWhite', gw / 2 - 0.05, 1.3, 0.012, gx + sd * (gw / 2 - 0.01), 0.82, gz - 0.254, 0.008, [0, 0, 0], { cast: false });
+    for (const sd of [-1, 1]) kit.box('steel', 0.02, 0.1, 0.02, gx + sd * 0.04, 0.95, gz - 0.27, 0.004, [0, 0, 0], { cast: false });
+    kit.box('capYellow', 0.07, 0.07, 0.012, gx + gw / 4, 1.3, gz - 0.262, 0.006, [0, 0, 0], { cast: false });
+    kit.cyl('vibRed', 0.022, 0.022, 0.03, gx + gw / 4, 1.3, gz - 0.275, 'z', 10, false, { cast: false });
+  }
 
   // Inliner: cajas en una fila a lo largo de +Z
   const inl = plan.inliner!;
