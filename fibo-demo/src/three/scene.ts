@@ -2,7 +2,7 @@
 // compileAsync antes de mostrar, calidad adaptativa y presets de cámara.
 import {
   NeutralToneMapping, BoxGeometry, Color, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh,
-  PCFShadowMap, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, SRGBColorSpace, Vector3, WebGLRenderer, type Object3D, type ShaderMaterial, type Texture,
+  MeshStandardMaterial, PCFShadowMap, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, SRGBColorSpace, Vector3, WebGLRenderer, type Object3D, type ShaderMaterial, type Texture,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -277,6 +277,7 @@ export class FiboScene {
   /** Primer armado: construye todo, precompila y muestra. */
   async init(sel: Selection, view: ViewState): Promise<void> {
     this.lib = new MaterialLib(this.cfg, this.settings, () => this.requestRender());
+    this.libGen++;
     this.lib.setPaint(String(sel.custom_color));
     await yieldTask();
     this.sel = sel;
@@ -295,6 +296,21 @@ export class FiboScene {
     this.idle(async () => this.loadMedia());
   }
 
+  /**
+   * Único punto que aplica el color elegido: a la pintura de la biblioteca vigente y a cualquier material de
+   * pintura que todavía use una malla de la escena (p. ej. un subgrafo armado antes de un cambio de tier).
+   */
+  private applyPaint(): void {
+    const id = String(this.sel?.custom_color ?? this.cfg.defaults.custom_color);
+    this.lib.setPaint(id);
+    const hex = (this.lib.m.paint as MeshStandardMaterial).color;
+    this.scene.traverse((o) => {
+      const m = (o as Mesh).material as MeshStandardMaterial | undefined;
+      if (m && m.userData?.paint && m !== this.lib.m.paint) m.color.copy(hex);
+    });
+    this.requestRender();
+  }
+
   /** Para pruebas: choques entre piezas en la configuración actual (debe ser []). */
   collisions(): string[] { return collisions(collisionBoxes(this.cfg, this.sel, this.plan)); }
 
@@ -306,6 +322,7 @@ export class FiboScene {
     const out: Record<string, string[]> = {};
     for (const s of SLOTS) out[s] = this.slots[s].group?.children.map((c) => `${c.name || c.type}:${c.visible ? 'v' : 'h'}`) ?? [];
     out.media = [String(this.mediaReady)];
+    out.state = [`busy:${this.busy}`, `queued:${!!this.queued}`, `paint:${(this.lib.m.paint as unknown as { color: { getHexString(): string } }).color.getHexString()}`, `sel:${String(this.sel?.custom_color)}`];
     out.tier = [this.settings.tier, `shadows:${this.renderer.shadowMap.enabled}`, `sunCast:${this.sun.castShadow}`, `map:${this.sun.shadow.map ? this.sun.shadow.map.width : 'null'}`, `aa:${this.renderer.getContextAttributes()?.antialias}`, `pr:${this.renderer.getPixelRatio()}`];
     let cast = 0, recv = 0;
     this.scene.traverse((o) => { if ((o as Mesh).isMesh) { if (o.castShadow) cast++; if (o.receiveShadow) recv++; } });
@@ -347,7 +364,7 @@ export class FiboScene {
     const prevView = this.view;
     view = { ...view };
     this.view = view;
-    this.lib.setPaint(String(sel.custom_color));
+    this.applyPaint();
     this.plan = computePlan(this.cfg, sel);
     if (view.quality !== prevView.quality) this.setQuality(view.quality);
     this.applyView(view, false);
@@ -359,7 +376,8 @@ export class FiboScene {
   }
 
   private slotKey(slot: Slot): string {
-    const s = this.sel, p = this.plan, t = this.settings.tier;
+    // La generación de la biblioteca entra en la clave: con materiales nuevos se reconstruye todo.
+    const s = this.sel, p = this.plan, t = `${this.settings.tier}:${this.libGen}`;
     switch (slot) {
       case 'field': return t;
       case 'yard': return [t, ...Object.values(yardRect(p)).map(r2)].join();
@@ -444,6 +462,7 @@ export class FiboScene {
         }
         this.renderer.shadowMap.needsUpdate = true;
       }
+      this.applyPaint();
       this.placeDynamic();
       this.fitShadowCamera();
       this.applyVisibility();
@@ -491,6 +510,8 @@ export class FiboScene {
 
   /** Cielo, entorno, bruma y luces según Site/Studio y lo que ya se haya descargado. */
   private sky: Sky | null = null;
+  /** Se incrementa con cada MaterialLib nueva (cambio de tier, manual o automático). */
+  private libGen = 0;
   private skyDome: Mesh | null = null;
   private applyAtmosphere(): void {
     const site = this.view?.environment !== 'studio';
@@ -770,11 +791,11 @@ export class FiboScene {
    */
   paintProbe(): number[] {
     // Solo la pintura: lo demás (escaleras, barandas, cerco) se oculta durante la lectura.
+    // Se mide lo que está en pantalla: cualquier material de pintura (también uno viejo que haya quedado).
     const hidden: Object3D[] = [];
-    const paint = this.lib.m.paint;
     this.scene.traverse((o) => {
       const m = o as Mesh;
-      if (m.isMesh && m.visible && m.material !== paint) { m.visible = false; hidden.push(m); }
+      if (m.isMesh && m.visible && !(m.material as MeshStandardMaterial).userData?.paint) { m.visible = false; hidden.push(m); }
     });
     this.renderer.render(this.scene, this.camera);
     const gl = this.renderer.getContext();
@@ -943,7 +964,8 @@ export class FiboScene {
     if (tier !== prev.tier || manual) {
       const oldLib = this.lib;
       this.lib = new MaterialLib(this.cfg, this.settings, () => this.requestRender());
-      this.lib.setPaint(String(this.sel.custom_color));
+      this.libGen++;
+      this.applyPaint();
       const angle = this.rig?.angle;
       await this.rebuild(false);
       if (angle !== undefined && this.rig) { this.rig.setAngle(angle); this.placeDynamic(); }

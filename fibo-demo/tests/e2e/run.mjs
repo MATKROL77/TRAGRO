@@ -429,6 +429,44 @@ async function paintColors(page, label) {
   check(bad.length === 0, `${label}: pintura al sol a ΔE < 10 de la muestra (6 colores × Site/Studio)${bad.length ? ' — ' + bad.join(' | ') : ''}`);
 }
 
+/**
+ * Color tras cambios de tier (bug del cliente: elegir Low y después un color dejaba la planta amarilla).
+ * Para low, medium y high: 6 colores a ΔE < 10. Además: color elegido antes de cambiar de tier (por la UI,
+ * a un tier igual al actual y a uno distinto) y colores elegidos por la UI en el paso 6.
+ */
+async function paintAcrossTiers(page) {
+  const swatch = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('#row-custom_color label')].map((l) => [l.getAttribute('for').replace('opt-custom_color-', ''), getComputedStyle(l.querySelector('i')).backgroundColor.match(/\d+/g).map(Number)])));
+  const bad = [];
+  const probe = async (c, tag) => {
+    await settle(page, 700);
+    const got = await page.evaluate(() => window.__fibo.paintProbe());
+    const d = got && got.length ? deltaE(got, swatch[c]) : 999;
+    if (!(d < 10)) bad.push(`${tag} ${c} ΔE ${d.toFixed(1)}`);
+  };
+  for (const q of ['low', 'medium', 'high']) {
+    await page.evaluate((qq) => window.__fibo.view({ quality: qq }), q);
+    await page.waitForFunction(() => window.__fibo.debug()?.state?.[0] === 'busy:false', null, { timeout: 30000 });
+    await settle(page, 1500);
+    for (const c of Object.keys(swatch)) { await page.evaluate((cc) => window.__fibo.set({ custom_color: cc }), c); await probe(c, q); }
+  }
+  // color ya elegido y cambio de tier desde el menú (Low dos veces: igual y distinto)
+  await page.evaluate(() => window.__fibo.set({ custom_color: 'ral_3020' }));
+  for (const q of ['low', 'low', 'high', 'auto']) {
+    await page.locator('#more-btn').click(); await page.locator(`[data-quality=${q}]`).click(); await page.keyboard.press('Escape');
+    await settle(page, 2500);
+    await probe('ral_3020', `tras ${q}`);
+  }
+  // por la UI, en el paso 6, después de elegir Low
+  await page.locator('#more-btn').click(); await page.locator('[data-quality=low]').click(); await page.keyboard.press('Escape');
+  await settle(page, 2000);
+  await step(page, 'finish');
+  for (const c of Object.keys(swatch)) { await page.locator(`label[for="opt-custom_color-${c}"]`).click(); await probe(c, 'UI low'); }
+  await page.locator('#more-btn').click(); await page.locator('[data-quality=high]').click(); await page.keyboard.press('Escape');
+  await page.locator('label[for="opt-custom_color-fibo_yellow"]').click();
+  await step(page, 'model');
+  check(bad.length === 0, `color tras cambios de tier (low/medium/high, mismo tier, UI): ΔE < 10${bad.length ? ' — ' + bad.slice(0, 4).join(' | ') : ''}`);
+}
+
 /** Capturas para el cliente en calidad alta (AO, sombras suaves): vistas de cámara y FP. */
 async function captures(browser) {
   console.log('\nCapturas en calidad alta');
@@ -443,6 +481,7 @@ async function captures(browser) {
   await settle(page, 3500);
   await page.screenshot({ path: `${shots}/desktop-1-inicial-high.png` });
   await paintColors(page, 'high');
+  await paintAcrossTiers(page);
   for (const cam of ['plant', 'conveyor', 'kiosk']) {
     await camera(page, cam);
     await settle(page, 3500);

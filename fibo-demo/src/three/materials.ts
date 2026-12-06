@@ -113,6 +113,7 @@ export class MaterialLib {
       grime: std('#ffffff', 0.9, 0, { transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }),
     };
     (this.m.paint as MeshStandardMaterial).side = DoubleSide;
+    this.m.paint.userData.paint = true;
     // Pintura semibrillante con suciedad por altura y desgaste de cantos (este último desde medium).
     addDirt(this.m.paint as MeshStandardMaterial, { top: 1.3, bottom: 0.02, amount: 0.42 });
     addDirt(this.m.galv as MeshStandardMaterial, { top: 0.8, bottom: 0.0, amount: 0.3 });
