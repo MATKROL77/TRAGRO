@@ -2,7 +2,30 @@
 
 Publicado en https://configurador-semirremolques.matiascolimodio.workers.dev · rama `claude/festive-pasteur-15csg6`.
 
-⟨RESUMEN⟩
+**En resumen.** Ya están en producción la plataforma elevadora trasera (rebatible o retráctil, en
+Furgón, Sider y Plataforma) y las 17 opciones nuevas de equipamiento: 20 grupos nuevos en el panel,
+con el mismo estilo que los de siempre y en los 4 idiomas. Cada uno tiene precio, peso y fuente en un
+único archivo; impacto en tara y carga útil; fila en Datos técnicos, Resumen, PDF y mensaje; se
+guarda en el link; tiene modelo 3D y, cuando corresponde, su "Ver en acción". Los dos pendientes del
+path tracer están cerrados: A1 bajó a **4,0 ms** de tramo máximo (el pedido era ≤ 8 ms) y el
+benchmark completo está publicado en
+**https://configurador-semirremolques.matiascolimodio.workers.dev/bench/**. Los precios, reglas,
+validaciones y textos existentes no cambiaron, y lo que ya funcionaba se volvió a verificar en la URL
+pública.
+
+- **Elevadora:** ≈ 11,1 mil triángulos la rebatible y ≈ 12,6 mil la retráctil (el tope era 15 mil).
+  "Ver en acción" en la Ruta: frena, abre, despliega, un operario con transpallet saca la carga, la
+  plataforma baja con las luces titilando y vuelve a subir; "Volver a cerrar" hace lo mismo al revés y
+  el equipo arranca. Hay video de 20 s y capturas en Exterior y Estudio, escritorio y 375×812. La
+  rebatible suma 9 cm al largo y, si con eso se pasa del límite, aparece el aviso legal en línea.
+- **Verificación final:** los 7 puntos dan ✓. La primera carga pesa **1,28 MB** (el tope era 6 MB),
+  la consola no muestra errores en ningún recorrido y los links viejos abren con las opciones nuevas
+  en su valor por defecto.
+- **Lo que no se pudo certificar:** los fps. La sesión no tiene GPU (dibuja por software), así que
+  los fps salen bajos para todo por igual. En lo que no depende de la placa: en escritorio ninguna
+  tarea pasa de 50 ms (la más larga, 30,5 ms). En celular con la CPU 4× más lenta hay 6 acciones que
+  ya existían con tareas de 50–62 ms y un cuadro de 53,8 ms al activar la rebatible en la
+  plataforma. Al final dejo el comando para repetir la medición con GPU.
 
 ## Antes de leer: GPU y Blender
 
@@ -57,7 +80,7 @@ dibujo por software, pestaña visible y en primer plano).
 
 | # | Pedido | Resultado | Evidencia |
 |---|---|---|---|
-| 1 | A1 cumplido y A2 publicado en `/bench/` | A1: **4,0 ms** de tramo máximo (≤ 8 ms). A2: ⟨A2_CORTO⟩ | [Mediciones](#mediciones), https://configurador-semirremolques.matiascolimodio.workers.dev/bench/ |
+| 1 | A1 cumplido y A2 publicado en `/bench/` | A1: **4,0 ms** de tramo máximo (≤ 8 ms). A2: publicado, 252 acciones por perfil, 0 errores de consola. Escritorio: ninguna tarea de JS > 50 ms (máx. 30,5). Celular (CPU 4×): 6 acciones con una tarea de 50–62 ms, todas de cosas que ya existían; un cuadro de 53,8 ms al activar la rebatible en la plataforma. fps no certificables sin GPU ([ver abajo](#lo-que-no-se-pudo-hacer)) | [Mediciones](#mediciones), https://configurador-semirremolques.matiascolimodio.workers.dev/bench/ |
 | 2 | Por opción nueva: captura antes/después en Estudio; tara, carga útil, largo y validaciones en Datos técnicos; fila en Resumen, PDF y mensaje; el link `?c=…` la conserva | ⟨E2E_CORTO⟩ | prueba `tests/e2e/equipamiento.cjs` (8 casos que cubren los 20 grupos nuevos), [tabla por opción](#por-opción), láminas en [Capturas](#capturas-y-videos), datos crudos en `docs/capturas/equipamiento/verificacion.json` |
 | 3 | Elevadora: video de 20 s en la Ruta y capturas en Exterior y Estudio, Furgón, Sider y Plataforma, escritorio y 375×812 | ✓ | [Plataforma elevadora](#plataforma-elevadora) |
 | 4 | Links viejos abren con las opciones nuevas en "sin" / por defecto | ✓ 6 de 6 links con el formato anterior (tolva con cambios, batea, plataforma, Sider, furgón, cisterna): todas las opciones nuevas que aplican (7 o 14 según el tipo) en su valor por defecto, sin errores | el formato del link no cambió (`src/core/serialize.ts`: solo guarda diferencias con el valor por defecto) |
@@ -107,6 +130,98 @@ SwiftShader tarda cientos de ms). Lo que sí se mide: ningún tramo propio de la
 escena (85 ms en escritorio) y la precarga de Exterior y Ruta (105 ms con CPU 4×), que en
 SwiftShader compilan en el acto porque no hay `KHR_parallel_shader_compile`; con GPU esa extensión
 existe (es condición para que el path tracer se active) y esas compilaciones no traban.
+
+### A2 · benchmark completo
+
+Publicado en **https://configurador-semirremolques.matiascolimodio.workers.dev/bench/** (página de
+solo lectura: tabla por acción y por grupo con fps promedio, fps del 1 % más lento y cuadro más
+largo, escritorio y celular, columna "antes"; filtro por texto y "solo opciones nuevas"; enlaces a
+los JSON). Archivo: `public/bench/results-2026-12-06.json` (antes: `results-2026-12-01.json`).
+
+Corrida contra la URL pública con el build final, escritorio 1920×1080 y celular 375×812 con la CPU
+4× más lenta, con todo lo de antes más lo nuevo: activar cada opción nueva (elevadora en furgón,
+Sider y plataforma; equipamiento común; plataforma, furgón, Sider, tolva y batea) y su "Ver en
+acción" / "Volver a cerrar" en Estudio y Exterior; la Ruta completa (circular, frenar + abrir,
+cerrar + arrancar, Manejar, Tu marca).
+
+**Contra los criterios** (60 fps en escritorio, ≥ 30 en celular, ningún cuadro de más de 50 ms):
+
+- **fps y cuadro máximo: no certificables.** El contenedor no tiene GPU y dibuja con SwiftShader
+  (la placa que figura en el JSON): da 0,8–2,3 fps en escritorio y 2,3–11,5 en celular para todo,
+  lo viejo y lo nuevo por igual, y cada cuadro tarda cientos de ms. Las opciones nuevas quedan en el
+  mismo rango que las existentes y que la corrida "antes" del 1/12.
+- **Lo que sí se mide (independiente de la placa): CPU por cuadro y tareas de JavaScript.**
+  - Escritorio: 252 acciones, **0 errores de consola**, **ninguna tarea de JavaScript de más de
+    50 ms** (la más larga: 30,5 ms, en un cambio de paso) y CPU por cuadro de 18 ms como máximo.
+    Activar una opción nueva: ≤ 25,1 ms de JS y ≤ 16,8 ms de CPU por cuadro; su "Ver en acción":
+    ≤ 7,9 ms.
+  - Celular con la CPU 4× más lenta: 252 acciones, **0 errores de consola**. 6 acciones tienen una
+    tarea de JavaScript entre 50 y 62 ms, todas de cosas que ya existían (órbita del Estudio 50,5 ·
+    tolva, paso Dimensiones 52,4 · tolva, Largo + 61,2 · cambio a plataforma 54,9 · furgón, Largo +
+    61,1 · Ruta, cerrar + arrancar 62,1); en la corrida de antes eran 3 (máx. 58,4 ms) y las mismas
+    acciones varían de una corrida a otra en esa franja. Las opciones nuevas no tienen ninguna tarea de
+    más de 50 ms (máx. 50,0). El cuadro con más CPU es el de reconstrucción al activar la elevadora
+    rebatible en la plataforma: **53,8 ms** una vez (con la CPU 4× más lenta); lo más cercano entre lo
+    que ya existía es el cambio a plataforma, 47,2 ms.
+- **Carga:** escritorio 1.200 KB / 14 pedidos hasta el primer cuadro con el modelo; celular 911 KB.
+
+#### Escritorio (1920 × 1080)
+
+| Acción | n | fps prom. | fps 1 % | cuadro máx. (ms) | CPU/cuadro prom. / máx. (ms) | tarea JS máx. (ms) | antes: fps prom. · cuadro máx. |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Estudio: órbita de cámara | 1 | 1.7 | 1.4 | 1733.3 | 2.4 / 3.7 | 5 | 1.7 · 1799.9 |
+| Estudio: refinado (se activa quieto) | 1 | 1.6 | 1.4 | 716.7 | 2.3 / 3.7 | 4.6 | 1.7 · 666.7 |
+| Estudio: corte del refinado al mover | 1 | 1.7 | 1.5 | 683.4 | 2.1 / 3.6 | 7.1 | 1.6 · 683.3 |
+| Cambio de tipo | 9 | 1.9 | 0.8 | 1216.6 | 2 / 8.8 | 20.5 | 1.7 · 1483.2 |
+| Cambio de paso | 40 | 2 | 1.2 | 833.3 | 1.8 / 18 | 30.5 | 1.9 · 850 |
+| Cambios de opción (medidas, opciones, colores) | 107 | 2 | 0.7 | 1533.3 | 1.8 / 12.3 | 25.1 | 1.8 · 1583.3 |
+| Opciones nuevas: activar (elevadora y equipamiento) | 28 | 1.7 | 0.7 | 1466.6 | 2 / 16.8 | 25.1 | – |
+| Opciones nuevas: Ver en acción / volver (Estudio) | 14 | 1.8 | 1.3 | 750 | 2 / 7.3 | 7.2 | – |
+| Opciones nuevas: Ver en acción / volver (Exterior) | 8 | 0.8 | 0.7 | 1616.6 | 2.2 / 7.8 | 7.9 | – |
+| Ver en acción / volver (Estudio) | 16 | 2.3 | 1.3 | 750 | 1.8 / 16 | 16 | 2.1 · 750.1 |
+| Ver en acción / volver (Exterior) | 16 | 0.9 | 0.7 | 1483.2 | 1.9 / 11.7 | 9 | 0.8 · 2283.3 |
+| Escena → Exterior (clic → escena: 1683 ms) | 1 | 0.8 | 0.7 | 1666.7 | 1.9 / 2.6 | 4.8 | – · 2016.6 |
+| Exterior: órbita | 1 | 0.8 | 0.7 | 1383.3 | 2.5 / 12.9 | 3.1 | 0.8 · 1483.3 |
+| Escena → Ruta (clic → escena: 3580 ms) | 1 | 1 | 0.7 | 2233.3 | 2.5 / 5 | 6.1 | 0.9 · 2433.3 |
+| Ruta: órbita | 1 | – | – | 1916.5 | 2.6 / 3.6 | 4.9 | – · 1950 |
+| Escena → Estudio (clic → escena: 4126 ms) | 1 | 1.7 | 1.1 | 3666.5 | 2.2 / 4.8 | 9.9 | 2.1 · 3816.5 |
+| Ruta: circulando | 2 | – | – | 2016.6 | 3 / 7 | 7 | – · 2033.2 |
+| Ruta: frenar + abrir | 1 | – | – | 1866.6 | 2.6 / 6.3 | 11 | – · 2483.2 |
+| Ruta: cerrar + arrancar | 1 | – | – | 1899.9 | 2.5 / 5.6 | 8 | – · 2483.2 |
+| Ruta: Manejar | 1 | – | – | 1766.6 | 2.5 / 5.6 | 5.8 | – · 2066.6 |
+| Ruta: Tu marca (apaga Manejar) | 1 | – | – | 1749.9 | 3 / 6 | 7.7 | – · 1900 |
+
+Acciones: 252 · tarea JS más larga: 30.5 ms · CPU por cuadro máx.: 18 ms · acciones con JS > 50 ms: 0 · errores de consola: 0
+Carga: primer cuadro con el modelo 9719 ms · 1200 KB · precarga en segundo plano 42862 ms (4111 KB en total)
+
+#### Celular (375 × 812, CPU 4×)
+
+| Acción | n | fps prom. | fps 1 % | cuadro máx. (ms) | CPU/cuadro prom. / máx. (ms) | tarea JS máx. (ms) | antes: fps prom. · cuadro máx. |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Estudio: órbita de cámara | 1 | 7.9 | 0.9 | 1133.4 | 8.9 / 20.4 | 50.5 | 7.2 · 1400 |
+| Estudio: refinado (se activa quieto) | 1 | 2.3 | 1 | 116.7 | 9.8 / 19.4 | 34.7 | 2.2 · 333.3 |
+| Estudio: corte del refinado al mover | 1 | 8.1 | 3.2 | 200 | 9.3 / 18.8 | 20.3 | 8 · 150 |
+| Cambio de tipo | 9 | 8 | 1.2 | 400.1 | 8.1 / 36.2 | 54.9 | 7.8 · 433.3 |
+| Cambio de paso | 40 | 9 | 1.5 | 400 | 7.6 / 27.1 | 52.4 | 8.8 · 400.1 |
+| Cambios de opción (medidas, opciones, colores) | 107 | 9.6 | 1.2 | 450 | 7.3 / 36.7 | 61.2 | 9.2 · 483.4 |
+| Opciones nuevas: activar (elevadora y equipamiento) | 28 | 7.5 | 1.4 | 533.3 | 9.7 / 53.8 | 50 | – |
+| Opciones nuevas: Ver en acción / volver (Estudio) | 14 | 9.3 | 2.8 | 583.3 | 9.9 / 44.3 | 34.3 | – |
+| Opciones nuevas: Ver en acción / volver (Exterior) | 8 | 5.5 | 3.3 | 833.3 | 10.3 / 22.2 | 27.1 | – |
+| Ver en acción / volver (Estudio) | 16 | 11.5 | 2.3 | 483.3 | 7.3 / 23 | 26.7 | 11.6 · 516.6 |
+| Ver en acción / volver (Exterior) | 16 | 6.3 | 2.8 | 550 | 7.9 / 29.3 | 27.7 | 6 · 566.6 |
+| Escena → Exterior (clic → escena: 378 ms) | 1 | 6.2 | 5.1 | 500 | 11.4 / 18.5 | 21.5 | 6.3 · 383.4 |
+| Exterior: órbita | 1 | 6.9 | 3.3 | 183.4 | 9.5 / 16.7 | 16.5 | 6.5 · 416.6 |
+| Escena → Ruta (clic → escena: 485 ms) | 1 | 4.4 | 3.5 | 300 | 13.9 / 28.1 | 36.8 | 3.1 · 450 |
+| Ruta: órbita | 1 | 4.7 | 3.6 | 633.3 | 14 / 24 | 24 | 5 · 433.3 |
+| Escena → Estudio (clic → escena: 569 ms) | 1 | 5.5 | 2 | 716.7 | 11.6 / 20.3 | 29.9 | 6.1 · 716.6 |
+| Ruta: circulando | 2 | 4.5 | 3.5 | 683.4 | 13.9 / 32.2 | 29.9 | 4.5 · 533.3 |
+| Ruta: frenar + abrir | 1 | 4.7 | 3.9 | 683.4 | 12.1 / 21.5 | 18.4 | 4.6 · 433.3 |
+| Ruta: cerrar + arrancar | 1 | 4.5 | 3.6 | 416.6 | 13.5 / 27.1 | 62.1 | 4.5 · 466.6 |
+| Ruta: Manejar | 1 | 4.8 | 3.8 | 649.9 | 12.4 / 26.7 | 27 | 4.4 · 500 |
+| Ruta: Tu marca (apaga Manejar) | 1 | 4.7 | 3.4 | 750 | 12.3 / 20.6 | 33.2 | 4.8 · 549.9 |
+
+Acciones: 252 · tarea JS más larga: 62.1 ms · CPU por cuadro máx.: 53.8 ms · acciones con JS > 50 ms: 6 · errores de consola: 0
+Carga: primer cuadro con el modelo 10621 ms · 911 KB · precarga en segundo plano 24078 ms (3820 KB en total)
 
 ## Capturas y videos
 
@@ -265,6 +380,7 @@ equivalente; "estimado" = valor armado a partir de esas referencias.
 | Qué | Por qué | Alternativa funcionando |
 |---|---|---|
 | Certificar 60 fps en escritorio, ≥ 30 en celular y "ningún cuadro > 50 ms" | Sin GPU en la sesión: SwiftShader tarda cientos de ms por cuadro solo en dibujar | Benchmark completo en la URL pública con todo lo nuevo, publicado en `/bench/` con los valores tal cual y los criterios de CPU (tareas de JavaScript, tramos de la preparación) medidos; comando para repetirlo con GPU abajo |
+| Celular con la CPU 4× más lenta: cero tareas de más de 50 ms | 6 acciones que ya existían (órbita del Estudio, Largo + en tolva y furgón, cambio a plataforma, paso Dimensiones de la tolva, cerrar + arrancar en la Ruta) tienen una tarea de 50–62 ms, y el cuadro en que se reconstruye la plataforma al activar la rebatible tarda 53,8 ms de CPU. Son reconstrucciones del modelo y compilaciones que ya estaban (la corrida de antes tenía 3, máx. 58,4 ms) y en estas condiciones varían de una corrida a otra; no las toqué para no cambiar lo que ya funciona sin poder medir con un celular real | Sin tirones en escritorio (máx. 30,5 ms); las opciones nuevas no agregan ninguna tarea de más de 50 ms; los valores por acción están en `/bench/` para comparar cuando se mida con GPU o con un celular real |
 | Medir A1 en un celular real | El path tracer no corre en celulares (opción B) y no hay celular conectado | Misma prueba en escritorio con la CPU 4× más lenta (`PT_PERFIL=cpu4`) como prueba de estrés: 15,7 ms (antes 120,7 ms en escritorio sin frenar la CPU), con los tramos restantes explicados por recolección de basura y esperas del rasterizador por software |
 | Modelos en Blender | Blender no está instalado | Geometría procedural con la misma técnica y materiales que el resto del semi (chaflanes, AO por vértice, materiales PBR existentes), dentro del presupuesto |
 | Precios de fábrica | No hay listas públicas de los fabricantes locales | Precios de mercado con fuente y enlace por opción, marcados "estimado" cuando no hay lista; todo con "verificar con el fabricante" |
