@@ -160,6 +160,7 @@ export class FiboScene {
           ? { floorY: B.floorY, halfW: B.outerW / 2 - 0.04, halfL: B.outerL / 2 - 0.06, sideH: B.sideH }
           : { floorY: P.bed_floor_y, halfW: P.bed_inner_width / 2, halfL: P.bed_length / 2 - 0.1, sideH: P.bed_rim_y - P.bed_floor_y };
       },
+      conveyor: () => this.rig?.anchors() ?? null,
       reduced: () => this.reduced.matches,
       aspect: () => this.camera.aspect,
       requestRender: () => this.requestRender(),

@@ -89,7 +89,7 @@ function fakeHost(opts: { reduced?: boolean } = {}) {
   const calls = { render: 0, fly: 0, vehicle: 0, setCamera: 0 };
   const host = {
     cfg: CONFIG, scene,
-    plan: () => plan, rigAngle: () => plan.conveyor.angle, tier: () => TIERS.high, bed: () => TRUCK_BED,
+    plan: () => plan, rigAngle: () => plan.conveyor.angle, tier: () => TIERS.high, bed: () => TRUCK_BED, conveyor: () => null,
     reduced: () => !!opts.reduced, aspect: () => 1.6,
     requestRender: () => { calls.render++; }, shadowsDirty: () => undefined, beltMap: () => null,
     compile: async () => undefined,

@@ -6,7 +6,7 @@ import { BufferAttribute, BufferGeometry, Color, DoubleSide, Group, Mesh, MeshSt
 import type { FiboConfig } from '../config/types';
 import {
   batchVolume, buildTimeline, computeAnchors, noise2, pileHeight, sampleTimeline, smooth, solvePile, SOCK,
-  type ActionAnchors, type ActionFrame, type BedSpec, type PileShape, type Timeline,
+  type ActionAnchors, type ActionFrame, type BedSpec, type ConveyorPoints, type PileShape, type Timeline,
 } from './action-plan';
 import type { ActionApi, ActionEvent, ActionPhase, ActionState } from './action-types';
 import type { Plan } from './plan';
@@ -23,6 +23,8 @@ export interface ActionHost {
   tier(): TierSettings;
   /** Caja de carga del vehículo que está en escena. */
   bed(): BedSpec;
+  /** Anclajes exportados por la cinta para su ángulo actual (null si todavía no hay cinta). */
+  conveyor(): ConveyorPoints | null;
   reduced(): boolean;
   aspect(): number;
   requestRender(): void;
@@ -211,7 +213,7 @@ export class ActionSequence implements ActionApi {
   get duration(): number {
     if (this.state !== 'idle') return this.tl.end;
     const h = this.host;
-    return buildTimeline(computeAnchors(h.cfg, h.plan(), h.rigAngle(), h.bed()), h.cfg.parts.conveyor.belt_speed_ms.value).end;
+    return buildTimeline(computeAnchors(h.cfg, h.plan(), h.rigAngle(), h.bed(), h.conveyor()), h.cfg.parts.conveyor.belt_speed_ms.value).end;
   }
 
   toggle(): void { if (this.playing) this.stop(); else this.play(); }
@@ -370,7 +372,7 @@ export class ActionSequence implements ActionApi {
     const key = [bed.floorY, bed.halfW, bed.halfL, bed.sideH, angle, plan.conveyor.length, plan.conveyor.inlet.x, plan.conveyor.inlet.z, plan.model.id].join();
     if (key === this.bedKey) return;
     this.bedKey = key;
-    const a = this.a = computeAnchors(h.cfg, plan, angle, bed);
+    const a = this.a = computeAnchors(h.cfg, plan, angle, bed, h.conveyor());
     this.tl = buildTimeline(a, h.cfg.parts.conveyor.belt_speed_ms.value);
     this.volume = batchVolume(plan);
     const m = Math.min(0.3, bed.halfW * 0.4);

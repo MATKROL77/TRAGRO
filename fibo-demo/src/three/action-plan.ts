@@ -14,8 +14,8 @@ export interface BedAnchor { x: number; z: number; floorY: number; halfW: number
 export interface BedSpec { floorY: number; halfW: number; halfL: number; sideH: number }
 
 /**
- * Puntos que usa la secuencia. Todo sale de `plan` + el ángulo actual de la cinta; las medidas de la manga
- * repiten los supuestos de build-conveyor.ts (ver SOCK) hasta que ese módulo exporte sus anclajes.
+ * Puntos que usa la secuencia. Todo sale de `plan` + el ángulo actual de la cinta; la manga, de los anclajes que
+ * exporta build-conveyor.ts (`ConveyorRig.anchors()`), con los supuestos de SOCK como respaldo.
  */
 export interface ActionAnchors {
   /** Centro y radio del tambor del mezclador, con su tapa. */
@@ -42,7 +42,11 @@ export function batchVolume(plan: Plan): number {
   return plan.model.mixer.net_l / 1000;
 }
 
-export function computeAnchors(cfg: FiboConfig, plan: Plan, angle: number, bed: BedSpec): ActionAnchors {
+/** Anclajes que exporta la cinta (`ConveyorRig.anchors()`), en coordenadas de la escena. */
+export interface ConveyorPoints { head: number[]; sockTop: number[]; sockBottom: number[]; sockRadius: number }
+
+/** `conv`: anclajes exportados por la cinta; si faltan, la manga se calcula con los supuestos de SOCK. */
+export function computeAnchors(cfg: FiboConfig, plan: Plan, angle: number, bed: BedSpec, conv?: ConveyorPoints | null): ActionAnchors {
   const c = plan.conveyor, V = cfg.visual_details.conveyor, M = cfg.parts.mixer;
   const L = c.length, co = Math.cos(angle), si = Math.sin(angle);
   const rd = V.drum_d / 2 + SOCK.drumGap;
@@ -50,7 +54,9 @@ export function computeAnchors(cfg: FiboConfig, plan: Plan, angle: number, bed: 
   // manga: cuelga bajo la capota, delante del tambor (misma cuenta que ConveyorRig.setAngle)
   const topY = c.inlet.y + L * si - rd * co - 0.02;
   const len = Math.max(0.3, Math.min(SOCK.max, topY - SOCK.collar - SOCK.clear));
-  const sock = { x: c.inlet.x + L * co + rd * si + SOCK.dx, z: c.inlet.z, topY, mouthY: topY - SOCK.collar - len, r: SOCK.r };
+  const sock = conv
+    ? { x: conv.sockTop[0], z: conv.sockTop[2], topY: conv.sockTop[1], mouthY: conv.sockBottom[1], r: conv.sockRadius }
+    : { x: c.inlet.x + L * co + rd * si + SOCK.dx, z: c.inlet.z, topY, mouthY: topY - SOCK.collar - len, r: SOCK.r };
   const r = plan.model.geometry_3d.mixer_drum_diameter / 2;
   return {
     mixer: { x: 0, z: 0, r, topY: M.drum_top_y.value, botY: M.drum_top_y.value - M.drum_height.value },
