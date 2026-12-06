@@ -11,11 +11,14 @@ const readConfig = () => JSON.parse(readFileSync(CONFIG_PATH, 'utf8')) as FiboCo
 
 /** Campos que solo documentan el origen del dato: no viajan al cliente. */
 const STRIP_KEYS = new Set(['ref', 'method', 'note', 'method_es', 'basis_es', 'definition_es', 'description_es', 'sources', 'anchors', 'alternatives', 'demo_additions', 'demo_copy_note', 'status_legend', 'page_citation_note', 'single_source_of_truth', 'collect_package_breakdown', 'fx_assumptions', 'model_reason', 'unit_prices', 'base_includes', 'range_source', 'collect_range', 'applications']);
-function strip(v: unknown): unknown {
-  if (Array.isArray(v)) return v.map(strip);
+function strip(v: unknown, depth = 0): unknown {
+  if (Array.isArray(v)) return v.map((x) => strip(x, depth + 1));
   if (v && typeof v === 'object') {
     const out: Record<string, unknown> = {};
-    for (const [k, x] of Object.entries(v)) if (!STRIP_KEYS.has(k)) out[k] = strip(x);
+    for (const [k, x] of Object.entries(v)) {
+      if (depth === 0 && k === 'ui') out[k] = x; // los textos de interfaz viajan completos
+      else if (!STRIP_KEYS.has(k)) out[k] = strip(x, depth + 1);
+    }
     return out;
   }
   return v;

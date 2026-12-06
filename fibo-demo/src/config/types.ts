@@ -107,6 +107,8 @@ export interface Parts {
   };
   cement_silo: {
     variants: Record<string, SiloVariant>;
+    diameter_30: V;
+    diameter_57: V;
     legs: V;
     roof_railing_height: V;
     auger_diameter: V;
@@ -126,7 +128,7 @@ export interface Parts {
     chambers: V;
     telescopic_chute_offset_x: V;
   };
-  big_bag_silo: { footprint: { x: number; z: number }; height: V };
+  big_bag_silo: { footprint: { x: number; z: number }; height: V; auger_diameter: V };
   generator: { size_by_kva: Record<string, { x: number; z: number; h: number }> };
   small_equipment: {
     vibrator: Size3;
@@ -200,6 +202,7 @@ export interface Pricing {
 export interface ColorToken { hex: string; status: Status }
 
 export interface VisualDetails {
+  logo_word: string;
   hopper: { straight_wall_height: number; outlet_size: number; fill_below_rim: number; logo_plate_w: number; logo_plate_h: number; corner_radius: number; rim_lip: number };
   frame: { brace_section: number; beam_depth: number; corner_radius: number };
   mixer: { drum_support_y: number; platform_thickness: number; railing_height: number; railing_post_spacing: number; rail_tube_d: number; stair_rung_spacing: number; stair_run_ratio: number; drive_offset_ratio: number; gate_size: number };

@@ -1,0 +1,664 @@
+// Controlador de la escena: renderer, cámara, render on demand, reconstrucción por subgrafos,
+// compileAsync antes de mostrar, calidad adaptativa y presets de cámara.
+import {
+  ACESFilmicToneMapping, BoxGeometry, Color, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh,
+  PCFShadowMap, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, Vector3, WebGLRenderer, type Object3D, type Texture,
+} from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
+import type { FiboConfig, Selection } from '../config/types';
+import { t } from '../core/text';
+import { buildConveyor, type ConveyorRig } from './build-conveyor';
+import { buildExtras, buildKiosk, buildSilo, buildWater } from './build-equipment';
+import { buildPlant } from './build-plant';
+import { buildContactShadows, buildDimensions, buildGround, buildLane, buildPad, buildVehicle } from './build-site';
+import { MaterialLib } from './materials';
+import { computePlan, type Box2, type Plan } from './plan';
+import { detectTier, FrameMonitor, ORDER, readHardware, TIERS, type QualityChoice, type Tier, type TierSettings } from './quality';
+
+export interface ViewState {
+  show_vehicle: boolean;
+  show_dimensions: boolean;
+  auto_rotate: boolean;
+  quality: QualityChoice;
+  camera: string;
+}
+
+export interface SceneEvents {
+  onTierChange?(tier: Tier, choice: QualityChoice): void;
+  onFirstFrame?(): void;
+}
+
+type Slot = 'ground' | 'pad' | 'lane' | 'contact' | 'plant' | 'conveyor' | 'silo' | 'kiosk' | 'water' | 'extras' | 'vehicle' | 'dims';
+const SLOTS: Slot[] = ['ground', 'pad', 'lane', 'contact', 'plant', 'conveyor', 'silo', 'kiosk', 'water', 'extras', 'vehicle', 'dims'];
+const INTRO: Slot[] = ['plant', 'silo', 'kiosk', 'water', 'extras', 'conveyor'];
+
+const r2 = (n: number) => Math.round(n * 20) / 20;
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const easeOut = (t: number) => 1 - (1 - t) ** 3;
+const yieldTask = () => new Promise<void>((resolve) => {
+  const s = (globalThis as { scheduler?: { postTask?(cb: () => void, o: { priority: string }): void } }).scheduler;
+  if (s?.postTask) s.postTask(resolve, { priority: 'user-visible' });
+  else setTimeout(resolve, 0);
+});
+
+interface CameraTween { from: Vector3; to: Vector3; fromT: Vector3; toT: Vector3; start: number; dur: number }
+
+export class FiboScene {
+  private renderer!: WebGLRenderer;
+  private readonly scene = new Scene();
+  private readonly camera: PerspectiveCamera;
+  private controls!: OrbitControls;
+  private readonly labels = new CSS2DRenderer();
+  private readonly sun = new DirectionalLight(0xfff4e6, 3.4);
+  private readonly hemi: HemisphereLight;
+  private lib!: MaterialLib;
+  private envTex: Texture | null = null;
+  private settings: TierSettings;
+  private choice: QualityChoice;
+  private initialTier: Tier;
+  private autoReduced = false;
+  private pendingTier: Tier | null = null;
+  private readonly monitor = new FrameMonitor();
+  private readonly slots: Record<Slot, { group: Group | null; key: string }>;
+  private rig: ConveyorRig | null = null;
+  private plan!: Plan;
+  private sel!: Selection;
+  private view!: ViewState;
+  private raf = 0;
+  private last = 0;
+  private interacting = false;
+  private angleTween: { from: number; to: number; start: number; dur: number } | null = null;
+  private camTween: CameraTween | null = null;
+  private intros: { group: Group; start: number }[] = [];
+  private busy = false;
+  private queued: { sel: Selection; view: ViewState } | null = null;
+  private lastContent: Box2 | null = null;
+  private disposed = false;
+  private contextLost = false;
+  private firstFrameDone = false;
+  private ready = false;
+  private readonly reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  private readonly tmpV = new Vector3();
+  private readonly ro: ResizeObserver;
+
+  constructor(private readonly stage: HTMLElement, private readonly cfg: FiboConfig, private readonly events: SceneEvents, choice: QualityChoice, probeGpu: string) {
+    const vc = cfg.visual_details.camera;
+    this.camera = new PerspectiveCamera(vc.fov, 1, 0.1, 600);
+    this.choice = choice;
+    const hw = readHardware();
+    hw.gpu = probeGpu;
+    this.initialTier = detectTier(hw);
+    this.settings = TIERS[choice === 'auto' ? this.initialTier : choice];
+    this.slots = Object.fromEntries(SLOTS.map((s) => [s, { group: null, key: '' }])) as FiboScene['slots'];
+
+    const bg = new Color(cfg.visual_details.colors.background);
+    this.scene.background = bg;
+    this.scene.fog = new Fog(bg, 80, 260);
+    this.hemi = new HemisphereLight(0xffffff, new Color(cfg.visual_details.colors.ground), 0.4);
+    this.scene.add(this.hemi);
+    this.sun.position.set(20, 26, 12);
+    this.scene.add(this.sun, this.sun.target);
+
+    this.createRenderer();
+    this.labels.domElement.className = 'labels';
+    stage.append(this.labels.domElement);
+    this.ro = new ResizeObserver(() => this.resize());
+    this.ro.observe(stage);
+    document.addEventListener('visibilitychange', this.onVisibility);
+    this.reduced.addEventListener('change', this.applyMotionPrefs);
+  }
+
+  get tier(): Tier { return this.settings.tier; }
+
+  /** compileAsync cuando hay KHR_parallel_shader_compile; si no, compile() (evita el aviso en GPUs por software). */
+  private async compile(obj: Object3D, target?: Scene): Promise<void> {
+    if (this.renderer.extensions.has('KHR_parallel_shader_compile')) await this.renderer.compileAsync(obj, this.camera, target);
+    else { this.renderer.compile(obj, this.camera, target); await yieldTask(); }
+  }
+
+  private createRenderer(): void {
+    const old = this.renderer;
+    const renderer = new WebGLRenderer({ antialias: this.settings.antialias, powerPreference: 'high-performance', alpha: false, stencil: false });
+    renderer.toneMapping = ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.settings.maxPixelRatio));
+    const canvas = renderer.domElement;
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', t(this.cfg, 'view.canvas_label'));
+    canvas.tabIndex = 0;
+    canvas.addEventListener('webglcontextlost', this.onContextLost);
+    canvas.addEventListener('webglcontextrestored', this.onContextRestored);
+    if (old) {
+      old.domElement.replaceWith(canvas);
+      old.domElement.removeEventListener('webglcontextlost', this.onContextLost);
+      old.domElement.removeEventListener('webglcontextrestored', this.onContextRestored);
+      old.dispose();
+    } else {
+      this.stage.prepend(canvas);
+    }
+    this.renderer = renderer;
+    this.envTex?.dispose();
+    const pmrem = new PMREMGenerator(renderer);
+    this.envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    this.scene.environment = this.envTex;
+    this.scene.environmentIntensity = 0.38;
+
+    const target = this.controls?.target.clone();
+    this.controls?.dispose();
+    const vc = this.cfg.visual_details.camera;
+    const controls = new OrbitControls(this.camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.09;
+    controls.minDistance = vc.min_distance;
+    controls.maxDistance = vc.max_distance;
+    controls.maxPolarAngle = Math.PI / 2 - (vc.min_polar_margin_deg * Math.PI) / 180;
+    controls.screenSpacePanning = false;
+    controls.autoRotateSpeed = 0.6;
+    controls.addEventListener('change', () => this.requestRender());
+    controls.addEventListener('start', () => { this.interacting = true; this.camTween = null; this.requestRender(); });
+    controls.addEventListener('end', () => { this.interacting = false; this.applyPendingTier(); });
+    if (target) controls.target.copy(target);
+    this.controls = controls;
+    this.applyShadowSettings();
+    this.resize();
+  }
+
+  private applyShadowSettings(): void {
+    const s = this.settings;
+    this.renderer.shadowMap.enabled = s.shadows;
+    this.renderer.shadowMap.type = s.softShadows ? PCFSoftShadowMap : PCFShadowMap;
+    this.sun.castShadow = s.shadows;
+    if (s.shadows) {
+      this.sun.shadow.mapSize.set(s.shadowMapSize, s.shadowMapSize);
+      this.sun.shadow.bias = -0.0008;
+      this.sun.shadow.normalBias = 0.045;
+      this.sun.shadow.radius = s.softShadows ? 4 : 1;
+    }
+    this.sun.shadow.map?.dispose();
+    this.sun.shadow.map = null;
+    this.renderer.shadowMap.needsUpdate = true;
+  }
+
+  /** Primer armado: construye todo, precompila y muestra. */
+  async init(sel: Selection, view: ViewState): Promise<void> {
+    this.lib = new MaterialLib(this.cfg, this.settings, () => this.requestRender());
+    this.lib.setPaint(String(sel.custom_color));
+    this.sel = sel;
+    this.view = { ...view };
+    this.plan = computePlan(this.cfg, sel);
+    await this.rebuild(false);
+    await this.warmup();
+    this.applyView(view, true);
+    this.setCameraPreset(view.camera || 'overview', true);
+    this.applyMotionPrefs();
+    this.ready = true;
+    this.requestRender();
+  }
+
+  /** Para pruebas: resumen del grafo por subgrafo. */
+  debug(): Record<string, string[]> {
+    const out: Record<string, string[]> = {};
+    for (const s of SLOTS) out[s] = this.slots[s].group?.children.map((c) => `${c.name || c.type}:${c.visible ? 'v' : 'h'}`) ?? [];
+    out.tier = [this.settings.tier, `shadows:${this.renderer.shadowMap.enabled}`, `sunCast:${this.sun.castShadow}`, `map:${this.sun.shadow.map ? this.sun.shadow.map.width : 'null'}`, `aa:${this.renderer.getContextAttributes()?.antialias}`];
+    let cast = 0, recv = 0;
+    this.scene.traverse((o) => { if ((o as Mesh).isMesh) { if (o.castShadow) cast++; if (o.receiveShadow) recv++; } });
+    out.shadowInfo = [`cast:${cast}`, `recv:${recv}`, `sun:${this.sun.position.toArray().map((n) => n.toFixed(1))}`, `cam:${this.sun.shadow.camera.left},${this.sun.shadow.camera.far}`, `calls:${this.renderer.info.render.calls}`];
+    return out;
+  }
+
+  /** Precompila un objeto invisible por material (y su variante instanciada) para que ningún opcional tironee al aparecer. */
+  private async warmup(): Promise<void> {
+    const g = new Group();
+    const geom = new BoxGeometry(0.01, 0.01, 0.01);
+    const m4 = new Matrix4();
+    for (const mat of this.lib.all()) {
+      const a = new Mesh(geom, mat);
+      a.castShadow = a.receiveShadow = this.settings.shadows;
+      const b = new InstancedMesh(geom, mat, 1);
+      b.setMatrixAt(0, m4);
+      b.castShadow = b.receiveShadow = this.settings.shadows;
+      g.add(a, b);
+    }
+    g.position.set(0, -50, 0);
+    this.scene.add(g);
+    try {
+      await this.compile(this.scene);
+    } finally {
+      this.scene.remove(g);
+      geom.dispose();
+      for (const c of g.children) if ((c as InstancedMesh).isInstancedMesh) (c as InstancedMesh).dispose();
+    }
+  }
+
+  update(sel: Selection, view: ViewState): void {
+    if (this.disposed) return;
+    if (this.busy) { this.queued = { sel, view }; return; }
+    const prevSel = this.sel;
+    this.sel = sel;
+    const prevView = this.view;
+    view = { ...view };
+    this.view = view;
+    this.lib.setPaint(String(sel.custom_color));
+    this.plan = computePlan(this.cfg, sel);
+    if (view.quality !== prevView.quality) this.setQuality(view.quality);
+    this.applyView(view, false);
+    if (prevSel && prevSel.discharge_height !== sel.discharge_height && this.rig && this.slotKey('conveyor') === this.slots.conveyor.key) {
+      this.tweenAngle(this.plan.conveyor.angle);
+    }
+    void this.rebuild(true);
+    this.requestRender();
+  }
+
+  private slotKey(slot: Slot): string {
+    const s = this.sel, p = this.plan, t = this.settings.tier;
+    switch (slot) {
+      case 'ground': return t;
+      case 'pad': return [t, r2(p.pad.xMin), r2(p.pad.xMax), r2(p.pad.zMin), r2(p.pad.zMax)].join();
+      case 'lane': return [t, p.lane.zCenter, p.lane.length, p.lane.width, p.lane.dir, p.vehicle.z].join();
+      case 'contact': return [t, JSON.stringify(p.plantBox), p.silo.key, p.silo.x, p.tank.x, p.tank.z, p.generator?.kva].join();
+      case 'plant': return [t, s.model, s.inliner_config, s.hopper_extended_sides, s.hopper_cover, s.vibrators, s.bulk_bag_splitters, s.dust_filter, s.fibre_dispenser, s.aggregate_bypass_conveyor].join();
+      case 'conveyor': return [t, s.model, s.conveyor_type, s.conveyor_length, s.pivoting_conveyor].join();
+      case 'silo': return [t, s.model, s.silo_size, s.big_bag_silo].join();
+      case 'kiosk': return [t, s.payment_rfid, s.payment_pos_barcode].join();
+      case 'water': return [t, s.model, s.telescopic_chute, s.recycled_water_pump, s.ph_neutraliser, s.extra_water_storage].join();
+      case 'extras': return [t, s.model, s.generator, s.additive_pumps].join();
+      case 'vehicle': return [t].join();
+      case 'dims': return this.view.show_dimensions ? [t, JSON.stringify(s), r2(p.conveyor.endX)].join() : 'off';
+    }
+  }
+
+  private buildSlot(slot: Slot): Group | null {
+    const { cfg, sel, plan, lib, settings } = this;
+    switch (slot) {
+      case 'ground': return buildGround(cfg, lib, settings);
+      case 'pad': return buildPad(cfg, plan, lib, settings);
+      case 'lane': return buildLane(cfg, plan, lib, settings);
+      case 'contact': return buildContactShadows(plan, lib, settings);
+      case 'plant': return buildPlant(cfg, sel, plan, lib, settings);
+      case 'conveyor': {
+        const rig = buildConveyor(cfg, plan.conveyor, lib, settings);
+        rig.root.userData.rig = rig;
+        return rig.root;
+      }
+      case 'silo': return buildSilo(cfg, plan, lib, settings);
+      case 'kiosk': return buildKiosk(cfg, sel, plan, lib, settings);
+      case 'water': return buildWater(cfg, sel, plan, lib, settings);
+      case 'extras': return buildExtras(cfg, plan, lib, settings);
+      case 'vehicle': return buildVehicle(cfg, lib, settings, settings.fakeShadowsEverywhere);
+      case 'dims': return this.view.show_dimensions ? buildDimensions(cfg, sel, plan, lib) : null;
+    }
+  }
+
+  /** Reconstruye los subgrafos cuya clave cambió; compila antes de mostrar y cambia todo en el mismo frame. */
+  private async rebuild(animate: boolean): Promise<void> {
+    this.busy = true;
+    try {
+      const fresh: [Slot, Group | null, string][] = [];
+      for (const slot of SLOTS) {
+        const key = this.slotKey(slot);
+        if (key === this.slots[slot].key) continue;
+        const t0 = performance.now();
+        fresh.push([slot, this.buildSlot(slot), key]);
+        if (performance.now() - t0 > 4) await yieldTask();
+      }
+      if (fresh.length) {
+        const staging = new Group();
+        for (const [, g] of fresh) if (g) staging.add(g);
+        staging.updateMatrixWorld(true);
+        if (!this.contextLost) await this.compile(staging, this.scene);
+        if (this.disposed) return;
+        const now = performance.now();
+        for (const [slot, g, key] of fresh) {
+          const old = this.slots[slot].group;
+          if (old) { this.scene.remove(old); disposeGroup(old); }
+          this.slots[slot] = { group: g, key };
+          if (g) {
+            this.scene.add(g);
+            if (animate && INTRO.includes(slot) && !this.reduced.matches) {
+              g.scale.y = 0.94;
+              this.intros.push({ group: g, start: now });
+            }
+          }
+          if (slot === 'conveyor') {
+            this.rig = g ? (g.userData.rig as ConveyorRig) : null;
+            this.angleTween = null;
+          }
+        }
+        this.renderer.shadowMap.needsUpdate = true;
+      }
+      this.placeDynamic();
+      this.fitShadowCamera();
+      this.applyVisibility();
+      this.maybeReframe(animate);
+      this.requestRender();
+    } finally {
+      this.busy = false;
+    }
+    if (this.queued) {
+      const q = this.queued;
+      this.queued = null;
+      this.update(q.sel, q.view);
+    }
+  }
+
+  /** Posiciones que dependen del ángulo de la cinta (kiosco, carril, vehículo). */
+  private placeDynamic(): void {
+    const c = this.plan.conveyor;
+    const angle = this.rig?.angle ?? c.angle;
+    const endX = c.inlet.x + Math.sqrt(Math.max(0, c.length ** 2 - (Math.sin(angle) * c.length) ** 2));
+    const dx = this.cfg.layouts[this.plan.family].kiosk.dx_from_conveyor_end;
+    const kiosk = this.slots.kiosk.group, lane = this.slots.lane.group, veh = this.slots.vehicle.group;
+    if (kiosk) kiosk.position.set(endX + dx, 0, this.plan.kiosk.z);
+    if (lane) lane.position.x = endX;
+    if (veh) {
+      veh.position.set(endX, 0, this.plan.vehicle.z);
+      veh.rotation.y = this.plan.vehicle.dir === 1 ? 0 : Math.PI;
+    }
+  }
+
+  private applyVisibility(): void {
+    const veh = this.slots.vehicle.group;
+    if (veh) veh.visible = this.view.show_vehicle;
+    const dims = this.slots.dims.group;
+    if (dims) dims.visible = this.view.show_dimensions;
+    this.labels.domElement.style.display = this.view.show_dimensions ? '' : 'none';
+  }
+
+  private applyView(view: ViewState, initial: boolean): void {
+    this.controls.autoRotate = view.auto_rotate && !this.reduced.matches;
+    if (!initial) this.applyVisibility();
+  }
+
+  private readonly applyMotionPrefs = (): void => {
+    this.controls.autoRotate = !!this.view?.auto_rotate && !this.reduced.matches;
+    this.requestRender();
+  };
+
+  private fitShadowCamera(): void {
+    if (!this.settings.shadows) return;
+    const p = this.plan.content;
+    const cx = (p.xMin + p.xMax) / 2, cz = (p.zMin + p.zMax) / 2;
+    const half = Math.max(p.xMax - p.xMin, p.zMax - p.zMin) / 2 + 4;
+    const cam = this.sun.shadow.camera;
+    this.sun.target.position.set(cx, 0, cz);
+    this.sun.position.set(cx + 20, 26, cz + 12);
+    cam.left = -half; cam.right = half; cam.top = half; cam.bottom = -half;
+    cam.near = 1; cam.far = 90;
+    cam.updateProjectionMatrix();
+    this.sun.target.updateMatrixWorld();
+    this.renderer.shadowMap.needsUpdate = true;
+  }
+
+  // ---------- Cámara ----------
+
+  /** Distancia para encuadrar una caja (esquinas proyectadas) desde una dirección dada. */
+  private fitDistance(box: { min: Vector3; max: Vector3 }, target: Vector3, dir: Vector3): number {
+    const vc = this.cfg.visual_details.camera;
+    const vfov = (this.camera.fov * Math.PI) / 180;
+    const tv = Math.tan(vfov / 2), th = tv * this.camera.aspect;
+    const fwd = this.tmpV.copy(dir).negate().normalize();
+    const right = new Vector3().crossVectors(fwd, new Vector3(0, 1, 0)).normalize();
+    const up = new Vector3().crossVectors(right, fwd);
+    let d = 0;
+    for (let i = 0; i < 8; i++) {
+      const c = new Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(target);
+      const f = c.dot(fwd);
+      d = Math.max(d, -f + Math.abs(c.dot(right)) / th, -f + Math.abs(c.dot(up)) / tv);
+    }
+    return Math.min(vc.max_distance, Math.max(vc.min_distance, d * vc.fit_margin));
+  }
+
+  private dirFrom(azDeg: number, elDeg: number): Vector3 {
+    const az = (azDeg * Math.PI) / 180, el = (elDeg * Math.PI) / 180;
+    return new Vector3(Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az));
+  }
+
+  private presetPose(name: string): { pos: Vector3; target: Vector3 } {
+    const p = this.plan;
+    const vc = this.cfg.visual_details.camera;
+    const b = p.content;
+    const box = (xMin: number, xMax: number, yMax: number, zMin: number, zMax: number) => ({ min: new Vector3(xMin, 0, zMin), max: new Vector3(xMax, yMax, zMax) });
+    let bx = box(b.xMin, b.xMax, p.maxHeight, b.zMin, b.zMax);
+    let az = vc.azimuth_deg, el = vc.elevation_deg;
+    switch (name) {
+      case 'plant': {
+        const pb = p.plantBox;
+        bx = box(pb.xMin, pb.xMax, p.rimTop, pb.zMin, pb.zMax);
+        az = -150; el = 24;
+        break;
+      }
+      case 'conveyor': {
+        const c = p.conveyor;
+        bx = box(c.inlet.x - 1, c.endX + 1, c.outletY + 0.6, c.inlet.z - 1.5, c.inlet.z + 1.5);
+        az = -62; el = 14;
+        break;
+      }
+      case 'kiosk': {
+        const k = p.kiosk;
+        bx = box(k.x - 1.6, k.x + 1.6, 2.6, k.z - 1.4, k.z + 1.4);
+        az = 12; el = 8;
+        break;
+      }
+      case 'silo': {
+        const s = p.silo;
+        const r = s.variant.diameter / 2 + 0.6;
+        bx = box(s.x - r, s.x + r, s.variant.roof_y + 1.2, s.z - r, s.z + r);
+        az = 48; el = 10;
+        break;
+      }
+      default:
+        break;
+    }
+    const target = new Vector3((bx.min.x + bx.max.x) / 2, bx.max.y * (name === 'overview' ? 0.28 : 0.45), (bx.min.z + bx.max.z) / 2);
+    const dir = this.dirFrom(az, el);
+    const dist = this.fitDistance(bx, target, dir);
+    return { pos: target.clone().addScaledVector(dir, dist), target };
+  }
+
+  setCameraPreset(name: string, instant = false): void {
+    const pose = this.presetPose(name);
+    this.moveCamera(pose.pos, pose.target, instant);
+  }
+
+  private moveCamera(pos: Vector3, target: Vector3, instant: boolean): void {
+    if (instant || this.reduced.matches) {
+      this.camTween = null;
+      this.camera.position.copy(pos);
+      this.controls.target.copy(target);
+      this.controls.update();
+      this.requestRender();
+      return;
+    }
+    this.camTween = { from: this.camera.position.clone(), to: pos, fromT: this.controls.target.clone(), toT: target, start: performance.now(), dur: 750 };
+    this.requestRender();
+  }
+
+  /** Reencuadra (conservando la dirección) solo si la envolvente cambió de forma significativa. */
+  private maybeReframe(animate: boolean): void {
+    const c = this.plan.content;
+    const prev = this.lastContent;
+    this.lastContent = { ...c };
+    if (!prev || !animate || this.interacting) return;
+    const diag = (b: Box2) => Math.hypot(b.xMax - b.xMin, b.zMax - b.zMin);
+    const moved = Math.hypot((c.xMin + c.xMax - prev.xMin - prev.xMax) / 2, (c.zMin + c.zMax - prev.zMin - prev.zMax) / 2);
+    if (Math.abs(diag(c) - diag(prev)) / diag(prev) < 0.15 && moved < diag(prev) * 0.12) return;
+    const dir = this.camera.position.clone().sub(this.controls.target).normalize();
+    const pose = this.presetPose('overview');
+    const dist = this.fitDistance({ min: new Vector3(c.xMin, 0, c.zMin), max: new Vector3(c.xMax, this.plan.maxHeight, c.zMax) }, pose.target, dir);
+    this.moveCamera(pose.target.clone().addScaledVector(dir, dist), pose.target, false);
+  }
+
+  // ---------- Animación de la cinta ----------
+
+  private tweenAngle(to: number): void {
+    if (!this.rig) return;
+    if (this.reduced.matches) { this.rig.setAngle(to); this.placeDynamic(); this.renderer.shadowMap.needsUpdate = true; return; }
+    this.angleTween = { from: this.rig.angle, to, start: performance.now(), dur: 450 };
+  }
+
+  // ---------- Loop ----------
+
+  requestRender = (): void => {
+    if (this.raf || !this.ready || this.disposed || this.contextLost || document.hidden) return;
+    this.raf = requestAnimationFrame(this.frame);
+  };
+
+  private renderNow(): void {
+    this.renderer.render(this.scene, this.camera);
+    if (this.view?.show_dimensions) this.labels.render(this.scene, this.camera);
+  }
+
+  private readonly frame = (now: number): void => {
+    this.raf = 0;
+    const dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 0.016;
+    this.last = now;
+    let active = false;
+
+    if (this.camTween) {
+      const tw = this.camTween;
+      const k = Math.min(1, (now - tw.start) / tw.dur);
+      const e = easeInOut(k);
+      this.camera.position.lerpVectors(tw.from, tw.to, e);
+      this.controls.target.lerpVectors(tw.fromT, tw.toT, e);
+      if (k >= 1) this.camTween = null;
+      active = true;
+    }
+    if (this.controls.update(dt)) active = true;
+    if (this.angleTween && this.rig) {
+      const tw = this.angleTween;
+      const k = Math.min(1, (now - tw.start) / tw.dur);
+      this.rig.setAngle(tw.from + (tw.to - tw.from) * easeInOut(k));
+      this.placeDynamic();
+      this.renderer.shadowMap.needsUpdate = true;
+      if (k >= 1) this.angleTween = null;
+      active = true;
+    }
+    if (this.intros.length) {
+      for (let i = this.intros.length - 1; i >= 0; i--) {
+        const it = this.intros[i];
+        const k = Math.min(1, (now - it.start) / 220);
+        it.group.scale.y = 0.94 + 0.06 * easeOut(k);
+        if (k >= 1) { it.group.scale.y = 1; this.intros.splice(i, 1); this.renderer.shadowMap.needsUpdate = true; }
+      }
+      active = true;
+    }
+    if (this.settings.beltAnimation && !this.reduced.matches && (active || this.interacting)) {
+      const map = this.lib.beltMap;
+      if (map) map.offset.x -= (this.cfg.parts.conveyor.belt_speed_ms.value * dt) / (this.cfg.visual_details.conveyor.pattern_period * 4);
+    }
+
+    this.renderNow();
+    if (!this.firstFrameDone) { this.firstFrameDone = true; this.events.onFirstFrame?.(); }
+
+    if (active || this.interacting) {
+      const verdict = this.monitor.sample(now, this.autoReduced && ORDER.indexOf(this.settings.tier) < ORDER.indexOf(this.initialTier));
+      if (verdict && this.choice === 'auto') {
+        const idx = ORDER.indexOf(this.settings.tier) + (verdict === 'down' ? -1 : 1);
+        if (idx >= 0 && idx < ORDER.length) { this.pendingTier = ORDER[idx]; if (!this.interacting) this.applyPendingTier(); }
+      }
+      this.requestRender();
+    } else {
+      this.monitor.reset();
+    }
+  };
+
+  // ---------- Calidad ----------
+
+  private applyPendingTier(): void {
+    if (!this.pendingTier || this.interacting || this.busy) return;
+    const t = this.pendingTier;
+    this.pendingTier = null;
+    this.autoReduced = ORDER.indexOf(t) < ORDER.indexOf(this.initialTier);
+    void this.setTier(t, false);
+  }
+
+  setQuality(choice: QualityChoice): void {
+    this.choice = choice;
+    this.autoReduced = false;
+    this.pendingTier = null;
+    const target: Tier = choice === 'auto' ? this.initialTier : choice;
+    void this.setTier(target, true);
+  }
+
+  private async setTier(tier: Tier, manual: boolean): Promise<void> {
+    if (tier === this.settings.tier && !manual) return;
+    const prev = this.settings;
+    this.settings = TIERS[tier];
+    this.monitor.reset();
+    if (manual && prev.antialias !== this.settings.antialias) this.createRenderer();
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.settings.maxPixelRatio));
+    this.applyShadowSettings();
+    this.resize();
+    if (tier !== prev.tier || manual) {
+      const oldLib = this.lib;
+      this.lib = new MaterialLib(this.cfg, this.settings, () => this.requestRender());
+      this.lib.setPaint(String(this.sel.custom_color));
+      const angle = this.rig?.angle;
+      await this.rebuild(false);
+      if (angle !== undefined && this.rig) { this.rig.setAngle(angle); this.placeDynamic(); }
+      await this.warmup();
+      oldLib.dispose();
+    }
+    this.events.onTierChange?.(this.settings.tier, this.choice);
+    this.requestRender();
+  }
+
+  // ---------- Eventos del sistema ----------
+
+  private resize(): void {
+    const w = this.stage.clientWidth, h = this.stage.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.labels.setSize(w, h);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.requestRender();
+  }
+
+  private readonly onVisibility = (): void => {
+    if (document.hidden) { cancelAnimationFrame(this.raf); this.raf = 0; this.last = 0; this.monitor.reset(); }
+    else this.requestRender();
+  };
+
+  private readonly onContextLost = (e: Event): void => {
+    e.preventDefault();
+    this.contextLost = true;
+    cancelAnimationFrame(this.raf);
+    this.raf = 0;
+  };
+
+  private readonly onContextRestored = (): void => {
+    this.contextLost = false;
+    const pmrem = new PMREMGenerator(this.renderer);
+    this.envTex?.dispose();
+    this.envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    this.scene.environment = this.envTex;
+    this.renderer.shadowMap.needsUpdate = true;
+    this.requestRender();
+  };
+
+  dispose(): void {
+    this.disposed = true;
+    cancelAnimationFrame(this.raf);
+    this.ro.disconnect();
+    document.removeEventListener('visibilitychange', this.onVisibility);
+    for (const s of SLOTS) { const g = this.slots[s].group; if (g) disposeGroup(g); }
+    this.lib?.dispose();
+    this.controls.dispose();
+    this.renderer.dispose();
+  }
+}
+
+function disposeGroup(g: Object3D): void {
+  g.traverse((o) => {
+    const m = o as Mesh;
+    if (m.isMesh && !m.userData.sharedGeometry) m.geometry.dispose();
+    if ((o as InstancedMesh).isInstancedMesh) (o as InstancedMesh).dispose();
+    if ((o as { isCSS2DObject?: boolean }).isCSS2DObject) (o as unknown as { element: HTMLElement }).element.remove();
+  });
+}

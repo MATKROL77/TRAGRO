@@ -3764,6 +3764,7 @@
     "status": "supuesto",
     "source": null,
     "note": "Detalles cosméticos para el render procedural. No son datos de fibo.",
+    "logo_word": "fibo",
     "hopper": {
       "straight_wall_height": 0.75,
       "outlet_size": 0.4,
@@ -3898,16 +3899,16 @@
       "fov": 35,
       "min_distance": 6,
       "max_distance": 80,
-      "azimuth_deg": 38,
-      "elevation_deg": 17,
+      "azimuth_deg": -38,
+      "elevation_deg": 18,
       "fit_margin": 1.08,
       "min_polar_margin_deg": 3
     },
     "colors": {
       "background": "#F3F5F4",
       "ground": "#E4E7E3",
-      "sand": "#C9A877",
-      "gravel": "#8E8A82",
+      "sand": "#D9C49A",
+      "gravel": "#77746E",
       "water": "#3E5E62",
       "rubber": "#161616",
       "grating": "#8B9196",

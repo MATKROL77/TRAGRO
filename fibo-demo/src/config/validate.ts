@@ -84,7 +84,7 @@ export function validateConfig(json: Json): string[] {
     'cement_silo.legs.value', 'cement_silo.roof_railing_height.value', 'cement_screw.diameter.value',
     'kiosk.screen.w', 'kiosk.screen.h', 'kiosk.body.w', 'kiosk.body.h', 'kiosk.body.d', 'kiosk.screen_center_y.value', 'kiosk.hood.w', 'kiosk.hood.d', 'kiosk.hood.top_y', 'kiosk.post_section.value',
     'recycling_tank.size.x', 'recycling_tank.size.z', 'recycling_tank.height.value', 'recycling_tank.chambers.value', 'recycling_tank.telescopic_chute_offset_x.value',
-    'big_bag_silo.footprint.x', 'big_bag_silo.height.value',
+    'big_bag_silo.footprint.x', 'big_bag_silo.height.value', 'big_bag_silo.auger_diameter.value', 'cement_silo.diameter_30.value', 'cement_silo.diameter_57.value',
     'site.pad_margin.value', 'site.pad_thickness.value', 'site.lane_width.value', 'site.lane_length.value', 'site.reference_vehicle.l', 'site.reference_vehicle.w', 'site.reference_vehicle.h', 'site.reference_vehicle.bed_height',
   ]) num(`parts.${f}`);
   for (const [k, v] of Object.entries(cfg.parts.cement_silo.variants)) {
