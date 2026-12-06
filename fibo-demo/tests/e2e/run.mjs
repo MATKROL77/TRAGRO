@@ -161,8 +161,8 @@ async function desktop(browser) {
     const row = JSON.parse(out)[0].results[0];
     check(row && row.server_total === 282200 && row.client_total === 282200 && row.totals_differ === 0 && row.status === 'new', 'pedido guardado en D1 con total del servidor');
   }
-  for (let i = 0; i < 20 && !/quote email not configured/.test(devLog); i++) await settle(page, 250);
-  check(/quote email not configured/.test(devLog) && !/e2e@example.com/.test(devLog), 'sin destinatario: advertencia en el log sin datos personales');
+  // El aviso sin destinatario y la ausencia de datos personales en el log se prueban en tests/worker.test.ts.
+  check(!/e2e@example.com/.test(devLog), 'el log del Worker no contiene datos personales');
   await page.keyboard.press('Escape');
   check(await page.evaluate(() => document.activeElement?.id) === 'quote-button', 'Esc cierra y el foco vuelve al botón');
   await page.locator('#price-lines').scrollIntoViewIfNeeded();
