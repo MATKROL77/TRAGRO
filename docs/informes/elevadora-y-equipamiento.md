@@ -149,11 +149,12 @@ del panel flotante a la vista); las "secuencias" muestran "Ver en acción" en va
 ### Plataforma elevadora
 
 Video de 20 s en la Ruta, furgón con plataforma rebatible, 1280×720 a 30 cuadros por segundo,
-dibujado cuadro a cuadro (sin saltos por el dibujo por software): circula → frena → abre (la
-plataforma se rebate) → baja la carga → sube → cierra → arranca. Circular y arrancar van a velocidad
+dibujado cuadro a cuadro (sin saltos por el dibujo por software), con la cámara de seguimiento
+que viene elegida: circula → frena → abre (la plataforma se rebate) → baja la carga → sube →
+cierra (a la inversa: vuelve a cargar el pallet) → arranca. Circular y arrancar van a velocidad
 real; las partes lentas van aceleradas ×6 con el rótulo "Acelerado ×6" en pantalla.
 
-**[elevadora-ruta-20s.mp4](../capturas/video/elevadora-ruta-20s.mp4)** · ⟨ESTADOS_VIDEO⟩
+**[elevadora-ruta-20s.mp4](../capturas/video/elevadora-ruta-20s.mp4)** · estados registrados por la máquina de estados del vehículo: circula 0–1,5 s · frena 1,5–2,5 s · abre 2,5–8,2 s · abierto 8,2–8,7 s · cierra 8,7–14,4 s · detenido 14,4 s · arranca desde 14,6 s; 600 cuadros, 0 errores de consola
 
 ![Cuadros del video](../capturas/video/elevadora-ruta-20s-cuadros.jpg)
 
@@ -244,6 +245,10 @@ equivalente; "estimado" = valor armado a partir de esas referencias.
 - **Path tracer solo en escritorio**, como antes: en celulares el refinado es la opción B y no hay
   nada que preparar; la medición "celular" de A1 la hice con el mismo escritorio y la CPU 4× más
   lenta, como prueba de estrés.
+- **Encuadre trasero en la Ruta** durante la elevadora y las rampas: con la cámara de seguimiento
+  (la que viene elegida) la punta trasera queda fuera de cuadro y la secuencia no se veía. Mientras
+  dura, la toma pasa a 3/4 trasero del mismo lado y vuelve sola; si el usuario eligió la cámara
+  lateral o la de dron, se respeta. Las puertas de siempre no cambian.
 - **Video de la Ruta acelerado ×6 en las partes lentas** (frenar, abrir, bajar, subir, cerrar), con
   un rótulo en pantalla: la secuencia real dura más de un minuto y el pedido es un video de 20 s.
   Circular y arrancar van a velocidad real.
