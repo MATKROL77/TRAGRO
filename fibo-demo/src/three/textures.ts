@@ -454,3 +454,66 @@ export function grimeTexture(widthM: number, lengthM: number, spillZ: number, se
   }
   return finish(c, true, false);
 }
+
+/** Rótulo tipográfico provisorio (palabra sobre placa de esquinas redondeadas, fondo transparente). Sin isotipo. */
+export function wordmarkTexture(size: number, opts: { word: string; ink: string; plate: string; aspect: number }, onUpdate: () => void): Texture {
+  const w = size, h = Math.round(size / opts.aspect);
+  const [c, ctx] = canvas(w, h);
+  const tex = finish(c, true, false);
+  const px = Math.round(h * 0.62);
+  const draw = () => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = opts.plate;
+    roundRect(ctx, 0, 0, w, h, h * 0.14);
+    ctx.fill();
+    ctx.fillStyle = opts.ink;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.font = `700 ${px}px 'Noto Sans', system-ui, sans-serif`;
+    ctx.fillText(opts.word, w / 2, h * 0.52, w * 0.84);
+    tex.needsUpdate = true;
+    onUpdate();
+  };
+  draw();
+  void (document as Document & { fonts?: FontFaceSet }).fonts?.load(`700 ${px}px 'Noto Sans'`).then(draw).catch(() => undefined);
+  return tex;
+}
+
+/** Chapa antideslizante (lágrimas en diagonal) para tapas y peldaños: detalle en gris para multiplicar el color. */
+export function chequerTexture(size: number): Texture {
+  const [c, ctx] = canvas(size);
+  ctx.fillStyle = 'rgb(205,205,205)';
+  ctx.fillRect(0, 0, size, size);
+  const n = 8, cell = size / n;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    ctx.save();
+    ctx.translate((i + 0.5) * cell, (j + 0.5) * cell);
+    ctx.rotate(((i + j) % 2 ? 1 : -1) * Math.PI / 4);
+    ctx.fillStyle = 'rgb(250,250,250)';
+    ctx.fillRect(-cell * 0.36, -cell * 0.09, cell * 0.72, cell * 0.12);
+    ctx.fillStyle = 'rgb(150,150,150)';
+    ctx.fillRect(-cell * 0.36, cell * 0.03, cell * 0.72, cell * 0.06);
+    ctx.restore();
+  }
+  return finish(c, true);
+}
+
+/** Cartel redondo de altura máxima (aro rojo, fondo blanco, cifra negra), fondo transparente. */
+export function heightSignTexture(size: number, label: string): Texture {
+  const [c, ctx] = canvas(size);
+  const r = size / 2;
+  ctx.clearRect(0, 0, size, size);
+  ctx.fillStyle = '#c8201c';
+  ctx.beginPath(); ctx.arc(r, r, r * 0.98, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath(); ctx.arc(r, r, r * 0.78, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#111111';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `700 ${Math.round(size * 0.27)}px 'Noto Sans', system-ui, sans-serif`;
+  ctx.fillText(label, r, r * 1.04, size * 0.7);
+  // triángulos arriba y abajo (límite de altura)
+  ctx.beginPath(); ctx.moveTo(r, size * 0.3); ctx.lineTo(r - size * 0.06, size * 0.21); ctx.lineTo(r + size * 0.06, size * 0.21); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(r, size * 0.7); ctx.lineTo(r - size * 0.06, size * 0.79); ctx.lineTo(r + size * 0.06, size * 0.79); ctx.closePath(); ctx.fill();
+  return finish(c, true, false);
+}

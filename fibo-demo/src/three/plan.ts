@@ -50,6 +50,8 @@ export interface Plan {
   /** Medidas de la sección del mezclador (F/FS) o del cuerpo (FP). */
   mixerSection: { w: number; l: number };
   stairs: StairPlan[];
+  /** Plataforma de servicio del mezclador (lado −X, opuesto a la cinta): borde exterior, borde hacia el tambor y extremos en Z. */
+  service: { deckY: number; xOut: number; xIn: number; zMin: number; zMax: number };
   conveyor: ConveyorPlan;
   silo: { x: number; z: number; variant: SiloVariant; key: string };
   kiosk: { x: number; z: number };
@@ -67,6 +69,9 @@ export interface Plan {
   pad: Box2;
   maxHeight: number;
 }
+
+/** Plataforma de servicio del mezclador (supuestos visuales): altura sobre el apoyo del tambor, ancho mínimo de paso y cuánto abraza al tambor. */
+export const SERVICE_DECK = { rise: 0.18, minWalk: 1.0, wrap: 0.55 };
 
 export function conveyorAngle(length: number, inletY: number, outletY: number): number {
   return Math.asin(Math.max(-0.99, Math.min(0.99, (outletY - inletY) / length)));
@@ -96,30 +101,25 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
     plantHalfWidth = fp!.body_w_x / 2;
   }
 
-  // Escaleras del mezclador: +X sube hacia +Z desde el extremo −Z (lejos de la cinta);
-  // −X sube hacia −Z desde el extremo +Z (lejos del tanque de reciclaje).
+  // Plataforma de servicio y escalera del mezclador: del lado −X (el del tanque de reciclaje, opuesto a la cinta),
+  // como en la foto oficial de Videbaek. Un tramo de escalera paralelo a la planta sube a la plataforma; baja
+  // hacia el extremo en Z que deja libre el pasillo del tanque (si hace falta, la plataforma se alarga: descanso).
   const mixerSection = ffs ? { w: ffs.mixer_section_width, l: ffs.mixer_section_length } : { w: fp!.body_w_x, l: fp!.body_l_z };
   const stairW = P.plant_frame.access_stairs.width;
-  const topY = V.mixer.drum_support_y;
+  const topY = V.mixer.drum_support_y + SERVICE_DECK.rise;
   const run = topY * V.mixer.stair_run_ratio;
-  // Si la escalera −X queda junto a una unidad de tolvas más ancha que el hueco, va al extremo −Z.
+  // La escalera corre por fuera de las tolvas (y de sus vibradores) y del ancho de la sección del mezclador.
   const hopperHalf = ffs ? ffs.plant_frame_width / 2 + P.small_equipment.vibrator.d + 0.02 + V.hopper.rim_lip : 0;
-  const stairInner = mixerSection.w / 2 + 0.02;
-  const plusZBlocked = !!ffs && stairInner < hopperHalf && ffs.hopper_unit_z_centers.some((zc) => zc > 0);
-  // Una sola escalera (lado +X, desde la losa) a la plataforma de servicio que rodea el mezclador.
-  const stairs: StairPlan[] = ([1] as const).map((side) => {
-    const atMinusZ = side > 0 || plusZBlocked;
-    return {
-      side,
-      x: side * (mixerSection.w / 2 + stairW / 2 + 0.02),
-      width: stairW,
-      // +X: el peldaño superior queda antes del borde de la cinta (que entra por +X bajo el mezclador).
-      zTop: atMinusZ ? Math.min(-mixerSection.l / 2 + 0.5, L.conveyor_inlet.z - (P.conveyor.types[String(sel.conveyor_type)].belt_width + P.conveyor.frame_width_extra.value) / 2 - 0.25) : mixerSection.l / 2 - 0.5,
-      dir: atMinusZ ? 1 : -1,
-      topY,
-      run,
-    };
-  });
+  const drumR = model.geometry_3d.mixer_drum_diameter / 2;
+  const stairInner = Math.max(mixerSection.w / 2, hopperHalf, drumR + SERVICE_DECK.minWalk - stairW) + 0.02;
+  const tankHalfZ = (L.recycling_tank.rotated ? P.recycling_tank.size.x : P.recycling_tank.size.z) / 2;
+  const tankClear = tankHalfZ + V.site.service_aisle + 0.1;
+  const half = mixerSection.l / 2;
+  const topPlus = Math.max(half, L.recycling_tank.z + tankClear), topMinus = Math.min(-half, L.recycling_tank.z - tankClear);
+  const down: 1 | -1 = topPlus - half <= -half - topMinus ? 1 : -1; // sentido en que baja la escalera
+  const zTop = down > 0 ? topPlus : topMinus;
+  const stairs: StairPlan[] = [{ side: -1, x: -(stairInner + stairW / 2), width: stairW, zTop, dir: down > 0 ? -1 : 1, topY, run }];
+  const service = { deckY: topY, xOut: -(stairInner + stairW + 0.03), xIn: -drumR * SERVICE_DECK.wrap, zMin: Math.min(-half, zTop), zMax: Math.max(half, zTop) };
 
   // Inliner (FP)
   const inl = inlinerOf(cfg, sel);
@@ -200,7 +200,7 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
   const bedCenterOffset = veh.l / 2 - V.pickup.bed_length / 2;
   const vehicle = { x: endX, z: inlet.z + dir * bedCenterOffset, dir };
 
-  const plan: Plan = { family, model, ffs, fp, inliner, rimTop, plantBox, plantHalfWidth, mixerSection, stairs, conveyor, silo, kiosk, tank, waterParts, bigBag, generator, ibcs, lane, vehicle, content: plantBox, pad: plantBox, maxHeight: 0 };
+  const plan: Plan = { family, model, ffs, fp, inliner, rimTop, plantBox, plantHalfWidth, mixerSection, stairs, service, conveyor, silo, kiosk, tank, waterParts, bigBag, generator, ibcs, lane, vehicle, content: plantBox, pad: plantBox, maxHeight: 0 };
   resolveOverlaps(cfg, sel, plan);
   envelope(cfg, sel, plan);
   return plan;
@@ -210,7 +210,7 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
 function envelope(cfg: FiboConfig, sel: Selection, p: Plan): void {
   const P = cfg.parts;
   const V = cfg.visual_details;
-  const { plantBox, conveyor, silo, kiosk, tank, waterParts, stairs, bigBag, generator, ibcs, inliner, rimTop } = p;
+  const { plantBox, conveyor, silo, kiosk, tank, waterParts, stairs, bigBag, generator, ibcs, inliner, rimTop, service } = p;
   const { inlet, endX } = conveyor;
   const { sizeX, sizeZ } = tank;
   // Envolvente
@@ -227,6 +227,7 @@ function envelope(cfg: FiboConfig, sel: Selection, p: Plan): void {
   for (const b of ibcs) content = union(content, around(b.x, b.z, ibc.w / 2, ibc.d / 2));
   for (const w of waterParts) content = union(content, around(w.x, w.z, w.w / 2, w.d / 2));
   for (const st of stairs) content = union(content, box(st.x - st.width / 2, st.x + st.width / 2, Math.min(st.zTop, st.zTop - st.dir * st.run), Math.max(st.zTop, st.zTop - st.dir * st.run)));
+  content = union(content, box(service.xOut, service.xIn, service.zMin, service.zMax));
   if (inliner && sel.aggregate_bypass_conveyor === true) {
     const z = inliner.startZ + inliner.weighing_belt_length * V.bypass_conveyor.from_inliner_ratio;
     content = union(content, box(inliner.width / 2, inliner.width / 2 + V.bypass_conveyor.length, z - 1, z + 1));
@@ -305,6 +306,9 @@ export function collisionBoxes(cfg: FiboConfig, sel: Selection, plan: Plan): Box
     const z0 = Math.min(st.zTop, st.zTop - st.dir * st.run) - 0.1, z1 = Math.max(st.zTop, st.zTop - st.dir * st.run) + 0.1;
     add(`escalera-${st.side > 0 ? '+x' : '-x'}`, st.x - st.width / 2, st.x + st.width / 2, 0, st.topY + V.mixer.railing_height, z0, z1);
   }
+  // plataforma de servicio con sus postes (sólida desde la losa: nada pasa por debajo)
+  const svc = plan.service;
+  add('plataforma', svc.xOut, -plan.mixerSection.w / 2, 0, svc.deckY + V.mixer.railing_height, svc.zMin, svc.zMax);
   const t = plan.tank;
   add('tanque', t.x - t.sizeX / 2, t.x + t.sizeX / 2, 0, P.recycling_tank.height.value, t.z - t.sizeZ / 2, t.z + t.sizeZ / 2);
   for (const w of plan.waterParts) add(`agua-${w.name}`, w.x - w.w / 2, w.x + w.w / 2, 0, w.h, w.z - w.d / 2, w.z + w.d / 2);
@@ -373,6 +377,7 @@ const ALLOWED: [RegExp, RegExp][] = [
   [/^cinta$/, /^mezclador$/],
   [/^tolvas/, /^mezclador$/],
   [/^escalera/, /^mezclador$/],
+  [/^plataforma$/, /^(mezclador|escalera|tolvas)/],
   [/^bypass$/, /^inliner$/],
   [/^silo-/, /^silo-/],
   [/^cinta$/, /^cinta$/],

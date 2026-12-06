@@ -32,7 +32,7 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   for (let i = 0; i <= ringCount; i++) rings.push(mat4(x, coneTop + (v.cylinder_height * i) / ringCount, z, Math.PI / 2, 0, 0));
   kit.inst(new TorusGeometry(R + 0.012, 0.022, 6, segs), 'paint', rings, { cast: false });
   // válvula de salida
-  kit.cyl('darkMetal', r * 1.1, r * 1.1, VS.outlet_valve_h, x, v.cone_tip_y - VS.outlet_valve_h / 2, z, 'y', 12);
+  kit.cyl('steel', r * 1.1, r * 1.1, VS.outlet_valve_h, x, v.cone_tip_y - VS.outlet_valve_h / 2, z, 'y', 12);
   // patas con riostras
   const legs: [Vec, Vec][] = [];
   const braces: [Vec, Vec][] = [];
@@ -51,7 +51,7 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   }
   kit.bars('paint', legs, VS.leg_section);
   kit.bars('paint', braces, VS.brace_section);
-  kit.inst(new CylinderGeometry(VS.leg_section * 1.3, VS.leg_section * 1.3, 0.04, 8), 'darkMetal', corners.map(([cx, cz]) => mat4(cx, 0.02, cz)), { cast: false });
+  kit.inst(new CylinderGeometry(VS.leg_section * 1.3, VS.leg_section * 1.3, 0.04, 8), 'steel', corners.map(([cx, cz]) => mat4(cx, 0.02, cz)), { cast: false });
   // Escalera con jaula (lado +X/+Z, lejos de la cinta y del big bag): tramo inferior desde el piso hasta un
   // descanso lateral con baranda; el tramo superior arranca desplazado sobre el descanso y llega a la
   // baranda del techo por una abertura. Las jaulas no atraviesan el descanso.
@@ -126,16 +126,18 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   // aros de la baranda como arcos (TorusGeometry arranca en +X y gira hacia +Y; rotado a XZ)
   const arc = new TorusGeometry(R - 0.05, 0.022, 6, segs, Math.PI * 2 - 2 * gap);
   for (const yy of [cylTop + rh, cylTop + rh * 0.5]) kit.add(arc.clone(), 'galv', mat4(x, yy, z, Math.PI / 2, 0, a2 + gap), { cast: false });
-  // logo fibo grande en la virola superior, de cara a la calle y a la vista inicial (mismo recurso que las tolvas)
+  // Rótulo "fibo" (tipográfico, provisorio: el logo oficial no está autorizado) en la virola superior: uno dentro
+  // del arco que mira al carril y a la vista inicial, y otro del lado opuesto. Sin banda alrededor.
   {
-    const vd = cfg.visual_details.hopper;
-    const lh = Math.min(1.7, v.cylinder_height * 0.22), lwid = lh * (vd.logo_plate_w / vd.logo_plate_h);
+    const aspect = 2.1;
+    const lh = Math.min(1.1, (R * 1.62) / aspect), lwid = lh * aspect;
     const arcLen = lwid / (R + 0.006);
-    const facing = -Math.PI / 4; // hacia +X/−Z
-    // CylinderGeometry: x = r·sin(θ), z = r·cos(θ) → θ = π/2 − azimut
-    const theta0 = Math.PI / 2 - facing - arcLen / 2;
-    const g = new CylinderGeometry(R + 0.006, R + 0.006, lh, 24, 1, true, theta0, arcLen);
-    kit.add(g, 'logo', mat4(x, cylTop - lh / 2 - 0.45, z), { cast: false });
+    const facing = plan.family === 'FP' ? -0.56 : -0.35; // entre +X (carril) y la cámara inicial (−Z)
+    for (const f of [facing, facing + Math.PI]) {
+      // CylinderGeometry: x = r·sin(θ), z = r·cos(θ) → θ = π/2 − azimut
+      const g = new CylinderGeometry(R + 0.006, R + 0.006, lh, 24, 1, true, Math.PI / 2 - f - arcLen / 2, arcLen);
+      kit.add(g, 'siloLabel', mat4(x, cylTop - lh / 2 - 0.6, z), { cast: false });
+    }
   }
   // tornillo de cemento: salida del cono → boca del mezclador
   const SC = cfg.visual_details.screw;
@@ -145,8 +147,8 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   const ix = x + (dirX / dl) * (dl - d * SC.inlet_offset_ratio), iz = z + (dirZ / dl) * (dl - d * SC.inlet_offset_ratio);
   const sd = cfg.parts.cement_screw.diameter.value;
   kit.tube('galv', [x, SC.outlet_y, z], [ix, SC.inlet_y, iz], sd / 2, Math.max(8, Math.round(tier.segments / 2)));
-  kit.cyl('motor', sd * 0.7, sd * 0.7, 0.35, x, SC.outlet_y - 0.05, z, 'y', 10);
-  kit.tube('darkMetal', [ix, SC.inlet_y, iz], [ix, cfg.parts.mixer.drum_top_y.value + 0.06, iz], sd / 2 * 0.9, 10);
+  kit.cyl('gearBlue', sd * 0.7, sd * 0.7, 0.35, x, SC.outlet_y - 0.05, z, 'y', 10);
+  kit.tube('steel', [ix, SC.inlet_y, iz], [ix, cfg.parts.mixer.drum_top_y.value + 0.06, iz], sd / 2 * 0.9, 10);
   if (plan.bigBag) buildBigBag(kit, cfg, plan);
   return kit.build('silo');
 }
@@ -189,7 +191,7 @@ export function buildKiosk(cfg: FiboConfig, sel: Selection, plan: Plan, lib: Mat
   const cy = K.screen_center_y.value;
   // isla de hormigón
   kit.boxOn('concrete', K.footprint.x + 0.3, 0.15, K.footprint.z + 0.3, 0, 0, 0, 0.04);
-  kit.boxOn('darkMetal', VK.base_size, 0.05, VK.base_size, 0, 0.15, 0, 0.01);
+  kit.boxOn('steel', VK.base_size, 0.05, VK.base_size, 0, 0.15, 0, 0.01);
   // poste hasta el techito
   kit.box('kiosk', ps, K.hood.top_y - 0.15, ps, -b.d / 2 - ps / 2 + 0.02, 0.15 + (K.hood.top_y - 0.15) / 2, 0, 0.02);
   // cuerpo (frente hacia +X, hacia el carril)
@@ -206,11 +208,11 @@ export function buildKiosk(cfg: FiboConfig, sel: Selection, plan: Plan, lib: Mat
   }
   if (sel.payment_pos_barcode === true) {
     const bc = VK.barcode_scanner;
-    kit.box('darkMetal', bc.d, bc.h, bc.w, b.d / 2 + bc.d / 2, cy - b.h / 2 - bc.h / 2, 0, 0.012);
+    kit.box('steel', bc.d, bc.h, bc.w, b.d / 2 + bc.d / 2, cy - b.h / 2 - bc.h / 2, 0, 0.012);
   }
   // techito
   kit.box('kiosk', K.hood.d, 0.07, K.hood.w, 0.08, K.hood.top_y - 0.035, 0, 0.025);
-  kit.box('darkMetal', K.hood.d * 0.9, 0.012, K.hood.w * 0.9, 0.08, K.hood.top_y - 0.075, 0, 0.004);
+  kit.box('steel', K.hood.d * 0.9, 0.012, K.hood.w * 0.9, 0.08, K.hood.top_y - 0.075, 0, 0.004);
   const g = kit.build('kiosk');
   g.position.set(plan.kiosk.x, 0, plan.kiosk.z);
   return g;
@@ -273,7 +275,7 @@ export function buildWater(cfg: FiboConfig, _sel: Selection, plan: Plan, lib: Ma
     const zr = alongX ? z + cross / 2 - 0.15 : c3[1];
     const xr = alongX ? c3[0] : x + cross / 2 - 0.15;
     // bomba sumergible (cuerpo + manija) y cañería de retorno, con soportes
-    kit.cyl('motor', 0.12, 0.12, 0.42, xr, wl - 0.25, zr, 'y', 12);
+    kit.cyl('steel', 0.12, 0.12, 0.42, xr, wl - 0.25, zr, 'y', 12);
     kit.tube('galv', [xr, wl - 0.04, zr], [xr, h + 0.35, zr], 0.03, 8);
     const plantX = alongX ? -toPlant * edge * -1 : 0;
     const route: [number, number, number][] = alongX
@@ -285,7 +287,7 @@ export function buildWater(cfg: FiboConfig, _sel: Selection, plan: Plan, lib: Ma
     // soporte de la cañería a mitad de camino
     const mid: [number, number, number] = [(route[0][0] + route[1][0]) / 2, h + 0.35, (route[0][2] + route[1][2]) / 2];
     kit.bar('galv', [mid[0], 0, mid[2]], [mid[0], mid[1] - 0.03, mid[2]], 0.05);
-    kit.boxOn('darkMetal', 0.18, 0.02, 0.18, mid[0], 0, mid[2], 0);
+    kit.boxOn('steel', 0.18, 0.02, 0.18, mid[0], 0, mid[2], 0);
     // desagüe del lavado del mezclador a la cámara 1 (si no está la canaleta telescópica)
     if (!plan.tank.chute) {
       const zd = alongX ? z - cross / 2 + 0.2 : c1[1];
@@ -293,15 +295,15 @@ export function buildWater(cfg: FiboConfig, _sel: Selection, plan: Plan, lib: Ma
       const pipe: [number, number, number][] = alongX
         ? [[toPlant > 0 ? -0.35 : 0.35, supY - 0.35, zd * 0.15], [toPlant > 0 ? -edge : edge, supY - 0.35, zd], [xd, h + 0.25, zd], [xd, wl + 0.05, zd]]
         : [[0, supY - 0.35, toPlant > 0 ? -0.35 : 0.35], [xd, supY - 0.35, toPlant > 0 ? -edge : edge], [xd, h + 0.25, zd], [xd, wl + 0.05, zd]];
-      for (let i = 0; i < pipe.length - 1; i++) kit.tube('darkMetal', pipe[i], pipe[i + 1], 0.06, 10);
+      for (let i = 0; i < pipe.length - 1; i++) kit.tube('steel', pipe[i], pipe[i + 1], 0.06, 10);
     }
   }
   // borde superior (marco, deja ver el agua y las 3 cámaras)
   const lip = 0.08;
-  kit.box('darkMetal', sizeX + 0.04, 0.04, lip, x, h + 0.02, z - sizeZ / 2 + lip / 2 - 0.02, 0.01, [0, 0, 0], { cast: false });
-  kit.box('darkMetal', sizeX + 0.04, 0.04, lip, x, h + 0.02, z + sizeZ / 2 - lip / 2 + 0.02, 0.01, [0, 0, 0], { cast: false });
-  kit.box('darkMetal', lip, 0.04, sizeZ, x - sizeX / 2 + lip / 2 - 0.02, h + 0.02, z, 0.01, [0, 0, 0], { cast: false });
-  kit.box('darkMetal', lip, 0.04, sizeZ, x + sizeX / 2 - lip / 2 + 0.02, h + 0.02, z, 0.01, [0, 0, 0], { cast: false });
+  kit.box('steel', sizeX + 0.04, 0.04, lip, x, h + 0.02, z - sizeZ / 2 + lip / 2 - 0.02, 0.01, [0, 0, 0], { cast: false });
+  kit.box('steel', sizeX + 0.04, 0.04, lip, x, h + 0.02, z + sizeZ / 2 - lip / 2 + 0.02, 0.01, [0, 0, 0], { cast: false });
+  kit.box('steel', lip, 0.04, sizeZ, x - sizeX / 2 + lip / 2 - 0.02, h + 0.02, z, 0.01, [0, 0, 0], { cast: false });
+  kit.box('steel', lip, 0.04, sizeZ, x + sizeX / 2 - lip / 2 + 0.02, h + 0.02, z, 0.01, [0, 0, 0], { cast: false });
   // canaleta telescópica: desde la planta hasta el tanque
   if (plan.tank.chute) {
     const fromX = -plan.plantHalfWidth + 0.1, toX = x + sizeX / 2 - 0.3;
@@ -316,14 +318,14 @@ export function buildWater(cfg: FiboConfig, _sel: Selection, plan: Plan, lib: Ma
   // Accesorios en las posiciones del plan (sin choques, ver plan.ts)
   for (const w of plan.waterParts) {
     if (w.name === 'pump') {
-      kit.boxOn('motor', w.w, w.h, w.d, w.x, 0, w.z, 0.03);
+      kit.boxOn('gearBlue', w.w, w.h, w.d, w.x, 0, w.z, 0.03);
       kit.tube('galv', [w.x, w.h, w.z], [w.x, h + 0.1, z - sizeZ / 2 + 0.1], 0.03, 8);
     } else if (w.name === 'ph') {
       kit.boxOn('kiosk', w.w, w.h, w.d, w.x, 0, w.z, 0.04);
       kit.box('screenBezel', 0.25, 0.2, 0.01, w.x, w.h * 0.7, w.z - w.d / 2 - 0.005);
     } else {
       kit.boxOn('paint', w.w, w.h, w.d, w.x, 0, w.z, 0.05);
-      kit.box('darkMetal', w.w + 0.04, 0.04, w.d + 0.04, w.x, w.h + 0.02, w.z, 0.01);
+      kit.box('steel', w.w + 0.04, 0.04, w.d + 0.04, w.x, w.h + 0.02, w.z, 0.01);
     }
   }
   return kit.build('water');
@@ -334,13 +336,13 @@ export function buildExtras(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier:
   const VG = cfg.visual_details.generator;
   if (plan.generator) {
     const { x, z, size } = plan.generator;
-    kit.boxOn('darkMetal', size.x + 0.1, VG.base_h, size.z + 0.1, x, 0, z, 0.02);
-    kit.boxOn('generator', size.x, size.h - VG.base_h, size.z, x, VG.base_h, z, 0.06);
+    kit.boxOn('steel', size.x + 0.1, VG.base_h, size.z + 0.1, x, 0, z, 0.02);
+    kit.boxOn('grating', size.x, size.h - VG.base_h, size.z, x, VG.base_h, z, 0.06);
     // rejillas
     const vents: Matrix4[] = [];
     for (let i = 0; i < 6; i++) vents.push(mat4(x - size.x * 0.32 + i * 0.07, size.h * 0.55, z + size.z / 2 + 0.004));
-    kit.inst(new PlaneGeometry(0.035, size.h * 0.45), 'darkMetal', vents, { cast: false });
-    kit.cyl('darkMetal', 0.06, 0.06, 0.35, x + size.x * 0.35, size.h + 0.17, z, 'y', 10);
+    kit.inst(new PlaneGeometry(0.035, size.h * 0.45), 'steel', vents, { cast: false });
+    kit.cyl('steel', 0.06, 0.06, 0.35, x + size.x * 0.35, size.h + 0.17, z, 'y', 10);
   }
   const ibc = cfg.parts.small_equipment.additive_ibc;
   const VI = cfg.visual_details.ibc;
@@ -355,7 +357,7 @@ export function buildExtras(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier:
       bars.push([[b.x - hx, y, b.z - hz], [b.x - hx, y, b.z + hz]], [[b.x + hx, y, b.z - hz], [b.x + hx, y, b.z + hz]]);
     }
     kit.bars('galv', bars, VI.cage_tube * 2, true, { cast: false });
-    kit.cyl('darkMetal', 0.08, 0.08, 0.06, b.x, ibc.h + 0.01, b.z, 'y', 10);
+    kit.cyl('steel', 0.08, 0.08, 0.06, b.x, ibc.h + 0.01, b.z, 'y', 10);
   }
   return kit.build('extras');
 }
