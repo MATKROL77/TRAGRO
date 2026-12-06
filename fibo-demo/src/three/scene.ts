@@ -676,20 +676,20 @@ export class FiboScene {
       case 'plant': {
         const pb = p.plantBox;
         bx = box(pb.xMin, pb.xMax, p.rimTop, pb.zMin, pb.zMax);
-        az = -150; el = 24;
+        az = -150; el = 17;
         break;
       }
       case 'mixing': {
         // Paso "Mixing & water": plataforma, escalera y tanque de agua están del lado −X
         const pb = p.plantBox;
         bx = box(pb.xMin - 1.5, pb.xMax, p.rimTop, pb.zMin, pb.zMax);
-        az = -168; el = 26;
+        az = -168; el = 17;
         break;
       }
       case 'conveyor': {
         const c = p.conveyor;
         bx = box(c.inlet.x - 1, c.endX + 1, c.outletY + 0.6, c.inlet.z - 3, c.inlet.z + 3);
-        az = -100; el = 28;
+        az = -100; el = 18;
         break;
       }
       case 'cement': {
@@ -704,7 +704,7 @@ export class FiboScene {
         for (const y of [0, ref.h]) for (const [dx, dz] of [[-ref.w / 2, -ref.l / 2], [ref.w / 2, -ref.l / 2], [-ref.w / 2, ref.l / 2], [ref.w / 2, ref.l / 2]]) pts.push(new Vector3(v.x + dx, y, v.z + dz));
         let mz = 0, mx = 0;
         for (const q of pts) { mx += q.x; mz += q.z; }
-        const dirC = this.dirFrom(-110, this.camera.aspect < 0.85 ? 30 : 22);
+        const dirC = this.dirFrom(-110, this.camera.aspect < 0.85 ? 22 : 15);
         return this.framed(pts, new Vector3(mx / pts.length, top * 0.35, mz / pts.length), dirC, 1);
       }
       case 'inlet': {
@@ -759,7 +759,7 @@ export class FiboScene {
       for (const [dx, dz] of [[-r, -r], [r, -r], [-r, r], [r, r]]) pts.push(new Vector3(s.x + dx, top, s.z + dz));
       let mx = 0, mz = 0;
       for (const q of pts) { mx += q.x; mz += q.z; }
-      return this.framed(pts, new Vector3(mx / pts.length, plantTop * 0.6, mz / pts.length), dir, fill);
+      return this.framed(pts, new Vector3(mx / pts.length, plantTop * 0.6, mz / pts.length), dir, fill * 0.94); // margen arriba: cielo sobre el silo
     }
     return this.framed(bx, target, dir, fill);
   }

@@ -242,11 +242,11 @@
       "min_distance": 6,
       "max_distance": 110,
       "azimuth_deg": -32,
-      "elevation_deg": 12,
+      "elevation_deg": 8,
       "fit_margin": 1.08,
       "min_polar_margin_deg": 3,
       "azimuth_deg_fp": -64,
-      "portrait_extra_elevation_deg": 8,
+      "portrait_extra_elevation_deg": 5,
       "kiosk_fill": 0.72
     },
     "colors": {
