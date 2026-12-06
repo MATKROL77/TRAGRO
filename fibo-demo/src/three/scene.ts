@@ -1,7 +1,7 @@
 // Controlador de la escena: renderer, cámara, render on demand, reconstrucción por subgrafos,
 // compileAsync antes de mostrar, calidad adaptativa y presets de cámara.
 import {
-  ACESFilmicToneMapping, BoxGeometry, Color, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh,
+  AgXToneMapping, BoxGeometry, Color, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh,
   PCFShadowMap, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, Vector3, WebGLRenderer, type Object3D, type Texture,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -12,7 +12,9 @@ import { t } from '../core/text';
 import { buildConveyor, type ConveyorRig } from './build-conveyor';
 import { buildExtras, buildKiosk, buildSilo, buildWater } from './build-equipment';
 import { buildPlant } from './build-plant';
-import { buildContactShadows, buildDimensions, buildGround, buildLane, buildPad, buildVehicle } from './build-site';
+import { buildContactShadows, buildDimensions, buildPad, buildVehicle } from './build-site';
+import { buildFar, buildField, buildRoad, buildYard, buildYardProps, yardRect } from './build-yard';
+import { HORIZON, loadKtx, loadSky, resetSky, SUN_COLOR, SUN_DIR, type Sky } from './env-assets';
 import { MaterialLib } from './materials';
 import type { Post } from './post';
 import { collisionBoxes, collisions, computePlan, type Box2, type Plan } from './plan';
@@ -37,12 +39,16 @@ export interface SceneEvents {
   onInteract?(): void;
 }
 
-type Slot = 'ground' | 'pad' | 'lane' | 'contact' | 'plant' | 'conveyor' | 'silo' | 'kiosk' | 'water' | 'extras' | 'vehicle' | 'dims';
-const SLOTS: Slot[] = ['ground', 'pad', 'lane', 'contact', 'plant', 'conveyor', 'silo', 'kiosk', 'water', 'extras', 'vehicle', 'dims'];
+type Slot = 'field' | 'yard' | 'yardProps' | 'far' | 'pad' | 'road' | 'contact' | 'plant' | 'conveyor' | 'silo' | 'kiosk' | 'water' | 'extras' | 'vehicle' | 'dims';
+const SLOTS: Slot[] = ['field', 'yard', 'yardProps', 'far', 'pad', 'road', 'contact', 'plant', 'conveyor', 'silo', 'kiosk', 'water', 'extras', 'vehicle', 'dims'];
+/** Slots que solo existen en la escena "Site" (en "Studio" queda la losa de la planta). */
+const SITE_ONLY: Slot[] = ['field', 'yard', 'yardProps', 'far', 'road'];
 const INTRO: Slot[] = ['plant', 'silo', 'kiosk', 'water', 'extras', 'conveyor'];
 
 /** Fondo del modo Studio (color de interfaz, no dato del producto). */
 const STUDIO_BG = '#eceeed';
+/** Intensidades calibradas con AgX (escena, no producto). */
+const LIGHT = { site: { sun: 2.6, env: 0.55, hemi: 0.15 }, studio: { sun: 2.4, env: 0.5, hemi: 0.35 } };
 const r2 = (n: number) => Math.round(n * 20) / 20;
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
@@ -117,7 +123,8 @@ export class FiboScene {
     this.scene.fog = new Fog(bg, 70, 160);
     this.hemi = new HemisphereLight(0xffffff, new Color(cfg.visual_details.colors.ground), 0.4);
     this.scene.add(this.hemi);
-    this.sun.position.set(20, 26, 12);
+    this.sun.color.set(SUN_COLOR);
+    this.sun.position.copy(SUN_DIR).multiplyScalar(40);
     this.scene.add(this.sun, this.sun.target);
 
     this.createRenderer();
@@ -192,8 +199,8 @@ export class FiboScene {
   private createRenderer(): void {
     const old = this.renderer;
     const renderer = new WebGLRenderer({ antialias: this.settings.antialias, powerPreference: 'high-performance', alpha: false, stencil: false });
-    renderer.toneMapping = ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMapping = AgXToneMapping;
+    renderer.toneMappingExposure = 1.0;
     renderer.shadowMap.autoUpdate = false;
     renderer.debug.checkShaderErrors = !import.meta.env.PROD;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.settings.maxPixelRatio));
@@ -220,6 +227,13 @@ export class FiboScene {
     pmrem.dispose();
     this.scene.environment = this.envTex;
     this.scene.environmentIntensity = 0.38;
+    if (old) {
+      // El entorno PMREM del cielo pertenece al contexto anterior.
+      this.sky = null;
+      resetSky();
+      if (this.ready) this.loadMedia();
+    }
+    if (this.view) this.applyAtmosphere();
 
     const target = this.controls?.target.clone();
     this.controls?.dispose();
@@ -274,6 +288,8 @@ export class FiboScene {
     this.requestRender();
     // Precompila los materiales de todos los opcionales en tiempo ocioso, después del primer frame.
     this.idle(() => this.warmup());
+    // Cielo HDRI y texturas del tier: se piden después del primer frame.
+    this.idle(async () => this.loadMedia());
   }
 
   /** Para pruebas: choques entre piezas en la configuración actual (debe ser []). */
@@ -341,9 +357,12 @@ export class FiboScene {
   private slotKey(slot: Slot): string {
     const s = this.sel, p = this.plan, t = this.settings.tier;
     switch (slot) {
-      case 'ground': return t;
+      case 'field': return t;
+      case 'yard': return [t, ...Object.values(yardRect(p)).map(r2)].join();
+      case 'yardProps': return [t, ...Object.values(yardRect(p)).map(r2), r2(p.pad.xMin), r2(p.pad.zMin), r2(p.pad.zMax), r2(p.lane.x)].join();
+      case 'far': return [t, r2((p.content.xMin + p.content.xMax) / 2), r2((p.content.zMin + p.content.zMax) / 2), r2(p.lane.x)].join();
       case 'pad': return [t, r2(p.pad.xMin), r2(p.pad.xMax), r2(p.pad.zMin), r2(p.pad.zMax)].join();
-      case 'lane': return [t, p.lane.zCenter, p.lane.length, p.lane.width, p.lane.dir, p.vehicle.z].join();
+      case 'road': return [t, ...Object.values(yardRect(p)).map(r2), p.lane.zCenter, p.lane.width, p.lane.dir, r2(p.vehicle.z), r2(p.kiosk.z), r2(p.conveyor.inlet.z), r2(p.conveyor.endX), p.conveyor.frameWidth].join();
       case 'contact': return [t, JSON.stringify(p.plantBox), p.silo.key, p.silo.x, p.tank.x, p.tank.z, p.generator?.kva].join();
       case 'plant': return [t, s.model, s.conveyor_type, s.inliner_config, s.hopper_extended_sides, s.hopper_cover, s.vibrators, s.bulk_bag_splitters, s.dust_filter, s.fibre_dispenser, s.aggregate_bypass_conveyor].join();
       case 'conveyor': return [t, s.model, s.conveyor_type, s.conveyor_length, s.pivoting_conveyor].join();
@@ -359,9 +378,12 @@ export class FiboScene {
   private async buildSlot(slot: Slot): Promise<Group | null> {
     const { cfg, sel, plan, lib, settings } = this;
     switch (slot) {
-      case 'ground': return buildGround(cfg, lib, settings);
+      case 'field': return buildField(cfg, plan, lib, settings);
+      case 'yard': return buildYard(cfg, plan, lib, settings);
+      case 'yardProps': return buildYardProps(cfg, plan, lib, settings);
+      case 'far': return buildFar(plan, lib, settings);
       case 'pad': return buildPad(cfg, plan, lib, settings);
-      case 'lane': return buildLane(cfg, plan, lib, settings);
+      case 'road': return buildRoad(cfg, plan, lib, settings);
       case 'contact': return buildContactShadows(plan, lib, settings);
       case 'plant': return buildPlant(cfg, sel, plan, lib, settings, yieldTask);
       case 'conveyor': {
@@ -440,7 +462,7 @@ export class FiboScene {
     const endX = c.inlet.x + Math.sqrt(Math.max(0, c.length ** 2 - (Math.sin(angle) * c.length) ** 2));
     // desplazamiento del kiosco respecto del fin de la cinta (layout + lo que haya corrido el resolvedor)
     const dx = this.plan.kiosk.x - c.endX;
-    const kiosk = this.slots.kiosk.group, lane = this.slots.lane.group, veh = this.slots.vehicle.group;
+    const kiosk = this.slots.kiosk.group, lane = this.slots.road.group, veh = this.slots.vehicle.group;
     if (kiosk) kiosk.position.set(endX + dx, 0, this.plan.kiosk.z);
     if (lane) lane.position.x = endX;
     if (veh) {
@@ -455,12 +477,46 @@ export class FiboScene {
     const dims = this.slots.dims.group;
     if (dims) dims.visible = this.view.show_dimensions;
     const site = this.view.environment !== 'studio';
-    for (const k of ['ground', 'lane'] as const) { const g = this.slots[k].group; if (g) g.visible = site; }
-    const bg = new Color(site ? this.cfg.visual_details.colors.background : STUDIO_BG);
-    (this.scene.background as Color).copy(bg);
-    (this.scene.fog as Fog).color.copy(bg);
+    for (const k of SITE_ONLY) { const g = this.slots[k].group; if (g) g.visible = site; }
+    const pad = this.slots.pad.group;
+    if (pad) pad.visible = !site;
+    this.applyAtmosphere();
     this.renderer.shadowMap.needsUpdate = true;
     this.labels.domElement.style.display = this.view.show_dimensions ? '' : 'none';
+  }
+
+  /** Cielo, entorno, bruma y luces según Site/Studio y lo que ya se haya descargado. */
+  private sky: Sky | null = null;
+  private applyAtmosphere(): void {
+    const site = this.view?.environment !== 'studio';
+    const fog = this.scene.fog as Fog;
+    const L = site ? LIGHT.site : LIGHT.studio;
+    if (site) {
+      this.scene.background = this.sky ? this.sky.background : new Color(HORIZON);
+      this.scene.environment = this.sky ? this.sky.env : this.envTex;
+      fog.color.set(HORIZON);
+      fog.near = 70; fog.far = 380;
+    } else {
+      this.scene.background = new Color(STUDIO_BG);
+      this.scene.environment = this.envTex;
+      fog.color.set(STUDIO_BG);
+      fog.near = 70; fog.far = 160;
+    }
+    this.scene.environmentIntensity = L.env;
+    this.sun.intensity = L.sun;
+    this.hemi.intensity = L.hemi;
+  }
+
+  /** Después del primer frame: cielo HDRI y texturas KTX2 del tier (desde KV). */
+  private loadMedia(): void {
+    const gl = this.renderer;
+    void loadSky(gl, this.settings.tier).then((sky) => {
+      if (this.disposed || gl !== this.renderer) return;
+      this.sky = sky;
+      this.applyAtmosphere();
+      this.requestRender();
+    }).catch((e: unknown) => console.warn('sky unavailable', e));
+    void this.lib.upgrade((n) => loadKtx(gl, n), this.settings.tier).then(() => { if (!this.disposed) this.requestRender(); }).catch((e: unknown) => console.warn('textures unavailable', e));
   }
 
   private applyView(view: ViewState, initial: boolean): void {
@@ -482,9 +538,9 @@ export class FiboScene {
     const half = Math.max(p.xMax - p.xMin, p.zMax - p.zMin) / 2 + 4;
     const cam = this.sun.shadow.camera;
     this.sun.target.position.set(cx, 0, cz);
-    this.sun.position.set(cx + 20, 26, cz + 12);
+    this.sun.position.set(cx, 0, cz).addScaledVector(SUN_DIR, 45);
     cam.left = -half; cam.right = half; cam.top = half; cam.bottom = -half;
-    cam.near = 1; cam.far = 90;
+    cam.near = 1; cam.far = 110;
     cam.updateProjectionMatrix();
     this.sun.target.updateMatrixWorld();
     this.renderer.shadowMap.needsUpdate = true;
@@ -822,6 +878,7 @@ export class FiboScene {
       if (angle !== undefined && this.rig) { this.rig.setAngle(angle); this.placeDynamic(); }
       oldLib.dispose();
       this.idle(() => this.warmup());
+      this.loadMedia();
     }
     this.syncPost();
     this.events.onTierChange?.(this.settings.tier, this.choice);
@@ -865,6 +922,10 @@ export class FiboScene {
     this.envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     pmrem.dispose();
     this.scene.environment = this.envTex;
+    this.sky = null;
+    resetSky();
+    this.loadMedia();
+    this.applyAtmosphere();
     this.renderer.shadowMap.needsUpdate = true;
     this.requestRender();
   };

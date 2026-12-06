@@ -10,6 +10,7 @@ const URL_BASE = 'https://fibo-collect-demo.matiascolimodio.workers.dev';
 
 if (!process.argv.includes('--skip-build')) run('npm run build');
 run('npx wrangler d1 migrations apply fibo-collect-demo-quotes --remote');
+run('node scripts/kv-assets.mjs');
 run('npx wrangler deploy');
 
 const html = readFileSync('dist/index.html', 'utf8');

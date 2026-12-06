@@ -20,6 +20,7 @@ const check = (ok, msg) => { if (ok) console.log(`  ✓ ${msg}`); else { console
 
 console.log('D1 local: migraciones');
 execSync('npx wrangler d1 migrations apply fibo-collect-demo-quotes --local', { cwd: root, env, stdio: 'ignore' });
+execSync('node scripts/kv-assets.mjs --local', { cwd: root, env, stdio: 'inherit' });
 console.log('Levantando wrangler dev…');
 const dev = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(PORT), '--ip', '127.0.0.1', '--show-interactive-dev-session=false'], { cwd: root, env, stdio: ['ignore', 'pipe', 'pipe'] });
 let devLog = '';

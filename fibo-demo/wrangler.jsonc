@@ -25,6 +25,10 @@
   "send_email": [
     { "name": "SEND_EMAIL" }
   ],
+  // HDRI, texturas KTX2 y transcoder Basis (demasiado grandes para el módulo): scripts/kv-assets.mjs.
+  "kv_namespaces": [
+    { "binding": "ASSETS_KV", "id": "824cdb5380494404ae4d4c44496068bd" }
+  ],
   "vars": {
     "QUOTE_EMAIL_TO": "",
     "QUOTE_EMAIL_FROM": ""

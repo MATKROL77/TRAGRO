@@ -5,3 +5,4 @@ test-results/
 *.log
 .dev.vars
 src/worker/assets.generated.ts
+.kv-assets.json

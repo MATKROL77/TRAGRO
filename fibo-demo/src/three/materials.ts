@@ -1,15 +1,17 @@
 // Biblioteca de materiales compartidos. Colores de colors.materials y visual_details.colors.
 import { Color, DoubleSide, MeshBasicMaterial, MeshStandardMaterial, type Material, type Texture } from 'three';
 import type { FiboConfig } from '../config/types';
+import { addDirt, addEdgeWear } from './patch';
 import type { TierSettings } from './quality';
-import { beltTexture, gridAlpha, logoTexture, noiseTexture, radialFade, radialShadow, screenTexture } from './textures';
+import { beltTexture, gridAlpha, hazardTexture, logoTexture, noiseTexture, radialFade, radialShadow, screenTexture, signTexture, yardTexture } from './textures';
 import logoSvg from '../assets/brand/fibointercon_globe-square.min.svg?raw';
 
 export type MatKey =
   | 'paint' | 'hopperDark' | 'galv' | 'convFrame' | 'belt' | 'rubber' | 'kiosk' | 'screen' | 'screenBezel'
   | 'concrete' | 'asphalt' | 'marking' | 'mesh' | 'ground' | 'sand' | 'gravel' | 'water' | 'grating'
   | 'pickup' | 'glass' | 'tyre' | 'bigBag' | 'ibc' | 'generator' | 'motor' | 'coverAuto' | 'coverPvc'
-  | 'logo' | 'darkMetal' | 'ghost' | 'shadow' | 'dimLine';
+  | 'logo' | 'darkMetal' | 'ghost' | 'shadow' | 'dimLine'
+  | 'yard' | 'grass' | 'curb' | 'block' | 'fenceMesh' | 'flag' | 'sign' | 'hazard' | 'laneDecal' | 'foliage' | 'bark' | 'shed' | 'shedRoof' | 'lamp';
 
 export class MaterialLib {
   readonly m: Record<MatKey, Material>;
@@ -38,11 +40,21 @@ export class MaterialLib {
     const vd = cfg.visual_details;
     const logo = tex(logoTexture(Math.min(1024, s * 2), logoSvg, { plate: V.logo_plate, green: V.logo_green, word: vd.logo_word, aspect: vd.hopper.logo_plate_w / vd.hopper.logo_plate_h }, onTextureUpdate));
 
+    const yardMap = tex(yardTexture(Math.min(1024, s * 2)));
+    yardMap.repeat.set(1 / 8, 1 / 8);
+    const grassMap = tex(noiseTexture(Math.min(s, 512), 41, { contrast: 0.6, speckles: 2200, speckleSize: 1.3, blotches: 30 }));
+    grassMap.repeat.set(1 / 6, 1 / 6);
+    const fenceAlpha = tex(gridAlpha(256, 12, 0.14));
+    fenceAlpha.repeat.set(1, 1);
+    const signs = tex(signTexture(256));
+    const hazard = tex(hazardTexture(64));
+    asphaltMap.repeat.set(1 / 4, 1 / 4);
+
     const std = (hex: string, roughness: number, metalness = 0, extra: Partial<MeshStandardMaterial> = {}) =>
       Object.assign(new MeshStandardMaterial({ color: new Color(hex), roughness, metalness }), extra);
 
     this.m = {
-      paint: std(C.plant_paint.hex, 0.5, 0.15),
+      paint: std(C.plant_paint.hex, 0.4, 0.12),
       hopperDark: std(C.hopper_dark.hex, 0.6, 0.2),
       galv: std(C.galvanised_steel.hex, 0.42, 0.75),
       convFrame: std(C.conveyor_frame.hex, 0.55, 0.35),
@@ -74,8 +86,28 @@ export class MaterialLib {
       ghost: new MeshBasicMaterial({ color: new Color(B.accent.hex), transparent: true, opacity: 0.22, depthWrite: false }),
       shadow: new MeshBasicMaterial({ color: 0x000000, alphaMap: shadow, transparent: true, opacity: vd.site.contact_shadow_opacity, depthWrite: false }),
       dimLine: new MeshBasicMaterial({ color: new Color(V.dimension_line), depthTest: false, transparent: true }),
+      // Predio (colores de escena, no datos del producto)
+      yard: std('#ffffff', 0.92, 0, { map: yardMap }),
+      grass: std('#7d8c5a', 1, 0, { map: grassMap }),
+      curb: std('#c9c7c0', 0.85, 0),
+      block: std('#b9b6ad', 0.95, 0, { map: concreteMap }),
+      fenceMesh: std('#9aa1a3', 0.45, 0.7, { alphaMap: fenceAlpha, alphaTest: 0.5, side: DoubleSide }),
+      flag: std('#ffffff', 0.8, 0, { map: logo, side: DoubleSide }),
+      sign: std('#ffffff', 0.55, 0, { map: signs }),
+      hazard: std('#ffffff', 0.6, 0.05, { map: hazard }),
+      laneDecal: std(C.lane_marking.hex, 0.75, 0, { transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }),
+      foliage: std('#4f6440', 0.95, 0, { flatShading: true }),
+      bark: std('#5a4a3a', 1, 0),
+      shed: std('#c3c8ca', 0.6, 0.4),
+      shedRoof: std('#8d969a', 0.55, 0.5),
+      lamp: new MeshBasicMaterial({ color: new Color('#fff6dc') }),
     };
     (this.m.paint as MeshStandardMaterial).side = DoubleSide;
+    // Pintura semibrillante con suciedad por altura y desgaste de cantos (este último desde medium).
+    addDirt(this.m.paint as MeshStandardMaterial, { top: 1.3, bottom: 0.02, amount: 0.42 });
+    addDirt(this.m.galv as MeshStandardMaterial, { top: 0.8, bottom: 0.0, amount: 0.3 });
+    addDirt(this.m.hopperDark as MeshStandardMaterial, { top: 1.0, bottom: 0.0, amount: 0.3 });
+    if (tier.tier !== 'low') addEdgeWear(this.m.paint as MeshStandardMaterial, { amount: 0.55 });
     for (const k of ['paint', 'sand', 'gravel'] as MatKey[]) (this.m[k] as MeshStandardMaterial).side = DoubleSide;
   }
 
@@ -88,6 +120,41 @@ export class MaterialLib {
   /** Avanza la textura de la banda (m/s → repeticiones). */
   get beltMap(): Texture | null {
     return (this.m.belt as MeshStandardMaterial).map;
+  }
+
+  /** Pintura del carril (depende del plan): reemplaza la textura anterior. */
+  setLaneDecal(t: Texture): void {
+    const m = this.m.laneDecal as MeshStandardMaterial;
+    m.map?.dispose();
+    m.map = t;
+    m.alphaMap = t;
+    m.needsUpdate = true;
+  }
+
+  /** Texturas PBR KTX2 por tier (después del primer frame). Las UV de suelo están en metros. */
+  async upgrade(load: (name: string) => Promise<Texture>, tier: 'low' | 'medium' | 'high'): Promise<void> {
+    if (tier === 'low') return;
+    const set = (k: MatKey, props: Partial<Record<'map' | 'normalMap' | 'roughnessMap', Texture>>, tile: number, color?: string) => {
+      const m = this.m[k] as MeshStandardMaterial;
+      for (const [slot, t] of Object.entries(props) as [keyof typeof props, Texture][]) {
+        t.repeat.set(1 / tile, 1 / tile);
+        (m as unknown as Record<string, Texture>)[slot] = t;
+      }
+      if (props.roughnessMap) m.roughness = 1;
+      if (color) m.color.set(color);
+      m.needsUpdate = true;
+    };
+    const high = tier === 'high';
+    const [ac, an, ar, fc, gc] = await Promise.all(['asphalt_color', 'asphalt_normal', 'asphalt_rough', 'field_color', 'gravel_color'].map(load));
+    set('asphalt', { map: ac, normalMap: an, roughnessMap: ar }, 5, '#ffffff');
+    set('grass', { map: fc }, 3, '#ffffff');
+    set('gravel', { map: gc }, 1.2, '#ffffff');
+    if (high) {
+      const [fn, gn, gvc, gvn, gvr] = await Promise.all(['field_normal', 'gravel_normal', 'galvanized_color', 'galvanized_normal', 'galvanized_rough'].map(load));
+      set('grass', { normalMap: fn }, 3);
+      set('gravel', { normalMap: gn }, 1.2);
+      set('galv', { map: gvc, normalMap: gvn, roughnessMap: gvr }, 2, '#ffffff');
+    }
   }
 
   all(): Material[] {

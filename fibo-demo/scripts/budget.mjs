@@ -37,7 +37,8 @@ for (const p of files.sort()) {
 const html = readFileSync(join(dist, 'index.html'), 'utf8');
 const css = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('');
 const cssGz = gz(Buffer.from(css));
-const raster = files.filter((f) => /\.(png|jpe?g|webp|gif|avif)$/i.test(f));
+// Raster permitido solo como HDRI/fondo y texturas (brief v2, sección B).
+const raster = files.filter((f) => /\.(png|jpe?g|webp|gif|avif)$/i.test(f) && !/[\\/](env|tex)[\\/]/.test(f));
 
 console.log('\nArchivo'.padEnd(52) + 'KB'.padStart(8) + 'gzip KB'.padStart(10) + '  tipo');
 for (const [f, s, g, k] of rows) console.log(f.padEnd(51) + s.padStart(8) + g.padStart(10) + '  ' + k);
@@ -48,3 +49,17 @@ if (cssGz > BUDGET.css) { console.error('✗ CSS supera el presupuesto'); fail =
 if (raster.length) { console.error('✗ Hay imágenes raster:', raster.join(', ')); fail = true; }
 if (fail) { console.error('\nPresupuestos: FALLA'); process.exit(1); }
 console.log('Presupuestos: OK\n');
+
+// Medios por tier (HDRI + texturas, servidos desde KV).
+const tiers = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../src/three/media-tiers.json'), 'utf8'));
+const MEDIA = { low: 2.5 * KB * KB, medium: 8 * KB * KB, high: 8 * KB * KB };
+let mediaFail = false;
+for (const t of ['low', 'medium', 'high']) {
+  const sum = tiers[t].reduce((a, f) => a + statSync(join(dist, f)).size, 0);
+  const ok = sum <= MEDIA[t];
+  if (!ok) mediaFail = true;
+  console.log(`Medios ${t}: ${(sum / KB / KB).toFixed(2)} MB (máx ${MEDIA[t] / KB / KB})${ok ? '' : ' ✗'}`);
+}
+const js3d = rows.filter((r) => r[3].startsWith('3D')).reduce((a, r) => a + Number(r[2]), 0);
+console.log(`Código 3D: ${js3d.toFixed(1)} KB gzip (máx 280)`);
+if (mediaFail || js3d > 280) { console.error('Presupuestos de medios/3D: FALLA'); process.exit(1); }

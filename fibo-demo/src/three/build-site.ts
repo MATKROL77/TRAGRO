@@ -1,5 +1,5 @@
 // Sitio: suelo, losa, carril con demarcación, sombras de contacto, pickup de referencia y cotas.
-import { BoxGeometry, BufferGeometry, CircleGeometry, CylinderGeometry, ExtrudeGeometry, Group, Mesh, PlaneGeometry, Shape } from 'three';
+import { BoxGeometry, BufferGeometry, CylinderGeometry, ExtrudeGeometry, Group, Mesh, PlaneGeometry, Shape } from 'three';
 import { CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import type { FiboConfig, Selection } from '../config/types';
 import { len, t } from '../core/text';
@@ -16,18 +16,6 @@ function planarUV(g: BufferGeometry, scale: number, ox = 0, oz = 0): BufferGeome
   return g;
 }
 
-export function buildGround(cfg: FiboConfig, lib: MaterialLib, tier: TierSettings): Group {
-  const kit = new Kit(lib, tier);
-  const size = cfg.visual_details.site.ground_size;
-  const th = cfg.parts.site.pad_thickness.value;
-  // Piso de estudio: se funde con el fondo (alphaMap radial) y no deja un horizonte duro.
-  const g = new CircleGeometry(size / 2, 64);
-  kit.add(g, 'ground', mat4(0, -th, 0, -Math.PI / 2, 0, 0), { cast: false, receive: true });
-  const grp = kit.build('ground');
-  grp.traverse((o) => { o.renderOrder = -1; });
-  return grp;
-}
-
 export function buildPad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: TierSettings): Group {
   const kit = new Kit(lib, tier);
   const th = cfg.parts.site.pad_thickness.value;
@@ -42,32 +30,6 @@ export function buildPad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: Ti
   for (let z = Math.ceil(p.zMin / 4) * 4; z < p.zMax; z += 4) joints.push(mat4((p.xMin + p.xMax) / 2, 0.001, z, 0, Math.PI / 2, 0, 1, 1, w));
   kit.inst(new BoxGeometry(0.012, 0.002, 1), 'darkMetal', joints, { cast: false, receive: false });
   return kit.build('pad');
-}
-
-/** Carril de asfalto (en X = 0 local; se traslada al fin de la cinta). */
-export function buildLane(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: TierSettings): Group {
-  const kit = new Kit(lib, tier);
-  const th = cfg.parts.site.pad_thickness.value;
-  const VS = cfg.visual_details.site;
-  const { width, length, zCenter } = plan.lane;
-  const g = new BoxGeometry(width, th, length);
-  g.translate(0, -th / 2 + 0.004, zCenter);
-  kit.add(planarUV(g, 4), 'asphalt', undefined, { cast: false, receive: true });
-  const mw = VS.lane_marking_width;
-  const y = 0.006;
-  const dashes = [];
-  for (const sx of [-1, 1]) {
-    let z = zCenter - length / 2 + 0.5;
-    while (z + VS.dash_length < zCenter + length / 2) {
-      dashes.push(mat4(sx * (width / 2 - 0.2), y, z + VS.dash_length / 2, 0, 0, 0, 1, 1, VS.dash_length));
-      z += VS.dash_length + VS.dash_gap;
-    }
-  }
-  kit.inst(new BoxGeometry(mw, 0.004, 1), 'marking', dashes, { cast: false });
-  // líneas de detención: kiosco y salida de la cinta
-  const front = plan.vehicle.z + plan.vehicle.dir * cfg.parts.site.reference_vehicle.l / 2 + plan.vehicle.dir * 0.35;
-  kit.box('marking', width - 0.6, 0.004, VS.stop_line_width, 0, y, front, 0, [0, 0, 0], { cast: false });
-  return kit.build('lane');
 }
 
 /** Sombras de contacto falsas (todas en low; solo la planta en tiers con sombras reales). */

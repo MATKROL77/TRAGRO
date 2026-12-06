@@ -1,0 +1,6 @@
+{
+  "_doc": "Archivos que descarga cada tier (servidos desde KV). scripts/budget.mjs controla los totales: low ≤ 2,5 MB, high ≤ 8 MB.",
+  "low": ["/env/sky_1k.hdr"],
+  "medium": ["/env/sky_1k.hdr", "/env/sky_4k.jpg", "/basis/basis_transcoder.js", "/basis/basis_transcoder.wasm", "/tex/asphalt_color.ktx2", "/tex/asphalt_normal.ktx2", "/tex/asphalt_rough.ktx2", "/tex/field_color.ktx2", "/tex/gravel_color.ktx2"],
+  "high": ["/env/sky_1k.hdr", "/env/sky_4k.jpg", "/basis/basis_transcoder.js", "/basis/basis_transcoder.wasm", "/tex/asphalt_color.ktx2", "/tex/asphalt_normal.ktx2", "/tex/asphalt_rough.ktx2", "/tex/field_color.ktx2", "/tex/field_normal.ktx2", "/tex/gravel_color.ktx2", "/tex/gravel_normal.ktx2", "/tex/galvanized_color.ktx2", "/tex/galvanized_normal.ktx2", "/tex/galvanized_rough.ktx2"]
+}

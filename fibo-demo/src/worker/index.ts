@@ -12,6 +12,8 @@ export interface Env {
   /** Binding de Static Assets (opcional: en este entorno se usan archivos embebidos). */
   ASSETS?: Fetcher;
   DB: D1Database;
+  /** HDRI, texturas y transcoder (ver scripts/kv-assets.mjs). */
+  ASSETS_KV?: KVNamespace;
   QUOTE_LIMITER?: { limit(opts: { key: string }): Promise<{ success: boolean }> };
   SEND_EMAIL?: { send(message: unknown): Promise<void> };
   QUOTE_EMAIL_TO?: string;
@@ -243,6 +245,6 @@ export default {
       return json(404, { error: 'not_found' });
     }
     if (env.ASSETS && !hasEmbeddedAssets()) return env.ASSETS.fetch(request);
-    return serveEmbedded(request);
+    return serveEmbedded(request, env.ASSETS_KV);
   },
 } satisfies ExportedHandler<Env>;
