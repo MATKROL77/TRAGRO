@@ -3,7 +3,7 @@
 import type { FiboConfig, OptionDef, OptionValue, Selection } from '../config/types';
 import { valueLabel } from '../core/price';
 import { availability, hopperCount, modelOf, optionMax, valueAllowed } from '../core/rules';
-import { len, money, moneyDelta, t } from '../core/text';
+import { has, len, money, moneyDelta, t } from '../core/text';
 import { h, nextId } from './dom';
 
 export interface PanelHandlers {
@@ -80,8 +80,7 @@ function buildControl(cfg: FiboConfig, opt: OptionDef, handlers: PanelHandlers):
   const msgId = `${id}-msg`;
   const labelText = opt.id === 'inliner_config' ? t(cfg, 'inliner_configs.label') : opt.id === 'model' ? t(cfg, 'groups.model') : t(cfg, `options.${opt.id}.label`);
   const descKey = `options.${opt.id}.description`;
-  let desc = '';
-  try { desc = t(cfg, descKey); } catch { /* sin descripción */ }
+  const desc = has(cfg, descKey) ? t(cfg, descKey) : '';
   const msg = h('p', { class: 'opt-msg', id: msgId, hidden: true });
   const badge = h('span', { class: 'badge', hidden: true });
   const descEl = desc ? h('p', { class: 'opt-desc', id: descId, text: desc }) : null;

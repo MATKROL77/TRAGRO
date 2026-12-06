@@ -1,7 +1,7 @@
 // Reglas de opciones leídas del JSON: applies_to, value_applies_to, requires, allowed_by, max_rule.
 // Funciones puras, compartidas por la UI, la escena y el Worker.
 import type { Family, FiboConfig, InlinerConfig, Model, OptionDef, OptionValue, Selection } from '../config/types';
-import { t } from './text';
+import { has, t } from './text';
 
 export function modelById(cfg: FiboConfig, id: string): Model {
   const m = cfg.models.find((x) => x.id === id);
@@ -38,7 +38,7 @@ export interface Availability {
 
 function requirementMessage(cfg: FiboConfig, opt: OptionDef): string {
   const specific = `messages.${opt.id.replace(/_kit$/, '')}_requires_${String(opt.requires?.[0]?.equals ?? '').replace(/_\d+$/, '')}`;
-  try { return t(cfg, specific); } catch { /* genérico */ }
+  if (has(cfg, specific)) return t(cfg, specific);
   const req = opt.requires?.[0];
   const reqLabel = req ? t(cfg, `options.${req.option}.values.${String(req.equals)}`) : '';
   return t(cfg, 'badges.requires', { option: reqLabel });
