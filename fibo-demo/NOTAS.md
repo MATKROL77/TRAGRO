@@ -148,3 +148,10 @@ Referencias visuales (solo miradas, no incluidas en el repo): foto principal de 
 - **Rótulo del silo:** panel oscuro rectangular con "fibo" en blanco (sin isotipo) en el tercio superior, en lugar de la etiqueta blanca.
 - **Agua:** la impulsión no cruza la plataforma: pasa sobre el pasillo a 2,58 m y sigue por encima de la baranda del extremo (no sobre la zona de paso).
 - No se pudo bajar `fibo-Collect-F-Model.png` (el sitio responde 406 a la descarga automática): esa comparación se hizo solo contra Videbaek, la foto principal y el render del FP.
+
+### Última ronda (mezclador, rótulos, chapa de las tolvas, anclajes)
+
+- **"Arrugas" de las tolvas, causa real:** algunas caras de la tolva estaban orientadas hacia adentro. El material es de doble cara, pero la pasada de oclusión ambiental (tier high) usa un material de reemplazo que descarta las caras traseras, así que "veía" el montículo de árido a través de la chapa y lo dibujaba como una franja ondulada. Ahora la chapa interior mira hacia adentro y la piel exterior hacia afuera (`orient` en `build-plant.ts`). Además, las chapas planas grandes (tolvas, paneles, tanque) usan una pintura más mate (`paintFlat`, también recibe el color elegido).
+- **Tolvas:** labio plegado inclinado hacia afuera; recuadro oscuro con "fibo" en blanco (sin isotipo) y número de tolva al lado, en las dos caras largas. El número y su posición: según la foto de Videbaek.
+- **Mezclador:** motor y reductor en negro, cierres de palanca en el borde de la tapa, cubiertas de chapa antideslizante en pendiente desde las tolvas hasta la tapa, faldón semicircular y manga de descarga negra. Sus cotas (Ø, altura) siguen siendo las del JSON.
+- **Anclajes para la animación:** `rig.anchors()` / `userData.anchors()` en el grupo `conveyor` (`tail`, `head`, `sockTop`, `sockBottom`, `sockRadius`, `beltMaterial`) y `userData.anchors` en el grupo `plant` (`mixerGate`, `mixerOutlet`, `gateSize`). Coordenadas de la escena.

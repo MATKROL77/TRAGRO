@@ -37,6 +37,30 @@ function legsAndBraces(c: Ctx, xs: number[], zs: number[], legTopY: number) {
   basePlates(c, legs.map(([a]) => [a[0], a[2]] as [number, number]), ls * 2.2);
 }
 
+/**
+ * Orienta las caras de una tolva (geometría sin índices) hacia afuera o hacia adentro respecto de un punto interior.
+ * Las pasadas con material de reemplazo (oclusión ambiental) descartan las caras traseras aunque el material sea
+ * de doble cara: con caras mal orientadas se "veía" el árido a través de la chapa, como una arruga.
+ */
+function orient<T extends BufferGeometry>(g: T, cx: number, cy: number, cz: number, outward: boolean): T {
+  const p = g.attributes.position, uv = g.attributes.uv;
+  for (let i = 0; i < p.count; i += 3) {
+    const ax = p.getX(i), ay = p.getY(i), az = p.getZ(i);
+    const ux = p.getX(i + 1) - ax, uy = p.getY(i + 1) - ay, uz = p.getZ(i + 1) - az;
+    const vx = p.getX(i + 2) - ax, vy = p.getY(i + 2) - ay, vz = p.getZ(i + 2) - az;
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const mx = (ax + p.getX(i + 1) + p.getX(i + 2)) / 3 - cx, my = (ay + p.getY(i + 1) + p.getY(i + 2)) / 3 - cy, mz = (az + p.getZ(i + 1) + p.getZ(i + 2)) / 3 - cz;
+    if ((nx * mx + ny * my + nz * mz > 0) !== outward) {
+      const bx = p.getX(i + 1), by = p.getY(i + 1), bz = p.getZ(i + 1);
+      p.setXYZ(i + 1, p.getX(i + 2), p.getY(i + 2), p.getZ(i + 2));
+      p.setXYZ(i + 2, bx, by, bz);
+      if (uv) { const tu = uv.getX(i + 1), tv = uv.getY(i + 1); uv.setXY(i + 1, uv.getX(i + 2), uv.getY(i + 2)); uv.setXY(i + 2, tu, tv); }
+    }
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
 /** Placas base con 4 bulones de anclaje bajo cada apoyo. */
 function basePlates(c: Ctx, pts: [number, number][], size: number) {
   const plates: Matrix4[] = [], bolts: Matrix4[] = [];
@@ -110,6 +134,10 @@ function mixer(c: Ctx, W: number, Lz: number) {
   const nRibs = 12;
   for (let i = 0; i < nRibs; i++) { const a = (i + 0.5) * (Math.PI * 2 / nRibs); ribs.push(mat4(Math.cos(a) * (r + 0.012), top - h / 2, Math.sin(a) * (r + 0.012), 0, -a, 0)); }
   kit.inst(new BoxGeometry(0.03, h - 0.14, 0.05), 'paint', ribs, { cast: false });
+  // cierres de palanca en el borde de la tapa
+  const latches: Matrix4[] = [];
+  for (let i = 0; i < 8; i++) { const a = (i + 0.25) * (Math.PI / 4); latches.push(mat4(Math.cos(a) * (r + 0.04), top - 0.05, Math.sin(a) * (r + 0.04), 0, -a, 0)); }
+  kit.inst(new BoxGeometry(0.03, 0.14, 0.05), 'steel', latches, { cast: false });
   // 3 apoyos con celda de carga (publicado: 3 × 5.000 kg)
   for (const a of [Math.PI, Math.PI / 3, -Math.PI / 3]) {
     const px = Math.cos(a) * (r + 0.09), pz = Math.sin(a) * (r + 0.09);
@@ -122,14 +150,14 @@ function mixer(c: Ctx, W: number, Lz: number) {
   const ds = M.drive_size;
   const dx = -d * VM.drive_offset_ratio;
   const gearTop = top + 0.06 + (M.drive_top_y.value - top - 0.06) * 0.42;
-  kit.cyl('steel', ds.w * 0.62, ds.w * 0.66, gearTop - top - 0.05, dx, (gearTop + top + 0.05) / 2, 0, 'y', segs);
-  kit.cyl('steel', ds.w * 0.7, ds.w * 0.7, 0.03, dx, top + 0.075, 0, 'y', segs);
+  kit.cyl('motorBlack', ds.w * 0.62, ds.w * 0.66, gearTop - top - 0.05, dx, (gearTop + top + 0.05) / 2, 0, 'y', segs);
+  kit.cyl('motorBlack', ds.w * 0.7, ds.w * 0.7, 0.03, dx, top + 0.075, 0, 'y', segs);
   const mr = ds.w * 0.36, mTop = M.drive_top_y.value;
-  kit.cyl('steel', mr, mr, mTop - gearTop - 0.08, dx, (mTop - 0.08 + gearTop) / 2, 0, 'y', segs);
-  kit.cyl('steel', mr * 1.06, mr * 1.06, 0.08, dx, mTop - 0.04, 0, 'y', segs);
+  kit.cyl('motorBlack', mr, mr, mTop - gearTop - 0.08, dx, (mTop - 0.08 + gearTop) / 2, 0, 'y', segs);
+  kit.cyl('motorBlack', mr * 1.06, mr * 1.06, 0.08, dx, mTop - 0.04, 0, 'y', segs);
   const fins: Matrix4[] = [];
   for (let i = 0; i < 5; i++) fins.push(mat4(dx, gearTop + 0.08 + i * ((mTop - gearTop - 0.24) / 4), 0));
-  kit.inst(new CylinderGeometry(mr * 1.08, mr * 1.08, 0.012, Math.max(10, Math.round(segs / 2))), 'steel', fins, { cast: false });
+  kit.inst(new CylinderGeometry(mr * 1.08, mr * 1.08, 0.012, Math.max(10, Math.round(segs / 2))), 'motorBlack', fins, { cast: false });
   kit.box('steel', 0.12, 0.12, 0.09, dx, (mTop + gearTop) / 2, -(mr + 0.04), 0.012);
   // acometida eléctrica en caño: sube por la columna +X/−Z, sigue la viga y la virola hasta la caja de bornes
   {
@@ -169,7 +197,9 @@ function mixer(c: Ctx, W: number, Lz: number) {
     kit.box('steel', 0.05, 0.07, 0.08, gx - 0.33, bot - 0.06, gz - gate / 2 - 0.12, 0);
     const y0 = conv.inlet.y + 0.38; // boca de la tolva de la cinta (supuesto visual)
     const ch = Math.max(0.05, bot - 0.1 - y0);
-    kit.box('steel', gate + 0.06, ch, gate + 0.06, gx, bot - 0.1 - ch / 2, gz, 0.008);
+    kit.box('rubber', gate + 0.06, ch, gate + 0.06, gx, bot - 0.1 - ch / 2, gz, 0.008);
+    // faldón semicircular bajo el tambor, del lado de la cinta
+    kit.add(new CylinderGeometry(r - 0.04, r - 0.04, 0.16, segs, 1, true, 0, Math.PI), 'paint', mat4(0, bot - 0.08, 0), { cast: false });
     for (const sd of [-1, 1]) {
       kit.box('rubberDS', gate + 0.04, 0.2, 0.01, gx, y0 - 0.08, gz + sd * (gate / 2 + 0.02), 0, [0, 0, 0], { cast: false });
       kit.box('rubberDS', 0.01, 0.2, gate + 0.04, gx + sd * (gate / 2 + 0.02), y0 - 0.08, gz, 0, [0, 0, 0], { cast: false });
@@ -291,9 +321,10 @@ function hopperUnit(c: Ctx, zc: number, unitLen: number, frameW: number, hopperI
   const grid: Matrix4[] = [];
   for (let i = 0; i < perUnit; i++) {
     const hx = -frameW / 2 + wx * (i + 0.5);
-    kit.add(hopperGeometry(wx, lz, rimTop, straight, HU.outlet_y.value, VH.outlet_size, VH.outlet_size), 'paint', mat4(hx, 0, zc));
-    // piel exterior: la chapa tiene dos caras, así la sombra del interior no se ve desde afuera
-    kit.add(hopperGeometry(wx + 0.03, lz + 0.03, rimTop - 0.002, straight, HU.outlet_y.value - 0.02, VH.outlet_size + 0.03, VH.outlet_size + 0.03), 'paint', mat4(hx, 0, zc));
+    const midY = (rimTop + HU.outlet_y.value) / 2 + 0.3;
+    kit.add(orient(hopperGeometry(wx, lz, rimTop, straight, HU.outlet_y.value, VH.outlet_size, VH.outlet_size), 0, midY, 0, false), 'paintFlat', mat4(hx, 0, zc));
+    // chapa interior con las caras hacia adentro y piel exterior con las caras hacia afuera (ver orient)
+    kit.add(orient(hopperGeometry(wx + 0.12, lz + 0.12, rimTop - 0.004, straight, HU.outlet_y.value - 0.06, VH.outlet_size + 0.12, VH.outlet_size + 0.12), 0, midY, 0, true), 'paintFlat', mat4(hx, 0, zc));
     // contenido
     if (cover === 'none') {
       const heap = heapGeometry(wx - 0.12, lz - 0.12, 0.22, Math.max(6, Math.round(kit.segs / 3)));
@@ -331,13 +362,14 @@ function hopperUnit(c: Ctx, zc: number, unitLen: number, frameW: number, hopperI
     hopperIndex.n++;
   }
   kit.inst(new BoxGeometry(wx - 0.1, 0.03, 0.014), 'steel', grid, { cast: false });
-  // borde superior (labio) alrededor de la unidad
-  const lip = VH.rim_lip;
-  kit.box('paint', frameW + lip, lip, lip, 0, rimTop - lip / 2, zc - lz / 2, lip * 0.3, [0, 0, 0], { cast: false });
-  kit.box('paint', frameW + lip, lip, lip, 0, rimTop - lip / 2, zc + lz / 2, lip * 0.3, [0, 0, 0], { cast: false });
-  kit.box('paint', lip, lip, lz, -frameW / 2, rimTop - lip / 2, zc, lip * 0.3, [0, 0, 0], { cast: false });
-  kit.box('paint', lip, lip, lz, frameW / 2, rimTop - lip / 2, zc, lip * 0.3, [0, 0, 0], { cast: false });
-  kit.box('paint', lip * 0.6, lip, lz, 0, rimTop - lip / 2, zc, lip * 0.2, [0, 0, 0], { cast: false });
+  // borde superior: labio plegado e inclinado hacia afuera (como en las fotos), nítido y sin sombra propia
+  const lip = 0.16, la = 0.6;
+  const lo = (lip / 2) * Math.sin(la), lu = (lip / 2) * Math.cos(la);
+  for (const sz of [-1, 1]) kit.box('paint', frameW + 0.12 + lo * 4, lip, 0.014, 0, rimTop + lu - 0.01, zc + sz * (lz / 2 + 0.06 + lo), 0, [sz * la, 0, 0], { cast: false });
+  for (const sx of [-1, 1]) kit.box('paint', 0.014, lip, lz + 0.12 + lo * 4, sx * (frameW / 2 + 0.06 + lo), rimTop + lu - 0.01, zc, 0, [0, 0, -sx * la], { cast: false });
+  kit.box('paint', 0.14, 0.03, lz + 0.1, 0, rimTop - 0.01, zc, 0.008, [0, 0, 0], { cast: false });
+  for (const sx of [-1, 1]) kit.box('paint', 0.07, 0.03, lz + 0.14, sx * (frameW / 2 + 0.03), rimTop - 0.012, zc, 0, [0, 0, 0], { cast: false });
+  for (const sz of [-1, 1]) kit.box('paint', frameW + 0.14, 0.03, 0.07, 0, rimTop - 0.012, zc + sz * (lz / 2 + 0.03), 0, [0, 0, 0], { cast: false });
   // columnas de esquina
   const cs = cfg.parts.plant_frame.leg_section.value * 0.9;
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
@@ -358,20 +390,28 @@ function hopperUnit(c: Ctx, zc: number, unitLen: number, frameW: number, hopperI
     kit.bar('paint', [px, frameTop, zOut], [px, yb, zIn], 0.04, { cast: false });
     // panel inferior cerrado con cruz estampada
     const pl = unitLen - ls2 * 2 - 0.04, py = (underY + 0.14) / 2, ph = underY - 0.14;
-    kit.box('paint', 0.015, ph, pl, sx * (frameW / 2 - ls2 / 2), py, zc, 0.004);
+    kit.box('paintFlat', 0.015, ph, pl, sx * (frameW / 2 - ls2 / 2), py, zc, 0.004);
     for (const d of [-1, 1]) kit.bar('paint', [sx * (frameW / 2 - ls2 / 2 + 0.012), py - d * (ph / 2 - 0.04), zc - pl / 2 + 0.04], [sx * (frameW / 2 - ls2 / 2 + 0.012), py + d * (ph / 2 - 0.04), zc + pl / 2 - 0.04], 0.025, { cast: false });
     // patín
     kit.box('paint', ls2, 0.1, unitLen + 0.1, sx * (frameW / 2 - ls2 / 2), 0.05, zc, 0.01);
   }
   kit.box('paint', frameW - ls2 * 2, underY - 0.14, 0.015, 0, (underY + 0.14) / 2, zOut + sgn * (cs - ls2 / 2), 0.004);
   const lugs: Matrix4[] = [];
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) lugs.push(mat4(sx * (frameW / 2 + 0.035), rimTop - 0.12, zc + sz * (lz / 2 - 0.25), 0, Math.PI / 2, 0));
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) lugs.push(mat4(sx * (frameW / 2 + 0.085), rimTop - 0.2, zc + sz * (lz / 2 - 0.25), 0, Math.PI / 2, 0));
   kit.inst(new TorusGeometry(0.05, 0.016, 6, 12), 'steel', lugs, { cast: false });
-  // logo en la cara frontal (+X) y trasera (−X) de la unidad
-  const lw = VH.logo_plate_w, lh = VH.logo_plate_h;
+  // rótulo en las dos caras largas: recuadro oscuro con "fibo" en blanco (provisorio, sin isotipo) en la esquina
+  // exterior de la franja superior y, al lado, el número de la tolva de esa cara
+  const firstN = hopperIndex.n - perUnit;
   for (const sx of [-1, 1]) {
-    const g = new PlaneGeometry(lw, lh);
-    kit.add(g, 'logo', mat4(sx * (frameW / 2 + 0.022), yb + straight * 0.5, zc, 0, sx * Math.PI / 2, 0), { cast: false });
+    const px = sx * (frameW / 2 + 0.066), py = yb + straight * 0.5;
+    const ph = Math.min(0.46, straight - 0.2), pw = ph * 1.3;
+    const zl = zc + sgn * (lz / 2 - 0.45 - pw / 2);
+    kit.add(new PlaneGeometry(pw, ph), 'siloLabel', mat4(px, py, zl, 0, sx * Math.PI / 2, 0), { cast: false });
+    const n = firstN + (sx < 0 ? 0 : perUnit - 1);
+    const dg = new PlaneGeometry(ph * 0.72, ph * 0.72);
+    const duv = dg.attributes.uv;
+    for (let i = 0; i < duv.count; i++) duv.setX(i, (Math.min(7, n) + duv.getX(i)) / 8);
+    kit.add(dg, 'digits', mat4(px, py, zl - sgn * (pw / 2 + ph * 0.5), 0, sx * Math.PI / 2, 0), { cast: false });
   }
 }
 
@@ -416,7 +456,13 @@ async function buildFFS(c: Ctx) {
     kit.cyl('gearBlue', 0.075, 0.075, 0.26, wb / 2 + 0.2, 0.905, zOut - sg * 0.02, 'x', 12);
     kit.box('gearBlue', 0.12, 0.16, 0.16, wb / 2 + 0.07, 0.905, zOut - sg * 0.02, 0.015);
     kit.box('paint', 0.8, top + 0.22 - 0.8, 0.2, 0, (top + 0.22 + 0.8) / 2, sg * (ml / 2 - 0.1), 0.02);
-    kit.box('paint', 0.6, 0.16, 0.34, 0, top + 0.14, sg * (ml / 2 - 0.3), 0.02);
+    // cubierta de chapa antideslizante que baja en pendiente desde la unidad de tolvas hasta la tapa del mezclador
+    {
+      const z0 = sg * (ml / 2 + 0.05), y0c = plan.rimTop - 0.25, z1 = sg * (ml / 2 - 0.5), y1c = top + 0.1;
+      const cl = Math.hypot(z1 - z0, y1c - y0c);
+      kit.boxM('chequer', 1.5, 0.02, cl, 0, (y0c + y1c) / 2, (z0 + z1) / 2, [Math.atan2(-(y1c - y0c), z1 - z0), 0, 0]);
+      for (const sx of [-1, 1]) kit.box('paint', 0.02, 0.3, cl, sx * 0.75, (y0c + y1c) / 2 - 0.12, (z0 + z1) / 2, 0, [Math.atan2(-(y1c - y0c), z1 - z0), 0, 0]);
+    }
   }
   // módulo de extremo
   const em = cfg.parts.end_module.size_by_family[plan.family as 'F' | 'FS'];
@@ -474,7 +520,7 @@ async function buildFP(c: Ctx) {
   const VH = cfg.visual_details.hopper;
   const boxL = inl.boxLength;
   const straight = VH.straight_wall_height * 1.6;
-  const boxGeom = hopperGeometry(inl.width, boxL - 0.06, inl.height, straight, inl.beltY + 0.35, inl.width * 0.3, boxL * 0.75);
+  const boxGeom = orient(hopperGeometry(inl.width, boxL - 0.06, inl.height, straight, inl.beltY + 0.35, inl.width * 0.3, boxL * 0.75), 0, inl.height - 0.3, 0, false);
   const mats: Matrix4[] = [];
   const legs: [Vec, Vec][] = [];
   const heaps: Matrix4[] = [];
@@ -486,7 +532,7 @@ async function buildFP(c: Ctx) {
     mats.push(mat4(0, 0, zc));
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) legs.push([[sx * (inl.width / 2 - ls / 2), 0, zc + sz * (boxL / 2 - ls / 2 - 0.03)], [sx * (inl.width / 2 - ls / 2), legTop, zc + sz * (boxL / 2 - ls / 2 - 0.03)]]);
     if (String(sel.hopper_cover) === 'none') (i % 2 === 0 ? heaps : heapsB).push(mat4(0, inl.height - VH.fill_below_rim, zc));
-    for (const sx of [-1, 1]) logos.push(mat4(sx * (inl.width / 2 + 0.022), inl.height - straight / 2, zc, 0, sx * Math.PI / 2, 0));
+    for (const sx of [-1, 1]) logos.push(mat4(sx * (inl.width / 2 + 0.066), inl.height - straight / 2, zc, 0, sx * Math.PI / 2, 0));
     if (i < Number(sel.vibrators)) {
       const v = cfg.parts.small_equipment.vibrator;
       kit.box('vibRed', v.d, v.h, v.w, inl.width / 2 + v.d / 2, legTop + v.h / 2 + 0.1, zc - boxL / 4, 0.03);
@@ -499,13 +545,13 @@ async function buildFP(c: Ctx) {
       kit.add(new BoxGeometry(0.03, 0.42, boxL * 0.6), 'galvP', mat4(0, inl.height - 0.12, zc));
     }
   }
-  kit.inst(boxGeom, 'paint', mats);
-  kit.inst(hopperGeometry(inl.width + 0.03, boxL - 0.03, inl.height - 0.002, straight, inl.beltY + 0.33, inl.width * 0.3 + 0.03, boxL * 0.75 + 0.03), 'paint', mats);
+  kit.inst(boxGeom, 'paintFlat', mats);
+  kit.inst(orient(hopperGeometry(inl.width + 0.12, boxL - 0.02, inl.height - 0.004, straight, inl.beltY + 0.29, inl.width * 0.3 + 0.12, boxL * 0.75 + 0.04), 0, inl.height - 0.3, 0, true), 'paintFlat', mats);
   kit.bars('paint', legs, ls);
   const hs = Math.max(4, Math.round(kit.segs / 4));
   kit.inst(heapGeometry(inl.width - 0.12, boxL - 0.2, 0.35, hs), 'sand', heaps, { cast: false });
   kit.inst(heapGeometry(inl.width - 0.12, boxL - 0.2, 0.35, hs), 'gravel', heapsB, { cast: false });
-  kit.inst(new PlaneGeometry(VH.logo_plate_w, VH.logo_plate_h), 'logo', logos, { cast: false });
+  kit.inst(new PlaneGeometry(0.6, 0.46), 'siloLabel', logos, { cast: false });
   // cinta de pesaje
   const beltLen = inl.weighing_belt_length;
   kit.boxM('galvP', cfg.inliner.feed_conveyor.width + 0.15, 0.22, beltLen, 0, inl.beltY - 0.11, inl.startZ + beltLen / 2);
