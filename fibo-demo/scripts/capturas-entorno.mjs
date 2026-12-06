@@ -1,7 +1,7 @@
 // Capturas de revisión del entorno (docs/capturas/entorno-*.jpg): vista inicial en escritorio y celular, planilla
 // de 36 vistas (12 azimuts × elevaciones 2°, 28° y 55° a distancia máxima) en high y en low, vista del conductor
 // y 6 primeros planos a la altura de los ojos mirando hacia afuera. Levanta `vite` y usa el gancho `__fibo`.
-// Uso: node scripts/capturas-entorno.mjs [inicial|planillas|cerca]   (sin argumento: todo)
+// Uso: node scripts/capturas-entorno.mjs [inicial|planillas|cerca] [elevaciones, p. ej. 8]   (sin argumentos: todo)
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -54,13 +54,13 @@ if (!only || only === 'planillas') {
     await hideUi(page);
     const yard = (await page.evaluate(() => window.__fibo.plan())).yard;
     const cx = (yard[0] + yard[1]) / 2, cz = (yard[2] + yard[3]) / 2;
-    const cells = [], W = 340, H = 280;
-    for (const [row, el] of [2, 28, 55].entries()) for (let i = 0; i < 12; i++) {
+    const cells = [], W = 340, H = 280, ELEVS = process.argv[3] ? process.argv[3].split(',').map(Number) : [2, 28, 55];
+    for (const [row, el] of ELEVS.entries()) for (let i = 0; i < 12; i++) {
       const a = (i * 30 * Math.PI) / 180, e = (el * Math.PI) / 180, d = 48;
       await look(page, [cx + Math.cos(e) * Math.cos(a) * d, 2 + Math.sin(e) * d, cz + Math.cos(e) * Math.sin(a) * d], [cx, 2, cz]);
       cells.push({ input: await sharp(await canvasShot(page)).resize(W, H, { fit: 'cover' }).toBuffer(), left: i * W, top: row * H });
     }
-    await sharp({ create: { width: W * 12, height: H * 3, channels: 3, background: '#000' } }).composite(cells).jpeg({ quality: 84, mozjpeg: true }).toFile(join(out, `entorno-planilla-${q}.jpg`));
+    await sharp({ create: { width: W * 12, height: H * ELEVS.length, channels: 3, background: '#000' } }).composite(cells).jpeg({ quality: 84, mozjpeg: true }).toFile(join(out, `entorno-planilla-${q}.jpg`));
     await page.context().close();
   }
 }
