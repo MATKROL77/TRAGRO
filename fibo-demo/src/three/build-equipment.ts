@@ -1,5 +1,5 @@
 // Silo de cemento + tornillo, kiosco, tanque de reciclaje y opcionales de agua, big bag, grupo electrógeno e IBC.
-import { CylinderGeometry, Group, LatheGeometry, PlaneGeometry, TorusGeometry, Vector2, type Matrix4 } from 'three';
+import { CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, PlaneGeometry, Shape, TorusGeometry, Vector2, type Matrix4 } from 'three';
 import type { FiboConfig, Selection } from '../config/types';
 import { Kit, mat4, type Vec } from './kit';
 import type { MaterialLib } from './materials';
@@ -52,92 +52,159 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   kit.bars('paint', legs, VS.leg_section);
   kit.bars('paint', braces, VS.brace_section);
   kit.inst(new CylinderGeometry(VS.leg_section * 1.3, VS.leg_section * 1.3, 0.04, 8), 'steel', corners.map(([cx, cz]) => mat4(cx, 0.02, cz)), { cast: false });
-  // Escalera con jaula (lado +X/+Z, lejos de la cinta y del big bag): tramo inferior desde el piso hasta un
-  // descanso lateral con baranda; el tramo superior arranca desplazado sobre el descanso y llega a la
-  // baranda del techo por una abertura. Las jaulas no atraviesan el descanso.
+  // Rótulo "fibo" (tipográfico, provisorio: el logo oficial no está autorizado) en la virola superior: uno dentro
+  // del arco que mira al carril y a la vista inicial, y otro del lado opuesto. Sin banda alrededor.
+  const labelAspect = 2.1;
+  const labelH = Math.min(1.1, (R * 1.62) / labelAspect);
+  const labelArc = (labelH * labelAspect) / (R + 0.006);
+  const facing = plan.family === 'FP' ? -0.56 : -0.35; // entre +X (carril) y la cámara inicial (−Z)
+  for (const f of [facing, facing + Math.PI]) {
+    // CylinderGeometry: x = r·sin(θ), z = r·cos(θ) → θ = π/2 − azimut
+    const g = new CylinderGeometry(R + 0.006, R + 0.006, labelH, 24, 1, true, Math.PI / 2 - f - labelArc / 2, labelArc);
+    kit.add(g, 'siloLabel', mat4(x, cylTop - labelH / 2 - 0.6, z), { cast: false });
+  }
+
+  // Escalera de mano con jaula, completa y a la vista (lado del carril, fuera del arco del rótulo): tramo inferior
+  // desde la losa hasta el descanso (salida lateral), tramo superior desde el descanso hasta el techo con salida
+  // entre los montantes prolongados. Jaula: aros cada ≈0,9 m + 7 flejes verticales por tramo.
   const rh = S.roof_railing_height.value;
   const lw = VS.ladder_width / 2;
-  const lr = R + 0.22; // radio del eje de la escalera
-  const ry = coneTop + v.cylinder_height * VS.rest_platform_ratio;
+  const lr = R + 0.24; // radio del plano de la escalera
   const top = cylTop + rh;
-  const a1 = Math.PI / 4, shift = 0.95; // tramo superior corrido ~0,95 m en tangente
-  const a2 = a1 + shift / lr;
+  const ry = Math.round(cylTop * 5) / 10; // descanso a media altura
+  const cageR = 0.36, cageOut = 0.2, cageHalf = (125 * Math.PI) / 180;
+  const shift = 0.95; // corrimiento en tangente entre tramos
+  const a2 = facing + labelArc / 2 + (lw + 0.2) / lr + 0.07;
+  const a1 = a2 - shift / lr;
   const at = (a: number, rad: number, y: number): Vec => [x + Math.cos(a) * rad, y, z + Math.sin(a) * rad];
-  const flight = (a: number, y0: number, y1: number, cage0: number, cage1: number) => {
+  const rungG = new CylinderGeometry(0.015, 0.015, VS.ladder_width, 6);
+  const hoopG = new TorusGeometry(cageR, 0.014, 5, Math.max(12, Math.round(segs * 0.6)), cageHalf * 2);
+  const rungs: Matrix4[] = [], hoops: Matrix4[] = [];
+  const staves: [Vec, Vec][] = [], stand: [Vec, Vec][] = [];
+  const flight = (a: number, y0: number, yRungTop: number, y1: number, cage0: number, cage1: number) => {
     const ux = Math.cos(a), uz = Math.sin(a), tx = -uz, tz = ux;
     const lx = x + ux * lr, lz = z + uz * lr;
-    for (const sd of [-1, 1]) kit.bar('galv', [lx + tx * lw * sd, y0, lz + tz * lw * sd], [lx + tx * lw * sd, y1, lz + tz * lw * sd], 0.05);
-    const rungs: Matrix4[] = [];
-    for (let yy = y0 + 0.25; yy < y1 - 0.05; yy += VS.ladder_rung_spacing) rungs.push(mat4(lx, yy, lz, 0, Math.atan2(-tz, tx), Math.PI / 2));
-    kit.inst(new CylinderGeometry(0.016, 0.016, VS.ladder_width, 6), 'galv', rungs, { cast: false });
-    // soportes a la virola
-    for (let yy = Math.max(y0, coneTop) + 0.6; yy < y1 - 0.3; yy += 2.4) for (const sd of [-1, 1]) kit.bar('galv', [x + ux * (R + 0.01) + tx * lw * sd, yy, z + uz * (R + 0.01) + tz * lw * sd], [lx + tx * lw * sd, yy, lz + tz * lw * sd], 0.035);
-    if (cage1 - cage0 < 0.6) return;
-    const cx2 = lx + ux * VS.cage_radius * 0.8, cz2 = lz + uz * VS.cage_radius * 0.8;
-    const hoops: Matrix4[] = [];
-    // medio aro centrado en la dirección hacia afuera (a): arco de a − π/2 a a + π/2
-    for (let yy = cage0; yy <= cage1; yy += VS.cage_hoop_spacing) hoops.push(mat4(cx2, yy, cz2, Math.PI / 2, 0, a - Math.PI / 2));
-    kit.inst(new TorusGeometry(VS.cage_radius, 0.018, 5, 16, Math.PI), 'galv', hoops, { cast: false });
-    const staves: [Vec, Vec][] = [];
-    for (let k = 0; k <= 4; k++) {
-      const an = -Math.PI / 2 + (k / 4) * Math.PI;
-      const ox = Math.cos(an) * VS.cage_radius, oz = Math.sin(an) * VS.cage_radius;
-      staves.push([[cx2 + ux * oz + tx * ox, cage0, cz2 + uz * oz + tz * ox], [cx2 + ux * oz + tx * ox, cage1, cz2 + uz * oz + tz * ox]]);
+    for (const sd of [-1, 1]) kit.bar('galv', [lx + tx * lw * sd, y0, lz + tz * lw * sd], [lx + tx * lw * sd, y1, lz + tz * lw * sd], 0.045);
+    for (let yy = y0 + 0.28; yy <= yRungTop + 0.01; yy += VS.ladder_rung_spacing) rungs.push(mat4(lx, yy, lz, 0, Math.atan2(-tz, tx), Math.PI / 2));
+    // separadores a la virola (sobre el cono) cada ≈2,2 m
+    for (let yy = Math.max(y0 + 0.5, coneTop + 0.25); yy < y1 - 0.2; yy += 2.2) for (const sd of [-1, 1]) stand.push([[x + ux * (R + 0.005) + tx * lw * sd, yy, z + uz * (R + 0.005) + tz * lw * sd], [lx + tx * lw * sd, yy, lz + tz * lw * sd]]);
+    const cx2 = lx + ux * cageOut, cz2 = lz + uz * cageOut;
+    const n = Math.max(2, Math.ceil((cage1 - cage0) / VS.cage_hoop_spacing));
+    // TorusGeometry: el arco arranca en +X local y gira hacia +Y; con rx = π/2 queda en el plano XZ
+    for (let i = 0; i <= n; i++) hoops.push(mat4(cx2, cage0 + ((cage1 - cage0) * i) / n, cz2, Math.PI / 2, 0, a - cageHalf));
+    for (let k = 0; k < 7; k++) {
+      const an = a - cageHalf * 0.96 + (k / 6) * cageHalf * 1.92;
+      const px = cx2 + Math.cos(an) * cageR, pz = cz2 + Math.sin(an) * cageR;
+      staves.push([[px, cage0, pz], [px, cage1, pz]]);
     }
-    kit.bars('galv', staves, 0.03);
   };
-  // tramo inferior: del piso al descanso, jaula desde cage_start_y hasta bajo el descanso; pasamanos 1,1 m arriba
-  flight(a1, 0.02, ry + 1.1, VS.cage_start_y, ry - 0.15);
-  // descanso lateral: entre el tramo inferior (al costado) y el pie del tramo superior
+  // tramo inferior: de la losa al descanso; jaula desde cage_start_y hasta el piso del descanso
+  flight(a1, 0, ry, ry + rh, VS.cage_start_y, ry - 0.02);
+  // tramo superior: del descanso al techo; jaula desde 2,2 m sobre el descanso hasta el pasamanos del techo
+  flight(a2, ry, cylTop, top, ry + 2.2, top);
+  kit.inst(rungG, 'galv', rungs, { cast: false });
+  kit.inst(hoopG, 'galv', hoops, { cast: false });
+  kit.bars('galv', staves, 0.03, false, { cast: false });
+  kit.bars('galv', stand, 0.035, false, { cast: false });
+  // pie del tramo inferior: placas base y ménsulas al arriostrado de las patas (bajo el cono no hay virola)
   {
-    const t0 = -lw - 0.05, t1 = shift + lw + 0.35; // en metros a lo largo de la tangente desde a1
-    const r0 = R + 0.03, r1 = R + 1.0;
-    const am = a1 + ((t0 + t1) / 2) / lr;
-    const pc = at(am, (r0 + r1) / 2, ry);
-    kit.box('grating', t1 - t0, 0.05, r1 - r0, pc[0], ry - 0.025, pc[2], 0.01, [0, -am - Math.PI / 2, 0]);
-    // ménsulas
-    for (const tt of [t0 + 0.1, t1 - 0.1]) {
-      const aa = a1 + tt / lr;
-      kit.bar('paint', at(aa, R, ry - 0.05), at(aa, r1 - 0.05, ry - 0.05), 0.06);
-      kit.bar('paint', at(aa, R, ry - 0.7), at(aa, r1 - 0.05, ry - 0.06), 0.05);
+    const ux = Math.cos(a1), uz = Math.sin(a1), tx = -uz, tz = ux;
+    for (const sd of [-1, 1]) {
+      const px = x + ux * lr + tx * lw * sd, pz = z + uz * lr + tz * lw * sd;
+      kit.boxOn('steel', 0.14, 0.014, 0.14, px, 0, pz, 0, { cast: false });
+      for (const yy of [1.6, coneTop - 0.02]) kit.bar('galv', [x + ux * R * 0.66 + tx * lw * sd, yy, z + uz * R * 0.66 + tz * lw * sd], [px, yy, pz], 0.035, { cast: false });
     }
-    // baranda: borde exterior y extremo lejano (el lado del tramo inferior queda abierto para pasar)
-    const rail: Vec[] = [at(a1 + (t0 + 0.55) / lr, r1 - 0.03, ry), at(a1 + (t1 - 0.03) / lr, r1 - 0.03, ry), at(a1 + (t1 - 0.03) / lr, r0 + 0.05, ry)];
-    const posts: [Vec, Vec][] = rail.map((p) => [p, [p[0], p[1] + 1.1, p[2]]]);
-    kit.bars('galv', posts, 0.04, true);
-    for (const f of [1.1, 0.55]) for (let i = 0; i < rail.length - 1; i++) kit.tube('galv', [rail[i][0], ry + f, rail[i][2]], [rail[i + 1][0], ry + f, rail[i + 1][2]], 0.02);
+    kit.bar('paint', at(a1 - 0.5, R * 0.8, 1.6), at(a1 + 0.5, R * 0.8, 1.6), 0.06);
+  }
+  // descanso: piso de rejilla en sector de corona, ménsulas a la virola y baranda con rodapié que también
+  // encierra la llegada del tramo inferior (salida lateral hacia el piso)
+  {
+    const r0 = R + 0.03, r1 = R + 1.0;
+    const d0 = a1 + (lw + 0.07) / lr, d1 = a2 + (lw + 0.36) / lr, s0 = a1 - (lw + 0.18) / lr;
+    const shape = new Shape();
+    shape.absarc(0, 0, r1, d0, d1, false);
+    shape.absarc(0, 0, r0, d1, d0, true);
+    shape.closePath();
+    const deck = new ExtrudeGeometry(shape, { depth: 0.03, bevelEnabled: false, curveSegments: 10 });
+    deck.rotateX(Math.PI / 2);
+    const uv = deck.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 1.6, uv.getY(i) * 1.6);
+    kit.add(deck, 'mesh', mat4(x, ry, z));
+    for (const aa of [s0, d0 + 0.04, (d0 + d1) / 2, d1 - 0.04]) {
+      kit.bar('paint', at(aa, R, ry - 0.07), at(aa, r1 - 0.02, ry - 0.07), 0.07);
+      kit.bar('paint', at(aa, R, ry - 0.85), at(aa, r1 - 0.12, ry - 0.1), 0.05, { cast: false });
+    }
+    const nSeg = Math.max(3, Math.round(((d1 - s0) * r1) / 0.55));
+    const rail: Vec[] = [at(s0, r0 + 0.03, ry)];
+    for (let i = 0; i <= nSeg; i++) rail.push(at(s0 + ((d1 - 0.015 - s0) * i) / nSeg, r1 - 0.03, ry));
+    rail.push(at(d1 - 0.015, r0 + 0.03, ry));
+    kit.bars('galv', rail.map((p) => [p, [p[0], p[1] + rh, p[2]]] as [Vec, Vec]), 0.038, true);
     for (let i = 0; i < rail.length - 1; i++) {
       const p0 = rail[i], p1 = rail[i + 1];
-      kit.box('galv', Math.hypot(p1[0] - p0[0], p1[2] - p0[2]), 0.12, 0.012, (p0[0] + p1[0]) / 2, ry + 0.06, (p0[2] + p1[2]) / 2, 0, [0, -Math.atan2(p1[2] - p0[2], p1[0] - p0[0]), 0], { cast: false });
+      for (const f of [rh, rh * 0.5]) kit.tube('galv', [p0[0], ry + f, p0[2]], [p1[0], ry + f, p1[2]], 0.018);
+      kit.bar('paint', [p0[0], ry - 0.05, p0[2]], [p1[0], ry - 0.05, p1[2]], 0.06, { cast: false });
+      kit.boxM('galv', Math.hypot(p1[0] - p0[0], p1[2] - p0[2]), 0.1, 0.008, (p0[0] + p1[0]) / 2, ry + 0.05, (p0[2] + p1[2]) / 2, [0, -Math.atan2(p1[2] - p0[2], p1[0] - p0[0]), 0], { cast: false });
     }
   }
-  // tramo superior: desde el descanso hasta la baranda del techo, jaula desde 2,2 m sobre el descanso
-  flight(a2, ry, top + 0.05, ry + 2.2, top - 0.25);
-  // baranda del techo con abertura frente a la escalera
-  const gap = (lw + 0.12) / (R - 0.05);
+  // baranda del techo (pasamanos, travesaño y rodapié) con abertura frente a la escalera; los montantes de la
+  // escalera suben hasta el pasamanos y se unen a los postes de la abertura
+  const rr = R - 0.05;
+  const gap = (lw + 0.1) / rr;
   const pc = Math.max(8, Math.round((Math.PI * 2 * R) / VS.railing_post_spacing));
   const posts: [Vec, Vec][] = [];
   for (let i = 0; i <= pc; i++) {
     const an = a2 + gap + (i / pc) * (Math.PI * 2 - 2 * gap);
-    const px = x + Math.cos(an) * (R - 0.05), pz = z + Math.sin(an) * (R - 0.05);
-    posts.push([[px, cylTop, pz], [px, cylTop + rh, pz]]);
+    posts.push([at(an, rr, cylTop), at(an, rr, top)]);
   }
   kit.bars('galv', posts, 0.04, true);
-  // aros de la baranda como arcos (TorusGeometry arranca en +X y gira hacia +Y; rotado a XZ)
-  const arc = new TorusGeometry(R - 0.05, 0.022, 6, segs, Math.PI * 2 - 2 * gap);
-  for (const yy of [cylTop + rh, cylTop + rh * 0.5]) kit.add(arc.clone(), 'galv', mat4(x, yy, z, Math.PI / 2, 0, a2 + gap), { cast: false });
-  // Rótulo "fibo" (tipográfico, provisorio: el logo oficial no está autorizado) en la virola superior: uno dentro
-  // del arco que mira al carril y a la vista inicial, y otro del lado opuesto. Sin banda alrededor.
+  const arc = new TorusGeometry(rr, 0.02, 6, segs, Math.PI * 2 - 2 * gap);
+  for (const yy of [top, cylTop + rh * 0.5, cylTop + 0.1]) kit.add(arc.clone(), 'galv', mat4(x, yy, z, Math.PI / 2, 0, a2 + gap), { cast: false });
+  arc.dispose();
+  for (const sd of [-1, 1]) {
+    const e = at(a2 + sd * gap, rr, top), l = at(a2 + sd * (lw / lr), lr, top);
+    kit.tube('galv', e, l, 0.02);
+    kit.tube('galv', [e[0], cylTop + rh * 0.5, e[2]], [l[0], cylTop + rh * 0.5, l[2]], 0.018);
+  }
+  // Techo: filtro de venteo, válvula de seguridad, boca de hombre e indicador de nivel (posiciones: supuesto)
   {
-    const aspect = 2.1;
-    const lh = Math.min(1.1, (R * 1.62) / aspect), lwid = lh * aspect;
-    const arcLen = lwid / (R + 0.006);
-    const facing = plan.family === 'FP' ? -0.56 : -0.35; // entre +X (carril) y la cámara inicial (−Z)
-    for (const f of [facing, facing + Math.PI]) {
-      // CylinderGeometry: x = r·sin(θ), z = r·cos(θ) → θ = π/2 − azimut
-      const g = new CylinderGeometry(R + 0.006, R + 0.006, lh, 24, 1, true, Math.PI / 2 - f - arcLen / 2, arcLen);
-      kit.add(g, 'siloLabel', mat4(x, cylTop - lh / 2 - 0.6, z), { cast: false });
+    const fa = a2 + Math.PI, fr2 = R * 0.3;
+    const [fx, , fz] = at(fa, fr2, 0);
+    const fy = cylTop + VS.roof_dome_height * 0.75;
+    {
+      // UV en metros ×3 (como Kit.boxM): la flor del galvanizado no se estira sobre el cuerpo del filtro
+      const fg = new CylinderGeometry(0.36, 0.36, 0.85, Math.max(12, Math.round(segs / 2)));
+      const fuv = fg.attributes.uv;
+      for (let i = 0; i < fuv.count; i++) fuv.setXY(i, fuv.getX(i) * 6.8, fuv.getY(i) * 2.5);
+      kit.add(fg, 'galv', mat4(fx, fy + 0.5, fz));
     }
+    kit.cyl('galv', 0.4, 0.4, 0.05, fx, fy + 0.08, fz, 'y', Math.max(12, Math.round(segs / 2)));
+    kit.cyl('galv', 0.1, 0.39, 0.16, fx, fy + 1.0, fz, 'y', Math.max(12, Math.round(segs / 2)));
+    kit.box('steel', 0.22, 0.2, 0.2, fx, fy + 0.3, fz + 0.4, 0.02);
+    const [vx, , vz] = at(a2 + 2.1, R * 0.55, 0);
+    kit.cyl('galv', 0.13, 0.13, 0.22, vx, cylTop + 0.2, vz, 'y', 12);
+    kit.cyl('capYellow', 0.17, 0.17, 0.05, vx, cylTop + 0.34, vz, 'y', 12);
+    const [mx, , mz] = at(a2 - 0.25, R * 0.5, 0);
+    kit.cyl('paint', 0.3, 0.3, 0.08, mx, cylTop + 0.16, mz, 'y', 14);
+    kit.tube('galv', [mx - 0.1, cylTop + 0.23, mz], [mx + 0.1, cylTop + 0.23, mz], 0.012, 6);
+  }
+  // Cañería de carga neumática (del camión cisterna): sube por la virola con abrazaderas y entra por el techo
+  {
+    const fa = facing - 1.95, pr = R + 0.11, r = 0.055;
+    const y0 = 1.25, y1 = cylTop + 0.45;
+    const [px, , pz] = at(fa, pr, 0);
+    kit.tube('galv', [px, y0, pz], [px, y1, pz], r, 10);
+    const inn = at(fa, R * 0.55, y1);
+    kit.tube('galv', [px, y1, pz], inn, r, 10);
+    kit.tube('galv', inn, [inn[0], cylTop + 0.1, inn[2]], r, 10);
+    for (const p of [[px, y1, pz], inn] as Vec[]) kit.cyl('galv', r * 1.25, r * 1.25, r * 2.5, p[0], p[1], p[2], 'y', 10);
+    // acople para la manguera del camión, con tapa
+    const out = at(fa, pr + 0.22, y0 - 0.12);
+    kit.tube('galv', [px, y0, pz], out, r, 10);
+    kit.cyl('capYellow', r * 1.5, r * 1.5, 0.05, out[0], out[1], out[2], 'y', 10);
+    const clamps: [Vec, Vec][] = [];
+    for (let yy = coneTop + 0.4; yy < cylTop; yy += 2.4) clamps.push([at(fa, R, yy), at(fa, pr + 0.02, yy)]);
+    kit.bars('galv', clamps, 0.05, false, { cast: false });
+    kit.bar('galv', at(fa, R * 0.75, coneTop - 0.5), [px, coneTop - 0.5, pz], 0.04, { cast: false });
   }
   // tornillo de cemento: salida del cono → boca del mezclador
   const SC = cfg.visual_details.screw;

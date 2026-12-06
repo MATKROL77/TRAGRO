@@ -143,10 +143,10 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
   for (const s of [-1, 1]) {
     kit.box('steel', 0.14, 0.12, 0.05, 0, -rd - 0.012, s * (zs + 0.035), 0.012);
     kit.cyl('galv', 0.011, 0.011, 0.34, -0.2, -rd - 0.012, s * (zs + 0.035), 'x', 6);
-    kit.box('galv', 0.03, 0.09, 0.07, -0.37, -rd - 0.012, s * (zs + 0.035), 0);
+    kit.boxM('galv', 0.03, 0.09, 0.07, -0.37, -rd - 0.012, s * (zs + 0.035));
   }
-  kit.box('galv', 0.012, FD, fw - 0.03, x0 + 0.006, -FD / 2 - 0.01, 0, 0);
-  kit.box('galv', rd + 0.1, 0.012, fw - 0.03, x0 + (rd + 0.1) / 2, 0.02, 0, 0, [0, 0, 0], { cast: false });
+  kit.boxM('galv', 0.012, FD, fw - 0.03, x0 + 0.006, -FD / 2 - 0.01, 0);
+  kit.boxM('galv', rd + 0.1, 0.012, fw - 0.03, x0 + (rd + 0.1) / 2, 0.02, 0, [0, 0, 0], { cast: false });
 
   // Tolva de recepción bajo la compuerta del mezclador (chapas inclinadas) y faldones con labio de goma
   {
@@ -162,7 +162,7 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
     kit.box('galv', 0.03, 0.04, zt * 2 + 0.03, hx - lx / 2, top, 0, 0.006);
     kit.box('galv', 0.03, 0.04, zt * 2 + 0.03, hx + lx / 2, top, 0, 0.006);
     // patas de la tolva al bastidor
-    for (const s of [-1, 1]) for (const dx of [-lx / 2 + 0.06, lx / 2 - 0.06]) kit.box('galv', 0.04, top + 0.02, 0.012, hx + dx, top / 2 - 0.01, s * (zs - 0.008), 0, [0, 0, 0], { cast: false });
+    for (const s of [-1, 1]) for (const dx of [-lx / 2 + 0.06, lx / 2 - 0.06]) kit.boxM('galv', 0.04, top + 0.02, 0.012, hx + dx, top / 2 - 0.01, s * (zs - 0.008), [0, 0, 0], { cast: false });
     // cortina de goma a la salida de la tolva
     kit.box('rubberDS', 0.008, top - 0.14, zb * 2 + 0.1, hx + lx / 2, (top + 0.14) / 2, 0, 0, [0, 0, 0], { cast: false });
     // faldones: chapa guía + labio de goma hasta que la carga se asienta
@@ -203,7 +203,7 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
       kit.box('rubberDS', back, R - 0.02, 0.01, L - back / 2, cy + R / 2 + 0.01, s * hw, 0, [0, 0, 0], { cast: false });
     }
     // fleje de la capota
-    kit.box('galv', back + 0.02, 0.03, hw * 2 + 0.02, L - back / 2, cy + R + 0.004, 0, 0, [0, 0, 0], { cast: false });
+    kit.boxM('galv', back + 0.02, 0.03, hw * 2 + 0.02, L - back / 2, cy + R + 0.004, 0, [0, 0, 0], { cast: false });
   }
 
   const tilt = kit.build('conveyor');

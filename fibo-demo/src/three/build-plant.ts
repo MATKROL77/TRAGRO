@@ -158,7 +158,7 @@ function mixer(c: Ctx, W: number, Lz: number) {
       kit.box('rubberDS', gate + 0.04, 0.2, 0.01, gx, y0 - 0.08, gz + sd * (gate / 2 + 0.02), 0, [0, 0, 0], { cast: false });
       kit.box('rubberDS', 0.01, 0.2, gate + 0.04, gx + sd * (gate / 2 + 0.02), y0 - 0.08, gz, 0, [0, 0, 0], { cast: false });
     }
-    kit.box('galv', gate + 0.1, 0.03, gate + 0.1, gx, y0 + 0.02, gz, 0, [0, 0, 0], { cast: false });
+    kit.boxM('galv', gate + 0.1, 0.03, gate + 0.1, gx, y0 + 0.02, gz, [0, 0, 0], { cast: false });
   }
 
   // Plataforma de servicio (lado −X): piso de rejilla recortado contra el tambor, bastidor, postes a la losa,
