@@ -235,6 +235,9 @@ function materials(lib: MaterialLib, tier: TierSettings): Mats {
         mr.seen = mr.src.version;
         mr.dst.map = mr.src.map; mr.dst.normalMap = mr.src.normalMap; mr.dst.roughnessMap = mr.src.roughnessMap;
         mr.dst.roughness = mr.src.roughness; mr.dst.color.copy(mr.src.color);
+        // sin texturas KTX2 (low, o antes de que lleguen) el asfalto procedural es mucho más oscuro que el playón
+        // del predio: se lleva a su tono para que el borde del predio no marque un escalón
+        if (mr.dst === asphalt && !mr.src.roughnessMap) mr.dst.color.set('#b9b6ae');
         mr.dst.needsUpdate = true;
       }
     },

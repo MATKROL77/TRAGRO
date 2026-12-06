@@ -36,7 +36,7 @@ async function open(quality, w, h, mobile = false) {
 }
 const hideUi = (page) => page.evaluate(() => { const c = document.querySelector('canvas'); for (const el of document.querySelectorAll('body *')) if (!el.contains(c) && !c.contains(el)) el.style.visibility = 'hidden'; });
 const look = async (page, p, t) => { await page.evaluate(([a, b]) => window.__fibo.look(a, b), [p, t]); await page.waitForTimeout(900); };
-const canvasShot = (page) => page.locator('canvas').first().screenshot({ type: 'png' });
+const canvasShot = async (page) => page.screenshot({ type: 'png', clip: await page.evaluate(() => { const r = document.querySelector('canvas').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; }) });
 const jpg = (buf, name) => sharp(buf).jpeg({ quality: 86, mozjpeg: true }).toFile(join(out, name));
 
 if (!only || only === 'inicial') {
