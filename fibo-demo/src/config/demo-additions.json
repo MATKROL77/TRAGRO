@@ -416,7 +416,8 @@
       "site_value": "{w} × {l} m",
       "estimated": "Estimated",
       "close": "Close",
-      "feature": "Specification"
+      "feature": "Specification",
+      "legend": "Estimated · no mark = published by fibo"
     },
     "share": {
       "button": "Share",
@@ -492,7 +493,7 @@
         "cement",
         "conveyor"
       ],
-      "camera": "conveyor"
+      "camera": "cement"
     },
     {
       "id": "payment",

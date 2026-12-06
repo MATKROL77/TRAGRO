@@ -120,6 +120,13 @@ function modelCards(cfg: FiboConfig, opt: OptionDef, handlers: ControlHandlers):
         h('small', { text: t(cfg, `models.${v}.description`) }),
         h('span', { class: 'from', text: from }))));
   }
+  // Última tarjeta de una familia con cantidad impar: ocupa las dos columnas.
+  let run: HTMLElement[] = [];
+  const flush = () => { if (run.length % 2 === 1) run[run.length - 1].classList.add('span-all'); run = []; };
+  for (const el of Array.from(grid.children) as HTMLElement[]) {
+    if (el.classList.contains('model-family')) flush(); else run.push(el);
+  }
+  flush();
   const row = h('div', { class: 'opt', id: `row-model` }, h('span', { class: 'sr-only', id: `${id}-label`, text: t(cfg, 'groups.model') }), grid);
   return { opt, row, sync(sel) { for (const r of radios) r.checked = r.value === String(sel.model); } };
 }

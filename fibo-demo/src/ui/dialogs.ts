@@ -5,7 +5,6 @@ import { buildSummary, summaryText } from '../core/summary';
 import { money, num, t } from '../core/text';
 import { h } from './dom';
 import { createModal, copyText, type Modal } from './modal';
-import { statusPill } from './tech-view';
 
 type State = () => { sel: Selection; price: PriceResult };
 
@@ -33,7 +32,8 @@ export function openCompare(cfg: FiboConfig, state: State, onSelect: (model: str
     ['site', (mo) => ({ text: C('site_value', { w: num(cfg, mo.min_site_m.w), l: num(cfg, mo.min_site_m.l) }), status: mo.min_site_m.status })],
     ['price', (mo) => ({ text: C('from', { price: money(cfg, cfg.pricing.models[mo.id].base + (mo.family === 'FP' && Number.isFinite(inlPrice) ? inlPrice : 0)) }) + (mo.family === 'FP' ? ` ${C('inliner_note')}` : ''), status: cfg.pricing.models[mo.id].status })],
   ];
-  const models = cfg.models;
+  // Modelo actual como primera columna de datos.
+  const models = [...cfg.models].sort((a, b) => Number(b.id === current) - Number(a.id === current));
   const cur = models.find((x) => x.id === current)!;
   const thead = h('tr', {}, h('th', { scope: 'col', class: 'sticky', text: C('feature') }));
   for (const mo of models) {
@@ -61,10 +61,18 @@ export function openCompare(cfg: FiboConfig, state: State, onSelect: (model: str
     actions.append(h('td', { class: mo.id === current ? 'is-current' : null }, b));
   }
   tbody.append(actions);
-  m.body.replaceChildren(
-    h('div', { class: 'cmp-scroll', tabindex: 0, role: 'region', 'aria-label': C('title') },
-      h('table', { class: 'cmp' }, h('thead', {}, thead), tbody)),
-    h('p', { class: 'cmp-legend' }, h('span', { class: 'est-dot', 'aria-hidden': 'true' }), ` ${C('estimated')} · `, statusPill(cfg, 'publicado'), ' ', t(cfg, 'price.disclaimer')));
+  const scroller = h('div', { class: 'cmp-scroll', tabindex: 0, role: 'region', 'aria-label': C('title') },
+    h('table', { class: 'cmp' }, h('thead', {}, thead), tbody));
+  const wrap = h('div', { class: 'cmp-wrap' }, scroller);
+  const edge = () => {
+    wrap.classList.toggle('more-right', scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 4);
+    wrap.classList.toggle('more-left', scroller.scrollLeft > 4);
+  };
+  scroller.addEventListener('scroll', edge, { passive: true });
+  m.body.replaceChildren(wrap,
+    h('p', { class: 'cmp-legend' }, h('span', { class: 'est-dot', 'aria-hidden': 'true' }), ` ${C('legend')}`),
+    h('p', { class: 'cmp-legend', text: t(cfg, 'price.disclaimer') }));
+  requestAnimationFrame(edge);
   m.open(opener);
 }
 

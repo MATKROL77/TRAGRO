@@ -51,6 +51,19 @@ const total = (page) => page.locator('#price-total').getAttribute('data-total');
 const step = (page, id) => page.locator(`[data-step=${id}]`).click();
 const camera = async (page, name) => { await page.locator('#cam-btn').click(); await page.locator(`[data-camera=${name}]`).click(); };
 const settle = (page, ms = 900) => page.waitForTimeout(ms);
+/** Cada paso encuadra a su sujeto dentro del rectángulo libre del visor (sin tarjeta, barra ni Compare). */
+async function framingPerStep(page, label) {
+  const bad = [];
+  for (let i = 0; i < 6; i++) {
+    await page.evaluate((n) => window.__fibo.step(n), i);
+    await settle(page, 1300);
+    const f = await page.evaluate(() => window.__fibo.frame());
+    const [fx0, fy0, fx1, fy1] = f.free, [sx0, sy0, sx1, sy1] = f.subject;
+    if (sx0 < fx0 - 2 || sy0 < fy0 - 2 || sx1 > fx1 + 2 || sy1 > fy1 + 2) bad.push(`paso ${i + 1} (${f.preset}): sujeto ${f.subject} libre ${f.free}`);
+  }
+  await page.evaluate(() => window.__fibo.step(0));
+  check(bad.length === 0, `${label}: el sujeto de cada paso entra en el rectángulo libre${bad.length ? ' — ' + bad.join(' | ') : ''}`);
+}
 const ready = (page) => page.waitForFunction(() => document.documentElement.dataset.sceneApi === 'ready' || document.documentElement.dataset.scene === 'fallback', null, { timeout: 90000 });
 
 async function desktop(browser) {
@@ -71,6 +84,7 @@ async function desktop(browser) {
   check((await page.locator('meta[name=robots]').getAttribute('content')).includes('noindex'), 'meta robots noindex');
   await settle(page, 1500);
   await page.screenshot({ path: `${shots}/desktop-1-inicial.png` });
+  await framingPerStep(page, 'desktop');
 
   // Casos de precio de la sección D
   await page.locator('label[for="opt-model-FP1200"]').click();
@@ -256,6 +270,9 @@ async function mobile(browser) {
   await ready(page);
   await settle(page, 1500);
   await page.screenshot({ path: `${shots}/mobile-1-inicial.png` });
+  await framingPerStep(page, 'celular');
+  const tier = await page.evaluate(() => window.__fibo.debug().tier);
+  console.log(`    (celular: ${tier.join(' ')}, devicePixelRatio 2)`);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   check(!overflow, 'sin scroll horizontal a 390 px');
   await page.evaluate(() => window.__fibo.set({ model: 'FP1200', inliner_config: '15x3' }));
@@ -272,6 +289,10 @@ async function mobile(browser) {
   await page.locator('#price-details').waitFor();
   await settle(page, 400);
   await page.screenshot({ path: `${shots}/mobile-5-precio.png` });
+  check(await page.locator('#details-summary').isVisible() && await page.locator('#details-quote').isVisible(), 'celular: la hoja de precio tiene Summary y Request a quote');
+  await page.locator('#details-quote').click();
+  await page.locator('dialog.quote').waitFor();
+  check(await page.locator('dialog.quote').isVisible(), 'celular: cotización desde la hoja de precio');
   await page.keyboard.press('Escape');
   await page.evaluate(() => window.__fibo.step(1));
   await settle(page, 1500);

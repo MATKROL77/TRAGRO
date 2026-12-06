@@ -84,7 +84,14 @@ export function mountPriceCard(host: HTMLElement, cfg: FiboConfig, live: HTMLEle
     h('p', { class: 'disclaimer', text: t(cfg, 'price.disclaimer') }),
     h('p', { class: 'terms', text: t(cfg, 'price.terms') }),
     h('p', { class: 'terms', text: t(cfg, 'price.base_includes') }));
-  detailsBtn.addEventListener('click', () => details.open(detailsBtn));
+  const dSummary = h('button', { type: 'button', class: 'btn btn-ghost', id: 'details-summary', text: t(cfg, 'price.summary') }) as HTMLButtonElement;
+  const dQuote = h('button', { type: 'button', class: 'btn btn-primary', id: 'details-quote', text: t(cfg, 'quote.button') }) as HTMLButtonElement;
+  details.foot.append(dSummary, dQuote);
+  // El foco vuelve al botón que abrió la hoja (tarjeta o barra) al cerrar el siguiente diálogo.
+  let detailsOpener: HTMLElement = detailsBtn;
+  dSummary.addEventListener('click', () => { details.close(); handlers.onSummary(detailsOpener); });
+  dQuote.addEventListener('click', () => { details.close(); handlers.onQuote(detailsOpener); });
+  detailsBtn.addEventListener('click', () => { detailsOpener = detailsBtn; details.open(detailsBtn); });
 
   // ---- Barra inferior (celular) ----
   const barAmount = h('span', { class: 'bar-amount', id: 'bar-total' });
@@ -94,7 +101,7 @@ export function mountPriceCard(host: HTMLElement, cfg: FiboConfig, live: HTMLEle
   const barPrimary = h('button', { type: 'button', class: 'btn btn-primary', id: 'bar-primary' }) as HTMLButtonElement;
   const bar = h('div', { class: 'mbar', id: 'mbar' }, barPrice, barPrimary);
   document.body.append(bar);
-  barPrice.addEventListener('click', () => details.open(barPrice));
+  barPrice.addEventListener('click', () => { detailsOpener = barPrice; details.open(barPrice); });
   barPrimary.addEventListener('click', () => handlers.onBarPrimary(barPrimary));
   const syncBar = () => document.documentElement.style.setProperty('--mbar-h', `${Math.ceil(bar.getBoundingClientRect().height)}px`);
   new ResizeObserver(syncBar).observe(bar);

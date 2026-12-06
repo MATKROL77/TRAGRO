@@ -131,6 +131,40 @@ export class FiboScene {
 
   get tier(): Tier { return this.settings.tier; }
 
+  /** Zona del visor tapada por la interfaz (px CSS): el encuadre se calcula sobre el rectángulo libre. */
+  private insets = { top: 0, right: 0, bottom: 0, left: 0 };
+  /** Puntos del sujeto del último preset (para la prueba de encuadre). */
+  private framePts: Vector3[] = [];
+
+  setInsets(ins: { top: number; right: number; bottom: number; left: number }): void {
+    const same = (['top', 'right', 'bottom', 'left'] as const).every((k) => Math.abs(this.insets[k] - ins[k]) < 2);
+    if (same) return;
+    this.insets = { ...ins };
+    this.resize();
+    if (this.ready && this.activePreset && !this.interacting) this.setCameraPreset(this.activePreset, true);
+  }
+
+  /** Rectángulo libre en NDC: centro y semiancho/semialto. */
+  private freeNdc(): { cx: number; cy: number; hw: number; hh: number } {
+    const w = this.stage.clientWidth || 1, h = this.stage.clientHeight || 1, i = this.insets;
+    const x0 = i.left / w, x1 = 1 - i.right / w, y0 = i.top / h, y1 = 1 - i.bottom / h;
+    return { cx: x0 + x1 - 1, cy: 1 - (y0 + y1), hw: Math.max(0.2, x1 - x0), hh: Math.max(0.2, y1 - y0) };
+  }
+
+  /** Para pruebas: rectángulo libre y caja proyectada del sujeto del preset activo, en px CSS. */
+  frameCheck(): { free: number[]; subject: number[]; preset: string | null } {
+    const w = this.stage.clientWidth, h = this.stage.clientHeight, i = this.insets;
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    const v = new Vector3();
+    this.camera.updateMatrixWorld();
+    for (const p of this.framePts) {
+      v.copy(p).project(this.camera);
+      const px = (v.x + 1) / 2 * w, py = (1 - v.y) / 2 * h;
+      x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
+    }
+    return { free: [i.left, i.top, w - i.right, h - i.bottom].map(Math.round), subject: [x0, y0, x1, y1].map(Math.round), preset: this.activePreset };
+  }
+
   /** compileAsync cuando hay KHR_parallel_shader_compile; si no, compile() (evita el aviso en GPUs por software). */
   private async compile(obj: Object3D, target: Scene = this.scene): Promise<void> {
     if (this.renderer.extensions.has('KHR_parallel_shader_compile')) { await this.renderer.compileAsync(obj, this.camera, target); return; }
@@ -252,7 +286,7 @@ export class FiboScene {
   debug(): Record<string, string[]> {
     const out: Record<string, string[]> = {};
     for (const s of SLOTS) out[s] = this.slots[s].group?.children.map((c) => `${c.name || c.type}:${c.visible ? 'v' : 'h'}`) ?? [];
-    out.tier = [this.settings.tier, `shadows:${this.renderer.shadowMap.enabled}`, `sunCast:${this.sun.castShadow}`, `map:${this.sun.shadow.map ? this.sun.shadow.map.width : 'null'}`, `aa:${this.renderer.getContextAttributes()?.antialias}`];
+    out.tier = [this.settings.tier, `shadows:${this.renderer.shadowMap.enabled}`, `sunCast:${this.sun.castShadow}`, `map:${this.sun.shadow.map ? this.sun.shadow.map.width : 'null'}`, `aa:${this.renderer.getContextAttributes()?.antialias}`, `pr:${this.renderer.getPixelRatio()}`];
     let cast = 0, recv = 0;
     this.scene.traverse((o) => { if ((o as Mesh).isMesh) { if (o.castShadow) cast++; if (o.receiveShadow) recv++; } });
     out.frames = [String(this.frames)];
@@ -463,7 +497,8 @@ export class FiboScene {
     const pts = Array.isArray(box) ? box : boxPoints(box);
     const vc = this.cfg.visual_details.camera;
     const vfov = (this.camera.fov * Math.PI) / 180;
-    const tv = Math.tan(vfov / 2), th = tv * this.camera.aspect;
+    const fr = this.freeNdc();
+    const tv = Math.tan(vfov / 2) * fr.hh, th = Math.tan(vfov / 2) * this.camera.aspect * fr.hw;
     const fwd = this.tmpV.copy(dir).negate().normalize();
     const right = new Vector3().crossVectors(fwd, new Vector3(0, 1, 0)).normalize();
     const up = new Vector3().crossVectors(right, fwd);
@@ -503,6 +538,21 @@ export class FiboScene {
         az = -100; el = 28;
         break;
       }
+      case 'cement': {
+        // Paso 4: silo completo (con baranda), cinta y vehículo en la misma toma.
+        const sv = p.silo, c = p.conveyor, v = p.vehicle;
+        const r = sv.variant.diameter / 2 + 0.4;
+        const ref = this.cfg.parts.site.reference_vehicle;
+        const top = sv.variant.roof_y + this.cfg.parts.cement_silo.roof_railing_height.value;
+        const pts: Vector3[] = [];
+        for (const y of [0, top]) for (const [dx, dz] of [[-r, -r], [r, -r], [-r, r], [r, r]]) pts.push(new Vector3(sv.x + dx, y, sv.z + dz));
+        for (const y of [0, c.outletY + 0.6]) for (const x of [c.inlet.x, c.endX + 1]) for (const z of [c.inlet.z - 1.5, c.inlet.z + 1.5]) pts.push(new Vector3(x, y, z));
+        for (const y of [0, ref.h]) for (const [dx, dz] of [[-ref.w / 2, -ref.l / 2], [ref.w / 2, -ref.l / 2], [-ref.w / 2, ref.l / 2], [ref.w / 2, ref.l / 2]]) pts.push(new Vector3(v.x + dx, y, v.z + dz));
+        let mz = 0, mx = 0;
+        for (const q of pts) { mx += q.x; mz += q.z; }
+        const dirC = this.dirFrom(-110, this.camera.aspect < 0.85 ? 30 : 22);
+        return this.framed(pts, new Vector3(mx / pts.length, top * 0.35, mz / pts.length), dirC, 1);
+      }
       case 'kiosk': {
         const k = p.kiosk;
         const K = this.cfg.parts.kiosk;
@@ -533,7 +583,7 @@ export class FiboScene {
     if (this.camera.aspect < 0.85 && name !== 'kiosk') el += vc.portrait_extra_elevation_deg;
     const dir = this.dirFrom(az, el);
     const target = new Vector3((bx.min.x + bx.max.x) / 2, bx.max.y * 0.45, (bx.min.z + bx.max.z) / 2);
-    if (name === 'overview' || !['plant', 'conveyor', 'kiosk', 'silo', 'vehicle'].includes(name)) {
+    if (name === 'overview' || !['plant', 'conveyor', 'cement', 'kiosk', 'silo', 'vehicle'].includes(name)) {
       // Puntos reales: huella al nivel del piso y a la altura de la planta, más el techo del silo.
       // (Una caja con todo a la altura del silo deja mucho cielo vacío.)
       const plantTop = Math.max(p.rimTop, this.cfg.parts.mixer.drive_top_y.value, p.inliner?.height ?? 0);
@@ -551,6 +601,8 @@ export class FiboScene {
     const cam = this.camera.clone();
     const corner = new Vector3();
     const pts = Array.isArray(bx) ? bx : boxPoints(bx);
+    this.framePts = pts.map((p) => p.clone());
+    const fr = this.freeNdc();
     let dist = this.fitDistance(pts, target, dir) / fill;
     for (let pass = 0; pass < 3; pass++) {
       cam.position.copy(target).addScaledVector(dir, dist);
@@ -566,8 +618,8 @@ export class FiboScene {
       const halfW = halfH * cam.aspect;
       const right = new Vector3().setFromMatrixColumn(cam.matrixWorld, 0);
       const up = new Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
-      target.addScaledVector(right, ((x0 + x1) / 2) * halfW).addScaledVector(up, ((y0 + y1) / 2) * halfH);
-      const span = Math.max((x1 - x0) / 2, (y1 - y0) / 2);
+      target.addScaledVector(right, ((x0 + x1) / 2 - fr.cx) * halfW).addScaledVector(up, ((y0 + y1) / 2 - fr.cy) * halfH);
+      const span = Math.max((x1 - x0) / 2 / fr.hw, (y1 - y0) / 2 / fr.hh);
       dist *= Math.max(0.5, Math.min(1.5, span * this.cfg.visual_details.camera.fit_margin / fill));
     }
     const vc = this.cfg.visual_details.camera;
@@ -723,6 +775,8 @@ export class FiboScene {
       if (verdict && this.choice === 'auto') {
         const idx = ORDER.indexOf(this.settings.tier) + (verdict === 'down' ? -1 : 1);
         if (idx >= 0 && idx < ORDER.length) { this.pendingTier = ORDER[idx]; if (!this.interacting) this.applyPendingTier(); }
+        // Ya en low: último recurso, pixel ratio 1.
+        else if (idx < 0 && this.renderer.getPixelRatio() > 1) { this.renderer.setPixelRatio(1); this.resize(); }
       }
       this.requestRender();
     } else {
@@ -783,6 +837,11 @@ export class FiboScene {
     this.labels.setSize(w, h);
     this.post?.setSize(w, h);
     this.camera.aspect = w / h;
+    // El punto principal (target) queda en el centro del rectángulo libre, no del visor.
+    const i = this.insets;
+    const cx = (i.left + w - i.right) / 2, cy = (i.top + h - i.bottom) / 2;
+    if (Math.abs(cx - w / 2) > 0.5 || Math.abs(cy - h / 2) > 0.5) this.camera.setViewOffset(w, h, w / 2 - cx, h / 2 - cy, w, h);
+    else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
     this.requestRender();
   }

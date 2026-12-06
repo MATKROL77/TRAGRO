@@ -118,10 +118,47 @@ const shareBtn = $('share-button') as HTMLButtonElement;
 shareBtn.innerHTML = `${icon('share', 18)}<span>${t(CONFIG, 'share.button')}</span>`;
 shareBtn.addEventListener('click', () => openShare(shareBtn));
 
-// Ayuda de gestos hasta la primera interacción
+// Ayuda de gestos: hasta la primera interacción con el visor o 6 s; no vuelve en la sesión.
 const help = $('help-pill');
-const hideHelp = () => help.classList.add('is-gone');
-viewer.addEventListener('wheel', hideHelp, { once: true, passive: true });
+const HELP_KEY = 'fibo-collect-help-seen';
+const hideHelp = () => {
+  help.classList.add('is-gone');
+  try { sessionStorage.setItem(HELP_KEY, '1'); } catch { /* sin storage */ }
+};
+try { if (sessionStorage.getItem(HELP_KEY)) help.hidden = true; } catch { /* sin storage */ }
+for (const ev of ['pointerdown', 'wheel', 'keydown'] as const) viewer.addEventListener(ev, hideHelp, { once: true, passive: true });
+document.addEventListener('fibo:close-popovers', hideHelp);
+setTimeout(hideHelp, 6000);
+
+// Encuadre sobre el rectángulo libre: cada elemento flotante recorta el lado que menos área quita.
+function freeInsets() {
+  const v = viewer.getBoundingClientRect();
+  let x0 = 0, y0 = 0, x1 = v.width, y1 = v.height;
+  const pad = 8;
+  for (const el of [$('view-tools').firstElementChild, $('compare-fab'), document.getElementById('pricebox')]) {
+    if (!(el instanceof HTMLElement) || !el.offsetParent) continue;
+    const r = el.getBoundingClientRect();
+    const a = { l: r.left - v.left - pad, t: r.top - v.top - pad, r: r.right - v.left + pad, b: r.bottom - v.top + pad };
+    if (a.r <= x0 || a.l >= x1 || a.b <= y0 || a.t >= y1) continue;
+    const cands = [
+      { k: 'top', area: (x1 - x0) * (y1 - Math.max(y0, a.b)) },
+      { k: 'bottom', area: (x1 - x0) * (Math.min(y1, a.t) - y0) },
+      { k: 'left', area: (x1 - Math.max(x0, a.r)) * (y1 - y0) },
+      { k: 'right', area: (Math.min(x1, a.l) - x0) * (y1 - y0) },
+    ].sort((p, q) => q.area - p.area);
+    const k = cands[0].k;
+    if (k === 'top') y0 = Math.max(y0, a.b); else if (k === 'bottom') y1 = Math.min(y1, a.t);
+    else if (k === 'left') x0 = Math.max(x0, a.r); else x1 = Math.min(x1, a.l);
+  }
+  return { top: y0, left: x0, right: v.width - x1, bottom: v.height - y1 };
+}
+let insetRaf = 0;
+const syncInsets = () => {
+  cancelAnimationFrame(insetRaf);
+  insetRaf = requestAnimationFrame(() => scene?.setInsets(freeInsets()));
+};
+const insetRo = new ResizeObserver(syncInsets);
+insetRo.observe(viewer);
 
 // ---------- Estado ----------
 let urlTimer = 0;
@@ -160,6 +197,7 @@ refresh();
   debug() { return scene?.debug(); },
   pose() { return scene?.cameraPose(); },
   collisions() { return scene?.collisions(); },
+  frame() { return scene?.frameCheck(); },
   get selection() { return sel; },
   get total() { return price.total; },
 };
@@ -198,6 +236,8 @@ function load3d() {
     .then((s) => {
       if (!s) { fallback(); return; }
       scene = s;
+      scene.setInsets(freeInsets());
+      for (const el of [$('view-tools'), document.getElementById('pricebox')]) if (el) insetRo.observe(el);
       scene.update(sel, view);
       document.documentElement.dataset.sceneApi = 'ready';
     })
