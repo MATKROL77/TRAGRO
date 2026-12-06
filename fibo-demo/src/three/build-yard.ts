@@ -134,24 +134,6 @@ export function buildRoad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   const legX = inlet.x + (plan.conveyor.endX - inlet.x) * cfg.parts.conveyor.support_position_ratio.value - ln.x;
   if (legX > bx - 3) for (const dz of [-1, 1]) bollards.push(mat4(Math.min(bx, legX + 0.6), B.h / 2, inlet.z + dz * (plan.conveyor.frameWidth / 2 + 0.45)));
   kit.inst(new CylinderGeometry(B.r, B.r, B.h, 14), 'hazard', bollards);
-  // mástiles con banderas fibo, cerca de la entrada (lado exterior del carril)
-  const mx = w / 2 + SITE.curbW + 2.2;
-  for (const [i, dz] of [[0, 2.2], [1, 4.4]] as const) {
-    const z = zIn - dir * dz;
-    kit.cyl('galv', 0.045, 0.07, SITE.mastH, mx + i * 1.3, SITE.mastH / 2, z, 'y', 12);
-    kit.cyl('galv', 0.09, 0.09, 0.08, mx + i * 1.3, SITE.mastH + 0.04, z, 'y', 12);
-    // bandera con ondas suaves (plano subdividido)
-    const fw = SITE.flag.w, fh = SITE.flag.h;
-    const g = new PlaneGeometry(fw, fh, 12, 2);
-    const pos = g.attributes.position;
-    for (let k = 0; k < pos.count; k++) {
-      const u = (pos.getX(k) + fw / 2) / fw;
-      pos.setZ(k, Math.sin(u * 5.5 + i) * 0.08 * u);
-      pos.setY(k, pos.getY(k) - u * 0.12);
-    }
-    g.computeVertexNormals();
-    kit.add(g, 'flag', mat4(mx + i * 1.3 + fw / 2 + 0.05, SITE.mastH - fh / 2 - 0.15, z, 0, dir === -1 ? 0 : Math.PI, 0), { cast: true });
-  }
   // carteles: altura máxima en la entrada, advertencia antes del kiosco
   const sign = (u0: number, x: number, z: number, h: number) => {
     kit.cyl('galv', 0.035, 0.035, h, x, h / 2, z, 'y', 10);
@@ -205,6 +187,27 @@ export function buildYardProps(_cfg: FiboConfig, plan: Plan, lib: MaterialLib, t
     kit.add(new PlaneGeometry(gw, H - 0.15), 'fenceMesh', mat4(gx, H / 2 + 0.12, z + off), { cast: false });
     kit.bars('galv', [[[gx - gw / 2, 0.15, z + off], [gx + gw / 2, 0.15, z + off]], [[gx - gw / 2, H + 0.05, z + off], [gx + gw / 2, H + 0.05, z + off]], [[gx - gw / 2, 0.15, z + off], [gx - gw / 2, H + 0.05, z + off]], [[gx + gw / 2, 0.15, z + off], [gx + gw / 2, H + 0.05, z + off]]], 0.05);
     for (const wx of [gx - gw / 2 + 0.3, gx + gw / 2 - 0.3]) kit.cyl('rubber', 0.08, 0.08, 0.05, wx, 0.1, z + off, 'z', 12);
+  }
+  // mástiles con banderas fibo en la esquina del fondo (las vistas miran desde −z: no tapan la planta)
+  {
+    const dirF = 1;
+    for (const [i, dx] of [[0, 1.2], [1, 2.6]] as const) {
+      const mxx = y.xMax - dx, z = y.zMax - 1.4;
+      kit.cyl('galv', 0.045, 0.07, SITE.mastH, mxx, SITE.mastH / 2, z, 'y', 12);
+      kit.cyl('galv', 0.09, 0.09, 0.08, mxx, SITE.mastH + 0.04, z, 'y', 12);
+      kit.boxOn('curb', 0.5, 0.25, 0.5, mxx, 0, z, 0.02);
+      const fw = SITE.flag.w, fh = SITE.flag.h;
+      const g = new PlaneGeometry(fw, fh, 12, 2);
+      const pos = g.attributes.position;
+      for (let k = 0; k < pos.count; k++) {
+        const u = (pos.getX(k) + fw / 2) / fw;
+        pos.setZ(k, Math.sin(u * 5.5 + i) * 0.08 * u);
+        pos.setY(k, pos.getY(k) - u * 0.12);
+      }
+      g.computeVertexNormals();
+      // la tela flamea hacia −x (hacia la planta), de cara a las vistas
+      kit.add(g, 'flag', mat4(mxx - fw / 2 - 0.05, SITE.mastH - fh / 2 - 0.15, z, 0, dirF > 0 ? Math.PI : 0, 0), { cast: true });
+    }
   }
   // franja seca al pie del cerco (afuera) y matas de pasto (high)
   const th = _cfg.parts.site.pad_thickness.value;
