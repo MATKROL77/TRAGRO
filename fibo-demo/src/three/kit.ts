@@ -1,7 +1,7 @@
 // Kit de construcción procedural: junta piezas estáticas por material (mergeGeometries)
 // y piezas repetidas en InstancedMesh.
 import {
-  BoxGeometry, BufferGeometry, CylinderGeometry, Euler, Float32BufferAttribute, Group, InstancedMesh, Matrix4, Mesh, Quaternion, Vector3,
+  BoxGeometry, BufferGeometry, CylinderGeometry, Euler, Float32BufferAttribute, Group, InstancedMesh, Matrix4, Mesh, Quaternion, Vector3, type Object3D,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -192,4 +192,27 @@ export function heapGeometry(wx: number, lz: number, rise: number, segs: number)
 /** Tronco de pirámide rectangular abierto (embudos de la cinta). */
 export function funnelGeometry(topW: number, topL: number, botW: number, botL: number, h: number): BufferGeometry {
   return hopperGeometry(topW, topL, h, 0.0001, 0, botW, botL);
+}
+
+/**
+ * Instancia un modelo cargado (GLB) en varias posiciones: una InstancedMesh por malla del modelo, con
+ * geometría y material compartidos (no se liberan con el subgrafo).
+ */
+export function placeModel(kit: Kit, model: Object3D, placements: Matrix4[], opts: { cast?: boolean; receive?: boolean } = {}): void {
+  if (!placements.length) return;
+  model.updateMatrixWorld(true);
+  const inv = new Matrix4().copy(model.matrixWorld).invert();
+  model.traverse((o) => {
+    const m = o as Mesh;
+    if (!m.isMesh) return;
+    const rel = new Matrix4().multiplyMatrices(inv, m.matrixWorld);
+    const im = new InstancedMesh(m.geometry, m.material, placements.length);
+    placements.forEach((p, i) => im.setMatrixAt(i, new Matrix4().multiplyMatrices(p, rel)));
+    im.instanceMatrix.needsUpdate = true;
+    im.computeBoundingSphere();
+    im.castShadow = opts.cast ?? true;
+    im.receiveShadow = opts.receive ?? true;
+    im.userData.sharedGeometry = true;
+    kit.mesh(im as unknown as Mesh);
+  });
 }

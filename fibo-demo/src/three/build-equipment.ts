@@ -75,7 +75,8 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
     if (cage1 - cage0 < 0.6) return;
     const cx2 = lx + ux * VS.cage_radius * 0.8, cz2 = lz + uz * VS.cage_radius * 0.8;
     const hoops: Matrix4[] = [];
-    for (let yy = cage0; yy <= cage1; yy += VS.cage_hoop_spacing) hoops.push(mat4(cx2, yy, cz2, Math.PI / 2, 0, -a - Math.PI / 2));
+    // medio aro centrado en la dirección hacia afuera (a): arco de a − π/2 a a + π/2
+    for (let yy = cage0; yy <= cage1; yy += VS.cage_hoop_spacing) hoops.push(mat4(cx2, yy, cz2, Math.PI / 2, 0, a - Math.PI / 2));
     kit.inst(new TorusGeometry(VS.cage_radius, 0.018, 5, 16, Math.PI), 'galv', hoops, { cast: false });
     const staves: [Vec, Vec][] = [];
     for (let k = 0; k <= 4; k++) {
@@ -134,9 +135,6 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
     // CylinderGeometry: x = r·sin(θ), z = r·cos(θ) → θ = π/2 − azimut
     const theta0 = Math.PI / 2 - facing - arcLen / 2;
     const g = new CylinderGeometry(R + 0.006, R + 0.006, lh, 24, 1, true, theta0, arcLen);
-    // u del cilindro crece con θ (de −X a +X visto de frente, invertido): se espeja para leer bien
-    const uv = g.attributes.uv;
-    for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i));
     kit.add(g, 'logo', mat4(x, cylTop - lh / 2 - 0.45, z), { cast: false });
   }
   // tornillo de cemento: salida del cono → boca del mezclador

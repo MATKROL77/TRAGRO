@@ -373,6 +373,9 @@ dialog.modal.wide { width: min(1260px, calc(100% - 32px)); }
 .cmp-legend .est-dot { margin-left: 0; }
 .cmp-legend { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
 
+/* Créditos */
+.credits-list { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 13.5px; }
+
 /* Campos */
 input[type='text'], input[type='email'], input[type='tel'], textarea { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #cfd3d2; border-radius: var(--r-sm); background: var(--c-white); transition: border-color var(--t), box-shadow var(--t); }
 input[type='text']:focus, input[type='email']:focus, input[type='tel']:focus, textarea:focus { border-color: var(--c-accent); box-shadow: 0 0 0 3px rgb(0 142 90 / 0.15); outline: none; }

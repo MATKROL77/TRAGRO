@@ -1,6 +1,6 @@
 // Cinta de descarga: bastidor, banda, rodillos, embudos y apoyo (cilindro hidráulico o pata fija).
 // La cinta gira alrededor del inicio; el apoyo se recalcula sin asignaciones en cada frame del tween.
-import { BoxGeometry, CylinderGeometry, Group, Mesh, PlaneGeometry, Quaternion, Vector3, type Material, type Object3D } from 'three';
+import { BoxGeometry, CircleGeometry, CylinderGeometry, Group, Mesh, PlaneGeometry, Quaternion, Vector3, type Material, type Object3D } from 'three';
 import type { FiboConfig } from '../config/types';
 import { funnelGeometry, Kit, mat4 } from './kit';
 import type { MaterialLib } from './materials';
@@ -69,9 +69,14 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
   kit.add(funnelGeometry(fo.l, fo.w, fo.l * 0.6, fo.w * 0.6, fo.h), 'convFrame', mat4(L, -fo.h - 0.05, 0));
   // capota de cabeza curva con cortina de goma
   {
-    const hood = new CylinderGeometry(0.42, 0.42, fw + 0.04, Math.max(10, Math.round(kit.segs / 2)), 1, true, 0, Math.PI);
-    kit.add(hood, 'convFrame', mat4(L - 0.05, 0.05, 0, Math.PI / 2, 0, Math.PI / 2));
-    for (const sd of [-1, 1]) kit.box('convFrame', 0.84, 0.42, 0.01, L - 0.05, 0.05 + 0.21, sd * (fw / 2 + 0.02), 0);
+    // medio cilindro abierto abajo: eje a lo ancho de la banda (Z), cara curva hacia +Y
+    const hood = new CylinderGeometry(0.42, 0.42, fw + 0.04, Math.max(10, Math.round(kit.segs / 2)), 1, true, 0, Math.PI).rotateX(Math.PI / 2).rotateZ(Math.PI / 2);
+    kit.add(hood, 'convFrame', mat4(L - 0.05, 0.05, 0));
+    for (const sd of [-1, 1]) {
+      const cap = new CircleGeometry(0.42, Math.max(10, Math.round(kit.segs / 2)), 0, Math.PI);
+      if (sd < 0) cap.rotateY(Math.PI);
+      kit.add(cap, 'convFrame', mat4(L - 0.05, 0.05, sd * (fw / 2 + 0.02)));
+    }
     const strips = [];
     for (let i = 0; i < 6; i++) strips.push(mat4(L - 0.46, 0.05 - 0.12, -fw / 2 + 0.1 + (i * (fw - 0.2)) / 5, 0, 0, 0));
     kit.inst(new BoxGeometry(0.01, 0.3, (fw - 0.2) / 6), 'rubber', strips, { cast: false });

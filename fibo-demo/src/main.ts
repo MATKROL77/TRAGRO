@@ -103,6 +103,7 @@ const toolbar = mountToolbar($('view-tools'), CONFIG, view, {
     a.click();
     a.remove();
   },
+  onCredits(opener) { void import('./ui/dialogs').then((d) => d.openCredits(CONFIG, opener)); },
   onFullscreen() {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void viewer.requestFullscreen?.().catch(() => undefined);

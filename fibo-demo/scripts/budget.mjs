@@ -52,7 +52,7 @@ console.log('Presupuestos: OK\n');
 
 // Medios por tier (HDRI + texturas, servidos desde KV).
 const tiers = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../src/three/media-tiers.json'), 'utf8'));
-const MEDIA = { low: 2.5 * KB * KB, medium: 8 * KB * KB, high: 8 * KB * KB };
+const MEDIA = { low: 2.5 * KB * KB, medium: 8 * KB * KB, high: 10 * KB * KB }; // high 10 MB: acordado con el supervisor (entorno fotográfico 8k + modelos)
 let mediaFail = false;
 for (const t of ['low', 'medium', 'high']) {
   const sum = tiers[t].reduce((a, f) => a + statSync(join(dist, f)).size, 0);

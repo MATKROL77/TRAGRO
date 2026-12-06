@@ -2,7 +2,7 @@
 // compileAsync antes de mostrar, calidad adaptativa y presets de cámara.
 import {
   NeutralToneMapping, BoxGeometry, Color, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh,
-  MeshStandardMaterial, PCFShadowMap, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, SRGBColorSpace, Vector3, WebGLRenderer, type Object3D, type ShaderMaterial, type Texture,
+  MeshBasicMaterial, MeshStandardMaterial, PCFShadowMap, PlaneGeometry, ShadowMaterial, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, Vector3, WebGLRenderer, type Object3D, type Texture,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -13,8 +13,9 @@ import { buildConveyor, type ConveyorRig } from './build-conveyor';
 import { buildExtras, buildKiosk, buildSilo, buildWater } from './build-equipment';
 import { buildPlant } from './build-plant';
 import { buildContactShadows, buildDimensions, buildPad, buildVehicle } from './build-site';
-import { buildFar, buildField, buildRoad, buildYard, buildYardProps, yardRect } from './build-yard';
-import { HORIZON, loadKtx, loadSky, makeSkyDome, resetSky, SUN_COLOR, SUN_DIR, type Sky } from './env-assets';
+import { buildRoad, buildYard, buildYardProps, yardRect } from './build-yard';
+import { GROUND, HORIZON, loadKtx, loadModels, loadSky, resetModels, resetSky, SKY_ROT, SUN_COLOR, SUN_DIR, type Models, type Sky } from './env-assets';
+import { GroundedSkybox } from 'three/examples/jsm/objects/GroundedSkybox.js';
 import { MaterialLib } from './materials';
 import type { Post } from './post';
 import { collisionBoxes, collisions, computePlan, type Box2, type Plan } from './plan';
@@ -39,12 +40,14 @@ export interface SceneEvents {
   onInteract?(): void;
 }
 
-type Slot = 'field' | 'yard' | 'yardProps' | 'far' | 'pad' | 'road' | 'contact' | 'plant' | 'conveyor' | 'silo' | 'kiosk' | 'water' | 'extras' | 'vehicle' | 'dims';
-const SLOTS: Slot[] = ['field', 'yard', 'yardProps', 'far', 'pad', 'road', 'contact', 'plant', 'conveyor', 'silo', 'kiosk', 'water', 'extras', 'vehicle', 'dims'];
+type Slot = 'yard' | 'yardProps' | 'pad' | 'road' | 'contact' | 'plant' | 'conveyor' | 'silo' | 'kiosk' | 'water' | 'extras' | 'vehicle' | 'dims';
+const SLOTS: Slot[] = ['yard', 'yardProps', 'pad', 'road', 'contact', 'plant', 'conveyor', 'silo', 'kiosk', 'water', 'extras', 'vehicle', 'dims'];
 /** Slots que solo existen en la escena "Site" (en "Studio" queda la losa de la planta). */
-const SITE_ONLY: Slot[] = ['field', 'yard', 'yardProps', 'far', 'road'];
+const SITE_ONLY: Slot[] = ['yard', 'yardProps', 'road'];
 const INTRO: Slot[] = ['plant', 'silo', 'kiosk', 'water', 'extras', 'conveyor'];
 
+/** Límites de cámara en Site (entorno fotográfico): distancia, altura mínima y target dentro del predio. */
+const CAM_LIMITS = { maxDistance: 48, minHeight: 1.4, targetMargin: 4 };
 /** Altura del punto principal dentro del rectángulo libre (0 = arriba). */
 const PP_Y = 0.6;
 /** Fondo del modo Studio (color de interfaz, no dato del producto). */
@@ -233,7 +236,7 @@ export class FiboScene {
       // El entorno PMREM del cielo pertenece al contexto anterior.
       this.sky = null;
       resetSky();
-      if (this.skyDome) { this.scene.remove(this.skyDome); this.skyDome.geometry.dispose(); (this.skyDome.material as ShaderMaterial).dispose(); this.skyDome = null; }
+      if (this.skybox) { this.scene.remove(this.skybox); this.skybox.geometry.dispose(); (this.skybox.material as MeshBasicMaterial).dispose(); this.skybox = null; }
       if (this.ready) this.loadMedia();
     }
     if (this.view) this.applyAtmosphere();
@@ -247,9 +250,12 @@ export class FiboScene {
     controls.minDistance = vc.min_distance;
     controls.maxDistance = vc.max_distance;
     controls.maxPolarAngle = Math.PI / 2 - (vc.min_polar_margin_deg * Math.PI) / 180;
+    // Límites del entorno fotográfico: la proyección al piso no se deforma ni se ve el truco.
+    controls.minPolarAngle = (35 * Math.PI) / 180; // elevación máxima 55°
+    controls.maxDistance = Math.min(vc.max_distance, CAM_LIMITS.maxDistance);
     controls.screenSpacePanning = false;
     controls.autoRotateSpeed = 0.6;
-    controls.addEventListener('change', () => this.requestRender());
+    controls.addEventListener('change', () => { this.clampCamera(); this.requestRender(); });
     controls.addEventListener('start', () => { this.events.onInteract?.(); this.interacting = true; this.camTween = null; this.activePreset = null; this.events.onCameraChange?.(null); this.requestRender(); });
     controls.addEventListener('end', () => { this.interacting = false; this.releaseTime = performance.now(); this.applyPendingTier(); });
     if (target) controls.target.copy(target);
@@ -309,6 +315,20 @@ export class FiboScene {
       if (m && m.userData?.paint && m !== this.lib.m.paint) m.color.copy(hex);
     });
     this.requestRender();
+  }
+
+  private clamping = false;
+  /** Cámara siempre sobre 1,4 m y con el target dentro del predio (la vista alejada del truco no es alcanzable). */
+  private clampCamera(): void {
+    if (this.clamping || !this.plan) return;
+    this.clamping = true;
+    const t = this.controls.target, c = this.camera.position;
+    const y = yardRect(this.plan), mg = CAM_LIMITS.targetMargin;
+    const tx = Math.min(y.xMax + mg, Math.max(y.xMin - mg, t.x)), tz = Math.min(y.zMax + mg, Math.max(y.zMin - mg, t.z));
+    const ty = Math.min(12, Math.max(0, t.y));
+    if (tx !== t.x || tz !== t.z || ty !== t.y) { c.x += tx - t.x; c.z += tz - t.z; c.y += ty - t.y; t.set(tx, ty, tz); }
+    if (c.y < CAM_LIMITS.minHeight) c.y = CAM_LIMITS.minHeight;
+    this.clamping = false;
   }
 
   /** Para capturas de revisión: posiciones clave del plan. */
@@ -391,10 +411,8 @@ export class FiboScene {
     // La generación de la biblioteca entra en la clave: con materiales nuevos se reconstruye todo.
     const s = this.sel, p = this.plan, t = `${this.settings.tier}:${this.libGen}`;
     switch (slot) {
-      case 'field': return t;
-      case 'yard': return [t, ...Object.values(yardRect(p)).map(r2)].join();
-      case 'yardProps': return [t, ...Object.values(yardRect(p)).map(r2), r2(p.pad.xMin), r2(p.pad.zMin), r2(p.pad.zMax), r2(p.lane.x)].join();
-      case 'far': return [t, r2((p.content.xMin + p.content.xMax) / 2), r2((p.content.zMin + p.content.zMax) / 2), r2(p.lane.x)].join();
+      case 'yard': return [t, r2(p.pad.xMin), r2(p.pad.xMax), r2(p.pad.zMin), r2(p.pad.zMax), ...Object.values(yardRect(p)).map(r2)].join();
+      case 'yardProps': return [t, ...Object.values(yardRect(p)).map(r2), r2(p.pad.xMin), r2(p.pad.zMin), r2(p.pad.zMax), r2(p.lane.x), p.lane.dir, `m:${!!this.models}`].join();
       case 'pad': return [t, r2(p.pad.xMin), r2(p.pad.xMax), r2(p.pad.zMin), r2(p.pad.zMax)].join();
       case 'road': return [t, ...Object.values(yardRect(p)).map(r2), p.lane.zCenter, p.lane.width, p.lane.dir, r2(p.vehicle.z), r2(p.kiosk.z), r2(p.conveyor.inlet.z), r2(p.conveyor.endX), p.conveyor.frameWidth].join();
       case 'contact': return [t, JSON.stringify(p.plantBox), p.silo.key, p.silo.x, p.tank.x, p.tank.z, p.generator?.kva].join();
@@ -412,10 +430,8 @@ export class FiboScene {
   private async buildSlot(slot: Slot): Promise<Group | null> {
     const { cfg, sel, plan, lib, settings } = this;
     switch (slot) {
-      case 'field': return buildField(cfg, plan, lib, settings);
       case 'yard': return buildYard(cfg, plan, lib, settings);
-      case 'yardProps': return buildYardProps(cfg, plan, lib, settings);
-      case 'far': return buildFar(plan, lib, settings);
+      case 'yardProps': return buildYardProps(cfg, plan, lib, settings, this.models);
       case 'pad': return buildPad(cfg, plan, lib, settings);
       case 'road': return buildRoad(cfg, plan, lib, settings);
       case 'contact': return buildContactShadows(plan, lib, settings);
@@ -522,24 +538,55 @@ export class FiboScene {
 
   /** Cielo, entorno, bruma y luces según Site/Studio y lo que ya se haya descargado. */
   private sky: Sky | null = null;
+  /** Utilería GLB cargada (null hasta después del primer frame: mientras tanto, sustitutos en código). */
+  private models: Models | null = null;
   /** Se incrementa con cada MaterialLib nueva (cambio de tier, manual o automático). */
   private libGen = 0;
-  private skyDome: Mesh | null = null;
+  /** Foto del predio proyectada al piso (Site). */
+  private skybox: GroundedSkybox | null = null;
+  /** Receptor de sombras sobre el piso de la foto (solo tiers con sombras). */
+  private catcher: Mesh | null = null;
   private applyAtmosphere(): void {
     const site = this.view?.environment !== 'studio';
     const fog = this.scene.fog as Fog;
     const L = site ? LIGHT.site : LIGHT.studio;
-    const jpg = !!this.sky && this.sky.background.colorSpace === SRGBColorSpace;
-    if (jpg && !this.skyDome) { this.skyDome = makeSkyDome(this.sky!.background); this.scene.add(this.skyDome); }
-    if (this.skyDome) this.skyDome.visible = site && jpg;
+    if (this.sky && !this.skybox) {
+      const sb = new GroundedSkybox(this.sky.background, GROUND.height, GROUND.radius, 96);
+      const m = sb.material as MeshBasicMaterial;
+      m.toneMapped = false;
+      m.fog = false;
+      sb.position.y = GROUND.height - 0.02; // piso de la foto 2 cm bajo la losa
+      sb.rotation.y = SKY_ROT;
+      sb.renderOrder = -10;
+      sb.userData.noAO = true;
+      sb.name = 'grounded-skybox';
+      this.skybox = sb;
+      this.scene.add(sb);
+    }
+    if (!this.catcher) {
+      // ShadowMaterial: opacidad calibrada con las sombras de los neumáticos y postes de la foto (supuesto visual).
+      const c = new Mesh(new PlaneGeometry(GROUND.radius * 1.4, GROUND.radius * 1.4).rotateX(-Math.PI / 2), new ShadowMaterial({ opacity: 0.42, color: 0x1a1612 }));
+      c.position.y = -0.015;
+      c.receiveShadow = true;
+      c.renderOrder = -5;
+      c.userData.noAO = true;
+      c.name = 'shadow-catcher';
+      this.catcher = c;
+      this.scene.add(c);
+    }
+    if (this.skybox) this.skybox.visible = site;
+    this.catcher.visible = site && this.settings.shadows;
     if (site) {
-      this.scene.background = this.sky && !jpg ? this.sky.background : new Color(HORIZON);
+      this.scene.background = new Color(HORIZON);
       this.scene.environment = this.sky ? this.sky.env : this.envTex;
+      this.scene.environmentRotation.set(0, this.sky ? SKY_ROT : 0, 0);
+      // la foto ya trae la profundidad: sin bruma propia
       fog.color.set(HORIZON);
-      fog.near = 170; fog.far = 900;
+      fog.near = 2000; fog.far = 4000;
     } else {
       this.scene.background = new Color(STUDIO_BG);
       this.scene.environment = this.envTex;
+      this.scene.environmentRotation.set(0, 0, 0);
       fog.color.set(STUDIO_BG);
       fog.near = 70; fog.far = 160;
     }
@@ -561,7 +608,14 @@ export class FiboScene {
       this.requestRender();
     }).catch((e: unknown) => console.warn('sky unavailable', e));
     const tex = this.lib.upgrade((n) => loadKtx(gl, n), this.settings.tier).then(() => { if (!this.disposed) this.requestRender(); }).catch((e: unknown) => console.warn('textures unavailable', e));
-    void Promise.all([sky, tex]).then(() => { this.mediaReady = true; });
+    const models = loadModels(this.settings.tier).then(async (m) => {
+      if (this.disposed || gl !== this.renderer) return;
+      this.models = m;
+      // reconstruye el subgrafo de utilería con los modelos (espera a que termine otra reconstrucción)
+      while (this.busy) await new Promise((r) => setTimeout(r, 50));
+      await this.rebuild(false);
+    }).catch((e: unknown) => console.warn('models unavailable', e));
+    void Promise.all([sky, tex, models]).then(() => { this.mediaReady = true; });
   }
 
   private applyView(view: ViewState, initial: boolean): void {
@@ -977,6 +1031,7 @@ export class FiboScene {
       const oldLib = this.lib;
       this.lib = new MaterialLib(this.cfg, this.settings, () => this.requestRender());
       this.libGen++;
+      if ((prev.tier === 'low') !== (tier === 'low')) { this.models = null; resetModels(); }
       this.applyPaint();
       const angle = this.rig?.angle;
       await this.rebuild(false);

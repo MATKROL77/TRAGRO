@@ -96,3 +96,36 @@ export function addMacroVariation(mat: MeshStandardMaterial, o: { scale: number;
     }`);
   });
 }
+
+/** Borde que se funde con el piso: alfa por distancia (m, espacio de mundo) al rectángulo `bounds` (xMin, zMin, xMax, zMax). */
+export function addEdgeFade(mat: MeshStandardMaterial, bounds: { value: { x: number; y: number; z: number; w: number } }, fade: number): void {
+  patchMaterial(mat, `fade-${fade}`, (shader) => {
+    worldVarying(shader);
+    shader.uniforms.uRkBounds = bounds;
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform vec4 uRkBounds;')
+      .replace('#include <alphamap_fragment>', `#include <alphamap_fragment>
+      {
+        float ex = min(vRkWorld.x - uRkBounds.x, uRkBounds.z - vRkWorld.x);
+        float ez = min(vRkWorld.z - uRkBounds.y, uRkBounds.w - vRkWorld.z);
+        float e = min(ex, ez);
+        float n = rkNoise(vRkWorld * 1.7) * 0.35;
+        diffuseColor.a *= smoothstep(0.0, ${fade.toFixed(2)}, e - n * ${fade.toFixed(2)});
+      }`);
+  });
+}
+
+/** Fundido radial (alfa) alrededor de un centro en XZ: opaco hasta r0 y transparente en r1, con borde irregular. */
+export function addRadialFade(mat: MeshStandardMaterial, u: { value: { x: number; y: number; z: number; w: number } }): void {
+  patchMaterial(mat, 'radial-fade', (shader) => {
+    worldVarying(shader);
+    shader.uniforms.uRkRadial = u;
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform vec4 uRkRadial;')
+      .replace('#include <alphamap_fragment>', `#include <alphamap_fragment>
+      {
+        float r = length(vRkWorld.xz - uRkRadial.xy) + (rkFbm(vRkWorld * 0.15) - 0.5) * 10.0;
+        diffuseColor.a *= 1.0 - smoothstep(uRkRadial.z, uRkRadial.w, r);
+      }`);
+  });
+}

@@ -162,11 +162,12 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
   let tankX = L.recycling_tank.x;
   // El tanque no puede invadir la planta ni la escalera −X si se superponen en Z.
   const tz0 = L.recycling_tank.z - sizeZ / 2, tz1 = L.recycling_tank.z + sizeZ / 2;
-  const sw = stairs.find((st) => st.side < 0)!;
-  const swZ = [Math.min(sw.zTop, sw.zTop - sw.dir * sw.run) - 0.1, Math.max(sw.zTop, sw.zTop - sw.dir * sw.run) + 0.1];
-  const stairOverlapsZ = tz1 > swZ[0] && tz0 < swZ[1];
+  // (la escalera está en +X: del lado del tanque solo cuenta el ancho de la planta)
+  const sw = stairs.find((st) => st.side < 0);
+  const swZ = sw ? [Math.min(sw.zTop, sw.zTop - sw.dir * sw.run) - 0.1, Math.max(sw.zTop, sw.zTop - sw.dir * sw.run) + 0.1] : [0, 0];
+  const stairOverlapsZ = !!sw && tz1 > swZ[0] && tz0 < swZ[1];
   void rotated;
-  const innerEdge = stairOverlapsZ ? -sw.x + sw.width / 2 : plantHalfWidth;
+  const innerEdge = stairOverlapsZ && sw ? -sw.x + sw.width / 2 : plantHalfWidth;
   const maxX = -(innerEdge + V.site.piece_clearance + sizeX / 2);
   if (tankX > maxX) tankX = maxX;
   const tank = { x: tankX, z: L.recycling_tank.z, sizeX, sizeZ, chute };

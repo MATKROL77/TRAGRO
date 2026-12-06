@@ -6,3 +6,4 @@ test-results/
 .dev.vars
 src/worker/assets.generated.ts
 .kv-assets.json
+.cache/

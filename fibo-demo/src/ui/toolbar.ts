@@ -13,6 +13,7 @@ export interface ToolbarHandlers {
   onQuality(q: ViewState['quality']): void;
   onCapture(): void;
   onFullscreen(): void;
+  onCredits(opener: HTMLElement): void;
 }
 
 const PRESETS = ['overview', 'plant', 'conveyor', 'kiosk', 'silo'];
@@ -109,6 +110,10 @@ export function mountToolbar(root: HTMLElement, cfg: FiboConfig, view: ViewState
   const qIco = h('span', { class: 'pop-ico' });
   qIco.innerHTML = icon('gauge', 18);
   morePop.append(h('div', { class: 'pop-row' }, qIco, h('span', { id: qLabelId, text: t(cfg, 'view.quality') })), qSeg);
+  const credits = h('button', { type: 'button', class: 'pop-item', id: 'credits-btn', 'aria-haspopup': 'dialog' }, h('span', { class: 'pop-ico' }), h('span', { text: t(cfg, 'view.credits') })) as HTMLButtonElement;
+  credits.firstElementChild!.innerHTML = icon('info', 18);
+  credits.addEventListener('click', () => handlers.onCredits(moreBtn));
+  morePop.append(credits);
   popover(moreBtn, morePop);
 
   const capture = btn('tb-icon', 'image', t(cfg, 'view.capture'), { id: 'capture-btn' });

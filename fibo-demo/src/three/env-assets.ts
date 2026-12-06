@@ -1,18 +1,33 @@
-// Medios descargados (desde KV, después del primer frame): cielo HDRI + fondo y texturas PBR KTX2.
-// Cielo: "Sunflowers (Pure Sky)" de Poly Haven (CC0); texturas: ambientCG (CC0). Ver CREDITS.md.
+// Medios descargados (desde KV, después del primer frame): entorno fotográfico y texturas PBR KTX2.
+// Entorno: HDRI "Driving School" de Poly Haven (CC0), proyectado al piso con GroundedSkybox;
+// texturas: ambientCG (CC0). Ver CREDITS.md.
 // Basado en src/three/outdoor.ts y src/three/ktx.ts del configurador de semis (mismo repo).
-import { BackSide, Color, DataTexture, EquirectangularReflectionMapping, Mesh, ShaderMaterial, SphereGeometry, HalfFloatType, LinearFilter, LinearSRGBColorSpace, PMREMGenerator, RGBAFormat, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3, type Texture, type WebGLRenderer } from 'three';
+import { DataTexture, EquirectangularReflectionMapping, HalfFloatType, LinearFilter, LinearSRGBColorSpace, PMREMGenerator, RGBAFormat, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3, type Mesh, type MeshStandardMaterial, type Object3D, type Texture, type WebGLRenderer } from 'three';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 import type { HdrOut } from './hdr-worker';
 import type { Tier } from './quality';
 import tiers from './media-tiers.json';
 
-/** sky_info.json del HDRI: dirección del sol (marco de three), color de la luz y tono del horizonte. */
-export const SUN_DIR = new Vector3(0.5903, 0.6821, 0.4316).normalize();
-export const SUN_COLOR = '#ffe5b1';
-/** Color del horizonte del JPG de fondo (bajo la línea del horizonte), para la bruma. */
-export const HORIZON = '#a4aeaa';
+/**
+ * Sol de "driving_school": centroide de los píxeles saturados del JPG tonemapeado, u = 0,600, v = 0,320
+ * → elevación 32,4°, azimut 36° (marco equirectangular de three, sin rotar el domo).
+ */
+const SUN_PHOTO = new Vector3(0.6825, 0.5358, 0.4963).normalize();
+/**
+ * Giro del domo (y del entorno y del sol con él): la vista inicial (azimut −32°, mira hacia 148°) cae sobre
+ * la parte limpia del playón (u ≈ 0,3, sin los neumáticos de la foto) y el sol queda de 3/4 adelante-derecha.
+ * Un objeto girado ρ en Y lleva la dirección φ a φ − ρ.
+ */
+export const SKY_ROT = (140 * Math.PI) / 180;
+export const SUN_DIR = SUN_PHOTO.clone().applyAxisAngle(new Vector3(0, 1, 0), SKY_ROT);
+export const SUN_COLOR = '#fff1dc';
+/** Tono del pavimento/horizonte de la foto (bruma y fondo mientras carga). */
+export const HORIZON = '#b9b7ae';
+/** Altura de la cámara que tomó la foto y radio del piso proyectado (calibrados con los neumáticos, ~0,6 m). */
+export const GROUND = { height: 1.7, radius: 140 };
 
 export function mediaFor(tier: Tier): string[] { return tiers[tier]; }
 
@@ -40,36 +55,36 @@ function loadHdr(url: string): Promise<DataTexture> {
   });
 }
 
-export interface Sky { env: Texture; background: Texture }
+export interface Sky { env: Texture; background: Texture; fromHdr: boolean }
 
 let skyPromise: Promise<Sky> | null = null;
-/** Entorno prefiltrado (PMREM) del HDR 1k y fondo: JPG 4k (medium/high) o el mismo HDR (low). */
+/**
+ * Entorno prefiltrado (PMREM) del HDR 1k (medium/high) o del JPG (low, para el presupuesto) y fondo:
+ * JPG 2k / 4k / 6k según el tier, proyectado al piso por GroundedSkybox (scene.ts).
+ */
 export function loadSky(gl: WebGLRenderer, tier: Tier): Promise<Sky> {
   if (!skyPromise) {
     skyPromise = (async () => {
-      const wantJpg = tier !== 'low';
+      const jpgUrl = tier === 'low' ? '/env/ds_2k.jpg' : tier === 'medium' ? '/env/ds_4k.jpg' : '/env/ds_6k.jpg';
       const [hdr, jpg] = await Promise.all([
-        loadHdr('/env/sky_1k.hdr'),
-        wantJpg ? new TextureLoader().loadAsync('/env/sky_4k.jpg') : Promise.resolve(null),
+        tier === 'low' ? Promise.resolve(null) : loadHdr('/env/ds_1k.hdr'),
+        new TextureLoader().loadAsync(jpgUrl),
       ]);
-      hdr.mapping = EquirectangularReflectionMapping;
+      jpg.colorSpace = SRGBColorSpace;
+      jpg.mapping = EquirectangularReflectionMapping;
+      // Sin mipmaps: evita la costura en u = 0/1.
+      jpg.generateMipmaps = false;
+      jpg.minFilter = LinearFilter;
+      jpg.magFilter = LinearFilter;
+      jpg.needsUpdate = true;
+      const src = hdr ?? jpg;
+      src.mapping = EquirectangularReflectionMapping;
       const pmrem = new PMREMGenerator(gl);
-      const env = pmrem.fromEquirectangular(hdr).texture;
+      const env = pmrem.fromEquirectangular(src).texture;
       pmrem.dispose();
-      let background: Texture = hdr;
-      if (jpg) {
-        hdr.dispose();
-        jpg.colorSpace = SRGBColorSpace;
-        jpg.mapping = EquirectangularReflectionMapping;
-        // Sin mipmaps: evita la costura en u = 0/1 (el cielo siempre se ve ampliado).
-        jpg.generateMipmaps = false;
-        jpg.minFilter = LinearFilter;
-        jpg.magFilter = LinearFilter;
-        jpg.needsUpdate = true;
-        background = jpg;
-      }
-      gl.initTexture(background);
-      return { env, background };
+      hdr?.dispose();
+      gl.initTexture(jpg);
+      return { env, background: jpg, fromHdr: !!hdr };
     })();
     skyPromise.catch(() => { skyPromise = null; });
   }
@@ -105,51 +120,27 @@ export function resetSky(): void {
   skyPromise = null;
 }
 
-/**
- * Domo de cielo: muestrea el JPG equirectangular remapeando la elevación (e' = 90·(e/90)^0.55) para que el
- * azul y las nubes empiecen cerca del horizonte (en el JPG original los primeros ~8° son bruma), con un poco
- * más de saturación. Bajo el horizonte, el color de la bruma. No pasa por tone mapping ni niebla.
- */
-export function makeSkyDome(tex: Texture): Mesh {
-  const mat = new ShaderMaterial({
-    side: BackSide,
-    depthWrite: false,
-    depthTest: false,
-    fog: false,
-    toneMapped: false,
-    uniforms: { map: { value: tex }, haze: { value: new Color(HORIZON) } },
-    vertexShader: `
-      varying vec3 vDir;
-      void main() {
-        vDir = (modelMatrix * vec4(position, 1.0)).xyz - cameraPosition;
-        vec4 p = projectionMatrix * viewMatrix * vec4((modelMatrix * vec4(position, 1.0)).xyz, 1.0);
-        gl_Position = p.xyww;
-      }`,
-    fragmentShader: `
-      uniform sampler2D map;
-      uniform vec3 haze;
-      varying vec3 vDir;
-      void main() {
-        vec3 d = normalize(vDir);
-        float e = asin(clamp(d.y, -1.0, 1.0));
-        float eh = max(e, 0.0) / 1.5707963;
-        float e2 = pow(eh, 0.55) * 1.5707963;
-        float u = atan(d.z, d.x) / 6.2831853 + 0.5;
-        float v = 0.5 + e2 / 3.1415926;
-        vec3 c = texture2D(map, vec2(u, v)).rgb;
-        float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
-        c = mix(vec3(l), c, 1.18);
-        // de la bruma del horizonte al cielo en los primeros grados
-        c = mix(haze, c, smoothstep(-0.01, 0.06, e));
-        gl_FragColor = vec4(c, 1.0);
-        #include <colorspace_fragment>
-      }`,
-  });
-  const m = new Mesh(new SphereGeometry(1, 48, 24), mat);
-  m.frustumCulled = false;
-  m.renderOrder = -10;
-  m.name = 'sky-dome';
-  m.userData.noAO = true;
-  m.onBeforeRender = (_r, _s, cam) => { m.position.copy(cam.position); m.updateMatrixWorld(); };
-  return m;
+
+export type Models = Record<string, Object3D>;
+let modelsPromise: Promise<Models> | null = null;
+/** Utilería CC0 (Poly Haven, procesada por scripts/models.mjs): GLB con meshopt y texturas WebP. */
+export function loadModels(tier: Tier): Promise<Models> {
+  if (!modelsPromise) {
+    modelsPromise = (async () => {
+      const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+      const suffix = tier === 'low' ? '512' : '1k';
+      const names = mediaFor(tier).filter((f) => f.startsWith('/models/')).map((f) => f.slice(8).replace(`_${suffix}.glb`, ''));
+      const scenes = await Promise.all(names.map((n) => loader.loadAsync(`/models/${n}_${suffix}.glb`).then((g) => g.scene)));
+      // Malla del cerco y similares vienen en BLEND: recorte alfa + alpha-to-coverage (sin ordenar transparencias,
+      // sin que la malla se oscurezca al superponerse a la distancia).
+      for (const sc of scenes) sc.traverse((o) => {
+        const m = (o as Mesh).material as MeshStandardMaterial | undefined;
+        if (m && m.transparent) { m.transparent = false; m.alphaTest = 0.45; m.alphaToCoverage = true; m.depthWrite = true; }
+      });
+      return Object.fromEntries(names.map((n, i) => [n, scenes[i]]));
+    })();
+    modelsPromise.catch(() => { modelsPromise = null; });
+  }
+  return modelsPromise;
 }
+export function resetModels(): void { modelsPromise = null; }

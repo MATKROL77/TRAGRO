@@ -1,14 +1,14 @@
 // Predio realista (escena "Site"): patio de hormigón, calle drive-thru que entra y sale del predio,
 // cordones, pintura gastada, rejilla, cerco de malla con portones, muro de bloques, mástiles con banderas,
 // luminaria, carteles, bolardos y fondo lejano (naves y árboles). Medidas de escena: supuestos (NOTAS.md).
-import { BoxGeometry, BufferGeometry, CylinderGeometry, Float32BufferAttribute, Matrix4, PlaneGeometry } from 'three';
+import { CylinderGeometry, Matrix4, PlaneGeometry, Quaternion, Vector3, type BufferGeometry } from 'three';
 import type { FiboConfig } from '../config/types';
-import { Kit, mat4, type Vec } from './kit';
+import { Kit, mat4, placeModel, type Vec } from './kit';
+import type { Models } from './env-assets';
 import type { MaterialLib } from './materials';
 import type { Box2, Plan } from './plan';
 import type { TierSettings } from './quality';
 import { grimeTexture, laneDecalTexture } from './textures';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 /** Medidas del predio (escena, no producto). */
 export const SITE = {
@@ -42,29 +42,27 @@ export function yardRect(plan: Plan): Box2 {
   };
 }
 
-/** Piso continuo hasta el horizonte (pasto); la bruma lo funde con el cielo. */
-export function buildField(cfg: FiboConfig, _plan: Plan, lib: MaterialLib, tier: TierSettings) {
-  const kit = new Kit(lib, tier);
-  const th = cfg.parts.site.pad_thickness.value;
-  const g = new PlaneGeometry(2400, 2400, 1, 1).rotateX(-Math.PI / 2);
-  metersUV(g);
-  kit.add(g, 'grass', mat4(0, -th, 0), { cast: false, receive: true });
-  return kit.build('field');
-}
-
-/** Patio de hormigón (paños de 4 m, manchas y huellas en la textura). */
+/**
+ * Losa de hormigón de la planta (la losa del plan, con margen), apoyada sobre el pavimento de la foto.
+ * El borde se funde con el piso (alfa en los últimos 0,6 m): sin escalón de color.
+ */
 export function buildYard(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: TierSettings) {
   const kit = new Kit(lib, tier);
-  const th = cfg.parts.site.pad_thickness.value;
-  const y = yardRect(plan);
-  const w = y.xMax - y.xMin, d = y.zMax - y.zMin;
-  const top = new PlaneGeometry(w, d).rotateX(-Math.PI / 2).translate((y.xMin + y.xMax) / 2, 0, (y.zMin + y.zMax) / 2);
+  const p = plan.pad, m = 1.2;
+  const w = p.xMax - p.xMin + 2 * m, d = p.zMax - p.zMin + 2 * m;
+  const top = new PlaneGeometry(w, d).rotateX(-Math.PI / 2).translate((p.xMin + p.xMax) / 2, 0.004, (p.zMin + p.zMax) / 2);
+  // uv2 0–1 para el alfa del borde (el material lo lee de uv con transform; ver materials.yard)
   metersUV(top);
   kit.add(top, 'yard', undefined, { cast: false, receive: true });
-  // canto de la losa
-  for (const [cx, cz, sw, sd] of [[(y.xMin + y.xMax) / 2, y.zMin, w, 0.02], [(y.xMin + y.xMax) / 2, y.zMax, w, 0.02], [y.xMin, (y.zMin + y.zMax) / 2, 0.02, d], [y.xMax, (y.zMin + y.zMax) / 2, 0.02, d]] as const) {
-    kit.box('curb', sw, th, sd, cx, -th / 2, cz, 0, [0, 0, 0], { cast: false });
-  }
+  lib.yardBounds.value.set(p.xMin - m, p.zMin - m, p.xMax + m, p.zMax + m);
+  // playón de asfalto alrededor (se funde con el piso de la foto entre 30 y 50 m del centro del predio)
+  const yr = yardRect(plan);
+  const cx = (yr.xMin + yr.xMax) / 2, cz = (yr.zMin + yr.zMax) / 2;
+  const lot = new PlaneGeometry(110, 110).rotateX(-Math.PI / 2).translate(cx, -0.008, cz);
+  metersUV(lot);
+  kit.add(lot, 'lot', undefined, { cast: false, receive: true });
+  lib.lotFade.value.set(cx, cz, 26, 46);
+  void cfg;
   return kit.build('yard');
 }
 
@@ -80,20 +78,13 @@ export function buildRoad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   const y = yardRect(plan);
   const L = SITE.roadHalfLength;
   const zc = (y.zMin + y.zMax) / 2;
-  // asfalto
-  const road = new PlaneGeometry(w, 2 * L).rotateX(-Math.PI / 2).translate(0, 0.004, zc);
-  metersUV(road, plan.lane.x);
-  kit.add(road, 'asphalt', undefined, { cast: false, receive: true });
-  // terraplén afuera del patio (el asfalto queda sobre el nivel del campo)
-  for (const s of [-1, 1]) {
-    const z0 = s < 0 ? zc - L : y.zMax, z1 = s < 0 ? y.zMin : zc + L;
-    kit.box('gravel', w + 2 * SITE.curbW + 1.2, th, z1 - z0, 0, -th / 2, (z0 + z1) / 2, 0, [0, 0, 0], { cast: false });
-  }
-  // cordones (todo el largo) y líneas de borde continuas
+  // Sobre el pavimento de la foto: cordones y líneas de borde solo dentro del predio (la calle es la foto).
+  const len0 = y.zMax - y.zMin;
   for (const sx of [-1, 1]) {
-    kit.box('curb', SITE.curbW, th + SITE.curbH, 2 * L, sx * (w / 2 + SITE.curbW / 2), (SITE.curbH - th) / 2, zc, 0.02, [0, 0, 0], { cast: false });
-    kit.box('marking', cfg.visual_details.site.lane_marking_width, 0.003, 2 * L, sx * (w / 2 - 0.25), 0.0065, zc, 0, [0, 0, 0], { cast: false, receive: true });
+    kit.box('curb', SITE.curbW, SITE.curbH + 0.02, len0, sx * (w / 2 + SITE.curbW / 2), SITE.curbH / 2 - 0.01, zc, 0.02, [0, 0, 0], { cast: true });
+    kit.box('marking', cfg.visual_details.site.lane_marking_width, 0.003, len0 - 0.4, sx * (w / 2 - 0.25), 0.0065, zc, 0, [0, 0, 0], { cast: false, receive: true });
   }
+  void L; void th;
   // pintura dentro del predio (textura propia con desgaste)
   const inlet = plan.conveyor.inlet;
   const veh = cfg.parts.site.reference_vehicle;
@@ -116,12 +107,6 @@ export function buildRoad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   lib.setGrime(grimeTexture(w, len, local(inlet.z)));
   const grime = new PlaneGeometry(w - 0.1, len).rotateX(-Math.PI / 2).translate(0, 0.006, (y.zMin + y.zMax) / 2);
   kit.add(grime, 'grime', undefined, { cast: false, receive: true });
-  // franjas de pasto seco junto a los cordones, afuera del patio
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-    const z0 = sz < 0 ? zc - L : y.zMax, z1 = sz < 0 ? y.zMin : zc + L;
-    const strip = new PlaneGeometry(2.2, z1 - z0).rotateX(-Math.PI / 2).translate(sx * (w / 2 + SITE.curbW + 1.3), -th + 0.01, (z0 + z1) / 2);
-    kit.add(strip, 'dryGrass', undefined, { cast: false, receive: true });
-  }
   // rejilla de desagüe transversal, pasando la zona de detención
   const drainZ = inlet.z + dir * (veh.l / 2 + 0.8);
   kit.box('grating', w, 0.01, 0.32, 0, 0.004, drainZ, 0, [0, 0, 0], { cast: false });
@@ -149,7 +134,7 @@ export function buildRoad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
 }
 
 /** Cerco perimetral de paneles de malla con postes y portón corredizo abierto; muro de bloques detrás de la planta. */
-export function buildYardProps(_cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: TierSettings) {
+export function buildYardProps(_cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: TierSettings, models?: Models | null) {
   const kit = new Kit(lib, tier);
   const y = yardRect(plan);
   const ln = plan.lane;
@@ -176,9 +161,25 @@ export function buildYardProps(_cfg: FiboConfig, plan: Plan, lib: MaterialLib, t
   run([y.xMin, y.zMin], [y.xMin, y.zMax]);
   run([y.xMax, y.zMin], [y.xMax, y.zMax]);
   for (const z of [y.zMin, y.zMax]) { run([y.xMin, z], [gate0, z]); run([gate1, z], [y.xMax, z]); }
-  kit.inst(new PlaneGeometry(1, H - 0.1), 'fenceMesh', panels, { cast: false });
-  kit.inst(new CylinderGeometry(SITE.fencePost, SITE.fencePost, H + 0.1, 8), 'galv', posts);
-  kit.bars('galv', rails, 0.03, true, { cast: false });
+  if (models?.fence_panel && models.fence_post) {
+    // Cerco de malla CC0 (Poly Haven "modular_chainlink_fence"): paneles de 1,91 m y postes, a escala del tramo.
+    const mp: Matrix4[] = [], mpost: Matrix4[] = [];
+    for (const m of panels) {
+      const pos = new Vector3(), q = new Quaternion(), sc = new Vector3();
+      m.decompose(pos, q, sc);
+      mp.push(new Matrix4().compose(new Vector3(pos.x, 0, pos.z), q, new Vector3((sc.x - 0.12) / 1.91, H / 2.37, 1)));
+    }
+    for (const m of posts) {
+      const pos = new Vector3().setFromMatrixPosition(m);
+      mpost.push(mat4(pos.x, 0, pos.z, 0, 0, 0, 1, (H + 0.15) / 2.52, 1));
+    }
+    placeModel(kit, models.fence_panel, mp, { cast: true });
+    placeModel(kit, models.fence_post, mpost);
+  } else {
+    kit.inst(new PlaneGeometry(1, H - 0.1), 'fenceMesh', panels, { cast: false });
+    kit.inst(new CylinderGeometry(SITE.fencePost, SITE.fencePost, H + 0.1, 8), 'galv', posts);
+    kit.bars('galv', rails, 0.03, true, { cast: false });
+  }
   // portones corredizos (abiertos, estacionados sobre el cerco del lado exterior del carril)
   const gw = gate1 - gate0;
   for (const z of [y.zMin, y.zMax]) {
@@ -206,35 +207,17 @@ export function buildYardProps(_cfg: FiboConfig, plan: Plan, lib: MaterialLib, t
       }
       g.computeVertexNormals();
       // la tela flamea hacia −x (hacia la planta), de cara a las vistas
-      kit.add(g, 'flag', mat4(mxx - fw / 2 - 0.05, SITE.mastH - fh / 2 - 0.15, z, 0, dirF > 0 ? Math.PI : 0, 0), { cast: true });
+      // dos caras: la de atrás es la misma tela con el orden de los triángulos invertido y la u espejada,
+      // así el logo se lee bien desde los dos lados
+      const g2 = g.clone();
+      const idx = g2.index!;
+      for (let k = 0; k < idx.count; k += 3) { const t = idx.getX(k + 1); idx.setX(k + 1, idx.getX(k + 2)); idx.setX(k + 2, t); }
+      const nb = g2.attributes.normal, uvb = g2.attributes.uv;
+      for (let k = 0; k < nb.count; k++) { nb.setXYZ(k, -nb.getX(k), -nb.getY(k), -nb.getZ(k)); uvb.setX(k, 1 - uvb.getX(k)); }
+      const fm = mat4(mxx - fw / 2 - 0.05, SITE.mastH - fh / 2 - 0.15, z, 0, dirF > 0 ? Math.PI : 0, 0);
+      kit.add(g, 'flag', fm.clone(), { cast: true });
+      kit.add(g2, 'flag', fm, { cast: false });
     }
-  }
-  // franja seca al pie del cerco (afuera) y matas de pasto (high)
-  const th = _cfg.parts.site.pad_thickness.value;
-  const fx = (y.xMin + y.xMax) / 2, fz = (y.zMin + y.zMax) / 2, W = y.xMax - y.xMin, D = y.zMax - y.zMin;
-  for (const [cx, cz, len, rot] of [[y.xMin - 0.9, fz, D + 3.6, 0], [y.xMax + 0.9, fz, D + 3.6, 0], [fx, y.zMin - 0.9, W, Math.PI / 2], [fx, y.zMax - 0, W, Math.PI / 2]] as const) {
-    const g = new PlaneGeometry(1.8, len).rotateX(-Math.PI / 2).rotateY(rot).translate(cx, -th + 0.012, cz + (rot && cz > fz ? 0.9 : 0));
-    kit.add(g, 'dryGrass', undefined, { cast: false, receive: true });
-  }
-  if (tier.tier === 'high') {
-    let seed = 99;
-    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-    const tufts: Matrix4[] = [];
-    for (let i = 0; i < 520; i++) {
-      // anillo de 0 a 14 m alrededor del cerco, fuera del patio y lejos de la calle
-      const side = Math.floor(rnd() * 4), d = 0.3 + rnd() ** 1.6 * 14, t = rnd();
-      let x = 0, z = 0;
-      if (side === 0) { x = y.xMin - d; z = y.zMin - 3 + t * (D + 6); }
-      else if (side === 1) { x = y.xMax + d; z = y.zMin - 3 + t * (D + 6); }
-      else if (side === 2) { z = y.zMin - d; x = y.xMin - 3 + t * (W + 6); }
-      else { z = y.zMax + d; x = y.xMin - 3 + t * (W + 6); }
-      if (Math.abs(x - ln.x) < ln.width / 2 + 1) continue;
-      const sc = 0.22 + rnd() * 0.25;
-      tufts.push(mat4(x, -th + sc * 0.5, z, 0, rnd() * Math.PI, 0, sc * 1.3, sc, sc * 1.3));
-    }
-    const cross = mergeGeometries([new PlaneGeometry(1, 1), new PlaneGeometry(1, 1).rotateY(Math.PI / 2)]);
-    for (let k = 0; k < cross.attributes.normal.count; k++) cross.attributes.normal.setXYZ(k, 0, 1, 0);
-    kit.inst(cross, 'tuft', tufts, { cast: false, receive: false });
   }
   // luminaria en la esquina trasera del patio: base de hormigón, columna y 2 proyectores LED hacia el patio
   {
@@ -265,96 +248,38 @@ export function buildYardProps(_cfg: FiboConfig, plan: Plan, lib: MaterialLib, t
   const knobs: Matrix4[] = [];
   for (let i = 0; i < n; i++) for (const dz of [-Bk.l / 4, Bk.l / 4]) knobs.push(mat4(wx, Bk.h * Bk.rows + 0.04, z0 + Bk.l * (i + 0.5) + dz));
   kit.inst(new CylinderGeometry(0.16, 0.18, 0.08, 14), 'block', knobs, { cast: false });
+  if (models) {
+    // Utilería CC0 (Poly Haven): barreras New Jersey que encauzan la entrada, neumáticos viejos en una esquina,
+    // tablero eléctrico, cámara de seguridad en la luminaria, tambores junto al muro, cajones y bolsas de cemento.
+    const zIn = ln.dir === -1 ? y.zMax : y.zMin, out = ln.dir === -1 ? 1 : -1;
+    const bars: Matrix4[] = [];
+    for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) bars.push(mat4(ln.x + sx * (ln.width / 2 + SITE.curbW + 0.6), 0, zIn + out * (1.6 + i * 1.62), 0, Math.PI / 2, 0));
+    if (models.road_barrier) placeModel(kit, models.road_barrier, bars);
+    if (models.tyre) {
+      const t: Matrix4[] = [];
+      const tx = y.xMin + 1.3, tz = y.zMin + 1.4;
+      for (let k = 0; k < 4; k++) t.push(mat4(tx, 0.3 + k * 0.17, tz, Math.PI / 2, 0, k * 0.7, 1, 1, 1));
+      t.push(mat4(tx + 0.75, 0.3, tz + 0.1, 0, 0.6, 0.1));
+      t.push(mat4(tx + 0.2, 0.3, tz + 0.75, 0, -0.9, 0.08));
+      placeModel(kit, models.tyre, t.map((m) => m.multiply(new Matrix4().makeTranslation(0, -0.3, 0))));
+    }
+    if (models.utility_box) placeModel(kit, models.utility_box, [mat4(y.xMin + 0.9, 0, y.zMax - 2.2, 0, Math.PI / 2, 0)]);
+    if (models.security_camera) placeModel(kit, models.security_camera, [mat4(y.xMin + 0.95, 0.5 + SITE.poleH - 1.2, y.zMax - 0.95, 0, -Math.PI * 0.75, 0)]);
+    if (models.barrel) placeModel(kit, models.barrel, [mat4(y.xMin + 1.7, 0, y.zMin + 3.2, 0, 0.3, 0), mat4(y.xMin + 1.75, 0, y.zMin + 3.8, 0, 1.1, 0), mat4(y.xMin + 2.25, 0, y.zMin + 3.5, 0, 2.0, 0)]);
+    if (models.crate) {
+      const c: Matrix4[] = [];
+      for (let k = 0; k < 3; k++) c.push(mat4(y.xMin + 1.7, k * 0.25, y.zMax - 4.0, 0, 0.1 * k, 0));
+      c.push(mat4(y.xMin + 2.3, 0, y.zMax - 4.1, 0, 0.4, 0));
+      placeModel(kit, models.crate, c);
+    }
+    if (models.cement_bag) {
+      const b: Matrix4[] = [];
+      for (let r = 0; r < 3; r++) for (let k = 0; k < 2; k++) b.push(mat4(y.xMin + 1.6 + k * 0.48, r * 0.18, y.zMax - 5.4, 0, (r % 2) * 0.08, 0));
+      placeModel(kit, models.cement_bag, b);
+    }
+  }
   const props = kit.build('yard-props');
   props.traverse((o) => { if ((o as { material?: { alphaTest?: number } }).material?.alphaTest) o.userData.noAO = true; });
   return props;
 }
 
-/** Caja con UV en metros por cara (para la chapa acanalada). */
-function meterBox(w: number, h: number, l: number): BufferGeometry {
-  const g = new BoxGeometry(w, h, l);
-  const p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv;
-  for (let i = 0; i < p.count; i++) {
-    const ax = Math.abs(n.getX(i)), az = Math.abs(n.getZ(i));
-    uv.setXY(i, ax > 0.5 ? p.getZ(i) : az > 0.5 ? p.getX(i) : p.getX(i), ax > 0.5 || az > 0.5 ? p.getY(i) : p.getZ(i));
-  }
-  return g;
-}
-
-/** Árbol/arbusto de planos cruzados con una celda del atlas de follaje (normales hacia arriba: luz pareja). */
-function crossTree(cell: number, w: number, h: number, vTop = 1): BufferGeometry {
-  const planes = [0, Math.PI / 3, (2 * Math.PI) / 3].map((ry) => new PlaneGeometry(w, h).rotateY(ry).translate(0, h / 2, 0));
-  const g = mergeGeometries(planes);
-  const uv = g.attributes.uv;
-  for (let i = 0; i < uv.count; i++) uv.setXY(i, (cell + uv.getX(i)) / 4, uv.getY(i) * vTop);
-  for (let i = 0; i < g.attributes.normal.count; i++) g.attributes.normal.setXYZ(i, 0.15, 1, 0.1);
-  g.attributes.normal.needsUpdate = true;
-  return g;
-}
-
-/** Fondo lejano: naves de chapa acanalada con portón y canaleta, árboles de varias especies y una línea de arbustos. */
-export function buildFar(plan: Plan, lib: MaterialLib, tier: TierSettings) {
-  const kit = new Kit(lib, tier);
-  const cx = (plan.content.xMin + plan.content.xMax) / 2, cz = (plan.content.zMin + plan.content.zMax) / 2;
-  const laneX = plan.lane.x;
-  let seed = 12345;
-  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  // lejos (170–230 m) para quedar bajo la línea del horizonte, no detrás de la planta en primer plano
-  const sheds: [number, number, number, number, number][] = [[-190, -60, 28, 8, 44], [-170, 120, 36, 10, 52], [150, -170, 30, 8, 40], [-60, 210, 26, 7, 34], [200, 90, 34, 9, 48]];
-  for (const [sx, sz, w, h, l] of sheds) {
-    const x = cx + sx, z = cz + sz;
-    if (Math.abs(x - laneX) < 24) continue;
-    kit.add(meterBox(w, h, l), 'shed', mat4(x, h / 2, z), { cast: false, receive: false });
-    const roof = new BufferGeometry();
-    const rh = w * 0.1, o = 0.4;
-    const v = [
-      -w / 2 - o, 0, -l / 2 - o, 0, rh, -l / 2 - o, 0, rh, l / 2 + o, -w / 2 - o, 0, -l / 2 - o, 0, rh, l / 2 + o, -w / 2 - o, 0, l / 2 + o,
-      w / 2 + o, 0, -l / 2 - o, w / 2 + o, 0, l / 2 + o, 0, rh, l / 2 + o, w / 2 + o, 0, -l / 2 - o, 0, rh, l / 2 + o, 0, rh, -l / 2 - o,
-    ];
-    roof.setAttribute('position', new Float32BufferAttribute(v, 3));
-    roof.setAttribute('uv', new Float32BufferAttribute(new Array((v.length / 3) * 2).fill(0), 2));
-    roof.computeVertexNormals();
-    kit.add(roof, 'shedRoof', mat4(x, h, z), { cast: false, receive: false });
-    // frontón (cierra el triángulo del techo)
-    for (const s of [-1, 1]) {
-      const gab = new BufferGeometry();
-      gab.setAttribute('position', new Float32BufferAttribute([-w / 2, 0, 0, w / 2, 0, 0, 0, rh, 0], 3));
-      gab.setAttribute('uv', new Float32BufferAttribute([0, 0, w, 0, w / 2, rh], 2));
-      gab.computeVertexNormals();
-      kit.add(gab, 'shed', mat4(x, h, z + s * l / 2, 0, s > 0 ? 0 : Math.PI, 0), { cast: false, receive: false });
-    }
-    // portón seccional y canaletas
-    const face = x < cx ? 1 : -1;
-    kit.box('shedRoof', 0.08, h * 0.6, Math.min(6, l * 0.2), x + face * (w / 2 + 0.03), h * 0.3, z, 0, [0, 0, 0], { cast: false, receive: false });
-    for (const s of [-1, 1]) kit.tube('galv', [x + s * (w / 2 + 0.45), h - 0.05, z - l / 2], [x + s * (w / 2 + 0.45), h - 0.05, z + l / 2], 0.09, 6, { cast: false, receive: false });
-  }
-  // árboles: 3 especies, alturas variadas, en un anillo irregular; arbustos más cerca
-  const species = [
-    { geo: crossTree(0, 1, 1), m: [] as Matrix4[], w: 8, h: 11 },
-    { geo: crossTree(1, 1, 1), m: [] as Matrix4[], w: 4.5, h: 15 },
-    { geo: crossTree(2, 1, 1), m: [] as Matrix4[], w: 5.5, h: 12 },
-  ];
-  for (let i = 0; i < 170; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = 110 + rnd() * 90;
-    const x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r;
-    if (Math.abs(x - laneX) < 12) continue;
-    const sp = species[rnd() < 0.5 ? 0 : rnd() < 0.5 ? 1 : 2];
-    const s = 0.7 + rnd() * 0.6;
-    sp.m.push(mat4(x, 0, z, 0, rnd() * Math.PI, 0, sp.w * s, sp.h * s, sp.w * s));
-  }
-  const shrubs: Matrix4[] = [];
-  for (let i = 0; i < 120; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = 55 + rnd() * 25;
-    const x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r;
-    if (Math.abs(x - laneX) < 9) continue;
-    const s = 0.8 + rnd() * 0.8;
-    shrubs.push(mat4(x, -0.2, z, 0, rnd() * Math.PI, 0, 3.2 * s, 2.4 * s, 3.2 * s));
-  }
-  for (const sp of species) kit.inst(sp.geo, 'tree', sp.m, { cast: false, receive: false });
-  kit.inst(crossTree(3, 1, 1, 0.5), 'tree', shrubs, { cast: false, receive: false });
-  const far = kit.build('far');
-  far.traverse((o) => { if ((o as { material?: { alphaTest?: number } }).material?.alphaTest) o.userData.noAO = true; });
-  return far;
-}

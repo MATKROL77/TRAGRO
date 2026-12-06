@@ -1,7 +1,7 @@
 // Biblioteca de materiales compartidos. Colores de colors.materials y visual_details.colors.
-import { Color, DoubleSide, MeshBasicMaterial, MeshStandardMaterial, type Material, type Texture } from 'three';
+import { Color, DoubleSide, Vector4, MeshBasicMaterial, MeshStandardMaterial, type Material, type Texture } from 'three';
 import type { FiboConfig } from '../config/types';
-import { addDirt, addEdgeWear, addMacroVariation } from './patch';
+import { addDirt, addEdgeFade, addEdgeWear, addMacroVariation, addRadialFade } from './patch';
 import type { TierSettings } from './quality';
 import { beltTexture, claddingTexture, foliageAtlas, gridAlpha, hazardTexture, stripAlpha, tuftTexture, logoTexture, noiseTexture, radialFade, radialShadow, screenTexture, signTexture, yardTexture } from './textures';
 import logoSvg from '../assets/brand/fibointercon_globe-square.min.svg?raw';
@@ -12,10 +12,14 @@ export type MatKey =
   | 'pickup' | 'glass' | 'tyre' | 'bigBag' | 'ibc' | 'generator' | 'motor' | 'coverAuto' | 'coverPvc'
   | 'logo' | 'darkMetal' | 'ghost' | 'shadow' | 'dimLine'
   | 'yard' | 'grass' | 'curb' | 'block' | 'fenceMesh' | 'flag' | 'sign' | 'hazard' | 'laneDecal' | 'foliage' | 'bark' | 'shed' | 'shedRoof' | 'lamp'
-  | 'tree' | 'tuft' | 'dryGrass' | 'grime' | 'waterDirty' | 'waterMid';
+  | 'tree' | 'tuft' | 'dryGrass' | 'grime' | 'waterDirty' | 'waterMid' | 'lot';
 
 export class MaterialLib {
   readonly m: Record<MatKey, Material>;
+  /** Rectángulo de la losa (xMin, zMin, xMax, zMax) para fundir el borde con el piso de la foto. */
+  readonly yardBounds = { value: new Vector4(-10, -10, 10, 10) };
+  /** Centro (x, z) y radios del fundido del playón 3D con el piso de la foto. */
+  readonly lotFade = { value: new Vector4(0, 0, 30, 50) };
   private textures: Texture[] = [];
   private cfg: FiboConfig;
 
@@ -77,6 +81,8 @@ export class MaterialLib {
       gravel: std(V.gravel, 1, 0, { map: gravelMap }),
       water: std(V.water, 0.06, 0.1, { envMapIntensity: 1.4 }),
       // cámaras de reciclaje: más turbia la que recibe el lavado (colores de escena, supuesto)
+      // playón de asfalto 3D alrededor del predio, del tono del pavimento de la foto (se funde con ella)
+      lot: std('#c4c1b8', 0.95, 0, { map: asphaltMap, transparent: true, depthWrite: false }),
       waterDirty: std('#6b665a', 0.2, 0.05),
       waterMid: std('#55605c', 0.12, 0.08, { envMapIntensity: 1.2 }),
       grating: std(V.grating, 0.55, 0.6),
@@ -95,13 +101,13 @@ export class MaterialLib {
       shadow: new MeshBasicMaterial({ color: 0x000000, alphaMap: shadow, transparent: true, opacity: vd.site.contact_shadow_opacity, depthWrite: false }),
       dimLine: new MeshBasicMaterial({ color: new Color(V.dimension_line), depthTest: false, transparent: true }),
       // Predio (colores de escena, no datos del producto)
-      yard: std('#ffffff', 0.92, 0, { map: yardMap }),
+      yard: std('#ffffff', 0.92, 0, { map: yardMap, transparent: true }),
       grass: std('#7d8c5a', 1, 0, { map: grassMap }),
       curb: std('#c9c7c0', 0.85, 0),
       block: std('#b9b6ad', 0.95, 0, { map: concreteMap }),
       // alpha-to-coverage (con MSAA): la malla no se deshace en puntos sueltos a la distancia
       fenceMesh: std('#9aa1a3', 0.45, 0.7, { alphaMap: fenceAlpha, alphaTest: 0.25, alphaToCoverage: true, side: DoubleSide }),
-      flag: std('#ffffff', 0.8, 0, { map: logo, side: DoubleSide }),
+      flag: std('#ffffff', 0.8, 0, { map: logo }),
       sign: std('#ffffff', 0.55, 0, { map: signs }),
       hazard: std('#ffffff', 0.6, 0.05, { map: hazard }),
       laneDecal: std(C.lane_marking.hex, 0.75, 0, { transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }),
@@ -123,6 +129,9 @@ export class MaterialLib {
     addDirt(this.m.hopperDark as MeshStandardMaterial, { top: 1.0, bottom: 0.0, amount: 0.3 });
     addMacroVariation(this.m.grass as MeshStandardMaterial, { scale: 40, amount: 0.7, tint: [0.34, 0.31, 0.16] });
     addMacroVariation(this.m.yard as MeshStandardMaterial, { scale: 14, amount: 0.45, tint: [0.42, 0.4, 0.36] });
+    addEdgeFade(this.m.yard as MeshStandardMaterial, this.yardBounds, 0.9);
+    addMacroVariation(this.m.lot as MeshStandardMaterial, { scale: 18, amount: 0.5, tint: [0.36, 0.34, 0.3] });
+    addRadialFade(this.m.lot as MeshStandardMaterial, this.lotFade);
     if (tier.tier !== 'low') addEdgeWear(this.m.paint as MeshStandardMaterial, { amount: 0.55 });
     for (const k of ['paint', 'sand', 'gravel'] as MatKey[]) (this.m[k] as MeshStandardMaterial).side = DoubleSide;
   }
@@ -169,13 +178,14 @@ export class MaterialLib {
       m.needsUpdate = true;
     };
     const high = tier === 'high';
-    const [ac, an, ar, fc, gc] = await Promise.all(['asphalt_color', 'asphalt_normal', 'asphalt_rough', 'field_color', 'gravel_color'].map(load));
+    const [ac, an, ar, gc] = await Promise.all(['asphalt_color', 'asphalt_normal', 'asphalt_rough', 'gravel_color'].map(load));
     set('asphalt', { map: ac, normalMap: an, roughnessMap: ar }, 5, '#ffffff');
-    set('grass', { map: fc }, 3, '#ffffff');
+    set('lot', { map: ac.clone(), normalMap: an.clone(), roughnessMap: ar.clone() }, 5);
+    // el asfalto KTX2 es oscuro: se aclara (lineal > 1) hasta el tono del pavimento de la foto
+    (this.m.lot as MeshStandardMaterial).color.setRGB(1.55, 1.52, 1.44);
     set('gravel', { map: gc }, 1.2, '#ffffff');
     if (high) {
-      const [fn, gn, gvc, gvn, gvr] = await Promise.all(['field_normal', 'gravel_normal', 'galvanized_color', 'galvanized_normal', 'galvanized_rough'].map(load));
-      set('grass', { normalMap: fn }, 3);
+      const [gn, gvc, gvn, gvr] = await Promise.all(['gravel_normal', 'galvanized_color', 'galvanized_normal', 'galvanized_rough'].map(load));
       set('gravel', { normalMap: gn }, 1.2);
       set('galv', { map: gvc, normalMap: gvn, roughnessMap: gvr }, 2, '#ffffff');
     }

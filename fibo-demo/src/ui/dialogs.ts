@@ -133,3 +133,16 @@ export function openShare(cfg: FiboConfig, url: string, opener: HTMLElement, toa
   share.body.querySelector<HTMLInputElement>('#share-url')!.value = url;
   share.open(opener);
 }
+
+// ---------- Créditos ----------
+
+let credits: Modal | null = null;
+export function openCredits(cfg: FiboConfig, opener: HTMLElement) {
+  if (!credits) {
+    credits = createModal({ id: 'credits-modal', title: t(cfg, 'credits.title'), intro: t(cfg, 'credits.intro'), closeLabel: t(cfg, 'credits.close') });
+    const ul = h('ul', { class: 'credits-list' });
+    for (const k of ['env', 'models', 'tex', 'basis', 'font']) ul.append(h('li', { text: t(cfg, `credits.items.${k}`) }));
+    credits.body.append(ul);
+  }
+  credits.open(opener);
+}

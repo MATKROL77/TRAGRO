@@ -52,7 +52,7 @@
       },
       {
         "path": "layouts.{F,FS,FP}.conveyor_inlet.x",
-        "value": 0.0,
+        "value": 0,
         "status": "supuesto",
         "note": "La cinta nace bajo la compuerta del mezclador (feedback del cliente): la tolva de recepción queda centrada bajo la descarga. El plano estimado daba x = 1 (F/FS) y 0,3 (FP)."
       }
@@ -65,7 +65,7 @@
         "z": 4
       },
       "conveyor_inlet": {
-        "x": 0.0,
+        "x": 0,
         "z": 0.18
       }
     },
@@ -75,7 +75,7 @@
         "z": 3.5
       },
       "conveyor_inlet": {
-        "x": 0.0,
+        "x": 0,
         "z": 0.18
       }
     },
@@ -85,7 +85,7 @@
         "z": 0.27
       },
       "conveyor_inlet": {
-        "x": 0.0,
+        "x": 0,
         "z": 0
       }
     }
@@ -335,7 +335,8 @@
       "vehicle": "Vehicle",
       "dimensions": "Dimensions",
       "driver": "Driver's view",
-      "close_menu": "Close menu"
+      "close_menu": "Close menu",
+      "credits": "Credits"
     },
     "quote": {
       "honeypot_label": "Leave this field empty",
@@ -478,6 +479,18 @@
       "kva_format": "{value} kVA",
       "belt_format": "{type}, {length} m",
       "sources": "Sources"
+    },
+    "credits": {
+      "title": "Credits",
+      "intro": "Third-party media used in this demo. The fibo plant is modelled in code from public fibo intercon data.",
+      "close": "Close",
+      "items": {
+        "env": "Site photo: “Driving School” HDRI by Sergej Majboroda, Poly Haven (CC0).",
+        "models": "Fence, road barriers, tyres, utility box, security camera, barrels, crates and cement bags: Poly Haven models (CC0).",
+        "tex": "Asphalt, gravel, galvanized steel and diamond plate textures: ambientCG (CC0).",
+        "basis": "Basis Universal transcoder: Binomial LLC (Apache 2.0).",
+        "font": "Noto Sans: Google (SIL Open Font License 1.1)."
+      }
     }
   },
   "steps": [
