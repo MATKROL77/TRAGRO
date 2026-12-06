@@ -12,7 +12,7 @@ export type MatKey =
   | 'pickup' | 'glass' | 'tyre' | 'bigBag' | 'ibc' | 'generator' | 'motor' | 'coverAuto' | 'coverPvc'
   | 'logo' | 'darkMetal' | 'ghost' | 'shadow' | 'dimLine'
   // planta v2 (colores de las fotos oficiales o neutros, ver NOTAS.md)
-  | 'steel' | 'gearBlue' | 'vibRed' | 'rubberDS' | 'capYellow' | 'siloLabel' | 'chequer' | 'kioskWhite' | 'signRound' | 'hose'
+  | 'steel' | 'gearBlue' | 'vibRed' | 'rubberDS' | 'capYellow' | 'siloLabel' | 'chequer' | 'kioskWhite' | 'signRound' | 'hose' | 'galvP'
   | 'yard' | 'grass' | 'curb' | 'block' | 'fenceMesh' | 'flag' | 'sign' | 'hazard' | 'laneDecal' | 'foliage' | 'bark' | 'shed' | 'shedRoof' | 'lamp'
   | 'tree' | 'tuft' | 'dryGrass' | 'grime' | 'waterDirty' | 'waterMid' | 'lot' | 'field' | 'bedSteel' | 'wetSpot' | 'sandStain' | 'alu' | 'aluDark' | 'tailLight';
 
@@ -117,7 +117,9 @@ export class MaterialLib {
       vibRed: std('#b5271f', 0.45, 0.25),
       rubberDS: std('#141414', 0.85, 0, { side: DoubleSide }),
       capYellow: std('#e6b01c', 0.45, 0.15),
-      siloLabel: std('#ffffff', 0.5, 0, { map: tex(wordmarkTexture(Math.min(1024, s * 2), { word: vd.logo_word, ink: B.primary.hex, plate: V.logo_plate, aspect: 2.1 }, onTextureUpdate)), alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+      siloLabel: std('#ffffff', 0.5, 0, { map: tex(wordmarkTexture(Math.min(1024, s * 2), { word: vd.logo_word, ink: '#ffffff', plate: '#1b2530', aspect: 1.3 }, onTextureUpdate)), alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+      // galvanizado liso de la planta: gris claro casi uniforme, sin la flor grande de la textura KTX2
+      galvP: std('#b3b7ba', 0.5, 0.62),
       chequer: std('#c4c7c9', 0.4, 0.8, { map: tex(chequerTexture(Math.min(s, 256))) }),
       kioskWhite: std('#eceeee', 0.42, 0.15),
       signRound: std('#ffffff', 0.5, 0, { map: tex(heightSignTexture(Math.min(s, 256), '2.50m')), alphaTest: 0.5, side: DoubleSide }),
