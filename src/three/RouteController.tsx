@@ -32,6 +32,12 @@ const CAMS: Record<RutaCam, { pos: [number, number, number]; target: [number, nu
   lateral: { pos: [0.5, 2.4, -14.5], target: [0.5, 1.6, 0] },
   dron: { pos: [-26, 24, -22], target: [3, 0.5, 0] },
 };
+// Elevadora o rampas en "Ver en acción": con la cámara de seguimiento la parte de atrás queda fuera
+// de cuadro, así que mientras dura la secuencia la cámara pasa a 3/4 trasero, del mismo lado.
+// Relativa a la punta trasera del semi (x adelante, z derecha).
+const REAR = { pos: [-13, 4.8, -8.5] as const, target: [-1.6, 1.0, 0] as const };
+const _rp = new THREE.Vector3();
+const _rt = new THREE.Vector3();
 
 const _v = new THREE.Vector3();
 const _t = new THREE.Vector3();
@@ -45,7 +51,7 @@ export default function RouteController() {
   const controls = useThree((s) => s.controls) as unknown as OrbitImpl | null;
   const kin = useRef<TruckKinematics | null>(null);
   const machine = useRef<ActionMachine | null>(null);
-  const cam = useRef({ dragging: false, releasedAt: -1e9, time: 0, init: false });
+  const cam = useRef({ dragging: false, releasedAt: -1e9, time: 0, init: false, rear: 0 });
   const km = useRef({ lap: -1 });
   // Franjas tapadas por la interfaz (barra de abajo): se leen del DOM dos veces por segundo.
   const insets = useRef({ bottom: 0, top: 0 });
@@ -366,8 +372,22 @@ export default function RouteController() {
         else routeUniforms.uClear.value.set(Math.min(camera.position.z, _v.z) - 3, ccz - L.W / 2 - 0.9);
       } else {
         routeUniforms.uClear.value.set(1e9, 1e9);
-        rot(preset.target, _t);
-        rot(preset.pos, _v);
+        const acting = m.state === 'ABRIENDO' || m.state === 'ABIERTO' || m.state === 'CERRANDO' || animState.current.accion > 0.001;
+        const rearGoal = model.rearAction && st.ui.rutaCam === 'seguimiento' && acting ? 1 : 0;
+        cam.current.rear += (rearGoal - cam.current.rear) * (1 - Math.exp(-dt * 1.6));
+        if (Math.abs(rearGoal - cam.current.rear) < 1e-3) cam.current.rear = rearGoal;
+        const w = cam.current.rear;
+        if (w > 0) {
+          const rr = L.rearX - mid;
+          const ease = w * w * (3 - 2 * w);
+          _rt.set(...preset.target).lerp(_rp.set(rr + REAR.target[0], REAR.target[1], REAR.target[2]), ease);
+          rot([_rt.x, _rt.y, _rt.z], _t);
+          _rt.set(...preset.pos).lerp(_rp.set(rr + REAR.pos[0], REAR.pos[1], REAR.pos[2]), ease);
+          rot([_rt.x, _rt.y, _rt.z], _v);
+        } else {
+          rot(preset.target, _t);
+          rot(preset.pos, _v);
+        }
         // Visor angosto (panel abierto o celular): la cámara se aleja para que entre el conjunto.
         const fit = THREE.MathUtils.clamp(1.7 / aspect, 1, 2.4);
         if (fit > 1) _v.sub(_t).multiplyScalar(fit).add(_t);

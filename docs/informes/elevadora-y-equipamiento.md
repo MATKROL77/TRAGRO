@@ -34,7 +34,7 @@ ninguna PC conectable. Tampoco hay Blender. Por eso:
 | **B1** Dónde aparece | Grupo "Plataforma elevadora trasera" en Equipamiento, solo Furgón, Sider y Plataforma con barandas: sin plataforma (de serie), rebatible vertical, retráctil bajo chasis; capacidad 1.500 / 2.000 / 2.500 kg y accionamiento (botonera de serie, control remoto inalámbrico adicional), visibles solo con plataforma elegida. Con la rebatible en Furgón y Sider se oculta el grupo de puertas traseras, con una línea que explica que la plataforma hace de cierre. Precios, pesos y fuentes en un único archivo con "verificar con el fabricante". | `src/config/equipamiento.json`, `src/core/catalog.ts`, `src/core/rules.ts`, `src/ui/OptionGroup.tsx`, `src/i18n/{es,en,pt,ru}.json` |
 | **B2** Datos técnicos y legales | La tara suma el peso de la plataforma (según tipo y capacidad) y baja la carga útil; "Detalle de la tara" tiene su línea. La rebatible suma 9 cm al largo total y al "Largo con tractor"; si con eso se pasa del máximo legal aparece el aviso legal en línea existente. Fila "Plataforma elevadora: capacidad X kg" en Datos técnicos, Resumen, PDF y mensaje de cotización (WhatsApp y email). | `src/core/layout.ts`, `src/core/specs.ts`, `src/core/equipSpecs.ts`, `src/core/pricing.ts`, `src/lead/quote.ts`, `src/ui/TechPanel.tsx` |
 | **B3** 3D | Plataforma de aluminio con chapa semilla de melón, bandas reflectivas en los bordes, brazos de elevación con dos cilindros de elevación y dos de inclinación (vástago cromado), topes rebatibles, botonera con cable espiralado, luces de advertencia en la punta que titilan al moverse, control remoto si se eligió. La retráctil corre en un carro sobre rieles bajo el piso y se guarda plegada en tres. Presupuesto medido (prueba unitaria nueva en `tests/unit/presupuesto.test.ts`, versión de 2.500 kg con control remoto): **≈ 11,1 mil triángulos la rebatible y ≈ 12,6 mil la retráctil** con todo el mecanismo, botonera, cable y rieles (≤ 15 mil). La carga de demostración (operario, transpallet, pallet y dos tambores, ≈ 7,3 mil) no cuenta: solo está durante "Ver en acción". | `src/three/parts/elevadora.ts`, `src/three/model.ts`, `src/three/bodies/furgon.ts`, `src/three/bodies/plataforma.ts`, `tests/unit/esqueleto.test.ts`, `tests/unit/presupuesto.test.ts` |
-| **B4** "Ver en acción" | Secuencia propia (≈ 30 s, velocidad real de 0,15 m/s en vertical, EN 1756-1): en la Ruta frena primero (banquina, detenido); abre puertas a 270° (retráctil) o rebate la plataforma (rebatible), en el Sider corre la lona; despliega a la altura del piso con los topes arriba; un operario con transpallet saca un pallet con dos tambores; baja al suelo con las luces titilando; la carga queda en el piso y la plataforma vuelve a subir. "Volver a cerrar" a la inversa. En Exterior sobre el hormigón y en Estudio sobre el piso del estudio, con cámara de acción propia. | `src/three/parts/elevadora.ts`, `src/three/TrailerObject.tsx`, `src/three/CameraRig.tsx`, `src/three/camera.ts` |
+| **B4** "Ver en acción" | Secuencia propia (≈ 30 s, velocidad real de 0,15 m/s en vertical, EN 1756-1): en la Ruta frena primero (banquina, detenido); abre puertas a 270° (retráctil) o rebate la plataforma (rebatible), en el Sider corre la lona; despliega a la altura del piso con los topes arriba; un operario con transpallet saca un pallet con dos tambores; baja al suelo con las luces titilando; la carga queda en el piso y la plataforma vuelve a subir. "Volver a cerrar" a la inversa. En Exterior sobre el hormigón y en Estudio sobre el piso del estudio, con cámara de acción propia. En la Ruta, con la cámara de seguimiento (que deja la parte de atrás fuera de cuadro), la toma pasa sola a 3/4 trasero mientras dura la secuencia de la elevadora o de las rampas y vuelve al terminar; las puertas de siempre no cambian. | `src/three/parts/elevadora.ts`, `src/three/TrailerObject.tsx`, `src/three/CameraRig.tsx`, `src/three/camera.ts`, `src/three/RouteController.tsx`, `src/three/model.ts` |
 
 ### Parte C · opciones nuevas
 
@@ -49,6 +49,34 @@ idiomas, modelo 3D y la explicación en una línea cuando no aplican.
 | **C3** Furgón / Sider | **Puerta lateral** (solo furgón de paneles, lateral derecho; abre con las traseras). **Caja isotérmica con equipo de frío** (paneles más gruesos: el volumen interior baja y se informa; equipo de frío con rejilla en el frente; cortinas de PVC en la puerta trasera). **Portapallets** (cajón bajo el chasis). **Kit de amarre del Sider** (rieles en el piso y cintas con trinquete). | `src/three/bodies/furgon.ts`, `src/three/bodies/termico.ts`, `src/three/parts/equipamiento.ts` |
 | **C4** Tolva | **Descarga lateral con sinfín**: tubo plegable en el costado delantero derecho; en Exterior "Ver en acción" lo despliega y el grano sale por el sinfín hacia un acoplado tolva de demostración. | `src/three/bodies/tolva.ts`, `src/three/camera.ts`, `src/three/CameraRig.tsx` |
 | **C5** Batea | **Apertura del portón desde la cabina**: cilindros neumáticos en el portón; al volcar, el portón se abre solo. | `src/three/bodies/batea.ts` |
+
+## Verificación final, punto por punto
+
+Todo contra la URL pública, con el build desplegado, en el navegador del contenedor (Chromium con
+dibujo por software, pestaña visible y en primer plano).
+
+| # | Pedido | Resultado | Evidencia |
+|---|---|---|---|
+| 1 | A1 cumplido y A2 publicado en `/bench/` | A1: **4,0 ms** de tramo máximo (≤ 8 ms). A2: ⟨A2_CORTO⟩ | [Mediciones](#mediciones), https://configurador-semirremolques.matiascolimodio.workers.dev/bench/ |
+| 2 | Por opción nueva: captura antes/después en Estudio; tara, carga útil, largo y validaciones en Datos técnicos; fila en Resumen, PDF y mensaje; el link `?c=…` la conserva | ⟨E2E_CORTO⟩ | prueba `tests/e2e/equipamiento.cjs` (8 casos que cubren los 20 grupos nuevos), [tabla por opción](#por-opción), láminas en [Capturas](#capturas-y-videos), datos crudos en `docs/capturas/equipamiento/verificacion.json` |
+| 3 | Elevadora: video de 20 s en la Ruta y capturas en Exterior y Estudio, Furgón, Sider y Plataforma, escritorio y 375×812 | ✓ | [Plataforma elevadora](#plataforma-elevadora) |
+| 4 | Links viejos abren con las opciones nuevas en "sin" / por defecto | ✓ 6 de 6 links con el formato anterior (tolva con cambios, batea, plataforma, Sider, furgón, cisterna): todas las opciones nuevas que aplican (7 o 14 según el tipo) en su valor por defecto, sin errores | el formato del link no cambió (`src/core/serialize.ts`: solo guarda diferencias con el valor por defecto) |
+| 5 | 4 idiomas sin textos faltantes ni claves crudas | ✓ es, en, pt y ru: los 14 grupos nuevos del furgón aparecen traducidos en el panel, sin claves crudas; las 428 claves de `es.json` están en `en`, `pt` y `ru` (ninguna vacía) y los 85 textos de `equipamiento.json` tienen los 4 idiomas | recorrido del panel paso por paso en cada idioma; control estático de los archivos |
+| 6 | Consola sin errores ni advertencias nuevas | ✓ 0 errores en todos los recorridos (equipamiento, elevadora en 12 combinaciones, video, links, idiomas, suite de verificación) y "sin advertencias propias en la consola" | suite `tests/e2e/verificacion.cjs` y cada prueba de arriba |
+| 7 | Primera carga ≤ 6 MB | ✓ **1,17 MB** transferidos (2,86 MB sin comprimir, 14 pedidos) hasta ver el semi en el Estudio | suite `tests/e2e/verificacion.cjs` |
+
+Lo que ya funcionaba sigue igual en la suite de verificación: Ruta, "Ver en acción" en la Ruta
+(piloto automático → frenar → abrir), Manejar (se apaga en Tu marca, Resumen, Cotización, "Ver en
+acción" y al salir de la Ruta; joystick en celular), panel de debug, cartel de carga (avanza y se
+funde apenas el semi está completo).
+
+### Aviso legal de largo con la rebatible
+
+⟨AVISO_LARGO⟩
+
+### Por opción
+
+⟨TABLA_OPCIONES⟩
 
 ## Mediciones
 
@@ -120,7 +148,35 @@ del panel flotante a la vista); las "secuencias" muestran "Ver en acción" en va
 
 ### Plataforma elevadora
 
-⟨ELEVADORA⟩
+Video de 20 s en la Ruta, furgón con plataforma rebatible, 1280×720 a 30 cuadros por segundo,
+dibujado cuadro a cuadro (sin saltos por el dibujo por software): circula → frena → abre (la
+plataforma se rebate) → baja la carga → sube → cierra → arranca. Circular y arrancar van a velocidad
+real; las partes lentas van aceleradas ×6 con el rótulo "Acelerado ×6" en pantalla.
+
+**[elevadora-ruta-20s.mp4](../capturas/video/elevadora-ruta-20s.mp4)** · ⟨ESTADOS_VIDEO⟩
+
+![Cuadros del video](../capturas/video/elevadora-ruta-20s-cuadros.jpg)
+
+Capturas de "Ver en acción" en cuatro momentos (cerrada, a la altura del piso con el transpallet,
+abajo, carga en el suelo), con Furgón (rebatible), Sider (retráctil) y Plataforma (rebatible):
+
+| Escena | Escritorio 1440×900 | Celular 375×812 |
+|---|---|---|
+| Estudio | [estudio-escritorio.jpg](../capturas/elevadora/estudio-escritorio.jpg) | [estudio-celular-375x812.jpg](../capturas/elevadora/estudio-celular-375x812.jpg) |
+| Exterior | [exterior-escritorio.jpg](../capturas/elevadora/exterior-escritorio.jpg) | [exterior-celular-375x812.jpg](../capturas/elevadora/exterior-celular-375x812.jpg) |
+
+En las láminas de celular se ve la zona del visor 3D de la pantalla de 375×812, agrandada; la
+pantalla completa está en [Estudio](../capturas/elevadora/estudio-celular-375x812-pantalla.jpg) y
+[Exterior](../capturas/elevadora/exterior-celular-375x812-pantalla.jpg).
+
+Las otras combinaciones, en Estudio: [furgón retráctil](../capturas/elevadora/estudio-escritorio-furgon-retractil.jpg),
+[Sider rebatible](../capturas/elevadora/estudio-escritorio-sider-rebatible.jpg),
+[plataforma retráctil](../capturas/elevadora/estudio-escritorio-plataforma-retractil.jpg) y
+[furgón rebatible](../capturas/elevadora/estudio-escritorio-furgon-rebatible.jpg).
+
+![Elevadora en Exterior, escritorio](../capturas/elevadora/exterior-escritorio.jpg)
+
+![Elevadora en Estudio, celular](../capturas/elevadora/estudio-celular-375x812.jpg)
 
 ## Precios, pesos y fuentes
 
@@ -188,7 +244,7 @@ equivalente; "estimado" = valor armado a partir de esas referencias.
 - **Path tracer solo en escritorio**, como antes: en celulares el refinado es la opción B y no hay
   nada que preparar; la medición "celular" de A1 la hice con el mismo escritorio y la CPU 4× más
   lenta, como prueba de estrés.
-- **Video de la Ruta acelerado ×4 en las partes lentas** (frenar, abrir, bajar, subir, cerrar), con
+- **Video de la Ruta acelerado ×6 en las partes lentas** (frenar, abrir, bajar, subir, cerrar), con
   un rótulo en pantalla: la secuencia real dura más de un minuto y el pedido es un video de 20 s.
   Circular y arrancar van a velocidad real.
 

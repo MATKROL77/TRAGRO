@@ -52,6 +52,8 @@ export interface TrailerModel {
   setBody: (pitch: number, roll: number, heave: number) => void;
   /** Duración de "Ver en acción" (s): 3,3 s salvo equipamiento con secuencia propia (plataforma elevadora). */
   actionSeconds: number;
+  /** "Ver en acción" pasa en la parte de atrás (plataforma elevadora o rampas): la Ruta la encuadra. */
+  rearAction: boolean;
   /** Mallas fusionadas (para que el worker extraiga sus buffers). */
   buckets: Map<string, THREE.Mesh>;
   dispose: () => void;
@@ -285,6 +287,7 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
       applyBody();
     },
     actionSeconds: action ? action.seconds : (ctx.actionSeconds ?? 1 / 0.3),
+    rearAction: !!action,
     layout: L,
     anchors: ctx.anchors,
     livery: ctx.livery,
