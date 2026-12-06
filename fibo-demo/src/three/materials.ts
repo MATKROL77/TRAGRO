@@ -12,7 +12,7 @@ export type MatKey =
   | 'pickup' | 'glass' | 'tyre' | 'bigBag' | 'ibc' | 'generator' | 'motor' | 'coverAuto' | 'coverPvc'
   | 'logo' | 'darkMetal' | 'ghost' | 'shadow' | 'dimLine'
   | 'yard' | 'grass' | 'curb' | 'block' | 'fenceMesh' | 'flag' | 'sign' | 'hazard' | 'laneDecal' | 'foliage' | 'bark' | 'shed' | 'shedRoof' | 'lamp'
-  | 'tree' | 'tuft' | 'dryGrass' | 'grime' | 'waterDirty' | 'waterMid' | 'lot' | 'field' | 'alu' | 'aluDark' | 'tailLight';
+  | 'tree' | 'tuft' | 'dryGrass' | 'grime' | 'waterDirty' | 'waterMid' | 'lot' | 'field' | 'bedSteel' | 'alu' | 'aluDark' | 'tailLight';
 
 export class MaterialLib {
   readonly m: Record<MatKey, Material>;
@@ -86,6 +86,8 @@ export class MaterialLib {
       // playón de asfalto 3D alrededor del predio, del tono del pavimento de la foto (se funde con ella)
       lot: std('#a9a69f', 0.95, 0, { map: asphaltMap, transparent: true, depthWrite: false }),
       // caja volcadora: aluminio de las barandas y faros traseros (colores de escena)
+      // piso de la caja: chapa de acero lisa, gastada por la carga (sin textura: nada de manchas poligonales)
+      bedSteel: std('#8a8d8f', 0.48, 0.8),
       alu: std('#c9ccce', 0.38, 0.85),
       aluDark: std('#9a9ea1', 0.45, 0.8),
       tailLight: std('#8a1a14', 0.3, 0.1, { emissive: new Color('#3a0805') }),
@@ -136,6 +138,7 @@ export class MaterialLib {
     addDirt(this.m.galv as MeshStandardMaterial, { top: 0.8, bottom: 0.0, amount: 0.3 });
     addDirt(this.m.hopperDark as MeshStandardMaterial, { top: 1.0, bottom: 0.0, amount: 0.3 });
     addDirt(this.m.alu as MeshStandardMaterial, { top: 1.2, bottom: 0.9, amount: 0.25 });
+    addDirt(this.m.bedSteel as MeshStandardMaterial, { top: 1.1, bottom: 0.9, amount: 0.35 });
     addMacroVariation(this.m.grass as MeshStandardMaterial, { scale: 40, amount: 0.7, tint: [0.34, 0.31, 0.16] });
     addMacroVariation(this.m.yard as MeshStandardMaterial, { scale: 14, amount: 0.45, tint: [0.42, 0.4, 0.36] });
     addEdgeFade(this.m.yard as MeshStandardMaterial, this.yardBounds, 0.9);

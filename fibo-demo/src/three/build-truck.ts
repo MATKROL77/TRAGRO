@@ -32,7 +32,7 @@ export function buildTruck(_cfg: FiboConfig, lib: MaterialLib, tier: TierSetting
   for (const sx of [-0.45, 0.45]) kit.box('darkMetal', 0.1, fy - 0.04 - TRUCK.frameTopY, B.outerL - 0.1, sx, (fy - 0.04 + TRUCK.frameTopY) / 2, zc, 0.01);
   for (let i = 0; i <= 6; i++) kit.box('darkMetal', B.outerW - 0.04, 0.08, 0.06, 0, fy - 0.08, z0 + 0.1 + ((B.outerL - 0.2) * i) / 6, 0.01);
   // piso de chapa
-  kit.box('galv', B.outerW, 0.04, B.outerL, 0, fy - 0.02, zc, 0.005);
+  kit.box('bedSteel', B.outerW, 0.04, B.outerL, 0, fy - 0.02, zc, 0.005);
   // frontal alto con rejilla de protección de cabina
   const fh = 1.05;
   kit.box('alu', B.outerW, B.sideH + 0.05, 0.06, 0, fy + (B.sideH + 0.05) / 2, z1 - 0.03, 0.01);

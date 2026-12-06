@@ -3780,7 +3780,8 @@
       "dimensions": "Dimensions",
       "driver": "Driver's view",
       "close_menu": "Close menu",
-      "credits": "Credits"
+      "credits": "Credits",
+      "inlet": "Conveyor inlet"
     },
     "units": {
       "m": "m",
@@ -3934,7 +3935,7 @@
       "close": "Close",
       "items": {
         "env": "Sky: “Kloofendal 48d Partly Cloudy” HDRI by Greg Zaal, Poly Haven (CC0). Field: “Aerial Grass Rock” texture by Rob Tuytel, Poly Haven (CC0).",
-        "models": "Fence, road barriers, tyres, utility box, security camera, barrels, crates and cement bags: Poly Haven models (CC0).",
+        "models": "Road barriers, tyres, utility box, security camera, barrels, crates and cement bags: Poly Haven models (CC0).",
         "tex": "Asphalt, gravel, galvanized steel and diamond plate textures: ambientCG (CC0).",
         "basis": "Basis Universal transcoder: Binomial LLC (Apache 2.0).",
         "font": "Noto Sans: Google (SIL Open Font License 1.1).",

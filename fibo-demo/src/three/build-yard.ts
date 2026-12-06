@@ -1,7 +1,7 @@
 // Predio realista (escena "Site"): patio de hormigón, calle drive-thru que entra y sale del predio,
 // cordones, pintura gastada, rejilla, cerco de malla con portones, muro de bloques, mástiles con banderas,
 // luminaria, carteles, bolardos y fondo lejano (naves y árboles). Medidas de escena: supuestos (NOTAS.md).
-import { CircleGeometry, CylinderGeometry, Matrix4, PlaneGeometry, Quaternion, Vector3, type BufferGeometry } from 'three';
+import { BoxGeometry, CircleGeometry, CylinderGeometry, Matrix4, PlaneGeometry, Quaternion, Vector3, type BufferGeometry } from 'three';
 import type { FiboConfig } from '../config/types';
 import { Kit, mat4, placeModel, type Vec } from './kit';
 import type { Models } from './env-assets';
@@ -173,31 +173,54 @@ export function buildYardProps(_cfg: FiboConfig, plan: Plan, lib: MaterialLib, t
   run([y.xMin, y.zMin], [y.xMin, y.zMax]);
   run([y.xMax, y.zMin], [y.xMax, y.zMax]);
   for (const z of [y.zMin, y.zMax]) { run([y.xMin, z], [gate0, z]); run([gate1, z], [y.xMax, z]); }
-  if (models?.fence_panel && models.fence_post) {
-    // Cerco de malla CC0 (Poly Haven "modular_chainlink_fence"): paneles de 1,91 m y postes, a escala del tramo.
-    const mp: Matrix4[] = [], mpost: Matrix4[] = [];
-    for (const m of panels) {
-      const pos = new Vector3(), q = new Quaternion(), sc = new Vector3();
-      m.decompose(pos, q, sc);
-      mp.push(new Matrix4().compose(new Vector3(pos.x, 0, pos.z), q, new Vector3((sc.x - 0.12) / 1.91, H / 2.37, 1)));
+  // Cerco de paneles rígidos electrosoldados (tipo 2D, como el de la foto hero): alambres verticales cada 0,2 m,
+  // alambres horizontales dobles cada 0,2 m, postes rectangulares oscuros. Geometría instanciada (una sola
+  // llamada para todos los alambres): se lee a cualquier distancia, sin texturas con alfa. Medidas: supuesto.
+  void panels; void rails;
+  const wires: Matrix4[] = [], dark: Matrix4[] = [];
+  const unit = new Matrix4(), rot = new Matrix4(), loc = new Matrix4(), q = new Quaternion();
+  const panel = (x0: number, z0: number, x1: number, z1: number, y0: number, h: number, out = 0) => {
+    const len = Math.hypot(x1 - x0, z1 - z0), ry = Math.atan2(-(z1 - z0), x1 - x0);
+    rot.makeRotationY(ry).setPosition((x0 + x1) / 2, 0, (z0 + z1) / 2);
+    const nV = Math.max(2, Math.round(len / 0.2));
+    for (let k = 0; k <= nV; k++) {
+      const u = -len / 2 + 0.02 + ((len - 0.04) * k) / nV;
+      loc.compose(new Vector3(u, y0 + h / 2, out), q.identity(), new Vector3(0.005, h, 0.005));
+      wires.push(unit.multiplyMatrices(rot, loc).clone());
     }
-    for (const m of posts) {
-      const pos = new Vector3().setFromMatrixPosition(m);
-      mpost.push(mat4(pos.x, 0, pos.z, 0, 0, 0, 1, (H + 0.15) / 2.52, 1));
+    for (let yy = y0 + 0.05; yy <= y0 + h - 0.02; yy += 0.2) {
+      for (const dz of [-0.0045, 0.0045]) {
+        loc.compose(new Vector3(0, yy, out + dz), q.identity(), new Vector3(len - 0.02, 0.006, 0.006));
+        wires.push(unit.multiplyMatrices(rot, loc).clone());
+      }
     }
-    placeModel(kit, models.fence_panel, mp, { cast: true });
-    placeModel(kit, models.fence_post, mpost);
-  } else {
-    kit.inst(new PlaneGeometry(1, H - 0.1), 'fenceMesh', panels, { cast: false });
-    kit.inst(new CylinderGeometry(SITE.fencePost, SITE.fencePost, H + 0.1, 8), 'galv', posts);
-    kit.bars('galv', rails, 0.03, true, { cast: false });
+  };
+  const runP = (a: [number, number], b: [number, number]) => {
+    const dx = b[0] - a[0], dz = b[1] - a[1];
+    const n = Math.max(1, Math.round(Math.hypot(dx, dz) / P));
+    for (let i = 0; i < n; i++) {
+      const t0 = i / n, t1 = (i + 1) / n;
+      panel(a[0] + dx * t0, a[1] + dz * t0, a[0] + dx * t1, a[1] + dz * t1, 0.06, H - 0.06);
+    }
+  };
+  runP([y.xMin, y.zMin], [y.xMin, y.zMax]);
+  runP([y.xMax, y.zMin], [y.xMax, y.zMax]);
+  for (const z of [y.zMin, y.zMax]) { runP([y.xMin, z], [gate0, z]); runP([gate1, z], [y.xMax, z]); }
+  for (const m of posts) {
+    const pos = new Vector3().setFromMatrixPosition(m);
+    dark.push(mat4(pos.x, (H + 0.1) / 2, pos.z, 0, 0, 0, 0.06, H + 0.1, 0.06));
+    dark.push(mat4(pos.x, 0.04, pos.z, 0, 0, 0, 0.16, 0.08, 0.16)); // base
   }
+  const box = new BoxGeometry(1, 1, 1);
+  kit.inst(box, 'galv', wires, { cast: tier.tier !== 'low', name: 'fence:wires' });
+  kit.inst(box.clone(), 'darkMetal', dark, { name: 'fence:posts' });
+  void models;
   // portones corredizos (abiertos, estacionados sobre el cerco del lado exterior del carril)
   const gw = gate1 - gate0;
   for (const z of [y.zMin, y.zMax]) {
     const off = z === y.zMin ? -0.18 : 0.18;
     const gx = gate1 + gw / 2 + 0.1;
-    kit.add(new PlaneGeometry(gw, H - 0.15), 'fenceMesh', mat4(gx, H / 2 + 0.12, z + off), { cast: false });
+    panel(gx - gw / 2, z + off, gx + gw / 2, z + off, 0.15, H - 0.12);
     kit.bars('galv', [[[gx - gw / 2, 0.15, z + off], [gx + gw / 2, 0.15, z + off]], [[gx - gw / 2, H + 0.05, z + off], [gx + gw / 2, H + 0.05, z + off]], [[gx - gw / 2, 0.15, z + off], [gx - gw / 2, H + 0.05, z + off]], [[gx + gw / 2, 0.15, z + off], [gx + gw / 2, H + 0.05, z + off]]], 0.05);
     for (const wx of [gx - gw / 2 + 0.3, gx + gw / 2 - 0.3]) kit.cyl('rubber', 0.08, 0.08, 0.05, wx, 0.1, z + off, 'z', 12);
   }

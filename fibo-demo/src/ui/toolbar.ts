@@ -16,7 +16,7 @@ export interface ToolbarHandlers {
   onCredits(opener: HTMLElement): void;
 }
 
-const PRESETS = ['overview', 'plant', 'conveyor', 'kiosk', 'silo'];
+const PRESETS = ['overview', 'plant', 'conveyor', 'inlet', 'kiosk', 'silo'];
 
 function popover(trigger: HTMLButtonElement, panel: HTMLElement) {
   const close = () => { panel.hidden = true; trigger.setAttribute('aria-expanded', 'false'); };

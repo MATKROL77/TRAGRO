@@ -699,6 +699,13 @@ export class FiboScene {
         const dirC = this.dirFrom(-110, this.camera.aspect < 0.85 ? 30 : 22);
         return this.framed(pts, new Vector3(mx / pts.length, top * 0.35, mz / pts.length), dirC, 1);
       }
+      case 'inlet': {
+        // Arranque de la cinta bajo la compuerta del mezclador: toma baja, entre las patas de la planta.
+        const c = p.conveyor;
+        bx = box(c.inlet.x - 1.2, c.inlet.x + 2.4, c.inlet.y + 1.4, c.inlet.z - 1.2, c.inlet.z + 1.2);
+        az = -70; el = 8; fill = 0.9;
+        break;
+      }
       case 'kiosk': {
         const k = p.kiosk;
         const K = this.cfg.parts.kiosk;
@@ -726,10 +733,10 @@ export class FiboScene {
         break;
     }
     // En vertical (celular) la huella en planta limita el ancho: más elevación aprovecha el alto.
-    if (this.camera.aspect < 0.85 && name !== 'kiosk') el += vc.portrait_extra_elevation_deg;
+    if (this.camera.aspect < 0.85 && name !== 'kiosk' && name !== 'inlet') el += vc.portrait_extra_elevation_deg;
     const dir = this.dirFrom(az, el);
     const target = new Vector3((bx.min.x + bx.max.x) / 2, bx.max.y * 0.45, (bx.min.z + bx.max.z) / 2);
-    if (name === 'overview' || !['plant', 'conveyor', 'cement', 'kiosk', 'silo', 'vehicle'].includes(name)) {
+    if (name === 'overview' || !['plant', 'conveyor', 'inlet', 'cement', 'kiosk', 'silo', 'vehicle'].includes(name)) {
       // Conjunto planta + cinta + vehículo + kiosco (+ techo del silo); no el predio ni los equipos sueltos.
       const plantTop = Math.max(p.rimTop, this.cfg.parts.mixer.drive_top_y.value, p.inliner?.height ?? 0);
       const pts: Vector3[] = [];
