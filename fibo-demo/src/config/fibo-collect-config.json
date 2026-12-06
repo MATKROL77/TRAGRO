@@ -85,6 +85,12 @@
         "value": 0,
         "status": "supuesto",
         "note": "La cinta nace bajo la compuerta del mezclador (feedback del cliente): la tolva de recepción queda centrada bajo la descarga. El plano estimado daba x = 1 (F/FS) y 0,3 (FP)."
+      },
+      {
+        "path": "ui.action",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Textos del botón “See it in action” (secuencia ilustrativa de carga): botón, etapas, aviso del visor y anuncios para lectores de pantalla."
       }
     ]
   },
@@ -3941,6 +3947,23 @@
         "font": "Noto Sans: Google (SIL Open Font License 1.1).",
         "truck": "Truck cab: “LCT 3000 '95 - Low poly model” by Daniel Zhabotinsky (sketchfab.com/3d-models/lct-3000-95-low-poly-model-663a0953c038434a918cb85725c88ffa), CC BY 4.0, modified: cargo box replaced, badges and plates removed, textures recompressed."
       }
+    },
+    "action": {
+      "button": "See it in action",
+      "stop": "Stop",
+      "replay": "Play again",
+      "phase_batching": "Weighing aggregates",
+      "phase_mixing": "Mixing",
+      "phase_conveying": "Conveyor running",
+      "phase_discharging": "Loading the vehicle",
+      "phase_finishing": "Finishing",
+      "phase_done": "Loaded",
+      "batch": "{volume} m³ batch",
+      "illustrative": "Illustrative sequence",
+      "live_start": "Loading sequence started: a {volume} m³ batch is mixed, conveyed and loaded into the vehicle. Illustrative sequence.",
+      "live_done": "Sequence finished: the vehicle is loaded with {volume} m³ of concrete.",
+      "live_stopped": "Sequence stopped.",
+      "live_reduced": "Animation skipped (reduced motion). The vehicle is shown loaded with {volume} m³ of concrete."
     }
   },
   "visual_details": {

@@ -22,6 +22,8 @@ const P: Record<string, string> = {
   lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   check: '<path d="M5 12.5l4.2 4.2L19 7"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  play: '<path d="M8 5.5v13l10.5-6.5z"/>',
+  stop: '<rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   // Familias de planta (silueta lineal, como TypeIcon de semis)
   famF: '<g transform="scale(1)"><path d="M2 14h60"/><path d="M5 14V9h10l-2-5H7L5 9M19 14V9h10l-2-5h-6l-2 5M33 14V7h8v7M45 14V9h10l-2-5h-6l-2 5"/><path d="M33 7h8M37 3v4"/></g>',

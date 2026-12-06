@@ -2,6 +2,7 @@
 // (auto-rotación y calidad), captura PNG y pantalla completa. Una fila; se compacta por niveles (CSS).
 import type { FiboConfig } from '../config/types';
 import { t } from '../core/text';
+import type { ActionEvent } from '../three/action-types';
 import type { ViewState } from '../three/scene';
 import { h } from './dom';
 import { icon } from './icons';
@@ -14,6 +15,8 @@ export interface ToolbarHandlers {
   onCapture(): void;
   onFullscreen(): void;
   onCredits(opener: HTMLElement): void;
+  /** "See it in action": arranca, corta o repite la secuencia de carga. */
+  onAction(): void;
 }
 
 const PRESETS = ['overview', 'plant', 'conveyor', 'inlet', 'kiosk', 'silo'];
@@ -40,6 +43,10 @@ export function mountToolbar(root: HTMLElement, cfg: FiboConfig, view: ViewState
     b.innerHTML = `${icon(ico, 20)}<span class="tb-text">${label}</span>`;
     return b;
   };
+
+  // See it in action (primero en la barra; setAction lo pasa a Stop / Play again)
+  const actBtn = btn('tb-action', 'play', t(cfg, 'action.button'), { id: 'action-btn', 'aria-pressed': 'false', 'data-state': 'idle' });
+  actBtn.addEventListener('click', () => handlers.onAction());
 
   // Cámaras
   const camBtn = btn('', 'camera', t(cfg, 'view.cameras'), { 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'cam-pop', id: 'cam-btn' });
@@ -123,6 +130,7 @@ export function mountToolbar(root: HTMLElement, cfg: FiboConfig, view: ViewState
   if (!document.fullscreenEnabled) full.hidden = true;
 
   const bar = h('div', { class: 'tb', role: 'toolbar', 'aria-label': t(cfg, 'view.toolbar_label') },
+    actBtn, h('span', { class: 'tb-sep', 'aria-hidden': 'true' }),
     h('div', { class: 'tb-anchor' }, camBtn, camPop),
     h('span', { class: 'tb-sep', 'aria-hidden': 'true' }), seg,
     h('span', { class: 'tb-sep', 'aria-hidden': 'true' }), dims, veh,
@@ -141,6 +149,17 @@ export function mountToolbar(root: HTMLElement, cfg: FiboConfig, view: ViewState
       full.setAttribute('aria-label', label);
       full.title = label;
       full.querySelector('.tb-text')!.textContent = label;
+    },
+    /** Refleja el estado de la secuencia en el botón: idle → See it in action · playing → Stop · done → Play again. */
+    setAction(e: ActionEvent) {
+      if (actBtn.dataset.state === e.state) return;
+      const playing = e.state === 'playing';
+      const label = t(cfg, playing ? 'action.stop' : e.state === 'done' ? 'action.replay' : 'action.button');
+      actBtn.dataset.state = e.state;
+      actBtn.setAttribute('aria-pressed', String(playing));
+      actBtn.setAttribute('aria-label', label);
+      actBtn.title = label;
+      actBtn.innerHTML = `${icon(playing ? 'stop' : 'play', 20)}<span class="tb-text">${label}</span>`;
     },
     hide() { root.hidden = true; },
   };

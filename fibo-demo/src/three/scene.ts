@@ -9,12 +9,14 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import type { FiboConfig, Selection } from '../config/types';
 import { t } from '../core/text';
+import { ActionSequence } from './action';
+import type { ActionEvent } from './action-types';
 import { buildConveyor, type ConveyorRig } from './build-conveyor';
 import { buildExtras, buildKiosk, buildSilo, buildWater } from './build-equipment';
 import { buildPlant } from './build-plant';
 import { buildContactShadows, buildDimensions, buildPad, buildVehicle } from './build-site';
 import { buildRoad, buildYard, buildYardProps, yardRect } from './build-yard';
-import { buildTruck } from './build-truck';
+import { buildTruck, TRUCK } from './build-truck';
 import { HORIZON, loadKtx, loadModels, loadSky, resetModels, resetSky, SKY_ROT, SUN_COLOR, SUN_DIR, STUDIO_SUN_DIR, type Models, type Sky } from './env-assets';
 import { MaterialLib } from './materials';
 import type { Post } from './post';
@@ -38,6 +40,8 @@ export interface SceneEvents {
   onCameraChange?(name: string | null): void;
   /** Primera interacción del usuario con la cámara (oculta la ayuda). */
   onInteract?(): void;
+  /** "See it in action": cambió el estado o la etapa de la secuencia. */
+  onAction?(e: ActionEvent): void;
 }
 
 type Slot = 'yard' | 'yardProps' | 'pad' | 'road' | 'contact' | 'plant' | 'conveyor' | 'silo' | 'kiosk' | 'water' | 'extras' | 'vehicle' | 'dims';
@@ -112,6 +116,8 @@ export class FiboScene {
   private releaseTime = 0;
   private readonly lastCamTarget = new Vector3();
   private readonly ro: ResizeObserver;
+  /** "See it in action": secuencia de carga (ver action.ts). */
+  readonly action: ActionSequence;
 
   constructor(private readonly stage: HTMLElement, private readonly cfg: FiboConfig, private readonly events: SceneEvents, choice: QualityChoice, probeGpu: string) {
     const vc = cfg.visual_details.camera;
@@ -139,6 +145,41 @@ export class FiboScene {
     this.ro.observe(stage);
     document.addEventListener('visibilitychange', this.onVisibility);
     this.reduced.addEventListener('change', this.applyMotionPrefs);
+    this.action = new ActionSequence({
+      cfg, scene: this.scene,
+      plan: () => this.plan,
+      rigAngle: () => this.rig?.angle ?? this.plan.conveyor.angle,
+      tier: () => this.settings,
+      bed: () => {
+        const B = TRUCK.box, P = cfg.visual_details.pickup;
+        return this.models?.truck
+          ? { floorY: B.floorY, halfW: B.outerW / 2 - 0.04, halfL: B.outerL / 2 - 0.06, sideH: B.sideH }
+          : { floorY: P.bed_floor_y, halfW: P.bed_inner_width / 2, halfL: P.bed_length / 2 - 0.1, sideH: P.bed_rim_y - P.bed_floor_y };
+      },
+      reduced: () => this.reduced.matches,
+      aspect: () => this.camera.aspect,
+      requestRender: () => this.requestRender(),
+      shadowsDirty: () => { this.renderer.shadowMap.needsUpdate = true; },
+      beltMap: () => this.lib.beltMap,
+      compile: (o) => this.compile(o),
+      getCamera: () => ({ pos: this.camera.position.clone(), target: this.controls.target.clone(), preset: this.activePreset }),
+      setCamera: (pos, target) => {
+        this.camTween = null;
+        if (this.activePreset) { this.activePreset = null; this.events.onCameraChange?.(null); }
+        this.camera.position.copy(pos);
+        this.controls.target.copy(target);
+      },
+      flyTo: (pos, target, preset) => { this.activePreset = preset; this.events.onCameraChange?.(preset); this.moveCamera(pos.clone(), target.clone(), false); },
+      frame: (pts, az, el, fill) => {
+        const keep = this.framePts, c = new Vector3();
+        for (const q of pts) c.addScaledVector(q, 1 / pts.length);
+        const pose = this.framed(pts, c, this.dirFrom(az, el), fill);
+        this.framePts = keep;
+        return pose;
+      },
+      vehicleChanged: () => { if (this.ready) this.applyVisibility(); },
+      emit: (e) => { this.events.onAction?.(e); if (e.state !== 'playing') this.applyPendingTier(); },
+    });
   }
 
   get tier(): Tier { return this.settings.tier; }
@@ -255,7 +296,7 @@ export class FiboScene {
     controls.screenSpacePanning = false;
     controls.autoRotateSpeed = 0.6;
     controls.addEventListener('change', () => { this.clampCamera(); this.requestRender(); });
-    controls.addEventListener('start', () => { this.events.onInteract?.(); this.interacting = true; this.camTween = null; this.activePreset = null; this.events.onCameraChange?.(null); this.requestRender(); });
+    controls.addEventListener('start', () => { this.action.releaseCamera(); this.events.onInteract?.(); this.interacting = true; this.camTween = null; this.activePreset = null; this.events.onCameraChange?.(null); this.requestRender(); });
     controls.addEventListener('end', () => { this.interacting = false; this.releaseTime = performance.now(); this.applyPendingTier(); });
     if (target) controls.target.copy(target);
     this.controls = controls;
@@ -338,6 +379,7 @@ export class FiboScene {
 
   /** Para capturas de revisión: cámara en una posición exacta mirando a un punto. */
   lookAt(pos: number[], target: number[]): void {
+    this.action.releaseCamera();
     this.activePreset = null;
     this.moveCamera(new Vector3(pos[0], pos[1], pos[2]), new Vector3(target[0], target[1], target[2]), true);
   }
@@ -389,6 +431,8 @@ export class FiboScene {
 
   update(sel: Selection, view: ViewState): void {
     if (this.disposed) return;
+    // "See it in action": cualquier cambio corta la secuencia; el montón se quita si cambia la configuración, la calidad o se oculta el vehículo
+    if (this.sel) this.action.sceneChanged(JSON.stringify(sel) !== JSON.stringify(this.sel) || view.quality !== this.view.quality || (this.view.show_vehicle && !view.show_vehicle));
     if (this.busy) { this.queued = { sel, view }; return; }
     const prevSel = this.sel;
     this.sel = sel;
@@ -529,7 +573,7 @@ export class FiboScene {
 
   private applyVisibility(): void {
     const veh = this.slots.vehicle.group;
-    if (veh) veh.visible = this.view.show_vehicle;
+    if (veh) veh.visible = this.view.show_vehicle || this.action.needsVehicle;
     const dims = this.slots.dims.group;
     if (dims) dims.visible = this.view.show_dimensions;
     const site = this.view.environment !== 'studio';
@@ -796,6 +840,8 @@ export class FiboScene {
   }
 
   setCameraPreset(name: string, instant = false): void {
+    // elegir una vista (o cambiar de paso) corta la secuencia de "See it in action" sin devolver la cámara
+    if (this.action.playing) this.action.stop('camera'); else this.action.releaseCamera();
     this.activePreset = name;
     // Si hay una actualización en cola, encuadrar con la configuración más nueva.
     if (this.queued) this.plan = computePlan(this.cfg, this.queued.sel);
@@ -937,6 +983,7 @@ export class FiboScene {
       if (k >= 1) this.camTween = null;
       active = true;
     }
+    if (this.action.tick(now)) active = true;
     // Damping de OrbitControls (por frame): con pocos FPS la cola dura segundos. Se limita a 1 s desde que
     // se suelta la cámara o se apaga la rotación, y se corta antes si el movimiento por frame es < 1 mm.
     if (!this.interacting && !this.controls.autoRotate && this.releaseTime && now - this.releaseTime > 1000) {
@@ -969,7 +1016,7 @@ export class FiboScene {
       }
       active = true;
     }
-    if (this.settings.beltAnimation && !this.reduced.matches && (active || this.interacting)) {
+    if (this.settings.beltAnimation && !this.reduced.matches && (active || this.interacting) && !this.action.playing) {
       const map = this.lib.beltMap;
       if (map) map.offset.x -= (this.cfg.parts.conveyor.belt_speed_ms.value * dt) / (this.cfg.visual_details.conveyor.pattern_period * 4);
     }
@@ -998,7 +1045,7 @@ export class FiboScene {
   // ---------- Calidad ----------
 
   private applyPendingTier(): void {
-    if (!this.pendingTier || this.interacting || this.busy) return;
+    if (!this.pendingTier || this.interacting || this.busy || this.action.playing) return;
     const t = this.pendingTier;
     this.pendingTier = null;
     this.autoReduced = ORDER.indexOf(t) < ORDER.indexOf(this.initialTier);
@@ -1036,6 +1083,7 @@ export class FiboScene {
       this.loadMedia();
     }
     this.syncPost();
+    this.action.refreshTier();
     this.events.onTierChange?.(this.settings.tier, this.choice);
     this.requestRender();
   }
@@ -1088,6 +1136,7 @@ export class FiboScene {
 
   dispose(): void {
     this.disposed = true;
+    this.action.dispose();
     cancelAnimationFrame(this.raf);
     this.ro.disconnect();
     document.removeEventListener('visibilitychange', this.onVisibility);
