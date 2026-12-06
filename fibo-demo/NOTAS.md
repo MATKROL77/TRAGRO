@@ -155,3 +155,4 @@ Referencias visuales (solo miradas, no incluidas en el repo): foto principal de 
 - **Rótulo del silo:** panel oscuro rectangular con "fibo" en blanco (sin isotipo) en el tercio superior, en lugar de la etiqueta blanca.
 - **Agua:** la impulsión no cruza la plataforma: pasa sobre el pasillo a 2,58 m y sigue por encima de la baranda del extremo (no sobre la zona de paso).
 - No se pudo bajar `fibo-Collect-F-Model.png` (el sitio responde 406 a la descarga automática): esa comparación se hizo solo contra Videbaek, la foto principal y el render del FP.
+- Kiosco de los FP: layouts.FP.kiosk = {dx −3,52; z −4,8} (supuesto, misma posición relativa al vehículo que en los F; antes quedaba en z = −9,3 empujado por el resolvedor porque arrancaba dentro del carril).

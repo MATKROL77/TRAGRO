@@ -3,6 +3,12 @@
     "demo_copy_note": "Copia de docs/fibo/fibo-collect-config.json para el demo. Generada por scripts/sync-config.mjs (original + src/config/demo-additions.json). Todo lo agregado está listado en meta.demo_additions y en NOTAS.md.",
     "demo_additions": [
       {
+        "path": "layouts.FP.kiosk",
+        "status": "supuesto",
+        "source": null,
+        "reason": "El layout FP ponía el kiosco a 1,6 m del fin de la cinta, dentro del carril, y el resolvedor lo corría 7,9 m a lo largo del carril. Se usa la misma posición relativa que en los F: 3,52 m al costado del fin de la cinta y 5,9 m detrás del centro del vehículo (z = −4,8)."
+      },
+      {
         "path": "visual_details",
         "status": "supuesto",
         "source": null,
@@ -87,6 +93,10 @@
       "conveyor_inlet": {
         "x": 0,
         "z": 0
+      },
+      "kiosk": {
+        "dx_from_conveyor_end": -3.52,
+        "z": -4.8
       }
     }
   },
