@@ -517,3 +517,28 @@ export function heightSignTexture(size: number, label: string): Texture {
   ctx.beginPath(); ctx.moveTo(r, size * 0.7); ctx.lineTo(r - size * 0.06, size * 0.79); ctx.lineTo(r + size * 0.06, size * 0.79); ctx.closePath(); ctx.fill();
   return finish(c, true, false);
 }
+
+/** Dígitos 1–8 en una tira (blanco sobre recuadro oscuro, fondo transparente) para numerar las tolvas. */
+export function digitsTexture(cell: number, onUpdate: () => void): Texture {
+  const [c, ctx] = canvas(cell * 8, cell);
+  const tex = finish(c, true, false);
+  const px = Math.round(cell * 0.7);
+  const draw = () => {
+    ctx.clearRect(0, 0, cell * 8, cell);
+    for (let i = 0; i < 8; i++) {
+      ctx.fillStyle = '#1b2530';
+      roundRect(ctx, i * cell + cell * 0.08, cell * 0.08, cell * 0.84, cell * 0.84, cell * 0.12);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `700 ${px}px 'Noto Sans', system-ui, sans-serif`;
+      ctx.fillText(String(i + 1), i * cell + cell / 2, cell * 0.54);
+    }
+    tex.needsUpdate = true;
+    onUpdate();
+  };
+  draw();
+  void (document as Document & { fonts?: FontFaceSet }).fonts?.load(`700 ${px}px 'Noto Sans'`).then(draw).catch(() => undefined);
+  return tex;
+}

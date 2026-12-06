@@ -3,7 +3,7 @@ import { Color, DoubleSide, RepeatWrapping, SRGBColorSpace, TextureLoader, Vecto
 import type { FiboConfig } from '../config/types';
 import { addAntiTile, addAsphaltWear, addDirt, addEdgeFade, addEdgeWear, addMacroVariation, addRadialFade } from './patch';
 import type { TierSettings } from './quality';
-import { beltTexture, claddingTexture, foliageAtlas, gridAlpha, hazardTexture, stripAlpha, tuftTexture, logoTexture, noiseTexture, wordmarkTexture, chequerTexture, heightSignTexture, radialFade, radialShadow, screenTexture, signTexture, yardTexture } from './textures';
+import { beltTexture, claddingTexture, foliageAtlas, gridAlpha, hazardTexture, stripAlpha, tuftTexture, logoTexture, noiseTexture, wordmarkTexture, chequerTexture, heightSignTexture, digitsTexture, radialFade, radialShadow, screenTexture, signTexture, yardTexture } from './textures';
 import logoSvg from '../assets/brand/fibointercon_globe-square.min.svg?raw';
 
 export type MatKey =
@@ -12,7 +12,7 @@ export type MatKey =
   | 'pickup' | 'glass' | 'tyre' | 'bigBag' | 'ibc' | 'generator' | 'motor' | 'coverAuto' | 'coverPvc'
   | 'logo' | 'darkMetal' | 'ghost' | 'shadow' | 'dimLine'
   // planta v2 (colores de las fotos oficiales o neutros, ver NOTAS.md)
-  | 'steel' | 'gearBlue' | 'vibRed' | 'rubberDS' | 'capYellow' | 'siloLabel' | 'chequer' | 'kioskWhite' | 'signRound' | 'hose' | 'galvP'
+  | 'steel' | 'gearBlue' | 'vibRed' | 'rubberDS' | 'capYellow' | 'siloLabel' | 'chequer' | 'kioskWhite' | 'signRound' | 'hose' | 'galvP' | 'digits' | 'motorBlack' | 'paintFlat'
   | 'yard' | 'grass' | 'curb' | 'block' | 'fenceMesh' | 'flag' | 'sign' | 'hazard' | 'laneDecal' | 'foliage' | 'bark' | 'shed' | 'shedRoof' | 'lamp'
   | 'tree' | 'tuft' | 'dryGrass' | 'grime' | 'waterDirty' | 'waterMid' | 'lot' | 'field' | 'bedSteel' | 'wetSpot' | 'sandStain' | 'freshConcrete' | 'alu' | 'aluDark' | 'tailLight';
 
@@ -122,6 +122,10 @@ export class MaterialLib {
       siloLabel: std('#ffffff', 0.5, 0, { map: tex(wordmarkTexture(Math.min(1024, s * 2), { word: vd.logo_word, ink: '#ffffff', plate: '#1b2530', aspect: 1.3 }, onTextureUpdate)), alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
       // galvanizado liso de la planta: gris claro casi uniforme, sin la flor grande de la textura KTX2
       galvP: std('#b3b7ba', 0.5, 0.62),
+      digits: std('#ffffff', 0.5, 0, { map: tex(digitsTexture(64, onTextureUpdate)), alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+      motorBlack: std('#1c1d1f', 0.5, 0.35),
+      // pintura de la planta para chapas planas grandes: más mate, para que el reflejo del horizonte no parezca una abolladura
+      paintFlat: std(C.plant_paint.hex, 0.66, 0.05, { side: DoubleSide, envMapIntensity: 0.45 }),
       chequer: std('#c4c7c9', 0.4, 0.8, { map: tex(chequerTexture(Math.min(s, 256))) }),
       kioskWhite: std('#eceeee', 0.42, 0.15),
       signRound: std('#ffffff', 0.5, 0, { map: tex(heightSignTexture(Math.min(s, 256), '2.50m')), alphaTest: 0.5, side: DoubleSide }),
@@ -154,6 +158,8 @@ export class MaterialLib {
     };
     (this.m.paint as MeshStandardMaterial).side = DoubleSide;
     this.m.paint.userData.paint = true;
+    this.m.paintFlat.userData.paint = true;
+    addDirt(this.m.paintFlat as MeshStandardMaterial, { top: 1.3, bottom: 0.02, amount: 0.42 });
     // Pintura semibrillante con suciedad por altura y desgaste de cantos (este último desde medium).
     addDirt(this.m.paint as MeshStandardMaterial, { top: 1.3, bottom: 0.02, amount: 0.42 });
     addDirt(this.m.galv as MeshStandardMaterial, { top: 0.8, bottom: 0.0, amount: 0.3 });

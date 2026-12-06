@@ -382,10 +382,10 @@ export function buildWater(cfg: FiboConfig, _sel: Selection, plan: Plan, lib: Ma
   // patines, paredes con nervios, marco superior y cáncamos de izaje
   for (const sv of [-1, 1]) bx('steel', span + 0.1, 0.05, 0.1, 0, 0.025, sv * (hv - 0.2), 0.008, { cast: false });
   const y0 = 0.05;
-  bx('paint', span, h - y0, w, 0, (h + y0) / 2, -hv + w / 2, 0.012);
-  bx('paint', span, h - y0, w, 0, (h + y0) / 2, hv - w / 2, 0.012);
-  bx('paint', w, h - y0, width - w * 2, -hu + w / 2, (h + y0) / 2, 0, 0.012);
-  bx('paint', w, h - y0, width - w * 2, hu - w / 2, (h + y0) / 2, 0, 0.012);
+  bx('paintFlat', span, h - y0, w, 0, (h + y0) / 2, -hv + w / 2, 0.012);
+  bx('paintFlat', span, h - y0, w, 0, (h + y0) / 2, hv - w / 2, 0.012);
+  bx('paintFlat', w, h - y0, width - w * 2, -hu + w / 2, (h + y0) / 2, 0, 0.012);
+  bx('paintFlat', w, h - y0, width - w * 2, hu - w / 2, (h + y0) / 2, 0, 0.012);
   bx('paint', span, 0.05, width, 0, y0 + 0.025, 0);
   const ribs: Matrix4[] = [], ribsEnd: Matrix4[] = [];
   const nRib = Math.max(3, Math.round(span / 0.6));
