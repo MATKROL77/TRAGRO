@@ -3,10 +3,10 @@ import { BoxGeometry, PlaneGeometry, type Group, type Matrix4 } from 'three';
 import type { FiboConfig, Selection } from '../config/types';
 import { heapGeometry, hopperGeometry, Kit, mat4, type Vec } from './kit';
 import type { MaterialLib } from './materials';
-import type { Plan } from './plan';
+import type { Plan, StairPlan } from './plan';
 import type { TierSettings } from './quality';
 
-interface Ctx { cfg: FiboConfig; sel: Selection; plan: Plan; kit: Kit; lib: MaterialLib; tier: TierSettings }
+interface Ctx { cfg: FiboConfig; sel: Selection; plan: Plan; kit: Kit; lib: MaterialLib; tier: TierSettings; pause: () => Promise<void> }
 
 /** Patas con riostras diagonales entre pares de patas consecutivas a lo largo de Z. */
 function legsAndBraces(c: Ctx, xs: number[], zs: number[], legTopY: number) {
@@ -48,21 +48,22 @@ function railing(c: Ctx, path: Vec[], height: number, postSpacing: number, tube:
 }
 
 /** Escalera corta con peldaños instanciados y barandas, sube a lo largo de +Z hasta (x, topY, zTop). */
-function stair(c: Ctx, x: number, zTop: number, topY: number, width: number) {
+/** Escalera corta (posición, sentido y largo del plan): peldaños instanciados, largueros y barandas. */
+function stair(c: Ctx, st: StairPlan) {
   const M = c.cfg.visual_details.mixer;
-  const run = topY * M.stair_run_ratio;
-  const z0 = zTop - run;
+  const { x, zTop, topY, width, dir, run } = st;
+  const z0 = zTop - dir * run;
   const n = Math.max(2, Math.round(topY / M.stair_rung_spacing));
   const treads: Matrix4[] = [];
   for (let i = 1; i <= n; i++) {
     const t = i / n;
-    treads.push(mat4(x, topY * t - 0.02, z0 + run * t - 0.08));
+    treads.push(mat4(x, topY * t - 0.02, z0 + dir * (run * t - 0.08)));
   }
   c.kit.inst(c.kit.rboxGeom(width - 0.06, 0.04, 0.22, 0.01), 'grating', treads);
   for (const s of [-1, 1]) {
     const xs = x + s * (width / 2 - 0.02);
-    c.kit.bar('galv', [xs, 0, z0 - 0.05], [xs, topY, zTop], 0.05);
-    railing(c, [[xs, 0.02, z0 - 0.05], [xs, topY, zTop]], M.railing_height, M.railing_post_spacing * 0.8, M.rail_tube_d);
+    c.kit.bar('galv', [xs, 0, z0 - dir * 0.05], [xs, topY, zTop], 0.05);
+    railing(c, [[xs, 0.02, z0 - dir * 0.05], [xs, topY, zTop]], M.railing_height, M.railing_post_spacing * 0.8, M.rail_tube_d);
   }
 }
 
@@ -99,10 +100,12 @@ function mixer(c: Ctx, cx: number, cz: number, sectionW: number, sectionL: numbe
       kit.box('grating', pw, VM.platform_thickness, sectionL - 0.1, px, supY - VM.platform_thickness / 2, cz, 0.01);
       const ex = cx + s * (sectionW / 2 - 0.03);
       const z0 = cz - sectionL / 2 + 0.05, z1 = cz + sectionL / 2 - 0.05;
-      if (withStairs) {
-        const gapZ = z0 + 0.65;
-        railing(c, [[ex, supY, gapZ], [ex, supY, z1]], VM.railing_height, VM.railing_post_spacing, VM.rail_tube_d);
-        stair(c, cx + s * (sectionW / 2 + cfg.parts.plant_frame.access_stairs.width / 2 + 0.02), z0 + 0.6, supY, cfg.parts.plant_frame.access_stairs.width);
+      const st = withStairs ? c.plan.stairs.find((x) => x.side === s) : undefined;
+      if (st) {
+        // hueco en la baranda donde llega la escalera
+        if (st.dir > 0) railing(c, [[ex, supY, st.zTop + 0.15], [ex, supY, z1]], VM.railing_height, VM.railing_post_spacing, VM.rail_tube_d);
+        else railing(c, [[ex, supY, z0], [ex, supY, st.zTop - 0.15]], VM.railing_height, VM.railing_post_spacing, VM.rail_tube_d);
+        stair(c, st);
       } else {
         railing(c, [[ex, supY, z0], [ex, supY, z1]], VM.railing_height, VM.railing_post_spacing, VM.rail_tube_d);
       }
@@ -196,7 +199,7 @@ function hopperUnit(c: Ctx, zc: number, unitLen: number, frameW: number, hopperI
   }
 }
 
-function buildFFS(c: Ctx) {
+async function buildFFS(c: Ctx) {
   const { kit, cfg, plan } = c;
   const g = plan.ffs!;
   const PF = cfg.parts.plant_frame;
@@ -217,6 +220,7 @@ function buildFFS(c: Ctx) {
     for (let i = 0; i < n; i++) zs.push(z0 + ls / 2 + (g.hopper_unit_length - ls) * (n === 1 ? 0 : i / (n - 1)));
     legsAndBraces(c, [-legX, legX], zs, under);
     hopperUnit(c, zc, g.hopper_unit_length, fw, hopperIndex);
+    await c.pause();
   }
   // sección del mezclador
   const mw = g.mixer_section_width, ml = g.mixer_section_length;
@@ -226,6 +230,7 @@ function buildFFS(c: Ctx) {
   kit.box('grating', mw - ls * 2, 0.04, ml - ls * 2, 0, frameTop - 0.02, 0, 0.01);
   legsAndBraces(c, [-mx, mx], [-(ml / 2 - ls / 2), ml / 2 - ls / 2], under);
   mixer(c, 0, 0, mw, ml, true);
+  await c.pause();
   // cinta de pesaje bajo las tolvas
   const zMin = g.plant_z_min, zMax = g.plant_z_max;
   kit.box('convFrame', 0.7, 0.14, zMax - zMin - 0.3, 0, 0.98, (zMin + zMax) / 2, 0.02);
@@ -242,7 +247,7 @@ function buildFFS(c: Ctx) {
   kit.box('kiosk', eb.size.w, eb.size.h, eb.size.d, fw / 2 - eb.size.w / 2 - 0.05, eb.bottom_y.value + eb.size.h / 2, zMin - eb.size.d / 2 - 0.02, 0.02);
 }
 
-function buildFP(c: Ctx) {
+async function buildFP(c: Ctx) {
   const { kit, cfg, plan, sel } = c;
   const g = plan.fp!;
   const PF = cfg.parts.plant_frame;
@@ -257,6 +262,7 @@ function buildFP(c: Ctx) {
   kit.box('grating', w - ls * 2, 0.04, l - ls * 2, 0, frameTop - 0.02, 0, 0.01);
   legsAndBraces(c, [-mx, mx], [-mz, mz], under);
   mixer(c, 0, 0, w, l, true);
+  await c.pause();
   // gabinete técnico compacto en −Z
   kit.boxOn('paint', Math.min(1.2, w * 0.5), 1.6, 0.5, -w / 4, 0, -l / 2 - 0.3, 0.04);
 
@@ -327,11 +333,13 @@ function buildFP(c: Ctx) {
   }
 }
 
-export function buildPlant(cfg: FiboConfig, sel: Selection, plan: Plan, lib: MaterialLib, tier: TierSettings): Group {
+/** La planta se arma en varias tareas (unidades de tolvas, mezclador, unión) para no bloquear el hilo. */
+export async function buildPlant(cfg: FiboConfig, sel: Selection, plan: Plan, lib: MaterialLib, tier: TierSettings, pause: () => Promise<void>): Promise<Group> {
   const kit = new Kit(lib, tier);
-  const c: Ctx = { cfg, sel, plan, kit, lib, tier };
-  if (plan.ffs) buildFFS(c);
-  else buildFP(c);
+  const c: Ctx = { cfg, sel, plan, kit, lib, tier, pause };
+  if (plan.ffs) await buildFFS(c);
+  else await buildFP(c);
+  await pause();
   return kit.build('plant');
 }
 

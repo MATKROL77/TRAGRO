@@ -175,3 +175,15 @@ export function logoTexture(size: number, svgText: string, opts: { plate: string
   img.src = url;
   return tex;
 }
+
+/** Fundido radial (alphaMap): opaco hasta `inner` y se desvanece hacia el borde. Para fundir el piso con el fondo. */
+export function radialFade(size: number, inner: number): Texture {
+  const [c, ctx] = canvas(size);
+  const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  g.addColorStop(0, '#fff');
+  g.addColorStop(inner, '#fff');
+  g.addColorStop(1, '#000');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+  return finish(c, false, false);
+}

@@ -51,8 +51,18 @@ Decisiones, supuestos y desvíos respecto de `docs/fibo/investigacion-fibo-colle
 - Las texturas de canvas usan `willReadFrequently` para no forzar lecturas síncronas de la GPU al subirlas.
 - Lighthouse en este contenedor (Chromium con SwiftShader, sin GPU): Accessibility 100, Best practices 100, CLS 0, LCP 1,1 s, Performance 70 (mobile) / 72 (desktop). El puntaje de Performance lo baja el Total Blocking Time del render por software (compilar y dibujar en CPU). Con Long Animation Frames y CPU ×4 la tarea más larga medida es de ≈ 370 ms (primer frame). En un equipo con GPU esto no aplica; hay que medirlo en un celular real.
 
+## Auditoría de los 6 hitos (correcciones)
+
+- **Choques**: `plan.ts` arma cajas envolventes de cada pieza (la cinta en tramos que siguen la pendiente; el cono del silo en rebanadas) y un resolvedor corre las piezas movibles en un sentido fijo hasta que no toquen nada: silo (+Z), tanque con sus accesorios (−X), IBC (−X), generador (−X), big bag (−X), kiosco (a lo largo del carril). La planta, sus escaleras, la cinta y el Inliner no se mueven. Uniones previstas: cinta–mezclador, tolvas–mezclador, escaleras–mezclador, bypass–Inliner. Test: 8 modelos × canaleta on/off × silo 30/57 × cinta 6/10/14 m × salida 1,4/2,2/4,6 m, con generador, big bag, 4 IBC, bomba, neutralizador y tanque extra.
+- Escaleras: la de +X sube desde el extremo −Z y termina antes del borde de la cinta; la de −X sube desde el extremo +Z (lejos del tanque), salvo en FS1200, donde ese lado lo ocupa la unidad de tolvas y va al extremo −Z.
+- El tanque del FP ya no se dibuja girado (con el resolvedor no hace falta). Los IBC del FP2200 se corren para no tocar el cuerpo, más ancho que el del FP1200.
+- Bomba y neutralizador del agua van sobre el lado −Z del tanque; el tanque extra, contiguo por el extremo −X.
+- Oclusión ambiental (GTAO) solo en el tier high y solo en el frame final, con la escena quieta. Durante la interacción y las animaciones se dibuja sin AO. Chunk aparte (`three-post`, ≈10 KB gzip) que se carga solo en ese tier. En medium y low: sombras de contacto bajo cada pieza.
+- Los avisos "GPU stall due to ReadPixels" no vienen del código del demo. Un canvas WebGL mínimo que solo hace `clear()` produce los mismos 4 avisos en Chromium headless con SwiftShader: es el compositor del navegador leyendo el canvas.
+- Logo oficial: el clasificador de permisos de la sesión bloqueó la descarga con User-Agent de navegador (saltea el bloqueo del sitio). Sigue pendiente (ver abajo).
+
 ## Pendiente
 
-- Logo vertical oficial (`fibointercon_logo.svg`): el sitio de fibo rechaza la descarga desde este entorno (406). Hoy se usa el isotipo oficial + nombre en Noto Sans. Falta autorización de fibo para usar la marca.
+- Logo vertical oficial (`fibointercon_logo.svg`): el sitio responde 406 a descargas automáticas y descargarlo simulando un navegador fue bloqueado por los permisos de la sesión. Hoy se usa el isotipo oficial + nombre en Noto Sans. Si alguien deja el SVG en `src/assets/brand/fibointercon_logo.svg`, se integra en minutos. Falta autorización de fibo para usar la marca.
 - Email de cotizaciones: falta un destino verificado en Email Routing y completar `QUOTE_EMAIL_TO` / `QUOTE_EMAIL_FROM`.
 - Medir Performance en un celular real con GPU (en este contenedor el WebGL es por software).

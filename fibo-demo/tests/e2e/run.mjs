@@ -64,6 +64,8 @@ async function desktop(browser) {
   await ready(page);
   check(await page.evaluate(() => document.documentElement.dataset.scene) === 'ready', `escena 3D lista en ${Date.now() - t0} ms`);
   check(await page.locator('#price-disclaimer').innerText() === 'Indicative price, subject to confirmation by fibo', 'disclaimer exacto visible');
+  check(!(await page.locator('#opt-fs_application').isVisible()) && !(await page.locator('#opt-inliner_config').isVisible()), 'F1200: "Application" e Inliner ocultos');
+  check(await page.evaluate(() => JSON.stringify(window.__fibo.collisions())) === '[]', 'F1200 por defecto: ninguna pieza atraviesa otra');
   check((await page.locator('meta[name=robots]').getAttribute('content')).includes('noindex'), 'meta robots noindex');
   await settle(page, 1500);
   await page.screenshot({ path: `${shots}/desktop-1-inicial.png` });
@@ -104,6 +106,19 @@ async function desktop(browser) {
   await settle(page, 1800);
   await page.screenshot({ path: `${shots}/desktop-5-cotas.png` });
   await page.locator('[data-view=show_dimensions]').uncheck();
+
+  // Choques en la escena real con todos los opcionales de sitio
+  const heavy = { telescopic_chute: true, generator: true, big_bag_silo: true, additive_pumps: 4, recycled_water_pump: true, ph_neutraliser: true, extra_water_storage: true, vibrators: 8 };
+  const crashes = [];
+  for (const model of ['FS1200', 'FS1800', 'F1200', 'F1800', 'F2200', 'FP1200', 'FP1800', 'FP2200']) {
+    for (const chute of [false, true]) {
+      const c = await page.evaluate((cfgIn) => { window.__fibo.set(cfgIn); return window.__fibo.collisions(); }, { ...heavy, model, telescopic_chute: chute });
+      if (c.length) crashes.push(`${model}${chute ? '+canaleta' : ''}: ${c.join(', ')}`);
+    }
+  }
+  check(crashes.length === 0, `8 modelos × canaleta, con generador, big bag, IBC y accesorios: sin choques${crashes.length ? ' — ' + crashes.slice(0, 3).join(' | ') : ''}`);
+  await page.goto(BASE + '/');
+  await ready(page);
 
   // Cambiar cada opción y comparar el total visible con computePrice
   console.log('  recorriendo todas las opciones…');
@@ -148,11 +163,16 @@ async function desktop(browser) {
   check(await page.locator('#q-name-err').isVisible() && await page.locator('#q-consent-err').isVisible(), 'validación del formulario');
   check(await page.evaluate(() => document.activeElement?.id) === 'q-name', 'foco en el primer campo inválido');
   await page.fill('#q-name', 'E2E Test');
-  await page.fill('#q-company', 'E2E Ltd');
+  check(!(await page.locator('#q-name-err').isVisible()), 'el error de nombre se borra al completarlo');
+  await page.fill('#q-email', 'no-es-un-email');
+  check((await page.locator('#q-email-err').innerText()) === 'Enter a valid email address.', 'email inválido: mensaje de formato en vivo');
   await page.fill('#q-email', 'e2e@example.com');
+  await page.locator('label[for="q-consent"]').click();
+  check(!(await page.locator('#q-email-err').isVisible()) && !(await page.locator('#q-consent-err').isVisible()), 'errores de email y consentimiento se borran al corregir');
+  await page.fill('#q-company', 'E2E Ltd');
   await page.fill('#q-country', 'Denmark');
   await page.fill('#q-message', 'Automated test');
-  await page.locator('label[for="q-consent"]').click();
+  check(await page.locator('dialog.quote .field-error:visible').count() === 0, 'formulario completo: ningún error visible');
   await page.screenshot({ path: `${shots}/desktop-6-cotizacion.png` });
   await page.locator('dialog.quote button[type=submit]').click();
   await page.locator('.quote-status.ok').waitFor({ timeout: 15000 });
@@ -276,10 +296,36 @@ async function resilience(browser) {
   await nogl.close();
 }
 
+/** Capturas para el cliente en calidad alta (AO, sombras suaves): vistas de cámara y FP. */
+async function captures(browser) {
+  console.log('\nCapturas en calidad alta');
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.addInitScript(() => localStorage.setItem('fibo-collect-quality', 'high'));
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors);
+  await page.goto(BASE + '/');
+  await ready(page);
+  await settle(page, 3500);
+  await page.screenshot({ path: `${shots}/desktop-1-inicial-high.png` });
+  for (const cam of ['plant', 'conveyor', 'kiosk']) {
+    await page.locator(`[data-camera=${cam}]`).click();
+    await settle(page, 3500);
+    await page.screenshot({ path: `${shots}/desktop-vista-${cam}.png` });
+  }
+  await page.locator('[data-camera=overview]').click();
+  await page.locator('label[for="opt-model-FP1200"]').click();
+  await settle(page, 4500);
+  await page.screenshot({ path: `${shots}/desktop-fp-overview.png` });
+  check(errors.length === 0, `calidad alta: cero errores de consola${errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''}`);
+  await ctx.close();
+}
+
 try {
   await waitServer();
   const browser = await chromium.launch(LAUNCH);
   await desktop(browser);
+  await captures(browser);
   await mobile(browser);
   await resilience(browser);
   await browser.close();

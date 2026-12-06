@@ -218,7 +218,7 @@ export interface VisualDetails {
   ibc: { cage_tube: number; pallet_h: number };
   generator: { base_h: number };
   dimensions: { offset: number; tick: number; label_lift: number };
-  camera: { fov: number; min_distance: number; max_distance: number; azimuth_deg: number; elevation_deg: number; fit_margin: number; min_polar_margin_deg: number };
+  camera: { fov: number; min_distance: number; max_distance: number; azimuth_deg: number; azimuth_deg_fp: number; portrait_extra_elevation_deg: number; kiosk_fill: number; elevation_deg: number; fit_margin: number; min_polar_margin_deg: number };
   colors: Record<string, string>;
 }
 

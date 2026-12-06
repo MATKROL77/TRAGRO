@@ -45,13 +45,7 @@
         "reason": "Se corrió el grupo electrógeno de x −4,0 a −4,6 para que no choque con la segunda fila de IBC (ambas posiciones ya eran supuestas)."
       },
       {
-        "path": "layouts.FP.recycling_tank.rotated",
-        "status": "supuesto",
-        "source": null,
-        "reason": "En el plano FP el tanque se dibuja girado 90° para no invadir el cuerpo del mezclador."
-      },
-      {
-        "path": "ui.price.option_value, ui.price.show_details, ui.price.hide_details",
+        "path": "ui.price.option_value, show_details, hide_details, included_list, show_all, show_less",
         "status": "supuesto",
         "source": null,
         "reason": "Textos de interfaz que faltaban."
@@ -2328,8 +2322,7 @@
       },
       "recycling_tank": {
         "x": -2.34,
-        "z": 0.27,
-        "rotated": true
+        "z": 0.27
       },
       "big_bag_silo": {
         "x": -2.4,
@@ -3657,7 +3650,10 @@
       "live_region_update": "Total updated: {total}",
       "option_value": "{label}: {value}",
       "show_details": "Show price details",
-      "hide_details": "Hide price details"
+      "hide_details": "Hide price details",
+      "included_list": "Included: {items}",
+      "show_all": "Show all ({count})",
+      "show_less": "Show fewer"
     },
     "summary": {
       "heading": "Configuration summary",
@@ -3870,7 +3866,7 @@
       "ground_clearance": 0.32
     },
     "site": {
-      "ground_size": 320,
+      "ground_size": 150,
       "lane_marking_width": 0.12,
       "dash_length": 2,
       "dash_gap": 2,
@@ -3908,7 +3904,10 @@
       "azimuth_deg": -38,
       "elevation_deg": 18,
       "fit_margin": 1.08,
-      "min_polar_margin_deg": 3
+      "min_polar_margin_deg": 3,
+      "azimuth_deg_fp": -64,
+      "portrait_extra_elevation_deg": 12,
+      "kiosk_fill": 0.72
     },
     "colors": {
       "background": "#F3F5F4",
@@ -3918,8 +3917,8 @@
       "water": "#3E5E62",
       "rubber": "#161616",
       "grating": "#8B9196",
-      "pickup_body": "#BFC5CB",
-      "pickup_glass": "#26333B",
+      "pickup_body": "#E9EBED",
+      "pickup_glass": "#1B242B",
       "tyre": "#1B1B1B",
       "big_bag": "#ECEBE5",
       "ibc_tank": "#EFEEE8",

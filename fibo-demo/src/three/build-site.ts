@@ -1,5 +1,5 @@
 // Sitio: suelo, losa, carril con demarcación, sombras de contacto, pickup de referencia y cotas.
-import { BoxGeometry, BufferGeometry, CylinderGeometry, Group, Mesh, PlaneGeometry } from 'three';
+import { BoxGeometry, BufferGeometry, CircleGeometry, CylinderGeometry, ExtrudeGeometry, Group, Mesh, PlaneGeometry, Shape } from 'three';
 import { CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import type { FiboConfig, Selection } from '../config/types';
 import { len, t } from '../core/text';
@@ -20,9 +20,12 @@ export function buildGround(cfg: FiboConfig, lib: MaterialLib, tier: TierSetting
   const kit = new Kit(lib, tier);
   const size = cfg.visual_details.site.ground_size;
   const th = cfg.parts.site.pad_thickness.value;
-  const g = new PlaneGeometry(size, size);
+  // Piso de estudio: se funde con el fondo (alphaMap radial) y no deja un horizonte duro.
+  const g = new CircleGeometry(size / 2, 64);
   kit.add(g, 'ground', mat4(0, -th, 0, -Math.PI / 2, 0, 0), { cast: false, receive: true });
-  return kit.build('ground');
+  const grp = kit.build('ground');
+  grp.traverse((o) => { o.renderOrder = -1; });
+  return grp;
 }
 
 export function buildPad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: TierSettings): Group {
@@ -93,7 +96,7 @@ export function buildContactShadows(plan: Plan, lib: MaterialLib, tier: TierSett
   return g;
 }
 
-/** Pickup low-poly de referencia (frente hacia +Z local). */
+/** Pickup de referencia (frente hacia +Z local): cabina extruida con parabrisas inclinado, pasaruedas y llantas. */
 export function buildVehicle(cfg: FiboConfig, lib: MaterialLib, tier: TierSettings, withShadow: boolean): Group {
   const kit = new Kit(lib, tier);
   const v = cfg.parts.site.reference_vehicle;
@@ -103,41 +106,82 @@ export function buildVehicle(cfg: FiboConfig, lib: MaterialLib, tier: TierSettin
   const zRear = -L / 2, zFront = L / 2;
   const bedEnd = zRear + P.bed_length;
   const cabEnd = bedEnd + P.cab_length;
-  const bodyTop = v.bed_height + 0.15;
-  // chasis y carrocería baja
-  kit.box('pickup', wl, bodyTop - clr, L - 0.1, 0, (bodyTop + clr) / 2, 0, 0.12);
-  // caja de carga (paredes y piso a bed_height)
-  kit.box('darkMetal', wl - 0.16, 0.04, P.bed_length - 0.12, 0, v.bed_height, zRear + P.bed_length / 2, 0.01);
-  for (const s of [-1, 1]) kit.box('pickup', 0.06, 0.45, P.bed_length, s * (wl / 2 - 0.03), bodyTop + 0.2, zRear + P.bed_length / 2, 0.025);
-  kit.box('pickup', wl, 0.45, 0.06, 0, bodyTop + 0.2, zRear + 0.03, 0.025);
-  kit.box('pickup', wl, 0.45, 0.06, 0, bodyTop + 0.2, bedEnd - 0.03, 0.025);
-  // cabina
-  const cabH = v.h - bodyTop;
-  kit.box('pickup', wl - 0.04, cabH, P.cab_length - 0.25, 0, bodyTop + cabH / 2, (bedEnd + cabEnd) / 2 - 0.05, 0.14);
-  kit.box('glass', wl - 0.02, cabH * 0.5, P.cab_length - 0.45, 0, bodyTop + cabH * 0.6, (bedEnd + cabEnd) / 2 - 0.05, 0.08);
-  kit.box('glass', wl - 0.2, cabH * 0.5, 0.06, 0, bodyTop + cabH * 0.58, cabEnd - 0.18, 0.02, [-0.35, 0, 0]);
-  // capó y paragolpes
-  kit.box('pickup', wl - 0.02, 0.2, zFront - cabEnd, 0, bodyTop + 0.02, (cabEnd + zFront) / 2, 0.08);
-  kit.box('darkMetal', wl + 0.02, 0.18, 0.12, 0, clr + 0.15, zFront - 0.02, 0.04);
-  // parrilla, faros y franja inferior oscura
-  kit.box('darkMetal', wl * 0.6, 0.16, 0.03, 0, bodyTop - 0.12, zFront - 0.04, 0.01);
-  for (const s of [-1, 1]) {
-    kit.box('marking', 0.26, 0.09, 0.03, s * (wl / 2 - 0.2), bodyTop - 0.08, zFront - 0.035, 0.015);
-    kit.box('darkMetal', 0.2, 0.12, 0.03, s * (wl / 2 - 0.18), bodyTop - 0.02, zRear + 0.02, 0.015);
-    kit.box('darkMetal', 0.04, 0.18, L - 1.0, s * (wl / 2 + 0.005), clr + 0.12, 0, 0.02);
-    kit.box('darkMetal', 0.12, 0.08, 0.1, s * (wl / 2 + 0.05), bodyTop + cabH * 0.55, cabEnd - 0.5, 0.02);
-  }
-  kit.box('darkMetal', wl + 0.02, 0.16, 0.12, 0, clr + 0.15, zRear + 0.02, 0.04);
-  // ruedas
-  const wheels = [];
+  const belt = v.bed_height + 0.15; // línea de cintura
+  const roof = v.h;
   const rr = P.wheel_d / 2;
-  for (const sx of [-1, 1]) for (const z of [zRear + 0.95, zFront - 0.95]) wheels.push(mat4(sx * (wl / 2 - P.wheel_w / 2 + 0.03), rr, z, 0, 0, Math.PI / 2));
-  const wseg = Math.max(12, tier.segments);
+  const curveSegs = Math.max(4, Math.round(tier.segments / 6));
+  // Perfil lateral (u = avance, v = altura) extruido a lo ancho.
+  const extrudeX = (shape: Shape, width: number, mat: 'pickup' | 'glass', x0: number, bevel: number) => {
+    const g = new ExtrudeGeometry(shape, { depth: width, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: curveSegs, curveSegments: curveSegs });
+    g.rotateY(-Math.PI / 2);
+    g.translate(x0 + width / 2, 0, 0);
+    kit.add(g, mat);
+  };
+  // carrocería inferior con frente y cola redondeados
+  const body = new Shape();
+  body.moveTo(zRear, clr + 0.05);
+  body.lineTo(zRear, belt - 0.05);
+  body.quadraticCurveTo(zRear, belt, zRear + 0.05, belt);
+  body.lineTo(cabEnd + 0.3, belt);
+  body.lineTo(zFront - 0.25, belt - 0.06);
+  body.quadraticCurveTo(zFront, belt - 0.1, zFront, belt - 0.35);
+  body.lineTo(zFront, clr + 0.12);
+  body.quadraticCurveTo(zFront, clr + 0.05, zFront - 0.1, clr + 0.05);
+  body.closePath();
+  extrudeX(body, wl - 0.08, 'pickup', -wl / 2 + 0.04, 0.04);
+  // cabina con parabrisas inclinado
+  const cab = new Shape();
+  cab.moveTo(bedEnd, belt - 0.02);
+  cab.lineTo(bedEnd, roof - 0.12);
+  cab.quadraticCurveTo(bedEnd, roof, bedEnd + 0.15, roof);
+  cab.lineTo(cabEnd - 0.45, roof);
+  cab.quadraticCurveTo(cabEnd - 0.35, roof, cabEnd - 0.3, roof - 0.05);
+  cab.lineTo(cabEnd + 0.3, belt + 0.06);
+  cab.lineTo(cabEnd + 0.3, belt - 0.02);
+  cab.closePath();
+  extrudeX(cab, wl - 0.16, 'pickup', -wl / 2 + 0.08, 0.05);
+  // vidrios laterales
+  const side = new Shape();
+  side.moveTo(bedEnd + 0.14, belt + 0.12);
+  side.lineTo(bedEnd + 0.14, roof - 0.12);
+  side.lineTo(cabEnd - 0.42, roof - 0.12);
+  side.lineTo(cabEnd + 0.14, belt + 0.14);
+  side.closePath();
+  for (const sx of [-1, 1]) extrudeX(side, 0.02, 'glass', sx > 0 ? wl / 2 - 0.05 : -wl / 2 + 0.03, 0);
+  // parabrisas y luneta
+  const ws0 = [cabEnd - 0.3, roof - 0.05], ws1 = [cabEnd + 0.3, belt + 0.06];
+  const wsLen = Math.hypot(ws1[0] - ws0[0], ws1[1] - ws0[1]);
+  const wsAng = Math.atan2(ws0[1] - ws1[1], ws1[0] - ws0[0]);
+  kit.box('glass', wl - 0.3, wsLen - 0.08, 0.02, 0, (ws0[1] + ws1[1]) / 2 + 0.035, (ws0[0] + ws1[0]) / 2 + 0.035, 0, [-(Math.PI / 2 - wsAng), 0, 0], { cast: false });
+  kit.box('glass', wl - 0.4, (roof - belt) * 0.42, 0.02, 0, roof - (roof - belt) * 0.32, bedEnd - 0.04, 0, [0, 0, 0], { cast: false });
+  // caja de carga: piso, laterales y portón
+  kit.box('darkMetal', wl - 0.2, 0.04, P.bed_length - 0.1, 0, v.bed_height, zRear + P.bed_length / 2, 0.01);
+  for (const sx of [-1, 1]) kit.box('pickup', 0.07, 0.46, P.bed_length, sx * (wl / 2 - 0.035), belt + 0.2, zRear + P.bed_length / 2, 0.03);
+  kit.box('pickup', wl, 0.46, 0.07, 0, belt + 0.2, zRear + 0.035, 0.03);
+  kit.box('pickup', wl - 0.1, 0.4, 0.06, 0, belt + 0.2, bedEnd - 0.05, 0.02);
+  // pasaruedas, paragolpes, parrilla, faros y espejos
+  const wheelsZ = [zRear + 0.95, zFront - 0.95];
+  const arches = [];
+  for (const sx of [-1, 1]) for (const z of wheelsZ) arches.push(mat4(sx * (wl / 2 - P.wheel_w / 2 + 0.01), rr, z, 0, 0, Math.PI / 2));
+  kit.inst(cylinder(rr + 0.09, P.wheel_w + 0.06, Math.max(12, tier.segments)), 'darkMetal', arches, { cast: false });
+  kit.box('darkMetal', wl + 0.02, 0.2, 0.14, 0, clr + 0.12, zFront - 0.04, 0.05);
+  kit.box('darkMetal', wl + 0.02, 0.18, 0.14, 0, clr + 0.12, zRear + 0.04, 0.05);
+  kit.box('darkMetal', wl * 0.62, 0.2, 0.03, 0, belt - 0.22, zFront - 0.005, 0.02);
+  for (const sx of [-1, 1]) {
+    kit.box('marking', 0.28, 0.1, 0.03, sx * (wl / 2 - 0.22), belt - 0.18, zFront - 0.01, 0.02);
+    kit.box('darkMetal', 0.06, 0.32, 0.03, sx * (wl / 2 - 0.08), belt + 0.08, zRear - 0.005, 0.01);
+    kit.box('pickup', 0.08, 0.12, 0.16, sx * (wl / 2 + 0.06), belt + 0.3, cabEnd - 0.4, 0.03);
+  }
+  // ruedas con llantas
+  const wheels = [];
+  for (const sx of [-1, 1]) for (const z of wheelsZ) wheels.push(mat4(sx * (wl / 2 - P.wheel_w / 2 + 0.03), rr, z, 0, 0, Math.PI / 2));
+  const wseg = Math.max(14, tier.segments);
   kit.inst(cylinder(rr, P.wheel_w, wseg), 'tyre', wheels);
-  kit.inst(cylinder(rr * 0.55, P.wheel_w + 0.01, wseg), 'galv', wheels, { cast: false });
+  const rims = wheels.map((m) => m.clone().multiply(mat4(0, 0, 0, 0, 0, 0, 1, 1.04, 1)));
+  kit.inst(cylinder(rr * 0.6, P.wheel_w, wseg), 'galv', rims, { cast: false });
   const g = kit.build('vehicle');
   if (withShadow) {
-    const m = new Mesh(new PlaneGeometry(wl * 1.25, L * 1.12), lib.m.shadow);
+    const m = new Mesh(new PlaneGeometry(wl * 1.3, L * 1.12), lib.m.shadow);
     m.rotation.x = -Math.PI / 2;
     m.position.y = 0.012;
     m.renderOrder = 1;

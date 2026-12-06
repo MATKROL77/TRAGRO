@@ -2,7 +2,7 @@
 import { Color, DoubleSide, MeshBasicMaterial, MeshStandardMaterial, type Material, type Texture } from 'three';
 import type { FiboConfig } from '../config/types';
 import type { TierSettings } from './quality';
-import { beltTexture, gridAlpha, logoTexture, noiseTexture, radialShadow, screenTexture } from './textures';
+import { beltTexture, gridAlpha, logoTexture, noiseTexture, radialFade, radialShadow, screenTexture } from './textures';
 import logoSvg from '../assets/brand/fibointercon_globe-square.min.svg?raw';
 
 export type MatKey =
@@ -29,7 +29,8 @@ export class MaterialLib {
     const sandMap = tex(noiseTexture(Math.min(s, 512), 5, { contrast: 0.7, speckles: 1600, speckleSize: 1.4 }));
     const gravelMap = tex(noiseTexture(Math.min(s, 512), 9, { contrast: 1.4, speckles: 1400, speckleSize: 3.2 }));
     const groundMap = tex(noiseTexture(s, 31, { contrast: 0.35, speckles: 500, speckleSize: 1.5, blotches: 40 }));
-    groundMap.repeat.set(40, 40);
+    groundMap.repeat.set(24, 24);
+    const groundFade = tex(radialFade(256, 0.35));
     const meshAlpha = tex(gridAlpha(Math.min(s, 512), 16, 0.22));
     const belt = tex(beltTexture(Math.min(s, 512)));
     const shadow = tex(radialShadow(Math.min(s, 256)));
@@ -54,7 +55,7 @@ export class MaterialLib {
       asphalt: std(C.asphalt.hex, 0.9, 0, { map: asphaltMap }),
       marking: std(C.lane_marking.hex, 0.7, 0),
       mesh: std(C.mesh_guard.hex, 0.5, 0.55, { alphaMap: meshAlpha, alphaTest: 0.5, side: DoubleSide, transparent: false }),
-      ground: std(V.ground, 1, 0, { map: groundMap }),
+      ground: std(V.ground, 1, 0, { map: groundMap, alphaMap: groundFade, transparent: true, depthWrite: false }),
       sand: std(V.sand, 1, 0, { map: sandMap }),
       gravel: std(V.gravel, 1, 0, { map: gravelMap }),
       water: std(V.water, 0.15, 0.1),

@@ -16,12 +16,13 @@ export interface TierSettings {
   roundSegments: number;
   beltAnimation: boolean;
   fakeShadowsEverywhere: boolean;
+  ambientOcclusion: boolean;
 }
 
 export const TIERS: Record<Tier, TierSettings> = {
-  low: { tier: 'low', maxPixelRatio: 1.25, antialias: false, shadows: false, shadowMapSize: 0, softShadows: false, textureSize: 256, segments: 14, roundSegments: 1, beltAnimation: false, fakeShadowsEverywhere: true },
-  medium: { tier: 'medium', maxPixelRatio: 1.5, antialias: false, shadows: true, shadowMapSize: 1024, softShadows: false, textureSize: 512, segments: 24, roundSegments: 2, beltAnimation: true, fakeShadowsEverywhere: false },
-  high: { tier: 'high', maxPixelRatio: 2, antialias: true, shadows: true, shadowMapSize: 2048, softShadows: true, textureSize: 1024, segments: 40, roundSegments: 3, beltAnimation: true, fakeShadowsEverywhere: false },
+  low: { tier: 'low', maxPixelRatio: 1.25, antialias: false, shadows: false, shadowMapSize: 0, softShadows: false, textureSize: 256, segments: 14, roundSegments: 1, beltAnimation: false, fakeShadowsEverywhere: true, ambientOcclusion: false },
+  medium: { tier: 'medium', maxPixelRatio: 1.5, antialias: false, shadows: true, shadowMapSize: 1024, softShadows: false, textureSize: 512, segments: 24, roundSegments: 2, beltAnimation: true, fakeShadowsEverywhere: true, ambientOcclusion: false },
+  high: { tier: 'high', maxPixelRatio: 2, antialias: true, shadows: true, shadowMapSize: 2048, softShadows: true, textureSize: 1024, segments: 40, roundSegments: 3, beltAnimation: true, fakeShadowsEverywhere: false, ambientOcclusion: true },
 };
 
 export const ORDER: Tier[] = ['low', 'medium', 'high'];

@@ -22,6 +22,21 @@ export interface ConveyorPlan {
   pivot: boolean;
 }
 
+export interface StairPlan {
+  /** Lado de la planta: −1 (−X) o +1 (+X). */
+  side: -1 | 1;
+  x: number;
+  width: number;
+  /** z del peldaño superior y sentido de subida (+1: sube hacia +Z). */
+  zTop: number;
+  dir: 1 | -1;
+  topY: number;
+  run: number;
+}
+
+/** Caja envolvente 3D para el control de choques entre piezas. */
+export interface Box3 { name: string; xMin: number; xMax: number; yMin: number; yMax: number; zMin: number; zMax: number }
+
 export interface Plan {
   family: Family;
   model: Model;
@@ -32,10 +47,15 @@ export interface Plan {
   rimTop: number;
   plantBox: Box2;
   plantHalfWidth: number;
+  /** Medidas de la sección del mezclador (F/FS) o del cuerpo (FP). */
+  mixerSection: { w: number; l: number };
+  stairs: StairPlan[];
   conveyor: ConveyorPlan;
   silo: { x: number; z: number; variant: SiloVariant; key: string };
   kiosk: { x: number; z: number };
   tank: { x: number; z: number; sizeX: number; sizeZ: number; chute: boolean };
+  /** Accesorios del tanque (bomba, neutralizador, tanque extra) con su caja en planta. */
+  waterParts: { name: string; x: number; z: number; w: number; d: number; h: number }[];
   bigBag: { x: number; z: number } | null;
   generator: { x: number; z: number; kva: number; size: { x: number; z: number; h: number } } | null;
   ibcs: { x: number; z: number }[];
@@ -76,6 +96,30 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
     plantHalfWidth = fp!.body_w_x / 2;
   }
 
+  // Escaleras del mezclador: +X sube hacia +Z desde el extremo −Z (lejos de la cinta);
+  // −X sube hacia −Z desde el extremo +Z (lejos del tanque de reciclaje).
+  const mixerSection = ffs ? { w: ffs.mixer_section_width, l: ffs.mixer_section_length } : { w: fp!.body_w_x, l: fp!.body_l_z };
+  const stairW = P.plant_frame.access_stairs.width;
+  const topY = V.mixer.drum_support_y;
+  const run = topY * V.mixer.stair_run_ratio;
+  // Si la escalera −X queda junto a una unidad de tolvas más ancha que el hueco, va al extremo −Z.
+  const hopperHalf = ffs ? ffs.plant_frame_width / 2 + P.small_equipment.vibrator.d + 0.02 + V.hopper.rim_lip : 0;
+  const stairInner = mixerSection.w / 2 + 0.02;
+  const plusZBlocked = !!ffs && stairInner < hopperHalf && ffs.hopper_unit_z_centers.some((zc) => zc > 0);
+  const stairs: StairPlan[] = ([1, -1] as const).map((side) => {
+    const atMinusZ = side > 0 || plusZBlocked;
+    return {
+      side,
+      x: side * (mixerSection.w / 2 + stairW / 2 + 0.02),
+      width: stairW,
+      // +X: el peldaño superior queda antes del borde de la cinta (que entra por +X bajo el mezclador).
+      zTop: atMinusZ ? Math.min(-mixerSection.l / 2 + 0.5, L.conveyor_inlet.z - (P.conveyor.types[String(sel.conveyor_type)].belt_width + P.conveyor.frame_width_extra.value) / 2 - 0.25) : mixerSection.l / 2 - 0.5,
+      dir: atMinusZ ? 1 : -1,
+      topY,
+      run,
+    };
+  });
+
   // Inliner (FP)
   const inl = inlinerOf(cfg, sel);
   const inliner = inl ? {
@@ -115,17 +159,36 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
   const sizeZ = rotated ? P.recycling_tank.size.x : P.recycling_tank.size.z;
   const chute = sel.telescopic_chute === true;
   let tankX = L.recycling_tank.x;
-  const maxX = -(plantHalfWidth + V.site.piece_clearance + sizeX / 2);
+  // El tanque no puede invadir la planta ni la escalera −X si se superponen en Z.
+  const tz0 = L.recycling_tank.z - sizeZ / 2, tz1 = L.recycling_tank.z + sizeZ / 2;
+  const sw = stairs.find((st) => st.side < 0)!;
+  const swZ = [Math.min(sw.zTop, sw.zTop - sw.dir * sw.run) - 0.1, Math.max(sw.zTop, sw.zTop - sw.dir * sw.run) + 0.1];
+  const stairOverlapsZ = tz1 > swZ[0] && tz0 < swZ[1];
+  void rotated;
+  const innerEdge = stairOverlapsZ ? -sw.x + sw.width / 2 : plantHalfWidth;
+  const maxX = -(innerEdge + V.site.piece_clearance + sizeX / 2);
   if (tankX > maxX) tankX = maxX;
   if (chute) tankX += P.recycling_tank.telescopic_chute_offset_x.value;
   const tank = { x: tankX, z: L.recycling_tank.z, sizeX, sizeZ, chute };
+  // Accesorios del tanque: tanque extra contiguo por el extremo −X; bomba y neutralizador sobre el lado −Z,
+  // lejos de la planta y de la escalera.
+  const SE = P.small_equipment;
+  const waterParts: Plan['waterParts'] = [];
+  const gap = V.site.piece_clearance;
+  const sideZ = tank.z - sizeZ / 2 - gap;
+  if (sel.extra_water_storage === true) waterParts.push({ name: 'extra-tank', x: tankX - sizeX / 2 - SE.extra_water_tank.x / 2 - 0.05, z: tank.z, w: SE.extra_water_tank.x, d: SE.extra_water_tank.z, h: SE.extra_water_tank.h });
+  if (sel.recycled_water_pump === true) waterParts.push({ name: 'pump', x: tankX + sizeX / 2 - SE.recycled_water_pump.w / 2, z: sideZ - SE.recycled_water_pump.d / 2, w: SE.recycled_water_pump.w, d: SE.recycled_water_pump.d, h: SE.recycled_water_pump.h });
+  if (sel.ph_neutraliser === true) waterParts.push({ name: 'ph', x: tankX - sizeX / 2 + SE.ph_neutraliser.w / 2, z: sideZ - SE.ph_neutraliser.d / 2, w: SE.ph_neutraliser.w, d: SE.ph_neutraliser.d, h: SE.ph_neutraliser.h });
 
   const bigBag = sel.big_bag_silo === true ? { x: L.big_bag_silo.x, z: L.big_bag_silo.z } : null;
   const genOpt = cfg.options.find((o) => o.id === 'generator');
   const kva = genOpt?.size_by_mixer?.[String(model.mixer_size)] ?? 0;
   const generator = sel.generator === true && kva ? { x: L.generator.x, z: L.generator.z, kva, size: P.generator.size_by_kva[String(kva)] } : null;
   const ibcs: { x: number; z: number }[] = [];
-  for (let i = 0; i < Number(sel.additive_pumps); i++) ibcs.push({ x: L.additive_ibc_row.x, z: L.additive_ibc_row.z + i * L.additive_ibc_row.step_z });
+  // La fila de IBC respeta el mismo margen con la planta (el FP2200 es más ancho que el plano del FP1200).
+  const ibcHalf = P.small_equipment.additive_ibc.w / 2;
+  const ibcX = Math.min(L.additive_ibc_row.x, -(Math.max(plantHalfWidth, ffs ? ffs.plant_frame_width / 2 + P.small_equipment.vibrator.d : 0) + gap + ibcHalf));
+  for (let i = 0; i < Number(sel.additive_pumps); i++) ibcs.push({ x: ibcX, z: L.additive_ibc_row.z + i * L.additive_ibc_row.step_z });
 
   // Carril y vehículo: el vehículo pasa por el kiosco y frena con la caja de carga bajo la salida.
   const dir: 1 | -1 = inlet.z >= kiosk.z ? 1 : -1;
@@ -135,6 +198,19 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
   const bedCenterOffset = veh.l / 2 - V.pickup.bed_length / 2;
   const vehicle = { x: endX, z: inlet.z + dir * bedCenterOffset, dir };
 
+  const plan: Plan = { family, model, ffs, fp, inliner, rimTop, plantBox, plantHalfWidth, mixerSection, stairs, conveyor, silo, kiosk, tank, waterParts, bigBag, generator, ibcs, lane, vehicle, content: plantBox, pad: plantBox, maxHeight: 0 };
+  resolveOverlaps(cfg, sel, plan);
+  envelope(cfg, sel, plan);
+  return plan;
+}
+
+/** Losa, envolvente y altura máxima (después de resolver choques). */
+function envelope(cfg: FiboConfig, sel: Selection, p: Plan): void {
+  const P = cfg.parts;
+  const V = cfg.visual_details;
+  const { plantBox, conveyor, silo, kiosk, tank, waterParts, stairs, bigBag, generator, ibcs, inliner, rimTop } = p;
+  const { inlet, endX } = conveyor;
+  const { sizeX, sizeZ } = tank;
   // Envolvente
   let content = plantBox;
   const hf = conveyor.frameWidth / 2;
@@ -147,17 +223,145 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
   if (generator) content = union(content, around(generator.x, generator.z, generator.size.x / 2, generator.size.z / 2));
   const ibc = P.small_equipment.additive_ibc;
   for (const b of ibcs) content = union(content, around(b.x, b.z, ibc.w / 2, ibc.d / 2));
-  if (sel.extra_water_storage === true) {
-    const ex = P.small_equipment.extra_water_tank;
-    content = union(content, around(tank.x - sizeX / 2 - ex.x / 2, tank.z, ex.x / 2, ex.z / 2));
-  }
+  for (const w of waterParts) content = union(content, around(w.x, w.z, w.w / 2, w.d / 2));
+  for (const st of stairs) content = union(content, box(st.x - st.width / 2, st.x + st.width / 2, Math.min(st.zTop, st.zTop - st.dir * st.run), Math.max(st.zTop, st.zTop - st.dir * st.run)));
   if (inliner && sel.aggregate_bypass_conveyor === true) {
     const z = inliner.startZ + inliner.weighing_belt_length * V.bypass_conveyor.from_inliner_ratio;
     content = union(content, box(inliner.width / 2, inliner.width / 2 + V.bypass_conveyor.length, z - 1, z + 1));
   }
   const m = P.site.pad_margin.value;
   const pad = box(content.xMin - m, content.xMax + m, content.zMin - m, content.zMax + m);
-  const maxHeight = Math.max(silo.variant.roof_y + P.cement_silo.roof_railing_height.value, rimTop, P.mixer.drive_top_y.value);
+  p.content = content;
+  p.pad = pad;
+  p.maxHeight = Math.max(silo.variant.roof_y + P.cement_silo.roof_railing_height.value, rimTop, P.mixer.drive_top_y.value);
 
-  return { family, model, ffs, fp, inliner, rimTop, plantBox, plantHalfWidth, conveyor, silo, kiosk, tank, bigBag, generator, ibcs, lane, vehicle, content, pad, maxHeight };
+}
+
+/**
+ * Resuelve choques corriendo las piezas movibles en un sentido fijo, en pasos de 10 cm, hasta que no toquen
+ * nada fijo ni ya ubicado. La planta, sus escaleras, la cinta y el Inliner no se mueven.
+ */
+const MOVABLE: { key: string; match: RegExp; move(p: Plan, d: number): void }[] = [
+  { key: 'silo', match: /^silo-/, move: (p, d) => { p.silo.z += d; } },
+  { key: 'tanque', match: /^(tanque|agua-)/, move: (p, d) => { p.tank.x -= d; for (const w of p.waterParts) w.x -= d; } },
+  { key: 'ibc', match: /^ibc-/, move: (p, d) => { for (const b of p.ibcs) b.x -= d; } },
+  { key: 'generador', match: /^generador$/, move: (p, d) => { if (p.generator) p.generator.x -= d; } },
+  { key: 'big-bag', match: /^big-bag$/, move: (p, d) => { if (p.bigBag) p.bigBag.x -= d; } },
+  { key: 'kiosco', match: /^kiosco$/, move: (p, d) => { p.kiosk.z -= p.vehicle.dir * d; } },
+];
+
+function resolveOverlaps(cfg: FiboConfig, sel: Selection, plan: Plan): void {
+  const placed = (name: string, done: Set<string>) => !MOVABLE.some((m) => m.match.test(name) && !done.has(m.key));
+  const done = new Set<string>();
+  for (const m of MOVABLE) {
+    for (let step = 0; step < 120; step++) {
+      const boxes = collisionBoxes(cfg, sel, plan);
+      const mine = boxes.filter((b) => m.match.test(b.name));
+      const others = boxes.filter((b) => !m.match.test(b.name) && placed(b.name, done));
+      const hits = collisions([...mine, ...others]).filter((h) => h.split(' × ').some((n) => m.match.test(n)));
+      if (!mine.length || !hits.length) break;
+      m.move(plan, 0.1);
+    }
+    done.add(m.key);
+  }
+}
+
+/**
+ * Cajas envolventes de las piezas para detectar choques. La cinta se parte en tramos (sigue la pendiente)
+ * y el cono del silo en rebanadas, para no dar falsos positivos con cajas demasiado gruesas.
+ */
+export function collisionBoxes(cfg: FiboConfig, sel: Selection, plan: Plan): Box3[] {
+  const P = cfg.parts;
+  const V = cfg.visual_details;
+  const out: Box3[] = [];
+  const add = (name: string, xMin: number, xMax: number, yMin: number, yMax: number, zMin: number, zMax: number) => out.push({ name, xMin, xMax, yMin, yMax, zMin, zMax });
+  const vib = P.small_equipment.vibrator.d + 0.02;
+  if (plan.ffs) {
+    const g = plan.ffs;
+    const fw = g.plant_frame_width / 2 + (Number(sel.vibrators) > 0 ? vib : 0) + V.hopper.rim_lip;
+    g.hopper_unit_z_centers.forEach((zc, i) => add(`tolvas-${i}`, -fw, fw, 0, plan.rimTop, zc - g.hopper_unit_length / 2 - P.hopper_unit.rim_overhang.value, zc + g.hopper_unit_length / 2 + P.hopper_unit.rim_overhang.value));
+    add('mezclador', -g.mixer_section_width / 2, g.mixer_section_width / 2, 0, P.mixer.drive_top_y.value, -g.mixer_section_length / 2, g.mixer_section_length / 2);
+    const em = P.end_module.size_by_family[plan.family as 'F' | 'FS'];
+    add('modulo-extremo', -em.x / 2, em.x / 2, 0, P.end_module.height.value, g.end_module_z_center - em.z / 2, g.end_module_z_center + em.z / 2);
+  } else {
+    const f = plan.fp!;
+    add('mezclador', -f.body_w_x / 2, f.body_w_x / 2, 0, P.mixer.drive_top_y.value, -f.body_l_z / 2, f.body_l_z / 2);
+    const inl = plan.inliner!;
+    const iw = inl.width / 2 + (Number(sel.vibrators) > 0 ? vib : 0);
+    add('inliner', -iw, iw, 0, inl.height, inl.startZ, inl.startZ + inl.weighing_belt_length);
+    if (sel.aggregate_bypass_conveyor === true) {
+      const BP = V.bypass_conveyor;
+      const z = inl.startZ + inl.weighing_belt_length * BP.from_inliner_ratio;
+      add('bypass', inl.width / 2, inl.width / 2 + BP.length + 0.5, 0, BP.outlet_y + 0.3, z - BP.belt_width / 2 - 0.2, z + BP.belt_width / 2 + 0.2);
+    }
+  }
+  for (const st of plan.stairs) {
+    const z0 = Math.min(st.zTop, st.zTop - st.dir * st.run) - 0.1, z1 = Math.max(st.zTop, st.zTop - st.dir * st.run) + 0.1;
+    add(`escalera-${st.side > 0 ? '+x' : '-x'}`, st.x - st.width / 2, st.x + st.width / 2, 0, st.topY + V.mixer.railing_height, z0, z1);
+  }
+  const t = plan.tank;
+  add('tanque', t.x - t.sizeX / 2, t.x + t.sizeX / 2, 0, P.recycling_tank.height.value, t.z - t.sizeZ / 2, t.z + t.sizeZ / 2);
+  for (const w of plan.waterParts) add(`agua-${w.name}`, w.x - w.w / 2, w.x + w.w / 2, 0, w.h, w.z - w.d / 2, w.z + w.d / 2);
+  const k = plan.kiosk;
+  add('kiosco', k.x - P.kiosk.footprint.x / 2 - 0.15, k.x + P.kiosk.footprint.x / 2 + 0.15, 0, P.kiosk.hood.top_y, k.z - P.kiosk.footprint.z / 2 - 0.15, k.z + P.kiosk.footprint.z / 2 + 0.15);
+  // silo: patas (cuadrado por los centros de las patas a 45°) + cono en rebanadas + cuerpo
+  const sv = plan.silo.variant;
+  const { x: sx, z: sz } = plan.silo;
+  const coneTop = sv.cone_tip_y + sv.cone_height;
+  const lr = (sv.diameter / 2) * 0.9 * Math.SQRT1_2 + V.silo.leg_section / 2;
+  add('silo-patas', sx - lr, sx + lr, 0, coneTop, sz - lr, sz + lr);
+  const slices = 8;
+  for (let i = 0; i < slices; i++) {
+    const r = sv.cone_outlet_diameter / 2 + ((sv.diameter - sv.cone_outlet_diameter) / 2) * ((i + 1) / slices);
+    add('silo-cono', sx - r, sx + r, sv.cone_tip_y + (sv.cone_height * i) / slices, sv.cone_tip_y + (sv.cone_height * (i + 1)) / slices, sz - r, sz + r);
+  }
+  const R = sv.diameter / 2;
+  add('silo-cuerpo', sx - R, sx + R, coneTop, sv.roof_y + P.cement_silo.roof_railing_height.value, sz - R, sz + R);
+  if (plan.bigBag) {
+    const b = plan.bigBag, f = P.big_bag_silo.footprint;
+    add('big-bag', b.x - f.x / 2, b.x + f.x / 2, 0, P.big_bag_silo.height.value, b.z - f.z / 2, b.z + f.z / 2);
+  }
+  if (plan.generator) {
+    const g = plan.generator;
+    add('generador', g.x - g.size.x / 2 - 0.05, g.x + g.size.x / 2 + 0.05, 0, g.size.h + 0.35, g.z - g.size.z / 2 - 0.05, g.z + g.size.z / 2 + 0.05);
+  }
+  const ibc = P.small_equipment.additive_ibc;
+  plan.ibcs.forEach((b, i) => add(`ibc-${i}`, b.x - ibc.w / 2, b.x + ibc.w / 2, 0, ibc.h, b.z - ibc.d / 2, b.z + ibc.d / 2));
+  // cinta en tramos que siguen la pendiente
+  const c = plan.conveyor;
+  const n = 6;
+  const hw = c.frameWidth / 2;
+  for (let i = 0; i < n; i++) {
+    const a0 = i / n, a1 = (i + 1) / n;
+    const x0 = c.inlet.x + c.planLength * a0, x1 = c.inlet.x + c.planLength * a1;
+    const y0 = c.inlet.y + (c.outletY - c.inlet.y) * a0, y1 = c.inlet.y + (c.outletY - c.inlet.y) * a1;
+    const top = Math.max(y0, y1) + (i === 0 ? V.conveyor.funnel_inlet.h : 0.3);
+    add('cinta', x0, x1 + (i === n - 1 ? V.conveyor.funnel_outlet.l : 0), Math.min(y0, y1) - V.conveyor.frame_depth - 0.1, top, c.inlet.z - hw, c.inlet.z + hw);
+  }
+  return out;
+}
+
+/** Pares que se tocan a propósito: la cinta entra bajo el mezclador, las tolvas y las escaleras se apoyan en él. */
+const ALLOWED: [RegExp, RegExp][] = [
+  [/^cinta$/, /^mezclador$/],
+  [/^tolvas/, /^mezclador$/],
+  [/^escalera/, /^mezclador$/],
+  [/^bypass$/, /^inliner$/],
+  [/^silo-/, /^silo-/],
+  [/^cinta$/, /^cinta$/],
+  [/^(tanque|agua-)/, /^(tanque|agua-)/],
+  [/^ibc-/, /^ibc-/],
+];
+
+export function collisions(boxes: Box3[]): string[] {
+  const hits: string[] = [];
+  const eps = 0.005;
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+    const a = boxes[i], b = boxes[j];
+    if (ALLOWED.some(([p, q]) => (p.test(a.name) && q.test(b.name)) || (p.test(b.name) && q.test(a.name)))) continue;
+    if (a.xMin < b.xMax - eps && a.xMax > b.xMin + eps && a.yMin < b.yMax - eps && a.yMax > b.yMin + eps && a.zMin < b.zMax - eps && a.zMax > b.zMin + eps) {
+      hits.push(`${a.name} × ${b.name}`);
+    }
+  }
+  return [...new Set(hits)];
 }

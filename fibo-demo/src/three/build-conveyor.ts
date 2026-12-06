@@ -65,7 +65,8 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
   // embudo de entrada y de salida
   const fi = V.funnel_inlet, fo = V.funnel_outlet;
   kit.add(funnelGeometry(fi.w, fi.l, bw * 0.75, fi.l * 0.6, fi.h), 'paint', mat4(fi.l / 2 + 0.1, 0.05, 0, 0, Math.PI / 2, 0));
-  kit.add(funnelGeometry(fo.l, fo.w, fo.l * 0.6, fo.w * 0.6, fo.h), 'convFrame', mat4(L + fo.l * 0.3, -fo.h - 0.05, 0));
+  // boca de descarga centrada en el fin de la cinta: cae sobre el centro de la caja de carga
+  kit.add(funnelGeometry(fo.l, fo.w, fo.l * 0.6, fo.w * 0.6, fo.h), 'convFrame', mat4(L, -fo.h - 0.05, 0));
   // capota de cabeza
   kit.box('convFrame', 0.5, 0.25, fw, L - 0.1, 0.2, 0, 0.03);
 

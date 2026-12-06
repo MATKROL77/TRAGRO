@@ -171,7 +171,7 @@ export function buildKiosk(cfg: FiboConfig, sel: Selection, plan: Plan, lib: Mat
   return g;
 }
 
-export function buildWater(cfg: FiboConfig, sel: Selection, plan: Plan, lib: MaterialLib, tier: TierSettings): Group {
+export function buildWater(cfg: FiboConfig, _sel: Selection, plan: Plan, lib: MaterialLib, tier: TierSettings): Group {
   const kit = new Kit(lib, tier);
   const T = cfg.parts.recycling_tank;
   const VT = cfg.visual_details.recycling_tank;
@@ -210,23 +210,18 @@ export function buildWater(cfg: FiboConfig, sel: Selection, plan: Plan, lib: Mat
     for (const s of [-1, 1]) kit.box('galv', len, 0.16, 0.02, cx, cyy + 0.07, z + s * VT.chute_width / 2, 0.005, [0, 0, ang]);
     kit.bar('galv', [cx, 0, z + VT.chute_width / 2 + 0.05], [cx, cyy - 0.05, z + VT.chute_width / 2 + 0.05], 0.06);
   }
-  const SE = cfg.parts.small_equipment;
-  const sideZ = z + sizeZ / 2 + 0.45;
-  if (sel.recycled_water_pump === true) {
-    const p = SE.recycled_water_pump;
-    kit.boxOn('motor', p.w, p.h, p.d, x + sizeX / 2 - p.w / 2, 0, sideZ, 0.03);
-    kit.tube('galv', [x + sizeX / 2 - p.w / 2, p.h, sideZ], [x + sizeX / 2 - p.w / 2, h + 0.1, z + sizeZ / 2 - 0.1], 0.03, 8);
-  }
-  if (sel.ph_neutraliser === true) {
-    const p = SE.ph_neutraliser;
-    kit.boxOn('kiosk', p.w, p.h, p.d, x - sizeX / 2 + p.w / 2, 0, sideZ + 0.1, 0.04);
-    kit.box('screenBezel', 0.01, 0.2, 0.25, x - sizeX / 2 + p.w + 0.005, p.h * 0.7, sideZ + 0.1);
-  }
-  if (sel.extra_water_storage === true) {
-    const e = SE.extra_water_tank;
-    const ex = x - sizeX / 2 - e.x / 2 - 0.05;
-    kit.boxOn('paint', e.x, e.h, e.z, ex, 0, z, 0.05);
-    kit.box('darkMetal', e.x + 0.04, 0.04, e.z + 0.04, ex, e.h + 0.02, z, 0.01);
+  // Accesorios en las posiciones del plan (sin choques, ver plan.ts)
+  for (const w of plan.waterParts) {
+    if (w.name === 'pump') {
+      kit.boxOn('motor', w.w, w.h, w.d, w.x, 0, w.z, 0.03);
+      kit.tube('galv', [w.x, w.h, w.z], [w.x, h + 0.1, z - sizeZ / 2 + 0.1], 0.03, 8);
+    } else if (w.name === 'ph') {
+      kit.boxOn('kiosk', w.w, w.h, w.d, w.x, 0, w.z, 0.04);
+      kit.box('screenBezel', 0.25, 0.2, 0.01, w.x, w.h * 0.7, w.z - w.d / 2 - 0.005);
+    } else {
+      kit.boxOn('paint', w.w, w.h, w.d, w.x, 0, w.z, 0.05);
+      kit.box('darkMetal', w.w + 0.04, 0.04, w.d + 0.04, w.x, w.h + 0.02, w.z, 0.01);
+    }
   }
   return kit.build('water');
 }

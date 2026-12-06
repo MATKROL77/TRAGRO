@@ -15,6 +15,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -80,7 +81,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .view-tools:empty { min-height: 113px; }
 /* Reserva el espacio que ocupa el contenido que pinta el JS (sin saltos de layout). */
 .options:empty { min-height: 100vh; }
-.pricebox:empty { min-height: 427px; }
+.pricebox:empty { min-height: 262px; }
 .cam-group { display: flex; flex-wrap: wrap; gap: 4px; border: 0; margin: 0; padding: 0; min-width: 0; }
 .cam-group legend { float: left; margin-right: 6px; font-size: 13px; color: var(--c-grey); line-height: 44px; }
 .chip {
@@ -207,12 +208,16 @@ input[type='range']:disabled { cursor: not-allowed; }
 .price-head h2 { margin: 0; font-size: 15px; color: var(--c-primary); }
 .price-total { font-size: 24px; font-weight: 700; color: var(--c-primary); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 .price-toggle { display: none; }
-.price-lines { list-style: none; margin: 10px 0 0; padding: 0; max-height: min(24vh, 200px); overflow-y: auto; font-size: 13px; border-top: var(--line); }
+.price-lines { list-style: none; margin: 8px 0 0; padding: 0; max-height: min(30vh, 240px); overflow-y: auto; font-size: 13px; border-top: var(--line); }
 .price-lines li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 6px 0; border-bottom: 1px dashed var(--c-grey-light); }
 .price-lines .amt { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; white-space: nowrap; }
 .price-lines .detail { grid-column: 1 / -1; color: var(--c-grey); font-size: 12px; }
 .price-lines .inc .amt { color: var(--c-green-dark); font-weight: 600; }
-.price-lines .base-note { grid-column: 1 / -1; color: var(--c-grey); font-size: 12px; }
+.price-lines .inc { grid-template-columns: 1fr; }
+.price-lines .inc-list { color: var(--c-green-dark); font-size: 12px; line-height: 1.4; }
+.price-lines .more-row { grid-template-columns: 1fr; border-bottom: 0; padding: 0; }
+.price-lines .more { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--c-green-dark); font-weight: 700; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.summary .base-note { margin: 14px 0 0; font-size: 12px; color: var(--c-grey); }
 .price-total-row { display: flex; justify-content: space-between; padding-top: 8px; font-weight: 700; font-size: 15px; }
 .disclaimer { margin: 10px 0 2px; font-size: 13px; font-weight: 600; color: var(--c-text); }
 .terms { margin: 0; font-size: 12px; color: var(--c-grey); }
@@ -255,6 +260,7 @@ textarea { min-height: 88px; resize: vertical; }
   body { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
   .layout { min-height: 0; }
   .viewer, .panel { min-height: 0; }
+  .price-total-row { display: none; }
 }
 
 @media (max-width: 899.98px) {

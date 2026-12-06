@@ -86,6 +86,8 @@ quoteButton.addEventListener('click', () => {
   view(v: Partial<ViewState>) { Object.assign(view, v); refresh(); },
   camera(name: string) { scene?.setCameraPreset(name); },
   debug() { return scene?.debug(); },
+  pose() { return scene?.cameraPose(); },
+  collisions() { return scene?.collisions(); },
   get selection() { return sel; },
   get total() { return price.total; },
 };

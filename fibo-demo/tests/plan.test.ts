@@ -24,6 +24,8 @@ describe('plan de la escena', () => {
       const rear = p.vehicle.z - p.vehicle.dir * v.l / 2;
       const bedCenter = rear + p.vehicle.dir * bed / 2;
       expect(bedCenter).toBeCloseTo(p.conveyor.inlet.z, 6);
+      // la salida (fin de la cinta, en X) cae centrada a lo ancho de la caja
+      expect(p.vehicle.x).toBeCloseTo(p.conveyor.endX, 6);
     }
   });
 

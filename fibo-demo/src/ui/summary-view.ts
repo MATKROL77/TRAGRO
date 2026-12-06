@@ -8,7 +8,7 @@ import { h } from './dom';
 export function mountSummary(root: HTMLElement, cfg: FiboConfig, toast: (msg: string) => void) {
   const dl = h('dl');
   const copy = h('button', { type: 'button', class: 'btn', text: t(cfg, 'summary.copy') });
-  root.replaceChildren(h('h2', { id: 'summary-heading', text: t(cfg, 'summary.heading') }), dl, copy);
+  root.replaceChildren(h('h2', { id: 'summary-heading', text: t(cfg, 'summary.heading') }), dl, h('p', { class: 'base-note', text: t(cfg, 'price.base_includes') }), copy);
   let text = '';
   copy.addEventListener('click', async () => {
     try {

@@ -14,7 +14,8 @@ import { buildExtras, buildKiosk, buildSilo, buildWater } from './build-equipmen
 import { buildPlant } from './build-plant';
 import { buildContactShadows, buildDimensions, buildGround, buildLane, buildPad, buildVehicle } from './build-site';
 import { MaterialLib } from './materials';
-import { computePlan, type Box2, type Plan } from './plan';
+import type { Post } from './post';
+import { collisionBoxes, collisions, computePlan, type Box2, type Plan } from './plan';
 import { detectTier, FrameMonitor, ORDER, readHardware, TIERS, type QualityChoice, type Tier, type TierSettings } from './quality';
 
 export interface ViewState {
@@ -57,6 +58,8 @@ export class FiboScene {
   private readonly hemi: HemisphereLight;
   private lib!: MaterialLib;
   private envTex: Texture | null = null;
+  private post: Post | null = null;
+  private postLoading = false;
   private settings: TierSettings;
   private choice: QualityChoice;
   private initialTier: Tier;
@@ -98,7 +101,7 @@ export class FiboScene {
 
     const bg = new Color(cfg.visual_details.colors.background);
     this.scene.background = bg;
-    this.scene.fog = new Fog(bg, 80, 260);
+    this.scene.fog = new Fog(bg, 70, 160);
     this.hemi = new HemisphereLight(0xffffff, new Color(cfg.visual_details.colors.ground), 0.4);
     this.scene.add(this.hemi);
     this.sun.position.set(20, 26, 12);
@@ -162,6 +165,8 @@ export class FiboScene {
       this.stage.prepend(canvas);
     }
     this.renderer = renderer;
+    this.post?.dispose();
+    this.post = null;
     this.envTex?.dispose();
     const pmrem = new PMREMGenerator(renderer);
     this.envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -218,10 +223,17 @@ export class FiboScene {
     this.setCameraPreset(view.camera || 'overview', true);
     this.applyMotionPrefs();
     this.ready = true;
+    this.syncPost();
     this.requestRender();
     // Precompila los materiales de todos los opcionales en tiempo ocioso, después del primer frame.
     this.idle(() => this.warmup());
   }
+
+  /** Para pruebas: choques entre piezas en la configuración actual (debe ser []). */
+  collisions(): string[] { return collisions(collisionBoxes(this.cfg, this.sel, this.plan)); }
+
+  /** Para pruebas: pose de la cámara. */
+  cameraPose(): number[] { return [...this.camera.position.toArray(), ...this.controls.target.toArray()].map((n) => +n.toFixed(2)); }
 
   /** Para pruebas: resumen del grafo por subgrafo. */
   debug(): Record<string, string[]> {
@@ -286,25 +298,25 @@ export class FiboScene {
       case 'pad': return [t, r2(p.pad.xMin), r2(p.pad.xMax), r2(p.pad.zMin), r2(p.pad.zMax)].join();
       case 'lane': return [t, p.lane.zCenter, p.lane.length, p.lane.width, p.lane.dir, p.vehicle.z].join();
       case 'contact': return [t, JSON.stringify(p.plantBox), p.silo.key, p.silo.x, p.tank.x, p.tank.z, p.generator?.kva].join();
-      case 'plant': return [t, s.model, s.inliner_config, s.hopper_extended_sides, s.hopper_cover, s.vibrators, s.bulk_bag_splitters, s.dust_filter, s.fibre_dispenser, s.aggregate_bypass_conveyor].join();
+      case 'plant': return [t, s.model, s.conveyor_type, s.inliner_config, s.hopper_extended_sides, s.hopper_cover, s.vibrators, s.bulk_bag_splitters, s.dust_filter, s.fibre_dispenser, s.aggregate_bypass_conveyor].join();
       case 'conveyor': return [t, s.model, s.conveyor_type, s.conveyor_length, s.pivoting_conveyor].join();
-      case 'silo': return [t, s.model, s.silo_size, s.big_bag_silo].join();
+      case 'silo': return [t, s.model, s.silo_size, s.big_bag_silo, r2(p.silo.x), r2(p.silo.z), p.bigBag ? r2(p.bigBag.x) : ''].join();
       case 'kiosk': return [t, s.payment_rfid, s.payment_pos_barcode].join();
-      case 'water': return [t, s.model, s.telescopic_chute, s.recycled_water_pump, s.ph_neutraliser, s.extra_water_storage].join();
-      case 'extras': return [t, s.model, s.generator, s.additive_pumps].join();
+      case 'water': return [t, s.model, s.telescopic_chute, s.recycled_water_pump, s.ph_neutraliser, s.extra_water_storage, r2(p.tank.x)].join();
+      case 'extras': return [t, s.model, s.generator, s.additive_pumps, p.generator ? r2(p.generator.x) : '', p.ibcs[0] ? r2(p.ibcs[0].x) : ''].join();
       case 'vehicle': return [t].join();
       case 'dims': return this.view.show_dimensions ? [t, JSON.stringify(s), r2(p.conveyor.endX)].join() : 'off';
     }
   }
 
-  private buildSlot(slot: Slot): Group | null {
+  private async buildSlot(slot: Slot): Promise<Group | null> {
     const { cfg, sel, plan, lib, settings } = this;
     switch (slot) {
       case 'ground': return buildGround(cfg, lib, settings);
       case 'pad': return buildPad(cfg, plan, lib, settings);
       case 'lane': return buildLane(cfg, plan, lib, settings);
       case 'contact': return buildContactShadows(plan, lib, settings);
-      case 'plant': return buildPlant(cfg, sel, plan, lib, settings);
+      case 'plant': return buildPlant(cfg, sel, plan, lib, settings, yieldTask);
       case 'conveyor': {
         const rig = buildConveyor(cfg, plan.conveyor, lib, settings);
         rig.root.userData.rig = rig;
@@ -327,7 +339,10 @@ export class FiboScene {
       for (const slot of SLOTS) {
         const key = this.slotKey(slot);
         if (key === this.slots[slot].key) continue;
-        fresh.push([slot, this.buildSlot(slot), key]);
+        const t0 = performance.now();
+        fresh.push([slot, await this.buildSlot(slot), key]);
+        // Duración total de cada reconstrucción (la planta cede el hilo por dentro): "fibo:build:<subgrafo>".
+        performance.measure(`fibo:build:${slot}`, { start: t0, end: performance.now() });
         // Cada subgrafo en su propia tarea: ninguna reconstrucción bloquea más de un subgrafo.
         await yieldTask();
       }
@@ -449,7 +464,9 @@ export class FiboScene {
     const b = p.content;
     const box = (xMin: number, xMax: number, yMax: number, zMin: number, zMax: number) => ({ min: new Vector3(xMin, 0, zMin), max: new Vector3(xMax, yMax, zMax) });
     let bx = box(b.xMin, b.xMax, p.maxHeight, b.zMin, b.zMax);
-    let az = vc.azimuth_deg, el = vc.elevation_deg;
+    let az = p.family === 'FP' ? vc.azimuth_deg_fp : vc.azimuth_deg;
+    let el = vc.elevation_deg;
+    let fill = 1;
     switch (name) {
       case 'plant': {
         const pb = p.plantBox;
@@ -465,8 +482,10 @@ export class FiboScene {
       }
       case 'kiosk': {
         const k = p.kiosk;
-        bx = box(k.x - 1.6, k.x + 1.6, 2.6, k.z - 1.4, k.z + 1.4);
-        az = 12; el = 8;
+        const K = this.cfg.parts.kiosk;
+        bx = box(k.x - K.footprint.x / 2, k.x + K.footprint.x / 2, K.hood.top_y, k.z - K.hood.w / 2, k.z + K.hood.w / 2);
+        az = 8; el = 6;
+        fill = vc.kiosk_fill;
         break;
       }
       case 'silo': {
@@ -479,9 +498,38 @@ export class FiboScene {
       default:
         break;
     }
-    const target = new Vector3((bx.min.x + bx.max.x) / 2, bx.max.y * (name === 'overview' ? 0.28 : 0.45), (bx.min.z + bx.max.z) / 2);
+    // En vertical (celular) la huella en planta limita el ancho: más elevación aprovecha el alto.
+    if (this.camera.aspect < 0.85 && name !== 'kiosk') el += vc.portrait_extra_elevation_deg;
     const dir = this.dirFrom(az, el);
-    const dist = this.fitDistance(bx, target, dir);
+    const target = new Vector3((bx.min.x + bx.max.x) / 2, bx.max.y * 0.45, (bx.min.z + bx.max.z) / 2);
+    return this.framed(bx, target, dir, fill);
+  }
+
+  /** Encuadra la caja: proyecta sus esquinas con el aspect real, recentra el target y ajusta la distancia. */
+  private framed(bx: { min: Vector3; max: Vector3 }, target: Vector3, dir: Vector3, fill: number): { pos: Vector3; target: Vector3 } {
+    const cam = this.camera.clone();
+    const corner = new Vector3();
+    let dist = this.fitDistance(bx, target, dir) / fill;
+    for (let pass = 0; pass < 3; pass++) {
+      cam.position.copy(target).addScaledVector(dir, dist);
+      cam.lookAt(target);
+      cam.updateMatrixWorld();
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (let i = 0; i < 8; i++) {
+        corner.set(i & 1 ? bx.max.x : bx.min.x, i & 2 ? bx.max.y : bx.min.y, i & 4 ? bx.max.z : bx.min.z).project(cam);
+        x0 = Math.min(x0, corner.x); x1 = Math.max(x1, corner.x); y0 = Math.min(y0, corner.y); y1 = Math.max(y1, corner.y);
+      }
+      // corrimiento del centro proyectado, en unidades de mundo a la distancia del target
+      const halfH = dist * Math.tan((cam.fov * Math.PI) / 360);
+      const halfW = halfH * cam.aspect;
+      const right = new Vector3().setFromMatrixColumn(cam.matrixWorld, 0);
+      const up = new Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+      target.addScaledVector(right, ((x0 + x1) / 2) * halfW).addScaledVector(up, ((y0 + y1) / 2) * halfH);
+      const span = Math.max((x1 - x0) / 2, (y1 - y0) / 2);
+      dist *= Math.max(0.5, Math.min(1.5, span * this.cfg.visual_details.camera.fit_margin / fill));
+    }
+    const vc = this.cfg.visual_details.camera;
+    dist = Math.min(vc.max_distance, Math.max(vc.min_distance, dist));
     return { pos: target.clone().addScaledVector(dir, dist), target };
   }
 
@@ -533,8 +581,27 @@ export class FiboScene {
     this.raf = requestAnimationFrame(this.frame);
   };
 
-  private renderNow(): void {
-    this.renderer.render(this.scene, this.camera);
+  /** Carga (una vez) o libera la oclusión ambiental según el tier. */
+  private syncPost(): void {
+    if (!this.settings.ambientOcclusion) {
+      this.post?.dispose();
+      this.post = null;
+      return;
+    }
+    if (this.post || this.postLoading) return;
+    this.postLoading = true;
+    void import('./post').then(({ createPost }) => {
+      this.postLoading = false;
+      if (this.disposed || !this.settings.ambientOcclusion) return;
+      this.post = createPost(this.renderer, this.scene, this.camera, this.stage.clientWidth, this.stage.clientHeight);
+      this.requestRender();
+    }).catch(() => { this.postLoading = false; });
+  }
+
+  /** withAO: el frame final (escena quieta) lleva oclusión ambiental; durante la interacción no. */
+  private renderNow(withAO = true): void {
+    if (this.post && withAO) this.post.render();
+    else this.renderer.render(this.scene, this.camera);
     if (this.view?.show_dimensions) this.labels.render(this.scene, this.camera);
   }
 
@@ -577,7 +644,8 @@ export class FiboScene {
       if (map) map.offset.x -= (this.cfg.parts.conveyor.belt_speed_ms.value * dt) / (this.cfg.visual_details.conveyor.pattern_period * 4);
     }
 
-    this.renderNow();
+    const moving = active || this.interacting || this.controls.autoRotate;
+    this.renderNow(!moving);
     this.frames++;
     if (!this.firstFrameDone) { this.firstFrameDone = true; this.events.onFirstFrame?.(); }
 
@@ -591,6 +659,8 @@ export class FiboScene {
     } else {
       this.monitor.reset();
     }
+    // Al terminar el movimiento queda pendiente un frame final con AO.
+    if (moving && this.post) this.requestRender();
   };
 
   // ---------- Calidad ----------
@@ -630,6 +700,7 @@ export class FiboScene {
       oldLib.dispose();
       this.idle(() => this.warmup());
     }
+    this.syncPost();
     this.events.onTierChange?.(this.settings.tier, this.choice);
     this.requestRender();
   }
@@ -641,6 +712,7 @@ export class FiboScene {
     if (!w || !h) return;
     this.renderer.setSize(w, h, false);
     this.labels.setSize(w, h);
+    this.post?.setSize(w, h);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.requestRender();
@@ -676,6 +748,7 @@ export class FiboScene {
     document.removeEventListener('visibilitychange', this.onVisibility);
     for (const s of SLOTS) { const g = this.slots[s].group; if (g) disposeGroup(g); }
     this.lib?.dispose();
+    this.post?.dispose();
     this.controls.dispose();
     this.renderer.dispose();
   }

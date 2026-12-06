@@ -1,6 +1,6 @@
 // Caja de precio: desglose en vivo, total, disclaimer y botón de cotización.
 import type { FiboConfig } from '../config/types';
-import type { PriceResult } from '../core/price';
+import type { PriceLine, PriceResult } from '../core/price';
 import { money, t } from '../core/text';
 import { h } from './dom';
 
@@ -39,19 +39,36 @@ export function mountPrice(root: HTMLElement, cfg: FiboConfig, live: HTMLElement
 
   let liveTimer = 0;
   let lastTotal: number | null = null;
+  let showAll = false;
+  const MAX_LINES = 4;
+  let last: PriceResult | null = null;
+  const render = (price: PriceResult) => {
+    const frag = document.createDocumentFragment();
+    const priced = price.lines.filter((l) => l.kind !== 'included');
+    const base = priced[0];
+    const rest = priced.slice(1);
+    const visible = showAll ? rest : rest.slice(0, MAX_LINES);
+    const lineEl = (l: PriceLine) => {
+      const li = h('li', { class: l.kind, 'data-line': l.id }, h('span', { text: l.label }), h('span', { class: 'amt', text: money(cfg, l.amount) }));
+      if (l.detail) li.append(h('span', { class: 'detail', text: l.detail }));
+      return li;
+    };
+    frag.append(lineEl(base));
+    for (const l of visible) frag.append(lineEl(l));
+    if (rest.length > MAX_LINES) {
+      const more = h('button', { type: 'button', class: 'more', 'aria-expanded': String(showAll), text: showAll ? t(cfg, 'price.show_less') : t(cfg, 'price.show_all', { count: rest.length }) });
+      more.addEventListener('click', () => { showAll = !showAll; if (last) render(last); lines.querySelector<HTMLButtonElement>('button.more')?.focus(); });
+      frag.append(h('li', { class: 'more-row' }, more));
+    }
+    const included = price.lines.filter((l) => l.kind === 'included').map((l) => l.label);
+    if (included.length) frag.append(h('li', { class: 'inc', 'data-line': 'included' }, h('span', { class: 'inc-list', text: t(cfg, 'price.included_list', { items: included.join(', ') }) })));
+    lines.replaceChildren(frag);
+  };
   return {
     quoteButton,
     update(price) {
-      const frag = document.createDocumentFragment();
-      for (const l of price.lines) {
-        const li = h('li', { class: l.kind === 'included' ? 'inc' : l.kind, 'data-line': l.id },
-          h('span', { text: l.label }),
-          h('span', { class: 'amt', text: l.kind === 'included' ? t(cfg, 'price.included') : money(cfg, l.amount) }));
-        if (l.detail) li.append(h('span', { class: 'detail', text: l.detail }));
-        if (l.kind === 'base') li.append(h('span', { class: 'base-note', text: t(cfg, 'price.base_includes') }));
-        frag.append(li);
-      }
-      lines.replaceChildren(frag);
+      last = price;
+      render(price);
       const text = money(cfg, price.total);
       total.textContent = text;
       totalRow.lastElementChild!.textContent = text;

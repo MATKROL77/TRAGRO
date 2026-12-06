@@ -24,6 +24,7 @@ export function openQuote(cfg: FiboConfig, state: () => { sel: Selection; price:
   const form = dialog.querySelector('form')!;
   if (form.dataset.sent === 'true') {
     form.reset();
+    form.querySelectorAll<HTMLElement>('.field-error').forEach((e) => { e.hidden = true; e.textContent = ''; });
     form.dataset.sent = '';
     status.textContent = '';
     status.className = 'quote-status';
@@ -86,27 +87,43 @@ function build(cfg: FiboConfig, state: () => { sel: Selection; price: PriceResul
     }
   };
 
+  const KEYS: FieldKey[] = ['name', 'company', 'email', 'phone', 'country', 'message'];
+  /** Valida un campo; devuelve true si está bien. */
+  const validateField = (key: FieldKey): boolean => {
+    const input = form.querySelector<HTMLInputElement>(`#q-${key}`)!;
+    const err = form.querySelector<HTMLElement>(`#q-${key}-err`)!;
+    const v = input.value.trim();
+    let m = '';
+    if (REQUIRED.includes(key) && !v) m = t(cfg, 'quote.validation.required');
+    else if (key === 'email' && v && !EMAIL_RE.test(v)) m = t(cfg, 'quote.validation.email');
+    setError(input, err, m);
+    return !m;
+  };
+  const validateConsent = (): boolean => {
+    setError(consent, consentErr, consent.checked ? '' : t(cfg, 'quote.validation.consent'));
+    return consent.checked;
+  };
   const validate = (): HTMLElement | null => {
     let first: HTMLElement | null = null;
-    for (const key of ['name', 'company', 'email', 'phone', 'country', 'message'] as FieldKey[]) {
-      const input = form.querySelector<HTMLInputElement>(`#q-${key}`)!;
-      const err = form.querySelector<HTMLElement>(`#q-${key}-err`)!;
-      const v = input.value.trim();
-      let m = '';
-      if (REQUIRED.includes(key) && !v) m = t(cfg, 'quote.validation.required');
-      else if (key === 'email' && !EMAIL_RE.test(v)) m = t(cfg, 'quote.validation.email');
-      setError(input, err, m);
-      if (m && !first) first = input;
-    }
-    setError(consent, consentErr, consent.checked ? '' : t(cfg, 'quote.validation.consent'));
-    if (!consent.checked && !first) first = consent;
+    for (const key of KEYS) if (!validateField(key) && !first) first = form.querySelector<HTMLElement>(`#q-${key}`);
+    if (!validateConsent() && !first) first = consent;
     return first;
   };
+  // Revalidación en vivo de los campos ya marcados (después del primer intento de envío o al salir del campo).
+  const touched = new Set<string>();
+  for (const key of KEYS) {
+    const input = form.querySelector<HTMLInputElement>(`#q-${key}`)!;
+    input.addEventListener('input', () => { if (touched.has(key)) validateField(key); });
+    input.addEventListener('blur', () => { if (input.value.trim()) { touched.add(key); validateField(key); } });
+  }
+  consent.addEventListener('change', () => { if (touched.has('consent') || !consentErr.hidden) validateConsent(); });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (form.dataset.sent === 'true') { dlg.close(); return; }
     const invalid = validate();
+    for (const key of KEYS) touched.add(key);
+    touched.add('consent');
     if (invalid) { invalid.focus(); return; }
     const { sel, price } = state();
     const val = (k: string) => (form.querySelector<HTMLInputElement>(`#q-${k}`)?.value ?? '').trim();
