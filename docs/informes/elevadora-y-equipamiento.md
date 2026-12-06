@@ -63,7 +63,7 @@ dibujo por software, pestaña visible y en primer plano).
 | 4 | Links viejos abren con las opciones nuevas en "sin" / por defecto | ✓ 6 de 6 links con el formato anterior (tolva con cambios, batea, plataforma, Sider, furgón, cisterna): todas las opciones nuevas que aplican (7 o 14 según el tipo) en su valor por defecto, sin errores | el formato del link no cambió (`src/core/serialize.ts`: solo guarda diferencias con el valor por defecto) |
 | 5 | 4 idiomas sin textos faltantes ni claves crudas | ✓ es, en, pt y ru: los 14 grupos nuevos del furgón aparecen traducidos en el panel, sin claves crudas; las 428 claves de `es.json` están en `en`, `pt` y `ru` (ninguna vacía) y los 85 textos de `equipamiento.json` tienen los 4 idiomas | recorrido del panel paso por paso en cada idioma; control estático de los archivos |
 | 6 | Consola sin errores ni advertencias nuevas | ✓ 0 errores en todos los recorridos (equipamiento, elevadora en 12 combinaciones, video, links, idiomas, suite de verificación) y "sin advertencias propias en la consola" | suite `tests/e2e/verificacion.cjs` y cada prueba de arriba |
-| 7 | Primera carga ≤ 6 MB | ✓ **1,17 MB** transferidos (2,86 MB sin comprimir, 14 pedidos) hasta ver el semi en el Estudio | suite `tests/e2e/verificacion.cjs` |
+| 7 | Primera carga ≤ 6 MB | ✓ **1,28 MB** transferidos (3,17 MB sin comprimir, 15 pedidos) hasta ver el semi en el Estudio, con el build final | suite `tests/e2e/verificacion.cjs` (26 de 26 ✓) |
 
 Lo que ya funcionaba sigue igual en la suite de verificación: Ruta, "Ver en acción" en la Ruta
 (piloto automático → frenar → abrir), Manejar (se apaga en Tu marca, Resumen, Cotización, "Ver en
@@ -72,7 +72,14 @@ funde apenas el semi está completo).
 
 ### Aviso legal de largo con la rebatible
 
-⟨AVISO_LARGO⟩
+El largo de caja va de a 0,5 m, así que los 9 cm de la rebatible no cruzan el límite por sí solos
+con el tractor de serie: a 14,5 m el largo con tractor pasa de 18,31 m (verde) a 18,40 m (amarillo,
+cerca del máximo) y a 15 m la rebatible queda en 18,90 m, 0,30 m sobre el máximo legal de 18,60 m.
+En ese caso aparece, debajo del grupo de la elevadora, el aviso en línea con el largo, el exceso y la
+salida (elegir la retráctil o acortar la caja), además del semáforo rojo existente de "Largo con
+tractor". Verificado en la URL pública en los 4 idiomas; con la retráctil el aviso desaparece.
+
+![Aviso de largo con la rebatible](../capturas/elevadora/aviso-largo-es.jpg)
 
 ### Por opción
 

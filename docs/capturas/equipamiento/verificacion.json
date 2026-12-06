@@ -426,7 +426,7 @@
           "Largo con tractor18,31 m / 18,60 mCon un tractor 6×2 el conjunto entra con 0,29 m de margen.",
           "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto."
         ],
-        "pesoGrupoKg": null
+        "pesoGrupoKg": 80
       },
       {
         "opcion": "guinche",
@@ -507,7 +507,7 @@
           "Largo con tractor18,31 m / 18,60 mCon un tractor 6×2 el conjunto entra con 0,29 m de margen.",
           "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto."
         ],
-        "pesoGrupoKg": null
+        "pesoGrupoKg": -45
       }
     ],
     "faltanResumen": [],

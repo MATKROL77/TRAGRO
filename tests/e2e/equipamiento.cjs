@@ -106,7 +106,10 @@ async function run() {
     const resumen = norm(await page.locator('[data-testid="resumen"]').textContent());
     const faltanResumen = todas.filter(([, , n]) => !n.some((x) => resumen.includes(norm(x)))).map(([k]) => k);
     report.ok(`${caso.nombre}: cada opción tiene su fila en el Resumen`, faltanResumen.length === 0, faltanResumen.join(', '));
-    await page.screenshot({ path: path.join(DOCS, `resumen-${caso.tipo}-${resultados.length}.png`) });
+    // La captura, con las vistas 3D ya generadas (o el aviso si este navegador no puede).
+    await page.waitForSelector('[data-testid="sum-renders"], .sum-grid > section:first-child > p.callout', { timeout: 120000 }).catch(() => {});
+    // Nombre por la posición del caso en CASOS (estable aunque se corra uno solo con CASO=…).
+    await page.screenshot({ path: path.join(DOCS, `resumen-${caso.tipo}-${CASOS.indexOf(caso)}.jpg`), type: 'jpeg', quality: 82 });
 
     // PDF.
     let faltanPdf = null;
