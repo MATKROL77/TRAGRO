@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Benchmark del configurador</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #ffffff; --ink: #1c2130; --muted: #6b7180; --line: #e3e0d8;
+    --ok: #1d7a4a; --ok-bg: #e3f3ea; --bad: #b3261e; --bad-bg: #fbe6e4; --warn: #8a5a00; --warn-bg: #fdf1d8;
+    --accent: #1f2a44; --chip: #eeebe4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14161c; --card: #1c1f27; --ink: #e8e9ee; --muted: #9aa0ad; --line: #2c303b;
+      --ok: #6fd39d; --ok-bg: #143223; --bad: #ff8b80; --bad-bg: #3a1714; --warn: #f2c46b; --warn-bg: #3a2c0e; --accent: #c9d3f0; --chip: #262a34; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 32px 0 10px; }
+  p { margin: 6px 0; }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .kpi b { display: block; font-size: 20px; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .ok { color: var(--ok); background: var(--ok-bg); }
+  .bad { color: var(--bad); background: var(--bad-bg); }
+  .warn { color: var(--warn); background: var(--warn-bg); }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 220px; }
+  thead th { position: sticky; top: 0; background: var(--card); font-size: 12px; color: var(--muted); font-weight: 600; }
+  thead tr.top th { text-align: center; color: var(--ink); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.prev { color: var(--muted); }
+  td.slow { color: var(--bad); font-weight: 600; }
+  tr.nueva td:first-child::after { content: 'nueva'; margin-left: 6px; font-size: 11px; padding: 0 6px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+  .tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+  input[type=search] { flex: 1 1 260px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; }
+  label.chk { display: inline-flex; gap: 6px; align-items: center; }
+  code { background: var(--chip); padding: 0 4px; border-radius: 4px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Benchmark del configurador 3D</h1>
+  <p class="muted" id="meta">Cargando resultados…</p>
+
+  <div class="card" id="criterios"></div>
+
+  <h2>Por grupo de acciones</h2>
+  <p class="muted">Promedio de fps y fps del 1 % más lento, y el cuadro más largo del navegador (ms). "Antes" es la medición anterior con el mismo recorrido.</p>
+  <div class="scroll"><table id="grupos"></table></div>
+
+  <h2>Por acción</h2>
+  <div class="tools">
+    <input type="search" id="filtro" placeholder="Filtrar acciones (p. ej. elevadora, sinfín, Ruta)…">
+    <label class="chk"><input type="checkbox" id="soloNuevas"> Solo opciones nuevas</label>
+  </div>
+  <div class="scroll"><table id="acciones"></table></div>
+
+  <h2>Archivos</h2>
+  <p id="archivos" class="muted"></p>
+</main>
+<script>
+(() => {
+  const GROUPS = [
+    ['Estudio: órbita de cámara', (a) => a === 'estudio: órbita de cámara 3 s'],
+    ['Estudio: refinado (se activa quieto)', (a) => a.startsWith('estudio: refinado')],
+    ['Estudio: corte del refinado al mover', (a) => a.startsWith('estudio: corte del refinado')],
+    ['Cambio de tipo', (a) => a.startsWith('tipo → ') || a === 'furgon: variante sider'],
+    ['Cambio de paso', (a) => /: paso /.test(a)],
+    ['Cambios de opción (medidas, opciones, colores)', (a) => /^[a-z]+\/[a-z]+: /.test(a) && !a.startsWith('nueva/')],
+    ['Opciones nuevas: activar (elevadora y equipamiento)', (a) => /^nueva\/[a-z]+: /.test(a)],
+    ['Opciones nuevas: Ver en acción / volver (Estudio)', (a) => /^nueva\/[a-z]+ estudio: /.test(a)],
+    ['Opciones nuevas: Ver en acción / volver (Exterior)', (a) => /^nueva\/[a-z]+ exterior: /.test(a)],
+    ['Ver en acción / volver (Estudio)', (a) => / estudio: (Ver en acción|volver a cerrar)/.test(a) && !a.startsWith('nueva/')],
+    ['Ver en acción / volver (Exterior)', (a) => / exterior: (Ver en acción|volver a cerrar)/.test(a) && !a.startsWith('nueva/')],
+    ['Escena → Exterior', (a) => a === 'escena → exterior'],
+    ['Exterior: órbita', (a) => a === 'exterior: órbita de cámara 3 s'],
+    ['Escena → Ruta', (a) => a === 'escena → ruta'],
+    ['Ruta: órbita', (a) => a === 'ruta: órbita de cámara 3 s'],
+    ['Escena → Estudio', (a) => a === 'escena → estudio'],
+    ['Ruta: circulando', (a) => /^ruta: \d+ s circulando/.test(a)],
+    ['Ruta: frenar + abrir', (a) => a.startsWith('ruta: Ver en acción')],
+    ['Ruta: cerrar + arrancar', (a) => a.startsWith('ruta: volver a cerrar')],
+    ['Ruta: Manejar', (a) => a.startsWith('ruta: Manejar')],
+    ['Ruta: Tu marca (apaga Manejar)', (a) => a.startsWith('ruta: Tu marca')],
+  ];
+  const PERFILES = [['escritorio', 'Escritorio 1920×1080', 60], ['celular', 'Celular 375×812 · CPU 4×', 30]];
+  const f1 = (v) => (v === null || v === undefined || Number.isNaN(v) ? '–' : Number(v).toFixed(1).replace(/\.0$/, ''));
+  const avg = (xs) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : null);
+  const el = (tag, attrs = {}, kids = []) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v);
+    for (const k of [].concat(kids)) e.append(k);
+    return e;
+  };
+  const valid = (r) => r && !r.omitida && !r.error;
+  function group(perfil, test) {
+    const rs = (perfil?.acciones ?? []).filter((r) => valid(r) && test(r.accion));
+    if (!rs.length) return null;
+    const fps = rs.map((r) => r.fpsPromedio).filter((v) => v != null);
+    const p1 = rs.map((r) => r.fps1PorCiento).filter((v) => v != null);
+    return { n: rs.length, fps: avg(fps), p1: p1.length ? Math.min(...p1) : null, max: Math.max(...rs.map((r) => r.cuadroMaxMs || 0)) };
+  }
+  const cell = (v, { slow = false, prev = false } = {}) => el('td', { class: [slow ? 'slow' : '', prev ? 'prev' : ''].join(' ').trim(), text: f1(v) });
+
+  function header(table, first) {
+    const top = el('tr', { class: 'top' }, [el('th', { text: '' })]);
+    const sub = el('tr', {}, [el('th', { text: first })]);
+    for (const [, nombre] of PERFILES) {
+      top.append(el('th', { colspan: '6', text: nombre }));
+      for (const t of ['fps prom.', 'fps 1 %', 'cuadro máx. (ms)', 'antes: fps', 'antes: 1 %', 'antes: máx.']) sub.append(el('th', { text: t }));
+    }
+    table.append(el('thead', {}, [top, sub]));
+  }
+
+  function render(B, A, files) {
+    const fecha = new Date(B.meta?.fecha ?? Date.now());
+    const gpu = B.perfiles?.escritorio?.carga?.gpu ?? '';
+    const soft = /SwiftShader|llvmpipe|Software/i.test(gpu);
+    document.getElementById('meta').textContent =
+      `Medición del ${fecha.toLocaleString('es-AR')} · ${B.meta?.url ?? ''} · build ${B.meta?.commit ?? '–'} · GPU: ${gpu || '–'}` +
+      (A ? ` · antes: ${new Date(A.meta?.fecha ?? 0).toLocaleDateString('es-AR')} (build ${A.meta?.commit ?? '–'})` : '');
+
+    // Criterios.
+    const crit = document.getElementById('criterios');
+    crit.append(el('p', {}, [el('b', { text: 'Criterios: ' }), 'escritorio 60 fps, celular ≥ 30 fps, ningún cuadro de más de 50 ms.']));
+    if (soft) crit.append(el('p', {}, [el('span', { class: 'badge warn', text: 'Sin GPU' }), ' Esta corrida se hizo con el rasterizador por software (', el('code', { text: gpu.replace(/^ANGLE \(|\)$/g, '') }), '): los fps y el cuadro máximo no representan un equipo real. Las columnas CPU por cuadro y tarea de JavaScript (en el JSON) sí son independientes de la placa.']));
+    const grid = el('div', { class: 'grid' });
+    for (const [id, nombre, meta] of PERFILES) {
+      const p = B.perfiles?.[id];
+      if (!p) continue;
+      const r = p.resumen ?? {};
+      const orbit = r.fpsOrbitaEstudio;
+      const fpsOk = orbit != null && orbit >= meta;
+      const framesOk = (r.cuadroMaxMs ?? Infinity) <= 50;
+      const jsOk = (r.tareaJsMaxMs ?? Infinity) <= 50;
+      grid.append(el('div', { class: 'card kpi' }, [
+        el('div', { class: 'muted', text: nombre }),
+        el('p', {}, ['fps en órbita (Estudio): ', el('b', { text: f1(orbit) }), el('span', { class: 'badge ' + (fpsOk ? 'ok' : soft ? 'warn' : 'bad'), text: fpsOk ? `≥ ${meta}` : soft ? 'no certificable' : `< ${meta}` })]),
+        el('p', {}, ['cuadro más largo: ', el('b', { text: `${f1(r.cuadroMaxMs)} ms` }), el('span', { class: 'badge ' + (framesOk ? 'ok' : soft ? 'warn' : 'bad'), text: framesOk ? '≤ 50 ms' : soft ? 'no certificable' : '> 50 ms' })]),
+        el('p', {}, ['tarea de JavaScript más larga: ', el('b', { text: `${f1(r.tareaJsMaxMs)} ms` }), el('span', { class: 'badge ' + (jsOk ? 'ok' : 'bad'), text: jsOk ? '≤ 50 ms' : '> 50 ms' })]),
+        el('p', { class: 'muted', text: `${r.acciones ?? '–'} acciones · primer cuadro con el modelo ${f1(p.carga?.primerCuadroConModeloMs)} ms · ${f1(p.carga?.transferidoKB)} KB · errores de consola: ${(r.erroresConsola ?? []).length}` }),
+      ]));
+    }
+    crit.append(grid);
+
+    // Grupos.
+    const tg = document.getElementById('grupos');
+    header(tg, 'Grupo');
+    const bodyG = el('tbody');
+    for (const [label, test] of GROUPS) {
+      const row = el('tr', { class: label.startsWith('Opciones nuevas') ? 'nueva' : '' }, [el('td', { text: label })]);
+      let any = false;
+      for (const [id] of PERFILES) {
+        const g = group(B.perfiles?.[id], test);
+        const a = A ? group(A.perfiles?.[id], test) : null;
+        any = any || !!g;
+        row.append(cell(g?.fps), cell(g?.p1), cell(g?.max, { slow: (g?.max ?? 0) > 50 }), cell(a?.fps, { prev: true }), cell(a?.p1, { prev: true }), cell(a?.max, { prev: true }));
+      }
+      if (any) bodyG.append(row);
+    }
+    tg.append(bodyG);
+
+    // Acciones.
+    const ta = document.getElementById('acciones');
+    header(ta, 'Acción');
+    const bodyA = el('tbody');
+    const names = [];
+    for (const [id] of PERFILES) for (const r of B.perfiles?.[id]?.acciones ?? []) if (!names.includes(r.accion)) names.push(r.accion);
+    const index = (P) => {
+      const m = new Map();
+      for (const r of P?.acciones ?? []) if (!m.has(r.accion)) m.set(r.accion, r);
+      return m;
+    };
+    const idx = Object.fromEntries(PERFILES.map(([id]) => [id, index(B.perfiles?.[id])]));
+    const idxA = Object.fromEntries(PERFILES.map(([id]) => [id, index(A?.perfiles?.[id])]));
+    for (const name of names) {
+      const row = el('tr', { class: name.startsWith('nueva/') ? 'nueva' : '', 'data-name': name.toLowerCase() }, [el('td', { text: name })]);
+      for (const [id] of PERFILES) {
+        const r = idx[id].get(name);
+        const a = idxA[id].get(name);
+        const note = r && !valid(r) ? (r.omitida ? 'omitida' : 'error') : null;
+        if (note) row.append(el('td', { colspan: '3', class: 'prev', text: note }));
+        else row.append(cell(r?.fpsPromedio), cell(r?.fps1PorCiento), cell(r?.cuadroMaxMs, { slow: (r?.cuadroMaxMs ?? 0) > 50 }));
+        row.append(cell(valid(a) ? a.fpsPromedio : null, { prev: true }), cell(valid(a) ? a.fps1PorCiento : null, { prev: true }), cell(valid(a) ? a.cuadroMaxMs : null, { prev: true }));
+      }
+      bodyA.append(row);
+    }
+    ta.append(bodyA);
+    const filtro = document.getElementById('filtro');
+    const solo = document.getElementById('soloNuevas');
+    const apply = () => {
+      const q = filtro.value.trim().toLowerCase();
+      for (const tr of bodyA.rows) tr.hidden = (q && !tr.dataset.name.includes(q)) || (solo.checked && !tr.classList.contains('nueva'));
+    };
+    filtro.addEventListener('input', apply);
+    solo.addEventListener('change', apply);
+
+    const arch = document.getElementById('archivos');
+    arch.append('Resultados completos (JSON): ');
+    arch.append(el('a', { href: files.despues, text: files.despues }));
+    if (files.antes) { arch.append(' · antes: '); arch.append(el('a', { href: files.antes, text: files.antes })); }
+  }
+
+  const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${u}: ${r.status}`))));
+  get('index.json')
+    .then((files) => Promise.all([get(files.despues), files.antes ? get(files.antes).catch(() => null) : null]).then(([B, A]) => render(B, A, files)))
+    .catch((e) => { document.getElementById('meta').textContent = 'No se pudieron cargar los resultados: ' + e.message; });
+})();
+</script>
+</body>
+</html>

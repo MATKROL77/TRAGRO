@@ -371,6 +371,83 @@ async function verEnAccion(page, results, label) {
   }, { min: 1500, max: 20000 });
 }
 
+/**
+ * Opciones nuevas (plataforma elevadora y equipamiento): cada caso parte de un tipo, va al paso de
+ * cada opción y la activa con su control (botón o interruptor); después "Ver en acción" si la opción
+ * tiene secuencia propia.
+ */
+const NUEVAS = [
+  { tipo: 'furgon', opciones: [['especificos', 'plataformaElevadora', 'rebatible']], accion: ['estudio', 'exterior'] },
+  { tipo: 'furgon', previas: [['especificos', 'variante', 'sider']], opciones: [['especificos', 'plataformaElevadora', 'retractil']], accion: ['estudio'] },
+  { tipo: 'plataforma', opciones: [['especificos', 'plataformaElevadora', 'rebatible']], accion: ['estudio'] },
+  {
+    tipo: 'tolva',
+    opciones: [['rodado', 'bascula', true], ['rodado', 'presionNeumaticos', true], ['rodado', 'patas', 'dosVelocidades'], ['rodado', 'chasisGalvanizado', true], ['accesorios', 'gps', true], ['accesorios', 'camaraRetroceso', true], ['accesorios', 'protLaterales', 'aluminio'], ['especificos', 'sinfin', true]],
+    accion: ['estudio', 'exterior'],
+  },
+  { tipo: 'plataforma', previas: [['especificos', 'plataformaElevadora', 'sin']], opciones: [['especificos', 'rampas', true], ['especificos', 'twistlocks', '2040'], ['especificos', 'guinche', true], ['especificos', 'kitAmarre', true]], accion: ['estudio', 'exterior'] },
+  { tipo: 'furgon', previas: [['especificos', 'variante', 'furgon'], ['especificos', 'plataformaElevadora', 'sin']], opciones: [['especificos', 'puertaLateral', true], ['especificos', 'isotermica', true], ['accesorios', 'portapallets', true]], accion: ['estudio'] },
+  { tipo: 'furgon', previas: [['especificos', 'variante', 'sider'], ['especificos', 'plataformaElevadora', 'sin']], opciones: [['especificos', 'kitAmarreSider', true]], accion: [] },
+  { tipo: 'batea', opciones: [['especificos', 'portonNeumatico', true]], accion: ['estudio', 'exterior'] },
+];
+
+/** Activa una opción con su control en el panel (o, si no está a la vista, con el estado). */
+async function clickOpt(page, key, value) {
+  const how = await page.evaluate(([k, v]) => {
+    const b = document.querySelector(`[data-opt="${k}:${v}"]`);
+    if (b) {
+      if (b.getAttribute('aria-checked') !== 'true' && !b.classList.contains('is-on')) b.click();
+      return 'botón';
+    }
+    const row = document.querySelector(`.row-option[data-opt="${k}"]`);
+    const sw = row && row.querySelector('button[role="switch"], input[type="checkbox"]');
+    if (sw) {
+      const on = sw.getAttribute('aria-checked') === 'true' || sw.checked === true;
+      if (on !== (v === true)) sw.click();
+      return 'interruptor';
+    }
+    return null;
+  }, [key, value]);
+  if (!how) await page.evaluate(([k, v]) => window.__store.getState().setOption(k, v), [key, value]);
+  return how ?? 'estado';
+}
+
+async function goPaso(page, paso) {
+  await page.locator(`[data-paso="${paso}"]`).first().evaluate((el) => el.click());
+  await settle(page, { min: 300, max: 6000 });
+}
+
+async function opcionesNuevas(page, results) {
+  for (const caso of NUEVAS) {
+    await goPaso(page, 'tipo');
+    await step(page, results, `nueva/${caso.tipo}: tipo → ${caso.tipo}`, async () => {
+      const card = page.locator(`[data-tipo="${caso.tipo}"]`);
+      if (await card.count()) await card.first().evaluate((el) => el.click());
+      else await page.evaluate((t) => window.__store.getState().setTipo(t), caso.tipo);
+    });
+    for (const [paso, k, v] of caso.previas ?? []) {
+      await goPaso(page, paso);
+      await clickOpt(page, k, v);
+      await settle(page);
+    }
+    for (const [paso, k, v] of caso.opciones) {
+      await goPaso(page, paso);
+      await step(page, results, `nueva/${caso.tipo}: ${k}=${v}`, () => clickOpt(page, k, v));
+      const sel = await page.evaluate((k) => window.__store.getState().config.sel[k], k);
+      if (sel !== v) results[results.length - 1].aviso = `quedó ${k}=${sel}`;
+    }
+    for (const env of caso.accion) {
+      if (env === 'exterior' && !(await setScene(page, 'exterior'))) continue;
+      await settle(page, { min: 800 });
+      await verEnAccion(page, results, `nueva/${caso.tipo} ${env}`);
+      if (env === 'exterior') {
+        await setScene(page, 'estudio');
+        await settle(page);
+      }
+    }
+  }
+}
+
 /* ---------------------------------------------------------------- recorrido */
 
 async function runProfile(browser, prof) {
@@ -419,6 +496,9 @@ async function runProfile(browser, prof) {
   await settle(page, { min: 1500, max: 15000 });
 
   const SOLO_RUTA = args.solo === 'ruta';
+  if (args.solo === 'nuevas') {
+    await opcionesNuevas(page, results);
+  } else {
   if (!SOLO_RUTA) await step(page, results, 'estudio: órbita de cámara 3 s', () => orbit(page));
   // Refinado: quieto 8 s (se activa y acumula muestras) y después se corta con una órbita.
   if (!SOLO_RUTA) {
@@ -454,6 +534,9 @@ async function runProfile(browser, prof) {
       await settle(page);
     }
   }
+
+  // Opciones nuevas (plataforma elevadora y equipamiento), con su "Ver en acción".
+  await opcionesNuevas(page, results);
 
   // Cambios de escena: Estudio → Exterior → Ruta → Estudio.
   for (const id of ['exterior', 'ruta', 'estudio']) {
@@ -512,6 +595,7 @@ async function runProfile(browser, prof) {
     await setScene(page, 'estudio');
   } else {
     results.push({ accion: 'ruta: circular / frenar / abrir / cerrar / arrancar', omitida: 'la escena Ruta todavía no existe (Fase 3-4)' });
+  }
   }
 
   const medidas = results.filter((r) => !r.omitida && !r.error);

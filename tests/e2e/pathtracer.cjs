@@ -38,11 +38,13 @@ function jsSegments(profile, glNames) {
   const self = new Map();
   for (let i = best.from; i <= best.to && best.ms > 0; i++) {
     if (kind(profile.samples[i]) === 'gl') continue;
-    let label = null;
-    for (let k = profile.samples[i]; k != null && !label; k = parent.get(k)) {
+    // Primera función con nombre del código propio y las dos que la llaman (línea:columna, base 1).
+    const chain = [];
+    for (let k = profile.samples[i]; k != null && chain.length < 3; k = parent.get(k)) {
       const cf = byId.get(k).callFrame;
-      if (cf.functionName && /index-|Effects-|post-|PathTrace|pathTrace/.test(cf.url)) label = `${cf.functionName} ${cf.url.split('/').pop()}:${cf.lineNumber}`;
+      if (cf.functionName && /index-|Effects-|post-|PathTrace|pathTrace/.test(cf.url)) chain.push(`${cf.functionName} ${cf.url.split('/').pop()}:${cf.lineNumber + 1}:${cf.columnNumber + 1}`);
     }
+    const label = chain.length ? chain.join(' ← ') : null;
     const cf = byId.get(profile.samples[i]).callFrame;
     const key = label || `${cf.functionName || '(anon)'} ${cf.url.split('/').pop()}`;
     self.set(key, (self.get(key) || 0) + (profile.timeDeltas[i] || 0) / 1000);
@@ -50,8 +52,13 @@ function jsSegments(profile, glNames) {
   return { max: +best.ms.toFixed(1), top: [...self.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} ${v.toFixed(1)} ms`) };
 }
 
+// PT_PERFIL=cpu4: la misma pantalla de escritorio con la CPU 4× más lenta (el path tracer solo se
+// usa en escritorio: en celulares el refinado es la opción B y no hay nada que preparar).
+const LENTO = process.env.PT_PERFIL === 'cpu4';
+const SUF = LENTO ? '-cpu4' : '';
+
 async function run() {
-  const report = new Report('pathtracer');
+  const report = new Report('pathtracer' + SUF);
   const browser = await launch();
   const { page, errors } = await openApp(browser, { url: '/?pt=1&debug=1&calidad=alta', fast: false });
   await page.evaluate(() => {
@@ -69,6 +76,7 @@ async function run() {
   // Perfil de CPU durante la preparación: tramos de JavaScript (el trabajo nativo —llamadas GL que
   // esperan al rasterizador por software— corta el tramo).
   const cdp = await page.context().newCDPSession(page);
+  if (LENTO) await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   await cdp.send('Profiler.enable');
   await cdp.send('Profiler.setSamplingInterval', { interval: 250 });
   await cdp.send('Profiler.start');
@@ -77,7 +85,7 @@ async function run() {
   await page.mouse.move(600, 400);
   await page.keyboard.press('Shift');
   let listo = false;
-  for (let i = 0; i < 120 && !listo; i++) {
+  for (let i = 0; i < (LENTO ? 300 : 120) && !listo; i++) {
     await sleep(2000);
     listo = await page.evaluate(() => /listo|muestras/.test(window.__refine?.pt ?? '') || (window.__pt?.pt?.samples ?? 0) > 0);
   }
@@ -92,6 +100,7 @@ async function run() {
   report.ok('el panel de debug muestra el avance ("preparando N %")', pasos.some((m) => /preparando \d+ %/.test(m)), pasos.slice(0, 8).join(' → '));
   report.ok('el path tracer queda listo', listo, pasos[pasos.length - 1] ?? '');
   const maxStep = data.build?.maxStepMs ?? null;
+  report.ok('tramo máx de la preparación (panel de debug) ≤ 8 ms', maxStep !== null && maxStep <= 8, `${maxStep?.toFixed?.(1)} ms${data.build?.steps?.length ? ' · ' + data.build.steps.join(', ') : ''}`);
   // Con dibujo por software, cada llamada GL espera a que el rasterizador termine lo que tiene en cola
   // (los tramos con subidas de textura miden esa espera, no el trabajo del tramo). El JavaScript de cada
   // tramo sí se mide: ese es el presupuesto de 8 ms.
@@ -99,8 +108,8 @@ async function run() {
   // Los tramos de ≤ 8 ms se piden solo sin compilación en paralelo, y en ese caso se usa la opción B.
   report.ok('tramos de JavaScript de la preparación y del arranque ≤ 50 ms', js.max <= 50, `más largo: ${js.max} ms (${js.top.join('; ')}) · con esperas GL de SwiftShader: ${maxStep?.toFixed?.(1)} ms`);
   report.ok('sin errores de consola', errors.length === 0, errors.slice(0, 2).join(' | '));
-  fs.writeFileSync(path.join(ROOT, 'docs', 'capturas', 'verificacion', 'pathtracer.json'), JSON.stringify(report.data, null, 2));
-  await page.screenshot({ path: path.join(ROOT, 'docs', 'capturas', 'verificacion', 'pathtracer-debug.png') });
+  fs.writeFileSync(path.join(ROOT, 'docs', 'capturas', 'verificacion', 'pathtracer' + SUF + '.json'), JSON.stringify(report.data, null, 2));
+  await page.screenshot({ path: path.join(ROOT, "docs", "capturas", "verificacion", "pathtracer-debug" + SUF + ".png"), timeout: 120000 }).catch((e) => console.log("captura:", String(e).slice(0, 80)));
   await browser.close();
   report.save();
   return report;

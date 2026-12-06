@@ -28,7 +28,7 @@ export type PTWorkerIn =
   | { type: 'mesh'; list: { geo: number; matrix: number[]; mat: number | number[] }[] }
   | { type: 'build'; token: number; materials: number }
   /** Entorno equirectangular (RGBA float): mapa en media precisión y tablas de muestreo por importancia. */
-  | { type: 'env'; token: number; data: Float32Array; width: number; height: number };
+  | { type: 'env'; token: number; data: Float32Array | Uint16Array; width: number; height: number };
 
 export interface PTTexData {
   data: ArrayBufferView;
@@ -87,8 +87,13 @@ self.onmessage = (e: MessageEvent<PTWorkerIn>) => {
     meshes.push(...m.list);
   } else if (m.type === 'env') {
     // Mismo cálculo que hace la biblioteca en el hilo principal (EquirectHdrInfoUniform.updateFrom).
-    const half = new Uint16Array(m.data.length);
-    for (let i = 0; i < m.data.length; i++) half[i] = DataUtils.toHalfFloat(m.data[i]);
+    // Llega en media precisión (se usa tal cual) o en float (se convierte acá, fuera del hilo principal).
+    let half: Uint16Array<ArrayBuffer>;
+    if (m.data instanceof Uint16Array) half = m.data as Uint16Array<ArrayBuffer>;
+    else {
+      half = new Uint16Array(m.data.length);
+      for (let i = 0; i < m.data.length; i++) half[i] = DataUtils.toHalfFloat(m.data[i]);
+    }
     const tex = new DataTexture(half, m.width, m.height, RGBAFormat, HalfFloatType);
     tex.minFilter = LinearFilter;
     tex.magFilter = LinearFilter;

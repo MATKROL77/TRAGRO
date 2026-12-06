@@ -71,8 +71,8 @@ def js(method, path, payload):
 
 
 def cache_class(rel):
-    if rel == 'index.html':
-        return 0  # siempre fresco
+    if rel == 'index.html' or rel.startswith('bench/'):
+        return 0  # siempre fresco (el benchmark se vuelve a publicar con el mismo nombre)
     return 2 if rel.startswith('static/') else 1  # /static lleva hash en el nombre
 
 

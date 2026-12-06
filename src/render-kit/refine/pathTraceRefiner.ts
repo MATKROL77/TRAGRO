@@ -12,6 +12,8 @@ import { DenoiseMaterial, WebGLPathTracer } from 'three-gpu-pathtracer';
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import { CubeToEquirectGenerator } from 'three-gpu-pathtracer/src/utils/CubeToEquirectGenerator.js';
 import { getTextures } from 'three-gpu-pathtracer/src/core/utils/sceneUpdateUtils.js';
+import { StratifiedSampler } from 'three-gpu-pathtracer/src/uniforms/stratified/StratifiedSampler.js';
+import { RenderTarget2DArray } from 'three-gpu-pathtracer/src/uniforms/RenderTarget2DArray.js';
 import type { EquirectHdrInfoUniform } from 'three-gpu-pathtracer/src/uniforms/EquirectHdrInfoUniform.js';
 import type { PTAttr, PTEnvOut, PTTexData, PTWorkerIn, PTWorkerOut } from './ptSceneWorker';
 
@@ -94,15 +96,33 @@ function lightScene(src: PTSource): THREE.Scene {
 
 const PT_ATTRS = ['position', 'normal', 'tangent', 'color', 'uv', 'uv2'];
 
-/** Copia de un atributo para mandar al worker (se transfiere, no se vuelve a copiar). */
-function copyAttr(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute): PTAttr {
+/** Elementos por pedazo al copiar atributos grandes (entre pedazo y pedazo se puede ceder el hilo). */
+const COPY_CHUNK = 1 << 14;
+
+/** Copia de un arreglo de a pedazos; `budget` cede el hilo cuando el tramo ya usó su presupuesto. */
+async function copySliced<T extends PTAttr['array']>(src: T, n: number, budget: () => Promise<void>): Promise<T> {
+  const out = new (src.constructor as new (n: number) => T)(n);
+  for (let i = 0; i < n; i += COPY_CHUNK) {
+    out.set(src.subarray(i, Math.min(n, i + COPY_CHUNK)) as unknown as ArrayLike<number>, i);
+    await budget();
+  }
+  return out;
+}
+
+/** Copia de un atributo para mandar al worker (se transfiere, no se vuelve a copiar), de a pedazos. */
+async function copyAttr(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute, budget: () => Promise<void>): Promise<PTAttr> {
+  const n = a.count * a.itemSize;
   if ((a as THREE.InterleavedBufferAttribute).isInterleavedBufferAttribute) {
-    const out = new Float32Array(a.count * a.itemSize);
-    for (let i = 0; i < a.count; i++) for (let k = 0; k < a.itemSize; k++) out[i * a.itemSize + k] = a.getComponent(i, k);
+    const out = new Float32Array(n);
+    const step = Math.max(1, Math.floor(COPY_CHUNK / a.itemSize));
+    for (let i0 = 0; i0 < a.count; i0 += step) {
+      for (let i = i0; i < Math.min(a.count, i0 + step); i++) for (let k = 0; k < a.itemSize; k++) out[i * a.itemSize + k] = a.getComponent(i, k);
+      await budget();
+    }
     return { array: out, itemSize: a.itemSize, normalized: a.normalized };
   }
-  const arr = (a as THREE.BufferAttribute).array as Float32Array;
-  return { array: arr.slice(0, a.count * a.itemSize), itemSize: a.itemSize, normalized: a.normalized };
+  const arr = (a as THREE.BufferAttribute).array as PTAttr['array'];
+  return { array: await copySliced(arr, n, budget), itemSize: a.itemSize, normalized: a.normalized };
 }
 
 /** Cede el hilo principal hasta el próximo momento ocioso (o el próximo turno, sin idle). */
@@ -112,7 +132,48 @@ function yieldIdle(): Promise<void> {
 }
 
 /** Presupuesto por tramo del hilo principal mientras se prepara (ms). */
-const SLICE_MS = 6;
+const SLICE_MS = 5;
+/** Bytes por franja al subir la textura de atributos (por capas) a la GPU. */
+const UPLOAD_BYTES = 1 << 20;
+
+/** Textura por capas de los materiales (RenderTarget2DArray de la biblioteca), propia para poder copiarla de a franjas. */
+interface LayerTarget extends THREE.WebGLArrayRenderTarget {
+  hashes: (string | null)[];
+  fsQuad: FullScreenQuad & { material: THREE.Material & { map: THREE.Texture | null } };
+}
+
+/** Franjas en que se copia cada textura de material a su capa (una franja por tramo). */
+const COPY_BANDS = 2;
+
+/** Tamaño de la franja siguiente según lo que tardó la última: mitad si pasó el margen, doble si sobró. */
+function adapt(size: number, ms: number, min: number, max: number): number {
+  if (ms > SLICE_MS * 0.6) return Math.max(min, Math.floor(size / 2));
+  if (ms < SLICE_MS * 0.15) return Math.min(max, size * 2);
+  return size;
+}
+
+/** Formato de WebGL y componentes por texel de las texturas de datos que arma el worker. */
+function glFormat(glc: WebGL2RenderingContext, format: number, type: number): { format: number; type: number; comps: number } | null {
+  const f: Record<number, [number, number]> = {
+    [THREE.RGBAFormat]: [glc.RGBA, 4],
+    [THREE.RGFormat]: [glc.RG, 2],
+    [THREE.RedFormat]: [glc.RED, 1],
+    [THREE.RGBAIntegerFormat]: [glc.RGBA_INTEGER, 4],
+    [THREE.RGIntegerFormat]: [glc.RG_INTEGER, 2],
+    [THREE.RedIntegerFormat]: [glc.RED_INTEGER, 1],
+  };
+  const t: Record<number, number> = { [THREE.FloatType]: glc.FLOAT, [THREE.UnsignedIntType]: glc.UNSIGNED_INT, [THREE.IntType]: glc.INT, [THREE.HalfFloatType]: glc.HALF_FLOAT };
+  if (!f[format] || !t[type]) return null;
+  return { format: f[format][0], type: t[type], comps: f[format][1] };
+}
+
+/** Tabla de muestreo estratificado de la biblioteca (StratifiedSamplesTexture). */
+interface StratifiedTex extends THREE.DataTexture {
+  strata: number;
+  random: () => number;
+  next: () => void;
+  sampler: { samples: Float32Array; strataCount: number; next: () => Float32Array; reshuffle: () => void; reset: () => void } | null;
+}
 
 function setTex(t: THREE.Texture, d: PTTexData): void {
   const img = t.image as { width?: number; height?: number; depth?: number } | null;
@@ -123,6 +184,49 @@ function setTex(t: THREE.Texture, d: PTTexData): void {
   t.type = d.type as THREE.TextureDataType;
   if (d.internalFormat) (t as unknown as { internalFormat: string }).internalFormat = d.internalFormat;
   t.needsUpdate = true;
+}
+
+/**
+ * Lo mismo que StratifiedSamplesTexture.init(count, depth) seguido de next(), de a tramos: cada
+ * dimensión es un muestreador con su tabla de estratos, que se baraja la primera vez que se usa.
+ */
+async function prepareStratified(tex: StratifiedTex, count: number, depth: number, step: (n: string) => void, idle: () => Promise<void>): Promise<void> {
+  if (tex.image.width === depth && tex.image.height === count && tex.sampler !== null) {
+    tex.next();
+    return;
+  }
+  const n = count * depth;
+  const combined = new Float32Array(n * 4);
+  const parts: StratifiedSampler[] = [];
+  await idle();
+  let t = performance.now();
+  for (let k = 0; k < n; k++) {
+    const s = new StratifiedSampler(tex.strata, 4, tex.random);
+    s.samples = new Float32Array(combined.buffer, k * 16, 4);
+    s.next();
+    parts.push(s);
+    // Presupuesto más corto: cada estrato deja basura (tablas nuevas) y la recolección cae en el tramo.
+    if (performance.now() - t > SLICE_MS * 0.6 && k < n - 1) {
+      step(`tabla de muestreo hasta ${k}`);
+      await idle();
+      t = performance.now();
+    }
+  }
+  tex.sampler = {
+    samples: combined,
+    strataCount: tex.strata,
+    next: () => {
+      for (const s of parts) s.next();
+      return combined;
+    },
+    reshuffle: () => parts.forEach((s) => s.reshuffle()),
+    reset: () => parts.forEach((s) => s.reset()),
+  };
+  tex.image = { data: combined, width: depth, height: count } as unknown as typeof tex.image;
+  tex.dispose();
+  tex.needsUpdate = true;
+  step('tabla de muestreo');
+  await idle();
 }
 
 export class PathTraceRefiner {
@@ -176,6 +280,11 @@ export class PathTraceRefiner {
       if (d > 8) steps.push(`${name} ${d.toFixed(0)} ms`);
       stepT = now;
     };
+    /** Espera un momento ocioso; el tramo siguiente se mide desde que se retoma (la espera no es trabajo). */
+    const idle = async () => {
+      await yieldIdle();
+      stepT = performance.now();
+    };
     const post = (m: PTWorkerIn, transfer: Transferable[] = []) => this.worker.postMessage(m, transfer);
     post({ type: 'reset' });
     const entries = collect(src);
@@ -196,8 +305,16 @@ export class PathTraceRefiner {
       geoIds.set(e.geometry, geoList.length);
       geoList.push(e.geometry);
     }
-    // 1. Geometrías, en tramos de pocos milisegundos.
+    // 1. Geometrías, en tramos de pocos milisegundos (los atributos grandes, de a pedazos).
     let t = performance.now();
+    let label = '';
+    const budget = async () => {
+      // Con margen: el pedazo siguiente (y una recolección de basura) entran en el mismo tramo.
+      if (performance.now() - t <= SLICE_MS * 0.6) return;
+      step(label);
+      await idle();
+      t = performance.now();
+    };
     for (let i = 0; i < geoList.length; i++) {
       if (cancelled?.() || token !== this.token) return false;
       const g = geoList[i];
@@ -206,23 +323,23 @@ export class PathTraceRefiner {
       for (const name of PT_ATTRS) {
         const a = g.getAttribute(name);
         if (!a) continue;
-        const c = copyAttr(a);
+        label = `geometría ${i} (${name})`;
+        const c = await copyAttr(a, budget);
         attrs[name] = c;
         transfer.push(c.array.buffer as ArrayBuffer);
       }
       let index: PTAttr | null = null;
       if (g.index) {
-        index = { array: (g.index.array as Uint32Array).slice(), itemSize: 1, normalized: false };
+        label = `geometría ${i} (índice)`;
+        const src = g.index.array as PTAttr['array'];
+        index = { array: await copySliced(src, src.length, budget), itemSize: 1, normalized: false };
         transfer.push(index.array.buffer as ArrayBuffer);
       }
+      if (cancelled?.() || token !== this.token) return false;
       post({ type: 'geo', id: i, attrs, index, groups: g.groups.map((gr) => ({ start: gr.start, count: gr.count, materialIndex: gr.materialIndex ?? 0 })) }, transfer);
       onProgress?.(0.05 + 0.35 * ((i + 1) / geoList.length));
-      if (performance.now() - t > SLICE_MS) {
-        step(`geometrías hasta ${i}`);
-        await yieldIdle();
-        t = performance.now();
-        stepT = t;
-      }
+      label = `geometrías hasta ${i}`;
+      await budget();
     }
     step('geometrías');
     post({ type: 'mesh', list: entries.map((e) => ({ geo: geoIds.get(e.geometry) ?? 0, matrix: e.matrix.toArray(), mat: Array.isArray(e.material) ? e.material.map(mi) : mi(e.material) })) });
@@ -271,19 +388,20 @@ export class PathTraceRefiner {
       stepT = performance.now();
       if (cancelled?.() || token !== this.token) return false;
       const arr = tex as THREE.DataArrayTexture;
-      if (arr.isDataArrayTexture && d.depth) {
-        // Textura por capas (atributos): se sube de a una capa por tramo.
-        for (let layer = 0; layer < d.depth; layer++) {
-          arr.addLayerUpdate(layer);
-          arr.needsUpdate = true;
-          this.gl.initTexture(arr);
-          step(`subida ${i}.${layer}`);
-          await yieldIdle();
-          stepT = performance.now();
+      // Se reserva sin datos y se sube de a franjas de ~1 MB por tramo.
+      if (!(await this.uploadInBands(tex as THREE.DataTexture, d, String(i), step, idle))) {
+        if (arr.isDataArrayTexture && d.depth) {
+          for (let layer = 0; layer < d.depth; layer++) {
+            arr.addLayerUpdate(layer);
+            arr.needsUpdate = true;
+            this.gl.initTexture(arr);
+            step(`subida ${i}.${layer}`);
+            await idle();
+          }
+        } else {
+          this.gl.initTexture(tex);
+          step(`subida ${i}`);
         }
-      } else {
-        this.gl.initTexture(tex);
-        step(`subida ${i}`);
       }
       onProgress?.(0.75 + 0.15 * ((i + 1) / pairs.length));
     }
@@ -296,8 +414,8 @@ export class PathTraceRefiner {
     step('cámara');
     // Texturas de los materiales en la textura por capas del path tracer: de a una capa por tramo
     // (después updateMaterials las encuentra ya copiadas y solo empaqueta los datos de materiales).
-    await this.prewarmMaterialTextures(pt._materials, step);
-    stepT = performance.now();
+    await this.prewarmMaterialTextures(pt._materials, step, idle);
+    if (cancelled?.() || token !== this.token) return false;
     {
       // Lo mismo que updateMaterials(), en dos tramos.
       const m = (pt as unknown as { _pathTracer: { material: { textures: { setTextures: (r: THREE.WebGLRenderer, t: THREE.Texture[], w: number, h: number) => void }; materials: { updateFrom: (m: THREE.Material[], t: THREE.Texture[]) => void } } } })._pathTracer.material;
@@ -315,15 +433,9 @@ export class PathTraceRefiner {
     {
       // Tabla de muestreo estratificado: la biblioteca la arma y la baraja entera (~1 M índices) en la
       // primera muestra. Se hace acá, en un momento ocioso, y no en el primer cuadro del path tracer.
-      const mat = (pt as unknown as { _pathTracer: { material: { bounces: number; transmissiveBounces: number; stratifiedTexture: { init: (a: number, b: number) => void; next: () => void } } } })._pathTracer.material;
-      mat.stratifiedTexture.init(20, mat.bounces + mat.transmissiveBounces + 5);
-      step('tabla de muestreo');
-      await yieldIdle();
-      stepT = performance.now();
-      mat.stratifiedTexture.next();
-      step('barajado de la tabla');
-      await yieldIdle();
-      stepT = performance.now();
+      // Se arma de a pocos estratos por tramo (son 320 tablas de 4096 entradas, barajadas).
+      const mat = (pt as unknown as { _pathTracer: { material: { bounces: number; transmissiveBounces: number; stratifiedTexture: StratifiedTex } } })._pathTracer.material;
+      await prepareStratified(mat.stratifiedTexture, 20, mat.bounces + mat.transmissiveBounces + 5, step, idle);
     }
     // Entorno: equirectangular en la GPU con lectura asíncrona y tablas de muestreo en el worker
     // (la biblioteca lo hace todo en el hilo principal: medio segundo trabado).
@@ -344,25 +456,135 @@ export class PathTraceRefiner {
   private envSource: THREE.Texture | null = null;
 
   /**
-   * Copia las texturas de los materiales a la textura por capas del path tracer de a una por tramo:
-   * se llama a setTextures con la lista completa pero con las capas que faltan en null (las nulas no
-   * se dibujan y las ya copiadas tienen el mismo hash): cada llamada dibuja una sola capa.
+   * Sube una textura de datos (2D o por capas) de a franjas de filas, con texSubImage directo: primero
+   * la reserva sin datos (three solo hace texStorage) y después cada tramo sube ~1 MB. Devuelve false
+   * si el formato no es uno de los conocidos, y entonces la sube three entera (o de a capas).
    */
-  private async prewarmMaterialTextures(materials: THREE.Material[], step: (n: string) => void): Promise<void> {
-    const tex = (this.pt as unknown as { _pathTracer: { material: { textures: { setTextures?: (r: THREE.WebGLRenderer, t: (THREE.Texture | null)[], w: number, h: number) => void } } } })._pathTracer.material.textures;
-    if (!tex?.setTextures) return;
+  private async uploadInBands(tex: THREE.DataTexture | THREE.DataArrayTexture, d: PTTexData, name: string, step: (n: string) => void, idle: () => Promise<void>): Promise<boolean> {
+    const glc = this.gl.getContext() as WebGL2RenderingContext;
+    const fmt = glFormat(glc, d.format, d.type);
+    const data = d.data as Float32Array | Uint32Array | Int32Array | Uint16Array;
+    if (!fmt || !ArrayBuffer.isView(data)) return false;
+    const src = tex.source as THREE.Source & { dataReady: boolean };
+    src.dataReady = false;
+    tex.needsUpdate = true;
+    this.gl.initTexture(tex);
+    src.dataReady = true;
+    step(`reserva ${name}`);
+    const handle = (this.gl.properties.get(tex) as { __webglTexture?: WebGLTexture }).__webglTexture;
+    if (!handle) return false;
+    const layered = (tex as THREE.DataArrayTexture).isDataArrayTexture === true;
+    const target = layered ? glc.TEXTURE_2D_ARRAY : glc.TEXTURE_2D;
+    const rowElems = d.width * fmt.comps;
+    const maxRows = Math.max(1, Math.floor(UPLOAD_BYTES / (rowElems * data.BYTES_PER_ELEMENT)));
+    // Franjas adaptativas: si una tarda más que el margen, la siguiente es de la mitad de filas.
+    let rows = Math.max(1, maxRows >> 2);
+    const depth = layered ? (d.depth ?? 1) : 1;
+    for (let layer = 0; layer < depth; layer++) {
+      for (let y = 0; y < d.height; ) {
+        await idle();
+        const h = Math.min(rows, d.height - y);
+        const t0 = performance.now();
+        this.gl.state.bindTexture(target, handle);
+        glc.pixelStorei(glc.UNPACK_FLIP_Y_WEBGL, false);
+        glc.pixelStorei(glc.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        glc.pixelStorei(glc.UNPACK_ALIGNMENT, 4);
+        const offset = (layer * d.height + y) * rowElems;
+        if (layered) glc.texSubImage3D(target, 0, 0, y, layer, d.width, h, 1, fmt.format, fmt.type, data, offset);
+        else glc.texSubImage2D(target, 0, 0, y, d.width, h, fmt.format, fmt.type, data, offset);
+        step(`subida ${name} ${layer}.${y}`);
+        y += h;
+        rows = adapt(rows, performance.now() - t0, 1, maxRows);
+      }
+    }
+    return true;
+  }
+
+  /** Textura por capas propia para los materiales (reemplaza a la de la biblioteca en el material). */
+  private layers: LayerTarget | null = null;
+
+  /**
+   * Copia las texturas de los materiales a la textura por capas del path tracer: en un tramo se
+   * reserva, y después en cada tramo se sube una textura de origen o se dibuja una franja de una capa
+   * (con tijera). Cada capa queda con la misma firma que pone la biblioteca, así updateMaterials /
+   * setTextures ya no dibujan nada.
+   */
+  private async prewarmMaterialTextures(materials: THREE.Material[], step: (n: string) => void, idle: () => Promise<void>): Promise<void> {
+    const mat = (this.pt as unknown as { _pathTracer: { material: { textures: THREE.Texture } } })._pathTracer.material;
+    if (!this.layers) this.layers = new RenderTarget2DArray() as unknown as LayerTarget;
+    const target = this.layers;
+    if (mat.textures !== target.texture) mat.textures = target.texture;
     const textures = getTextures(materials);
-    const { x, y } = this.pt.textureSize;
-    for (let k = 1; k <= textures.length; k++) {
-      await yieldIdle();
-      tex.setTextures(this.gl, textures.map((t, i) => (i < k ? t : null)), x, y);
-      step(`textura de material ${k - 1}`);
+    const { x: w, y: h } = this.pt.textureSize;
+    const depth = textures.length || 1;
+    const gl = this.gl;
+    await idle();
+    if (target.width !== w || target.height !== h || target.depth !== depth) {
+      target.setSize(w, h, depth);
+      target.hashes = new Array(depth).fill(null);
+    }
+    gl.initRenderTarget(target);
+    step('reserva de la textura de materiales');
+    // Programa de la copia: se compila antes, en su tramo (asíncrono con KHR_parallel_shader_compile),
+    // y no dentro de la primera franja.
+    const quad = (target.fsQuad as unknown as { _mesh?: THREE.Mesh })._mesh;
+    if (quad && textures.length) {
+      await idle();
+      const prevTarget = gl.getRenderTarget();
+      target.fsQuad.material.map = textures[0];
+      gl.setRenderTarget(target, 0);
+      const ready = (gl as THREE.WebGLRenderer & { compileAsync?: (o: THREE.Object3D, c: THREE.Camera) => Promise<unknown> }).compileAsync?.(quad, new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1));
+      gl.setRenderTarget(prevTarget);
+      target.fsQuad.material.map = null;
+      step('compilación de la copia');
+      await ready;
+      await idle();
+    }
+    let band = Math.ceil(h / COPY_BANDS);
+    const clear = new THREE.Color();
+    for (let i = 0; i < textures.length; i++) {
+      const tex = textures[i];
+      const hash = `${tex.uuid}:${tex.version}`;
+      if (target.hashes[i] === hash && !(tex as unknown as { isWebGLRenderTarget?: boolean }).isWebGLRenderTarget) continue;
+      await idle();
+      gl.initTexture(tex);
+      step(`subida de textura de material ${i}`);
+      for (let y = 0, b = 0; y < h; b++) {
+        await idle();
+        const t0 = performance.now();
+        const bh = Math.min(band, h - y);
+        const prevTarget = gl.getRenderTarget();
+        const prevTone = gl.toneMapping;
+        const prevAlpha = gl.getClearAlpha();
+        gl.getClearColor(clear);
+        gl.setClearColor(0, 0);
+        gl.toneMapping = THREE.NoToneMapping;
+        tex.matrixAutoUpdate = false;
+        tex.matrix.identity();
+        target.fsQuad.material.map = tex;
+        target.scissor.set(0, y, w, bh);
+        target.scissorTest = true;
+        gl.setRenderTarget(target, i);
+        target.fsQuad.render(gl);
+        target.scissorTest = false;
+        target.scissor.set(0, 0, w, h);
+        tex.updateMatrix();
+        tex.matrixAutoUpdate = true;
+        target.fsQuad.material.map = null;
+        gl.setClearColor(clear, prevAlpha);
+        gl.setRenderTarget(prevTarget);
+        gl.toneMapping = prevTone;
+        step(`textura de material ${i}, franja ${b}`);
+        y += bh;
+        band = adapt(band, performance.now() - t0, 16, Math.ceil(h / COPY_BANDS));
+      }
+      target.hashes[i] = hash;
     }
   }
 
   private async prepareEnvironment(env: THREE.Texture | null): Promise<void> {
     if (!env || env === this.envSource) return;
-    let data: Float32Array;
+    let data: Float32Array | Uint16Array;
     let width: number;
     let height: number;
     if ((env as THREE.CubeTexture).isCubeTexture) {
@@ -395,9 +617,8 @@ export class PathTraceRefiner {
       const img = env.image as { data: ArrayLike<number>; width: number; height: number };
       width = img.width;
       height = img.height;
-      data = new Float32Array(img.data.length);
-      const half = env.type === THREE.HalfFloatType;
-      for (let i = 0; i < img.data.length; i++) data[i] = half ? THREE.DataUtils.fromHalfFloat(img.data[i]) : img.data[i];
+      // Copia directa (media precisión o float): la conversión la hace el worker.
+      data = env.type === THREE.HalfFloatType ? new Uint16Array(img.data) : new Float32Array(img.data);
     }
     const token = ++this.token;
     const res = await new Promise<PTEnvOut>((resolve) => {
@@ -484,6 +705,7 @@ export class PathTraceRefiner {
     this.worker.terminate();
     this.denoised.dispose();
     this.denoiser.dispose();
+    this.layers?.dispose();
     (this.pt as unknown as { dispose?: () => void }).dispose?.();
   }
 }

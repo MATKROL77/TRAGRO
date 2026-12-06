@@ -1,0 +1,260 @@
+{
+  "log": [
+    [
+      10119,
+      "preparando 0 %"
+    ],
+    [
+      12358,
+      "preparando 11 %"
+    ],
+    [
+      15093,
+      "preparando 13 %"
+    ],
+    [
+      19010,
+      "preparando 14 %"
+    ],
+    [
+      19207,
+      "preparando 15 %"
+    ],
+    [
+      19233,
+      "preparando 17 %"
+    ],
+    [
+      19240,
+      "preparando 27 %"
+    ],
+    [
+      19256,
+      "preparando 33 %"
+    ],
+    [
+      19355,
+      "preparando 34 %"
+    ],
+    [
+      19483,
+      "preparando 35 %"
+    ],
+    [
+      22181,
+      "preparando 45 %"
+    ],
+    [
+      23439,
+      "preparando 75 %"
+    ],
+    [
+      24970,
+      "preparando 78 %"
+    ],
+    [
+      25086,
+      "preparando 80 %"
+    ],
+    [
+      25243,
+      "preparando 83 %"
+    ],
+    [
+      25325,
+      "preparando 85 %"
+    ],
+    [
+      26203,
+      "preparando 88 %"
+    ],
+    [
+      26224,
+      "preparando 90 %"
+    ],
+    [
+      42661,
+      "listo · worker 1364 ms · tramo máx 15.7 ms (geometrías hasta 37 16 ms, textura de material 0, franja 0 12 ms, materiales 9 ms)"
+    ]
+  ],
+  "lt": [
+    [
+      10120,
+      927
+    ],
+    [
+      11050,
+      820
+    ],
+    [
+      11893,
+      448
+    ],
+    [
+      12342,
+      967
+    ],
+    [
+      13312,
+      255
+    ],
+    [
+      13568,
+      1232
+    ],
+    [
+      14817,
+      266
+    ],
+    [
+      15083,
+      1267
+    ],
+    [
+      16372,
+      1267
+    ],
+    [
+      17939,
+      1032
+    ],
+    [
+      19261,
+      58
+    ],
+    [
+      19481,
+      1637
+    ],
+    [
+      21120,
+      926
+    ],
+    [
+      22072,
+      108
+    ],
+    [
+      22193,
+      1167
+    ],
+    [
+      23506,
+      1332
+    ],
+    [
+      25471,
+      167
+    ],
+    [
+      25645,
+      151
+    ],
+    [
+      26519,
+      3560
+    ],
+    [
+      30307,
+      57
+    ],
+    [
+      30367,
+      738
+    ],
+    [
+      31114,
+      54
+    ],
+    [
+      31173,
+      493
+    ],
+    [
+      31690,
+      1790
+    ],
+    [
+      33484,
+      993
+    ],
+    [
+      34831,
+      107
+    ],
+    [
+      34941,
+      959
+    ],
+    [
+      35925,
+      1655
+    ],
+    [
+      37599,
+      230
+    ],
+    [
+      42504,
+      66
+    ],
+    [
+      42661,
+      5056
+    ],
+    [
+      47719,
+      4661
+    ],
+    [
+      52383,
+      9717
+    ],
+    [
+      62221,
+      4718
+    ],
+    [
+      66954,
+      845
+    ],
+    [
+      67801,
+      897
+    ],
+    [
+      68706,
+      820
+    ],
+    [
+      69532,
+      875
+    ],
+    [
+      70411,
+      817
+    ]
+  ],
+  "build": {
+    "ms": 1364,
+    "triangles": 152294,
+    "maxStepMs": 15.700000000186265,
+    "steps": [
+      "geometrías hasta 37 16 ms",
+      "textura de material 0, franja 0 12 ms",
+      "materiales 9 ms"
+    ]
+  },
+  "compiled": {},
+  "panel": "fps 0 · CPU 0.0 ms · GPU 0.0 ms\ncuadro máx (5 s): 4849.8 ms  ⚠\nrender CPU máx:   20.5 ms\ncuadros 3D (5 s): 5\nprogramas: 159  draw calls: 112  triángulos: 303589\nGPU (estim.): tex 17.5 MB · geo 13.0 MB\nDPR 1.00\nrefinando 0/400 muestras (path tracing) · último corte: cámara\npath tracing: listo · worker 1364 ms · tramo máx 15.7 ms (geometrías hasta 37 16 ms, textura de material 0, franja 0 12 ms, materiales 9 ms)",
+  "ventana": [
+    19007,
+    52382
+  ],
+  "tramoJsMaxMs": 127.1,
+  "tramoJsTop": [
+    "a index-Buf87W0k.js:330:9357 ← rA index-Buf87W0k.js:330:7071 105.0 ms",
+    "(garbage collector)  17.1 ms",
+    "r.onBeforeCompile index-Buf87W0k.js:238:19145 ← a index-Buf87W0k.js:330:9357 ← rA index-Buf87W0k.js:330:7071 2.1 ms"
+  ]
+}

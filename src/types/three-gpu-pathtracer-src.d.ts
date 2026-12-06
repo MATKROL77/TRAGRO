@@ -37,3 +37,19 @@ declare module 'three-gpu-pathtracer/src/core/utils/sceneUpdateUtils.js' {
   import type { Material, Texture } from 'three';
   export function getTextures(materials: Material[]): Texture[];
 }
+declare module 'three-gpu-pathtracer/src/uniforms/stratified/StratifiedSampler.js' {
+  export class StratifiedSampler {
+    constructor(strataCount: number, dimensions: number, random?: () => number);
+    samples: Float32Array;
+    strataCount: number;
+    next(): Float32Array;
+    reshuffle(): void;
+    reset(): void;
+  }
+}
+declare module 'three-gpu-pathtracer/src/uniforms/RenderTarget2DArray.js' {
+  import { WebGLArrayRenderTarget } from 'three';
+  export class RenderTarget2DArray extends WebGLArrayRenderTarget {
+    constructor(width?: number, height?: number, options?: object);
+  }
+}

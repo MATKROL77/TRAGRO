@@ -22,6 +22,8 @@ export default {
     }
     // Aplicación de una sola página: "/" y "/embed" sirven el mismo index.html.
     if (path === '' || path === 'embed' || path === 'embed/') path = 'index.html';
+    // Resultados del benchmark: página de solo lectura.
+    else if (path === 'bench' || path === 'bench/') path = 'bench/index.html';
     let entry = MANIFEST[path];
     if (!entry) {
       if (/\.[a-z0-9]{2,5}$/i.test(path)) return new Response('No encontrado', { status: 404, headers: TEXT });
