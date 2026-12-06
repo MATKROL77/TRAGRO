@@ -229,6 +229,28 @@ async function prepareStratified(tex: StratifiedTex, count: number, depth: numbe
   await idle();
 }
 
+/**
+ * Filtro de ruido de la biblioteca con lecturas saneadas: un texel NaN/Inf de la acumulación
+ * contaminaba todo su vecindario (y, después, el Bloom toda la pantalla).
+ */
+function safeDenoiseMaterial(): THREE.Material {
+  const m = new DenoiseMaterial({ sigma: 3, kSigma: 1.5, threshold: 0.1 }) as unknown as THREE.ShaderMaterial;
+  const fn = 'float ptSafeF(float x, float lim){ return (isnan(x) || !(x == x)) ? 0.0 : clamp(x, 0.0, lim); }\nvec4 ptSafe(vec4 c){ return vec4(ptSafeF(c.r, 4096.0), ptSafeF(c.g, 4096.0), ptSafeF(c.b, 4096.0), ptSafeF(c.a, 1.0)); }\n';
+  let fs = m.fragmentShader;
+  const parts: [string, string][] = [
+    ['vec4 smartDeNoise(', `${fn}vec4 smartDeNoise(`],
+    ['texture2D( tex, uv )', 'ptSafe( texture2D( tex, uv ) )'],
+    ['texture2D( tex, uv + d / size )', 'ptSafe( texture2D( tex, uv + d / size ) )'],
+    ['return aBuff / zBuff;', 'return zBuff > 0.0 ? aBuff / zBuff : vec4( 0.0 );'],
+  ];
+  // Si la biblioteca cambia el shader, queda el original (la mezcla también sanea).
+  if (parts.every(([a]) => fs.includes(a))) {
+    for (const [a, b] of parts) fs = fs.replace(a, b);
+    m.fragmentShader = fs;
+  }
+  return m;
+}
+
 export class PathTraceRefiner {
   readonly pt: WebGLPathTracer;
   private worker = new Worker(new URL('./ptSceneWorker.ts', import.meta.url), { type: 'module' });
@@ -237,7 +259,7 @@ export class PathTraceRefiner {
   lastBuild = { ms: 0, triangles: 0, maxStepMs: 0, steps: [] as string[] };
   /** Filtro de ruido (bilateral) sobre la acumulación: fuerte con pocas muestras, suave con muchas. */
   private denoised = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false });
-  private denoiser = new FullScreenQuad(new DenoiseMaterial({ sigma: 3, kSigma: 1.5, threshold: 0.1 }) as unknown as THREE.Material);
+  private denoiser = new FullScreenQuad(safeDenoiseMaterial());
   private gl: THREE.WebGLRenderer;
   /** Firma de la escena armada (si no cambia, no se vuelve a armar). */
   signature = '';

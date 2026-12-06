@@ -276,6 +276,8 @@ export function TrailerObject() {
       gl.initTexture(tex);
       mat.map?.dispose();
       mat.map = tex;
+      // El refinado que ya arrancó se reinicia con la textura nueva (va en su firma de materiales).
+      refineControl.poke();
       invalidate();
     });
     return () => {

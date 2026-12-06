@@ -14,7 +14,9 @@ import { stage } from '../build';
 import { bar, box, boxUV, cyl, flipWinding, geoMode, pipe, rbox, stubGeometry } from '../kit/geo';
 import type { MatKey } from '../materials';
 
-const RAIL_UP = (88 * Math.PI) / 180;
+// Plegada, la baranda se acuesta hacia el centro del tanque y apoya por encima de las bocas de carga
+// (el pasamanos queda ~23 cm sobre el tope del tanque, sobre las tapas y el venteo).
+const RAIL_FOLD = Math.acos(0.23);
 
 /**
  * Superficie del tanque (o de un tabique) por revolución, escalada a la sección elíptica.
@@ -240,8 +242,8 @@ export function buildCisterna(ctx: BuildCtx): void {
     asm.into('sprung');
     ctx.updaters.push((a, nodes) => {
       const up = stage(a.accion, 0, 0.3);
-      // Plegada: −88° (acostada sobre la pasarela, hacia el centro). Levantada: 0.
-      if (nodes.railing) nodes.railing.rotation.x = -(1 - up) * RAIL_UP;
+      // Plegada: ≈77° hacia el centro (giro +x: el pasamanos va hacia +z). Levantada: 0.
+      if (nodes.railing) nodes.railing.rotation.x = (1 - up) * RAIL_FOLD;
     });
   }
 

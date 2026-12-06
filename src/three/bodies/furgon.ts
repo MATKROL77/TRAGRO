@@ -82,7 +82,8 @@ export function buildFurgon(ctx: BuildCtx): void {
 
   const hingeZ = hw - 0.085;
   const w = hingeZ - 0.004;
-  const dh = H - 0.12;
+  // La hoja sube hasta montar 5 mm sobre el travesaño superior: sin ranura entre puerta y marco.
+  const dh = H - 0.07;
   const dy = fy + 0.02 + dh / 2;
   // La plataforma elevadora rebatible cierra la cola: no hay puertas.
   const lift = sel.plataformaElevadora;

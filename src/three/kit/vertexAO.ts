@@ -79,6 +79,35 @@ export function bakeVertexAO(root: THREE.Object3D, targets: Map<string, THREE.Me
   const nm = new THREE.Matrix3();
   const helper = new THREE.Vector3();
 
+  /** Oclusión en un punto con su normal: 0..1, o −1 si el punto quedó enterrado en otra pieza. */
+  const dirsArea = hemisphere(Math.max(4, Math.round(rays / 2)));
+  const sampleAt = (pt: THREE.Vector3, nn: THREE.Vector3, set = dirs): number => {
+    helper.set(Math.abs(nn.x) < 0.9 ? 1 : 0, Math.abs(nn.x) < 0.9 ? 0 : 1, 0);
+    t.crossVectors(helper, nn).normalize();
+    b.crossVectors(nn, t);
+    let sum = 0;
+    let close = 0;
+    for (const s of set) {
+      d.set(0, 0, 0).addScaledVector(t, s.x).addScaledVector(b, s.y).addScaledVector(nn, s.z).normalize();
+      ray.origin.copy(pt).addScaledVector(nn, 0.006);
+      ray.direction.copy(d);
+      let dist = Infinity;
+      const hit = bvh.raycastFirst(ray, THREE.DoubleSide, 0, maxDist);
+      if (hit) dist = hit.distance;
+      if (groundY !== null && d.y < -1e-4) {
+        const tg = (groundY - ray.origin.y) / d.y;
+        if (tg > 0 && tg < dist) dist = tg;
+      }
+      if (dist < maxDist) sum += 1 - (dist / maxDist) * 0.6;
+      if (dist < 0.02) close++;
+    }
+    if (close >= set.length * 0.75) return -1;
+    return Math.min(1, (sum / set.length) * strength);
+  };
+  const wp = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+  const sp = new THREE.Vector3();
+  const dir = new THREE.Vector3();
+
   for (const [key, mesh] of targets) {
     const g = mesh.geometry;
     const pos = g.getAttribute('position') as THREE.BufferAttribute;
@@ -92,43 +121,73 @@ export function bakeVertexAO(root: THREE.Object3D, targets: Map<string, THREE.Me
     const buried = new Uint8Array(pos.count);
     // Vértices repetidos (misma posición y normal): se calcula una sola vez.
     const cache = new Map<string, number>();
+    const keys: string[] = new Array(pos.count);
     for (let i = 0; i < pos.count; i++) {
       p.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
       n.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize();
       const ck = `${p.x.toFixed(3)},${p.y.toFixed(3)},${p.z.toFixed(3)},${n.x.toFixed(1)},${n.y.toFixed(1)},${n.z.toFixed(1)}`;
-      const hit0 = cache.get(ck);
-      if (hit0 !== undefined) {
-        occ[i] = hit0 < 0 ? 0 : hit0;
-        buried[i] = hit0 < 0 ? 1 : 0;
-        continue;
+      keys[i] = ck;
+      let v = cache.get(ck);
+      if (v === undefined) {
+        v = sampleAt(p, n);
+        cache.set(ck, v);
       }
-      helper.set(Math.abs(n.x) < 0.9 ? 1 : 0, Math.abs(n.x) < 0.9 ? 0 : 1, 0);
-      t.crossVectors(helper, n).normalize();
-      b.crossVectors(n, t);
-      let sum = 0;
-      let close = 0;
-      for (const s of dirs) {
-        d.set(0, 0, 0).addScaledVector(t, s.x).addScaledVector(b, s.y).addScaledVector(n, s.z).normalize();
-        ray.origin.copy(p).addScaledVector(n, 0.006);
-        ray.direction.copy(d);
-        let dist = Infinity;
-        const hit = bvh.raycastFirst(ray, THREE.DoubleSide, 0, maxDist);
-        if (hit) dist = hit.distance;
-        if (groundY !== null && d.y < -1e-4) {
-          const tg = (groundY - ray.origin.y) / d.y;
-          if (tg > 0 && tg < dist) dist = tg;
+      occ[i] = v < 0 ? 0 : v;
+      buried[i] = v < 0 ? 1 : 0;
+    }
+    // Triángulos grandes (hojas de puerta, paneles lisos): el valor de un vértice se interpola sobre
+    // toda la cara, así que un herraje o un travesaño pegado a la esquina oscurecía media hoja
+    // (manchas difusas). En esos vértices la oclusión es el promedio de su entorno inmediato
+    // (a ~22 cm hacia adentro de cada triángulo ancho que lo toca), no la de un solo punto.
+    if (!g.index) {
+      const tris = new Map<string, number[]>();
+      const big = new Set<string>();
+      for (let t0 = 0; t0 + 2 < pos.count; t0 += 3) {
+        for (let k = 0; k < 3; k++) wp[k].fromBufferAttribute(pos, t0 + k).applyMatrix4(mesh.matrixWorld);
+        const e = Math.max(wp[0].distanceTo(wp[1]), wp[1].distanceTo(wp[2]), wp[2].distanceTo(wp[0]));
+        // Anchos de verdad (la altura menor pasa los 25 cm): las tiras largas y finas (chapa
+        // corrugada, caños) no cuentan, ahí el valor ya es local a lo ancho.
+        const twiceArea = dir.subVectors(wp[1], wp[0]).cross(sp.subVectors(wp[2], wp[0])).length();
+        if (e < 1e-6 || twiceArea / e < 0.25) continue;
+        for (let k = 0; k < 3; k++) {
+          const ck = keys[t0 + k];
+          let l = tris.get(ck);
+          if (!l) tris.set(ck, (l = []));
+          l.push(t0);
+          big.add(ck);
         }
-        if (dist < maxDist) sum += 1 - (dist / maxDist) * 0.6;
-        if (dist < 0.02) close++;
       }
-      if (close >= rays * 0.75) {
-        buried[i] = 1;
-        cache.set(ck, -1);
-        continue;
+      const area = new Map<string, number>();
+      for (let i = 0; i < pos.count; i++) {
+        const ck = keys[i];
+        if (!big.has(ck)) continue;
+        let v = area.get(ck);
+        if (v === undefined) {
+          p.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+          n.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize();
+          let acc = buried[i] ? 0 : occ[i];
+          let cnt = buried[i] ? 0 : 1;
+          for (const t0 of tris.get(ck) ?? []) {
+            for (let k = 0; k < 3; k++) wp[k].fromBufferAttribute(pos, t0 + k).applyMatrix4(mesh.matrixWorld);
+            const c = sp.copy(wp[0]).add(wp[1]).add(wp[2]).divideScalar(3);
+            const targetsT = [wp[0], wp[1], wp[2], c.clone()];
+            for (const q of targetsT) {
+              const len = q.distanceTo(p);
+              if (len < 1e-3) continue;
+              dir.subVectors(q, p).divideScalar(len);
+              const s = sampleAt(new THREE.Vector3().copy(p).addScaledVector(dir, Math.min(0.22, len * 0.5)), n, dirsArea);
+              if (s >= 0) {
+                acc += s;
+                cnt++;
+              }
+            }
+          }
+          v = cnt ? acc / cnt : 0;
+          area.set(ck, v);
+        }
+        occ[i] = v;
+        buried[i] = 0;
       }
-      const v = Math.min(1, (sum / rays) * strength);
-      cache.set(ck, v);
-      occ[i] = v;
     }
     // Enterrados: promedio de los vértices visibles de su triángulo (geometría no indexada).
     if (!g.index) {

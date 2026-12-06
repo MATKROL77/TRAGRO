@@ -7,6 +7,7 @@ import { isActive } from './activity';
 import { poseFor } from './camera';
 import { CameraRig, FOV, rigLock } from './CameraRig';
 import { composerRef } from './composerRef';
+import { aoStats } from './aoBaker';
 import { Hotspots } from './Hotspots';
 import { Preloader } from './Preloader';
 import { Scene } from './Scene';
@@ -311,7 +312,7 @@ function Bridge({ overlay }: { overlay: React.RefObject<HTMLCanvasElement> }) {
         // Relativo al reloj actual: al pasar a 'never', R3F puede dejar el reloj en ms (cuadro pendiente con la marca de requestAnimationFrame).
         const st = get();
         st.advance(st.clock.elapsedTime + dt);
-      }, __frameloop: (m: 'always' | 'demand' | 'never') => get().setFrameloop(m), __canvas: () => get().gl.domElement, __refine: refineState });
+      }, __frameloop: (m: 'always' | 'demand' | 'never') => get().setFrameloop(m), __canvas: () => get().gl.domElement, __refine: refineState, __composer: () => composerRef.current, __scene: () => get().scene, __ao: aoStats });
     if (DEBUG || BENCH) (window as unknown as { __progKeys: unknown }).__progKeys = () => (get().gl.info.programs ?? []).map((pr) => `${pr.name}|${pr.cacheKey}`);
     (window as unknown as { __viewer: unknown }).__viewer = { stats: () => ({ ...get().gl.info.memory, ...lastInfo.current, fps: fps.current.value, frames: fps.current.total, programs: get().gl.info.programs?.length ?? 0, buildMs: buildTimes.slice(), modelTriangles: currentModel.value?.stats.triangles ?? 0, modelMeshes: currentModel.value?.stats.meshes ?? 0, modelKey: currentModel.value?.key ?? '', worker: { ...workerStats } }), camera: () => { const c = get().controls as unknown as OrbitImpl | null; return { position: get().camera.position.toArray(), target: c?.target.toArray(), autoRotate: c?.autoRotate ?? false, autoRotateSpeed: c?.autoRotateSpeed ?? 0, enabled: c?.enabled ?? false }; },
       // Pose de un nodo animado del semi y estado de la animación (pruebas de "Ver en acción").

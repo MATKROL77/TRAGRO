@@ -66,7 +66,8 @@ export function buildTermico(ctx: BuildCtx): void {
   for (const s of [1, -1]) asm.add('galvanized', rbox(0.1, top - fy + 0.04, 0.1, x0 + 0.05, (fy + top) / 2, s * (hw - 0.05), 0.012));
   asm.add('galvanized', rbox(0.1, 0.14, L.W - 0.04, x0 + 0.05, top - 0.05, 0, 0.012), rbox(0.1, 0.1, L.W - 0.04, x0 + 0.05, fy - 0.04, 0, 0.012));
   const dt = t + 0.02;
-  const dh = top - fy - 0.2;
+  // La hoja monta 1 cm sobre el travesaño superior: sin ranura entre puerta y marco.
+  const dh = top - fy - 0.13;
   const dy = fy + 0.02 + dh / 2;
   // Bisagras por fuera del lateral (como en los térmicos reales): abiertas, las hojas quedan
   // apoyadas sobre la cara exterior del panel.

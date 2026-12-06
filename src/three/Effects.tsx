@@ -7,11 +7,11 @@ import { tierSettings } from '@/render-kit/quality/tiers';
 import { composerRef } from './composerRef';
 import { FrameCrossfade, frameCrossfade } from '@/render-kit/transition/FrameCrossfade';
 import { ProgressiveRefine, refineControl, refineState } from '@/render-kit/refine/ProgressiveRefine';
-import { PathTraceRefine } from '@/render-kit/refine/PathTraceRefine';
+import { PathTraceRefine, placeBlendPass, ptBlend } from '@/render-kit/refine/PathTraceRefine';
 import { studioPTMaterialSignature, studioPTSignature, studioPTSource } from './ptSource';
 import { isActive } from './activity';
 import type { OrbitControls as OrbitImpl } from 'three-stdlib';
-import { useThree } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 
 /**
  * Postprocesado de fotografía de producto, por nivel de calidad:
@@ -82,6 +82,14 @@ export default function Effects() {
   }, [parallel]);
   const pathTrace = calidad === 'alta' && env === 'estudio' && !MOBILE && parallel;
   const busy = () => isActive() || frameCrossfade.active || !!useStore.getState().ui.cargandoEntorno;
+  // Con Bloom, la pasada de mezcla queda siempre antes del revelado limpiando NaN/Inf: un solo
+  // píxel inválido se desparrama por el desenfoque del Bloom y deja toda la imagen negra.
+  useEffect(() => {
+    ptBlend.guard = post === 'alto';
+  }, [post]);
+  useFrame(() => {
+    if (post === 'alto') placeBlendPass(composerRef.current);
+  });
   return (
     <>
       <FrameCrossfade />
@@ -94,7 +102,7 @@ export default function Effects() {
         multisampling={0}
         enableNormalPass={false}
       >
-        {post === 'bajo' ? <></> : <N8AO aoRadius={0.55} intensity={1.9} distanceFalloff={0.8} quality={post === 'alto' ? 'medium' : 'performance'} halfRes={post !== 'alto'} />}
+        {post === 'bajo' ? <></> : <N8AO aoRadius={0.3} intensity={1.6} distanceFalloff={0.6} quality={post === 'alto' ? 'medium' : 'performance'} halfRes={post !== 'alto'} />}
         {post === 'alto' ? <Bloom intensity={0.32} luminanceThreshold={1.15} luminanceSmoothing={0.15} mipmapBlur /> : <></>}
         <Exposure ref={exposure} />
         <ToneMapping mode={ToneMappingMode.AGX} />

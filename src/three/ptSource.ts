@@ -62,5 +62,8 @@ export function studioPTSignature(): string {
 
 export function studioPTMaterialSignature(): string {
   const s = useStore.getState();
-  return JSON.stringify([s.config.colores, s.config.sel.lona, s.config.sel.llantas, s.config.sel.carga, s.ui.luces]);
+  // La impresión de los barreros llega después de armar el modelo (se compone aparte): su textura
+  // también cuenta, para que el path tracer no se quede con la transparente del principio.
+  const flap = (materialLibrary().mats.flapPrint as THREE.MeshStandardMaterial).map?.uuid ?? '';
+  return JSON.stringify([s.config.colores, s.config.sel.lona, s.config.sel.llantas, s.config.sel.carga, s.ui.luces, s.config.sel.faldones === true ? flap : '']);
 }
