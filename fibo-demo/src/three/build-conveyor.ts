@@ -33,7 +33,15 @@ export interface ConveyorRig {
   /** Ángulo actual (para el tween). */
   angle: number;
   beltLength: number;
+  /**
+   * Puntos de anclaje en coordenadas de la escena para el ángulo actual (también en `root.userData.anchors`):
+   * `tail` cola de la banda (bajo la compuerta del mezclador), `head` fin de la banda sobre el tambor motriz,
+   * `sockTop` eje de la manga en su boca superior, `sockBottom` boca inferior de la manga.
+   */
+  anchors(): ConveyorAnchors;
 }
+
+export interface ConveyorAnchors { tail: [number, number, number]; head: [number, number, number]; sockTop: [number, number, number]; sockBottom: [number, number, number]; sockRadius: number; beltMaterial: Material }
 
 /** Medidas de la cinta que no publica fibo (supuestos visuales tomados de las fotos, ver NOTAS.md). */
 const D = {
@@ -316,6 +324,18 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
     root,
     angle: plan.angle,
     beltLength: L,
+    anchors() {
+      const co = Math.cos(rig.angle), si = Math.sin(rig.angle);
+      const o = root.position;
+      return {
+        tail: [o.x + 0.6 * co, o.y + 0.6 * si, o.z],
+        head: [o.x + L * co, o.y + L * si, o.z],
+        sockTop: [o.x + sock.position.x, o.y + sock.position.y, o.z],
+        sockBottom: [o.x + sock.position.x, o.y + sock.position.y - collarH - tube.scale.y, o.z],
+        sockRadius: D.sockR,
+        beltMaterial: lib.m.belt,
+      };
+    },
     setAngle(angle: number) {
       rig.angle = angle;
       tilt.rotation.z = angle;
@@ -364,5 +384,6 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
     },
   };
   rig.setAngle(plan.angle);
+  root.userData.anchors = () => rig.anchors();
   return rig;
 }

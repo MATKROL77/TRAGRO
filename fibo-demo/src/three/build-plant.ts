@@ -6,7 +6,17 @@ import type { MatKey, MaterialLib } from './materials';
 import type { Plan } from './plan';
 import type { TierSettings } from './quality';
 
-interface Ctx { cfg: FiboConfig; sel: Selection; plan: Plan; kit: Kit; lib: MaterialLib; tier: TierSettings; pause: () => Promise<void> }
+/** Anclajes de la planta en coordenadas de la escena (quedan en `group.userData.anchors`). */
+export interface PlantAnchors {
+  /** Centro de la compuerta de descarga, en el fondo del tambor del mezclador. */
+  mixerGate: [number, number, number];
+  /** Boca inferior de la manga de la compuerta (por donde la mezcla cae a la tolva de la cinta). */
+  mixerOutlet: [number, number, number];
+  /** Lado de la boca cuadrada de la compuerta. */
+  gateSize: number;
+}
+
+interface Ctx { cfg: FiboConfig; sel: Selection; plan: Plan; kit: Kit; lib: MaterialLib; tier: TierSettings; pause: () => Promise<void>; anchors: PlantAnchors }
 
 /** Patas con riostras diagonales entre pares de patas consecutivas a lo largo de Z. */
 function legsAndBraces(c: Ctx, xs: number[], zs: number[], legTopY: number) {
@@ -165,6 +175,9 @@ function mixer(c: Ctx, W: number, Lz: number) {
       kit.box('rubberDS', 0.01, 0.2, gate + 0.04, gx + sd * (gate / 2 + 0.02), y0 - 0.08, gz, 0, [0, 0, 0], { cast: false });
     }
     kit.boxM('galvP', gate + 0.1, 0.03, gate + 0.1, gx, y0 + 0.02, gz, [0, 0, 0], { cast: false });
+    c.anchors.mixerGate = [gx, bot, gz];
+    c.anchors.mixerOutlet = [gx, y0 - 0.18, gz];
+    c.anchors.gateSize = gate;
   }
 
   // Plataforma de servicio (lado −X): piso de rejilla recortado contra el tambor, bastidor, postes a la losa,
@@ -527,10 +540,12 @@ async function buildFP(c: Ctx) {
 /** La planta se arma en varias tareas (unidades de tolvas, mezclador, unión) para no bloquear el hilo. */
 export async function buildPlant(cfg: FiboConfig, sel: Selection, plan: Plan, lib: MaterialLib, tier: TierSettings, pause: () => Promise<void>): Promise<Group> {
   const kit = new Kit(lib, tier);
-  const c: Ctx = { cfg, sel, plan, kit, lib, tier, pause };
+  const c: Ctx = { cfg, sel, plan, kit, lib, tier, pause, anchors: { mixerGate: [0, 0, 0], mixerOutlet: [0, 0, 0], gateSize: 0 } };
   if (plan.ffs) await buildFFS(c);
   else await buildFP(c);
   await pause();
-  return kit.build('plant');
+  const group = kit.build('plant');
+  group.userData.anchors = c.anchors;
+  return group;
 }
 
