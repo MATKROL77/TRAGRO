@@ -12,7 +12,7 @@ export type MatKey =
   | 'pickup' | 'glass' | 'tyre' | 'bigBag' | 'ibc' | 'generator' | 'motor' | 'coverAuto' | 'coverPvc'
   | 'logo' | 'darkMetal' | 'ghost' | 'shadow' | 'dimLine'
   | 'yard' | 'grass' | 'curb' | 'block' | 'fenceMesh' | 'flag' | 'sign' | 'hazard' | 'laneDecal' | 'foliage' | 'bark' | 'shed' | 'shedRoof' | 'lamp'
-  | 'tree' | 'tuft' | 'dryGrass' | 'grime' | 'waterDirty' | 'waterMid' | 'lot';
+  | 'tree' | 'tuft' | 'dryGrass' | 'grime' | 'waterDirty' | 'waterMid' | 'lot' | 'alu' | 'aluDark' | 'tailLight';
 
 export class MaterialLib {
   readonly m: Record<MatKey, Material>;
@@ -83,6 +83,10 @@ export class MaterialLib {
       // cámaras de reciclaje: más turbia la que recibe el lavado (colores de escena, supuesto)
       // playón de asfalto 3D alrededor del predio, del tono del pavimento de la foto (se funde con ella)
       lot: std('#c4c1b8', 0.95, 0, { map: asphaltMap, transparent: true, depthWrite: false }),
+      // caja volcadora: aluminio de las barandas y faros traseros (colores de escena)
+      alu: std('#c9ccce', 0.38, 0.85),
+      aluDark: std('#9a9ea1', 0.45, 0.8),
+      tailLight: std('#8a1a14', 0.3, 0.1, { emissive: new Color('#3a0805') }),
       waterDirty: std('#6b665a', 0.2, 0.05),
       waterMid: std('#55605c', 0.12, 0.08, { envMapIntensity: 1.2 }),
       grating: std(V.grating, 0.55, 0.6),
@@ -127,6 +131,7 @@ export class MaterialLib {
     addDirt(this.m.paint as MeshStandardMaterial, { top: 1.3, bottom: 0.02, amount: 0.42 });
     addDirt(this.m.galv as MeshStandardMaterial, { top: 0.8, bottom: 0.0, amount: 0.3 });
     addDirt(this.m.hopperDark as MeshStandardMaterial, { top: 1.0, bottom: 0.0, amount: 0.3 });
+    addDirt(this.m.alu as MeshStandardMaterial, { top: 1.2, bottom: 0.9, amount: 0.25 });
     addMacroVariation(this.m.grass as MeshStandardMaterial, { scale: 40, amount: 0.7, tint: [0.34, 0.31, 0.16] });
     addMacroVariation(this.m.yard as MeshStandardMaterial, { scale: 14, amount: 0.45, tint: [0.42, 0.4, 0.36] });
     addEdgeFade(this.m.yard as MeshStandardMaterial, this.yardBounds, 0.9);
@@ -185,9 +190,9 @@ export class MaterialLib {
     (this.m.lot as MeshStandardMaterial).color.setRGB(1.55, 1.52, 1.44);
     set('gravel', { map: gc }, 1.2, '#ffffff');
     if (high) {
-      const [gn, gvc, gvn, gvr] = await Promise.all(['gravel_normal', 'galvanized_color', 'galvanized_normal', 'galvanized_rough'].map(load));
+      const [gn, gvc] = await Promise.all(['gravel_normal', 'galvanized_color'].map(load));
       set('gravel', { normalMap: gn }, 1.2);
-      set('galv', { map: gvc, normalMap: gvn, roughnessMap: gvr }, 2, '#ffffff');
+      set('galv', { map: gvc }, 2, '#ffffff');
     }
   }
 

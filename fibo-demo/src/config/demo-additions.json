@@ -187,7 +187,7 @@
     },
     "pickup": {
       "note": "Pickup doble cabina de referencia (supuesto visual). Largo, ancho y alto de parts.site.reference_vehicle.",
-      "bed_length": 1.6,
+      "bed_length": 3.3,
       "bed_inner_width": 1.55,
       "bed_rim_y": 0.95,
       "bed_floor_y": 0.62,
@@ -489,7 +489,8 @@
         "models": "Fence, road barriers, tyres, utility box, security camera, barrels, crates and cement bags: Poly Haven models (CC0).",
         "tex": "Asphalt, gravel, galvanized steel and diamond plate textures: ambientCG (CC0).",
         "basis": "Basis Universal transcoder: Binomial LLC (Apache 2.0).",
-        "font": "Noto Sans: Google (SIL Open Font License 1.1)."
+        "font": "Noto Sans: Google (SIL Open Font License 1.1).",
+        "truck": "Truck cab: “LCT 3000 '95 - Low poly model” by Daniel Zhabotinsky (sketchfab.com/3d-models/lct-3000-95-low-poly-model-663a0953c038434a918cb85725c88ffa), CC BY 4.0, modified: cargo box replaced, badges and plates removed, textures recompressed."
       }
     }
   },
@@ -541,5 +542,18 @@
       ],
       "camera": "overview"
     }
-  ]
+  ],
+  "parts": {
+    "site": {
+      "reference_vehicle": {
+        "type": "light_tipper_3_5t",
+        "l": 5.52,
+        "w": 2.0,
+        "h": 2.05,
+        "bed_height": 0.95,
+        "status": "supuesto",
+        "note": "Camión liviano de 3,5 t con caja volcadora de barandas (foto principal de fibo Collect). Cabina: modelo CC BY 4.0 a escala 0,0233."
+      }
+    }
+  }
 }

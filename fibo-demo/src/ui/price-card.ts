@@ -122,7 +122,8 @@ export function mountPriceCard(host: HTMLElement, cfg: FiboConfig, live: HTMLEle
     summaryButton: summaryBtn,
     /** Texto y acción del botón principal de la barra (Next / Request a quote). */
     setBarPrimary(label: string) { barPrimary.textContent = label; },
-    update(price: PriceResult, sel: Selection) {
+    /** notice: aviso de ajuste de reglas; el anuncio del total lo conserva delante (no lo pisa). */
+    update(price: PriceResult, sel: Selection, notice = '') {
       setAmount(price.total);
       setBar(price.total);
       totalRow.lastElementChild!.textContent = money(cfg, price.total);
@@ -138,7 +139,7 @@ export function mountPriceCard(host: HTMLElement, cfg: FiboConfig, live: HTMLEle
       if (lastTotal !== null && lastTotal !== price.total) {
         clearTimeout(liveTimer);
         const text = money(cfg, price.total);
-        liveTimer = window.setTimeout(() => { live.textContent = t(cfg, 'price.live_region_update', { total: text }); }, 500);
+        liveTimer = window.setTimeout(() => { live.textContent = `${notice ? `${notice} ` : ''}${t(cfg, 'price.live_region_update', { total: text })}`; }, 500);
       }
       lastTotal = price.total;
     },

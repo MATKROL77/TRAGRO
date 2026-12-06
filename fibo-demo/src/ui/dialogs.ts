@@ -141,7 +141,7 @@ export function openCredits(cfg: FiboConfig, opener: HTMLElement) {
   if (!credits) {
     credits = createModal({ id: 'credits-modal', title: t(cfg, 'credits.title'), intro: t(cfg, 'credits.intro'), closeLabel: t(cfg, 'credits.close') });
     const ul = h('ul', { class: 'credits-list' });
-    for (const k of ['env', 'models', 'tex', 'basis', 'font']) ul.append(h('li', { text: t(cfg, `credits.items.${k}`) }));
+    for (const k of ['env', 'models', 'truck', 'tex', 'basis', 'font']) ul.append(h('li', { text: t(cfg, `credits.items.${k}`) }));
     credits.body.append(ul);
   }
   credits.open(opener);

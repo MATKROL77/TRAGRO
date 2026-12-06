@@ -10,7 +10,8 @@
   "/models/security_camera_512.glb",
   "/models/barrel_512.glb",
   "/models/crate_512.glb",
-  "/models/cement_bag_512.glb"
+  "/models/cement_bag_512.glb",
+  "/models/truck_512.glb"
  ],
  "medium": [
   "/env/ds_1k.hdr",
@@ -29,7 +30,8 @@
   "/models/security_camera_1k.glb",
   "/models/barrel_1k.glb",
   "/models/crate_1k.glb",
-  "/models/cement_bag_1k.glb"
+  "/models/cement_bag_1k.glb",
+  "/models/truck_1k.glb"
  ],
  "high": [
   "/env/ds_1k.hdr",
@@ -42,8 +44,6 @@
   "/tex/gravel_color.ktx2",
   "/tex/gravel_normal.ktx2",
   "/tex/galvanized_color.ktx2",
-  "/tex/galvanized_normal.ktx2",
-  "/tex/galvanized_rough.ktx2",
   "/models/fence_panel_1k.glb",
   "/models/fence_post_1k.glb",
   "/models/road_barrier_1k.glb",
@@ -52,6 +52,7 @@
   "/models/security_camera_1k.glb",
   "/models/barrel_1k.glb",
   "/models/crate_1k.glb",
-  "/models/cement_bag_1k.glb"
+  "/models/cement_bag_1k.glb",
+  "/models/truck_1k.glb"
  ]
 }

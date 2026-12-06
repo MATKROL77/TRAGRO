@@ -164,9 +164,9 @@ insetRo.observe(viewer);
 // ---------- Estado ----------
 let urlTimer = 0;
 /** Precio, panel y resumen se actualizan en el mismo frame del input; el 3D después. */
-function refresh() {
+function refresh(notice = '') {
   price = computePrice(sel, CONFIG);
-  priceCard.update(price, sel);
+  priceCard.update(price, sel, notice);
   summaryView.update(sel, price);
   steps.update(sel);
   scene?.update(sel, view);
@@ -179,12 +179,13 @@ function refresh() {
 function setOption(id: string, value: OptionValue) {
   const r = normalize(CONFIG, { ...sel, [id]: value }, sel);
   sel = r.selection;
+  let msg = '';
   if (r.notices.length) {
-    const msg = r.notices.map((n) => n.message).join(' ');
+    msg = r.notices.map((n) => n.message).join(' ');
     live.textContent = msg;
     toast(msg);
   }
-  refresh();
+  refresh(msg);
 }
 
 refresh();

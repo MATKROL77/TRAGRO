@@ -32,6 +32,20 @@ export const PIECES = [
   { id: 'cement_bag', name: 'cement_bag', keep: [''] },
 ];
 
+/**
+ * Camión: "LCT 3000 '95 - Low poly model" de Daniel Zhabotinsky (CC BY 4.0, Sketchfab, vía Objaverse).
+ * Se quitan la caja cerrada y sus puertas (la caja volcadora va en código), los emblemas y los textos de
+ * patente; carrocería blanca; escala 0,0233 (cabina ≈ 2,05 m de alto y 1,98 de ancho, rueda ≈ 0,70 m);
+ * frente hacia +Z.
+ */
+const TRUCK = {
+  name: 'truck',
+  url: 'https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-119/663a0953c038434a918cb85725c88ffa.glb',
+  file: 'lct3000/lct.glb',
+  remove: ['Cargo_box_Frame', 'Cargo_box_bodycolor', 'Cargobox_inner', 'Cargodoor_', 'Badge_', 'Numberplate_front_Numberplates', 'Numberplate_rear_Numberplates'],
+  scale: 0.0233,
+};
+
 async function download(id) {
   const dir = join(cache, id);
   const file = join(dir, `${id}_1k.gltf`);
@@ -103,6 +117,38 @@ for (const p of PIECES) {
     writeFileSync(file, glb);
     const nb = getBounds(scene);
     report.push({ file: `${p.name}_${suffix}.glb`, kb: Math.round(glb.byteLength / 1024), size: nb.max.map((v, i) => +(v - nb.min[i]).toFixed(2)) });
+  }
+}
+{
+  const src = join(cache, TRUCK.file);
+  if (!existsSync(src)) { mkdirSync(dirname(src), { recursive: true }); writeFileSync(src, Buffer.from(await (await fetch(TRUCK.url)).arrayBuffer())); }
+  for (const [suffix, size] of [['512', 512], ['1k', 1024]]) {
+    const doc = await io.read(src);
+    const r = doc.getRoot();
+    for (const n of r.listNodes()) if (n.getMesh() && TRUCK.remove.some((k) => n.getName().startsWith(k))) n.setMesh(null);
+    for (const m of r.listMaterials()) {
+      if (m.getName() === 'bodycolor') m.setBaseColorFactor([0.9, 0.9, 0.88, 1]).setRoughnessFactor(0.35).setMetallicFactor(0.1);
+      if (m.getName() === 'UCB_GLASS_CLEAN') m.setBaseColorFactor([0.12, 0.15, 0.16, 0.55]).setRoughnessFactor(0.05);
+    }
+    await doc.transform(prune());
+    // escala, frente a +Z (el original mira a +X) y apoyado en y = 0, centrado en XZ
+    const scene = r.listScenes()[0];
+    const wrap = doc.createNode('truck');
+    for (const c of scene.listChildren()) { scene.removeChild(c); wrap.addChild(c); }
+    scene.addChild(wrap);
+    wrap.setScale([TRUCK.scale, TRUCK.scale, TRUCK.scale]).setRotation([0, -Math.SQRT1_2, 0, Math.SQRT1_2]);
+    const b = getBounds(scene);
+    wrap.setTranslation([-(b.min[0] + b.max[0]) / 2, -b.min[1], -(b.min[2] + b.max[2]) / 2]);
+    await doc.transform(
+      dedup(), weld(),
+      textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [size / 2, size / 2], quality: 78 }),
+      meshopt({ encoder: MeshoptEncoder, level: 'medium' }), prune(),
+    );
+    doc.createExtension(EXTMeshoptCompression).setRequired(true);
+    const glb = await io.writeBinary(doc);
+    writeFileSync(join(out, `${TRUCK.name}_${suffix}.glb`), glb);
+    const nb = getBounds(scene);
+    report.push({ file: `${TRUCK.name}_${suffix}.glb`, kb: Math.round(glb.byteLength / 1024), size: nb.max.map((v, i) => +(v - nb.min[i]).toFixed(2)) });
   }
 }
 writeFileSync(join(out, 'index.json'), JSON.stringify(Object.fromEntries(report.filter((x) => x.file.endsWith('_1k.glb')).map((x) => [x.file.replace('_1k.glb', ''), x.size])), null, 1) + '\n');

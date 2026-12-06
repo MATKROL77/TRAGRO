@@ -14,6 +14,7 @@ import { buildExtras, buildKiosk, buildSilo, buildWater } from './build-equipmen
 import { buildPlant } from './build-plant';
 import { buildContactShadows, buildDimensions, buildPad, buildVehicle } from './build-site';
 import { buildRoad, buildYard, buildYardProps, yardRect } from './build-yard';
+import { buildTruck } from './build-truck';
 import { GROUND, HORIZON, loadKtx, loadModels, loadSky, resetModels, resetSky, SKY_ROT, SUN_COLOR, SUN_DIR, type Models, type Sky } from './env-assets';
 import { GroundedSkybox } from 'three/examples/jsm/objects/GroundedSkybox.js';
 import { MaterialLib } from './materials';
@@ -422,7 +423,7 @@ export class FiboScene {
       case 'kiosk': return [t, s.payment_rfid, s.payment_pos_barcode].join();
       case 'water': return [t, s.model, s.telescopic_chute, s.recycled_water_pump, s.ph_neutraliser, s.extra_water_storage, r2(p.tank.x)].join();
       case 'extras': return [t, s.model, s.generator, s.additive_pumps, p.generator ? r2(p.generator.x) : '', p.ibcs[0] ? r2(p.ibcs[0].x) : ''].join();
-      case 'vehicle': return [t].join();
+      case 'vehicle': return [t, `m:${!!this.models?.truck}`, r2(p.vehicle.z)].join();
       case 'dims': return this.view.show_dimensions ? [t, JSON.stringify(s), r2(p.conveyor.endX)].join() : 'off';
     }
   }
@@ -445,7 +446,13 @@ export class FiboScene {
       case 'kiosk': return buildKiosk(cfg, sel, plan, lib, settings);
       case 'water': return buildWater(cfg, sel, plan, lib, settings);
       case 'extras': return buildExtras(cfg, plan, lib, settings);
-      case 'vehicle': return buildVehicle(cfg, lib, settings, settings.fakeShadowsEverywhere);
+      case 'vehicle': {
+        if (this.models?.truck) {
+          const ref = cfg.parts.site.reference_vehicle;
+          return buildTruck(cfg, lib, settings, this.models.truck, -(ref.l / 2 - cfg.visual_details.pickup.bed_length / 2));
+        }
+        return buildVehicle(cfg, lib, settings, settings.fakeShadowsEverywhere);
+      }
       case 'dims': return this.view.show_dimensions ? buildDimensions(cfg, sel, plan, lib) : null;
     }
   }
