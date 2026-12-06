@@ -26,3 +26,14 @@ describe('validación del JSON', () => {
     expect(raw.ui.price.disclaimer).toBe('Indicative price, subject to confirmation by fibo');
   });
 });
+
+import { CONFIG } from '../src/config';
+import { setStrictText, t } from '../src/core/text';
+describe('textos faltantes', () => {
+  it('estricto por defecto; en producción devuelve vacío sin excepción', () => {
+    expect(() => t(CONFIG, 'price.nope')).toThrow(/price\.nope/);
+    setStrictText(false);
+    expect(t(CONFIG, 'price.nope')).toBe('');
+    setStrictText(true);
+  });
+});

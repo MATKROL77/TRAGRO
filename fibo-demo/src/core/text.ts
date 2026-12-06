@@ -1,10 +1,19 @@
 // Acceso a textos de ui y formato de números/moneda. Todo texto visible sale de cfg.ui.
 import type { FiboConfig, UiTree } from '../config/types';
 
+let strict = true;
+const warned = new Set<string>();
+/** En producción (cliente) un texto faltante no rompe el render: se avisa una vez y se devuelve ''. Tests y build siguen siendo estrictos. */
+export function setStrictText(value: boolean): void { strict = value; }
+
 export function t(cfg: FiboConfig, path: string, vars?: Record<string, string | number>): string {
   let cur: string | UiTree | undefined = cfg.ui;
   for (const k of path.split('.')) cur = typeof cur === 'object' ? cur[k] : undefined;
-  if (typeof cur !== 'string') throw new Error(`Texto faltante en ui: ${path}`);
+  if (typeof cur !== 'string') {
+    if (strict) throw new Error(`Texto faltante en ui: ${path}`);
+    if (!warned.has(path)) { warned.add(path); console.warn(`Texto faltante en ui: ${path}`); }
+    return '';
+  }
   return vars ? fill(cur, vars) : cur;
 }
 

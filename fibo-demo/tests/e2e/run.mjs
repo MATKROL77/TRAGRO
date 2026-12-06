@@ -39,7 +39,10 @@ async function waitServer() {
 
 const IGNORED = [/GL Driver Message/i, /KHR_parallel_shader_compile/i, /GPU stall due to ReadPixels/i];
 function watch(page, errors) {
-  page.on('console', (m) => { if (m.type() === 'error' && !IGNORED.some((r) => r.test(m.text()))) errors.push(m.text()); });
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !IGNORED.some((r) => r.test(m.text()))) errors.push(m.text());
+    if (/Texto faltante en ui/.test(m.text())) errors.push(m.text()); // en producción t() no lanza, pero el e2e lo trata como error
+  });
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
 }
 

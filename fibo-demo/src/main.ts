@@ -5,12 +5,14 @@ import { CONFIG } from './config';
 import type { OptionValue, Selection } from './config/types';
 import { computePrice, type PriceResult } from './core/price';
 import { normalize } from './core/rules';
-import { t } from './core/text';
+import { setStrictText, t } from './core/text';
 import { mountPanel } from './ui/panel';
 import { mountPrice } from './ui/price-view';
 import { mountSummary } from './ui/summary-view';
 import { mountViewTools } from './ui/view-tools';
 import type { FiboScene, ViewState } from './three/scene-entry';
+
+if (import.meta.env.PROD) setStrictText(false);
 
 const $ = (id: string) => document.getElementById(id)!;
 const live = $('live');
