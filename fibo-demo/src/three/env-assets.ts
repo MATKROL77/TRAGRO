@@ -1,7 +1,7 @@
 // Medios descargados (desde KV, después del primer frame): cielo HDRI + fondo y texturas PBR KTX2.
 // Cielo: "Sunflowers (Pure Sky)" de Poly Haven (CC0); texturas: ambientCG (CC0). Ver CREDITS.md.
 // Basado en src/three/outdoor.ts y src/three/ktx.ts del configurador de semis (mismo repo).
-import { DataTexture, EquirectangularReflectionMapping, HalfFloatType, LinearFilter, LinearSRGBColorSpace, PMREMGenerator, RGBAFormat, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3, type Texture, type WebGLRenderer } from 'three';
+import { BackSide, Color, DataTexture, EquirectangularReflectionMapping, Mesh, ShaderMaterial, SphereGeometry, HalfFloatType, LinearFilter, LinearSRGBColorSpace, PMREMGenerator, RGBAFormat, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3, type Texture, type WebGLRenderer } from 'three';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 import type { HdrOut } from './hdr-worker';
@@ -11,7 +11,8 @@ import tiers from './media-tiers.json';
 /** sky_info.json del HDRI: dirección del sol (marco de three), color de la luz y tono del horizonte. */
 export const SUN_DIR = new Vector3(0.5903, 0.6821, 0.4316).normalize();
 export const SUN_COLOR = '#ffe5b1';
-export const HORIZON = '#b3bec0';
+/** Color del horizonte del JPG de fondo (bajo la línea del horizonte), para la bruma. */
+export const HORIZON = '#a4aeaa';
 
 export function mediaFor(tier: Tier): string[] { return tiers[tier]; }
 
@@ -102,4 +103,53 @@ export function loadKtx(gl: WebGLRenderer, name: string): Promise<Texture> {
 export function resetSky(): void {
   void skyPromise?.then((s) => { s.env.dispose(); }).catch(() => undefined);
   skyPromise = null;
+}
+
+/**
+ * Domo de cielo: muestrea el JPG equirectangular remapeando la elevación (e' = 90·(e/90)^0.55) para que el
+ * azul y las nubes empiecen cerca del horizonte (en el JPG original los primeros ~8° son bruma), con un poco
+ * más de saturación. Bajo el horizonte, el color de la bruma. No pasa por tone mapping ni niebla.
+ */
+export function makeSkyDome(tex: Texture): Mesh {
+  const mat = new ShaderMaterial({
+    side: BackSide,
+    depthWrite: false,
+    depthTest: false,
+    fog: false,
+    toneMapped: false,
+    uniforms: { map: { value: tex }, haze: { value: new Color(HORIZON) } },
+    vertexShader: `
+      varying vec3 vDir;
+      void main() {
+        vDir = (modelMatrix * vec4(position, 1.0)).xyz - cameraPosition;
+        vec4 p = projectionMatrix * viewMatrix * vec4((modelMatrix * vec4(position, 1.0)).xyz, 1.0);
+        gl_Position = p.xyww;
+      }`,
+    fragmentShader: `
+      uniform sampler2D map;
+      uniform vec3 haze;
+      varying vec3 vDir;
+      void main() {
+        vec3 d = normalize(vDir);
+        float e = asin(clamp(d.y, -1.0, 1.0));
+        float eh = max(e, 0.0) / 1.5707963;
+        float e2 = pow(eh, 0.55) * 1.5707963;
+        float u = atan(d.z, d.x) / 6.2831853 + 0.5;
+        float v = 0.5 + e2 / 3.1415926;
+        vec3 c = texture2D(map, vec2(u, v)).rgb;
+        float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+        c = mix(vec3(l), c, 1.18);
+        // de la bruma del horizonte al cielo en los primeros grados
+        c = mix(haze, c, smoothstep(-0.01, 0.06, e));
+        gl_FragColor = vec4(c, 1.0);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const m = new Mesh(new SphereGeometry(1, 48, 24), mat);
+  m.frustumCulled = false;
+  m.renderOrder = -10;
+  m.name = 'sky-dome';
+  m.userData.noAO = true;
+  m.onBeforeRender = (_r, _s, cam) => { m.position.copy(cam.position); m.updateMatrixWorld(); };
+  return m;
 }

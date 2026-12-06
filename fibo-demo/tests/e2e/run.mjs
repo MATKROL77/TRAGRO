@@ -275,6 +275,8 @@ async function mobile(browser) {
   await settle(page, 1500);
   await page.screenshot({ path: `${shots}/mobile-1-inicial.png` });
   await framingPerStep(page, 'celular');
+  await page.waitForFunction(() => window.__fibo.debug()?.media?.[0] === 'true', null, { timeout: 60000 });
+  await paintColors(page, 'celular low');
   const tier = await page.evaluate(() => window.__fibo.debug().tier);
   console.log(`    (celular: ${tier.join(' ')}, devicePixelRatio 2)`);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
@@ -394,6 +396,39 @@ async function resilience(browser) {
   await nogl.close();
 }
 
+/** ΔE (CIE76) entre dos colores sRGB 0–255. */
+function deltaE(a, b) {
+  const lab = ([r, g, bb]) => {
+    const f = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+    const [R, G, B] = [f(r), f(g), f(bb)];
+    const X = (0.4124 * R + 0.3576 * G + 0.1805 * B) / 0.95047, Y = 0.2126 * R + 0.7152 * G + 0.0722 * B, Z = (0.0193 * R + 0.1192 * G + 0.9505 * B) / 1.08883;
+    const h = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+    return [116 * h(Y) - 16, 500 * (h(X) - h(Y)), 200 * (h(Y) - h(Z))];
+  };
+  const [L1, a1, b1] = lab(a), [L2, a2, b2] = lab(b);
+  return Math.hypot(L1 - L2, a1 - a2, b1 - b2);
+}
+
+/** La pintura iluminada por el sol queda a ΔE < 10 de la muestra del paso 6, en Site y Studio, para los 6 colores. */
+async function paintColors(page, label) {
+  const swatch = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('#row-custom_color label')].map((l) => [l.getAttribute('for').replace('opt-custom_color-', ''), getComputedStyle(l.querySelector('i')).backgroundColor.match(/\d+/g).map(Number)])));
+  const bad = [], all = [];
+  for (const env of ['site', 'studio']) {
+    await page.evaluate((e) => window.__fibo.view({ environment: e }), env);
+    for (const c of Object.keys(swatch)) {
+      await page.evaluate((cc) => window.__fibo.set({ custom_color: cc }), c);
+      await settle(page, 600);
+      const got = await page.evaluate(() => window.__fibo.paintProbe());
+      const d = deltaE(got, swatch[c]);
+      all.push(`${env}/${c} ${d.toFixed(1)}`);
+      if (!(d < 10)) bad.push(`${env}/${c} ΔE ${d.toFixed(1)} (${got})`);
+    }
+  }
+  await page.evaluate(() => { window.__fibo.view({ environment: 'site' }); window.__fibo.set({ custom_color: 'fibo_yellow' }); });
+  console.log(`    (${label}: ${all.join(', ')})`);
+  check(bad.length === 0, `${label}: pintura al sol a ΔE < 10 de la muestra (6 colores × Site/Studio)${bad.length ? ' — ' + bad.join(' | ') : ''}`);
+}
+
 /** Capturas para el cliente en calidad alta (AO, sombras suaves): vistas de cámara y FP. */
 async function captures(browser) {
   console.log('\nCapturas en calidad alta');
@@ -404,8 +439,10 @@ async function captures(browser) {
   watch(page, errors);
   await page.goto(BASE + '/');
   await ready(page);
+  await page.waitForFunction(() => window.__fibo.debug()?.media?.[0] === 'true', null, { timeout: 60000 });
   await settle(page, 3500);
   await page.screenshot({ path: `${shots}/desktop-1-inicial-high.png` });
+  await paintColors(page, 'high');
   for (const cam of ['plant', 'conveyor', 'kiosk']) {
     await camera(page, cam);
     await settle(page, 3500);

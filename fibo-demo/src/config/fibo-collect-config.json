@@ -4070,15 +4070,15 @@
       "label_lift": 0.25
     },
     "camera": {
-      "fov": 26,
+      "fov": 36,
       "min_distance": 6,
       "max_distance": 110,
       "azimuth_deg": -32,
-      "elevation_deg": 26,
+      "elevation_deg": 12,
       "fit_margin": 1.08,
       "min_polar_margin_deg": 3,
       "azimuth_deg_fp": -64,
-      "portrait_extra_elevation_deg": 12,
+      "portrait_extra_elevation_deg": 8,
       "kiosk_fill": 0.72
     },
     "colors": {

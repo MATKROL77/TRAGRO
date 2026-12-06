@@ -213,23 +213,8 @@ export function yardTexture(size: number, seed = 3): Texture {
       ctx.fillRect(x + dx - rad, y + dy - rad, rad * 2, rad * 2);
     }
   };
-  // nube de variación + manchas de agua (oscuras, bordes suaves) + aceite
-  for (let i = 0; i < 60; i++) { const v = 150 + r() * 80; blob(r() * size, r() * size, px * (0.4 + r() * 1.6), `rgba(${v},${v},${v - 6},0.22)`); }
-  for (let i = 0; i < 9; i++) blob(r() * size, r() * size, px * (0.5 + r() * 1.2), 'rgba(120,118,112,0.35)');
-  for (let i = 0; i < 5; i++) blob(r() * size, r() * size, px * (0.15 + r() * 0.35), 'rgba(60,56,50,0.35)');
-  // huellas de goma (arcos suaves)
-  ctx.lineCap = 'round';
-  for (let i = 0; i < 6; i++) {
-    const x = r() * size, y = r() * size, len = px * (2 + r() * 4), a = r() * Math.PI;
-    ctx.strokeStyle = `rgba(70,68,64,${0.05 + r() * 0.07})`;
-    ctx.lineWidth = px * 0.22;
-    for (const off of [0, px * 1.6]) {
-      ctx.beginPath();
-      ctx.moveTo(x + Math.cos(a + 1.57) * off, y + Math.sin(a + 1.57) * off);
-      ctx.quadraticCurveTo(x + Math.cos(a) * len * 0.5 + Math.cos(a + 1.57) * off + px * (r() - 0.5), y + Math.sin(a) * len * 0.5 + Math.sin(a + 1.57) * off, x + Math.cos(a) * len + Math.cos(a + 1.57) * off, y + Math.sin(a) * len + Math.sin(a + 1.57) * off);
-      ctx.stroke();
-    }
-  }
+  // variación chica (la macro, sin repetición, la agrega el shader en espacio de mundo)
+  for (let i = 0; i < 40; i++) { const v = 170 + r() * 50; blob(r() * size, r() * size, px * (0.2 + r() * 0.6), `rgba(${v},${v},${v - 6},0.16)`); }
   // poros y áridos finos
   const n = Math.round(5200 * (size / 512) ** 2);
   for (let i = 0; i < n; i++) {
@@ -254,7 +239,7 @@ export function yardTexture(size: number, seed = 3): Texture {
  * El canvas cubre width × length m; v = 0 en zMin. Desgaste con ruido en el alfa.
  */
 export function laneDecalTexture(widthM: number, lengthM: number, marks: { stopZ: [number, number]; arrows: number[]; text: number; dir: 1 | -1; textLabel: string }, seed = 7): Texture {
-  const ppm = 48;
+  const ppm = 64;
   const W = Math.round(widthM * ppm), H = Math.round(lengthM * ppm);
   const [c, ctx] = canvas(W, H);
   const r = rng(seed);
@@ -285,6 +270,7 @@ export function laneDecalTexture(widthM: number, lengthM: number, marks: { stopZ
     ctx.restore();
   }
   // "fibo Collect" pintado, legible para quien entra
+  if (marks.textLabel) {
   ctx.save();
   ctx.translate(W / 2, Y(marks.text));
   if (marks.dir === 1) ctx.rotate(Math.PI);
@@ -294,6 +280,7 @@ export function laneDecalTexture(widthM: number, lengthM: number, marks: { stopZ
   ctx.scale(1, 2.2); // letras estiradas, como la pintura vial
   ctx.fillText(marks.textLabel, 0, 0);
   ctx.restore();
+  }
   // desgaste: borra pintura en manchas y en las huellas de las ruedas
   ctx.globalCompositeOperation = 'destination-out';
   const n = Math.round(W * H / 90);
@@ -347,4 +334,123 @@ export function hazardTexture(size: number): Texture {
   ctx.fillRect(0, size * 0.62, size, size * 0.14);
   ctx.fillRect(0, size * 0.86, size, size * 0.14);
   return finish(c, true);
+}
+
+/**
+ * Atlas de follaje (alpha): 4 celdas de 1 × 2 → u 0–0,25 frondoso, 0,25–0,5 álamo, 0,5–0,75 pino, 0,75–1 arbusto.
+ * Cada celda: tronco + copa hecha de cientos de hojas/manchas con variación de tono.
+ */
+export function foliageAtlas(cell: number): Texture {
+  const W = cell * 4, H = cell * 2;
+  const [c, ctx] = canvas(W, H);
+  const r = rng(77);
+  const leafBlob = (cx: number, cy: number, rx: number, ry: number, n: number, palette: number[][], size: number) => {
+    for (let i = 0; i < n; i++) {
+      const a = r() * Math.PI * 2, d = Math.sqrt(r());
+      const x = cx + Math.cos(a) * rx * d, y = cy + Math.sin(a) * ry * d;
+      // más oscuro abajo y adentro, más claro arriba (luz del cielo)
+      const shade = 0.75 + 0.35 * (1 - (y - (cy - ry)) / (2 * ry)) - 0.15 * (1 - d);
+      const p = palette[Math.floor(r() * palette.length)];
+      ctx.fillStyle = `rgb(${Math.min(255, p[0] * shade) | 0},${Math.min(255, p[1] * shade) | 0},${Math.min(255, p[2] * shade) | 0})`;
+      ctx.beginPath();
+      ctx.ellipse(x, y, size * (0.6 + r() * 0.8), size * (0.4 + r() * 0.6), r() * Math.PI, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  };
+  const trunk = (cx: number, top: number, bottom: number, w: number) => {
+    ctx.fillStyle = '#5b4a3a';
+    ctx.beginPath(); ctx.moveTo(cx - w, bottom); ctx.lineTo(cx - w * 0.4, top); ctx.lineTo(cx + w * 0.4, top); ctx.lineTo(cx + w, bottom); ctx.closePath(); ctx.fill();
+  };
+  const greens = [[78, 104, 58], [92, 120, 66], [64, 88, 50], [104, 128, 72]];
+  // frondoso
+  trunk(cell * 0.5, H * 0.45, H, cell * 0.05);
+  for (const [dx, dy, rr] of [[0, 0.36, 0.42], [-0.18, 0.44, 0.26], [0.2, 0.42, 0.26], [0, 0.24, 0.3]]) leafBlob(cell * (0.5 + dx), H * dy, cell * rr, H * rr * 0.42, 1400, greens, cell * 0.03);
+  // álamo
+  trunk(cell * 1.5, H * 0.6, H, cell * 0.035);
+  leafBlob(cell * 1.5, H * 0.42, cell * 0.2, H * 0.4, 1600, [[86, 112, 60], [100, 126, 68], [72, 98, 54]], cell * 0.025);
+  // pino
+  trunk(cell * 2.5, H * 0.7, H, cell * 0.04);
+  for (let k = 0; k < 7; k++) {
+    const y = H * (0.12 + k * 0.1), wd = cell * (0.08 + k * 0.055);
+    leafBlob(cell * 2.5, y, wd, H * 0.05, 300, [[46, 70, 48], [56, 82, 54], [40, 62, 44]], cell * 0.02);
+  }
+  // arbusto (mitad inferior de la celda)
+  leafBlob(cell * 3.5, H * 0.78, cell * 0.44, H * 0.18, 1500, [[88, 112, 60], [110, 128, 70], [74, 96, 52]], cell * 0.03);
+  const tex = finish(c, true, false);
+  return tex;
+}
+
+/** Mata de pasto (alpha): hojas finas desde la base. */
+export function tuftTexture(size: number): Texture {
+  const [c, ctx] = canvas(size);
+  const r = rng(91);
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 70; i++) {
+    const x0 = size * (0.3 + r() * 0.4), h = size * (0.45 + r() * 0.5), lean = (r() - 0.5) * size * 0.5;
+    const g = 100 + r() * 60;
+    ctx.strokeStyle = `rgb(${g * 0.75 | 0},${g | 0},${g * 0.5 | 0})`;
+    ctx.lineWidth = 1 + r() * 2;
+    ctx.beginPath(); ctx.moveTo(x0, size); ctx.quadraticCurveTo(x0 + lean * 0.3, size - h * 0.6, x0 + lean, size - h); ctx.stroke();
+  }
+  return finish(c, true, false);
+}
+
+/** Chapa acanalada (gris claro con sombras de los canales). UV en metros: 1 unidad = 1 m. */
+export function claddingTexture(size: number): Texture {
+  const [c, ctx] = canvas(size);
+  const ribs = 8; // ~12 cm por canal
+  for (let i = 0; i < ribs; i++) {
+    const g = ctx.createLinearGradient((i * size) / ribs, 0, ((i + 1) * size) / ribs, 0);
+    g.addColorStop(0, '#9aa1a4'); g.addColorStop(0.3, '#d6dbdc'); g.addColorStop(0.55, '#c3c9cb'); g.addColorStop(1, '#8e9598');
+    ctx.fillStyle = g;
+    ctx.fillRect((i * size) / ribs, 0, size / ribs + 1, size);
+  }
+  // óxido/suciedad muy leve
+  const r = rng(5);
+  for (let i = 0; i < 40; i++) { ctx.fillStyle = `rgba(90,80,70,${0.03 + r() * 0.05})`; ctx.fillRect(r() * size, r() * size, 2, size * (0.1 + r() * 0.3)); }
+  return finish(c, true);
+}
+
+/** Franja de transición (alpha horizontal): opaca en el centro y suave en los bordes. */
+export function stripAlpha(size: number): Texture {
+  const [c, ctx] = canvas(size, 4);
+  const g = ctx.createLinearGradient(0, 0, size, 0);
+  g.addColorStop(0, '#000'); g.addColorStop(0.3, '#fff'); g.addColorStop(0.7, '#fff'); g.addColorStop(1, '#000');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, 4);
+  return finish(c, false, false);
+}
+
+/**
+ * Suciedad del carril dentro del predio (RGBA): huellas de neumáticos en el recorrido del vehículo y
+ * derrame de hormigón bajo la descarga. Mismo mapeo que laneDecalTexture (v = 1 en zMin).
+ */
+export function grimeTexture(widthM: number, lengthM: number, spillZ: number, seed = 19): Texture {
+  const ppm = 24;
+  const W = Math.round(widthM * ppm), H = Math.round(lengthM * ppm);
+  const [c, ctx] = canvas(W, H);
+  const r = rng(seed);
+  for (const wx of [0.29, 0.71]) {
+    for (let i = 0; i < 26; i++) {
+      const x = W * wx + (r() - 0.5) * ppm * 0.25;
+      const g = ctx.createLinearGradient(x - ppm * 0.3, 0, x + ppm * 0.3, 0);
+      const a = 0.05 + r() * 0.06;
+      g.addColorStop(0, 'rgba(20,20,20,0)'); g.addColorStop(0.5, `rgba(20,20,20,${a})`); g.addColorStop(1, 'rgba(20,20,20,0)');
+      ctx.fillStyle = g;
+      const y0 = r() * H;
+      ctx.fillRect(x - ppm * 0.3, y0, ppm * 0.6, H * (0.2 + r() * 0.5));
+    }
+  }
+  // derrame de hormigón (claro) y manchas de agua (oscuras) bajo la descarga
+  const sy = spillZ * ppm;
+  for (let i = 0; i < 40; i++) {
+    const x = W / 2 + (r() - 0.5) * W * 0.7, y = sy + (r() - 0.5) * ppm * 2.4, rad = ppm * (0.08 + r() * 0.35);
+    const light = r() < 0.6;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+    const col = light ? `rgba(176,172,164,${0.35 + r() * 0.35})` : `rgba(25,25,25,${0.15 + r() * 0.15})`;
+    g.addColorStop(0, col); g.addColorStop(1, col.replace(/[\d.]+\)$/, '0)'));
+    ctx.fillStyle = g;
+    ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  return finish(c, true, false);
 }

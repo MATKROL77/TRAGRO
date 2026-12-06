@@ -191,7 +191,9 @@ refresh();
 // Gancho de pruebas (e2e): aplicar selección/vista y leer estado.
 (window as unknown as { __fibo: unknown }).__fibo = {
   set(input: Partial<Selection>) { sel = normalize(CONFIG, { ...sel, ...input }, sel).selection; refresh(); },
-  view(v: Partial<ViewState>) { Object.assign(view, v); refresh(); },
+  /** view({...}) cambia el estado de la vista; view('plant') es un atajo de camera('plant'). */
+  view(v: Partial<ViewState> | string) { if (typeof v === 'string') { scene?.setCameraPreset(v); return; } Object.assign(view, v); refresh(); },
+  paintProbe() { return scene?.paintProbe(); },
   camera(name: string) { scene?.setCameraPreset(name); },
   step(i: number) { steps.go(i); },
   debug() { return scene?.debug(); },

@@ -77,3 +77,22 @@ export function addEdgeWear(mat: MeshStandardMaterial, o: { amount: number; colo
     }`);
   });
 }
+
+/**
+ * Variación macro en espacio de mundo (ruido a dos escalas): rompe la repetición de texturas de suelo.
+ * `tint` es el color hacia el que se corre en las manchas (lineal), p. ej. pasto seco.
+ */
+export function addMacroVariation(mat: MeshStandardMaterial, o: { scale: number; amount: number; tint: [number, number, number] }): void {
+  patchMaterial(mat, `macro-${o.scale}-${o.amount}`, (shader) => {
+    worldVarying(shader);
+    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+    {
+      vec3 rkw = vRkWorld;
+      float big = rkFbm(rkw * vec3(${(1 / o.scale).toFixed(4)}, 0.0, ${(1 / o.scale).toFixed(4)}));
+      float mid = rkFbm(rkw * vec3(${(4 / o.scale).toFixed(4)}, 0.0, ${(4 / o.scale).toFixed(4)}) + 3.7);
+      float k = clamp((big - 0.45) * 1.6 + (mid - 0.5) * 0.7, -1.0, 1.0) * ${o.amount.toFixed(3)};
+      diffuseColor.rgb *= 1.0 - 0.25 * k;
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${o.tint.map((v) => v.toFixed(3)).join(', ')}), max(k, 0.0) * 0.45);
+    }`);
+  });
+}

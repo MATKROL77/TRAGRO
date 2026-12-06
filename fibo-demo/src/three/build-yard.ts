@@ -1,13 +1,14 @@
 // Predio realista (escena "Site"): patio de hormigón, calle drive-thru que entra y sale del predio,
 // cordones, pintura gastada, rejilla, cerco de malla con portones, muro de bloques, mástiles con banderas,
 // luminaria, carteles, bolardos y fondo lejano (naves y árboles). Medidas de escena: supuestos (NOTAS.md).
-import { BufferGeometry, ConeGeometry, CylinderGeometry, Float32BufferAttribute, IcosahedronGeometry, Matrix4, PlaneGeometry } from 'three';
+import { BoxGeometry, BufferGeometry, CylinderGeometry, Float32BufferAttribute, Matrix4, PlaneGeometry } from 'three';
 import type { FiboConfig } from '../config/types';
 import { Kit, mat4, type Vec } from './kit';
 import type { MaterialLib } from './materials';
 import type { Box2, Plan } from './plan';
 import type { TierSettings } from './quality';
-import { laneDecalTexture } from './textures';
+import { grimeTexture, laneDecalTexture } from './textures';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 /** Medidas del predio (escena, no producto). */
 export const SITE = {
@@ -45,7 +46,7 @@ export function yardRect(plan: Plan): Box2 {
 export function buildField(cfg: FiboConfig, _plan: Plan, lib: MaterialLib, tier: TierSettings) {
   const kit = new Kit(lib, tier);
   const th = cfg.parts.site.pad_thickness.value;
-  const g = new PlaneGeometry(900, 900, 1, 1).rotateX(-Math.PI / 2);
+  const g = new PlaneGeometry(2400, 2400, 1, 1).rotateX(-Math.PI / 2);
   metersUV(g);
   kit.add(g, 'grass', mat4(0, -th, 0), { cast: false, receive: true });
   return kit.build('field');
@@ -105,11 +106,22 @@ export function buildRoad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
     arrows: [local(zIn - dir * 3.5), local(plan.kiosk.z - dir * 4.5), local(zIn + dir * (len - 2.5))].filter((v) => v > 1.8 && v < len - 1.8),
     text: local(zIn - dir * 7.5),
     dir,
-    textLabel: 'fibo Collect',
+    // En low el texto se escalona a la distancia: solo flechas y zona de detención.
+    textLabel: tier.tier === 'low' ? '' : 'fibo Collect',
   });
   lib.setLaneDecal(tex);
   const decal = new PlaneGeometry(w - 0.1, len).rotateX(-Math.PI / 2).translate(0, 0.008, (y.zMin + y.zMax) / 2);
   kit.add(decal, 'laneDecal', undefined, { cast: false, receive: true });
+  // huellas de neumáticos y derrame bajo la descarga
+  lib.setGrime(grimeTexture(w, len, local(inlet.z)));
+  const grime = new PlaneGeometry(w - 0.1, len).rotateX(-Math.PI / 2).translate(0, 0.006, (y.zMin + y.zMax) / 2);
+  kit.add(grime, 'grime', undefined, { cast: false, receive: true });
+  // franjas de pasto seco junto a los cordones, afuera del patio
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const z0 = sz < 0 ? zc - L : y.zMax, z1 = sz < 0 ? y.zMin : zc + L;
+    const strip = new PlaneGeometry(2.2, z1 - z0).rotateX(-Math.PI / 2).translate(sx * (w / 2 + SITE.curbW + 1.3), -th + 0.01, (z0 + z1) / 2);
+    kit.add(strip, 'dryGrass', undefined, { cast: false, receive: true });
+  }
   // rejilla de desagüe transversal, pasando la zona de detención
   const drainZ = inlet.z + dir * (veh.l / 2 + 0.8);
   kit.box('grating', w, 0.01, 0.32, 0, 0.004, drainZ, 0, [0, 0, 0], { cast: false });
@@ -140,14 +152,6 @@ export function buildRoad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
     g.computeVertexNormals();
     kit.add(g, 'flag', mat4(mx + i * 1.3 + fw / 2 + 0.05, SITE.mastH - fh / 2 - 0.15, z, 0, dir === -1 ? 0 : Math.PI, 0), { cast: true });
   }
-  // luminaria sobre la zona de carga
-  const px = w / 2 + SITE.curbW + 0.9;
-  // al fondo del patio (no tapa la zona de carga desde las vistas)
-  const pz = (dir === -1 ? y.zMin : y.zMax) + (dir === -1 ? 3 : -3);
-  kit.cyl('galv', 0.07, 0.1, SITE.poleH, px, SITE.poleH / 2, pz, 'y', 12);
-  kit.tube('galv', [px, SITE.poleH - 0.2, pz], [px - SITE.armL, SITE.poleH + 0.1, pz], 0.04);
-  kit.box('darkMetal', 0.7, 0.12, 0.35, px - SITE.armL - 0.15, SITE.poleH + 0.04, pz, 0.03);
-  kit.box('lamp', 0.6, 0.01, 0.28, px - SITE.armL - 0.15, SITE.poleH - 0.025, pz, 0, [0, 0, 0], { cast: false });
   // carteles: altura máxima en la entrada, advertencia antes del kiosco
   const sign = (u0: number, x: number, z: number, h: number) => {
     kit.cyl('galv', 0.035, 0.035, h, x, h / 2, z, 'y', 10);
@@ -202,6 +206,47 @@ export function buildYardProps(_cfg: FiboConfig, plan: Plan, lib: MaterialLib, t
     kit.bars('galv', [[[gx - gw / 2, 0.15, z + off], [gx + gw / 2, 0.15, z + off]], [[gx - gw / 2, H + 0.05, z + off], [gx + gw / 2, H + 0.05, z + off]], [[gx - gw / 2, 0.15, z + off], [gx - gw / 2, H + 0.05, z + off]], [[gx + gw / 2, 0.15, z + off], [gx + gw / 2, H + 0.05, z + off]]], 0.05);
     for (const wx of [gx - gw / 2 + 0.3, gx + gw / 2 - 0.3]) kit.cyl('rubber', 0.08, 0.08, 0.05, wx, 0.1, z + off, 'z', 12);
   }
+  // franja seca al pie del cerco (afuera) y matas de pasto (high)
+  const th = _cfg.parts.site.pad_thickness.value;
+  const fx = (y.xMin + y.xMax) / 2, fz = (y.zMin + y.zMax) / 2, W = y.xMax - y.xMin, D = y.zMax - y.zMin;
+  for (const [cx, cz, len, rot] of [[y.xMin - 0.9, fz, D + 3.6, 0], [y.xMax + 0.9, fz, D + 3.6, 0], [fx, y.zMin - 0.9, W, Math.PI / 2], [fx, y.zMax - 0, W, Math.PI / 2]] as const) {
+    const g = new PlaneGeometry(1.8, len).rotateX(-Math.PI / 2).rotateY(rot).translate(cx, -th + 0.012, cz + (rot && cz > fz ? 0.9 : 0));
+    kit.add(g, 'dryGrass', undefined, { cast: false, receive: true });
+  }
+  if (tier.tier === 'high') {
+    let seed = 99;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const tufts: Matrix4[] = [];
+    for (let i = 0; i < 520; i++) {
+      // anillo de 0 a 14 m alrededor del cerco, fuera del patio y lejos de la calle
+      const side = Math.floor(rnd() * 4), d = 0.3 + rnd() ** 1.6 * 14, t = rnd();
+      let x = 0, z = 0;
+      if (side === 0) { x = y.xMin - d; z = y.zMin - 3 + t * (D + 6); }
+      else if (side === 1) { x = y.xMax + d; z = y.zMin - 3 + t * (D + 6); }
+      else if (side === 2) { z = y.zMin - d; x = y.xMin - 3 + t * (W + 6); }
+      else { z = y.zMax + d; x = y.xMin - 3 + t * (W + 6); }
+      if (Math.abs(x - ln.x) < ln.width / 2 + 1) continue;
+      const sc = 0.22 + rnd() * 0.25;
+      tufts.push(mat4(x, -th + sc * 0.5, z, 0, rnd() * Math.PI, 0, sc * 1.3, sc, sc * 1.3));
+    }
+    const cross = mergeGeometries([new PlaneGeometry(1, 1), new PlaneGeometry(1, 1).rotateY(Math.PI / 2)]);
+    for (let k = 0; k < cross.attributes.normal.count; k++) cross.attributes.normal.setXYZ(k, 0, 1, 0);
+    kit.inst(cross, 'tuft', tufts, { cast: false, receive: false });
+  }
+  // luminaria en la esquina trasera del patio: base de hormigón, columna y 2 proyectores LED hacia el patio
+  {
+    const px = y.xMin + 0.8, pz = y.zMax - 0.8;
+    kit.boxOn('curb', 0.7, 0.5, 0.7, px, 0, pz, 0.03);
+    kit.cyl('galv', 0.08, 0.12, SITE.poleH, px, 0.5 + SITE.poleH / 2, pz, 'y', 14);
+    const hy = 0.5 + SITE.poleH;
+    kit.box('galv', 0.9, 0.06, 0.08, px, hy - 0.1, pz, 0.01, [0, Math.PI / 4, 0]);
+    const toCenter = Math.atan2((y.xMin + y.xMax) / 2 - px, (y.zMin + y.zMax) / 2 - pz);
+    for (const off of [-0.32, 0.32]) {
+      const hx = px + Math.cos(Math.PI / 4) * off, hz = pz - Math.sin(Math.PI / 4) * off;
+      kit.box('darkMetal', 0.5, 0.36, 0.1, hx, hy - 0.32, hz, 0.02, [-0.5, toCenter, 0]);
+      kit.box('lamp', 0.42, 0.28, 0.01, hx + Math.sin(toCenter) * 0.06, hy - 0.34, hz + Math.cos(toCenter) * 0.06, 0, [-0.5, toCenter, 0], { cast: false });
+    }
+  }
   // muro de bloques encastrables detrás de la planta (lado opuesto al carril)
   const Bk = SITE.block;
   const wx = y.xMin + 0.7; // contra el cerco, detrás de la planta
@@ -217,50 +262,96 @@ export function buildYardProps(_cfg: FiboConfig, plan: Plan, lib: MaterialLib, t
   const knobs: Matrix4[] = [];
   for (let i = 0; i < n; i++) for (const dz of [-Bk.l / 4, Bk.l / 4]) knobs.push(mat4(wx, Bk.h * Bk.rows + 0.04, z0 + Bk.l * (i + 0.5) + dz));
   kit.inst(new CylinderGeometry(0.16, 0.18, 0.08, 14), 'block', knobs, { cast: false });
-  return kit.build('yard-props');
+  const props = kit.build('yard-props');
+  props.traverse((o) => { if ((o as { material?: { alphaTest?: number } }).material?.alphaTest) o.userData.noAO = true; });
+  return props;
 }
 
-/** Fondo lejano simple: naves industriales y línea de árboles (cortan el horizonte). */
+/** Caja con UV en metros por cara (para la chapa acanalada). */
+function meterBox(w: number, h: number, l: number): BufferGeometry {
+  const g = new BoxGeometry(w, h, l);
+  const p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv;
+  for (let i = 0; i < p.count; i++) {
+    const ax = Math.abs(n.getX(i)), az = Math.abs(n.getZ(i));
+    uv.setXY(i, ax > 0.5 ? p.getZ(i) : az > 0.5 ? p.getX(i) : p.getX(i), ax > 0.5 || az > 0.5 ? p.getY(i) : p.getZ(i));
+  }
+  return g;
+}
+
+/** Árbol/arbusto de planos cruzados con una celda del atlas de follaje (normales hacia arriba: luz pareja). */
+function crossTree(cell: number, w: number, h: number, vTop = 1): BufferGeometry {
+  const planes = [0, Math.PI / 3, (2 * Math.PI) / 3].map((ry) => new PlaneGeometry(w, h).rotateY(ry).translate(0, h / 2, 0));
+  const g = mergeGeometries(planes);
+  const uv = g.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, (cell + uv.getX(i)) / 4, uv.getY(i) * vTop);
+  for (let i = 0; i < g.attributes.normal.count; i++) g.attributes.normal.setXYZ(i, 0.15, 1, 0.1);
+  g.attributes.normal.needsUpdate = true;
+  return g;
+}
+
+/** Fondo lejano: naves de chapa acanalada con portón y canaleta, árboles de varias especies y una línea de arbustos. */
 export function buildFar(plan: Plan, lib: MaterialLib, tier: TierSettings) {
   const kit = new Kit(lib, tier);
   const cx = (plan.content.xMin + plan.content.xMax) / 2, cz = (plan.content.zMin + plan.content.zMax) / 2;
   const laneX = plan.lane.x;
   let seed = 12345;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  // naves: caja + techo a dos aguas
-  const sheds: [number, number, number, number, number][] = [[-70, -40, 28, 9, 46], [-85, 35, 36, 11, 52], [75, -60, 30, 8, 40], [95, 50, 42, 12, 60], [-40, 110, 26, 8, 34]];
+  // lejos (170–230 m) para quedar bajo la línea del horizonte, no detrás de la planta en primer plano
+  const sheds: [number, number, number, number, number][] = [[-190, -60, 28, 8, 44], [-170, 120, 36, 10, 52], [150, -170, 30, 8, 40], [-60, 210, 26, 7, 34], [200, 90, 34, 9, 48]];
   for (const [sx, sz, w, h, l] of sheds) {
     const x = cx + sx, z = cz + sz;
     if (Math.abs(x - laneX) < 24) continue;
-    kit.box('shed', w, h, l, x, h / 2, z, 0, [0, 0, 0], { cast: false, receive: false });
+    kit.add(meterBox(w, h, l), 'shed', mat4(x, h / 2, z), { cast: false, receive: false });
     const roof = new BufferGeometry();
-    const rh = w * 0.12;
+    const rh = w * 0.1, o = 0.4;
     const v = [
-      -w / 2, 0, -l / 2, 0, rh, -l / 2, 0, rh, l / 2, -w / 2, 0, -l / 2, 0, rh, l / 2, -w / 2, 0, l / 2,
-      w / 2, 0, -l / 2, w / 2, 0, l / 2, 0, rh, l / 2, w / 2, 0, -l / 2, 0, rh, l / 2, 0, rh, -l / 2,
-      -w / 2, 0, -l / 2, w / 2, 0, -l / 2, 0, rh, -l / 2, -w / 2, 0, l / 2, 0, rh, l / 2, w / 2, 0, l / 2,
+      -w / 2 - o, 0, -l / 2 - o, 0, rh, -l / 2 - o, 0, rh, l / 2 + o, -w / 2 - o, 0, -l / 2 - o, 0, rh, l / 2 + o, -w / 2 - o, 0, l / 2 + o,
+      w / 2 + o, 0, -l / 2 - o, w / 2 + o, 0, l / 2 + o, 0, rh, l / 2 + o, w / 2 + o, 0, -l / 2 - o, 0, rh, l / 2 + o, 0, rh, -l / 2 - o,
     ];
     roof.setAttribute('position', new Float32BufferAttribute(v, 3));
     roof.setAttribute('uv', new Float32BufferAttribute(new Array((v.length / 3) * 2).fill(0), 2));
     roof.computeVertexNormals();
     kit.add(roof, 'shedRoof', mat4(x, h, z), { cast: false, receive: false });
-  }
-  // árboles: copas facetadas + tronco, en un anillo irregular
-  const crowns: Matrix4[] = [], trunks: Matrix4[] = [], pines: Matrix4[] = [];
-  for (let i = 0; i < 150; i++) {
-    const a = rnd() * Math.PI * 2;
-    const r = 120 + rnd() * 70;
-    const x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r;
-    if (Math.abs(x - laneX) < 14) continue;
-    const s = 0.8 + rnd() * 0.7;
-    if (rnd() < 0.3) pines.push(mat4(x, 6 * s, z, 0, rnd() * 6, 0, 3 * s, 12 * s, 3 * s));
-    else {
-      crowns.push(mat4(x, 7 * s, z, 0, rnd() * 6, 0, 4.2 * s, 3.8 * s, 4.2 * s));
-      trunks.push(mat4(x, 2.5 * s, z, 0, 0, 0, s, 5 * s, s));
+    // frontón (cierra el triángulo del techo)
+    for (const s of [-1, 1]) {
+      const gab = new BufferGeometry();
+      gab.setAttribute('position', new Float32BufferAttribute([-w / 2, 0, 0, w / 2, 0, 0, 0, rh, 0], 3));
+      gab.setAttribute('uv', new Float32BufferAttribute([0, 0, w, 0, w / 2, rh], 2));
+      gab.computeVertexNormals();
+      kit.add(gab, 'shed', mat4(x, h, z + s * l / 2, 0, s > 0 ? 0 : Math.PI, 0), { cast: false, receive: false });
     }
+    // portón seccional y canaletas
+    const face = x < cx ? 1 : -1;
+    kit.box('shedRoof', 0.08, h * 0.6, Math.min(6, l * 0.2), x + face * (w / 2 + 0.03), h * 0.3, z, 0, [0, 0, 0], { cast: false, receive: false });
+    for (const s of [-1, 1]) kit.tube('galv', [x + s * (w / 2 + 0.45), h - 0.05, z - l / 2], [x + s * (w / 2 + 0.45), h - 0.05, z + l / 2], 0.09, 6, { cast: false, receive: false });
   }
-  kit.inst(new IcosahedronGeometry(1, 1), 'foliage', crowns, { cast: false, receive: false });
-  kit.inst(new ConeGeometry(1, 1, 7), 'foliage', pines, { cast: false, receive: false });
-  kit.inst(new CylinderGeometry(0.25, 0.32, 1, 6), 'bark', trunks, { cast: false, receive: false });
-  return kit.build('far');
+  // árboles: 3 especies, alturas variadas, en un anillo irregular; arbustos más cerca
+  const species = [
+    { geo: crossTree(0, 1, 1), m: [] as Matrix4[], w: 8, h: 11 },
+    { geo: crossTree(1, 1, 1), m: [] as Matrix4[], w: 4.5, h: 15 },
+    { geo: crossTree(2, 1, 1), m: [] as Matrix4[], w: 5.5, h: 12 },
+  ];
+  for (let i = 0; i < 170; i++) {
+    const a = rnd() * Math.PI * 2;
+    const r = 110 + rnd() * 90;
+    const x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r;
+    if (Math.abs(x - laneX) < 12) continue;
+    const sp = species[rnd() < 0.5 ? 0 : rnd() < 0.5 ? 1 : 2];
+    const s = 0.7 + rnd() * 0.6;
+    sp.m.push(mat4(x, 0, z, 0, rnd() * Math.PI, 0, sp.w * s, sp.h * s, sp.w * s));
+  }
+  const shrubs: Matrix4[] = [];
+  for (let i = 0; i < 120; i++) {
+    const a = rnd() * Math.PI * 2;
+    const r = 55 + rnd() * 25;
+    const x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r;
+    if (Math.abs(x - laneX) < 9) continue;
+    const s = 0.8 + rnd() * 0.8;
+    shrubs.push(mat4(x, -0.2, z, 0, rnd() * Math.PI, 0, 3.2 * s, 2.4 * s, 3.2 * s));
+  }
+  for (const sp of species) kit.inst(sp.geo, 'tree', sp.m, { cast: false, receive: false });
+  kit.inst(crossTree(3, 1, 1, 0.5), 'tree', shrubs, { cast: false, receive: false });
+  const far = kit.build('far');
+  far.traverse((o) => { if ((o as { material?: { alphaTest?: number } }).material?.alphaTest) o.userData.noAO = true; });
+  return far;
 }

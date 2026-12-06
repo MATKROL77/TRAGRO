@@ -21,6 +21,16 @@ export function createPost(renderer: WebGLRenderer, scene: Scene, camera: Camera
   ao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 16 });
   ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
   ao.blendIntensity = 0.85;
+  // El pase de normales usa un material de reemplazo que ignora el alfa: la vegetación (planos con
+  // recorte alfa) dejaría cuadrados oscuros. Se oculta solo durante ese pase (userData.noAO).
+  const pass = ao as unknown as { renderOverride: (...a: unknown[]) => void };
+  const original = pass.renderOverride.bind(ao);
+  pass.renderOverride = (...args: unknown[]) => {
+    const hidden: { visible: boolean }[] = [];
+    scene.traverse((o) => { if (o.userData.noAO && o.visible) { o.visible = false; hidden.push(o); } });
+    original(...args);
+    for (const o of hidden) o.visible = true;
+  };
   composer.addPass(ao);
   composer.addPass(new OutputPass());
   return {
