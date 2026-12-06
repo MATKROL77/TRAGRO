@@ -90,7 +90,9 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   flight(a1, 0.02, ry + 1.1, VS.cage_start_y, ry - 0.15);
   // descanso lateral: entre el tramo inferior (al costado) y el pie del tramo superior
   {
-    const t0 = -lw - 0.05, t1 = shift + lw + 0.35; // en metros a lo largo de la tangente desde a1
+    // el descanso arranca al costado del tramo inferior (no lo atraviesa): se sube hasta el nivel del piso, se
+    // da un paso lateral entre los parantes prolongados del tramo inferior y se camina hasta el pie del superior
+    const t0 = lw + 0.06, t1 = shift + lw + 0.35; // en metros a lo largo de la tangente desde a1
     const r0 = R + 0.03, r1 = R + 1.0;
     const am = a1 + ((t0 + t1) / 2) / lr;
     const pc = at(am, (r0 + r1) / 2, ry);
@@ -102,7 +104,7 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
       kit.bar('paint', at(aa, R, ry - 0.7), at(aa, r1 - 0.05, ry - 0.06), 0.05);
     }
     // baranda: borde exterior y extremo lejano (el lado del tramo inferior queda abierto para pasar)
-    const rail: Vec[] = [at(a1 + (t0 + 0.55) / lr, r1 - 0.03, ry), at(a1 + (t1 - 0.03) / lr, r1 - 0.03, ry), at(a1 + (t1 - 0.03) / lr, r0 + 0.05, ry)];
+    const rail: Vec[] = [at(a1 + (t0 + 0.03) / lr, r1 - 0.03, ry), at(a1 + (t1 - 0.03) / lr, r1 - 0.03, ry), at(a1 + (t1 - 0.03) / lr, r0 + 0.05, ry)];
     const posts: [Vec, Vec][] = rail.map((p) => [p, [p[0], p[1] + 1.1, p[2]]]);
     kit.bars('galv', posts, 0.04, true);
     for (const f of [1.1, 0.55]) for (let i = 0; i < rail.length - 1; i++) kit.tube('galv', [rail[i][0], ry + f, rail[i][2]], [rail[i + 1][0], ry + f, rail[i + 1][2]], 0.02);

@@ -129,3 +129,22 @@ export function addRadialFade(mat: MeshStandardMaterial, u: { value: { x: number
       }`);
   });
 }
+
+/**
+ * Antirrepetición para pisos grandes: mezcla el mapa con una segunda lectura girada y a otra escala, con un peso
+ * de ruido en espacio de mundo (las repeticiones de 15 m dejan de verse en el campo). Llamar después de
+ * addMacroVariation (reemplaza el include de map_fragment).
+ */
+export function addAntiTile(mat: MeshStandardMaterial): void {
+  patchMaterial(mat, 'anti-tile', (shader) => {
+    worldVarying(shader);
+    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#ifdef USE_MAP
+      {
+        vec4 rkA = texture2D(map, vMapUv);
+        vec4 rkB = texture2D(map, mat2(0.8, -0.6, 0.6, 0.8) * vMapUv * 0.37 + vec2(0.13, 0.71));
+        float rkW = smoothstep(0.3, 0.7, rkFbm(vec3(vRkWorld.x, 0.0, vRkWorld.z) * 0.035));
+        diffuseColor *= mix(rkA, rkB, rkW);
+      }
+      #endif`);
+  });
+}

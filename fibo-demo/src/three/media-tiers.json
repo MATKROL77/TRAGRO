@@ -1,7 +1,8 @@
 {
  "_doc": "Archivos que descarga cada tier (servidos desde KV). scripts/budget.mjs controla los totales: low ≤ 2,5 MB, medium ≤ 8 MB, high ≤ 10 MB (acordado con el supervisor).",
  "low": [
-  "/env/ds_2k.jpg",
+  "/env/kd_2k.jpg",
+  "/tex/field_512.webp",
   "/models/fence_panel_512.glb",
   "/models/fence_post_512.glb",
   "/models/road_barrier_512.glb",
@@ -14,8 +15,9 @@
   "/models/truck_512.glb"
  ],
  "medium": [
-  "/env/ds_1k.hdr",
-  "/env/ds_4k.jpg",
+  "/env/kd_1k.hdr",
+  "/env/kd_4k.jpg",
+  "/tex/field_1k.webp",
   "/basis/basis_transcoder.js",
   "/basis/basis_transcoder.wasm",
   "/tex/asphalt_color.ktx2",
@@ -34,8 +36,9 @@
   "/models/truck_1k.glb"
  ],
  "high": [
-  "/env/ds_1k.hdr",
-  "/env/ds_6k.jpg",
+  "/env/kd_1k.hdr",
+  "/env/kd_6k.jpg",
+  "/tex/field_1k.webp",
   "/basis/basis_transcoder.js",
   "/basis/basis_transcoder.wasm",
   "/tex/asphalt_color.ktx2",

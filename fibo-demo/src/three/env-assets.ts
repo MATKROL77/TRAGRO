@@ -1,5 +1,5 @@
 // Medios descargados (desde KV, después del primer frame): entorno fotográfico y texturas PBR KTX2.
-// Entorno: HDRI "Driving School" de Poly Haven (CC0), proyectado al piso con GroundedSkybox;
+// Entorno: HDRI "Kloofendal 48d Partly Cloudy" de Poly Haven (CC0) como cielo en el infinito (el piso es 3D);
 // texturas: ambientCG (CC0). Ver CREDITS.md.
 // Basado en src/three/outdoor.ts y src/three/ktx.ts del configurador de semis (mismo repo).
 import { DataTexture, EquirectangularReflectionMapping, HalfFloatType, LinearFilter, LinearSRGBColorSpace, PMREMGenerator, RGBAFormat, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3, type Mesh, type MeshStandardMaterial, type Object3D, type Texture, type WebGLRenderer } from 'three';
@@ -12,22 +12,21 @@ import type { Tier } from './quality';
 import tiers from './media-tiers.json';
 
 /**
- * Sol de "driving_school": centroide de los píxeles saturados del JPG tonemapeado, u = 0,600, v = 0,320
- * → elevación 32,4°, azimut 36° (marco equirectangular de three, sin rotar el domo).
+ * Sol de "kloofendal_48d_partly_cloudy": píxel más brillante del HDR 1k, u = 0,600, v = 0,232
+ * → elevación 48,2°, azimut 36° (marco equirectangular de three, sin rotar el cielo).
  */
-const SUN_PHOTO = new Vector3(0.6825, 0.5358, 0.4963).normalize();
+const SUN_PHOTO = new Vector3(0.5392, 0.7455, 0.3918).normalize();
 /**
- * Giro del domo (y del entorno y del sol con él): la vista inicial (azimut −32°, mira hacia 148°) cae sobre
- * la parte limpia del playón (u ≈ 0,3, sin los neumáticos de la foto) y el sol queda de 3/4 adelante-derecha.
- * Un objeto girado ρ en Y lleva la dirección φ a φ − ρ.
+ * Giro del cielo (fondo, entorno y sol): la vista inicial mira a la parte con nubes y ciudad lejana y el sol
+ * queda de 3/4 adelante-derecha. Un objeto girado ρ en Y lleva la dirección φ a φ − ρ.
  */
 export const SKY_ROT = (140 * Math.PI) / 180;
 export const SUN_DIR = SUN_PHOTO.clone().applyAxisAngle(new Vector3(0, 1, 0), SKY_ROT);
-export const SUN_COLOR = '#fff1dc';
-/** Tono del pavimento/horizonte de la foto (bruma y fondo mientras carga). */
-export const HORIZON = '#b9b7ae';
-/** Altura de la cámara que tomó la foto y radio del piso proyectado (calibrados con los neumáticos, ~0,6 m). */
-export const GROUND = { height: 1.7, radius: 140 };
+/** Studio no tiene cielo: luz principal de estudio a 32° (mismo azimut), la de la calibración original de color. */
+export const STUDIO_SUN_DIR = new Vector3(0.6825, 0.5358, 0.4963).normalize().applyAxisAngle(new Vector3(0, 1, 0), SKY_ROT);
+export const SUN_COLOR = '#fff4e2';
+/** Bruma del horizonte de la foto (promedio de la fila v = 0,49): bruma del campo 3D y fondo mientras carga. */
+export const HORIZON = '#9ba0ae';
 
 export function mediaFor(tier: Tier): string[] { return tiers[tier]; }
 
@@ -60,14 +59,14 @@ export interface Sky { env: Texture; background: Texture; fromHdr: boolean }
 let skyPromise: Promise<Sky> | null = null;
 /**
  * Entorno prefiltrado (PMREM) del HDR 1k (medium/high) o del JPG (low, para el presupuesto) y fondo:
- * JPG 2k / 4k / 6k según el tier, proyectado al piso por GroundedSkybox (scene.ts).
+ * JPG 2k / 4k / 6k según el tier, como fondo en el infinito (scene.ts).
  */
 export function loadSky(gl: WebGLRenderer, tier: Tier): Promise<Sky> {
   if (!skyPromise) {
     skyPromise = (async () => {
-      const jpgUrl = tier === 'low' ? '/env/ds_2k.jpg' : tier === 'medium' ? '/env/ds_4k.jpg' : '/env/ds_6k.jpg';
+      const jpgUrl = tier === 'low' ? '/env/kd_2k.jpg' : tier === 'medium' ? '/env/kd_4k.jpg' : '/env/kd_6k.jpg';
       const [hdr, jpg] = await Promise.all([
-        tier === 'low' ? Promise.resolve(null) : loadHdr('/env/ds_1k.hdr'),
+        tier === 'low' ? Promise.resolve(null) : loadHdr('/env/kd_1k.hdr'),
         new TextureLoader().loadAsync(jpgUrl),
       ]);
       jpg.colorSpace = SRGBColorSpace;

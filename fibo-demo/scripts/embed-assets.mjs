@@ -20,7 +20,7 @@ const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
   '.webmanifest': 'application/manifest+json',
-  '.hdr': 'application/octet-stream', '.jpg': 'image/jpeg', '.ktx2': 'image/ktx2', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary',
+  '.hdr': 'application/octet-stream', '.jpg': 'image/jpeg', '.ktx2': 'image/ktx2', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.webp': 'image/webp',
 };
 /** Archivos pesados (HDRI, texturas KTX2, transcoder Basis): van a KV, no al módulo del Worker. */
 const IN_KV = /^\/(env|tex|basis|models)\//;

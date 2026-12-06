@@ -1,7 +1,7 @@
 // Predio realista (escena "Site"): patio de hormigón, calle drive-thru que entra y sale del predio,
 // cordones, pintura gastada, rejilla, cerco de malla con portones, muro de bloques, mástiles con banderas,
 // luminaria, carteles, bolardos y fondo lejano (naves y árboles). Medidas de escena: supuestos (NOTAS.md).
-import { CylinderGeometry, Matrix4, PlaneGeometry, Quaternion, Vector3, type BufferGeometry } from 'three';
+import { CircleGeometry, CylinderGeometry, Matrix4, PlaneGeometry, Quaternion, Vector3, type BufferGeometry } from 'three';
 import type { FiboConfig } from '../config/types';
 import { Kit, mat4, placeModel, type Vec } from './kit';
 import type { Models } from './env-assets';
@@ -62,8 +62,20 @@ export function buildYard(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   metersUV(lot);
   kit.add(lot, 'lot', undefined, { cast: false, receive: true });
   lib.lotFade.value.set(cx, cz, 26, 46);
+  // campo hasta el horizonte: el cielo de fondo está en el infinito, así que todo lo que queda debajo del horizonte
+  // es 3D (escala real); la bruma lo lleva al tono del horizonte y el borde se funde con la franja de la foto
+  const field = new CircleGeometry(2600, 96).rotateX(-Math.PI / 2).translate(cx, -0.03, cz);
+  metersUV(field);
+  kit.add(field, 'field', undefined, { cast: false, receive: true });
+  lib.fieldFade.value.set(cx, cz, 1300, 2550);
   void cfg;
-  return kit.build('yard');
+  const g = kit.build('yard');
+  // orden de los transparentes: campo, playón, losa
+  for (const o of g.children) {
+    if (o.name === 'yard:field') { o.renderOrder = -8; o.userData.noAO = true; }
+    if (o.name === 'yard:lot') o.renderOrder = -7;
+  }
+  return g;
 }
 
 /**
