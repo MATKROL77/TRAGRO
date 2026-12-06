@@ -14,7 +14,8 @@ describe('calidad adaptativa', () => {
   });
 
   it('parámetros por tier según la sección D', () => {
-    expect(TIERS.low.maxPixelRatio).toBe(1.25);
+    expect(TIERS.low.maxPixelRatio).toBe(1.5); // nitidez en celular; baja a 1 solo si el monitor lo pide
+    expect(TIERS.low.antialias).toBe(true);
     expect(TIERS.low.shadows).toBe(false);
     expect(TIERS.low.textureSize).toBe(256);
     expect(TIERS.medium.shadowMapSize).toBe(1024);
