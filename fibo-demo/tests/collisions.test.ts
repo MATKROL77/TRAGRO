@@ -24,18 +24,15 @@ describe('ninguna pieza atraviesa otra', () => {
 });
 
 describe('zonas de acceso', () => {
-  it('F1200 por defecto: ≥1 m libre al pie de cada escalera, pasillo de 0,8 m en tanque y kiosco, carril libre', () => {
+  it('F1200 por defecto: ≥1 m libre al pie de la escalera (única, lado +X), pasillo de 0,8 m en tanque y kiosco, carril libre', () => {
     const sel = normalize(CONFIG, {}).selection;
     const plan = computePlan(CONFIG, sel);
     const boxes = collisionBoxes(CONFIG, sel, plan);
-    for (const z of ['acceso-escalera-+x', 'acceso-escalera--x', 'pasillo-tanque', 'pasillo-kiosco', 'carril']) expect(boxes.some((b) => b.name === z), z).toBe(true);
+    for (const z of ['acceso-escalera-+x', 'pasillo-tanque', 'pasillo-kiosco', 'carril']) expect(boxes.some((b) => b.name === z), z).toBe(true);
+    // una sola escalera: la plataforma de servicio rodea el mezclador (sin escalera −X)
+    expect(boxes.some((b) => b.name === 'escalera--x')).toBe(false);
     const acc = boxes.filter((b) => b.name.startsWith('acceso-escalera'));
     for (const a of acc) expect(a.zMax - a.zMin).toBeGreaterThanOrEqual(CONFIG.visual_details.site.stair_access);
     expect(collisions(boxes)).toEqual([]);
-    // el pie de la escalera −X no queda pegado al tanque
-    const tank = boxes.find((b) => b.name === 'tanque')!;
-    const stair = boxes.find((b) => b.name === 'escalera--x')!;
-    const gapX = stair.xMin - tank.xMax, gapZ = Math.max(tank.zMin - stair.zMax, stair.zMin - tank.zMax);
-    expect(Math.max(gapX, gapZ)).toBeGreaterThanOrEqual(CONFIG.visual_details.site.service_aisle - 1e-6);
   });
 });

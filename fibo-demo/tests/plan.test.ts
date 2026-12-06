@@ -10,7 +10,8 @@ describe('plan de la escena', () => {
     const p = plan({});
     const dh = 2.2 - 0.6;
     expect(p.conveyor.planLength).toBeCloseTo(Math.sqrt(100 - dh * dh), 6);
-    expect(p.conveyor.endX).toBeCloseTo(1.0 + Math.sqrt(100 - dh * dh), 6);
+    // la cinta nace bajo la compuerta del mezclador (conveyor_inlet.x = 0, supuesto de demo-additions)
+    expect(p.conveyor.endX).toBeCloseTo(0.0 + Math.sqrt(100 - dh * dh), 6);
     expect(p.kiosk.x).toBeCloseTo(p.conveyor.endX - 3.52, 6);
     expect(p.kiosk.z).toBe(5.0);
     expect(p.lane.x).toBeCloseTo(p.conveyor.endX, 6);
