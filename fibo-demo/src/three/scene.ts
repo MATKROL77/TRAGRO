@@ -400,6 +400,7 @@ export class FiboScene {
     let cast = 0, recv = 0;
     this.scene.traverse((o) => { if ((o as Mesh).isMesh) { if (o.castShadow) cast++; if (o.receiveShadow) recv++; } });
     out.frames = [String(this.frames)];
+    out.action = [this.action.state, this.action.phase, `group:${!!this.scene.getObjectByName('action')}`, `vehicle:${!!this.slots.vehicle.group?.visible}`];
     out.shadowInfo = [`cast:${cast}`, `recv:${recv}`, `sun:${this.sun.position.toArray().map((n) => n.toFixed(1))}`, `cam:${this.sun.shadow.camera.left},${this.sun.shadow.camera.far}`, `calls:${this.renderer.info.render.calls}`];
     return out;
   }

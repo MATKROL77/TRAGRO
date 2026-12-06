@@ -6,6 +6,7 @@ import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { actionSuite } from './action.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -507,6 +508,7 @@ try {
   const browser = await chromium.launch(LAUNCH);
   await desktop(browser);
   await captures(browser);
+  await actionSuite(browser, { BASE, shots, check, watch, ready, settle });
   await mobile(browser);
   await resilience(browser);
   await browser.close();

@@ -40,7 +40,7 @@ export interface ActionHost {
 }
 
 /** Hormigón fresco: gris húmedo con brillo (color de escena, no dato del producto). */
-const CONCRETE = { color: '#74766f', roughness: 0.46, bump: 2.2 };
+const CONCRETE = { color: '#85867d', roughness: 0.4, bump: 1.1 };
 /** Entrada de cámara (s). */
 const CAM_IN = 1.3;
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -85,7 +85,7 @@ class Pile {
       const h = pileHeight(s, x - ax, z - az);
       const k = (j * nx + i) * 3;
       // grumos: relieve grande que crece con el montón + grano fino; el pie se hunde bajo el piso (borde limpio)
-      const lump = (noise2(x * 2.6 + 7, z * 2.6) - 0.5) * 0.09 * Math.min(1, h / 0.14) + (noise2(x * 8, z * 8 + 3) - 0.5) * 0.022 * Math.min(1, h / 0.05);
+      const lump = (noise2(x * 2.2 + 7, z * 2.2) - 0.5) * 0.075 * Math.min(1, h / 0.14) + (noise2(x * 7, z * 7 + 3) - 0.5) * 0.014 * Math.min(1, h / 0.05);
       pos[k] = x; pos[k + 1] = h > 0.003 ? Math.max(0.004, h + lump) : -0.03; pos[k + 2] = z;
       const q = (j * nx + i) * 2;
       uv[q] = x * 0.9; uv[q + 1] = z * 0.9;
@@ -151,7 +151,7 @@ class Stream {
     if (!s || !this.mesh.visible) return;
     const I = Stream.I, J = this.rings, { pos, uv } = this.g;
     const y0 = a.sock.mouthY - s.top + (anchored ? 0.14 : 0), y1 = a.sock.mouthY - s.bottom;
-    const r0 = 0.118 * Math.sqrt(s.flow);
+    const r0 = 0.135 * Math.sqrt(s.flow);
     for (let j = 0; j < J; j++) {
       const v = j / (J - 1), y = y0 + (y1 - y0) * v, d = a.sock.mouthY - y;
       // se afina al acelerar; extremos libres en punta; al tocar el montón se abre
@@ -233,9 +233,9 @@ export class ActionSequence implements ActionApi {
     if (h.reduced()) {
       // movimiento reducido: estado final directo, sin animación ni vuelo de cámara
       this.t = this.tl.end;
-      this.apply();
       this.state = 'done';
       this.phase = 'done';
+      this.apply();
       if (this.poseB) h.setCamera(this.poseB.pos, this.poseB.target);
       h.shadowsDirty();
       this.emit(true);
@@ -268,7 +268,7 @@ export class ActionSequence implements ActionApi {
     this.state = 'playing';
     this.paused = true;
     this.t = Math.min(this.tl.end, Math.max(0, t));
-    if (this.t >= this.tl.end) { this.apply(); this.state = 'done'; this.setPhase('done'); this.host.shadowsDirty(); }
+    if (this.t >= this.tl.end) { this.state = 'done'; this.apply(); this.setPhase('done'); this.host.shadowsDirty(); }
     this.host.requestRender();
   }
 
@@ -327,7 +327,7 @@ export class ActionSequence implements ActionApi {
 
   private build(): void {
     const h = this.host, tier = h.tier(), low = tier.tier === 'low';
-    const tex = noiseTexture(low ? 128 : 256, 77, { contrast: 1.5, speckles: 2600, speckleSize: 1.7, blotches: 22 });
+    const tex = noiseTexture(low ? 128 : 256, 77, { contrast: 0.7, speckles: 900, speckleSize: 1.5, blotches: 30 });
     const mat = new MeshStandardMaterial({ color: new Color(CONCRETE.color), roughness: CONCRETE.roughness, metalness: 0, map: tex, roughnessMap: tex, bumpMap: tex, bumpScale: CONCRETE.bump, side: DoubleSide });
     const root = new Group();
     root.name = 'action';
@@ -373,7 +373,8 @@ export class ActionSequence implements ActionApi {
     this.volume = batchVolume(plan);
     const m = Math.min(0.3, bed.halfW * 0.4);
     this.apex = { x: Math.max(-bed.halfW + m, Math.min(bed.halfW - m, a.sock.x - a.bed.x)), z: 0 };
-    const maxH = Math.max(0.12, a.sock.mouthY - bed.floorY - 0.18);
+    // la cima no llega a la boca de la manga; con salidas muy bajas (manga dentro de la caja) el montón la rodea
+    const maxH = Math.max(0.3, a.sock.mouthY - bed.floorY - 0.18);
     const N = 18;
     this.table = [];
     for (let i = 0; i <= N; i++) this.table.push(solvePile(bed, (this.volume * i) / N, this.apex.x, this.apex.z, maxH));
@@ -388,10 +389,11 @@ export class ActionSequence implements ActionApi {
     return { H: p.H + (q.H - p.H) * k, R: R0 + (q.R - R0) * (i === 0 ? Math.sqrt(k) : k) };
   }
 
-  /** Encuadres: general (mezclador, cinta y caja) y de la descarga (cabezal, manga y caja). Del lado sin cabina. */
+  /** Encuadres: general (mezclador, cinta y caja) y de la descarga (cabezal, manga y caja). */
   private framePoses(): void {
     const h = this.host, a = this.a, plan = h.plan(), b = a.bed;
-    const side = -plan.vehicle.dir, portrait = h.aspect() < 0.85;
+    // del lado opuesto al silo (y al kiosco): desde ahí se ven el tambor del mezclador, la cinta entera y la caja
+    const side = plan.silo.z >= a.inlet.z ? -1 : 1, portrait = h.aspect() < 0.85;
     const P = (x: number, y: number, z: number) => new Vector3(x, y, z);
     const bedPts = (y0: number, y1: number) => [-1, 1].flatMap((sx) => [-1, 1].flatMap((sz) => [P(b.x + sx * b.halfW, y0, b.z + sz * b.halfL), P(b.x + sx * b.halfW, y1, b.z + sz * b.halfL)]));
     const general = [
@@ -403,8 +405,8 @@ export class ActionSequence implements ActionApi {
       ...bedPts(0.4, b.floorY + b.sideH + 0.2), P(a.sock.x + 0.5, a.sock.topY + 0.55, a.sock.z),
       P(a.inlet.x + (a.head.x - a.inlet.x) * mid, a.inlet.y + (a.head.y - a.inlet.y) * mid + 0.3, a.inlet.z),
     ];
-    this.poseA = h.frame(general, side * (portrait ? 28 : 62), portrait ? 26 : 19, 0.96);
-    this.poseB = h.frame(close, side * (portrait ? 30 : 46), portrait ? 27 : 23, 0.96);
+    this.poseA = h.frame(general, side * (portrait ? 12 : 24), portrait ? 28 : 24, 0.96);
+    this.poseB = h.frame(close, side * (portrait ? 16 : 34), portrait ? 30 : 26, 0.96);
   }
 
   /** Lleva la escena al segundo actual. */
