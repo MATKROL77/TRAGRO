@@ -3,7 +3,7 @@ import { Color, DoubleSide, RepeatWrapping, SRGBColorSpace, TextureLoader, Vecto
 import type { FiboConfig } from '../config/types';
 import { addAntiTile, addDirt, addEdgeFade, addEdgeWear, addMacroVariation, addRadialFade } from './patch';
 import type { TierSettings } from './quality';
-import { beltTexture, claddingTexture, foliageAtlas, gridAlpha, hazardTexture, stripAlpha, tuftTexture, logoTexture, noiseTexture, radialFade, radialShadow, screenTexture, signTexture, yardTexture } from './textures';
+import { beltTexture, claddingTexture, foliageAtlas, gridAlpha, hazardTexture, stripAlpha, tuftTexture, logoTexture, noiseTexture, wordmarkTexture, chequerTexture, heightSignTexture, radialFade, radialShadow, screenTexture, signTexture, yardTexture } from './textures';
 import logoSvg from '../assets/brand/fibointercon_globe-square.min.svg?raw';
 
 export type MatKey =
@@ -11,6 +11,8 @@ export type MatKey =
   | 'concrete' | 'asphalt' | 'marking' | 'mesh' | 'ground' | 'sand' | 'gravel' | 'water' | 'grating'
   | 'pickup' | 'glass' | 'tyre' | 'bigBag' | 'ibc' | 'generator' | 'motor' | 'coverAuto' | 'coverPvc'
   | 'logo' | 'darkMetal' | 'ghost' | 'shadow' | 'dimLine'
+  // planta v2 (colores de las fotos oficiales o neutros, ver NOTAS.md)
+  | 'steel' | 'gearBlue' | 'vibRed' | 'rubberDS' | 'capYellow' | 'siloLabel' | 'chequer' | 'kioskWhite' | 'signRound' | 'hose'
   | 'yard' | 'grass' | 'curb' | 'block' | 'fenceMesh' | 'flag' | 'sign' | 'hazard' | 'laneDecal' | 'foliage' | 'bark' | 'shed' | 'shedRoof' | 'lamp'
   | 'tree' | 'tuft' | 'dryGrass' | 'grime' | 'waterDirty' | 'waterMid' | 'lot' | 'field' | 'bedSteel' | 'alu' | 'aluDark' | 'tailLight';
 
@@ -105,6 +107,18 @@ export class MaterialLib {
       coverPvc: std(V.cover_pvc, 0.85, 0),
       logo: std(V.logo_plate, 0.5, 0, { map: logo, alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
       darkMetal: std(C.hopper_dark.hex, 0.5, 0.45),
+      // Planta v2: neutros en lugar del gris azulado; azul de motorreductores y rojo de vibradores como en las
+      // fotos oficiales; goma de doble cara (manga de descarga, faldones); tapa amarilla del tambor motriz.
+      steel: std('#565859', 0.55, 0.5),
+      gearBlue: std('#1f5ea6', 0.42, 0.3),
+      vibRed: std('#b5271f', 0.45, 0.25),
+      rubberDS: std('#141414', 0.85, 0, { side: DoubleSide }),
+      capYellow: std('#e6b01c', 0.45, 0.15),
+      siloLabel: std('#ffffff', 0.5, 0, { map: tex(wordmarkTexture(Math.min(1024, s * 2), { word: vd.logo_word, ink: B.primary.hex, plate: V.logo_plate, aspect: 2.1 }, onTextureUpdate)), alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+      chequer: std('#c4c7c9', 0.4, 0.8, { map: tex(chequerTexture(Math.min(s, 256))) }),
+      kioskWhite: std('#eceeee', 0.42, 0.15),
+      signRound: std('#ffffff', 0.5, 0, { map: tex(heightSignTexture(Math.min(s, 256), '2.50m')), alphaTest: 0.5, side: DoubleSide }),
+      hose: std('#2f6b4f', 0.6, 0),
       ghost: new MeshBasicMaterial({ color: new Color(B.accent.hex), transparent: true, opacity: 0.22, depthWrite: false }),
       shadow: new MeshBasicMaterial({ color: 0x000000, alphaMap: shadow, transparent: true, opacity: vd.site.contact_shadow_opacity, depthWrite: false }),
       dimLine: new MeshBasicMaterial({ color: new Color(V.dimension_line), depthTest: false, transparent: true }),

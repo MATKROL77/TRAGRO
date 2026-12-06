@@ -24,13 +24,20 @@ describe('ninguna pieza atraviesa otra', () => {
 });
 
 describe('zonas de acceso', () => {
-  it('F1200 por defecto: ≥1 m libre al pie de la escalera (única, lado +X), pasillo de 0,8 m en tanque y kiosco, carril libre', () => {
+  it('F1200 por defecto: ≥1 m libre al pie de la escalera (única, lado −X, opuesto a la cinta), pasillo de 0,8 m en tanque y kiosco, carril libre', () => {
     const sel = normalize(CONFIG, {}).selection;
     const plan = computePlan(CONFIG, sel);
     const boxes = collisionBoxes(CONFIG, sel, plan);
-    for (const z of ['acceso-escalera-+x', 'pasillo-tanque', 'pasillo-kiosco', 'carril']) expect(boxes.some((b) => b.name === z), z).toBe(true);
-    // una sola escalera: la plataforma de servicio rodea el mezclador (sin escalera −X)
-    expect(boxes.some((b) => b.name === 'escalera--x')).toBe(false);
+    for (const z of ['acceso-escalera--x', 'plataforma', 'pasillo-tanque', 'pasillo-kiosco', 'carril']) expect(boxes.some((b) => b.name === z), z).toBe(true);
+    // una sola escalera, del lado del tanque (como en la foto oficial); del lado +X sale la cinta
+    expect(boxes.some((b) => b.name === 'escalera-+x')).toBe(false);
+    // la escalera arranca fuera del pasillo del tanque y termina en la plataforma
+    const st = plan.stairs[0], tank = boxes.find((b) => b.name === 'pasillo-tanque')!;
+    const foot = st.zTop - st.dir * st.run;
+    expect(Math.min(st.zTop, foot) >= tank.zMax || Math.max(st.zTop, foot) <= tank.zMin).toBe(true);
+    expect(Math.abs(st.zTop)).toBeGreaterThanOrEqual(plan.mixerSection.l / 2);
+    expect(Math.abs(st.zTop)).toBeLessThanOrEqual(Math.max(Math.abs(plan.service.zMin), Math.abs(plan.service.zMax)) + 1e-9);
+    expect(st.topY).toBeCloseTo(plan.service.deckY);
     const acc = boxes.filter((b) => b.name.startsWith('acceso-escalera'));
     for (const a of acc) expect(a.zMax - a.zMin).toBeGreaterThanOrEqual(CONFIG.visual_details.site.stair_access);
     expect(collisions(boxes)).toEqual([]);

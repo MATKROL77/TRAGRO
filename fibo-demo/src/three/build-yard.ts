@@ -129,7 +129,7 @@ export function buildRoad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   const bollards: Matrix4[] = [];
   for (const dz of [-0.9, 0.9]) bollards.push(mat4(bx, B.h / 2, plan.kiosk.z + dz));
   const legX = inlet.x + (plan.conveyor.endX - inlet.x) * cfg.parts.conveyor.support_position_ratio.value - ln.x;
-  if (legX > bx - 3) for (const dz of [-1, 1]) bollards.push(mat4(Math.min(bx, legX + 0.6), B.h / 2, inlet.z + dz * (plan.conveyor.frameWidth / 2 + 0.45)));
+  if (legX > bx - 3) for (const dz of [-1, 1]) bollards.push(mat4(Math.min(bx + 0.3, legX + 0.9), B.h / 2, inlet.z + dz * (plan.conveyor.frameWidth / 2 + 0.45)));
   kit.inst(new CylinderGeometry(B.r, B.r, B.h, 14), 'hazard', bollards);
   // carteles: altura máxima en la entrada, advertencia antes del kiosco
   const sign = (u0: number, x: number, z: number, h: number) => {

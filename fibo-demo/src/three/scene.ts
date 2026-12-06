@@ -679,6 +679,13 @@ export class FiboScene {
         az = -150; el = 24;
         break;
       }
+      case 'mixing': {
+        // Paso "Mixing & water": plataforma, escalera y tanque de agua están del lado −X
+        const pb = p.plantBox;
+        bx = box(pb.xMin - 1.5, pb.xMax, p.rimTop, pb.zMin, pb.zMax);
+        az = -168; el = 26;
+        break;
+      }
       case 'conveyor': {
         const c = p.conveyor;
         bx = box(c.inlet.x - 1, c.endX + 1, c.outletY + 0.6, c.inlet.z - 3, c.inlet.z + 3);
@@ -737,7 +744,7 @@ export class FiboScene {
     if (this.camera.aspect < 0.85 && name !== 'kiosk' && name !== 'inlet') el += vc.portrait_extra_elevation_deg;
     const dir = this.dirFrom(az, el);
     const target = new Vector3((bx.min.x + bx.max.x) / 2, bx.max.y * 0.45, (bx.min.z + bx.max.z) / 2);
-    if (name === 'overview' || !['plant', 'conveyor', 'inlet', 'cement', 'kiosk', 'silo', 'vehicle'].includes(name)) {
+    if (name === 'overview' || !['plant', 'mixing', 'conveyor', 'inlet', 'cement', 'kiosk', 'silo', 'vehicle'].includes(name)) {
       // Conjunto planta + cinta + vehículo + kiosco (+ techo del silo); no el predio ni los equipos sueltos.
       const plantTop = Math.max(p.rimTop, this.cfg.parts.mixer.drive_top_y.value, p.inliner?.height ?? 0);
       const pts: Vector3[] = [];

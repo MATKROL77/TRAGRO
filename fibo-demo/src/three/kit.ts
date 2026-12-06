@@ -31,6 +31,18 @@ export function segmentMatrix(a: Vec, b: Vec, radiusScale = 1): Matrix4 {
   return new Matrix4().compose(new Vector3((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2), q, new Vector3(radiusScale, len, radiusScale));
 }
 
+/** Reescala las UV de una caja (BoxGeometry sin subdividir) a metros, para texturas con repetición en metros. */
+export function metricBoxUV<T extends BufferGeometry>(g: T, w: number, h: number, d: number, scale = 3): T {
+  const uv = g.attributes.uv;
+  // scale > 1 achica el dibujo (el galvanizado KTX2 tiene una flor demasiado grande a 1:1)
+  const dims: [number, number][] = [[d * scale, h * scale], [d * scale, h * scale], [w * scale, d * scale], [w * scale, d * scale], [w * scale, h * scale], [w * scale, h * scale]];
+  for (let f = 0; f < 6 && f * 4 + 3 < uv.count; f++) for (let k = 0; k < 4; k++) {
+    const i = f * 4 + k;
+    uv.setXY(i, uv.getX(i) * dims[f][0], uv.getY(i) * dims[f][1]);
+  }
+  return g;
+}
+
 export class Kit {
   private parts = new Map<string, { mat: MatKey; cast: boolean; receive: boolean; geoms: BufferGeometry[] }>();
   private instanced: { geom: BufferGeometry; mat: MatKey; matrices: Matrix4[]; cast: boolean; receive: boolean; name?: string }[] = [];
@@ -58,6 +70,11 @@ export class Kit {
   /** Caja (biselada si r > 0) centrada en (x, y, z). */
   box(mat: MatKey, w: number, h: number, d: number, x: number, y: number, z: number, r = 0, rot: Vec = [0, 0, 0], opts?: PartOpts): void {
     this.add(this.rboxGeom(w, h, d, r), mat, mat4(x, y, z, rot[0], rot[1], rot[2]), opts);
+  }
+
+  /** Caja de aristas vivas con UV en metros (chapas y perfiles largos con textura). */
+  boxM(mat: MatKey, w: number, h: number, d: number, x: number, y: number, z: number, rot: Vec = [0, 0, 0], opts?: PartOpts): void {
+    this.add(metricBoxUV(new BoxGeometry(w, h, d), w, h, d), mat, mat4(x, y, z, rot[0], rot[1], rot[2]), opts);
   }
 
   /** Caja apoyada: y es la base. */

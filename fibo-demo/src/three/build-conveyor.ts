@@ -1,8 +1,10 @@
-// Cinta de descarga: bastidor, banda, rodillos, embudos y apoyo (cilindro hidráulico o pata fija).
-// La cinta gira alrededor del inicio; el apoyo se recalcula sin asignaciones en cada frame del tween.
-import { BoxGeometry, CircleGeometry, CylinderGeometry, Group, Mesh, PlaneGeometry, Quaternion, Vector3, type Material, type Object3D } from 'three';
+// Cinta de descarga, según las fotos oficiales de fibo Collect: bastidor de perfil galvanizado delgado, banda negra
+// en artesa sobre ternas de rodillos, tolva de recepción con faldones bajo la compuerta del mezclador, cabezal
+// compacto con tambor motriz y capota negra, manga vertical de descarga y caballetes en "A".
+// La cinta gira alrededor del inicio; apoyos y manga se recalculan sin asignaciones en cada frame del tween.
+import { BoxGeometry, BufferGeometry, CircleGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh, Quaternion, Vector3, type Material, type Matrix4, type Object3D } from 'three';
 import type { FiboConfig } from '../config/types';
-import { funnelGeometry, Kit, mat4 } from './kit';
+import { Kit, mat4, metricBoxUV } from './kit';
 import type { MaterialLib } from './materials';
 import type { ConveyorPlan } from './plan';
 import type { TierSettings } from './quality';
@@ -13,10 +15,13 @@ const _b = new Vector3();
 const _d = new Vector3();
 const _q = new Quaternion();
 
-function place(mesh: Object3D, a: Vector3, b: Vector3) {
-  _d.subVectors(b, a);
+/** Lleva una barra unitaria (eje Y, alto 1) de a hasta b. */
+function seg(mesh: Object3D, ax: number, ay: number, az: number, bx: number, by: number, bz: number) {
+  _a.set(ax, ay, az);
+  _b.set(bx, by, bz);
+  _d.subVectors(_b, _a);
   const len = _d.length();
-  mesh.position.addVectors(a, b).multiplyScalar(0.5);
+  mesh.position.addVectors(_a, _b).multiplyScalar(0.5);
   _q.setFromUnitVectors(UP, _d.divideScalar(len || 1));
   mesh.quaternion.copy(_q);
   mesh.scale.set(1, len, 1);
@@ -30,80 +35,176 @@ export interface ConveyorRig {
   beltLength: number;
 }
 
+/** Medidas de la cinta que no publica fibo (supuestos visuales tomados de las fotos, ver NOTAS.md). */
+const D = {
+  frameDepth: 0.24, // alto del larguero
+  troughDeg: 25,
+  idlerR: 0.045,
+  hoodR: 0.31,
+  sockR: 0.25, // manga de descarga: Ø 0,5 m
+  sockMax: 1.0, // largo máximo de la manga
+  sockClear: 1.5, // la boca de la manga no baja de esta altura (pasa el vehículo con la caja)
+  hopperTop: 0.42, // boca de la tolva de recepción sobre la línea de la banda
+};
+
+/** Banda en artesa: plana sobre los tambores y acanalada entre ternas. Cara superior e inferior. */
+function beltGeometry(L: number, bw: number, th: number, rep: number): BufferGeometry {
+  const t = (D.troughDeg * Math.PI) / 180;
+  const c = bw * 0.22, w = bw * 0.28;
+  const trough: [number, number][] = [[-c - w * Math.cos(t), w * Math.sin(t)], [-c, 0], [c, 0], [c + w * Math.cos(t), w * Math.sin(t)]];
+  const flat: [number, number][] = [[-bw / 2, 0], [-c, 0], [c, 0], [bw / 2, 0]];
+  const vs = [0, 0.22, 0.78, 1];
+  const tr = Math.min(0.7, L * 0.12);
+  const stations: [number, [number, number][]][] = [[0, flat], [tr, trough], [L - tr, trough], [L, flat]];
+  const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  for (const side of [0, 1]) {
+    const base = pos.length / 3;
+    for (const [x, cs] of stations) cs.forEach(([z, y], k) => { pos.push(x, y - side * th, z); uv.push((x / L) * rep, vs[k]); });
+    for (let i = 0; i < stations.length - 1; i++) for (let k = 0; k < 3; k++) {
+      const a = base + i * 4 + k, b = a + 1, c2 = a + 4, d = c2 + 1;
+      if (side === 0) idx.push(a, b, c2, b, d, c2); else idx.push(a, c2, b, b, c2, d);
+    }
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
 export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: MaterialLib, tier: TierSettings): ConveyorRig {
   const V = cfg.visual_details.conveyor;
   const L = plan.length;
   const fw = plan.frameWidth, bw = plan.beltWidth;
-  const depth = V.frame_depth;
+  const FD = D.frameDepth;
+  const rd = V.drum_d / 2;
   const kit = new Kit(lib, tier);
+  const segs = Math.max(8, Math.round(kit.segs / 2));
+  const zs = fw / 2 - 0.02; // eje de los largueros
 
-  // largueros laterales
+  // Largueros: perfil C galvanizado (alma + alas hacia afuera), de la cola al cabezal
+  const x0 = -rd - 0.16, x1 = L + 0.06, fl = x1 - x0, fx = (x0 + x1) / 2;
   for (const s of [-1, 1]) {
-    kit.box('convFrame', L, depth, 0.06, L / 2, -depth / 2 + 0.03, s * (fw / 2 - 0.03), 0.015);
-    kit.box('convFrame', L, 0.03, 0.12, L / 2, 0.035, s * (fw / 2 - 0.06), 0.008);
+    kit.boxM('galv', fl, FD, 0.012, fx, -FD / 2 - 0.01, s * zs);
+    kit.boxM('galv', fl, 0.012, 0.05, fx, -0.016, s * (zs + 0.025), [0, 0, 0], { cast: false });
+    kit.boxM('galv', fl, 0.012, 0.05, fx, -FD - 0.004, s * (zs + 0.025), [0, 0, 0], { cast: false });
   }
-  // banda superior y retorno
-  const beltGeom = new BoxGeometry(L, V.belt_thickness, bw);
-  const uv = beltGeom.attributes.uv;
+  // empalmes abulonados de los tramos (cada ~2 m) y travesaños
+  const splices: Matrix4[] = [], cross: Matrix4[] = [];
+  const nSplice = Math.max(1, Math.round(L / 2));
+  for (let i = 1; i < nSplice; i++) for (const s of [-1, 1]) splices.push(mat4((L * i) / nSplice, -FD / 2 - 0.01, s * (zs + 0.008)));
+  kit.inst(metricBoxUV(new BoxGeometry(0.18, FD - 0.05, 0.008), 0.18, FD - 0.05, 0.008), 'galv', splices, { cast: false });
+
+  // Banda en artesa, vueltas sobre los tambores y ramal de retorno
   const rep = L / V.pattern_period / 4;
-  for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * rep);
-  kit.add(beltGeom, 'belt', mat4(L / 2, 0.01, 0), { cast: true });
-  kit.box('rubber', L - 0.3, V.belt_thickness, bw * 0.96, L / 2, -depth + 0.06, 0);
-  // rodillos
-  const n = Math.max(2, Math.floor(L / V.roller_spacing));
-  const rollers = [];
-  for (let i = 0; i <= n; i++) rollers.push(mat4(0.2 + (L - 0.4) * (i / n), -V.roller_d / 2 - 0.005, 0, Math.PI / 2, 0, 0));
-  kit.inst(new CylinderGeometry(V.roller_d / 2, V.roller_d / 2, bw * 0.98, Math.max(8, Math.round(kit.segs / 2))), 'galv', rollers, { cast: false });
-  // tambores de cabeza y cola
-  kit.cyl('darkMetal', V.drum_d / 2, V.drum_d / 2, bw + 0.04, L, -V.drum_d / 2 + 0.02, 0, 'z');
-  kit.cyl('darkMetal', V.drum_d / 2 * 0.85, V.drum_d / 2 * 0.85, bw + 0.04, 0.05, -V.drum_d / 2 + 0.02, 0, 'z');
-  kit.cyl('motor', V.drum_d * 0.35, V.drum_d * 0.35, 0.3, L, -V.drum_d / 2 + 0.02, fw / 2 + 0.15, 'z');
-  // travesaños inferiores
-  const xs = [];
-  for (let i = 0; i <= n; i += 2) xs.push(mat4(0.2 + (L - 0.4) * (i / n), -depth + 0.02, 0));
-  kit.inst(new BoxGeometry(0.05, 0.05, fw), 'convFrame', xs, { cast: false });
-  // embudo de entrada y de salida
-  const fi = V.funnel_inlet, fo = V.funnel_outlet;
-  kit.add(funnelGeometry(fi.w, fi.l, bw * 0.75, fi.l * 0.6, fi.h), 'galv', mat4(fi.l / 2 + 0.1, 0.05, 0, 0, Math.PI / 2, 0));
-  // boca de descarga centrada en el fin de la cinta: cae sobre el centro de la caja de carga
-  kit.add(funnelGeometry(fo.l, fo.w, fo.l * 0.6, fo.w * 0.6, fo.h), 'convFrame', mat4(L, -fo.h - 0.05, 0));
-  // capota de cabeza curva con cortina de goma
+  kit.add(beltGeometry(L, bw, V.belt_thickness, rep), 'belt', undefined, { cast: true });
+  const wrap = (x: number, start: number) => {
+    const g = new CylinderGeometry(rd + 0.012, rd + 0.012, bw, segs, 1, true, start, Math.PI).rotateX(Math.PI / 2);
+    kit.add(g, 'rubber', mat4(x, -rd - 0.012, 0), { cast: false });
+  };
+  wrap(L, 0);
+  wrap(0, Math.PI);
+  kit.box('rubber', L, 0.012, bw * 0.97, L / 2, -2 * rd - 0.018, 0, 0, [0, 0, 0], { cast: false });
+
+  // Ternas de rodillos portantes (más juntas bajo la carga) con su travesaño y soportes de los laterales
+  const t = (D.troughDeg * Math.PI) / 180;
+  const c = bw * 0.22, w = bw * 0.28, ir = D.idlerR;
+  const idlers: Matrix4[] = [], posts: Matrix4[] = [];
+  const xsIdler: number[] = [];
+  for (let x = 0.32; x < Math.min(1.5, L * 0.2); x += 0.3) xsIdler.push(x);
+  const n = Math.max(2, Math.round((L - 2.2) / V.roller_spacing));
+  for (let i = 0; i <= n; i++) xsIdler.push(1.7 + ((L - 2.3) * i) / n);
+  const wy = (w / 2) * Math.sin(t) - ir * Math.cos(t) - V.belt_thickness;
+  const wz = c + (w / 2) * Math.cos(t) + ir * Math.sin(t) * 0.5;
+  for (const x of xsIdler) {
+    idlers.push(mat4(x, -ir - V.belt_thickness, 0, Math.PI / 2, 0, 0, 1, c * 2 - 0.02, 1));
+    idlers.push(mat4(x, wy, wz, Math.PI / 2 - t, 0, 0, 1, w - 0.02, 1));
+    idlers.push(mat4(x, wy, -wz, -(Math.PI / 2 - t), 0, 0, 1, w - 0.02, 1));
+    cross.push(mat4(x, -0.13, 0));
+    for (const s of [-1, 1]) posts.push(mat4(x, -0.05, s * (c + w * Math.cos(t) + 0.02)));
+  }
+  kit.inst(new CylinderGeometry(ir, ir, 1, Math.max(8, Math.round(kit.segs / 3))), 'steel', idlers, { cast: false });
+  kit.inst(new BoxGeometry(0.04, 0.04, fw - 0.05), 'galv', cross, { cast: false });
+  kit.inst(new BoxGeometry(0.03, 0.2, 0.012), 'galv', posts, { cast: false });
+  // rodillos de retorno colgados de los largueros
+  const ret: Matrix4[] = [], hangers: Matrix4[] = [];
+  const nr = Math.max(2, Math.round(L / 2.4));
+  for (let i = 1; i < nr; i++) {
+    const x = (L * i) / nr;
+    ret.push(mat4(x, -2 * rd - 0.024 - 0.04, 0, Math.PI / 2, 0, 0));
+    for (const s of [-1, 1]) hangers.push(mat4(x, -FD - 0.07, s * (zs - 0.01)));
+  }
+  kit.inst(new CylinderGeometry(0.04, 0.04, bw + 0.02, 8), 'steel', ret, { cast: false });
+  kit.inst(new BoxGeometry(0.04, 0.16, 0.008), 'galv', hangers, { cast: false });
+
+  // Cola: tambor, soportes de rodamiento sobre guías tensoras con tornillo y tapa de protección
+  kit.cyl('steel', rd, rd, bw + 0.03, 0, -rd - 0.012, 0, 'z', segs);
+  for (const s of [-1, 1]) {
+    kit.box('steel', 0.14, 0.12, 0.05, 0, -rd - 0.012, s * (zs + 0.035), 0.012);
+    kit.cyl('galv', 0.011, 0.011, 0.34, -0.2, -rd - 0.012, s * (zs + 0.035), 'x', 6);
+    kit.box('galv', 0.03, 0.09, 0.07, -0.37, -rd - 0.012, s * (zs + 0.035), 0);
+  }
+  kit.box('galv', 0.012, FD, fw - 0.03, x0 + 0.006, -FD / 2 - 0.01, 0, 0);
+  kit.box('galv', rd + 0.1, 0.012, fw - 0.03, x0 + (rd + 0.1) / 2, 0.02, 0, 0, [0, 0, 0], { cast: false });
+
+  // Tolva de recepción bajo la compuerta del mezclador (chapas inclinadas) y faldones con labio de goma
   {
-    // medio cilindro abierto abajo: eje a lo ancho de la banda (Z), cara curva hacia +Y
-    const hood = new CylinderGeometry(0.42, 0.42, fw + 0.04, Math.max(10, Math.round(kit.segs / 2)), 1, true, 0, Math.PI).rotateX(Math.PI / 2).rotateZ(Math.PI / 2);
-    kit.add(hood, 'convFrame', mat4(L - 0.05, 0.05, 0));
-    for (const sd of [-1, 1]) {
-      const cap = new CircleGeometry(0.42, Math.max(10, Math.round(kit.segs / 2)), 0, Math.PI);
-      if (sd < 0) cap.rotateY(Math.PI);
-      kit.add(cap, 'convFrame', mat4(L - 0.05, 0.05, sd * (fw / 2 + 0.02)));
+    const fi = V.funnel_inlet;
+    const hx = 0.1 + fi.l / 2, top = D.hopperTop, bot = 0.07;
+    const zt = Math.min(fi.w, fw - 0.1) / 2, zb = c + 0.03;
+    const lx = fi.l, sl = Math.hypot(zt - zb, top - bot), sa = Math.atan2(zt - zb, top - bot);
+    for (const s of [-1, 1]) kit.boxM('galv', lx, sl, 0.012, hx, (top + bot) / 2, s * (zt + zb) / 2, [s * sa, 0, 0]);
+    // chapa trasera inclinada y refuerzo de boca
+    const bl = Math.hypot(0.16, top - bot);
+    kit.boxM('galv', 0.012, bl, zt * 2, hx - lx / 2 + 0.08, (top + bot) / 2, 0, [0, 0, Math.atan2(0.16, top - bot)]);
+    for (const s of [-1, 1]) kit.box('galv', lx + 0.04, 0.04, 0.03, hx, top, s * zt, 0.006);
+    kit.box('galv', 0.03, 0.04, zt * 2 + 0.03, hx - lx / 2, top, 0, 0.006);
+    kit.box('galv', 0.03, 0.04, zt * 2 + 0.03, hx + lx / 2, top, 0, 0.006);
+    // patas de la tolva al bastidor
+    for (const s of [-1, 1]) for (const dx of [-lx / 2 + 0.06, lx / 2 - 0.06]) kit.box('galv', 0.04, top + 0.02, 0.012, hx + dx, top / 2 - 0.01, s * (zs - 0.008), 0, [0, 0, 0], { cast: false });
+    // cortina de goma a la salida de la tolva
+    kit.box('rubberDS', 0.008, top - 0.14, zb * 2 + 0.1, hx + lx / 2, (top + 0.14) / 2, 0, 0, [0, 0, 0], { cast: false });
+    // faldones: chapa guía + labio de goma hasta que la carga se asienta
+    const skL = Math.min(1.6, L * 0.22), skx = hx + lx / 2 + skL / 2;
+    for (const s of [-1, 1]) {
+      kit.boxM('galv', skL, 0.15, 0.01, skx, 0.165, s * (zb + 0.045), [s * 0.18, 0, 0]);
+      kit.box('rubberDS', skL, 0.09, 0.012, skx, 0.06, s * (zb + 0.025), 0, [s * 0.18, 0, 0], { cast: false });
     }
-    const strips = [];
-    for (let i = 0; i < 6; i++) strips.push(mat4(L - 0.46, 0.05 - 0.12, -fw / 2 + 0.1 + (i * (fw - 0.2)) / 5, 0, 0, 0));
-    kit.inst(new BoxGeometry(0.01, 0.3, (fw - 0.2) / 6), 'rubber', strips, { cast: false });
+    const clamps: Matrix4[] = [];
+    for (let i = 0; i < 3; i++) for (const s of [-1, 1]) clamps.push(mat4(skx - skL / 2 + 0.2 + (i * (skL - 0.4)) / 2, 0.11, s * (zs - 0.03), s * 0.55, 0, 0));
+    kit.inst(new BoxGeometry(0.03, 0.28, 0.012), 'galv', clamps, { cast: false });
   }
-  // motorreductor del tambor de cabeza (motor + caja de engranajes) del lado exterior
-  kit.box('motor', 0.32, 0.3, 0.22, L, -V.drum_d / 2 + 0.02, fw / 2 + 0.36, 0.03);
-  kit.box('darkMetal', 0.04, 0.4, 0.04, L - 0.25, -V.drum_d / 2 - 0.1, fw / 2 + 0.3, 0);
-  // guías de carga (chapa + goma) en la zona de la tolva
-  const skL = fi.l + 0.6;
-  for (const sd of [-1, 1]) {
-    kit.box('galv', skL, 0.22, 0.012, skL / 2 + 0.05, 0.14, sd * (bw / 2 - 0.08), 0);
-    kit.box('rubber', skL, 0.06, 0.012, skL / 2 + 0.05, 0.035, sd * (bw / 2 - 0.08), 0);
+
+  // Cabezal: tambor motriz (motor dentro del tambor: "drum motor" publicado) con tapas, caja de bornes,
+  // rascador y capota negra compacta que guía la mezcla hacia la manga
+  {
+    const cy = -rd - 0.012;
+    kit.cyl('steel', rd, rd, bw + 0.03, L, cy, 0, 'z', segs);
+    for (const s of [-1, 1]) {
+      kit.cyl('capYellow', rd * 0.72, rd * 0.72, 0.05, L, cy, s * (zs + 0.035), 'z', segs);
+      kit.box('steel', 0.2, 0.2, 0.02, L, cy, s * (zs + 0.012), 0.02);
+    }
+    kit.box('steel', 0.14, 0.1, 0.07, L - 0.24, cy - 0.02, zs + 0.05, 0.012);
+    // cable del tambor motriz por el larguero hasta la cola
+    kit.tube('rubber', [L - 0.3, -FD + 0.03, zs + 0.012], [0.3, -FD + 0.03, zs + 0.012], 0.011, 5, { cast: false });
+    // rascador bajo el tambor
+    kit.box('steel', 0.04, 0.04, bw + 0.06, L - 0.02, cy - rd - 0.05, 0, 0);
+    kit.box('rubber', 0.012, 0.07, bw - 0.04, L + 0.01, cy - rd - 0.015, 0, 0, [0, 0, 0.35], { cast: false });
+    // capota
+    const R = D.hoodR, hw = fw / 2 + 0.012;
+    const a0 = -Math.PI / 3, a1 = Math.PI / 2; // de abajo-adelante hasta arriba
+    const shell = new CylinderGeometry(R, R, hw * 2, segs, 1, true, a0 + Math.PI / 2, a1 - a0).rotateX(Math.PI / 2);
+    kit.add(shell, 'rubberDS', mat4(L, cy, 0));
+    const back = 0.34;
+    kit.box('rubberDS', back, 0.01, hw * 2, L - back / 2, cy + R - 0.005, 0, 0);
+    for (const s of [-1, 1]) {
+      kit.add(new CircleGeometry(R, segs, a0, a1 - a0), 'rubberDS', mat4(L, cy, s * hw), { cast: false });
+      kit.box('rubberDS', back, R - 0.02, 0.01, L - back / 2, cy + R / 2 + 0.01, s * hw, 0, [0, 0, 0], { cast: false });
+    }
+    // fleje de la capota
+    kit.box('galv', back + 0.02, 0.03, hw * 2 + 0.02, L - back / 2, cy + R + 0.004, 0, 0, [0, 0, 0], { cast: false });
   }
-  // rodillos de impacto bajo la carga y rodillos de retorno
-  const impact = [];
-  for (let i = 0; i < 4; i++) impact.push(mat4(0.25 + i * 0.3, -V.roller_d / 2 - 0.005, 0, Math.PI / 2, 0, 0));
-  kit.inst(new CylinderGeometry(V.roller_d / 2 + 0.01, V.roller_d / 2 + 0.01, bw * 0.98, Math.max(8, Math.round(kit.segs / 2))), 'rubber', impact, { cast: false });
-  const ret = [];
-  for (let i = 1; i < n; i += 2) ret.push(mat4(0.2 + (L - 0.4) * (i / n), -depth + 0.02 - V.roller_d / 2, 0, Math.PI / 2, 0, 0));
-  kit.inst(new CylinderGeometry(V.roller_d / 2, V.roller_d / 2, bw * 0.98, 8), 'galv', ret, { cast: false });
-  // tensor de cola: guías con tornillo a ambos lados del tambor de cola
-  for (const sd of [-1, 1]) {
-    kit.box('darkMetal', 0.42, 0.08, 0.06, 0.12, -V.drum_d / 2 + 0.02, sd * (fw / 2 + 0.03), 0.01);
-    kit.cyl('galv', 0.012, 0.012, 0.5, 0.3, -V.drum_d / 2 + 0.02, sd * (fw / 2 + 0.03), 'x', 6);
-  }
-  // guardas de malla en los puntos de atrape (cola y cabeza)
-  for (const xx of [0.15, L - 0.35]) for (const sd of [-1, 1]) kit.add(new PlaneGeometry(0.5, depth), 'fenceMesh', mat4(xx, -depth / 2, sd * (fw / 2 + 0.04)), { cast: false });
 
   const tilt = kit.build('conveyor');
   tilt.traverse((o) => { o.matrixAutoUpdate = false; o.updateMatrix(); });
@@ -114,24 +215,70 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
   root.position.set(plan.inlet.x, plan.inlet.y, plan.inlet.z);
   root.add(tilt);
 
-  // Apoyo dinámico
-  const support = new Group();
-  root.add(support);
-  const sp = cfg.parts.conveyor.support_position_ratio.value;
+  // Piezas que no giran con la cinta: manga de descarga (siempre vertical) y apoyos
+  const dyn = new Group();
+  dyn.name = 'conveyor:dyn';
+  root.add(dyn);
   const inletY = plan.inlet.y;
-  const mk = (geom: BoxGeometry | CylinderGeometry, mat: Material) => {
+  const gy = -inletY; // piso en coordenadas de la cinta
+  const mk = (geom: BufferGeometry, mat: Material, cast = true) => {
     const m = new Mesh(geom, mat);
-    m.castShadow = tier.shadows;
+    m.castShadow = cast && tier.shadows;
     m.receiveShadow = tier.shadows;
-    support.add(m);
+    dyn.add(m);
     return m;
   };
-  const cylSegs = Math.max(8, Math.round(tier.segments / 2));
-  const hydraulic = plan.hydraulic;
-  const parts = hydraulic
-    ? [mk(new CylinderGeometry(V.cylinder_d / 2, V.cylinder_d / 2, 1, cylSegs), lib.m.paint), mk(new CylinderGeometry(V.rod_d / 2, V.rod_d / 2, 1, cylSegs), lib.m.galv)]
-    : [mk(new BoxGeometry(V.leg_section, 1, V.leg_section), lib.m.paint), mk(new BoxGeometry(V.leg_section, 1, V.leg_section), lib.m.paint), mk(new BoxGeometry(V.leg_section * 0.6, 1, V.leg_section * 0.6), lib.m.paint)];
-  const base = mk(new BoxGeometry(V.base_plate, 0.06, V.base_plate), lib.m.darkMetal);
+  // geometrías unitarias compartidas por los apoyos
+  const tubeG = metricBoxUV(new BoxGeometry(0.07, 1, 0.07), 0.07, 1.5, 0.07);
+  const slimG = metricBoxUV(new BoxGeometry(0.045, 1, 0.045), 0.045, 1.5, 0.045);
+  const plateG = new BoxGeometry(0.22, 0.016, 0.22);
+  const shared = (m: Mesh) => m;
+
+  // manga: collar troncocónico + tubo de goma (el largo se ajusta a la altura de salida)
+  const sock = new Group();
+  dyn.add(sock);
+  const collarH = 0.26;
+  const collar = new Mesh(new CylinderGeometry(D.sockR + 0.11, D.sockR, collarH, segs * 2, 1, true), lib.m.rubberDS);
+  collar.position.y = -collarH / 2;
+  const tube = new Mesh(new CylinderGeometry(D.sockR, D.sockR, 1, segs * 2, 1, true).translate(0, -0.5, 0), lib.m.rubberDS);
+  tube.position.y = -collarH;
+  const band = new Mesh(new CylinderGeometry(D.sockR + 0.012, D.sockR + 0.012, 0.05, segs * 2, 1, true), lib.m.galv);
+  band.position.y = -collarH - 0.03;
+  for (const m of [collar, tube, band]) { m.castShadow = tier.shadows; m.receiveShadow = false; sock.add(m); }
+
+  interface Trestle { ratio: number; hydraulic: boolean; legs: Mesh[]; rakers: Mesh[]; braces: Mesh[]; tie: Mesh; head: Mesh; plates: Mesh[]; barrel?: Mesh; rod?: Mesh; skid?: Group }
+  const sp = cfg.parts.conveyor.support_position_ratio.value;
+  const ratios = L >= 10 ? [sp, sp * 0.45] : [sp];
+  const trestles: Trestle[] = ratios.map((ratio, i) => {
+    const hydraulic = plan.hydraulic && i === 0;
+    const tr: Trestle = {
+      ratio, hydraulic,
+      legs: [shared(mk(tubeG, lib.m.galv)), shared(mk(tubeG, lib.m.galv))],
+      rakers: hydraulic ? [] : [shared(mk(slimG, lib.m.galv)), shared(mk(slimG, lib.m.galv))],
+      braces: [shared(mk(slimG, lib.m.galv, false)), shared(mk(slimG, lib.m.galv, false))],
+      tie: shared(mk(slimG, lib.m.galv, false)),
+      head: shared(mk(tubeG, lib.m.galv, false)),
+      plates: hydraulic ? [] : [shared(mk(plateG, lib.m.steel, false)), shared(mk(plateG, lib.m.steel, false))],
+    };
+    if (hydraulic) {
+      // cilindro hidráulico (camisa oscura + vástago cromado) sobre un patín de perfiles apoyado en la losa
+      tr.barrel = mk(new CylinderGeometry(V.cylinder_d / 2, V.cylinder_d / 2, 1, segs), lib.m.steel);
+      tr.rod = mk(new CylinderGeometry(V.rod_d / 2, V.rod_d / 2, 1, segs), lib.m.galv);
+      const skid = new Group();
+      const zf = fw / 2 + 0.22;
+      const rail = metricBoxUV(new BoxGeometry(2.3, 0.1, 0.1), 2.3, 0.1, 0.1);
+      for (const s of [-1, 1]) { const m = new Mesh(rail, lib.m.galv); m.position.set(-0.75, 0.05, s * zf); skid.add(m); }
+      const xg = metricBoxUV(new BoxGeometry(0.1, 0.1, zf * 2), 0.1, 0.1, zf * 2);
+      for (const dx of [-1.8, -0.75, 0.3]) { const m = new Mesh(xg, lib.m.galv); m.position.set(dx, 0.05, 0); skid.add(m); }
+      const lug = new Mesh(new BoxGeometry(0.16, 0.14, 0.2), lib.m.steel);
+      lug.position.set(-1.8, 0.16, 0);
+      skid.add(lug);
+      skid.traverse((o) => { (o as Mesh).castShadow = tier.shadows; (o as Mesh).receiveShadow = tier.shadows; });
+      dyn.add(skid);
+      tr.skid = skid;
+    }
+    return tr;
+  });
 
   // Fantasma de la segunda posición (cinta pivotante)
   let ghostTilt: Group | null = null;
@@ -142,22 +289,23 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
     ghostTilt = new Group();
     tilt.traverse((o) => {
       if ((o as Mesh).isMesh) {
-        const c = (o as Mesh).clone();
-        c.material = lib.m.ghost;
-        c.castShadow = false;
-        c.receiveShadow = false;
-        c.userData.sharedGeometry = true;
-        ghostTilt!.add(c);
+        const cl = (o as Mesh).clone();
+        cl.material = lib.m.ghost;
+        cl.castShadow = false;
+        cl.receiveShadow = false;
+        cl.userData.sharedGeometry = true;
+        ghostTilt!.add(cl);
       }
     });
     pivotGroup.add(ghostTilt);
     root.add(pivotGroup);
     // base giratoria visible en el inicio
-    const ring = new Mesh(new CylinderGeometry(0.45, 0.5, 0.12, cylSegs), lib.m.darkMetal);
-    ring.position.set(0, -inletY + 0.06, 0);
-    support.add(ring);
+    const ring = new Mesh(new CylinderGeometry(0.45, 0.5, 0.12, segs * 2), lib.m.steel);
+    ring.position.set(0, gy + 0.06, 0);
+    dyn.add(ring);
   }
 
+  const zt = fw / 2 - 0.035;
   const rig: ConveyorRig = {
     root,
     angle: plan.angle,
@@ -166,35 +314,47 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
       rig.angle = angle;
       tilt.rotation.z = angle;
       if (ghostTilt) ghostTilt.rotation.z = angle;
-      const c = Math.cos(angle), s = Math.sin(angle);
-      const px = sp * L * c + depth * s;
-      const py = sp * L * s - depth * c;
-      if (hydraulic) {
-        _a.set(px - 1.1, -inletY + 0.06, 0);
-        _b.set(px, py, 0);
-        _d.subVectors(_b, _a);
-        const split = 0.58;
-        const mx = _a.x + _d.x * split, my = _a.y + _d.y * split;
-        _b.set(mx, my, 0);
-        place(parts[0], _a, _b);
-        _a.set(mx, my, 0);
-        _b.set(px, py, 0);
-        place(parts[1], _a, _b);
-        base.position.set(px - 1.1, -inletY + 0.03, 0);
-      } else {
-        for (let i = 0; i < 2; i++) {
-          const z = (i === 0 ? -1 : 1) * (fw / 2 - V.leg_section / 2);
-          _a.set(px, -inletY, z);
-          _b.set(px, py, z);
-          place(parts[i], _a, _b);
+      const co = Math.cos(angle), si = Math.sin(angle);
+      // manga: cuelga bajo la capota, delante del tambor
+      const hx = L * co + (rd + 0.012) * si, hy = L * si - (rd + 0.012) * co;
+      const topY = hy - 0.02;
+      const len = Math.max(0.3, Math.min(D.sockMax, topY - collarH - (gy + D.sockClear)));
+      sock.position.set(hx + 0.2, topY, 0);
+      tube.scale.y = len;
+      for (const tr of trestles) {
+        const rl = tr.ratio * L;
+        const ax = rl * co + (FD + 0.05) * si, ay = rl * si - (FD + 0.05) * co;
+        const H = Math.max(0.2, ay - gy);
+        const zf = tr.hydraulic ? fw / 2 + 0.22 : zt + 0.08 + 0.1 * H; // patas abiertas en "A"
+        const lean = tr.hydraulic ? 0.3 : 0; // pie corrido hacia la cola (pata basculante)
+        const zAt = (f: number) => zf + (zt - zf) * f;
+        for (let k = 0; k < 2; k++) {
+          const s = k ? 1 : -1;
+          seg(tr.legs[k], ax - lean, gy + (tr.hydraulic ? 0.1 : 0.016), s * zf, ax, ay, s * zt);
+          if (tr.plates[k]) tr.plates[k].position.set(ax, gy + 0.008, s * zf);
+          if (tr.rakers[k]) {
+            const rk = Math.min(1.5, Math.max(0.45, H * 0.6));
+            const bx = (rl - rk) * co + (FD + 0.03) * si, by = (rl - rk) * si - (FD + 0.03) * co;
+            seg(tr.rakers[k], ax, gy + 0.03, s * zf, bx, by, s * zt);
+          }
+          // cruz de San Andrés entre las patas (solo si el caballete es alto)
+          const br = tr.braces[k];
+          br.visible = H > 1.3;
+          if (br.visible) seg(br, ax - lean * 0.85, gy + H * 0.15, -s * zAt(0.15), ax - lean * 0.12, gy + H * 0.88, s * zAt(0.88));
         }
-        _a.set(px, -inletY + 0.25, -(fw / 2 - V.leg_section / 2));
-        _b.set(px, Math.max(-inletY + 0.3, py - 0.1), fw / 2 - V.leg_section / 2);
-        place(parts[2], _a, _b);
-        base.position.set(px, -inletY + 0.03, 0);
-        base.scale.set(1, 1, fw / V.base_plate + 0.3);
+        const tf = H > 1.3 ? 0.08 : 0.4;
+        seg(tr.tie, ax - lean * (1 - tf), gy + H * tf, -zAt(tf), ax - lean * (1 - tf), gy + H * tf, zAt(tf));
+        seg(tr.head, ax, ay, -zt - 0.05, ax, ay, zt + 0.05);
+        if (tr.hydraulic && tr.barrel && tr.rod && tr.skid) {
+          tr.skid.position.set(ax, gy, 0);
+          const cx0 = ax - 1.8, cy0 = gy + 0.2;
+          const tx = (rl - 0.45) * co + (FD + 0.03) * si, ty = (rl - 0.45) * si - (FD + 0.03) * co;
+          const split = 0.6;
+          const mx = cx0 + (tx - cx0) * split, my = cy0 + (ty - cy0) * split;
+          seg(tr.barrel, cx0, cy0, 0, mx, my, 0);
+          seg(tr.rod, mx, my, 0, tx, ty, 0);
+        }
       }
-      support.visible = true;
     },
   };
   rig.setAngle(plan.angle);
