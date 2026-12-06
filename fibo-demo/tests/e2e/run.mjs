@@ -262,6 +262,26 @@ async function resilience(browser) {
   await settle(page, 800);
   const f2 = Number((await page.evaluate(() => window.__fibo.debug().frames))[0]);
   check(f2 > f1, `un cambio de configuración dibuja frames (${f2 - f1})`);
+  // Cola de render tras interactuar: 0 frames entre 1,5 s y 3,5 s después de soltar la cámara o apagar la rotación
+  const frames = async () => Number((await page.evaluate(() => window.__fibo.debug().frames))[0]);
+  const box = await page.locator('#stage canvas').boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  for (let i = 1; i <= 10; i++) await page.mouse.move(box.x + box.width / 2 + i * 25, box.y + box.height / 2 + i * 4);
+  await page.mouse.up();
+  await settle(page, 1500);
+  const d0 = await frames();
+  await settle(page, 2000);
+  const d1 = await frames();
+  check(d1 === d0, `tras arrastrar la cámara: 0 frames entre 1,5 y 3,5 s (${d1 - d0})`);
+  await page.locator('[data-view=auto_rotate]').check();
+  await settle(page, 1200);
+  await page.locator('[data-view=auto_rotate]').uncheck();
+  await settle(page, 1500);
+  const r0 = await frames();
+  await settle(page, 2000);
+  const r1 = await frames();
+  check(r1 === r0, `tras apagar la rotación: 0 frames entre 1,5 y 3,5 s (${r1 - r0})`);
   await page.evaluate(() => navigator.serviceWorker.ready);
   await settle(page, 1500);
   await ctx.setOffline(true);

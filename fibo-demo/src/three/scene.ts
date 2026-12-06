@@ -90,6 +90,8 @@ export class FiboScene {
   private frames = 0;
   private readonly reduced = matchMedia('(prefers-reduced-motion: reduce)');
   private readonly tmpV = new Vector3();
+  private readonly lastCamPos = new Vector3();
+  private readonly lastCamTarget = new Vector3();
   private readonly ro: ResizeObserver;
 
   constructor(private readonly stage: HTMLElement, private readonly cfg: FiboConfig, private readonly events: SceneEvents, choice: QualityChoice, probeGpu: string) {
@@ -441,7 +443,8 @@ export class FiboScene {
   // ---------- Cámara ----------
 
   /** Distancia para encuadrar una caja (esquinas proyectadas) desde una dirección dada. */
-  private fitDistance(box: { min: Vector3; max: Vector3 }, target: Vector3, dir: Vector3): number {
+  private fitDistance(box: { min: Vector3; max: Vector3 } | Vector3[], target: Vector3, dir: Vector3): number {
+    const pts = Array.isArray(box) ? box : boxPoints(box);
     const vc = this.cfg.visual_details.camera;
     const vfov = (this.camera.fov * Math.PI) / 180;
     const tv = Math.tan(vfov / 2), th = tv * this.camera.aspect;
@@ -449,8 +452,8 @@ export class FiboScene {
     const right = new Vector3().crossVectors(fwd, new Vector3(0, 1, 0)).normalize();
     const up = new Vector3().crossVectors(right, fwd);
     let d = 0;
-    for (let i = 0; i < 8; i++) {
-      const c = new Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(target);
+    for (const pt of pts) {
+      const c = pt.clone().sub(target);
       const f = c.dot(fwd);
       d = Math.max(d, -f + Math.abs(c.dot(right)) / th, -f + Math.abs(c.dot(up)) / tv);
     }
@@ -514,21 +517,32 @@ export class FiboScene {
     if (this.camera.aspect < 0.85 && name !== 'kiosk') el += vc.portrait_extra_elevation_deg;
     const dir = this.dirFrom(az, el);
     const target = new Vector3((bx.min.x + bx.max.x) / 2, bx.max.y * 0.45, (bx.min.z + bx.max.z) / 2);
+    if (name === 'overview' || !['plant', 'conveyor', 'kiosk', 'silo', 'vehicle'].includes(name)) {
+      // Puntos reales: huella al nivel del piso y a la altura de la planta, más el techo del silo.
+      // (Una caja con todo a la altura del silo deja mucho cielo vacío.)
+      const plantTop = Math.max(p.rimTop, this.cfg.parts.mixer.drive_top_y.value, p.inliner?.height ?? 0);
+      const pts: Vector3[] = [];
+      for (const y of [0, plantTop]) for (const [x, z] of [[b.xMin, b.zMin], [b.xMax, b.zMin], [b.xMin, b.zMax], [b.xMax, b.zMax]]) pts.push(new Vector3(x, y, z));
+      const s = p.silo, r = s.variant.diameter / 2, top = s.variant.roof_y + this.cfg.parts.cement_silo.roof_railing_height.value;
+      for (const [dx, dz] of [[-r, -r], [r, -r], [-r, r], [r, r]]) pts.push(new Vector3(s.x + dx, top, s.z + dz));
+      return this.framed(pts, new Vector3((b.xMin + b.xMax) / 2, plantTop * 0.6, (b.zMin + b.zMax) / 2), dir, fill);
+    }
     return this.framed(bx, target, dir, fill);
   }
 
   /** Encuadra la caja: proyecta sus esquinas con el aspect real, recentra el target y ajusta la distancia. */
-  private framed(bx: { min: Vector3; max: Vector3 }, target: Vector3, dir: Vector3, fill: number): { pos: Vector3; target: Vector3 } {
+  private framed(bx: { min: Vector3; max: Vector3 } | Vector3[], target: Vector3, dir: Vector3, fill: number): { pos: Vector3; target: Vector3 } {
     const cam = this.camera.clone();
     const corner = new Vector3();
-    let dist = this.fitDistance(bx, target, dir) / fill;
+    const pts = Array.isArray(bx) ? bx : boxPoints(bx);
+    let dist = this.fitDistance(pts, target, dir) / fill;
     for (let pass = 0; pass < 3; pass++) {
       cam.position.copy(target).addScaledVector(dir, dist);
       cam.lookAt(target);
       cam.updateMatrixWorld();
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-      for (let i = 0; i < 8; i++) {
-        corner.set(i & 1 ? bx.max.x : bx.min.x, i & 2 ? bx.max.y : bx.min.y, i & 4 ? bx.max.z : bx.min.z).project(cam);
+      for (const pt of pts) {
+        corner.copy(pt).project(cam);
         x0 = Math.min(x0, corner.x); x1 = Math.max(x1, corner.x); y0 = Math.min(y0, corner.y); y1 = Math.max(y1, corner.y);
       }
       // corrimiento del centro proyectado, en unidades de mundo a la distancia del target
@@ -640,7 +654,14 @@ export class FiboScene {
       if (k >= 1) this.camTween = null;
       active = true;
     }
-    if (this.controls.update(dt)) active = true;
+    // Damping de OrbitControls: se corta la cola cuando el movimiento por frame es imperceptible
+    // (< 1 mm en posición y en target); si no, con pocos FPS dibuja varios segundos de más.
+    if (this.controls.update(dt)) {
+      const moved = this.camera.position.distanceToSquared(this.lastCamPos) > 1e-6 || this.controls.target.distanceToSquared(this.lastCamTarget) > 1e-6;
+      if (moved || this.interacting || this.controls.autoRotate) active = true;
+    }
+    this.lastCamPos.copy(this.camera.position);
+    this.lastCamTarget.copy(this.controls.target);
     if (this.angleTween && this.rig) {
       const tw = this.angleTween;
       const k = Math.min(1, (now - tw.start) / tw.dur);
@@ -772,6 +793,12 @@ export class FiboScene {
     this.controls.dispose();
     this.renderer.dispose();
   }
+}
+
+function boxPoints(b: { min: Vector3; max: Vector3 }): Vector3[] {
+  const out: Vector3[] = [];
+  for (let i = 0; i < 8; i++) out.push(new Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z));
+  return out;
 }
 
 function disposeGroup(g: Object3D): void {
