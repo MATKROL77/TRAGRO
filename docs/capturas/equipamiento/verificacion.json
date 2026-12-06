@@ -28,7 +28,7 @@
           "Largo con tractor18,40 m / 18,60 mCon un tractor 6×2 el conjunto queda a 0,20 m del largo máximo.",
           "Peso bruto máximo del conjunto49,5 tTractor 6×2 + semi Trídem (tres ejes juntos): tope legal del conjunto."
         ],
-        "pesoGrupoKg": null
+        "pesoGrupoKg": 430
       },
       {
         "opcion": "capElevadora",
@@ -55,7 +55,7 @@
           "Largo con tractor18,40 m / 18,60 mCon un tractor 6×2 el conjunto queda a 0,20 m del largo máximo.",
           "Peso bruto máximo del conjunto49,5 tTractor 6×2 + semi Trídem (tres ejes juntos): tope legal del conjunto."
         ],
-        "pesoGrupoKg": null
+        "pesoGrupoKg": 190
       },
       {
         "opcion": "mandoElevadora",
@@ -82,7 +82,7 @@
           "Largo con tractor18,40 m / 18,60 mCon un tractor 6×2 el conjunto queda a 0,20 m del largo máximo.",
           "Peso bruto máximo del conjunto49,5 tTractor 6×2 + semi Trídem (tres ejes juntos): tope legal del conjunto."
         ],
-        "pesoGrupoKg": null
+        "pesoGrupoKg": 1
       }
     ],
     "faltanResumen": [],
@@ -119,7 +119,7 @@
           "Largo con tractor18,31 m / 18,60 mCon un tractor 6×2 el conjunto entra con 0,29 m de margen.",
           "Peso bruto máximo del conjunto49,5 tTractor 6×2 + semi Trídem (tres ejes juntos): tope legal del conjunto."
         ],
-        "pesoGrupoKg": null
+        "pesoGrupoKg": 610
       }
     ],
     "faltanResumen": [],
@@ -156,7 +156,7 @@
           "Largo con tractor18,40 m / 18,60 mCon un tractor 6×2 el conjunto queda a 0,20 m del largo máximo.",
           "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto."
         ],
-        "pesoGrupoKg": null
+        "pesoGrupoKg": 430
       }
     ],
     "faltanResumen": [],
@@ -250,7 +250,7 @@
           "Peso bruto máximo del conjunto55,5 tTractor 6×2 + semi 1+1+1 (tres ejes separados): tope legal del conjunto.",
           "Caja llena de soja34,1 t / 38,2 tPodés llenar la caja: te sobran 4,2 t de carga útil."
         ],
-        "pesoGrupoKg": null
+        "pesoGrupoKg": 12
       },
       {
         "opcion": "chasisGalvanizado",

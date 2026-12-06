@@ -81,7 +81,7 @@ dibujo por software, pestaña visible y en primer plano).
 | # | Pedido | Resultado | Evidencia |
 |---|---|---|---|
 | 1 | A1 cumplido y A2 publicado en `/bench/` | A1: **4,0 ms** de tramo máximo (≤ 8 ms). A2: publicado, 252 acciones por perfil, 0 errores de consola. Escritorio: ninguna tarea de JS > 50 ms (máx. 30,5). Celular (CPU 4×): 6 acciones con una tarea de 50–62 ms, todas de cosas que ya existían; un cuadro de 53,8 ms al activar la rebatible en la plataforma. fps no certificables sin GPU ([ver abajo](#lo-que-no-se-pudo-hacer)) | [Mediciones](#mediciones), https://configurador-semirremolques.matiascolimodio.workers.dev/bench/ |
-| 2 | Por opción nueva: captura antes/después en Estudio; tara, carga útil, largo y validaciones en Datos técnicos; fila en Resumen, PDF y mensaje; el link `?c=…` la conserva | ⟨E2E_CORTO⟩ | prueba `tests/e2e/equipamiento.cjs` (8 casos que cubren los 20 grupos nuevos), [tabla por opción](#por-opción), láminas en [Capturas](#capturas-y-videos), datos crudos en `docs/capturas/equipamiento/verificacion.json` |
+| 2 | Por opción nueva: captura antes/después en Estudio; tara, carga útil, largo y validaciones en Datos técnicos; fila en Resumen, PDF y mensaje; el link `?c=…` la conserva | ✓ **85 de 85** comprobaciones en la URL pública con el build final: cada opción queda elegida, mueve tara y carga útil en el sentido de su peso (y el largo, la rebatible), aparece en Datos técnicos y en el detalle de tara, está en Resumen, PDF y mensaje, el link `?c=…` la conserva y no hay errores de consola | prueba `tests/e2e/equipamiento.cjs` (8 casos que cubren los 20 grupos nuevos), [tabla por opción](#por-opción), láminas en [Capturas](#capturas-y-videos), datos crudos en `docs/capturas/equipamiento/verificacion.json` |
 | 3 | Elevadora: video de 20 s en la Ruta y capturas en Exterior y Estudio, Furgón, Sider y Plataforma, escritorio y 375×812 | ✓ | [Plataforma elevadora](#plataforma-elevadora) |
 | 4 | Links viejos abren con las opciones nuevas en "sin" / por defecto | ✓ 6 de 6 links con el formato anterior (tolva con cambios, batea, plataforma, Sider, furgón, cisterna): todas las opciones nuevas que aplican (7 o 14 según el tipo) en su valor por defecto, sin errores | el formato del link no cambió (`src/core/serialize.ts`: solo guarda diferencias con el valor por defecto) |
 | 5 | 4 idiomas sin textos faltantes ni claves crudas | ✓ es, en, pt y ru: los 14 grupos nuevos del furgón aparecen traducidos en el panel, sin claves crudas; las 428 claves de `es.json` están en `en`, `pt` y `ru` (ninguna vacía) y los 85 textos de `equipamiento.json` tienen los 4 idiomas | recorrido del panel paso por paso en cada idioma; control estático de los archivos |
@@ -106,7 +106,69 @@ tractor". Verificado en la URL pública en los 4 idiomas; con la retráctil el a
 
 ### Por opción
 
-⟨TABLA_OPCIONES⟩
+Resultado de `tests/e2e/equipamiento.cjs` en la URL pública (build final). Cada fila es la opción que se activa sobre la anterior; "(=)" quiere decir que el valor no cambia (pesos chicos que quedan dentro del redondeo de 10 kg de la tara). Captura del Resumen de cada caso en `docs/capturas/equipamiento/resumen-*.jpg`.
+
+**Furgón con elevadora rebatible** · Resumen ✓ · PDF ✓ · mensaje ✓ · link `?c=…` conserva las opciones ✓
+
+| Opción | Tara (kg) | Carga útil (kg) | Largo total | Largo con tractor | En Datos técnicos |
+|---|---:|---:|---|---|---|
+| Plataforma elevadora trasera: Rebatible vertical | 9.040 → 9.470 | 31.560 → 31.130 | 14,56 m → 14,65 m | 18,31 m → 18,40 m | Plataforma elevadora: capacidad 1.500 kg (rebatible vertical) · detalle de tara |
+| Capacidad de la plataforma elevadora: 2.500 kg | 9.470 → 9.660 | 31.130 → 30.940 | 14,65 m (=) | 18,40 m (=) | Plataforma elevadora: capacidad 2.500 kg (rebatible vertical) · detalle de tara |
+| Accionamiento de la plataforma: Control remoto inalámbrico | 9.660 (=) | 30.940 (=) | 14,65 m (=) | 18,40 m (=) | Mando de la plataforma: botonera y control remoto inalámbrico · detalle de tara |
+
+**Sider con elevadora retráctil** · Resumen ✓ · PDF ✓ · mensaje ✓ · link `?c=…` conserva las opciones ✓
+
+| Opción | Tara (kg) | Carga útil (kg) | Largo total | Largo con tractor | En Datos técnicos |
+|---|---:|---:|---|---|---|
+| Plataforma elevadora trasera: Retráctil bajo chasis | 8.620 → 9.230 | 31.980 → 31.370 | 14,56 m (=) | 18,31 m (=) | Plataforma elevadora: capacidad 1.500 kg (retráctil bajo chasis) · detalle de tara |
+
+**Plataforma con elevadora rebatible** · Resumen ✓ · PDF ✓ · mensaje ✓ · link `?c=…` conserva las opciones ✓
+
+| Opción | Tara (kg) | Carga útil (kg) | Largo total | Largo con tractor | En Datos técnicos |
+|---|---:|---:|---|---|---|
+| Plataforma elevadora trasera: Rebatible vertical | 7.890 → 8.320 | 38.710 → 38.280 | 14,56 m → 14,65 m | 18,31 m → 18,40 m | Plataforma elevadora: capacidad 1.500 kg (rebatible vertical) · detalle de tara |
+
+**Tolva con equipamiento común y sinfín** · Resumen ✓ · PDF ✓ · mensaje ✓ · link `?c=…` conserva las opciones ✓
+
+| Opción | Tara (kg) | Carga útil (kg) | Largo total | Largo con tractor | En Datos técnicos |
+|---|---:|---:|---|---|---|
+| Báscula de a bordo | 8.250 → 8.360 | 38.350 → 38.240 | 10,16 m (=) | 14,01 m (=) | Báscula de a bordo: carga medida en tiempo real · detalle de tara |
+| Control de presión de neumáticos | 8.360 (=) | 38.240 (=) | 10,16 m (=) | 14,01 m (=) | Control de presión de neumáticos: 12 sensores e indicador · detalle de tara |
+| Patas de apoyo: Reforzadas de dos velocidades | 8.360 → 8.370 | 38.240 → 38.230 | 10,16 m (=) | 14,01 m (=) | Patas de apoyo: reforzadas de dos velocidades · detalle de tara |
+| Chasis galvanizado en caliente | 8.370 → 8.550 | 38.230 → 38.050 | 10,16 m (=) | 14,01 m (=) | Chasis: galvanizado en caliente · detalle de tara |
+| GPS con telemetría | 8.550 (=) | 38.050 (=) | 10,16 m (=) | 14,01 m (=) | GPS con telemetría: caja con antena en el chasis · detalle de tara |
+| Cámara de retroceso con sensores | 8.550 → 8.560 | 38.050 → 38.040 | 10,16 m (=) | 14,01 m (=) | Cámara de retroceso: en el travesaño trasero, con 4 sensores · detalle de tara |
+| Descarga lateral con sinfín | 8.560 → 9.360 | 38.040 → 37.240 | 10,16 m (=) | 14,01 m (=) | Descarga lateral: sinfín plegable · detalle de tara |
+
+**Plataforma con rampas, twistlocks, guinche y kit de amarre** · Resumen ✓ · PDF ✓ · mensaje ✓ · link `?c=…` conserva las opciones ✓
+
+| Opción | Tara (kg) | Carga útil (kg) | Largo total | Largo con tractor | En Datos técnicos |
+|---|---:|---:|---|---|---|
+| Rampas traseras para máquinas | 7.890 → 8.070 | 38.710 → 38.530 | 14,56 m (=) | 18,31 m (=) | Rampas traseras: 2 rebatibles para máquinas · detalle de tara |
+| Twistlocks para contenedor: Para 20' y 40' | 8.070 → 8.150 | 38.530 → 38.450 | 14,56 m (=) | 18,31 m (=) | Twistlocks: 8 · detalle de tara |
+| Guinche frontal | 8.150 → 8.270 | 38.450 → 38.330 | 14,56 m (=) | 18,31 m (=) | Guinche frontal: 8 t, con cable · detalle de tara |
+| Kit de amarre | 8.270 → 8.290 | 38.330 → 38.310 | 14,56 m (=) | 18,31 m (=) | Kit de amarre: 10 cintas con trinquete y cantoneras · detalle de tara |
+| Protecciones laterales: Reforzadas de aluminio | 8.290 → 8.240 | 38.310 → 38.360 | 14,56 m (=) | 18,31 m (=) | Protecciones laterales: aluminio reforzado · detalle de tara |
+
+**Furgón con puerta lateral, isotérmica y portapallets** · Resumen ✓ · PDF ✓ · mensaje ✓ · link `?c=…` conserva las opciones ✓
+
+| Opción | Tara (kg) | Carga útil (kg) | Largo total | Largo con tractor | En Datos técnicos |
+|---|---:|---:|---|---|---|
+| Puerta lateral | 9.040 → 9.130 | 31.560 → 31.470 | 14,56 m (=) | 18,31 m (=) | Puerta lateral: 1 hoja en el lateral derecho · detalle de tara |
+| Caja isotérmica con equipo de frío | 9.130 → 11.200 | 31.470 → 29.400 | 14,56 m → 14,98 m | 18,31 m (=) | Caja isotérmica: paneles de 100 mm y equipo de frío: 10,6 m³ menos de volumen · detalle de tara |
+| Portapallets | 11.200 → 11.460 | 29.400 → 29.140 | 14,98 m (=) | 18,31 m (=) | Portapallets: cajón bajo el chasis · detalle de tara |
+
+**Sider con kit de amarre** · Resumen ✓ · PDF ✓ · mensaje ✓ · link `?c=…` conserva las opciones ✓
+
+| Opción | Tara (kg) | Carga útil (kg) | Largo total | Largo con tractor | En Datos técnicos |
+|---|---:|---:|---|---|---|
+| Kit de amarre | 8.620 → 8.690 | 31.980 → 31.910 | 14,56 m (=) | 18,31 m (=) | Kit de amarre: rieles en el piso y cintas con trinquete · detalle de tara |
+
+**Batea con portón neumático** · Resumen ✓ · PDF ✓ · mensaje ✓ · link `?c=…` conserva las opciones ✓
+
+| Opción | Tara (kg) | Carga útil (kg) | Largo total | Largo con tractor | En Datos técnicos |
+|---|---:|---:|---|---|---|
+| Apertura del portón desde la cabina | 8.590 → 8.610 | 38.010 → 37.990 | 9,96 m (=) | 13,51 m (=) | Portón: apertura neumática desde la cabina · detalle de tara |
 
 ## Mediciones
 
