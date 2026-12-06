@@ -568,7 +568,8 @@ export class FiboScene {
       fog.color.set(STUDIO_BG);
       fog.near = 70; fog.far = 160;
     }
-    this.scene.environmentIntensity = L.env;
+    // en low el entorno sale del JPG tonemapeado (más oscuro que el HDR): se compensa (calibrado con la sonda)
+    this.scene.environmentIntensity = L.env * (site && this.sky && !this.sky.fromHdr ? 1.25 : 1);
     this.sun.intensity = L.sun;
     this.sun.color.set(L.color);
     this.hemi.intensity = L.hemi;
