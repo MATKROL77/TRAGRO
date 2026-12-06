@@ -251,6 +251,7 @@ function load3d() {
           document.documentElement.dataset.scene = 'ready';
         },
         onCameraChange(name) { toolbar.setCamera(name); },
+        onVehicleAvailable(ok) { toolbar.setVehicleAvailable(ok); },
         onActionEnd() { toolbar.setAction(false); },
         onInteract: hideHelp,
       });

@@ -67,6 +67,43 @@ async function framingPerStep(page, label) {
 }
 const ready = (page) => page.waitForFunction(() => document.documentElement.dataset.sceneApi === 'ready' || document.documentElement.dataset.scene === 'fallback', null, { timeout: 90000 });
 
+/**
+ * Nunca un vehículo sustituto: desde el primer frame hasta scene=ready (y un rato después) el grupo del vehículo,
+ * si existe, tiene mallas del GLB real. Con el GLB bloqueado: sin vehículo y botón Vehicle deshabilitado.
+ * Con red lenta (4 s): el camión ya está en el primer frame. F, FS y FP; low y high.
+ */
+async function noPlaceholderVehicle(browser) {
+  const bad = [];
+  const cases = [];
+  for (const model of ['F1200', 'FS1200', 'FP1200']) for (const q of ['low', 'high']) cases.push([model, q, 'block']);
+  cases.push(['F1200', 'low', 'slow'], ['F1200', 'high', 'slow']);
+  for (const [model, q, mode] of cases) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await ctx.addInitScript((qq) => {
+      localStorage.setItem('fibo-collect-quality', qq);
+      window.__vehLog = [];
+      const f = () => { const s = window.__fiboScene; const v = s?.vehicleMeshes?.(); if (v) window.__vehLog.push(v.glb); requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    }, q);
+    await ctx.route(/\/models\/truck_/, async (route) => {
+      if (mode === 'block') return route.abort();
+      await new Promise((r) => setTimeout(r, 4000));
+      return route.continue();
+    });
+    const page = await ctx.newPage();
+    await page.goto(`${BASE}/?model=${model}`);
+    await ready(page);
+    await settle(page, 2500);
+    const r = await page.evaluate(() => ({ log: window.__vehLog, now: window.__fiboScene.vehicleMeshes(), disabled: document.querySelector('[data-view=show_vehicle]')?.disabled }));
+    const tag = `${model}/${q}/${mode}`;
+    if (r.log.some((g) => g === 0)) bad.push(`${tag}: malla de vehículo que no es del GLB`);
+    if (mode === 'block' && (r.now || !r.disabled)) bad.push(`${tag}: con el GLB bloqueado hay vehículo o el botón sigue activo`);
+    if (mode === 'slow' && (!r.now || r.now.glb === 0 || !r.log.length)) bad.push(`${tag}: con red lenta el camión no está desde el primer frame`);
+    await ctx.close();
+  }
+  check(bad.length === 0, `vehículo: nunca un sustituto (F/FS/FP × low/high, GLB bloqueado y red lenta)${bad.length ? ' — ' + bad.join(' | ') : ''}`);
+}
+
 async function desktop(browser) {
   console.log('\nDesktop 1440×900');
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -517,6 +554,7 @@ async function captures(browser) {
 try {
   await waitServer();
   const browser = await chromium.launch(LAUNCH);
+  await noPlaceholderVehicle(browser);
   await desktop(browser);
   await captures(browser);
   await mobile(browser);

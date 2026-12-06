@@ -12,7 +12,7 @@ import { t } from '../core/text';
 import { buildConveyor, type ConveyorRig } from './build-conveyor';
 import { buildExtras, buildKiosk, buildSilo, buildWater } from './build-equipment';
 import { buildPlant } from './build-plant';
-import { buildContactShadows, buildDimensions, buildPad, buildVehicle } from './build-site';
+import { buildContactShadows, buildDimensions, buildPad } from './build-site';
 import { buildRoad, buildYard, buildYardProps, yardRect } from './build-yard';
 import { buildTruck } from './build-truck';
 import { HORIZON, loadKtx, loadModels, loadSky, resetModels, resetSky, SKY_ROT, SUN_COLOR, SUN_DIR, STUDIO_SUN_DIR, type Models, type Sky } from './env-assets';
@@ -38,6 +38,8 @@ export interface SceneEvents {
   onCameraChange?(name: string | null): void;
   /** Primera interacción del usuario con la cámara (oculta la ayuda). */
   onInteract?(): void;
+  /** Hay (o no) camión real para mostrar: el botón Vehicle lo refleja. */
+  onVehicleAvailable?(available: boolean): void;
   /** Terminó (o se cortó) "See it in action". */
   onActionEnd?(): void;
 }
@@ -293,7 +295,14 @@ export class FiboScene {
     this.sel = sel;
     this.view = { ...view };
     this.plan = computePlan(this.cfg, sel);
+    // Camión y utilería GLB antes del primer frame (la pantalla de carga sigue arriba): nada aparece "de golpe".
+    // Si tardan más de 8 s o fallan, la escena sale sin ellos (y sin sustitutos); llegan después si cargan.
+    this.models = await Promise.race([
+      loadModels(this.settings.tier).catch(() => null),
+      new Promise<null>((r) => setTimeout(() => r(null), 8000)),
+    ]);
     await this.rebuild(false);
+    this.events.onVehicleAvailable?.(!!this.models?.truck);
     this.applyView(view, true);
     this.setCameraPreset(view.camera || 'overview', true);
     this.cameraEntry();
@@ -452,11 +461,10 @@ export class FiboScene {
       case 'water': return buildWater(cfg, sel, plan, lib, settings);
       case 'extras': return buildExtras(cfg, plan, lib, settings);
       case 'vehicle': {
-        if (this.models?.truck) {
-          const ref = cfg.parts.site.reference_vehicle;
-          return buildTruck(cfg, lib, settings, this.models.truck, -(ref.l / 2 - cfg.visual_details.pickup.bed_length / 2));
-        }
-        return buildVehicle(cfg, lib, settings, settings.fakeShadowsEverywhere);
+        // Solo el camión real (GLB). Sin GLB no hay vehículo: nunca un sustituto en código.
+        if (!this.models?.truck) return null;
+        const ref = cfg.parts.site.reference_vehicle;
+        return buildTruck(cfg, lib, settings, this.models.truck, -(ref.l / 2 - cfg.visual_details.pickup.bed_length / 2));
       }
       case 'dims': return this.view.show_dimensions ? buildDimensions(cfg, sel, plan, lib) : null;
     }
@@ -598,6 +606,7 @@ export class FiboScene {
     const models = loadModels(this.settings.tier).then(async (m) => {
       if (this.disposed || gl !== this.renderer) return;
       this.models = m;
+      this.events.onVehicleAvailable?.(!!m.truck);
       // reconstruye el subgrafo de utilería con los modelos (espera a que termine otra reconstrucción)
       while (this.busy) await new Promise((r) => setTimeout(r, 50));
       await this.rebuild(false);
@@ -920,6 +929,15 @@ export class FiboScene {
   }
 
   get actionRunning(): boolean { return !!this.action; }
+  /** Para el e2e: mallas del grupo del vehículo (glb = cuántas vienen del GLB real). */
+  vehicleMeshes(): { glb: number; names: string[] } | null {
+    const g = this.slots.vehicle.group;
+    if (!g) return null;
+    const names: string[] = [];
+    let glb = 0;
+    g.traverse((o) => { if ((o as Mesh).isMesh) { names.push(o.name); if (o.userData.sharedGeometry) glb++; } });
+    return { glb, names };
+  }
   /** Alto del montón de hormigón (m; 0 sin montón). */
   get heapHeight(): number { return this.heap ? this.heap.scale.y : 0; }
 
@@ -1155,7 +1173,7 @@ export class FiboScene {
       const oldLib = this.lib;
       this.lib = new MaterialLib(this.cfg, this.settings, () => this.requestRender());
       this.libGen++;
-      if ((prev.tier === 'low') !== (tier === 'low')) { this.models = null; resetModels(); }
+      if ((prev.tier === 'low') !== (tier === 'low')) resetModels(); // los modelos viejos quedan hasta que lleguen los nuevos
       this.applyPaint();
       const angle = this.rig?.angle;
       await this.rebuild(false);

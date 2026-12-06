@@ -129,6 +129,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .tb-btn.tb-action, .tb-btn.tb-action:hover { background: var(--c-accent); color: var(--c-white); }
 .tb-btn.tb-action:hover { filter: brightness(1.06); }
 .tb-btn.tb-action[aria-pressed='true'] { background: var(--c-primary); }
+.tb-btn:disabled, .tb-btn:disabled:hover { opacity: 0.4; cursor: not-allowed; background: transparent; color: var(--c-primary); filter: none; }
 .tb-seg { display: inline-flex; padding: 2px; gap: 2px; background: rgb(0 61 51 / 0.06); border-radius: 13px; }
 .seg-btn { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--c-primary); font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color var(--t), box-shadow var(--t); }
 .seg-btn[aria-pressed='true'], .seg-btn[aria-checked='true'] { background: var(--c-white); box-shadow: var(--shadow-sm), 0 0 0 1px rgb(0 61 51 / 0.12); }
