@@ -79,6 +79,18 @@ export class FrameMonitor {
   }
   reset(): void { this.count = 0; this.head = 0; this.lastFrame = -1; }
 
+  /** Promedio de los frames de los últimos `span` ms (NaN si la ventana no cubre el span). Sin asignaciones. */
+  private avgOver(now: number, span: number): number {
+    const cap = this.samples.length;
+    let sum = 0, n = 0, oldest = now;
+    for (let i = 1; i <= this.count; i++) {
+      const idx = (this.head - i + cap) % cap;
+      if (now - this.times[idx] > span) break;
+      sum += this.samples[idx]; n++; oldest = this.times[idx];
+    }
+    return now - oldest >= span * 0.95 && n > 0 ? sum / n : NaN;
+  }
+
   /** Registra un frame. Devuelve 'down', 'up' o null. */
   sample(now: number, canUpgrade: boolean): 'down' | 'up' | null {
     if (this.lastFrame < 0 || now - this.lastFrame > this.opts.gapMs) {
@@ -93,21 +105,8 @@ export class FrameMonitor {
     this.times[this.head] = now;
     this.head = (this.head + 1) % cap;
     if (this.count < cap) this.count++;
-    const avgOver = (span: number): number => {
-      let sum = 0, n = 0, oldest = now;
-      for (let i = 1; i <= this.count; i++) {
-        const idx = (this.head - i + cap) % cap;
-        if (now - this.times[idx] > span) break;
-        sum += this.samples[idx]; n++; oldest = this.times[idx];
-      }
-      return now - oldest >= span * 0.95 && n > 0 ? sum / n : NaN;
-    };
-    const slow = avgOver(this.opts.slowSpan);
-    if (slow > this.opts.slowMs) { this.reset(); return 'down'; }
-    if (canUpgrade) {
-      const fast = avgOver(this.opts.fastSpan);
-      if (fast < this.opts.fastMs) { this.reset(); return 'up'; }
-    }
+    if (this.avgOver(now, this.opts.slowSpan) > this.opts.slowMs) { this.reset(); return 'down'; }
+    if (canUpgrade && this.avgOver(now, this.opts.fastSpan) < this.opts.fastMs) { this.reset(); return 'up'; }
     return null;
   }
 }

@@ -16,7 +16,8 @@ function canvas(size: number, h = size): [HTMLCanvasElement, CanvasRenderingCont
   const c = document.createElement('canvas');
   c.width = size;
   c.height = h;
-  const ctx = c.getContext('2d')!;
+  // willReadFrequently: canvas en CPU, así la subida a WebGL no fuerza lecturas síncronas de la GPU.
+  const ctx = c.getContext('2d', { willReadFrequently: true })!;
   return [c, ctx];
 }
 

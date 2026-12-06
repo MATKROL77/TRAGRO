@@ -117,6 +117,10 @@ function load3d() {
       fallback();
     });
 }
-const start = () => requestAnimationFrame(() => setTimeout(load3d, 0));
-if (document.readyState === 'complete') start();
-else addEventListener('load', start, { once: true });
+// El shell ya está pintado: el 3D se pide en el frame siguiente, sin esperar al evento load.
+requestAnimationFrame(() => setTimeout(load3d, 0));
+
+// Service worker: precache del shell, chunks, fuente y logo. La segunda visita abre sin red.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => undefined); }, { once: true });
+}

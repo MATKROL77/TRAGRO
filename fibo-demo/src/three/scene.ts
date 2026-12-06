@@ -39,7 +39,7 @@ const INTRO: Slot[] = ['plant', 'silo', 'kiosk', 'water', 'extras', 'conveyor'];
 const r2 = (n: number) => Math.round(n * 20) / 20;
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
-const yieldTask = () => new Promise<void>((resolve) => {
+export const yieldTask = () => new Promise<void>((resolve) => {
   const s = (globalThis as { scheduler?: { postTask?(cb: () => void, o: { priority: string }): void } }).scheduler;
   if (s?.postTask) s.postTask(resolve, { priority: 'user-visible' });
   else setTimeout(resolve, 0);
@@ -81,6 +81,7 @@ export class FiboScene {
   private contextLost = false;
   private firstFrameDone = false;
   private ready = false;
+  private frames = 0;
   private readonly reduced = matchMedia('(prefers-reduced-motion: reduce)');
   private readonly tmpV = new Vector3();
   private readonly ro: ResizeObserver;
@@ -115,9 +116,27 @@ export class FiboScene {
   get tier(): Tier { return this.settings.tier; }
 
   /** compileAsync cuando hay KHR_parallel_shader_compile; si no, compile() (evita el aviso en GPUs por software). */
-  private async compile(obj: Object3D, target?: Scene): Promise<void> {
-    if (this.renderer.extensions.has('KHR_parallel_shader_compile')) await this.renderer.compileAsync(obj, this.camera, target);
-    else { this.renderer.compile(obj, this.camera, target); await yieldTask(); }
+  private async compile(obj: Object3D, target: Scene = this.scene): Promise<void> {
+    if (this.renderer.extensions.has('KHR_parallel_shader_compile')) { await this.renderer.compileAsync(obj, this.camera, target); return; }
+    // Sin compilación paralela: malla por malla, cediendo el hilo cada ~30 ms (sin tareas largas).
+    const list: Object3D[] = [];
+    obj.traverseVisible((o) => { if ((o as Mesh).isMesh) list.push(o); });
+    let t = performance.now();
+    for (const m of list) {
+      if (this.disposed || this.contextLost) return;
+      this.renderer.compile(m, this.camera, target);
+      // Fuerza aquí el link del programa (si no, ocurre en el primer frame y lo bloquea).
+      const props = this.renderer.properties.get((m as Mesh).material as object) as { currentProgram?: { getUniforms(): unknown } };
+      props.currentProgram?.getUniforms();
+      if (performance.now() - t > 30) { await yieldTask(); t = performance.now(); }
+    }
+  }
+
+  /** Corre en tiempo ocioso (requestIdleCallback con tope). */
+  private idle(fn: () => Promise<void>): void {
+    const ric = (globalThis as { requestIdleCallback?: (cb: () => void, o: { timeout: number }) => number }).requestIdleCallback;
+    const run = () => { void fn().catch(() => undefined); };
+    if (ric) ric(run, { timeout: 2500 }); else setTimeout(run, 400);
   }
 
   private createRenderer(): void {
@@ -126,6 +145,7 @@ export class FiboScene {
     renderer.toneMapping = ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.autoUpdate = false;
+    renderer.debug.checkShaderErrors = !import.meta.env.PROD;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.settings.maxPixelRatio));
     const canvas = renderer.domElement;
     canvas.setAttribute('role', 'img');
@@ -189,16 +209,18 @@ export class FiboScene {
   async init(sel: Selection, view: ViewState): Promise<void> {
     this.lib = new MaterialLib(this.cfg, this.settings, () => this.requestRender());
     this.lib.setPaint(String(sel.custom_color));
+    await yieldTask();
     this.sel = sel;
     this.view = { ...view };
     this.plan = computePlan(this.cfg, sel);
     await this.rebuild(false);
-    await this.warmup();
     this.applyView(view, true);
     this.setCameraPreset(view.camera || 'overview', true);
     this.applyMotionPrefs();
     this.ready = true;
     this.requestRender();
+    // Precompila los materiales de todos los opcionales en tiempo ocioso, después del primer frame.
+    this.idle(() => this.warmup());
   }
 
   /** Para pruebas: resumen del grafo por subgrafo. */
@@ -208,6 +230,7 @@ export class FiboScene {
     out.tier = [this.settings.tier, `shadows:${this.renderer.shadowMap.enabled}`, `sunCast:${this.sun.castShadow}`, `map:${this.sun.shadow.map ? this.sun.shadow.map.width : 'null'}`, `aa:${this.renderer.getContextAttributes()?.antialias}`];
     let cast = 0, recv = 0;
     this.scene.traverse((o) => { if ((o as Mesh).isMesh) { if (o.castShadow) cast++; if (o.receiveShadow) recv++; } });
+    out.frames = [String(this.frames)];
     out.shadowInfo = [`cast:${cast}`, `recv:${recv}`, `sun:${this.sun.position.toArray().map((n) => n.toFixed(1))}`, `cam:${this.sun.shadow.camera.left},${this.sun.shadow.camera.far}`, `calls:${this.renderer.info.render.calls}`];
     return out;
   }
@@ -226,9 +249,10 @@ export class FiboScene {
       g.add(a, b);
     }
     g.position.set(0, -50, 0);
+    g.visible = true;
     this.scene.add(g);
     try {
-      await this.compile(this.scene);
+      await this.compile(g);
     } finally {
       this.scene.remove(g);
       geom.dispose();
@@ -303,9 +327,9 @@ export class FiboScene {
       for (const slot of SLOTS) {
         const key = this.slotKey(slot);
         if (key === this.slots[slot].key) continue;
-        const t0 = performance.now();
         fresh.push([slot, this.buildSlot(slot), key]);
-        if (performance.now() - t0 > 4) await yieldTask();
+        // Cada subgrafo en su propia tarea: ninguna reconstrucción bloquea más de un subgrafo.
+        await yieldTask();
       }
       if (fresh.length) {
         const staging = new Group();
@@ -554,6 +578,7 @@ export class FiboScene {
     }
 
     this.renderNow();
+    this.frames++;
     if (!this.firstFrameDone) { this.firstFrameDone = true; this.events.onFirstFrame?.(); }
 
     if (active || this.interacting) {
@@ -602,8 +627,8 @@ export class FiboScene {
       const angle = this.rig?.angle;
       await this.rebuild(false);
       if (angle !== undefined && this.rig) { this.rig.setAngle(angle); this.placeDynamic(); }
-      await this.warmup();
       oldLib.dispose();
+      this.idle(() => this.warmup());
     }
     this.events.onTierChange?.(this.settings.tier, this.choice);
     this.requestRender();

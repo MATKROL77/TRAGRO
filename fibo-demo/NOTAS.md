@@ -34,3 +34,19 @@ Decisiones, supuestos y desvíos respecto de `docs/fibo/investigacion-fibo-colle
 
 - No se pudo bajar el logo vertical oficial (`fibointercon_logo.svg`): el sitio responde 406 a las descargas automáticas desde este entorno. Se usa el isotipo oficial `fibointercon_globe-square.svg` (sí se bajó) más el nombre "fibo intercon" en Noto Sans. **Pendiente**: reemplazar por el SVG vertical oficial. El uso del logo requiere autorización de fibo (nota 19).
 - Favicon: el mismo isotipo en SVG.
+
+## Escena 3D
+
+- Ángulo de la cinta pivotante: `pivot_alt_angle_deg` = −50 se interpreta como giro hacia −Z visto desde arriba (el lado libre de la planta). El JSON no define el sentido.
+- Inliner y `fs_application` se muestran solo cuando aplican al modelo ("aparece el select fs_application"). Las demás opciones que no aplican quedan visibles, deshabilitadas, con el badge "Not available for this model".
+- El tanque de reciclaje se aleja de la planta lo necesario para no invadirla (F2200 y FP2200 son más anchos que el plano del F1200). Margen en `visual_details.site.piece_clearance`.
+- La animación de la banda corre solo mientras ya se está dibujando (interacción, tweens): en reposo la escena dibuja 0 frames, como pide el brief.
+- Los tiers bajan solos (monitor de frame time) pero no se cambia el antialias del contexto ya creado: eso solo pasa con el selector manual (se recrea el renderer).
+- Las reconstrucciones se parten por subgrafo (una tarea por subgrafo con `scheduler.postTask`). Dentro de un subgrafo no se parte más.
+
+## Rendimiento (medido en este contenedor, sin GPU)
+
+- Presupuestos gzip: JS inicial ≈ 20 KB (máx. 60), CSS inline ≈ 4 KB (máx. 20), three ≈ 120 KB, escena ≈ 26 KB, addons ≈ 7,5 KB (cada chunk 3D ≤ 200 KB). Sin imágenes raster.
+- Sin `KHR_parallel_shader_compile` (WebGL por software) la compilación se hace malla por malla en tareas de ≤ 30 ms y se fuerza el link del programa dentro de esa tarea; si no, el link cae en el primer frame.
+- Las texturas de canvas usan `willReadFrequently` para no forzar lecturas síncronas de la GPU al subirlas.
+- Lighthouse en este contenedor (Chromium con SwiftShader, sin GPU): Accessibility 100, Best practices 100, CLS 0, LCP 1,1 s, Performance 70 (mobile) / 72 (desktop). El puntaje de Performance lo baja el Total Blocking Time del render por software (compilar y dibujar en CPU). Con Long Animation Frames y CPU ×4 la tarea más larga medida es de ≈ 370 ms (primer frame). En un equipo con GPU esto no aplica; hay que medirlo en un celular real.

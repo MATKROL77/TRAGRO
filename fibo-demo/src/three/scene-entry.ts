@@ -1,6 +1,6 @@
 // Entrada del chunk 3D (import dinámico desde main.ts).
 import type { FiboConfig, Selection } from '../config/types';
-import { FiboScene, type SceneEvents, type ViewState } from './scene';
+import { FiboScene, yieldTask, type SceneEvents, type ViewState } from './scene';
 
 export type { ViewState } from './scene';
 export type { FiboScene } from './scene';
@@ -23,7 +23,9 @@ function probeWebGL(): string | null {
 export async function mountScene(stage: HTMLElement, cfg: FiboConfig, sel: Selection, view: ViewState, events: SceneEvents): Promise<FiboScene | null> {
   const gpu = probeWebGL();
   if (gpu === null) return null;
+  await yieldTask();
   const scene = new FiboScene(stage, cfg, events, view.quality, gpu);
+  await yieldTask();
   await scene.init(sel, view);
   return scene;
 }

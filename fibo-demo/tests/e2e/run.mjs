@@ -215,11 +215,70 @@ async function mobile(browser) {
   await ctx.close();
 }
 
+async function resilience(browser) {
+  console.log('\nRendimiento y resiliencia');
+  // CLS y segunda visita sin red (service worker)
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  watch(page, errors);
+  await page.addInitScript(() => {
+    window.__cls = 0;
+    new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto(BASE + '/');
+  await ready(page);
+  await settle(page, 1000);
+  const cls = await page.evaluate(() => window.__cls);
+  check(cls < 0.05, `CLS ${cls.toFixed(3)} < 0,05`);
+  const f0 = Number((await page.evaluate(() => window.__fibo.debug().frames))[0]);
+  await settle(page, 1500);
+  const f1 = Number((await page.evaluate(() => window.__fibo.debug().frames))[0]);
+  check(f0 > 0 && f1 === f0, `render on demand: en reposo 0 frames (${f1 - f0} en 1,5 s)`);
+  await page.evaluate(() => window.__fibo.set({ discharge_height: 3.4 }));
+  await settle(page, 800);
+  const f2 = Number((await page.evaluate(() => window.__fibo.debug().frames))[0]);
+  check(f2 > f1, `un cambio de configuración dibuja frames (${f2 - f1})`);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await settle(page, 1500);
+  await ctx.setOffline(true);
+  await page.reload();
+  await page.locator('#price-total').waitFor({ timeout: 15000 });
+  await ready(page);
+  const off = await page.evaluate(() => ({ scene: document.documentElement.dataset.scene, ctrl: !!navigator.serviceWorker.controller }));
+  check(off.scene === 'ready' && off.ctrl, `segunda visita sin red: shell y 3D desde el service worker (${JSON.stringify(off)})`);
+  await ctx.setOffline(false);
+  check(errors.filter((e) => !/Failed to load resource|net::ERR_INTERNET_DISCONNECTED/.test(e)).length === 0, `cero errores de consola${errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''}`);
+  await ctx.close();
+
+  // Movimiento reducido: sin auto-rotación
+  const rm = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  const p2 = await rm.newPage();
+  await p2.goto(BASE + '/');
+  await ready(p2);
+  check(await p2.locator('[data-view=auto_rotate]').count() === 0, 'prefers-reduced-motion: sin control de auto-rotación');
+  await rm.close();
+
+  // Sin WebGL: mensaje y configurador funcional
+  const nogl = await chromium.launch({ args: ['--disable-3d-apis', '--disable-webgl', '--disable-gpu'] });
+  const p3 = await nogl.newPage({ viewport: { width: 1280, height: 800 } });
+  const e3 = [];
+  watch(p3, e3);
+  await p3.goto(BASE + '/');
+  await p3.waitForFunction(() => document.documentElement.dataset.scene === 'fallback', null, { timeout: 30000 });
+  check((await p3.locator('.placeholder-text').innerText()).startsWith('Your browser cannot display the 3D view'), 'sin WebGL: ui.app.webgl_fallback');
+  await p3.locator('label[for="opt-model-FP1200"]').click();
+  check(await p3.locator('#price-total').innerText() === '€278,500', 'sin WebGL: el configurador sigue funcionando');
+  check(e3.length === 0, 'sin WebGL: cero errores de consola');
+  await nogl.close();
+}
+
 try {
   await waitServer();
   const browser = await chromium.launch(LAUNCH);
   await desktop(browser);
   await mobile(browser);
+  await resilience(browser);
   await browser.close();
 } catch (e) {
   failures.push(String(e?.stack ?? e));
