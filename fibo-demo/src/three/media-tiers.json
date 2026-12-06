@@ -10,7 +10,8 @@
   "/models/barrel_512.glb",
   "/models/crate_512.glb",
   "/models/cement_bag_512.glb",
-  "/models/truck_512.glb"
+  "/models/truck_512.glb",
+  "/models/surround_512.glb"
  ],
  "medium": [
   "/env/kd_1k.hdr",
@@ -29,7 +30,8 @@
   "/models/barrel_1k.glb",
   "/models/crate_1k.glb",
   "/models/cement_bag_1k.glb",
-  "/models/truck_1k.glb"
+  "/models/truck_1k.glb",
+  "/models/surround_1k.glb"
  ],
  "high": [
   "/env/kd_1k.hdr",
@@ -50,6 +52,7 @@
   "/models/barrel_1k.glb",
   "/models/crate_1k.glb",
   "/models/cement_bag_1k.glb",
-  "/models/truck_1k.glb"
+  "/models/truck_1k.glb",
+  "/models/surround_1k.glb"
  ]
 }

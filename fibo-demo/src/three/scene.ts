@@ -14,6 +14,7 @@ import { buildExtras, buildKiosk, buildSilo, buildWater } from './build-equipmen
 import { buildPlant } from './build-plant';
 import { buildContactShadows, buildDimensions, buildPad, buildVehicle } from './build-site';
 import { buildRoad, buildYard, buildYardProps, yardRect } from './build-yard';
+import { buildSurroundings } from './build-surroundings';
 import { buildTruck } from './build-truck';
 import { HORIZON, loadKtx, loadModels, loadSky, resetModels, resetSky, SKY_ROT, SUN_COLOR, SUN_DIR, STUDIO_SUN_DIR, type Models, type Sky } from './env-assets';
 import { MaterialLib } from './materials';
@@ -430,7 +431,7 @@ export class FiboScene {
     const { cfg, sel, plan, lib, settings } = this;
     switch (slot) {
       case 'yard': return buildYard(cfg, plan, lib, settings);
-      case 'yardProps': return buildYardProps(cfg, plan, lib, settings, this.models);
+      case 'yardProps': return buildYardProps(cfg, plan, lib, settings, this.models).add(buildSurroundings(cfg, plan, lib, settings, this.models));
       case 'pad': return buildPad(cfg, plan, lib, settings);
       case 'road': return buildRoad(cfg, plan, lib, settings);
       case 'contact': return buildContactShadows(plan, lib, settings);

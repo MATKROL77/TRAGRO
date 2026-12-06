@@ -15,6 +15,11 @@ Todo lo que no es la planta configurable viene de fotos y modelos con licencia l
 | `public/models/crate_*.glb` | Plastic Crate 02 | Poly Haven | https://polyhaven.com/a/plastic_crate_02 | CC0 1.0 | meshopt, WebP 512/1024 |
 | `public/models/cement_bag_*.glb` | Cement Bag | Poly Haven | https://polyhaven.com/a/cement_bag | CC0 1.0 | meshopt, WebP 512/1024 |
 | `public/models/truck_*.glb` | LCT 3000 '95 - Low poly model | Daniel Zhabotinsky | https://sketchfab.com/3d-models/lct-3000-95-low-poly-model-663a0953c038434a918cb85725c88ffa (vía Objaverse) | CC BY 4.0 | Modificado: caja y puertas quitadas (reemplazadas por una caja volcadora en código), emblemas y patentes quitados, carrocería blanca, texturas recomprimidas (WebP), meshopt |
+| `public/models/surround_{512,1k}.glb` (tarjetas de árboles) | Jacaranda Tree | Poly Haven | https://polyhaven.com/a/jacaranda_tree | CC0 1.0 | Vistas ortográficas (2 laterales + cenital) renderizadas del modelo, en un atlas WebP con alfa (256/512 px por vista); `scripts/surroundings-assets.mjs` |
+| `public/models/surround_{512,1k}.glb` (tarjetas de árboles) | Island Tree 02 | Poly Haven | https://polyhaven.com/a/island_tree_02 | CC0 1.0 | Ídem |
+| `public/models/surround_{512,1k}.glb` (chapa de galpones) | Box Profile Metal Sheet (diffuse + normal 1k) | Poly Haven | https://polyhaven.com/a/box_profile_metal_sheet | CC0 1.0 | Color pasado a gris claro neutro (se tiñe por edificio), 512 px; normal 1024 px (solo medium/high); WebP |
+| `public/models/surround_{512,1k}.glb` (pasto de canteros) | Leafy Grass (diffuse 1k) | Poly Haven | https://polyhaven.com/a/leafy_grass | CC0 1.0 | Matiz corrido al verde, 512/1024 px, WebP |
+| `public/models/surround_{512,1k}.glb` (veredas) | Concrete Pavement (diffuse 1k) | Poly Haven | https://polyhaven.com/a/concrete_pavement | CC0 1.0 | 256/512 px, WebP |
 | `public/tex/asphalt_*.ktx2` | Asphalt 031 | ambientCG / Lennart Demes | https://ambientcg.com/a/Asphalt031 | CC0 1.0 | KTX2 del repo |
 | `public/tex/gravel_*.ktx2` | Gravel 032 | ambientCG / Lennart Demes | https://ambientcg.com/a/Gravel032 | CC0 1.0 | KTX2 del repo |
 | `public/tex/galvanized_*.ktx2` | Sheet Metal 002 | ambientCG / Lennart Demes | https://ambientcg.com/a/SheetMetal002 | CC0 1.0 | KTX2 del repo |
