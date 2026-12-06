@@ -242,6 +242,8 @@ export interface FiboConfig {
   };
   pricing: Pricing;
   visual_details: VisualDetails;
+  /** Pasos del panel (interfaz v2). */
+  steps: { id: string; groups: string[]; camera: string }[];
   ui: UiTree;
 }
 

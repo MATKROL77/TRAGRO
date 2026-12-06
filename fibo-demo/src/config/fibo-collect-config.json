@@ -73,6 +73,12 @@
         "status": "supuesto",
         "source": null,
         "reason": "Textos del diálogo de cotización y del email (asunto según la sección D)."
+      },
+      {
+        "path": "steps, ui.tabs, ui.steps, ui.nav, ui.kpis, ui.compare, ui.share, ui.tech, ui.view.* (barra del visor), ui.price.indicative/details/summary",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Estructura y textos de la interfaz v2 (brief v2, sección A)."
       }
     ]
   },
@@ -3653,7 +3659,11 @@
       "hide_details": "Hide price details",
       "included_list": "Included: {items}",
       "show_all": "Show all ({count})",
-      "show_less": "Show fewer"
+      "show_less": "Show fewer",
+      "indicative": "Indicative price",
+      "details": "Price details",
+      "summary": "Summary",
+      "close_details": "Close price details"
     },
     "summary": {
       "heading": "Configuration summary",
@@ -3741,7 +3751,19 @@
         "outlet_height": "Outlet {value} m",
         "inliner_length": "Inliner {value} m"
       },
-      "toolbar_label": "View options"
+      "toolbar_label": "View options",
+      "cameras": "Cameras",
+      "scene_label": "Scene",
+      "scene_site": "Site",
+      "scene_studio": "Studio",
+      "more": "More",
+      "capture": "Save image",
+      "fullscreen": "Full screen",
+      "exit_fullscreen": "Exit full screen",
+      "help": "Drag to rotate · Scroll or pinch to zoom",
+      "vehicle": "Vehicle",
+      "dimensions": "Dimensions",
+      "driver": "Driver's view"
     },
     "units": {
       "m": "m",
@@ -3759,7 +3781,110 @@
     "controls": {
       "decrease": "Decrease {label}",
       "increase": "Increase {label}",
-      "max": "Max. {max}"
+      "max": "Max. {max}",
+      "selected": "Selected",
+      "unit_each": "{price} each"
+    },
+    "tabs": {
+      "configure": "Configure",
+      "technical": "Technical data"
+    },
+    "steps": {
+      "model": {
+        "label": "Model",
+        "title": "Choose your plant",
+        "sub": "A compact fibo batching plant becomes your drive-thru station."
+      },
+      "aggregates": {
+        "label": "Aggregates",
+        "title": "Aggregates and dosing",
+        "sub": "Hopper options, moisture control and additives."
+      },
+      "mixing": {
+        "label": "Mixing & water",
+        "title": "Mixing, cleaning and water",
+        "sub": "Mixer extras, water recycling and cold-weather kit."
+      },
+      "cement": {
+        "label": "Cement & conveyor",
+        "title": "Cement silo and conveyor",
+        "sub": "Silo size and how concrete reaches the customer's vehicle."
+      },
+      "payment": {
+        "label": "Payment & power",
+        "title": "Kiosk, payment and power",
+        "sub": "How customers pay and how the station is powered."
+      },
+      "finish": {
+        "label": "Finish",
+        "title": "Finish and review",
+        "sub": "Choose the colour and review your station."
+      }
+    },
+    "nav": {
+      "previous": "Previous",
+      "next": "Next",
+      "next_to": "Next: {step}",
+      "step_of": "Step {n} of {total}"
+    },
+    "kpis": {
+      "mixer": "Mixer",
+      "output": "Output",
+      "storage": "Aggregates"
+    },
+    "compare": {
+      "button": "Compare",
+      "title": "Compare models",
+      "intro": "All fibo Collect models side by side. Prices are indicative base prices.",
+      "select": "Select this model",
+      "current": "Current",
+      "from": "from {price}",
+      "inliner_note": "+ Inliner",
+      "rows": {
+        "storage": "Aggregate storage",
+        "hoppers": "Hoppers / boxes",
+        "mixer": "Mixer",
+        "output": "Output",
+        "dims": "W × H × L",
+        "weight": "Weight",
+        "power": "Power",
+        "site": "Minimum site",
+        "price": "Base price"
+      },
+      "hoppers_value": "{count} hoppers",
+      "inliner_value": "Inliner, {min}–{max} boxes",
+      "storage_inliner": "{min}–{max} m³"
+    },
+    "share": {
+      "button": "Share",
+      "title": "Share this configuration",
+      "intro": "Anyone with this link opens the same configuration.",
+      "copy": "Copy link",
+      "copied": "Link copied"
+    },
+    "tech": {
+      "heading": "Technical data",
+      "intro": "Current configuration. Each value shows whether it is published by fibo or estimated.",
+      "dims_working": "Working W × H × L",
+      "dims_extended": "With extended sides",
+      "dims_transport": "Transport W × H × L",
+      "weight": "Weight",
+      "power": "Power supply",
+      "generator": "Recommended generator",
+      "site": "Minimum site",
+      "mixer": "Mixer (gross / net)",
+      "motor": "Mixer motor",
+      "output": "Output",
+      "storage": "Aggregate storage",
+      "water": "Water tank",
+      "conveyor": "Conveyor",
+      "silo": "Cement silo",
+      "status": {
+        "publicado": "Published",
+        "estimado": "Estimated",
+        "supuesto": "Assumption",
+        "no publicado": "Not published"
+      }
     }
   },
   "visual_details": {
@@ -3943,5 +4068,54 @@
       "logo_green": "#008E5A",
       "screen_glow": "#2A6F8F"
     }
-  }
+  },
+  "steps": [
+    {
+      "id": "model",
+      "groups": [
+        "model"
+      ],
+      "camera": "overview"
+    },
+    {
+      "id": "aggregates",
+      "groups": [
+        "hoppers",
+        "dosing"
+      ],
+      "camera": "plant"
+    },
+    {
+      "id": "mixing",
+      "groups": [
+        "mixer",
+        "water",
+        "winter"
+      ],
+      "camera": "plant"
+    },
+    {
+      "id": "cement",
+      "groups": [
+        "cement",
+        "conveyor"
+      ],
+      "camera": "conveyor"
+    },
+    {
+      "id": "payment",
+      "groups": [
+        "payment",
+        "power"
+      ],
+      "camera": "kiosk"
+    },
+    {
+      "id": "finish",
+      "groups": [
+        "appearance"
+      ],
+      "camera": "overview"
+    }
+  ]
 }
