@@ -326,6 +326,7 @@ async function resilience(browser) {
   });
   await page.goto(BASE + '/');
   await ready(page);
+  await page.waitForFunction(() => window.__fibo.debug()?.media?.[0] === 'true', null, { timeout: 30000 });
   await settle(page, 1000);
   const cls = await page.evaluate(() => window.__cls);
   check(cls < 0.05, `CLS ${cls.toFixed(3)} < 0,05`);

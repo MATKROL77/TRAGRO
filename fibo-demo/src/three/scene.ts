@@ -302,6 +302,7 @@ export class FiboScene {
   debug(): Record<string, string[]> {
     const out: Record<string, string[]> = {};
     for (const s of SLOTS) out[s] = this.slots[s].group?.children.map((c) => `${c.name || c.type}:${c.visible ? 'v' : 'h'}`) ?? [];
+    out.media = [String(this.mediaReady)];
     out.tier = [this.settings.tier, `shadows:${this.renderer.shadowMap.enabled}`, `sunCast:${this.sun.castShadow}`, `map:${this.sun.shadow.map ? this.sun.shadow.map.width : 'null'}`, `aa:${this.renderer.getContextAttributes()?.antialias}`, `pr:${this.renderer.getPixelRatio()}`];
     let cast = 0, recv = 0;
     this.scene.traverse((o) => { if ((o as Mesh).isMesh) { if (o.castShadow) cast++; if (o.receiveShadow) recv++; } });
@@ -508,15 +509,18 @@ export class FiboScene {
   }
 
   /** Después del primer frame: cielo HDRI y texturas KTX2 del tier (desde KV). */
+  private mediaReady = false;
   private loadMedia(): void {
     const gl = this.renderer;
-    void loadSky(gl, this.settings.tier).then((sky) => {
+    this.mediaReady = false;
+    const sky = loadSky(gl, this.settings.tier).then((sk) => {
       if (this.disposed || gl !== this.renderer) return;
-      this.sky = sky;
+      this.sky = sk;
       this.applyAtmosphere();
       this.requestRender();
     }).catch((e: unknown) => console.warn('sky unavailable', e));
-    void this.lib.upgrade((n) => loadKtx(gl, n), this.settings.tier).then(() => { if (!this.disposed) this.requestRender(); }).catch((e: unknown) => console.warn('textures unavailable', e));
+    const tex = this.lib.upgrade((n) => loadKtx(gl, n), this.settings.tier).then(() => { if (!this.disposed) this.requestRender(); }).catch((e: unknown) => console.warn('textures unavailable', e));
+    void Promise.all([sky, tex]).then(() => { this.mediaReady = true; });
   }
 
   private applyView(view: ViewState, initial: boolean): void {
