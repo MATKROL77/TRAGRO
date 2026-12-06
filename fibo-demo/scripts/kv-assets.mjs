@@ -14,10 +14,9 @@ const items = JSON.parse(readFileSync(join(root, '.kv-assets.json'), 'utf8'));
 
 let existing = new Set();
 if (!local) {
-  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/ea060ae701e304a6d55624287327abdd/storage/kv/namespaces/${NS}/keys?limit=1000`, { headers: { Authorization: `Bearer ${env.CLOUDFLARE_API_TOKEN}` } });
-  const j = await res.json();
-  if (!j.success) throw new Error(`KV: no se pudo listar (${JSON.stringify(j.errors)})`);
-  existing = new Set(j.result.map((k) => k.name));
+  // wrangler pasa por el proxy del entorno (fetch de Node no): lista las claves ya subidas.
+  const out = execSync(`npx wrangler kv key list --namespace-id ${NS} --remote`, { cwd: root, env, stdio: ['ignore', 'pipe', 'inherit'] }).toString();
+  existing = new Set(JSON.parse(out.slice(out.indexOf('['))).map((k) => k.name));
 }
 const missing = items.filter((i) => !existing.has(i.key));
 if (!missing.length) { console.log(`KV${local ? ' local' : ''}: ${items.length} archivos ya presentes`); process.exit(0); }
