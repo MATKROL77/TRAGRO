@@ -33,6 +33,12 @@
     "demo_copy_note": "Copia de docs/fibo/fibo-collect-config.json para el demo. Generada por scripts/sync-config.mjs (original + src/config/demo-additions.json). Todo lo agregado está listado en meta.demo_additions y en NOTAS.md.",
     "demo_additions": [
       {
+        "path": "layouts.FP.kiosk",
+        "status": "supuesto",
+        "source": null,
+        "reason": "El layout FP ponía el kiosco a 1,6 m del fin de la cinta, dentro del carril, y el resolvedor lo corría 7,9 m a lo largo del carril. Se usa la misma posición relativa que en los F: 3,52 m al costado del fin de la cinta y 5,9 m detrás del centro del vehículo (z = −4,8)."
+      },
+      {
         "path": "visual_details",
         "status": "supuesto",
         "source": null,
@@ -2329,8 +2335,8 @@
         "z": 1.52
       },
       "kiosk": {
-        "dx_from_conveyor_end": -1.6,
-        "z": -1.4
+        "dx_from_conveyor_end": -3.52,
+        "z": -4.8
       },
       "recycling_tank": {
         "x": -2.34,
@@ -3781,7 +3787,9 @@
       "driver": "Driver's view",
       "close_menu": "Close menu",
       "credits": "Credits",
-      "inlet": "Conveyor inlet"
+      "inlet": "Conveyor inlet",
+      "action": "See it in action",
+      "action_stop": "Stop"
     },
     "units": {
       "m": "m",
@@ -4095,11 +4103,11 @@
       "min_distance": 6,
       "max_distance": 110,
       "azimuth_deg": -32,
-      "elevation_deg": 12,
+      "elevation_deg": 8,
       "fit_margin": 1.08,
       "min_polar_margin_deg": 3,
       "azimuth_deg_fp": -64,
-      "portrait_extra_elevation_deg": 8,
+      "portrait_extra_elevation_deg": 5,
       "kiosk_fill": 0.72
     },
     "colors": {

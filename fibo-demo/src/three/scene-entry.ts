@@ -25,6 +25,7 @@ export async function mountScene(stage: HTMLElement, cfg: FiboConfig, sel: Selec
   if (gpu === null) return null;
   await yieldTask();
   const scene = new FiboScene(stage, cfg, events, view.quality, gpu);
+  (window as unknown as { __fiboScene?: FiboScene }).__fiboScene = scene; // e2e: vehículo desde el primer frame
   await yieldTask();
   await scene.init(sel, view);
   return scene;

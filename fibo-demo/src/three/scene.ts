@@ -1,7 +1,7 @@
 // Controlador de la escena: renderer, cámara, render on demand, reconstrucción por subgrafos,
 // compileAsync antes de mostrar, calidad adaptativa y presets de cámara.
 import {
-  NeutralToneMapping, BoxGeometry, Color, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh,
+  NeutralToneMapping, Box3, BoxGeometry, Color, CylinderGeometry, SphereGeometry, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh,
   MeshStandardMaterial, PCFShadowMap, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, Vector3, WebGLRenderer, type Object3D, type Texture,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -12,7 +12,7 @@ import { t } from '../core/text';
 import { buildConveyor, type ConveyorRig } from './build-conveyor';
 import { buildExtras, buildKiosk, buildSilo, buildWater } from './build-equipment';
 import { buildPlant } from './build-plant';
-import { buildContactShadows, buildDimensions, buildPad, buildVehicle } from './build-site';
+import { buildContactShadows, buildDimensions, buildPad } from './build-site';
 import { buildRoad, buildYard, buildYardProps, yardRect } from './build-yard';
 import { buildSurroundings } from './build-surroundings';
 import { buildTruck } from './build-truck';
@@ -39,6 +39,10 @@ export interface SceneEvents {
   onCameraChange?(name: string | null): void;
   /** Primera interacción del usuario con la cámara (oculta la ayuda). */
   onInteract?(): void;
+  /** Hay (o no) camión real para mostrar: el botón Vehicle lo refleja. */
+  onVehicleAvailable?(available: boolean): void;
+  /** Terminó (o se cortó) "See it in action". */
+  onActionEnd?(): void;
 }
 
 type Slot = 'yard' | 'yardProps' | 'pad' | 'road' | 'contact' | 'plant' | 'conveyor' | 'silo' | 'kiosk' | 'water' | 'extras' | 'vehicle' | 'dims';
@@ -65,6 +69,9 @@ export const yieldTask = () => new Promise<void>((resolve) => {
 });
 
 interface CameraTween { from: Vector3; to: Vector3; fromT: Vector3; toT: Vector3; start: number; dur: number }
+/** "See it in action": tiempos del ciclo (s). */
+const ACTION = { total: 9.5, streamOn: 1.2, streamOff: 7.6, growFrom: 1.5, growTo: 7.9 };
+interface ActionState { start: number; stream: Mesh; heap: Mesh; from: Vector3; heapH: number }
 
 export class FiboScene {
   private renderer!: WebGLRenderer;
@@ -289,9 +296,17 @@ export class FiboScene {
     this.sel = sel;
     this.view = { ...view };
     this.plan = computePlan(this.cfg, sel);
+    // Camión y utilería GLB antes del primer frame (la pantalla de carga sigue arriba): nada aparece "de golpe".
+    // Si tardan más de 8 s o fallan, la escena sale sin ellos (y sin sustitutos); llegan después si cargan.
+    this.models = await Promise.race([
+      loadModels(this.settings.tier).catch(() => null),
+      new Promise<null>((r) => setTimeout(() => r(null), 8000)),
+    ]);
     await this.rebuild(false);
+    this.events.onVehicleAvailable?.(!!this.models?.truck);
     this.applyView(view, true);
     this.setCameraPreset(view.camera || 'overview', true);
+    this.cameraEntry();
     this.applyMotionPrefs();
     this.ready = true;
     this.syncPost();
@@ -389,6 +404,7 @@ export class FiboScene {
   }
 
   update(sel: Selection, view: ViewState): void {
+    if (this.action) this.stopAction(false);
     if (this.disposed) return;
     if (this.busy) { this.queued = { sel, view }; return; }
     const prevSel = this.sel;
@@ -446,11 +462,10 @@ export class FiboScene {
       case 'water': return buildWater(cfg, sel, plan, lib, settings);
       case 'extras': return buildExtras(cfg, plan, lib, settings);
       case 'vehicle': {
-        if (this.models?.truck) {
-          const ref = cfg.parts.site.reference_vehicle;
-          return buildTruck(cfg, lib, settings, this.models.truck, -(ref.l / 2 - cfg.visual_details.pickup.bed_length / 2));
-        }
-        return buildVehicle(cfg, lib, settings, settings.fakeShadowsEverywhere);
+        // Solo el camión real (GLB). Sin GLB no hay vehículo: nunca un sustituto en código.
+        if (!this.models?.truck) return null;
+        const ref = cfg.parts.site.reference_vehicle;
+        return buildTruck(cfg, lib, settings, this.models.truck, -(ref.l / 2 - cfg.visual_details.pickup.bed_length / 2));
       }
       case 'dims': return this.view.show_dimensions ? buildDimensions(cfg, sel, plan, lib) : null;
     }
@@ -592,6 +607,7 @@ export class FiboScene {
     const models = loadModels(this.settings.tier).then(async (m) => {
       if (this.disposed || gl !== this.renderer) return;
       this.models = m;
+      this.events.onVehicleAvailable?.(!!m.truck);
       // reconstruye el subgrafo de utilería con los modelos (espera a que termine otra reconstrucción)
       while (this.busy) await new Promise((r) => setTimeout(r, 50));
       await this.rebuild(false);
@@ -677,20 +693,28 @@ export class FiboScene {
       case 'plant': {
         const pb = p.plantBox;
         bx = box(pb.xMin, pb.xMax, p.rimTop, pb.zMin, pb.zMax);
-        az = -150; el = 24;
+        az = -150; el = 17;
+        break;
+      }
+      case 'action': {
+        // "See it in action": caja del vehículo y manga de descarga, desde el lado libre del carril y en altura
+        const v = p.vehicle, c = p.conveyor;
+        const ref = this.cfg.parts.site.reference_vehicle;
+        bx = box(c.endX - ref.w / 2 - 0.3, c.endX + ref.w / 2 + 0.3, c.outletY + 0.3, v.z - ref.l / 2, v.z + ref.l / 2);
+        az = 25; el = 26; fill = 1.05;
         break;
       }
       case 'mixing': {
         // Paso "Mixing & water": plataforma, escalera y tanque de agua están del lado −X
         const pb = p.plantBox;
         bx = box(pb.xMin - 1.5, pb.xMax, p.rimTop, pb.zMin, pb.zMax);
-        az = -168; el = 26;
+        az = -168; el = 17;
         break;
       }
       case 'conveyor': {
         const c = p.conveyor;
         bx = box(c.inlet.x - 1, c.endX + 1, c.outletY + 0.6, c.inlet.z - 3, c.inlet.z + 3);
-        az = -100; el = 28;
+        az = -100; el = 18;
         break;
       }
       case 'cement': {
@@ -705,7 +729,7 @@ export class FiboScene {
         for (const y of [0, ref.h]) for (const [dx, dz] of [[-ref.w / 2, -ref.l / 2], [ref.w / 2, -ref.l / 2], [-ref.w / 2, ref.l / 2], [ref.w / 2, ref.l / 2]]) pts.push(new Vector3(v.x + dx, y, v.z + dz));
         let mz = 0, mx = 0;
         for (const q of pts) { mx += q.x; mz += q.z; }
-        const dirC = this.dirFrom(-110, this.camera.aspect < 0.85 ? 30 : 22);
+        const dirC = this.dirFrom(-110, this.camera.aspect < 0.85 ? 22 : 15);
         return this.framed(pts, new Vector3(mx / pts.length, top * 0.35, mz / pts.length), dirC, 1);
       }
       case 'inlet': {
@@ -745,7 +769,7 @@ export class FiboScene {
     if (this.camera.aspect < 0.85 && name !== 'kiosk' && name !== 'inlet') el += vc.portrait_extra_elevation_deg;
     const dir = this.dirFrom(az, el);
     const target = new Vector3((bx.min.x + bx.max.x) / 2, bx.max.y * 0.45, (bx.min.z + bx.max.z) / 2);
-    if (name === 'overview' || !['plant', 'mixing', 'conveyor', 'inlet', 'cement', 'kiosk', 'silo', 'vehicle'].includes(name)) {
+    if (name === 'overview' || !['plant', 'action', 'mixing', 'conveyor', 'inlet', 'cement', 'kiosk', 'silo', 'vehicle'].includes(name)) {
       // Conjunto planta + cinta + vehículo + kiosco (+ techo del silo); no el predio ni los equipos sueltos.
       const plantTop = Math.max(p.rimTop, this.cfg.parts.mixer.drive_top_y.value, p.inliner?.height ?? 0);
       const pts: Vector3[] = [];
@@ -760,7 +784,7 @@ export class FiboScene {
       for (const [dx, dz] of [[-r, -r], [r, -r], [-r, r], [r, r]]) pts.push(new Vector3(s.x + dx, top, s.z + dz));
       let mx = 0, mz = 0;
       for (const q of pts) { mx += q.x; mz += q.z; }
-      return this.framed(pts, new Vector3(mx / pts.length, plantTop * 0.6, mz / pts.length), dir, fill);
+      return this.framed(pts, new Vector3(mx / pts.length, plantTop * 0.6, mz / pts.length), dir, fill * 0.94); // margen arriba: cielo sobre el silo
     }
     return this.framed(bx, target, dir, fill);
   }
@@ -796,6 +820,128 @@ export class FiboScene {
     return { pos: target.clone().addScaledVector(dir, dist), target };
   }
 
+  /** Entrada de cámara al cargar: desde más lejos y girada ~30°, hasta la vista inicial (no con movimiento reducido). */
+  private cameraEntry(): void {
+    if (this.reduced.matches || navigator.webdriver) return;
+    const to = this.camera.position.clone(), toT = this.controls.target.clone();
+    const off = to.clone().sub(toT).applyAxisAngle(new Vector3(0, 1, 0), 0.5).multiplyScalar(1.35);
+    off.y = Math.max(off.y, (to.y - toT.y) * 1.6);
+    this.camera.position.copy(toT).add(off);
+    this.controls.update();
+    this.moveCamera(to, toT, false, 1900);
+  }
+
+  // ---------- "See it in action" ----------
+  private action: ActionState | null = null;
+  private heap: Mesh | null = null;
+
+  /** Ciclo corto: cinta en marcha, hormigón que cae por la manga y forma un montón en la caja del vehículo. */
+  async playAction(): Promise<void> {
+    while (this.busy || this.queued) await new Promise((r) => setTimeout(r, 60));
+    this.stopAction(false);
+    const veh = this.slots.vehicle.group, conv = this.slots.conveyor.group;
+    if (!veh || !conv) { this.events.onActionEnd?.(); return; }
+    this.setCameraPreset('action');
+    // boca de la manga: la malla de goma más baja de la cinta (la manga cuelga vertical sobre la caja)
+    conv.updateMatrixWorld(true);
+    let from: Vector3 | null = null;
+    const bb = new Box3();
+    conv.traverse((o) => {
+      const m = o as Mesh;
+      if (!m.isMesh || m.material !== this.lib.m.rubberDS) return;
+      bb.setFromObject(m);
+      if (!from || bb.min.y < from.y) from = new Vector3((bb.min.x + bb.max.x) / 2, bb.min.y, (bb.min.z + bb.max.z) / 2);
+    });
+    const c = this.plan.conveyor;
+    const src: Vector3 = from ?? new Vector3(c.endX + 0.2, c.outletY - 1, c.inlet.z);
+    // montón de hormigón fresco: medio elipsoide irregular apoyado en el piso de la caja, hijo del vehículo
+    veh.updateMatrixWorld(true);
+    const floorY = (veh.userData.bedFloorY as number | undefined) ?? this.cfg.parts.site.reference_vehicle.bed_height;
+    const local = veh.worldToLocal(new Vector3(src.x, 0, src.z));
+    const g = new SphereGeometry(1, 28, 10, 0, Math.PI * 2, 0, Math.PI / 2);
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      const n = 1 + 0.06 * Math.sin(x * 9.1 + z * 5.3) + 0.05 * Math.sin(z * 11.7 - x * 3.1);
+      pos.setXYZ(i, x * n, y * (0.75 + 0.25 * n), z * n);
+    }
+    g.computeVertexNormals();
+    const heap = new Mesh(g, this.lib.m.freshConcrete);
+    heap.position.set(Math.max(-0.4, Math.min(0.4, local.x)), floorY, local.z);
+    heap.scale.set(0.001, 0.001, 0.001);
+    heap.castShadow = heap.receiveShadow = this.settings.shadows;
+    heap.name = 'action:heap';
+    veh.add(heap);
+    this.heap = heap;
+    const heapH = 0.42;
+    const stream = new Mesh(new CylinderGeometry(0.1, 0.13, 1, 14, 1, true).translate(0, -0.5, 0), this.lib.m.freshConcrete);
+    stream.position.copy(src);
+    stream.visible = false;
+    stream.name = 'action:stream';
+    this.scene.add(stream);
+    if (this.reduced.matches) {
+      // movimiento reducido: sin animación, el resultado final
+      heap.scale.set(0.85, heapH, 1.3);
+      this.scene.remove(stream); stream.geometry.dispose();
+      this.renderer.shadowMap.needsUpdate = true;
+      this.requestRender();
+      this.events.onActionEnd?.();
+      return;
+    }
+    this.action = { start: performance.now(), stream, heap, from: src, heapH };
+    this.requestRender();
+  }
+
+  private tickAction(now: number): void {
+    const a = this.action!;
+    const t = (now - a.start) / 1000;
+    const k = Math.min(1, Math.max(0, (t - ACTION.growFrom) / (ACTION.growTo - ACTION.growFrom)));
+    const e = k * k * (3 - 2 * k);
+    a.heap.scale.set(0.2 + 0.65 * e, Math.max(0.001, a.heapH * e), 0.3 + 1.0 * e);
+    a.heap.updateMatrixWorld();
+    const top = a.heap.getWorldPosition(new Vector3()).y + a.heap.scale.y;
+    const on = t > ACTION.streamOn && t < ACTION.streamOff;
+    a.stream.visible = on;
+    if (on) {
+      const fadeIn = Math.min(1, (t - ACTION.streamOn) / 0.25), fadeOut = Math.min(1, (ACTION.streamOff - t) / 0.3);
+      const w = Math.min(fadeIn, fadeOut) * (1 + 0.06 * Math.sin(now * 0.031));
+      a.stream.scale.set(w, Math.max(0.05, a.from.y - top), w);
+    }
+    if (t >= ACTION.total) this.stopAction(true);
+    else if (Math.floor(t * 4) !== Math.floor((t - 0.016) * 4)) this.renderer.shadowMap.needsUpdate = true;
+  }
+
+  /** Corta el ciclo (el montón queda si `keepHeap`). */
+  stopAction(keepHeap: boolean): void {
+    const a = this.action;
+    if (a) {
+      this.scene.remove(a.stream);
+      a.stream.geometry.dispose();
+      this.action = null;
+      this.renderer.shadowMap.needsUpdate = true;
+      this.events.onActionEnd?.();
+    }
+    if (!keepHeap && this.heap) {
+      this.heap.parent?.remove(this.heap);
+      this.heap.geometry.dispose();
+      this.heap = null;
+    }
+    this.requestRender();
+  }
+
+  get actionRunning(): boolean { return !!this.action; }
+  /** Para el e2e: mallas del grupo del vehículo (glb = cuántas vienen del GLB real). */
+  vehicleMeshes(): { glb: number; names: string[] } | null {
+    const g = this.slots.vehicle.group;
+    if (!g) return null;
+    const names: string[] = [];
+    let glb = 0;
+    g.traverse((o) => { if ((o as Mesh).isMesh) { names.push(o.name); if (o.userData.sharedGeometry) glb++; } });
+    return { glb, names };
+  }
+  /** Alto del montón de hormigón (m; 0 sin montón). */
+  get heapHeight(): number { return this.heap ? this.heap.scale.y : 0; }
+
   setCameraPreset(name: string, instant = false): void {
     this.activePreset = name;
     // Si hay una actualización en cola, encuadrar con la configuración más nueva.
@@ -804,7 +950,7 @@ export class FiboScene {
     this.moveCamera(pose.pos, pose.target, instant);
   }
 
-  private moveCamera(pos: Vector3, target: Vector3, instant: boolean): void {
+  private moveCamera(pos: Vector3, target: Vector3, instant: boolean, dur = 750): void {
     if (instant || this.reduced.matches) {
       this.camTween = null;
       this.camera.position.copy(pos);
@@ -813,7 +959,7 @@ export class FiboScene {
       this.requestRender();
       return;
     }
-    this.camTween = { from: this.camera.position.clone(), to: pos, fromT: this.controls.target.clone(), toT: target, start: performance.now(), dur: 750 };
+    this.camTween = { from: this.camera.position.clone(), to: pos, fromT: this.controls.target.clone(), toT: target, start: performance.now(), dur };
     this.requestRender();
   }
 
@@ -970,7 +1116,8 @@ export class FiboScene {
       }
       active = true;
     }
-    if (this.settings.beltAnimation && !this.reduced.matches && (active || this.interacting)) {
+    if (this.action) { this.tickAction(now); active = true; }
+    if ((this.settings.beltAnimation || this.action) && !this.reduced.matches && (active || this.interacting)) {
       const map = this.lib.beltMap;
       if (map) map.offset.x -= (this.cfg.parts.conveyor.belt_speed_ms.value * dt) / (this.cfg.visual_details.conveyor.pattern_period * 4);
     }
@@ -1027,7 +1174,7 @@ export class FiboScene {
       const oldLib = this.lib;
       this.lib = new MaterialLib(this.cfg, this.settings, () => this.requestRender());
       this.libGen++;
-      if ((prev.tier === 'low') !== (tier === 'low')) { this.models = null; resetModels(); }
+      if ((prev.tier === 'low') !== (tier === 'low')) resetModels(); // los modelos viejos quedan hasta que lleguen los nuevos
       this.applyPaint();
       const angle = this.rig?.angle;
       await this.rebuild(false);

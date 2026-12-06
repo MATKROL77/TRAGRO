@@ -1,7 +1,7 @@
 // Biblioteca de materiales compartidos. Colores de colors.materials y visual_details.colors.
 import { Color, DoubleSide, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector4, MeshBasicMaterial, MeshStandardMaterial, type Material, type Texture } from 'three';
 import type { FiboConfig } from '../config/types';
-import { addAntiTile, addDirt, addEdgeFade, addEdgeWear, addMacroVariation, addRadialFade } from './patch';
+import { addAntiTile, addAsphaltWear, addDirt, addEdgeFade, addEdgeWear, addMacroVariation, addRadialFade } from './patch';
 import type { TierSettings } from './quality';
 import { beltTexture, claddingTexture, foliageAtlas, gridAlpha, hazardTexture, stripAlpha, tuftTexture, logoTexture, noiseTexture, wordmarkTexture, chequerTexture, heightSignTexture, radialFade, radialShadow, screenTexture, signTexture, yardTexture } from './textures';
 import logoSvg from '../assets/brand/fibointercon_globe-square.min.svg?raw';
@@ -12,9 +12,9 @@ export type MatKey =
   | 'pickup' | 'glass' | 'tyre' | 'bigBag' | 'ibc' | 'generator' | 'motor' | 'coverAuto' | 'coverPvc'
   | 'logo' | 'darkMetal' | 'ghost' | 'shadow' | 'dimLine'
   // planta v2 (colores de las fotos oficiales o neutros, ver NOTAS.md)
-  | 'steel' | 'gearBlue' | 'vibRed' | 'rubberDS' | 'capYellow' | 'siloLabel' | 'chequer' | 'kioskWhite' | 'signRound' | 'hose'
+  | 'steel' | 'gearBlue' | 'vibRed' | 'rubberDS' | 'capYellow' | 'siloLabel' | 'chequer' | 'kioskWhite' | 'signRound' | 'hose' | 'galvP'
   | 'yard' | 'grass' | 'curb' | 'block' | 'fenceMesh' | 'flag' | 'sign' | 'hazard' | 'laneDecal' | 'foliage' | 'bark' | 'shed' | 'shedRoof' | 'lamp'
-  | 'tree' | 'tuft' | 'dryGrass' | 'grime' | 'waterDirty' | 'waterMid' | 'lot' | 'field' | 'bedSteel' | 'alu' | 'aluDark' | 'tailLight';
+  | 'tree' | 'tuft' | 'dryGrass' | 'grime' | 'waterDirty' | 'waterMid' | 'lot' | 'field' | 'bedSteel' | 'wetSpot' | 'sandStain' | 'freshConcrete' | 'alu' | 'aluDark' | 'tailLight';
 
 export class MaterialLib {
   readonly m: Record<MatKey, Material>;
@@ -90,6 +90,11 @@ export class MaterialLib {
       // caja volcadora: aluminio de las barandas y faros traseros (colores de escena)
       // piso de la caja: chapa de acero lisa, gastada por la carga (sin textura: nada de manchas poligonales)
       bedSteel: std('#8a8d8f', 0.48, 0.8),
+      // hormigón fresco de "See it in action" (húmedo: poco rugoso)
+      freshConcrete: std('#7a7771', 0.34, 0),
+      // zona mojada junto al lavado y manchas de áridos junto a las tolvas (calcos en el piso)
+      wetSpot: std('#3b3c3b', 0.06, 0, { alphaMap: groundFade, transparent: true, opacity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }),
+      sandStain: std('#b9a684', 1, 0, { alphaMap: groundFade, transparent: true, opacity: 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }),
       alu: std('#c9ccce', 0.38, 0.85),
       aluDark: std('#9a9ea1', 0.45, 0.8),
       tailLight: std('#8a1a14', 0.3, 0.1, { emissive: new Color('#3a0805') }),
@@ -114,7 +119,9 @@ export class MaterialLib {
       vibRed: std('#b5271f', 0.45, 0.25),
       rubberDS: std('#141414', 0.85, 0, { side: DoubleSide }),
       capYellow: std('#e6b01c', 0.45, 0.15),
-      siloLabel: std('#ffffff', 0.5, 0, { map: tex(wordmarkTexture(Math.min(1024, s * 2), { word: vd.logo_word, ink: B.primary.hex, plate: V.logo_plate, aspect: 2.1 }, onTextureUpdate)), alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+      siloLabel: std('#ffffff', 0.5, 0, { map: tex(wordmarkTexture(Math.min(1024, s * 2), { word: vd.logo_word, ink: '#ffffff', plate: '#1b2530', aspect: 1.3 }, onTextureUpdate)), alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+      // galvanizado liso de la planta: gris claro casi uniforme, sin la flor grande de la textura KTX2
+      galvP: std('#b3b7ba', 0.5, 0.62),
       chequer: std('#c4c7c9', 0.4, 0.8, { map: tex(chequerTexture(Math.min(s, 256))) }),
       kioskWhite: std('#eceeee', 0.42, 0.15),
       signRound: std('#ffffff', 0.5, 0, { map: tex(heightSignTexture(Math.min(s, 256), '2.50m')), alphaTest: 0.5, side: DoubleSide }),
@@ -155,8 +162,9 @@ export class MaterialLib {
     addDirt(this.m.bedSteel as MeshStandardMaterial, { top: 1.1, bottom: 0.9, amount: 0.35 });
     addMacroVariation(this.m.grass as MeshStandardMaterial, { scale: 40, amount: 0.7, tint: [0.34, 0.31, 0.16] });
     addMacroVariation(this.m.yard as MeshStandardMaterial, { scale: 14, amount: 0.45, tint: [0.42, 0.4, 0.36] });
-    addEdgeFade(this.m.yard as MeshStandardMaterial, this.yardBounds, 0.9);
+    addEdgeFade(this.m.yard as MeshStandardMaterial, this.yardBounds, 0.06); // borde definido losa / asfalto
     addMacroVariation(this.m.lot as MeshStandardMaterial, { scale: 18, amount: 0.5, tint: [0.36, 0.34, 0.3] });
+    addAsphaltWear(this.m.lot as MeshStandardMaterial);
     addRadialFade(this.m.lot as MeshStandardMaterial, this.lotFade);
     addMacroVariation(this.m.field as MeshStandardMaterial, { scale: 70, amount: 0.7, tint: [0.42, 0.38, 0.26] });
     addAntiTile(this.m.field as MeshStandardMaterial);
