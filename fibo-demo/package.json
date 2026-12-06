@@ -1,0 +1,29 @@
+{
+  "name": "fibo-collect-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "stub": "node scripts/embed-assets.mjs --stub",
+    "build": "vite build && node scripts/budget.mjs && node scripts/embed-assets.mjs",
+    "typecheck": "npm run stub && tsc --noEmit && tsc --noEmit -p tsconfig.worker.json",
+    "test": "npm run stub && vitest run",
+    "e2e": "node tests/e2e/run.mjs",
+    "verificar": "npm run typecheck && npm run test && npm run build && npm run e2e",
+    "deploy": "node scripts/deploy.mjs",
+    "sync-config": "node scripts/sync-config.mjs"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261201.1",
+    "@fontsource/noto-sans": "5.1.1",
+    "@types/three": "0.170.0",
+    "typescript": "5.6.3",
+    "vite": "6.0.3",
+    "vitest": "2.1.8",
+    "wrangler": "4.171.0"
+  }
+}

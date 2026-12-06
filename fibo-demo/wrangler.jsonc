@@ -1,0 +1,33 @@
+{
+  // Worker del demo fibo Collect: sirve dist/ (Static Assets) y expone POST /api/quote.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fibo-collect-demo",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Los archivos de dist/ van embebidos en el módulo del Worker (scripts/embed-assets.mjs):
+  // el proxy del entorno impide subir Workers Static Assets. Ver NOTAS.md.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "fibo-collect-demo-quotes",
+      "database_id": "e10b7487-f2b9-4ab4-8d38-46155e56f07b",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Rate limiting de Workers: 5 pedidos por minuto por IP.
+  "ratelimits": [
+    { "name": "QUOTE_LIMITER", "namespace_id": "4871", "simple": { "limit": 5, "period": 60 } }
+  ],
+  // Cloudflare Email: el destino tiene que estar verificado en Email Routing.
+  // Sin QUOTE_EMAIL_TO el pedido se guarda igual y se responde 201.
+  "send_email": [
+    { "name": "SEND_EMAIL" }
+  ],
+  "vars": {
+    "QUOTE_EMAIL_TO": "",
+    "QUOTE_EMAIL_FROM": ""
+  },
+  "observability": { "enabled": true }
+}

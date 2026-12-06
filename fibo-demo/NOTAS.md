@@ -1,0 +1,36 @@
+# Notas del demo fibo Collect Configurator
+
+Decisiones, supuestos y desvíos respecto de `docs/fibo/investigacion-fibo-collect.md` (sección D) y `docs/fibo/brief-sesion-demo.md`.
+
+## Datos
+
+- La copia `src/config/fibo-collect-config.json` se genera con `npm run sync-config` a partir de `docs/fibo/fibo-collect-config.json` (solo lectura) más `src/config/demo-additions.json`. Todo lo agregado está listado en `meta.demo_additions` de la copia, con `status: "supuesto"`.
+- Agregados (todos supuestos, sin fuente de fibo):
+  - `visual_details`: medidas y colores cosméticos del modelo 3D (rodillos, peldaños, barandas, jaula de la escalera, pickup, suelo, color de arena y grava, cámara). No afectan precio ni cotas publicadas.
+  - `layouts.F.generator.x` y `layouts.FS.generator.x`: de −4,0 a −4,6 para que el grupo electrógeno no choque con la segunda fila de IBC. Las dos posiciones ya eran supuestas.
+  - `layouts.FP.recycling_tank.rotated`: en el FP el tanque se dibuja girado 90° para no invadir el cuerpo del mezclador.
+  - Textos de interfaz que faltaban: `ui.price.option_value`, `show_details`, `hide_details`; plantillas `ui.summary.*_format`; `ui.view.dimension_labels`; `ui.app.brand_name`, `logo_alt`; `ui.quote.honeypot_label`, `close`, `summary_heading` y los textos del email (`email_subject` usa el asunto de la sección D).
+- En el cliente el JSON viaja sin los campos que solo documentan origen (`ref`, `method`, `note`, `sources`, `anchors`, `alternatives`…). `status` y `source` se mantienen. El Worker usa el JSON completo.
+
+## Precio
+
+- `computePrice(config, json)` normaliza la configuración con las mismas reglas de la UI antes de calcular, así el Worker aplica las reglas aunque el cliente mande algo inválido.
+- `pricing.rounding` (500) no se aplica al total: describe cómo se redondearon los precios base. Aplicarlo cambiaría totales como cubierta PVC (4 × 600).
+- `custom_color` se cobra cuando el color es distinto del default (`fibo_yellow`).
+- Las opciones `included` aparecen en el desglose con "Included". `discharge_height` y `fs_application` no tienen precio.
+
+## Reglas
+
+- Al cambiar el tipo de cinta, la altura de salida vuelve al valor por defecto del tipo (2,2 m hidráulica, 3,0 m fija). Mini mix fija 3,6 m; al quitarlo vuelve al default del tipo.
+- El slider de altura queda activo también en cintas fijas (la altura se elige al instalar: "Adjustable").
+- Largo no permitido: se elige el permitido más cercano (empate: el menor) y se avisa en la región aria-live.
+
+## Deploy
+
+- Worker `fibo-collect-demo`, D1 `fibo-collect-demo-quotes` (se pudo crear: los pedidos van a D1, no a KV), rate limit `QUOTE_LIMITER` 5/min, binding `send_email` sin destinatario (`QUOTE_EMAIL_TO` y `QUOTE_EMAIL_FROM` vacías).
+- **Static Assets no se puede usar desde este entorno**: el proxy reemplaza el JWT de la subida de assets (`/workers/assets/upload` → 401), igual que le pasaba a `deploy/publicar.py`. Los archivos de `dist/` se embeben en el módulo del Worker (`scripts/embed-assets.mjs`) y el Worker los sirve con los mismos headers que pedía el brief: `Cache-Control: public, max-age=31536000, immutable` para `/assets/*`, `no-cache` para `index.html` y `sw.js`, `X-Robots-Tag: noindex`, ETag y 304. Fuera de este entorno se puede volver a Static Assets agregando el bloque `assets` a `wrangler.jsonc`: el Worker ya usa la binding `ASSETS` si existe y no hay archivos embebidos.
+
+## Marca
+
+- No se pudo bajar el logo vertical oficial (`fibointercon_logo.svg`): el sitio responde 406 a las descargas automáticas desde este entorno. Se usa el isotipo oficial `fibointercon_globe-square.svg` (sí se bajó) más el nombre "fibo intercon" en Noto Sans. **Pendiente**: reemplazar por el SVG vertical oficial. El uso del logo requiere autorización de fibo (nota 19).
+- Favicon: el mismo isotipo en SVG.

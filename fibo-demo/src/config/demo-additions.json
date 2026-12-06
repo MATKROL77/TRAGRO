@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "demo_copy_note": "Copia de docs/fibo/fibo-collect-config.json para el demo. Generada por scripts/sync-config.mjs (original + src/config/demo-additions.json). Todo lo agregado está listado en meta.demo_additions y en NOTAS.md.",
+    "demo_additions": [
+      {
+        "path": "visual_details",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Medidas y colores cosméticos del modelo 3D (rodillos, peldaños, barandas, pickup, suelo, áridos) que no publica fibo. No afectan precio ni cotas publicadas."
+      },
+      {
+        "path": "layouts.F.generator.x / layouts.FS.generator.x",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Se corrió el grupo electrógeno de x −4,0 a −4,6 para que no choque con la segunda fila de IBC (ambas posiciones ya eran supuestas)."
+      },
+      {
+        "path": "layouts.FP.recycling_tank.rotated",
+        "status": "supuesto",
+        "source": null,
+        "reason": "En el plano FP el tanque se dibuja girado 90° para no invadir el cuerpo del mezclador."
+      },
+      {
+        "path": "ui.price.option_value, ui.price.show_details, ui.price.hide_details",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Textos de interfaz que faltaban."
+      },
+      {
+        "path": "ui.summary.*_format, ui.summary.none, ui.summary.application, ui.summary.inliner",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Plantillas del resumen."
+      },
+      {
+        "path": "ui.view.dimension_labels, ui.view.quality_medium, ui.view.hide_options",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Etiquetas de cotas y del selector de calidad."
+      },
+      {
+        "path": "ui.app.brand_name, ui.app.logo_alt",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Texto alternativo del logo."
+      },
+      {
+        "path": "ui.quote.honeypot_label, ui.quote.close, ui.quote.summary_heading, ui.quote.email_*",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Textos del diálogo de cotización y del email (asunto según la sección D)."
+      }
+    ]
+  },
+  "layouts": {
+    "F": {
+      "generator": {
+        "x": -4.6,
+        "z": 4.0
+      }
+    },
+    "FS": {
+      "generator": {
+        "x": -4.6,
+        "z": 3.5
+      }
+    },
+    "FP": {
+      "recycling_tank": {
+        "x": -2.34,
+        "z": 0.27,
+        "rotated": true
+      }
+    }
+  },
+  "visual_details": {
+    "status": "supuesto",
+    "source": null,
+    "note": "Detalles cosméticos para el render procedural. No son datos de fibo.",
+    "hopper": {
+      "straight_wall_height": 0.75,
+      "outlet_size": 0.4,
+      "fill_below_rim": 0.5,
+      "logo_plate_w": 1.05,
+      "logo_plate_h": 0.5,
+      "corner_radius": 0.04,
+      "rim_lip": 0.06
+    },
+    "frame": {
+      "brace_section": 0.07,
+      "beam_depth": 0.15,
+      "corner_radius": 0.02
+    },
+    "mixer": {
+      "drum_support_y": 1.2,
+      "platform_thickness": 0.05,
+      "railing_height": 1.0,
+      "railing_post_spacing": 0.9,
+      "rail_tube_d": 0.042,
+      "stair_rung_spacing": 0.25,
+      "stair_run_ratio": 0.6,
+      "drive_offset_ratio": 0.18,
+      "gate_size": 0.45
+    },
+    "conveyor": {
+      "roller_spacing": 1.1,
+      "roller_d": 0.11,
+      "frame_depth": 0.28,
+      "belt_thickness": 0.02,
+      "pattern_period": 0.45,
+      "funnel_inlet": {
+        "w": 1.15,
+        "h": 0.55,
+        "l": 1.0
+      },
+      "funnel_outlet": {
+        "w": 0.7,
+        "h": 0.45,
+        "l": 0.5
+      },
+      "cylinder_d": 0.16,
+      "rod_d": 0.075,
+      "leg_section": 0.14,
+      "base_plate": 0.6,
+      "drum_d": 0.32
+    },
+    "silo": {
+      "leg_section": 0.22,
+      "railing_post_spacing": 0.75,
+      "ladder_width": 0.48,
+      "ladder_rung_spacing": 0.3,
+      "cage_hoop_spacing": 0.9,
+      "cage_radius": 0.38,
+      "cage_start_y": 2.6,
+      "rest_platform_ratio": 0.5,
+      "rest_platform_size": 0.9,
+      "roof_dome_height": 0.22,
+      "brace_section": 0.08,
+      "outlet_valve_h": 0.25
+    },
+    "screw": {
+      "outlet_y": 2.45,
+      "inlet_y": 2.6,
+      "inlet_offset_ratio": 0.3
+    },
+    "kiosk": {
+      "card_reader": {
+        "w": 0.09,
+        "h": 0.14,
+        "d": 0.05
+      },
+      "rfid_reader": {
+        "w": 0.12,
+        "h": 0.12,
+        "d": 0.03
+      },
+      "barcode_scanner": {
+        "w": 0.1,
+        "h": 0.07,
+        "d": 0.12
+      },
+      "base_size": 0.4
+    },
+    "recycling_tank": {
+      "wall": 0.06,
+      "water_below_top": 0.28,
+      "chute_width": 0.42,
+      "chute_drop": 0.6
+    },
+    "pickup": {
+      "bed_length": 1.9,
+      "cab_length": 2.0,
+      "hood_length": 1.4,
+      "wheel_d": 0.78,
+      "wheel_w": 0.28,
+      "ground_clearance": 0.32
+    },
+    "site": {
+      "ground_size": 320,
+      "lane_marking_width": 0.12,
+      "dash_length": 2.0,
+      "dash_gap": 2.0,
+      "stop_line_width": 0.35,
+      "contact_shadow_opacity": 0.55,
+      "piece_clearance": 0.3
+    },
+    "bypass_conveyor": {
+      "length": 8.0,
+      "outlet_y": 3.0,
+      "belt_width": 0.65,
+      "from_inliner_ratio": 0.5
+    },
+    "big_bag": {
+      "frame_section": 0.1,
+      "bag_top_ratio": 0.92,
+      "cone_height": 1.0
+    },
+    "ibc": {
+      "cage_tube": 0.03,
+      "pallet_h": 0.15
+    },
+    "generator": {
+      "base_h": 0.12
+    },
+    "dimensions": {
+      "offset": 0.9,
+      "tick": 0.35,
+      "label_lift": 0.25
+    },
+    "camera": {
+      "fov": 35,
+      "min_distance": 6,
+      "max_distance": 80,
+      "azimuth_deg": 38,
+      "elevation_deg": 17,
+      "fit_margin": 1.08,
+      "min_polar_margin_deg": 3
+    },
+    "colors": {
+      "background": "#F3F5F4",
+      "ground": "#E4E7E3",
+      "sand": "#C9A877",
+      "gravel": "#8E8A82",
+      "water": "#3E5E62",
+      "rubber": "#161616",
+      "grating": "#8B9196",
+      "pickup_body": "#BFC5CB",
+      "pickup_glass": "#26333B",
+      "tyre": "#1B1B1B",
+      "big_bag": "#ECEBE5",
+      "ibc_tank": "#EFEEE8",
+      "generator_canopy": "#55606A",
+      "vibrator_motor": "#2E3A44",
+      "cover_automated": "#3A3F45",
+      "cover_pvc": "#5C6770",
+      "dimension_line": "#003D33",
+      "logo_plate": "#FFFFFF",
+      "logo_green": "#008E5A",
+      "screen_glow": "#2A6F8F"
+    }
+  },
+  "ui": {
+    "app": {
+      "brand_name": "fibo intercon",
+      "logo_alt": "fibo intercon"
+    },
+    "price": {
+      "option_value": "{label}: {value}",
+      "show_details": "Show price details",
+      "hide_details": "Hide price details"
+    },
+    "summary": {
+      "application": "Application",
+      "inliner": "Inliner",
+      "none": "None",
+      "mixer_format": "{gross} L ({net} L net)",
+      "output_format": "{min}–{max} m³/h",
+      "hoppers_format": "{count} × {volume} m³",
+      "conveyor_format": "{type}, {length} m, outlet at {height} m",
+      "dimensions_format": "{w} × {h} × {l} m",
+      "power_format": "{kva} kVA, {amps} A, {voltage}",
+      "footprint_format": "{w} × {l} m ({area} m²)"
+    },
+    "view": {
+      "quality_medium": "Medium",
+      "hide_options": "View options",
+      "dimension_labels": {
+        "plant_length": "L {value} m",
+        "plant_width": "W {value} m",
+        "plant_height": "H {value} m",
+        "silo_height": "Silo {value} m",
+        "conveyor_length": "Conveyor {value} m",
+        "outlet_height": "Outlet {value} m",
+        "inliner_length": "Inliner {value} m"
+      }
+    },
+    "quote": {
+      "honeypot_label": "Leave this field empty",
+      "close": "Close",
+      "summary_heading": "Your configuration",
+      "email_subject": "fibo Collect quote request – {model} – {id}",
+      "email_contact_heading": "Contact details",
+      "email_consent_given": "Consent to be contacted: yes",
+      "email_totals_differ": "Note: the client total ({client}) differs from the server total ({server})."
+    }
+  }
+}

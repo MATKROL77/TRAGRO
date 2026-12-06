@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>%ui.app.title%</title>
+    <meta name="description" content="%ui.app.subtitle%" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/brand/favicon.svg" />
+    <link rel="preload" href="/src/assets/fonts/noto-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/noto-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <style>%brand-css%</style>
+  </head>
+  <body>
+    <a class="skip" href="#options">%ui.app.skip_to_options%</a>
+    <a class="skip" href="#summary">%ui.app.skip_to_summary%</a>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-logo" role="img" aria-label="%ui.app.logo_alt%">%logo-svg%</span>
+        <span class="brand-name" aria-hidden="true">%ui.app.brand_name%</span>
+      </div>
+      <div class="titles">
+        <h1>%ui.app.title%</h1>
+        <p>%ui.app.subtitle%</p>
+      </div>
+    </header>
+    <main class="layout">
+      <section class="viewer" aria-label="%ui.view.canvas_label%">
+        <div class="stage" id="stage">
+          <div class="placeholder" id="placeholder">
+            <svg class="placeholder-art" viewBox="0 0 320 140" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M8 128h304" />
+                <path d="M30 128v-34h56v34M110 128v-34h56v34" />
+                <path d="M24 94l10-36h48l10 36M104 94l10-36h48l10 36" />
+                <path d="M20 58h76M100 58h76" />
+                <path d="M182 108l120-30M182 116l120-30M300 78v50M240 101v27" />
+                <path d="M196 128V64M214 128V64M190 64h30l-6-14v-34h-18v34z" />
+              </g>
+            </svg>
+            <p class="placeholder-text">%ui.app.loading%</p>
+          </div>
+        </div>
+        <div class="view-tools" id="view-tools"></div>
+      </section>
+      <aside class="panel" id="panel">
+        <div class="panel-scroll" id="panel-scroll">
+          <form id="options" class="options" tabindex="-1" novalidate></form>
+          <section id="summary" class="summary" tabindex="-1" aria-labelledby="summary-heading"></section>
+        </div>
+        <section class="pricebox" id="pricebox" aria-labelledby="price-heading"></section>
+      </aside>
+    </main>
+    <footer class="foot">
+      <p class="foot-note">%ui.app.demo_note%</p>
+      <p>%ui.footer.sources% %ui.footer.privacy%</p>
+    </footer>
+    <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
