@@ -395,7 +395,10 @@ async function desktop(browser) {
   // Comparar, resumen, compartir y datos técnicos
   await page.locator('#compare-fab').click();
   await page.locator('#compare').waitFor();
-  check(await page.locator('#compare thead th').count() === 9, 'comparador: 8 modelos en columnas');
+  // la tabla de los 8 modelos es la pestaña "Pre-built models" (la de por defecto es "My configurations")
+  await page.locator('#cmpx-tab-models').click();
+  await page.locator('#compare [data-select-model]').first().waitFor();
+  check(await page.locator('#compare #cmpx-panel-models thead th').count() === 9, 'comparador: 8 modelos en columnas (Pre-built models)');
   const fpFrom = await page.evaluate(() => [...document.querySelectorAll('#compare tbody tr')].find((r) => r.querySelector('th')?.textContent === 'Base price')?.textContent ?? '');
   const cardFrom = await page.locator('label[for="opt-model-FP1200"] .from').innerText();
   check(fpFrom.includes('from €278,500incl. smallest Inliner (3 × 15 m³)') && !fpFrom.includes('+ Inliner') && cardFrom.startsWith('from €278,500 · incl. smallest Inliner'), 'FP: "from" incluye el Inliner más chico (comparador y tarjeta)');
