@@ -208,3 +208,18 @@ export function mixerDrive(cfg: FiboConfig, plan: Plan): Seg {
   const dx = -d * cfg.visual_details.mixer.drive_offset_ratio;
   return { a: [dx, M.drum_top_y.value, 0], b: [dx, M.drive_top_y.value, 0], r: M.drive_size.w * 0.4 };
 }
+
+/** Cinta bypass de áridos del Inliner (supuestos visuales): cola junto a la cinta pesadora y boca de la manga. */
+export const BYPASS = { tailX: 0.75, tailY: 0.34, sockBottom: 1.6, bayHalf: 1.3 };
+
+/** Posición en Z del bypass: centro de la caja del Inliner más cercana a la fracción pedida (sale entre sus patas). */
+export function bypassZ(startZ: number, boxLength: number, boxes: number, ratio: number): number {
+  const k = Math.min(boxes - 1, Math.max(0, Math.round(ratio * boxes - 0.5)));
+  return startZ + boxLength * (k + 0.5);
+}
+
+/** Envolvente en planta del bypass (cinta, caballetes y punto de retiro), del lado −X. */
+export function bypassBox(length: number, outletY: number, z: number, beltWidth: number): { xMin: number; xMax: number; zMin: number; zMax: number; yMax: number } {
+  const pl = Math.sqrt(Math.max(0, length * length - (outletY - BYPASS.tailY) ** 2));
+  return { xMin: -BYPASS.tailX - pl - 0.2 - BYPASS.bayHalf, xMax: -BYPASS.tailX, zMin: z - Math.max(BYPASS.bayHalf, beltWidth / 2 + 0.9), zMax: z + Math.max(BYPASS.bayHalf, beltWidth / 2 + 0.9), yMax: outletY + 0.4 };
+}

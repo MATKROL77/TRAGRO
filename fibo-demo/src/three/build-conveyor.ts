@@ -2,8 +2,9 @@
 // en artesa sobre ternas de rodillos, tolva de recepción con faldones bajo la compuerta del mezclador, cabezal
 // compacto con tambor motriz y capota negra, manga vertical de descarga y caballetes en "A".
 // La cinta gira alrededor del inicio; apoyos y manga se recalculan sin asignaciones en cada frame del tween.
-import { BoxGeometry, BufferGeometry, CircleGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh, PlaneGeometry, Quaternion, Vector3, type Material, type Matrix4, type Object3D } from 'three';
+import { BoxGeometry, BufferGeometry, CircleGeometry, CylinderGeometry, Float32BufferAttribute, Group, Mesh, PlaneGeometry, Quaternion, RingGeometry, Vector3, type Material, type Matrix4, type Object3D } from 'three';
 import type { FiboConfig } from '../config/types';
+import { LANE_TOP } from './build-yard';
 import { Kit, mat4, metricBoxUV } from './kit';
 import type { MaterialLib } from './materials';
 import type { ConveyorPlan } from './plan';
@@ -39,6 +40,13 @@ export interface ConveyorRig {
    * `sockTop` eje de la manga en su boca superior, `sockBottom` boca inferior de la manga.
    */
   anchors(): ConveyorAnchors;
+  /**
+   * Cinta pivotante: gira la cinta real (con caballetes, cabezal y manga) alrededor de su cola, de la posición 1
+   * (t = 0) a la 2 (t = 1). Sin la opción no hace nada. Por defecto queda en 0.
+   */
+  setPivot(t: number): void;
+  /** Valor actual de setPivot (0–1). */
+  pivot: number;
 }
 
 export interface ConveyorAnchors { tail: [number, number, number]; head: [number, number, number]; sockTop: [number, number, number]; sockBottom: [number, number, number]; sockRadius: number; beltMaterial: Material }
@@ -227,12 +235,16 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
   const root = new Group();
   root.name = 'conveyor';
   root.position.set(plan.inlet.x, plan.inlet.y, plan.inlet.z);
-  root.add(tilt);
+  // todo lo que gira con la cinta pivotante cuelga de `swing` (eje vertical por la cola de la cinta)
+  const swing = new Group();
+  swing.name = 'conveyor:swing';
+  root.add(swing);
+  swing.add(tilt);
 
   // Piezas que no giran con la cinta: manga de descarga (siempre vertical) y apoyos
   const dyn = new Group();
   dyn.name = 'conveyor:dyn';
-  root.add(dyn);
+  swing.add(dyn);
   const inletY = plan.inlet.y;
   const gy = -inletY; // piso en coordenadas de la cinta
   const mk = (geom: BufferGeometry, mat: Material, cast = true) => {
@@ -260,7 +272,7 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
   band.position.y = -collarH - 0.03;
   for (const m of [collar, tube, band]) { m.castShadow = tier.shadows; m.receiveShadow = false; sock.add(m); }
 
-  interface Trestle { ratio: number; hydraulic: boolean; legs: Mesh[]; rakers: Mesh[]; braces: Mesh[]; tie: Mesh; head: Mesh; plates: Mesh[]; barrel?: Mesh; rod?: Mesh; skid?: Group }
+  interface Trestle { footR?: number; ratio: number; hydraulic: boolean; legs: Mesh[]; rakers: Mesh[]; braces: Mesh[]; tie: Mesh; head: Mesh; plates: Mesh[]; barrel?: Mesh; rod?: Mesh; skid?: Group }
   const sp = cfg.parts.conveyor.support_position_ratio.value;
   const ratios = L >= 10 ? [sp, sp * 0.45] : [sp];
   const trestles: Trestle[] = ratios.map((ratio, i) => {
@@ -294,29 +306,63 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
     return tr;
   });
 
-  // Fantasma de la segunda posición (cinta pivotante)
-  let ghostTilt: Group | null = null;
-  if (plan.pivot) {
-    const pivotGroup = new Group();
-    // Ángulo negativo = giro hacia −Z visto desde arriba (lado libre de la planta). Ver NOTAS.md.
-    pivotGroup.rotation.y = -(cfg.parts.conveyor.pivot_alt_angle_deg.value * Math.PI) / 180;
-    ghostTilt = new Group();
-    tilt.traverse((o) => {
-      if ((o as Mesh).isMesh) {
-        const cl = (o as Mesh).clone();
-        cl.material = lib.m.ghost;
-        cl.castShadow = false;
-        cl.receiveShadow = false;
-        cl.userData.sharedGeometry = true;
-        ghostTilt!.add(cl);
+  // Cinta pivotante (publicado: "robotic pivoting conveyor", dos puntos de descarga). Lo que no gira: mesa de giro
+  // en la cola, rieles curvos donde ruedan los caballetes, arco pintado del recorrido del cabezal, segundo punto
+  // de carga cebrado y postes con los números 1 y 2. El giro es plan.pivotAngle (ver pivotSwing en plan.ts).
+  const swingAngle = plan.pivot ? plan.pivotAngle : 0;
+  const rails: { mesh: Mesh; tr: Trestle }[] = [];
+  if (plan.pivot && Math.abs(swingAngle) > 0.02) {
+    const pk = new Kit(lib, tier);
+    const sg = Math.sign(swingAngle), th = Math.abs(swingAngle);
+    // mesa de giro con corona y motorreductor
+    pk.cyl('steel', 0.62, 0.62, 0.03, 0, gy + 0.015, 0, 'y', segs * 2);
+    pk.cyl('galvP', 0.5, 0.5, 0.09, 0, gy + 0.075, 0, 'y', segs * 2);
+    pk.cyl('steel', 0.4, 0.4, 0.05, 0, gy + 0.145, 0, 'y', segs * 2);
+    pk.cyl('gearBlue', 0.07, 0.07, 0.22, -0.4, gy + 0.2, sg * 0.5, 'x', 10);
+    pk.box('gearBlue', 0.14, 0.16, 0.14, -0.2, gy + 0.13, sg * 0.5, 0.012);
+    const bolts: Matrix4[] = [];
+    for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4; bolts.push(mat4(Math.cos(a) * 0.56, gy + 0.036, Math.sin(a) * 0.56)); }
+    pk.inst(new CylinderGeometry(0.016, 0.016, 0.02, 6), 'galvP', bolts, { cast: false });
+    // en el piso, sobre el carril: arco punteado del cabezal y segundo punto de carga
+    const laneX = plan.laneEdgeX - plan.inlet.x;
+    const yAt = (lx: number) => gy + (lx > laneX ? LANE_TOP + 0.006 : 0.006);
+    const hr0 = plan.planLength + 0.2;
+    const dashes: Matrix4[] = [];
+    const nd = Math.max(4, Math.round((hr0 * th) / 0.7));
+    for (let i = 0; i <= nd; i++) { const a = (th * i) / nd; dashes.push(mat4(hr0 * Math.cos(a), yAt(hr0 * Math.cos(a)), -sg * hr0 * Math.sin(a), 0, sg * a + Math.PI / 2, 0)); }
+    pk.inst(new BoxGeometry(0.34, 0.004, 0.1), 'marking', dashes, { cast: false, receive: false });
+    const p2x = hr0 * Math.cos(th), p2z = -sg * hr0 * Math.sin(th);
+    const stripes: Matrix4[] = [];
+    for (let i = -3; i <= 3; i++) stripes.push(mat4(p2x, yAt(p2x) + 0.001, p2z + i * 0.5, 0, 0.6, 0));
+    pk.inst(new BoxGeometry(2.3, 0.004, 0.16), 'marking', stripes, { cast: false, receive: false });
+    for (const sz of [-1, 1]) pk.box('marking', 2.2, 0.004, 0.1, p2x, yAt(p2x) + 0.001, p2z + sz * 1.85, 0, [0, 0, 0], { cast: false, receive: false });
+    // postes con el número de cada punto de descarga, del lado de la planta y fuera de la zona barrida
+    const postX = laneX - 0.45;
+    const post = (n: number, pz: number) => {
+      pk.boxOn('galvP', 0.06, 2.3, 0.06, postX, gy, pz, 0);
+      pk.boxOn('steel', 0.22, 0.014, 0.22, postX, gy, pz, 0, { cast: false });
+      for (const face of [0, Math.PI, Math.PI / 2]) {
+        const dg = new PlaneGeometry(0.46, 0.46);
+        const duv = dg.attributes.uv;
+        for (let i = 0; i < duv.count; i++) duv.setX(i, (n - 1 + duv.getX(i)) / 8);
+        pk.add(dg, 'digits', mat4(postX + (face === Math.PI / 2 ? 0.035 : 0), gy + 2.05, pz + (face === 0 ? 0.035 : face === Math.PI ? -0.035 : 0), 0, face, 0), { cast: false });
       }
-    });
-    pivotGroup.add(ghostTilt);
-    root.add(pivotGroup);
-    // base giratoria visible en el inicio
-    const ring = new Mesh(new CylinderGeometry(0.45, 0.5, 0.12, segs * 2), lib.m.steel);
-    ring.position.set(0, gy + 0.06, 0);
-    dyn.add(ring);
+      pk.box('steel', 0.05, 0.5, 0.05, postX, gy + 2.05, pz, 0, [0, 0, 0], { cast: false });
+    };
+    post(1, sg * 2.0);
+    post(2, p2z - sg * 2.6);
+    const pg = pk.build('conveyor:pivot');
+    root.add(pg);
+    // rieles curvos (uno por caballete): arco de radio unitario que se escala al radio real del pie
+    for (const tr of trestles) {
+      const d = 0.16;
+      const g = new RingGeometry(0.975, 1.025, Math.max(12, Math.round(th * 40)), 1, sg > 0 ? -d : -th - d, th + 2 * d).rotateX(-Math.PI / 2);
+      const m = new Mesh(g, lib.m.steel);
+      m.position.y = gy + 0.01;
+      m.receiveShadow = tier.shadows;
+      root.add(m);
+      rails.push({ mesh: m, tr });
+    }
   }
 
   const zt = fw / 2 - 0.035;
@@ -324,14 +370,21 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
     root,
     angle: plan.angle,
     beltLength: L,
+    pivot: 0,
+    setPivot(t: number) {
+      rig.pivot = Math.min(1, Math.max(0, t));
+      swing.rotation.y = swingAngle * rig.pivot;
+    },
     anchors() {
       const co = Math.cos(rig.angle), si = Math.sin(rig.angle);
       const o = root.position;
+      // giro de la cinta pivotante: un punto a distancia d del eje queda en (d·cos ψ, −d·sin ψ)
+      const ps = swingAngle * rig.pivot, pc = Math.cos(ps), pn = -Math.sin(ps);
       return {
-        tail: [o.x + 0.6 * co, o.y + 0.6 * si, o.z],
-        head: [o.x + L * co, o.y + L * si, o.z],
-        sockTop: [o.x + sock.position.x, o.y + sock.position.y, o.z],
-        sockBottom: [o.x + sock.position.x, o.y + sock.position.y - collarH - tube.scale.y, o.z],
+        tail: [o.x + 0.6 * co * pc, o.y + 0.6 * si, o.z + 0.6 * co * pn],
+        head: [o.x + L * co * pc, o.y + L * si, o.z + L * co * pn],
+        sockTop: [o.x + sock.position.x * pc, o.y + sock.position.y, o.z + sock.position.x * pn],
+        sockBottom: [o.x + sock.position.x * pc, o.y + sock.position.y - collarH - tube.scale.y, o.z + sock.position.x * pn],
         sockRadius: D.sockR,
         beltMaterial: lib.m.belt,
       };
@@ -339,7 +392,6 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
     setAngle(angle: number) {
       rig.angle = angle;
       tilt.rotation.z = angle;
-      if (ghostTilt) ghostTilt.rotation.z = angle;
       const co = Math.cos(angle), si = Math.sin(angle);
       // manga: cuelga bajo la capota, delante del tambor
       const hx = L * co + (rd + 0.012) * si, hy = L * si - (rd + 0.012) * co;
@@ -371,6 +423,7 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
         const tf = H > 1.3 ? 0.08 : 0.4;
         seg(tr.tie, ax - lean * (1 - tf), gy + H * tf, -zAt(tf), ax - lean * (1 - tf), gy + H * tf, zAt(tf));
         seg(tr.head, ax, ay, -zt - 0.05, ax, ay, zt + 0.05);
+        tr.footR = ax - lean;
         if (tr.hydraulic && tr.barrel && tr.rod && tr.skid) {
           tr.skid.position.set(ax, gy, 0);
           const cx0 = ax - 1.8, cy0 = gy + 0.2;
@@ -381,9 +434,13 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
           seg(tr.rod, mx, my, 0, tx, ty, 0);
         }
       }
+      // los rieles curvos siguen el radio del pie de cada caballete
+      for (const rl of rails) { const r = Math.max(0.5, rl.tr.footR ?? 1); rl.mesh.scale.set(r, 1, r); }
     },
   };
   rig.setAngle(plan.angle);
+  // por defecto en la posición 1; `__fiboPivotPreview` (0–1) solo sirve para capturas de revisión
+  rig.setPivot(Number((globalThis as { __fiboPivotPreview?: number }).__fiboPivotPreview ?? 0) || 0);
   root.userData.anchors = () => rig.anchors();
   return rig;
 }
