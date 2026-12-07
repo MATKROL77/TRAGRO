@@ -229,6 +229,7 @@ refresh();
   set(input: Partial<Selection>) { sel = normalize(CONFIG, { ...sel, ...input }, sel).selection; refresh(); },
   /** view({...}) cambia el estado de la vista; view('plant') es un atajo de camera('plant'). */
   compareCount() { return compareStore.count(); },
+  pivotAnimating() { return !!scene?.pivotAnimating; },
   view(v: Partial<ViewState> | string) { if (typeof v === 'string') { scene?.setCameraPreset(v); return; } Object.assign(view, v); refresh(); },
   paintProbe() { return scene?.paintProbe(); },
   look(pos: number[], target: number[]) { scene?.lookAt(pos, target); },

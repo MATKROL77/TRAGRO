@@ -56,7 +56,7 @@ const SITE_ONLY: Slot[] = ['yard', 'yardProps', 'road'];
 const INTRO: Slot[] = ['plant', 'silo', 'kiosk', 'water', 'extras', 'conveyor'];
 
 /** Límites de cámara en Site (entorno fotográfico): distancia, altura mínima y target dentro del predio. */
-const CAM_LIMITS = { maxDistance: 48, minHeight: 1.4, targetMargin: 4 };
+const CAM_LIMITS = { maxDistance: 70, minHeight: 1.4, targetMargin: 4 };
 /** Altura del punto principal dentro del rectángulo libre (0 = arriba). */
 const PP_Y = 0.6;
 /** Fondo del modo Studio (color de interfaz, no dato del producto). */
@@ -444,7 +444,13 @@ export class FiboScene {
     }
   }
 
+  /** Animación de la cinta pivotante al activarla (ida al punto 2 y vuelta, ≈ 2,5 s cada tramo). */
+  private pivotAnim: { start: number } | null = null;
+  private pivotPending = false;
+
   update(sel: Selection, view: ViewState): void {
+    if (this.sel && sel.pivoting_conveyor === true && this.sel.pivoting_conveyor !== true) this.pivotPending = true;
+    if (sel.pivoting_conveyor !== true) { this.pivotPending = false; this.pivotAnim = null; }
     if (this.disposed) return;
     // "See it in action": cualquier cambio corta la secuencia; el montón se quita si cambia la configuración, la calidad o se oculta el vehículo
     if (this.sel) this.action.sceneChanged(JSON.stringify(sel) !== JSON.stringify(this.sel) || view.quality !== this.view.quality || (this.view.show_vehicle && !view.show_vehicle));
@@ -549,6 +555,9 @@ export class FiboScene {
           if (slot === 'conveyor') {
             this.rig = g ? (g.userData.rig as ConveyorRig) : null;
             this.angleTween = null;
+            // se acaba de activar la cinta pivotante: ida al punto 2 y vuelta al 1, una vez
+            if (this.pivotPending && this.rig?.setPivot && this.plan.conveyor.pivot && !this.reduced.matches) this.pivotAnim = { start: performance.now() + 150 };
+            this.pivotPending = false;
           }
         }
         this.renderer.shadowMap.needsUpdate = true;
@@ -885,6 +894,8 @@ export class FiboScene {
   }
   /** Corta el ciclo (el montón queda si `keepHeap` y ya había terminado). */
   stopAction(keepHeap: boolean): void { if (this.action.playing || !keepHeap) this.action.stop(); }
+  /** Para el e2e: la cinta pivotante se está animando. */
+  get pivotAnimating(): boolean { return !!this.pivotAnim; }
   get actionRunning(): boolean { return this.action.playing; }
   /** Para el e2e: mallas del grupo del vehículo (glb = cuántas vienen del GLB real). */
   vehicleMeshes(): { glb: number; names: string[] } | null {
@@ -1033,6 +1044,15 @@ export class FiboScene {
     this.last = now;
     let active = false;
 
+    if (this.pivotAnim && this.rig) {
+      const t = Math.max(0, now - this.pivotAnim.start) / 2500;
+      const v = t < 1 ? easeInOut(t) : t < 2 ? 1 - easeInOut(t - 1) : 0;
+      this.rig.setPivot(v);
+      this.placeDynamic();
+      if (t >= 2) { this.pivotAnim = null; this.rig.setPivot(0); }
+      this.renderer.shadowMap.needsUpdate = true;
+      active = true;
+    }
     if (this.camTween) {
       const tw = this.camTween;
       const k = Math.min(1, (now - tw.start) / tw.dur);
