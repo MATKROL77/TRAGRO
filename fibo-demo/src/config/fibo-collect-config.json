@@ -57,7 +57,7 @@
         "reason": "Textos de interfaz que faltaban."
       },
       {
-        "path": "ui.summary.*_format, ui.summary.none, ui.summary.application, ui.summary.inliner",
+        "path": "ui.summary.*_format, ui.summary.none, ui.summary.application, ui.summary.inliner, ui.summary.extras_*, ui.summary.no_extras, ui.summary.options_subtotal, ui.summary.conveyor_short",
         "status": "supuesto",
         "source": null,
         "reason": "Plantillas del resumen."
@@ -3717,7 +3717,12 @@
       "footprint_format": "{w} × {l} m ({area} m²)",
       "close": "Close",
       "breakdown": "Price breakdown",
-      "share": "Share"
+      "share": "Share",
+      "extras_one": "1 extra",
+      "extras_many": "{count} extras",
+      "no_extras": "No extras",
+      "options_subtotal": "Options subtotal",
+      "conveyor_short": "{type}, {length} m"
     },
     "quote": {
       "button": "Request a quote",
@@ -3745,10 +3750,29 @@
       "honeypot_label": "Leave this field empty",
       "close": "Close",
       "summary_heading": "Your configuration",
-      "email_subject": "fibo Collect quote request – {model} – {id}",
+      "email_subject": "Quote request · {model} · {total} · {company} ({country})",
       "email_contact_heading": "Contact details",
       "email_consent_given": "Consent to be contacted: yes",
-      "email_totals_differ": "Note: the client total ({client}) differs from the server total ({server})."
+      "email_totals_differ": "Note: the client total ({client}) differs from the server total ({server}).",
+      "email_kicker": "fibo Collect configurator",
+      "email_title": "New quote request",
+      "email_open": "Open this configuration",
+      "email_date": "Date",
+      "email_request_id": "Request ID",
+      "email_model": "Model",
+      "email_total": "Indicative total",
+      "email_message": "Customer message",
+      "email_plant_heading": "Plant",
+      "email_options_heading": "Options",
+      "email_price_heading": "Price",
+      "email_reply_hint": "Reply to this email to answer {name} directly.",
+      "email_labels": {
+        "name": "Name",
+        "company": "Company",
+        "email": "Email",
+        "phone": "Phone",
+        "country": "Country"
+      }
     },
     "view": {
       "camera_presets": "Camera views",

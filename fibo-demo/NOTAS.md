@@ -27,7 +27,7 @@ Decisiones, supuestos y desvíos respecto de `docs/fibo/investigacion-fibo-colle
 
 ## Deploy
 
-- Worker `fibo-collect-demo`, D1 `fibo-collect-demo-quotes` (se pudo crear: los pedidos van a D1, no a KV), rate limit `QUOTE_LIMITER` 5/min, binding `send_email` sin destinatario (`QUOTE_EMAIL_TO` y `QUOTE_EMAIL_FROM` vacías).
+- Worker `fibo-collect-demo`, D1 `fibo-collect-demo-quotes` (se pudo crear: los pedidos van a D1, no a KV), rate limit `QUOTE_LIMITER` 5/min, binding `send_email` sin destinatario (`QUOTE_EMAIL_TO` y `QUOTE_EMAIL_FROM` van como secretos del Worker; ya no están en `vars`).
 - **Static Assets no se puede usar desde este entorno**: el proxy reemplaza el JWT de la subida de assets (`/workers/assets/upload` → 401), igual que le pasaba a `deploy/publicar.py`. Los archivos de `dist/` se embeben en el módulo del Worker (`scripts/embed-assets.mjs`) y el Worker los sirve con los mismos headers que pedía el brief: `Cache-Control: public, max-age=31536000, immutable` para `/assets/*`, `no-cache` para `index.html` y `sw.js`, `X-Robots-Tag: noindex`, ETag y 304. Fuera de este entorno se puede volver a Static Assets agregando el bloque `assets` a `wrangler.jsonc`: el Worker ya usa la binding `ASSETS` si existe y no hay archivos embebidos.
 
 ## Marca
@@ -72,7 +72,7 @@ Decisiones, supuestos y desvíos respecto de `docs/fibo/investigacion-fibo-colle
 ## Pendiente
 
 - Logo vertical oficial (`fibointercon_logo.svg`): el sitio responde 406 a descargas automáticas y descargarlo simulando un navegador fue bloqueado por los permisos de la sesión. Hoy se usa el isotipo oficial + nombre en Noto Sans. Si alguien deja el SVG en `src/assets/brand/fibointercon_logo.svg`, se integra en minutos. Falta autorización de fibo para usar la marca.
-- Email de cotizaciones: falta un destino verificado en Email Routing y completar `QUOTE_EMAIL_TO` / `QUOTE_EMAIL_FROM`.
+- Email de cotizaciones: falta un destino verificado en Email Routing y cargar los secretos `QUOTE_EMAIL_TO` / `QUOTE_EMAIL_FROM` (el código ya está listo).
 - Medir Performance en un celular real con GPU (en este contenedor el WebGL es por software).
 
 ## Etapa v2 — Fase 1 (UX/UI)

@@ -77,10 +77,28 @@ describe('POST /api/quote', () => {
     expect(m.to).toBe('sales@example.com');
     expect(m.raw).toMatch(/^From: demo@example.com/);
     expect(m.raw).toMatch(/Subject: =\?UTF-8\?B\?/);
-    const body = Buffer.from(m.raw.split('\r\n\r\n')[1].replace(/\r\n/g, ''), 'base64').toString('utf8');
-    expect(body).toContain('fibo Collect quote request – F1200 – 00000000-0000-4000-8000-000000000001');
-    expect(body).toContain('Indicative price, subject to confirmation by fibo');
-    expect(body).toContain('test@example.com');
+    expect(m.raw).toMatch(/\r\nReply-To: =\?UTF-8\?B\?[^\r]+ <test@example.com>\r\n/);
+    expect(m.raw).toMatch(/Content-Type: multipart\/alternative;/);
+    // Partes en base64: texto plano y HTML.
+    const bodies = m.raw.split('\r\n\r\n').slice(2).map((p) => Buffer.from(p.split('\r\n--')[0].replace(/\r\n/g, ''), 'base64').toString('utf8'));
+    const [text, html] = bodies;
+    expect(text).toContain('NEW QUOTE REQUEST');
+    expect(text).toContain('00000000-0000-4000-8000-000000000001');
+    expect(text).toContain('Indicative price, subject to confirmation by fibo');
+    expect(text).toContain('test@example.com');
+    expect(html).toContain('href="https://fibo-collect-demo.matiascolimodio.workers.dev/?hopper_extended_sides=1"');
+    expect(html).toContain('href="mailto:test@example.com"');
+  });
+
+  it('si el envío falla, igual guarda y responde 201', async () => {
+    const { env, rows } = fakeEnv({ email: true });
+    (env.SEND_EMAIL as { send: unknown }).send = vi.fn(async () => { throw new Error('destination not verified'); });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const res = await handleQuote(req(validBody()), env, deps);
+    expect(res.status).toBe(201);
+    expect(rows).toHaveLength(1);
+    expect(warn).toHaveBeenCalled();
+    warn.mockRestore();
   });
 
   it('sin destinatario guarda igual, no envía y responde 201', async () => {
