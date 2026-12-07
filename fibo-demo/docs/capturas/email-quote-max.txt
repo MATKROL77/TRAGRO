@@ -1,0 +1,107 @@
+Subject: Quote request · FP2200 · €662,800 · O'Neill & Sons Builders' Merchants Ltd (United Kingdom)
+
+NEW QUOTE REQUEST · fibo Collect configurator
+============================================================================
+Model              FP2200 + Inliner
+Indicative total   €662,800
+Date               7 Dec 2026, 09:41 UTC
+Request ID         7f3c2a10-5b4e-4c1d-9a8e-2f6b0c9d1e42
+
+Open this configuration:
+https://fibo-collect-demo.matiascolimodio.workers.dev/?model=FP2200&inliner_config=25x6&hopper_cover=automated&vibrators=6&bulk_bag_splitters=6&moisture_probes=5&additive_pumps=4&fibre_dispenser=1&cement_preweighing=1&silo_weighing_cells=1&dust_filter=1&wattmeter=1&frequency_converter=1&noise_isolation=1&recycled_water_pump=1&telescopic_chute=1&ph_neutraliser=1&extra_water_storage=1&winter_package=1&water_heater=1&water_temp_sensor=1&silo_size=57&big_bag_silo=1&conveyor_length=14&discharge_height=3.6&pivoting_conveyor=1&minimix_kit=1&aggregate_bypass_conveyor=1&payment_rfid=1&payment_pos_barcode=1&payment_manager=1&api_integration=1&generator=1&custom_color=ral_3020
+
+CONTACT DETAILS
+----------------------------------------------------------------------------
+Name               Mark "Doc" O'Neill <script>alert(1)</script>
+Company            O'Neill & Sons Builders' Merchants Ltd
+Email              mark.oneill@example.co.uk
+Phone              +44 20 7946 0958
+Country            United Kingdom
+
+Customer message:
+> Hi fibo team,
+> We run two yards near Leeds and want a self-service station for trade
+> customers by spring.
+>
+> Can you confirm lead time & whether the generator can be swapped for grid
+> power later? <b>Thanks</b>
+
+PLANT
+----------------------------------------------------------------------------
+Mixer              2,200 L (1,400 L net)
+Output             25–45 m³/h
+Aggregate storage  Inliner configuration: 6 boxes × 25 m³ (150 m³)
+Cement silo        57 m³ vertical silo
+Conveyor           Hydraulic, 1.0 m belt (self-adjusting), 14 m
+Plant color        Traffic red (RAL 3020)
+
+OPTIONS · 31 extras                                                 €280,800
+============================================================================
+Aggregates · 8 extras                                               €101,200
+----------------------------------------------------------------------------
+  Hopper covers: Fully automated hopper covers                       €21,000
+    6 × €3,500 per hopper
+  Hopper vibrators                                                    €7,200
+    6 × €1,200
+  Bulk bag splitters                                                 €15,000
+    6 × €2,500
+  Moisture probes                                                    €17,500
+    5 × €3,500
+  Additive pumps                                                     €18,000
+    4 × €4,500
+  Fibre dispenser                                                     €9,000
+  Cement pre-weighing                                                 €8,000
+  Silo weighing cells                                                 €5,500
+
+Mixing & water · 11 extras                                           €50,100
+----------------------------------------------------------------------------
+  Mixer dust filter                                                   €6,000
+  Wattmeter                                                           €2,000
+  Frequency converter                                                 €5,500
+  Noise isolation                                                     €7,000
+  Recycled water to cleaning system                                   €4,500
+  Telescopic chute for recycling tank                                 €2,000
+  pH neutraliser                                                      €6,500
+  Extra water storage                                                 €5,000
+  Winter package                                                      €8,500
+  Water heater                                                        €2,500
+  Water temperature sensor                                              €600
+  Included: Self-cleaning mixer · Closed-loop water recycling
+
+Cement & conveyor · 6 extras                                         €78,500
+----------------------------------------------------------------------------
+  Cement silo size: 57 m³ vertical silo                              €12,000
+  Big bag silo (3 m³)                                                €12,000
+  Conveyor length: 14 m                                               €5,000
+  Pivoting conveyor (second discharge point)                         €22,000
+  Mini mix truck loading                                              €9,500
+  Loose aggregate bypass conveyor                                    €18,000
+
+Payment & power · 5 extras                                           €47,500
+----------------------------------------------------------------------------
+  RFID tokens                                                         €3,500
+  In-store POS barcode                                                €4,500
+  Payment Manager                                                     €2,500
+  API / third-party integration                                       €5,000
+  Diesel generator: 150 kVA                                          €32,000
+  Included: Card payment terminal · fibo Link remote monitoring
+
+Finish · 1 extra                                                      €3,500
+----------------------------------------------------------------------------
+  Plant color: Traffic red (RAL 3020)                                 €3,500
+
+PRICE
+----------------------------------------------------------------------------
+Base station (FP2200 + Inliner)                                     €260,000
+Inliner 6 boxes × 25 m³ (150 m³)                                    €122,000
+Options subtotal                                                    €280,800
+============================================================================
+INDICATIVE TOTAL                                                    €662,800
+Indicative price, subject to confirmation by fibo. Ex works, excluding VAT,
+freight, groundworks and installation.
+
+! Note: the client total (€1) differs from the server total (€662,800).
+
+Reply to this email to answer Mark "Doc" O'Neill <script>alert(1)</script>
+directly.
+Consent to be contacted: yes

@@ -4,9 +4,8 @@ import { assertConfig } from '../config/validate';
 import type { FiboConfig, Selection } from '../config/types';
 import { computePrice, type PriceResult } from '../core/price';
 import { normalize } from '../core/rules';
-import { buildSummary, summaryText } from '../core/summary';
-import { money, t } from '../core/text';
 import { hasEmbeddedAssets, serveEmbedded } from './assets';
+import { buildMime, renderQuoteEmail } from './email';
 
 export interface Env {
   /** Binding de Static Assets (opcional: en este entorno se usan archivos embebidos). */
@@ -115,52 +114,11 @@ export function parseBody(body: unknown): { errors: string[]; data?: { config: P
   return errors.length ? { errors: [...new Set(errors)] } : { errors, data: { config, contact, clientTotal, locale, userAgent } };
 }
 
-function b64(s: string): string {
-  const bytes = new TextEncoder().encode(s);
-  let bin = '';
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin);
-}
-
-export function buildEmail(cfg: FiboConfig, opts: { id: string; from: string; to: string; date: Date; selection: Selection; price: PriceResult; contact: Contact; clientTotal: number | null }): { subject: string; raw: string; text: string } {
-  const { id, price, contact, selection } = opts;
-  const subject = t(cfg, 'quote.email_subject', { model: price.model, id });
-  const F = (k: string) => t(cfg, `quote.fields.${k}`);
-  const contactLines = [
-    `${F('name')}: ${contact.name}`,
-    `${F('company')}: ${contact.company}`,
-    `${F('email')}: ${contact.email}`,
-    contact.phone ? `${F('phone')}: ${contact.phone}` : '',
-    `${F('country')}: ${contact.country}`,
-    contact.message ? `${F('message')}: ${contact.message}` : '',
-    t(cfg, 'quote.email_consent_given'),
-  ].filter(Boolean);
-  const differ = opts.clientTotal !== null && opts.clientTotal !== price.total
-    ? ['', t(cfg, 'quote.email_totals_differ', { client: money(cfg, opts.clientTotal), server: money(cfg, price.total) })]
-    : [];
-  const text = [
-    subject,
-    '',
-    summaryText(cfg, buildSummary(cfg, selection, price), price),
-    ...differ,
-    '',
-    `${t(cfg, 'quote.email_contact_heading')}:`,
-    ...contactLines,
-  ].join('\r\n');
-  const domain = opts.from.split('@')[1] ?? 'localhost';
-  const raw = [
-    `From: ${opts.from}`,
-    `To: ${opts.to}`,
-    `Subject: =?UTF-8?B?${b64(subject)}?=`,
-    `Message-ID: <${id}@${domain}>`,
-    `Date: ${opts.date.toUTCString()}`,
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=utf-8',
-    'Content-Transfer-Encoding: base64',
-    '',
-    (b64(text).match(/.{1,76}/g) ?? []).join('\r\n'),
-  ].join('\r\n');
-  return { subject, raw, text };
+/** Email del pedido (multipart/alternative, ver ./email.ts). Reply-To: el cliente. */
+export function buildEmail(cfg: FiboConfig, opts: { id: string; from: string; to: string; date: Date; selection: Selection; price: PriceResult; contact: Contact; clientTotal: number | null }): { subject: string; raw: string; text: string; html: string } {
+  const mail = renderQuoteEmail(cfg, opts);
+  const raw = buildMime({ id: opts.id, from: opts.from, to: opts.to, date: opts.date, replyTo: { name: opts.contact.name, email: opts.contact.email }, mail });
+  return { ...mail, raw };
 }
 
 export async function handleQuote(request: Request, env: Env, deps: Deps = defaultDeps): Promise<Response> {

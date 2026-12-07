@@ -351,6 +351,11 @@ dialog.details::backdrop { background: rgb(10 25 22 / 0.12); backdrop-filter: no
 .price-lines .detail { grid-column: 1 / -1; color: var(--muted); font-size: 12px; }
 .price-lines .inc { grid-template-columns: 1fr; border-bottom: 0; }
 .price-lines .inc-list { color: var(--c-green-dark); font-size: 12px; line-height: 1.4; }
+.price-lines.grouped .grp-head { margin-top: 10px; padding: 6px 10px; border: 0; border-radius: 6px; background: var(--soft-2); font-weight: 700; color: var(--c-primary); }
+.price-lines.grouped .grp-head .amt { font-weight: 600; font-size: 12px; }
+.price-lines.grouped .option { padding-left: 10px; padding-right: 10px; }
+.price-lines.grouped .inc { padding: 4px 10px 0; }
+.price-lines.grouped .inc-list { color: var(--muted); }
 .price-total-row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0 2px; font-weight: 700; font-size: 16px; color: var(--c-primary); }
 .price-total-row .amt { font-variant-numeric: tabular-nums; }
 .terms { margin: 6px 0 0; font-size: 12px; color: var(--muted); }

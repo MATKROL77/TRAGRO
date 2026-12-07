@@ -5,6 +5,7 @@ import { inlinerNote } from './controls';
 import { buildSummary, summaryText } from '../core/summary';
 import { money, num, t } from '../core/text';
 import { h } from './dom';
+import { groupedPriceLines } from './grouped-lines';
 import { createModal, copyText, type Modal } from './modal';
 
 type State = () => { sel: Selection; price: PriceResult };
@@ -94,13 +95,9 @@ export function openSummary(cfg: FiboConfig, state: State, actions: { onQuote(o:
   const { sel, price } = state();
   const items = buildSummary(cfg, sel, price);
   const dl = h('dl', { class: 'sum-dl' });
-  for (const i of items.filter((x) => x.key !== 'total')) dl.append(h('dt', { text: i.label }), h('dd', { text: i.value, 'data-key': i.key }));
-  const ul = h('ul', { class: 'price-lines' });
-  for (const l of price.lines.filter((x) => x.kind !== 'included')) {
-    const li = h('li', { class: l.kind }, h('span', { text: l.label }), h('span', { class: 'amt', text: money(cfg, l.amount) }));
-    if (l.detail) li.append(h('span', { class: 'detail', text: l.detail }));
-    ul.append(li);
-  }
+  // Las opciones van agrupadas por paso en el desglose (groupedPriceLines), no como fila del resumen.
+  for (const i of items.filter((x) => x.key !== 'total' && x.key !== 'options')) dl.append(h('dt', { text: i.label }), h('dd', { text: i.value, 'data-key': i.key }));
+  const ul = groupedPriceLines(cfg, price);
   summary.body.replaceChildren(
     h('div', { class: 'sum-grid' },
       h('div', {}, dl),
