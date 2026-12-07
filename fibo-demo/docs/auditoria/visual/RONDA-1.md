@@ -17,9 +17,10 @@
 | Filtro de polvo + big bag silo, tapa del mezclador | Mirado en FP1200 y F2200; resto en captura. |
 | Predio: cercos, portones, carril, horizonte, cielo (F1200) | Mirado. |
 | "See it in action" F1200 por defecto (cada 1,5 s) | Mirado. FS/FP, pivotante, bypass, mini mix: **pendiente**. |
-| Opciones una por una (tapas, vibradores, sondas, agua…), colores, Inliner por configuración, mini mix, bypass, Studio, calidades Low/High, cotas | En cola de captura; **sin mirar**. |
+| Mini mix (F1200), cotas (FS1200), Studio (FP1200, 5 primeros planos) | Mirado. |
+| Opciones una por una (tapas, vibradores, sondas, agua…), colores, Inliner por configuración, bypass, calidades Low/High | Capturado en parte; **sin mirar**. |
 | Z-fighting (pares de capturas a 2 cm) | Solo la rejilla del carril (sin cambio de patrón). Resto pendiente. |
-| Encuadres por paso × 3 tamaños, móvil | **No hecho.** |
+| Encuadres por paso × 3 tamaños, móvil | iPhone 13 vertical: hecho por `frame()` en los 8 modelos, a ojo solo FP2200. 1366×768: en captura. 1920×925 e iPhone horizontal: **no hecho.** |
 
 ## (b) Hallazgos
 
@@ -44,9 +45,9 @@
 - **Capturas:** `r1/V-003-filtro-atravesado-por-tornillo.jpg`, `r1/V-003-filtro-tornillo-b.jpg`.
 - **A quién:** `build-plant.ts` / `build-equipment.ts` (posición del filtro sobre la tapa).
 
-### V-004 — MEDIA — Pivotante: sobre el cebrado del carril aparece un segundo cebrado girado, superpuesto
+### V-004 — ALTA — Pivotante: sobre el cebrado del carril aparece un segundo cebrado girado, superpuesto
 - **Dónde:** `__fibo.set({model:'F1200', pivoting_conveyor:true, conveyor_length:10, discharge_height:2.2})`.
-- **Qué:** en la zona de detención se ven dos tramas de rayas blancas encimadas con distinto ángulo más una cruz; parece un garabato. (Lo miré con la cinta en la posición 2 fijada con el rig; hay que confirmar si también se ve en reposo.)
+- **Qué:** en la zona de detención se ven dos tramas de rayas blancas encimadas con distinto ángulo más una cruz; parece un garabato. Es pintura fija del carril: se ve igual a mitad de giro y en posición 2, y con cinta de 6, 10 y 14 m (con 6 m es donde peor queda). Captura extra: `r1/V-004-cebrado-doble-6m.jpg`.
 - **Reproducir:** `look([9.88,7.2,0.18],[9.87,0.8,0.18])`, `look([9.88,10,-0.93],[9.87,0,-0.93])`.
 - **Capturas:** `r1/V-004-cebrado-doble-pivotante.jpg`, `r1/V-004-cebrado-doble-b.jpg`.
 - **A quién:** `build-yard.ts` (marcas del segundo punto de descarga).
@@ -70,7 +71,16 @@
 ### V-008 — BAJA (a confirmar) — La rejilla de desagüe del carril se pasa de los cordones
 - **Qué:** vista desde arriba, la franja gris azulada cruza las líneas blancas y los cordones y entra en la losa. **Reproducir:** F1200, `look([9.88,9,-5.93],[9.87,0,-5.93])`. **Captura:** `r1/V-008-rejilla.jpg`. **A quién:** `build-yard.ts`.
 
+### V-009 — MEDIA (a confirmar) — Studio: el camión queda sin apoyo visible, en el borde del piso
+- **Dónde:** `__fibo.view({environment:'studio', show_vehicle:true})` con FP1200 por defecto.
+- **Qué:** las ruedas no muestran contacto ni sombra sobre el piso de Studio y el camión queda al borde de la placa, con el vacío blanco detrás; da sensación de flotar. Falta la toma rasante de perfil para medir si hay luz real bajo la rueda.
+- **Reproducir:** `look([6.87,0.3,-1.09],[9.87,0.35,1.11])` y `look([13.27,0.35,2.61],[9.87,0.35,1.11])`.
+- **Capturas:** `r1/V-009-studio-rueda-sin-apoyo.jpg`, `r1/V-009-studio-rueda-b.jpg`.
+- **A quién:** `scene.ts` (`laneTop()` / tamaño del piso de Studio) y `build-site.ts`.
+
 ## (c) Verificado sin defectos a la vista
+- **Agregado tras el primer envío:** F1800 por defecto (órbita alta) sin nada raro. Mini mix en F1200 (salida a 3,6 m): manga sobre la caja, caballete y cilindro bien. Cotas en FS1200: etiquetas legibles y apuntando a lo que dicen. Pivotante 14 m × tope y 6 m × 1,4 m en posición 2: camión apartado, sin cruces a la vista (salvo V-004).
+- **Encuadres en iPhone 13 vertical, 6 pasos × 8 modelos:** `frame()` da el sujeto dentro del área libre en los 48 casos; confirmado a ojo solo en FP2200 (`r1/lamina-iphone-FP2200-pasos.jpg`). 1366×768 y 1920×925: en captura, sin mirar. iPhone horizontal: no hecho.
 - F1200 por defecto: silo (cono, patas, riostras, escalera, techo), tornillo de punta a punta contra riostras (no las cruza), mezclador, tolvas, tanque, kiosco, vehículo apoyado en el carril, bolardos.
 - Cinta hidráulica 6 m y 14 m al tope, fija 1000 de 8 m y fija 800 de 12 m en F1200: caballetes apoyados, cilindro conectado, manga sobre la caja.
 - Pivotante 10 m × 2,2 m: a mitad de giro y en posición 2 el camión está apartado; caballete sin bolardos en el barrido.
