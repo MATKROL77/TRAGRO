@@ -21,7 +21,8 @@
     { "name": "QUOTE_LIMITER", "namespace_id": "4871", "simple": { "limit": 5, "period": 60 } }
   ],
   // Cloudflare Email: el destino tiene que estar verificado en Email Routing.
-  // Sin QUOTE_EMAIL_TO el pedido se guarda igual y se responde 201.
+  // QUOTE_EMAIL_TO y QUOTE_EMAIL_FROM son secretos del Worker (wrangler secret put); no van en "vars"
+  // para no chocar con ellos. Sin destinatario el pedido se guarda igual y se responde 201.
   "send_email": [
     { "name": "SEND_EMAIL" }
   ],
@@ -29,9 +30,5 @@
   "kv_namespaces": [
     { "binding": "ASSETS_KV", "id": "824cdb5380494404ae4d4c44496068bd" }
   ],
-  "vars": {
-    "QUOTE_EMAIL_TO": "",
-    "QUOTE_EMAIL_FROM": ""
-  },
   "observability": { "enabled": true }
 }

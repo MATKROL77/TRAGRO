@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'vitest';
+import { CONFIG } from '../src/config';
+import { column, compareSections } from '../src/core/compare-rows';
+import { COMPARE_KEY, createCompareStore, sanitize } from '../src/core/compare-store';
+import { computePrice } from '../src/core/price';
+import { normalize } from '../src/core/rules';
+
+function memStorage(init: Record<string, string> = {}) {
+  const m = new Map(Object.entries(init));
+  return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); }, removeItem: (k: string) => { m.delete(k); }, map: m };
+}
+const sel = (input: Record<string, unknown>) => normalize(CONFIG, input as never).selection;
+
+describe('almacén de configuraciones para comparar', () => {
+  it('guarda en A y después en B, persiste y relee con el config vigente', () => {
+    const st = memStorage();
+    const s = createCompareStore(CONFIG, st);
+    expect(s.persistent).toBe(true);
+    expect(s.firstFree()).toBe('A');
+    s.save('A', sel({ model: 'FS1200' }), null);
+    expect(s.firstFree()).toBe('B');
+    s.save('B', sel({ model: 'FP2200', inliner_config: '25x6', wattmeter: true }), null);
+    expect(s.firstFree()).toBeNull();
+    expect(s.count()).toBe(2);
+    const again = createCompareStore(CONFIG, st);
+    expect(again.count()).toBe(2);
+    expect(again.selection('A')!.model).toBe('FS1200');
+    expect(again.selection('B')!.wattmeter).toBe(true);
+    expect(again.list().A!.name).toBe('Configuration A');
+  });
+
+  it('reemplazo explícito, renombrar y quitar', () => {
+    const s = createCompareStore(CONFIG, memStorage());
+    s.save('A', sel({ model: 'F1200' }), null);
+    s.save('B', sel({ model: 'F1800' }), null);
+    s.rename('A', '  Yard north  ');
+    s.save('A', sel({ model: 'F2200' }), null);
+    expect(s.list().A!.name).toBe('Yard north');
+    expect(s.selection('A')!.model).toBe('F2200');
+    s.remove('B');
+    expect(s.firstFree()).toBe('B');
+  });
+
+  it('migración: opciones que ya no existen o valores inválidos se descartan sin romper', () => {
+    const raw = { A: { slot: 'A', name: 'Old', query: '?model=F1800&no_such_option=1&silo_size=999', savedAt: 1, thumb: 'javascript:alert(1)' }, Z: { query: '?model=F1200' }, B: 'basura' };
+    const out = sanitize(CONFIG, raw);
+    expect(Object.keys(out)).toEqual(['A']);
+    expect(out.A!.query).not.toContain('no_such_option');
+    expect(out.A!.query).not.toContain('999');
+    expect(out.A!.thumb).toBeNull();
+    const s = createCompareStore(CONFIG, memStorage({ [COMPARE_KEY]: '{no es json' }));
+    expect(s.count()).toBe(0);
+  });
+
+  it('almacenamiento bloqueado: funciona en memoria y lo informa', () => {
+    const blocked = { getItem: () => { throw new Error('SecurityError'); }, setItem: () => { throw new Error('SecurityError'); }, removeItem: () => undefined };
+    const s = createCompareStore(CONFIG, blocked);
+    expect(s.persistent).toBe(false);
+    s.save('A', sel({ model: 'F1200' }), null);
+    expect(s.count()).toBe(1);
+    const lleno = { getItem: () => null, setItem: () => { throw new Error('QuotaExceeded'); }, removeItem: () => undefined };
+    const s2 = createCompareStore(CONFIG, lleno);
+    s2.save('A', sel({ model: 'F1200' }), null);
+    expect(s2.persistent).toBe(false);
+    expect(s2.count()).toBe(1);
+    expect(createCompareStore(CONFIG, null).persistent).toBe(false);
+  });
+});
+
+describe('filas del comparador', () => {
+  it('totales por columna = computePrice y opciones agrupadas por paso, "—" donde no está', () => {
+    const a = sel({ model: 'FS1200' });
+    const b = sel({ model: 'FP2200', inliner_config: '25x6', wattmeter: true, dust_filter: true });
+    const cols = [column(CONFIG, 'current', 'Current', a), column(CONFIG, 'B', 'B', b)];
+    const secs = compareSections(CONFIG, cols);
+    const total = secs[0].rows.find((r) => r.key === 'total')!;
+    expect(total.cells).toEqual([computePrice(a, CONFIG).total, computePrice(b, CONFIG).total].map((v) => new Intl.NumberFormat(CONFIG.pricing.locale, { style: 'currency', currency: CONFIG.pricing.currency, maximumFractionDigits: 0 }).format(v)));
+    expect(total.differs).toBe(true);
+    expect(secs[0].rows.some((r) => r.key === 'inliner')).toBe(true);
+    const mixing = secs.find((s) => s.key === 'mixing')!;
+    const watt = mixing.rows.find((r) => r.key === 'wattmeter')!;
+    expect(watt.cells[0]).toBe('—');
+    expect(watt.cells[1].startsWith('✓')).toBe(true);
+    expect(secs.find((s) => s.key === 'specs')!.rows.find((r) => r.key === 'model')!.differs).toBe(true);
+  });
+});

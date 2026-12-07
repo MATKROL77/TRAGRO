@@ -24,7 +24,9 @@ npx wrangler d1 migrations apply fibo-collect-demo-quotes --remote      # produc
 
 ## Email
 
-`wrangler.jsonc` trae la binding `send_email` y las variables `QUOTE_EMAIL_TO` / `QUOTE_EMAIL_FROM` vacías. Para recibir los pedidos por email, verificar el destino en Email Routing y completar las variables. Sin destinatario el pedido se guarda igual y se responde 201.
+`wrangler.jsonc` trae la binding `send_email`. Para recibir los pedidos por email, verificar el destino en Email Routing y definir `QUOTE_EMAIL_TO` y `QUOTE_EMAIL_FROM` como secretos del Worker (`wrangler secret put`; no van en `vars`). Sin destinatario, o si el envío falla, el pedido se guarda igual en D1 y se responde 201.
+
+El email (`src/worker/email.ts`) es `multipart/alternative` (texto + HTML de 600 px con tablas y estilos en línea), con `Reply-To` del cliente y asunto `Quote request · modelo · total · empresa (país)`. Bloques: de un vistazo (con el enlace "Open this configuration"), contacto, datos de la planta, opciones agrupadas por paso del configurador (solo las elegidas, subtotal por grupo, incluidos en una línea) y precio. Vista previa: `node scripts/email-preview.mjs` → `docs/capturas/email-quote-{min,max}.{png,txt}`.
 
 ## Estructura
 

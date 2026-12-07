@@ -1,7 +1,7 @@
 // Capturas de revisión del entorno (docs/capturas/entorno-*.jpg): vista inicial en escritorio y celular, planilla
 // de 36 vistas (12 azimuts × elevaciones 2°, 28° y 55° a distancia máxima) en high y en low, vista del conductor
 // y 6 primeros planos a la altura de los ojos mirando hacia afuera. Levanta `vite` y usa el gancho `__fibo`.
-// Uso: node scripts/capturas-entorno.mjs [inicial|planillas|cerca] [elevaciones, p. ej. 8]   (sin argumentos: todo)
+// Uso: node scripts/capturas-entorno.mjs [inicial|planillas|cerca|arboles] [elevaciones, p. ej. 8]   (sin argumentos: todo)
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -86,6 +86,19 @@ if (!only || only === 'cerca') {
   ];
   for (const [name, p, t] of shots) { await look(page, p, t); await jpg(await canvasShot(page), `entorno-cerca-${name}.jpg`); }
   await page.context().close();
+}
+if (!only || only === 'arboles') {
+  // árboles de alineación frente a los galpones, con la cámara baja, en high y en low
+  for (const q of ['high', 'low']) {
+    const page = await open(q, 1440, 900);
+    await hideUi(page);
+    const [x0, x1, z0, z1] = (await page.evaluate(() => window.__fibo.plan())).yard;
+    for (const [name, p, t] of [['norte', [x1 - 4, 1.6, z0 + 13], [x1 - 8, 5, z1 + 3.5]], ['este', [x0 + 15, 1.6, z0 + 17], [x1 + 3.5, 5, z0 + 13]]]) {
+      await look(page, p, t);
+      await jpg(await canvasShot(page), `entorno-arboles-${name}-${q}.jpg`);
+    }
+    await page.context().close();
+  }
 }
 await browser.close();
 dev.kill('SIGTERM');

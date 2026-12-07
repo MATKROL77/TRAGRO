@@ -1,0 +1,56 @@
+Subject: Quote request · FS1200 · €250,000 · Berg Byggvaror AB (Sweden)
+
+NEW QUOTE REQUEST · fibo Collect configurator
+============================================================================
+Model              FS1200
+Indicative total   €250,000
+Date               7 Dec 2026, 09:41 UTC
+Request ID         7f3c2a10-5b4e-4c1d-9a8e-2f6b0c9d1e42
+
+Open this configuration:
+https://fibo-collect-demo.matiascolimodio.workers.dev/?model=FS1200
+
+CONTACT DETAILS
+----------------------------------------------------------------------------
+Name               Anna Berg
+Company            Berg Byggvaror AB
+Email              anna.berg@example.se
+Country            Sweden
+
+PLANT
+----------------------------------------------------------------------------
+Application        Concrete and screed
+Mixer              1,200 L (800 L net)
+Output             10–16 m³/h
+Aggregate storage  2 × 2.4 m³
+Cement silo        30 m³ vertical silo
+Conveyor           Hydraulic, 1.0 m belt (self-adjusting), 10 m
+Plant color        fibo yellow (standard)
+
+OPTIONS · No extras
+============================================================================
+Aggregates · No extras
+
+Mixing & water · No extras
+----------------------------------------------------------------------------
+  Included: Self-cleaning mixer · Closed-loop water recycling
+
+Cement & conveyor · No extras
+
+Payment & power · No extras
+----------------------------------------------------------------------------
+  Included: Card payment terminal · fibo Link remote monitoring
+
+Finish · No extras
+
+PRICE
+----------------------------------------------------------------------------
+Base station (FS1200)                                               €250,000
+Options subtotal                                                          €0
+============================================================================
+INDICATIVE TOTAL                                                    €250,000
+Indicative price, subject to confirmation by fibo. Ex works, excluding VAT,
+freight, groundworks and installation.
+
+Reply to this email to answer Anna Berg directly.
+Consent to be contacted: yes

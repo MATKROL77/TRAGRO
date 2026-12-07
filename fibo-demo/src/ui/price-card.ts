@@ -12,6 +12,7 @@ export interface PriceCardHandlers {
   onSummary(opener: HTMLElement): void;
   onQuote(opener: HTMLElement): void;
   onBarPrimary(opener: HTMLElement): void;
+  onSaveCompare(opener: HTMLElement): void;
 }
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -54,6 +55,9 @@ export function mountPriceCard(host: HTMLElement, cfg: FiboConfig, live: HTMLEle
   const kMixer = kpi('mixer'), kOut = kpi('output'), kStore = kpi('storage');
   const detailsBtn = h('button', { type: 'button', class: 'link-btn', id: 'price-details-btn', 'aria-haspopup': 'dialog' }) as HTMLButtonElement;
   detailsBtn.innerHTML = `${icon('list', 16)}<span>${t(cfg, 'price.details')}</span>`;
+  const saveCmp = h('button', { type: 'button', class: 'link-btn', id: 'save-compare-btn' }) as HTMLButtonElement;
+  saveCmp.innerHTML = `${icon('compare', 16)}<span>${t(cfg, 'compare.save')}</span>`;
+  saveCmp.addEventListener('click', () => handlers.onSaveCompare(saveCmp));
   const summaryBtn = h('button', { type: 'button', class: 'btn btn-ghost', id: 'summary-button', 'aria-haspopup': 'dialog', text: t(cfg, 'price.summary') }) as HTMLButtonElement;
   const quoteButton = h('button', { type: 'button', class: 'btn btn-primary', id: 'quote-button', 'aria-haspopup': 'dialog', text: t(cfg, 'quote.button') }) as HTMLButtonElement;
   const card = h('section', { class: 'pcard', id: 'pricebox', 'aria-labelledby': 'price-heading' },
@@ -63,7 +67,7 @@ export function mountPriceCard(host: HTMLElement, cfg: FiboConfig, live: HTMLEle
     h('p', { class: 'disclaimer', id: 'price-disclaimer', text: t(cfg, 'price.disclaimer') }),
     h('div', { class: 'pcard-more', id: 'pcard-more' },
       h('div', { class: 'pcard-kpis' }, kMixer.el, kOut.el, kStore.el),
-      detailsBtn,
+      h('div', { class: 'pcard-links' }, detailsBtn, saveCmp),
       h('div', { class: 'pcard-actions' }, summaryBtn, quoteButton)));
   host.append(card);
   collapse.addEventListener('click', () => {
@@ -86,7 +90,10 @@ export function mountPriceCard(host: HTMLElement, cfg: FiboConfig, live: HTMLEle
     h('p', { class: 'terms', text: t(cfg, 'price.base_includes') }));
   const dSummary = h('button', { type: 'button', class: 'btn btn-ghost', id: 'details-summary', text: t(cfg, 'price.summary') }) as HTMLButtonElement;
   const dQuote = h('button', { type: 'button', class: 'btn btn-primary', id: 'details-quote', text: t(cfg, 'quote.button') }) as HTMLButtonElement;
-  details.foot.append(dSummary, dQuote);
+  const dSave = h('button', { type: 'button', class: 'link-btn', id: 'details-save-compare' }) as HTMLButtonElement;
+  dSave.innerHTML = `${icon('compare', 16)}<span>${t(cfg, 'compare.save')}</span>`;
+  dSave.addEventListener('click', () => { details.close(); handlers.onSaveCompare(detailsOpener); });
+  details.foot.append(dSave, dSummary, dQuote);
   // El foco vuelve al botón que abrió la hoja (tarjeta o barra) al cerrar el siguiente diálogo.
   let detailsOpener: HTMLElement = detailsBtn;
   dSummary.addEventListener('click', () => { details.close(); handlers.onSummary(detailsOpener); });

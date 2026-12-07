@@ -5,16 +5,15 @@ import { inlinerNote } from './controls';
 import { buildSummary, summaryText } from '../core/summary';
 import { money, num, t } from '../core/text';
 import { h } from './dom';
+import { groupedPriceLines } from './grouped-lines';
 import { createModal, copyText, type Modal } from './modal';
 
 type State = () => { sel: Selection; price: PriceResult };
 
 // ---------- Comparar modelos ----------
 
-let compare: Modal | null = null;
-export function openCompare(cfg: FiboConfig, state: State, onSelect: (model: string) => void, opener: HTMLElement) {
-  if (!compare) compare = createModal({ id: 'compare', title: t(cfg, 'compare.title'), intro: t(cfg, 'compare.intro'), closeLabel: t(cfg, 'compare.close'), cls: 'wide' });
-  const m = compare;
+/** Tabla de los 8 modelos base (pestaña "All models" del comparador). `onSelect` elige el modelo y cierra. */
+export function modelsTable(cfg: FiboConfig, state: State, onSelect: (model: string) => void): HTMLElement[] {
   const current = String(state().sel.model);
   const C = (k: string, v?: Record<string, string | number>) => t(cfg, `compare.${k}`, v);
   const inl = cfg.inliner.configs;
@@ -57,7 +56,7 @@ export function openCompare(cfg: FiboConfig, state: State, onSelect: (model: str
   for (const mo of models) {
     const b = h('button', { type: 'button', class: `btn ${mo.id === current ? 'btn-ghost' : 'btn-primary'} btn-sm`, 'data-select-model': mo.id, disabled: mo.id === current, text: mo.id === current ? C('current') : C('select') }) as HTMLButtonElement;
     b.setAttribute('aria-label', `${C('select')}: ${t(cfg, `models.${mo.id}.label`)}`);
-    b.addEventListener('click', () => { onSelect(mo.id); m.close(); });
+    b.addEventListener('click', () => onSelect(mo.id));
     actions.append(h('td', { class: mo.id === current ? 'is-current' : null }, b));
   }
   tbody.append(actions);
@@ -69,11 +68,10 @@ export function openCompare(cfg: FiboConfig, state: State, onSelect: (model: str
     wrap.classList.toggle('more-left', scroller.scrollLeft > 4);
   };
   scroller.addEventListener('scroll', edge, { passive: true });
-  m.body.replaceChildren(wrap,
-    h('p', { class: 'cmp-legend' }, h('span', { class: 'est-dot', 'aria-hidden': 'true' }), ` ${C('legend')}`),
-    h('p', { class: 'cmp-legend', text: t(cfg, 'price.disclaimer') }));
   requestAnimationFrame(edge);
-  m.open(opener);
+  return [wrap,
+    h('p', { class: 'cmp-legend' }, h('span', { class: 'est-dot', 'aria-hidden': 'true' }), ` ${C('legend')}`),
+    h('p', { class: 'cmp-legend', text: t(cfg, 'price.disclaimer') })];
 }
 
 // ---------- Resumen ----------
@@ -97,13 +95,9 @@ export function openSummary(cfg: FiboConfig, state: State, actions: { onQuote(o:
   const { sel, price } = state();
   const items = buildSummary(cfg, sel, price);
   const dl = h('dl', { class: 'sum-dl' });
-  for (const i of items.filter((x) => x.key !== 'total')) dl.append(h('dt', { text: i.label }), h('dd', { text: i.value, 'data-key': i.key }));
-  const ul = h('ul', { class: 'price-lines' });
-  for (const l of price.lines.filter((x) => x.kind !== 'included')) {
-    const li = h('li', { class: l.kind }, h('span', { text: l.label }), h('span', { class: 'amt', text: money(cfg, l.amount) }));
-    if (l.detail) li.append(h('span', { class: 'detail', text: l.detail }));
-    ul.append(li);
-  }
+  // Las opciones van agrupadas por paso en el desglose (groupedPriceLines), no como fila del resumen.
+  for (const i of items.filter((x) => x.key !== 'total' && x.key !== 'options')) dl.append(h('dt', { text: i.label }), h('dd', { text: i.value, 'data-key': i.key }));
+  const ul = groupedPriceLines(cfg, price);
   summary.body.replaceChildren(
     h('div', { class: 'sum-grid' },
       h('div', {}, dl),
