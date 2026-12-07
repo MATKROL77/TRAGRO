@@ -1,16 +1,48 @@
 // Predio realista (escena "Site"): patio de hormigón, calle drive-thru que entra y sale del predio,
 // cordones, pintura gastada, rejilla, cerco de malla con portones, muro de bloques, mástiles con banderas,
 // luminaria, carteles, bolardos y fondo lejano (naves y árboles). Medidas de escena: supuestos (NOTAS.md).
-import { BoxGeometry, CircleGeometry, CylinderGeometry, Matrix4, PlaneGeometry, Quaternion, Vector3, type BufferGeometry } from 'three';
+import { BoxGeometry, BufferGeometry, CircleGeometry, CylinderGeometry, Float32BufferAttribute, Matrix4, PlaneGeometry, Quaternion, Vector3 } from 'three';
 import type { FiboConfig } from '../config/types';
 import { Kit, mat4, placeModel, type Vec } from './kit';
 import type { Models } from './env-assets';
 import type { MaterialLib } from './materials';
 import type { Box2, Plan } from './plan';
 import type { TierSettings } from './quality';
-import { grimeTexture, laneDecalTexture } from './textures';
+import { grimeTexture, laneDecalTexture, laneSurfaceTexture } from './textures';
 
 /** Medidas del predio (escena, no producto). */
+/** Carpeta del carril: espesor real sobre la losa/lote (el camión y lo que apoya en el carril suben esto). */
+export const LANE_TOP = 0.045;
+const LANE_RAMP = 1.0;
+
+/** Carril como UNA malla: tapa con rampas de 1 m en los extremos y laterales; UV 0–1 (v = 1 en zMin). */
+function laneSlabGeometry(w: number, z0: number, z1: number): BufferGeometry {
+  const zs = [z0 - LANE_RAMP, z0, z1, z1 + LANE_RAMP], ys = [0.002, LANE_TOP, LANE_TOP, 0.002];
+  const len = z1 - z0;
+  const pos: number[] = [], nor: number[] = [], uv: number[] = [], idx: number[] = [];
+  const v = (z: number) => 1 - Math.min(1, Math.max(0, (z - z0) / len));
+  // tapa
+  for (let i = 0; i < 4; i++) for (const sx of [-1, 1]) {
+    pos.push(sx * w / 2, ys[i], zs[i]);
+    const slope = i === 0 ? -1 : i === 3 ? 1 : 0;
+    const n = new Vector3(0, LANE_RAMP, slope * (LANE_TOP - 0.002)).normalize();
+    nor.push(n.x, n.y, n.z); uv.push(sx < 0 ? 0 : 1, v(zs[i]));
+  }
+  for (let i = 0; i < 3; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+  // laterales
+  for (const sx of [-1, 1]) {
+    const b = pos.length / 3;
+    for (let i = 0; i < 4; i++) { pos.push(sx * w / 2, ys[i], zs[i], sx * w / 2, 0, zs[i]); for (let k = 0; k < 2; k++) { nor.push(sx, 0, 0); uv.push(sx < 0 ? 0 : 1, v(zs[i])); } }
+    for (let i = 0; i < 3; i++) { const a = b + i * 2; if (sx > 0) idx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); else idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new Float32BufferAttribute(nor, 3));
+  g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  return g;
+}
+
 export const SITE = {
   yardMargin: 3.2, // patio más allá de la losa de la planta
   yardBeyondLane: 6, // patio del otro lado del carril
@@ -72,22 +104,18 @@ export function buildYard(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   {
     const x0 = p.xMin - m, x1 = p.xMax + m, z0 = p.zMin - m, z1 = p.zMax + m;
     const j: [number, number, number, number][] = [[(x0 + x1) / 2, z0, x1 - x0, 0.05], [(x0 + x1) / 2, z1, x1 - x0, 0.05], [x0, (z0 + z1) / 2, 0.05, z1 - z0], [x1, (z0 + z1) / 2, 0.05, z1 - z0]];
-    for (const [jx, jz, jw, jd] of j) kit.add(new PlaneGeometry(jw, jd).rotateX(-Math.PI / 2).translate(jx, 0.006, jz), 'darkMetal', undefined, { cast: false, receive: true });
+    for (const [jx, jz, jw, jd] of j) kit.add(new PlaneGeometry(jw, jd).rotateX(-Math.PI / 2).translate(jx, 0.012, jz), 'darkMetal', undefined, { cast: false, receive: true });
   }
-  // zona mojada junto al lavado (lado del tanque de reciclaje) y manchas de áridos junto a las tolvas
+  // manchas de áridos junto a las tolvas
   {
-    const t = plan.tank;
-    const wz = t.z - t.sizeZ / 2 - 1.0;
-    for (const [dx, dz, sx, sz, r] of [[0, 0, 2.8, 1.6, 0.2], [0.9, -0.5, 1.6, 1.1, -0.4], [-1.1, 0.3, 1.2, 0.8, 0.6]]) {
-      kit.add(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), 'wetSpot', mat4(t.x + dx, 0.009, wz + dz, 0, r, 0, sx, 1, sz), { cast: false, receive: true });
-    }
+    // (sin zona mojada junto al tanque: se leía como sombra difusa; pedido del usuario)
     const pb = plan.plantBox;
     const spots: [number, number, number][] = [];
     for (let i = 0; i < 6; i++) {
       const u = (i + 0.5) / 6;
       spots.push([pb.xMin + (pb.xMax - pb.xMin) * u, i % 2 ? pb.zMin - 0.5 : pb.zMax + 0.5, 1.2 + (i % 3) * 0.5]);
     }
-    for (const [sx, sz, s] of spots) kit.add(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), 'sandStain', mat4(sx, 0.008, sz, 0, sx * 1.7, 0, s * 1.6, 1, s), { cast: false, receive: true });
+    for (const [sx, sz, s] of spots) kit.add(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), 'sandStain', mat4(sx, 0.018, sz, 0, sx * 1.7, 0, s * 1.6, 1, s), { cast: false, receive: true });
   }
   void cfg;
   const g = kit.build('yard');
@@ -115,7 +143,6 @@ export function buildRoad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   const len0 = y.zMax - y.zMin;
   for (const sx of [-1, 1]) {
     kit.box('curb', SITE.curbW, SITE.curbH + 0.02, len0, sx * (w / 2 + SITE.curbW / 2), SITE.curbH / 2 - 0.01, zc, 0.02, [0, 0, 0], { cast: true });
-    kit.box('marking', cfg.visual_details.site.lane_marking_width, 0.003, len0 - 0.4, sx * (w / 2 - 0.25), 0.0065, zc, 0, [0, 0, 0], { cast: false, receive: true });
   }
   void L; void th;
   // pintura dentro del predio (textura propia con desgaste)
@@ -133,17 +160,16 @@ export function buildRoad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
     // En low el texto se escalona a la distancia: solo flechas y zona de detención.
     textLabel: tier.tier === 'low' ? '' : 'fibo Collect',
   });
-  lib.setLaneDecal(tex);
-  const decal = new PlaneGeometry(w - 0.1, len).rotateX(-Math.PI / 2).translate(0, 0.008, (y.zMin + y.zMax) / 2);
-  kit.add(decal, 'laneDecal', undefined, { cast: false, receive: true });
-  // huellas de neumáticos y derrame bajo la descarga
-  lib.setGrime(grimeTexture(w, len, local(inlet.z)));
-  const grime = new PlaneGeometry(w - 0.1, len).rotateX(-Math.PI / 2).translate(0, 0.006, (y.zMin + y.zMax) / 2);
-  kit.add(grime, 'grime', undefined, { cast: false, receive: true });
+  // UNA sola malla con espesor (carpeta de 4,5 cm + rampas): pintura, líneas, huellas y derrame horneados en su
+  // textura. Nada de planos apilados a milímetros (pelea de profundidad a la distancia).
+  const grimeT = grimeTexture(w, len, local(inlet.z));
+  lib.setLaneSurface(laneSurfaceTexture(tex, grimeT, w, len, cfg.visual_details.site.lane_marking_width));
+  tex.dispose(); grimeT.dispose();
+  kit.add(laneSlabGeometry(w, y.zMin, y.zMax), 'laneSurface', undefined, { cast: false, receive: true });
   // rejilla de desagüe transversal, pasando la zona de detención
   const drainZ = inlet.z + dir * (veh.l / 2 + 0.8);
-  kit.box('grating', w, 0.01, 0.32, 0, 0.004, drainZ, 0, [0, 0, 0], { cast: false });
-  kit.box('darkMetal', w, 0.004, 0.4, 0, 0.002, drainZ, 0, [0, 0, 0], { cast: false });
+  kit.box('grating', w - 0.02, 0.012, 0.32, 0, LANE_TOP + 0.002, drainZ, 0, [0, 0, 0], { cast: false });
+  kit.box('darkMetal', w - 0.02, 0.012, 0.4, 0, LANE_TOP - 0.002, drainZ, 0, [0, 0, 0], { cast: false });
   // bolardos: delante del kiosco y de la pata de la cinta (lado de la planta)
   const B = SITE.bollard;
   const bx = -w / 2 - SITE.curbW - 0.38;

@@ -15,7 +15,7 @@ import { buildConveyor, type ConveyorRig } from './build-conveyor';
 import { buildExtras, buildKiosk, buildSilo, buildWater } from './build-equipment';
 import { buildPlant } from './build-plant';
 import { buildContactShadows, buildDimensions, buildPad } from './build-site';
-import { buildRoad, buildYard, buildYardProps, yardRect } from './build-yard';
+import { buildRoad, buildYard, buildYardProps, LANE_TOP, yardRect } from './build-yard';
 import { buildSurroundings } from './build-surroundings';
 import { buildTruck, TRUCK } from './build-truck';
 import { HORIZON, loadKtx, loadModels, loadSky, resetModels, resetSky, SKY_ROT, SUN_COLOR, SUN_DIR, STUDIO_SUN_DIR, type Models, type Sky } from './env-assets';
@@ -126,7 +126,7 @@ export class FiboScene {
 
   constructor(private readonly stage: HTMLElement, private readonly cfg: FiboConfig, private readonly events: SceneEvents, choice: QualityChoice, probeGpu: string) {
     const vc = cfg.visual_details.camera;
-    this.camera = new PerspectiveCamera(vc.fov, 1, 0.25, 3000);
+    this.camera = new PerspectiveCamera(vc.fov, 1, 0.5, 3000);
     this.choice = choice;
     const hw = readHardware();
     hw.gpu = probeGpu;
@@ -158,8 +158,8 @@ export class FiboScene {
       bed: () => {
         const B = TRUCK.box, P = cfg.visual_details.pickup;
         return this.models?.truck
-          ? { floorY: B.floorY, halfW: B.outerW / 2 - 0.04, halfL: B.outerL / 2 - 0.06, sideH: B.sideH }
-          : { floorY: P.bed_floor_y, halfW: P.bed_inner_width / 2, halfL: P.bed_length / 2 - 0.1, sideH: P.bed_rim_y - P.bed_floor_y };
+          ? { floorY: B.floorY + this.laneTop(), halfW: B.outerW / 2 - 0.04, halfL: B.outerL / 2 - 0.06, sideH: B.sideH }
+          : { floorY: P.bed_floor_y + this.laneTop(), halfW: P.bed_inner_width / 2, halfL: P.bed_length / 2 - 0.1, sideH: P.bed_rim_y - P.bed_floor_y };
       },
       conveyor: () => this.rig?.anchors() ?? null,
       reduced: () => this.reduced.matches,
@@ -580,12 +580,16 @@ export class FiboScene {
     if (kiosk) kiosk.position.set(endX + dx, 0, this.plan.kiosk.z);
     if (lane) lane.position.x = endX;
     if (veh) {
-      veh.position.set(endX, 0, this.plan.vehicle.z);
+      veh.position.set(endX, this.laneTop(), this.plan.vehicle.z); // ruedas sobre la carpeta del carril (Site)
       veh.rotation.y = this.plan.vehicle.dir === 1 ? 0 : Math.PI;
     }
   }
 
+  /** Cota del piso bajo el vehículo: la carpeta del carril en Site; el piso de Studio en 0. */
+  private laneTop(): number { return this.view?.environment === 'studio' ? 0 : LANE_TOP; }
+
   private applyVisibility(): void {
+    if (this.slots.vehicle.group) this.placeDynamic();
     const veh = this.slots.vehicle.group;
     if (veh) veh.visible = this.view.show_vehicle || this.action.needsVehicle;
     const dims = this.slots.dims.group;

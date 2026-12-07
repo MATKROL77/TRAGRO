@@ -12,7 +12,7 @@ export type MatKey =
   | 'pickup' | 'glass' | 'tyre' | 'bigBag' | 'ibc' | 'generator' | 'motor' | 'coverAuto' | 'coverPvc'
   | 'logo' | 'darkMetal' | 'ghost' | 'shadow' | 'dimLine'
   // planta v2 (colores de las fotos oficiales o neutros, ver NOTAS.md)
-  | 'steel' | 'gearBlue' | 'vibRed' | 'rubberDS' | 'capYellow' | 'siloLabel' | 'chequer' | 'kioskWhite' | 'signRound' | 'hose' | 'galvP' | 'digits' | 'motorBlack' | 'paintFlat'
+  | 'steel' | 'gearBlue' | 'vibRed' | 'rubberDS' | 'capYellow' | 'siloLabel' | 'chequer' | 'kioskWhite' | 'signRound' | 'hose' | 'galvP' | 'laneSurface' | 'digits' | 'motorBlack' | 'paintFlat'
   | 'yard' | 'grass' | 'curb' | 'block' | 'fenceMesh' | 'flag' | 'sign' | 'hazard' | 'laneDecal' | 'foliage' | 'bark' | 'shed' | 'shedRoof' | 'lamp'
   | 'tree' | 'tuft' | 'dryGrass' | 'grime' | 'waterDirty' | 'waterMid' | 'lot' | 'field' | 'bedSteel' | 'wetSpot' | 'sandStain' | 'freshConcrete' | 'alu' | 'aluDark' | 'tailLight';
 
@@ -122,6 +122,8 @@ export class MaterialLib {
       siloLabel: std('#ffffff', 0.5, 0, { map: tex(wordmarkTexture(Math.min(1024, s * 2), { word: vd.logo_word, ink: '#ffffff', plate: '#1b2530', aspect: 1.3 }, onTextureUpdate)), alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
       // galvanizado liso de la planta: gris claro casi uniforme, sin la flor grande de la textura KTX2
       galvP: std('#b3b7ba', 0.5, 0.62),
+      // carril: una sola malla con espesor y todo horneado en su textura (laneSurfaceTexture)
+      laneSurface: std('#ffffff', 0.86, 0),
       digits: std('#ffffff', 0.5, 0, { map: tex(digitsTexture(64, onTextureUpdate)), alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
       motorBlack: std('#1c1d1f', 0.5, 0.35),
       // pintura de la planta para chapas planas grandes: más mate, para que el reflejo del horizonte no parezca una abolladura
@@ -196,6 +198,14 @@ export class MaterialLib {
     m.map?.dispose();
     m.map = t;
     m.alphaMap = t;
+    m.needsUpdate = true;
+  }
+
+  /** Superficie única del carril (depende del plan): reemplaza la textura anterior. */
+  setLaneSurface(t: Texture): void {
+    const m = this.m.laneSurface as MeshStandardMaterial;
+    m.map?.dispose();
+    m.map = t;
     m.needsUpdate = true;
   }
 
