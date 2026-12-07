@@ -166,10 +166,10 @@ export function buildRoad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   lib.setLaneSurface(laneSurfaceTexture(tex, grimeT, w, len, cfg.visual_details.site.lane_marking_width));
   tex.dispose(); grimeT.dispose();
   kit.add(laneSlabGeometry(w, y.zMin, y.zMax), 'laneSurface', undefined, { cast: false, receive: true });
-  // rejilla de desagüe transversal, pasando la zona de detención
+  // rejilla de desagüe transversal, pasando la zona de detención; termina antes de los cordones (V-008)
   const drainZ = inlet.z + dir * (veh.l / 2 + 0.8);
-  kit.box('grating', w - 0.02, 0.012, 0.32, 0, LANE_TOP + 0.002, drainZ, 0, [0, 0, 0], { cast: false });
-  kit.box('darkMetal', w - 0.02, 0.012, 0.4, 0, LANE_TOP - 0.002, drainZ, 0, [0, 0, 0], { cast: false });
+  kit.box('grating', w - 0.3, 0.012, 0.32, 0, LANE_TOP + 0.002, drainZ, 0, [0, 0, 0], { cast: false });
+  kit.box('darkMetal', w - 0.22, 0.012, 0.4, 0, LANE_TOP - 0.002, drainZ, 0, [0, 0, 0], { cast: false });
   // bolardos: delante del kiosco y de la pata de la cinta (lado de la planta)
   const B = SITE.bollard;
   const bx = -w / 2 - SITE.curbW - 0.38;
@@ -198,7 +198,8 @@ export function buildRoad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
     kit.add(g, 'sign', mat4(x, h + 0.1, z - dir * 0.03, 0, dir === -1 ? 0 : Math.PI, 0));
     kit.box('darkMetal', 0.62, 0.62, 0.02, x, h + 0.1, z - dir * 0.0, 0, [0, 0, 0]);
   };
-  sign(0, w / 2 + SITE.curbW + 0.5, zIn - dir * 1.2, 2.1);
+  // V-005: por fuera de las barreras New Jersey de la entrada (centradas a w/2 + cordón + 0,6, ver buildYardProps)
+  sign(0, w / 2 + SITE.curbW + 1.3, zIn - dir * 1.2, 2.1);
   sign(0.5, w / 2 + SITE.curbW + 0.5, plan.kiosk.z - dir * 3.2, 1.8);
   return kit.build('road');
 }

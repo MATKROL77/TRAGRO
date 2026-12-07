@@ -1,7 +1,7 @@
 // Plan de la escena: posiciones y medidas derivadas del JSON y de la selección. Puro (sin three) y testeable.
 import type { Family, FiboConfig, InlinerConfig, Model, ModelGeometryFFS, ModelGeometryFP, Selection, SiloVariant } from '../config/types';
 import { familyOf, inlinerOf, modelOf } from '../core/rules';
-import { bypassBox, bypassZ } from './pipes';
+import { bypassBox, bypassZ, fillPipe, siloLadder } from './pipes';
 
 export interface Box2 { xMin: number; xMax: number; zMin: number; zMax: number }
 const box = (xMin: number, xMax: number, zMin: number, zMax: number): Box2 => ({ xMin, xMax, zMin, zMax });
@@ -92,6 +92,25 @@ export interface Plan {
 /** Plataforma de servicio del mezclador (supuestos visuales): altura sobre el apoyo del tambor, ancho mínimo de paso y cuánto abraza al tambor. */
 export const SERVICE_DECK = { rise: 0.18, minWalk: 1.0, wrap: 0.55 };
 
+/**
+ * Altura de descarga dibujada (V-002). Con el camión de referencia la baranda de la caja queda a 1,395 m
+ * (carril 0,045 + piso 0,95 + baranda 0,40, ver TRUCK.box en build-truck.ts): el tambor de cabeza con su rascador
+ * (0,41 m bajo la línea de la banda) y el bastidor (0,29 m) donde cruza la baranda lateral tienen que quedar 0,10 m
+ * por encima. Si la altura elegida es menor, se dibuja la mínima que cumple; precio, resumen y JSON siguen con la
+ * elegida (supuesto, ver NOTAS.md).
+ */
+export const TRUCK_RAIL_TOP = 0.045 + 0.95 + 0.4;
+export function drawnOutletY(cfg: FiboConfig, length: number, inletY: number, chosen: number): number {
+  const need = TRUCK_RAIL_TOP + 0.1, head = 0.41, frame = cfg.visual_details.conveyor.frame_depth + 0.01, cross = 2.06 / 2 + 0.05;
+  const ok = (y: number) => {
+    const a = conveyorAngle(length, inletY, y), co = Math.cos(a);
+    return y - head * co >= need && y - (cross / co) * Math.sin(a) - frame / co >= need;
+  };
+  let y = chosen;
+  while (!ok(y) && y < chosen + 2) y += 0.01;
+  return Math.round(y * 100) / 100;
+}
+
 export function conveyorAngle(length: number, inletY: number, outletY: number): number {
   return Math.asin(Math.max(-0.99, Math.min(0.99, (outletY - inletY) / length)));
 }
@@ -156,7 +175,7 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
   const ct = P.conveyor.types[type];
   const length = Number(sel.conveyor_length);
   const inletY = P.conveyor.inlet_y.value;
-  const outletY = Number(sel.discharge_height);
+  const outletY = drawnOutletY(cfg, length, inletY, Number(sel.discharge_height));
   const angle = conveyorAngle(length, inletY, outletY);
   const planLength = Math.sqrt(length * length - (outletY - inletY) ** 2);
   const inlet = { x: L.conveyor_inlet.x, y: inletY, z: L.conveyor_inlet.z };
@@ -382,6 +401,16 @@ export function collisionBoxes(cfg: FiboConfig, sel: Selection, plan: Plan): Box
   }
   const R = sv.diameter / 2;
   add('silo-cuerpo', sx - R, sx + R, coneTop, sv.roof_y + P.cement_silo.roof_railing_height.value, sz - R, sz + R);
+  // Huella completa del silo (patas, escalera con jaula y caño de carga con su acople) contra el carril con
+  // cordón + margen: solo se prueban entre sí (V-001), así el silo se aparta en X sin alterar el resto.
+  {
+    const L = siloLadder(cfg, plan), F = fillPipe(cfg, plan);
+    const xs: number[] = [sx - R, sx + R], zs: number[] = [sz - R, sz + R];
+    const rc = L.lr + L.cageOut + L.cageR + 0.05;
+    for (let i = 0; i <= 6; i++) { const a = L.a1 - 0.12 + ((L.a2 - L.a1 + 0.24) * i) / 6; xs.push(sx + Math.cos(a) * rc); zs.push(sz + Math.sin(a) * rc); }
+    for (const q of F.pts) { xs.push(q[0] + F.radius * 2); xs.push(q[0] - F.radius * 2); zs.push(q[2]); }
+    add('silo-huella', Math.min(...xs), Math.max(...xs), 0, sv.roof_y, Math.min(...zs), Math.max(...zs));
+  }
   if (plan.bigBag) {
     const b = plan.bigBag, f = P.big_bag_silo.footprint;
     add('big-bag', b.x - f.x / 2, b.x + f.x / 2, 0, P.big_bag_silo.height.value, b.z - f.z / 2, b.z + f.z / 2);
@@ -405,6 +434,8 @@ export function collisionBoxes(cfg: FiboConfig, sel: Selection, plan: Plan): Box
   add('pasillo-kiosco', k.x - P.kiosk.footprint.x / 2 - aisle, k.x + P.kiosk.footprint.x / 2 + aisle, 0, 2, k.z - P.kiosk.footprint.z / 2 - aisle, k.z + P.kiosk.footprint.z / 2 + aisle);
   const ln = plan.lane;
   add('carril', ln.x - ln.width / 2, ln.x + ln.width / 2, 0, P.site.reference_vehicle.h + 0.1, ln.zCenter - ln.length / 2, ln.zCenter + ln.length / 2);
+  const SILO_LANE = 0.15 + 0.3; // cordón + margen
+  add('carril-silo', ln.x - ln.width / 2 - SILO_LANE, ln.x + ln.width / 2 + SILO_LANE, 0, 30, ln.zCenter - ln.length / 2, ln.zCenter + ln.length / 2);
 
   // cinta en tramos que siguen la pendiente
   const c = plan.conveyor;
@@ -439,6 +470,9 @@ export function collisionBoxes(cfg: FiboConfig, sel: Selection, plan: Plan): Box
 /** Pares que se tocan a propósito: la cinta entra bajo el mezclador, las tolvas y las escaleras se apoyan en él. */
 const ZONE = /^(acceso-|pasillo-|carril$)/;
 const ALLOWED: [RegExp, RegExp][] = [
+  // la huella del silo solo se prueba contra el carril con cordón y margen
+  [/^silo-huella$/, /^(?!carril-silo$)/],
+  [/^carril-silo$/, /^(?!silo-huella$)/],
   [ZONE, ZONE],
   [/^pasillo-tanque$/, /^(tanque|agua-)/],
   [/^pasillo-kiosco$/, /^kiosco$/],

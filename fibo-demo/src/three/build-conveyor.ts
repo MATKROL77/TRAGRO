@@ -330,13 +330,16 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
     const hr0 = plan.planLength + 0.2;
     const dashes: Matrix4[] = [];
     const nd = Math.max(4, Math.round((hr0 * th) / 0.7));
-    for (let i = 0; i <= nd; i++) { const a = (th * i) / nd; dashes.push(mat4(hr0 * Math.cos(a), yAt(hr0 * Math.cos(a)), -sg * hr0 * Math.sin(a), 0, sg * a + Math.PI / 2, 0)); }
-    pk.inst(new BoxGeometry(0.34, 0.004, 0.1), 'marking', dashes, { cast: false, receive: false });
+    // V-004: un solo cebrado, el de la zona de detención pintada en el carril (z ±1,4 alrededor del punto 1, ver
+    // build-yard.ts). El punto 2 se marca solo con el arco y dos líneas transversales, nunca encima de esa zona.
+    const inStop = (lz: number, pad: number) => Math.abs(lz) < 1.4 + pad;
+    for (let i = 0; i <= nd; i++) {
+      const a = (th * i) / nd, dz = -sg * hr0 * Math.sin(a);
+      if (!inStop(dz, 0.2)) dashes.push(mat4(hr0 * Math.cos(a), yAt(hr0 * Math.cos(a)), dz, 0, sg * a + Math.PI / 2, 0));
+    }
+    if (dashes.length) pk.inst(new BoxGeometry(0.34, 0.004, 0.1), 'marking', dashes, { cast: false, receive: false });
     const p2x = hr0 * Math.cos(th), p2z = -sg * hr0 * Math.sin(th);
-    const stripes: Matrix4[] = [];
-    for (let i = -3; i <= 3; i++) stripes.push(mat4(p2x, yAt(p2x) + 0.001, p2z + i * 0.5, 0, 0.6, 0));
-    pk.inst(new BoxGeometry(2.3, 0.004, 0.16), 'marking', stripes, { cast: false, receive: false });
-    for (const sz of [-1, 1]) pk.box('marking', 2.2, 0.004, 0.1, p2x, yAt(p2x) + 0.001, p2z + sz * 1.85, 0, [0, 0, 0], { cast: false, receive: false });
+    for (const sz of [-1, 1]) if (!inStop(p2z + sz * 1.4, 0.15)) pk.box('marking', 2.2, 0.004, 0.12, p2x, yAt(p2x) + 0.001, p2z + sz * 1.4, 0, [0, 0, 0], { cast: false, receive: false });
     // postes con el número de cada punto de descarga, del lado de la planta y fuera de la zona barrida
     const postX = laneX - 0.45;
     const post = (n: number, pz: number) => {

@@ -5,6 +5,7 @@ import { heapGeometry, hopperGeometry, Kit, mat4, segmentMatrix, type Vec } from
 import type { MatKey, MaterialLib } from './materials';
 import { BYPASS, bypassZ } from './pipes';
 import type { Plan } from './plan';
+import { dustFilterSpot } from './scene-constants';
 import type { TierSettings } from './quality';
 
 /** Anclajes de la planta en coordenadas de la escena (quedan en `group.userData.anchors`). */
@@ -286,7 +287,7 @@ function mixer(c: Ctx, W: number, Lz: number) {
   // opcionales sobre el mezclador
   const SE = cfg.parts.small_equipment;
   if (c.sel.dust_filter === true) {
-    const fz = d * 0.24, fx = d * 0.2;
+    const { x: fx, z: fz } = dustFilterSpot(cfg, plan);
     {
       // UV en metros ×3: la flor del galvanizado no se estira sobre el cuerpo del filtro
       const fg = new CylinderGeometry(SE.dust_filter.diameter / 2, SE.dust_filter.diameter / 2, SE.dust_filter.h, segs);
