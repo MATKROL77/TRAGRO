@@ -542,3 +542,42 @@ export function digitsTexture(cell: number, onUpdate: () => void): Texture {
   void (document as Document & { fonts?: FontFaceSet }).fonts?.load(`700 ${px}px 'Noto Sans'`).then(draw).catch(() => undefined);
   return tex;
 }
+
+/**
+ * Superficie única del carril: asfalto con grano, huellas/derrame (grime), líneas de borde y pintura (decal)
+ * horneadas en un solo canvas (sin planos apilados: nada de pelea de profundidad). Cubre ancho × largo del carril;
+ * v = 1 en zMin, como el decal.
+ */
+export function laneSurfaceTexture(decal: Texture, grime: Texture, widthM: number, lengthM: number, markingW: number, seed = 23): Texture {
+  const ppm = 48;
+  const W = Math.round(widthM * ppm), H = Math.round(lengthM * ppm);
+  const [c, ctx] = canvas(W, H);
+  const r = rng(seed);
+  ctx.fillStyle = '#76787a';
+  ctx.fillRect(0, 0, W, H);
+  // grano y manchas grandes
+  for (let i = 0; i < W * H * 0.06; i++) {
+    const v = r();
+    ctx.fillStyle = v < 0.5 ? `rgba(40,40,42,${0.12 + r() * 0.2})` : `rgba(190,188,182,${0.08 + r() * 0.15})`;
+    ctx.fillRect(r() * W, r() * H, 1 + r() * 1.5, 1 + r() * 1.5);
+  }
+  for (let i = 0; i < lengthM / 3; i++) {
+    const x = r() * W, y = r() * H, rad = (0.6 + r() * 1.6) * ppm;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+    g.addColorStop(0, `rgba(30,30,30,${0.06 + r() * 0.08})`); g.addColorStop(1, 'rgba(30,30,30,0)');
+    ctx.fillStyle = g; ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  ctx.drawImage(grime.image as CanvasImageSource, 0, 0, W, H);
+  // líneas de borde a 0,25 m del borde
+  ctx.fillStyle = 'rgba(236,236,230,0.9)';
+  for (const sx of [0.25, widthM - 0.25]) ctx.fillRect((sx - markingW / 2) * ppm, 0.2 * ppm, markingW * ppm, H - 0.4 * ppm);
+  ctx.globalAlpha = 0.92;
+  ctx.drawImage(decal.image as CanvasImageSource, 0, 0, W, H);
+  ctx.globalAlpha = 1;
+  // desgaste de la pintura: puntos del tono del asfalto sobre todo el carril
+  for (let i = 0; i < W * H * 0.015; i++) {
+    ctx.fillStyle = `rgba(110,111,112,${0.25 + r() * 0.4})`;
+    ctx.fillRect(r() * W, r() * H, 1 + r() * 2, 1 + r() * 2);
+  }
+  return finish(c, true, false);
+}

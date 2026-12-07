@@ -1,12 +1,12 @@
 // Sitio: suelo, losa, carril con demarcación, sombras de contacto y cotas (el vehículo es el GLB real: build-truck.ts).
-import { BoxGeometry, BufferGeometry, Group, Mesh, PlaneGeometry } from 'three';
+import { BoxGeometry, BufferGeometry, Group, Mesh } from 'three';
 import { CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import type { FiboConfig, Selection } from '../config/types';
 import { len, t } from '../core/text';
 import { plantDimensions } from '../core/summary';
 import { Kit, mat4, segmentMatrix, type Vec } from './kit';
 import type { MaterialLib } from './materials';
-import type { Box2, Plan } from './plan';
+import type { Plan } from './plan';
 import type { TierSettings } from './quality';
 
 /** UV planares en metros (vista superior) para texturas de suelo. */
@@ -33,31 +33,13 @@ export function buildPad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: Ti
 }
 
 /** Sombras de contacto falsas (todas en low; solo la planta en tiers con sombras reales). */
-export function buildContactShadows(plan: Plan, lib: MaterialLib, tier: TierSettings): Group {
+export function buildContactShadows(_plan: Plan, _lib: MaterialLib, _tier: TierSettings): Group {
+  // Sin sombras de contacto falsas en ningún tier: con sombras reales sobraban y en low se leían como una mancha
+  // suelta sobre la losa (pedido del usuario). Se conserva la firma para el slot 'contact'.
   const g = new Group();
   g.name = 'contact';
-  const add = (b: Box2, grow: number) => {
-    const w = (b.xMax - b.xMin) * grow, d = (b.zMax - b.zMin) * grow;
-    const m = new Mesh(new PlaneGeometry(w, d), lib.m.shadow);
-    m.rotation.x = -Math.PI / 2;
-    m.position.set((b.xMin + b.xMax) / 2, 0.008, (b.zMin + b.zMax) / 2);
-    m.renderOrder = 1;
-    m.matrixAutoUpdate = false;
-    m.updateMatrix();
-    g.add(m);
-  };
-  add(plan.plantBox, 1.35);
-  if (tier.fakeShadowsEverywhere) {
-    const r = plan.silo.variant.diameter / 2;
-    add({ xMin: plan.silo.x - r, xMax: plan.silo.x + r, zMin: plan.silo.z - r, zMax: plan.silo.z + r }, 1.7);
-    const tk = plan.tank;
-    add({ xMin: tk.x - tk.sizeX / 2, xMax: tk.x + tk.sizeX / 2, zMin: tk.z - tk.sizeZ / 2, zMax: tk.z + tk.sizeZ / 2 }, 1.3);
-    add({ xMin: plan.kiosk.x - 0.6, xMax: plan.kiosk.x + 0.6, zMin: plan.kiosk.z - 0.6, zMax: plan.kiosk.z + 0.6 }, 1.4);
-    if (plan.generator) { const gn = plan.generator; add({ xMin: gn.x - gn.size.x / 2, xMax: gn.x + gn.size.x / 2, zMin: gn.z - gn.size.z / 2, zMax: gn.z + gn.size.z / 2 }, 1.3); }
-  }
   return g;
 }
-
 
 /** Cotas: barras finas sobre todo + etiquetas HTML (CSS2D). */
 export function buildDimensions(cfg: FiboConfig, sel: Selection, plan: Plan, lib: MaterialLib): Group {
