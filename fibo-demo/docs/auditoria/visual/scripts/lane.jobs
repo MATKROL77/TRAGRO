@@ -1,0 +1,11 @@
+F1200-L6h14|{"model":"F1200","conveyor_length":6,"discharge_height":1.4}|{"show_vehicle":true}|lane|
+FS1200-L6h14|{"model":"FS1200","conveyor_length":6,"discharge_height":1.4}|{"show_vehicle":true}|lane|
+FP1200-L6h14|{"model":"FP1200","conveyor_length":6,"discharge_height":1.4}|{"show_vehicle":true}|lane|
+F2200-L6h14|{"model":"F2200","conveyor_length":6,"discharge_height":1.4}|{"show_vehicle":true}|lane|
+FP2200-L6h14|{"model":"FP2200","conveyor_length":6,"discharge_height":1.4}|{"show_vehicle":true}|lane|
+FS1800-L6h14|{"model":"FS1800","conveyor_length":6,"discharge_height":1.4}|{"show_vehicle":true}|lane|
+F1200-L8h14|{"model":"F1200","conveyor_length":8,"discharge_height":1.4}|{"show_vehicle":true}|lane|cabezal|vehiculo
+F1200-L10h14|{"model":"F1200","conveyor_length":10,"discharge_height":1.4}|{"show_vehicle":true}|lane|cabezal|vehiculo
+F1200-L14h14|{"model":"F1200","conveyor_length":14,"discharge_height":1.4}|{"show_vehicle":true}|lane|cabezal|vehiculo
+F1200-L6h22|{"model":"F1200","conveyor_length":6,"discharge_height":2.2}|{"show_vehicle":true}|lane|
+F1200-L6-57|{"model":"F1200","conveyor_length":6,"silo_size":"57"}|{"show_vehicle":true}|lane|silo

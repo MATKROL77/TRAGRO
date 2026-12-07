@@ -1,0 +1,82 @@
+# Auditoría visual 3D — Ronda 1 (parcial)
+
+- **Build auditado:** `?v=10e723b557` → `index-BIRo2N_K.js`, `scene-entry-B22uJ4Oc.js` (URL pública `https://fibo-collect-demo.matiascolimodio.workers.dev/?v=10e723b557`).
+- **Método:** caja negra con Playwright/Chromium (`serviceWorkers: 'block'`), interfaz oculta por CSS, cámara con `__fibo.look(pos, target)`, selección con `__fibo.set({...})`. Scripts en `scripts/` (`run.cjs`, `shots.cjs`, `anim.cjs`, `batch.sh`); cada lámina lleva el `look(...)` de cada toma.
+- **Límites:** render por software (sin GPU: no juzgo rendimiento, antialias ni parpadeo real en movimiento), solo Chromium. La ronda se cortó por tiempo: la matriz de abajo dice qué se miró de verdad y qué quedó solo capturado o sin hacer.
+- `collisions()` devolvió `[]` en **todos** los casos, incluidos los de V-001 y V-002: no detecta esos cruces.
+
+## (a) Matriz de cobertura
+
+| Bloque | Estado |
+|---|---|
+| 8 modelos por defecto: órbita 8×2, ~65 primeros planos, 8 vistas a 1,6 m, cenital | Capturado en los 8. **Mirado con detalle:** F1200 (todo), FP1200 y FS1200 (órbita alta + parte de los primeros planos), F2200, FS1800, FP1800, FP2200 (órbita). **F1800: capturado, sin mirar.** |
+| 8 modelos con todo activado | Capturado en F1200, FS1200, FP1200, F2200. Mirado: órbita de F1200/FP1200/F2200, primeros planos de F2200 (silo, mezclador, agua, big bag) y FP1200 (Inliner, tanque). FS1800/F1800/FP1800/FP2200: **pendiente**. |
+| Cinta: 6 m y 14 m × 1,4 m y tope; fija 1000 8 m; fija 800 12 m (F1200) | Mirado. Mismas combinaciones en FS/FP: pendiente. |
+| Cinta 6 m × 1,4 m en F1200, F2200, FP1200 (cruce silo/carril/vehículo) | Mirado. FS1200, FS1800, FP2200: capturado, sin mirar (misma geometría de plan). |
+| Pivotante 10 m × 2,2 m, a mitad de giro y en posición 2 (F1200) | Mirado. Otras alturas/largos/familias: en captura, sin mirar. |
+| Filtro de polvo + big bag silo, tapa del mezclador | Mirado en FP1200 y F2200; resto en captura. |
+| Predio: cercos, portones, carril, horizonte, cielo (F1200) | Mirado. |
+| "See it in action" F1200 por defecto (cada 1,5 s) | Mirado. FS/FP, pivotante, bypass, mini mix: **pendiente**. |
+| Opciones una por una (tapas, vibradores, sondas, agua…), colores, Inliner por configuración, mini mix, bypass, Studio, calidades Low/High, cotas | En cola de captura; **sin mirar**. |
+| Z-fighting (pares de capturas a 2 cm) | Solo la rejilla del carril (sin cambio de patrón). Resto pendiente. |
+| Encuadres por paso × 3 tamaños, móvil | **No hecho.** |
+
+## (b) Hallazgos
+
+### V-001 — ALTA — Con cinta de 6 m el silo (pata, escalera con jaula y caño de carga) queda dentro del carril, pegado al camión
+- **Dónde:** los 8 modelos (verificado a ojo en F1200, F2200, FP1200; el plan da lo mismo en FS1200, FS1800, FP2200). `__fibo.set({model:'F1200', conveyor_length:6, discharge_height:1.4})` (también con la altura por defecto).
+- **Qué:** el plan da silo en x = 3,06, radio 1,10 → borde en 4,16; borde del carril en 3,95. La base de una pata pisa el cordón, y la escalera con su jaula y el codo del caño de carga neumática caen sobre la línea blanca del carril; el pie de la escalera queda contra la esquina trasera de la caja del camión (costado del camión en x ≈ 4,95).
+- **Reproducir:** `look([3.96,11,2.11],[3.95,0,2.1])` (cenital) y `look([9.45,3.8,2.38],[2.97,1,0.18])`.
+- **Capturas:** `r1/V-001-silo-escalera-en-carril-top.jpg`, `r1/V-001-escalera-silo-sobre-caja.jpg`.
+- **A quién:** `plan.ts` (posición del silo según el borde del carril con cinta corta) y `scene.ts`/`collisions` (no lo detecta).
+
+### V-002 — ALTA — A la altura mínima (1,4 m) el cabezal de la cinta queda hundido en la caja del camión y la manga desaparece
+- **Dónde:** cualquier largo (visto con 6 m y 14 m, F1200, F2200, FP1200). `__fibo.set({model:'F1200', conveyor_length:14, discharge_height:1.4})`.
+- **Qué:** el tambor de cabeza queda por debajo del borde de la baranda (baranda a 0,95 m sobre el carril), el bastidor de la cinta cruza la baranda lateral de la caja y no se ve manga de descarga: lo único que cuelga es una correa. Con 2,2 m o más se ve bien (manga sobre la caja).
+- **Reproducir:** `look([10.95,1.7,0.48],[5.95,1.1,0.18])` (6 m, de costado), `look([5.96,6.4,0.18],[5.95,0.8,0.18])` (cenital), `look([16.58,2.4,-2.42],[13.68,1.2,0.18])` (14 m).
+- **Capturas:** `r1/V-002-cabezal-hundido-en-caja.jpg`, `r1/V-002-cabezal-caja-top.jpg`, `r1/V-002-cabezal-14m-h14.jpg`.
+- **A quién:** `build-conveyor.ts` (manga/cabezal) y la regla de altura mínima frente a la baranda del vehículo de referencia (`plan.ts`).
+
+### V-003 — ALTA — El filtro de polvo está atravesado por el tornillo de cemento
+- **Dónde:** `__fibo.set({model:'FP1200', dust_filter:true})`; igual en F2200 con todo activado.
+- **Qué:** el cilindro gris del filtro está parado sobre la tapa del mezclador en el mismo lugar donde termina el tornillo: el tubo entra por un lado del cilindro y el motorreductor azul sale por el otro.
+- **Reproducir:** `look([-0.38,4.3,-2.34],[0.2,3.1,0.2])` y `look([1,3.4,-1.4],[-1.2,2.6,1.2])`.
+- **Capturas:** `r1/V-003-filtro-atravesado-por-tornillo.jpg`, `r1/V-003-filtro-tornillo-b.jpg`.
+- **A quién:** `build-plant.ts` / `build-equipment.ts` (posición del filtro sobre la tapa).
+
+### V-004 — MEDIA — Pivotante: sobre el cebrado del carril aparece un segundo cebrado girado, superpuesto
+- **Dónde:** `__fibo.set({model:'F1200', pivoting_conveyor:true, conveyor_length:10, discharge_height:2.2})`.
+- **Qué:** en la zona de detención se ven dos tramas de rayas blancas encimadas con distinto ángulo más una cruz; parece un garabato. (Lo miré con la cinta en la posición 2 fijada con el rig; hay que confirmar si también se ve en reposo.)
+- **Reproducir:** `look([9.88,7.2,0.18],[9.87,0.8,0.18])`, `look([9.88,10,-0.93],[9.87,0,-0.93])`.
+- **Capturas:** `r1/V-004-cebrado-doble-pivotante.jpg`, `r1/V-004-cebrado-doble-b.jpg`.
+- **A quién:** `build-yard.ts` (marcas del segundo punto de descarga).
+
+### V-005 — MEDIA — Poste de señal clavado dentro de una barrera de hormigón, junto al portón de salida
+- **Dónde:** predio, cualquier modelo (visto en F1200 por defecto).
+- **Reproducir:** `look([6.87,2.2,10.79],[9.87,0.8,15.79])`.
+- **Captura:** `r1/V-005-poste-en-barrera.jpg`.
+- **A quién:** `build-surroundings.ts` / `surroundings-plan.ts`.
+
+### V-006 — MEDIA (a confirmar) — Los IBC de aditivos y el generador quedan al pie de la escalera de acceso
+- **Dónde:** FP1200 y F2200 con todo activado (`additive_pumps:4, generator:true`).
+- **Qué:** los cuatro IBC y el generador ocupan el lugar donde desembarca la escalera de la plataforma; no vi cruce de mallas, pero el paso queda tapado. Falta el primer plano a nivel de piso para medir la separación.
+- **Reproducir:** `look([-5.09,2.3,-4.6],[-1.59,0.83,-2.4])`.
+- **Captura:** `r1/V-006-ibc-al-pie-de-escalera.jpg`.
+- **A quién:** `plan.ts` (ubicación de extras).
+
+### V-007 — BAJA — Camión de frente: faros y paragolpes con material marrón dorado espejado
+- **Reproducir:** FP1200 por defecto, `look([10.17,1.5,8.61],[9.87,1,1.11])`. **Captura:** `r1/V-007-camion-frente.jpg`. **A quién:** `build-truck.ts` (materiales del GLB). Puede ser efecto del render por software sobre el reflejo.
+
+### V-008 — BAJA (a confirmar) — La rejilla de desagüe del carril se pasa de los cordones
+- **Qué:** vista desde arriba, la franja gris azulada cruza las líneas blancas y los cordones y entra en la losa. **Reproducir:** F1200, `look([9.88,9,-5.93],[9.87,0,-5.93])`. **Captura:** `r1/V-008-rejilla.jpg`. **A quién:** `build-yard.ts`.
+
+## (c) Verificado sin defectos a la vista
+- F1200 por defecto: silo (cono, patas, riostras, escalera, techo), tornillo de punta a punta contra riostras (no las cruza), mezclador, tolvas, tanque, kiosco, vehículo apoyado en el carril, bolardos.
+- Cinta hidráulica 6 m y 14 m al tope, fija 1000 de 8 m y fija 800 de 12 m en F1200: caballetes apoyados, cilindro conectado, manga sobre la caja.
+- Pivotante 10 m × 2,2 m: a mitad de giro y en posición 2 el camión está apartado; caballete sin bolardos en el barrido.
+- Predio F1200: cercos y portones cerrando, horizonte sin cortes en las 4 direcciones, cielo sin costuras, árboles con volumen, ningún objeto del entorno dentro de la losa o el carril.
+- "See it in action" F1200 por defecto: el material cae dentro de la caja, el montón no atraviesa la caja, el estado final coincide con el inicial.
+- Órbita alta por defecto de FS1200, FS1800, F2200, FP1200, FP1800, FP2200: nada flotando ni fuera de lugar a distancia de planta entera.
+
+## Láminas de contacto
+`r1/lamina-<modelo>-def.jpg` (órbita alta de cada uno de los 8 modelos) y `r1/lamina-F1200-accion.jpg`.
