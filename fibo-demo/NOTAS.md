@@ -249,3 +249,10 @@ Todo lo de esta sección es **ambientación de escena (supuesto)**: ninguna medi
 - **Factibilidad del pivote:** `plan.conveyor.pivotFeasible` y `pivotReason` (`'steep'` o `'no-room'`, giro libre menor a 8°). Si no es factible, `pivotAngle` es 0 y no se dibuja mesa de giro ni segundo punto. En la matriz probada solo aparece `'steep'`.
 - **Para que la cinta no atraviese nada a ninguna altura:** el bastidor del mezclador ya no lleva viga ni larguero del lado +X (la cinta sale por ahí, también al pivotar); la tolva de recepción es más baja y más corta y los faldones más bajos. El giro sigue limitado por la columna +X y, en F/FS, por la unidad de tolvas (límites en planta, válidos para cualquier altura). La zona barrida se controla en 8 posiciones además del reposo, del piso a la banda.
 - Test: 8 modelos × 2 tipos de cinta × 3 largos × 10 alturas (1,4 a 4,6 m y 3,6 con mini mix), con bypass y opcionales: sin choques o combinación marcada como no factible.
+
+## Altura de salida según el largo de la cinta (supuesto, no dato de fibo)
+
+- Pendiente máxima de la cinta 24° (con más, la cinta toca el fondo del mezclador): altura de salida máxima = inlet_y (0,6 m) + L·sin 24°, en pasos de 0,1 m → 6 m: 3,0 m; 8 m: 3,8 m; 10–14 m: 4,6 m (el máximo publicado). Igual en los 8 modelos (probado contra `plan.conveyor.tooSteep`).
+- El deslizador "Discharge height" no pasa del tope (tramo rayado) y muestra "Up to X m with a N m conveyor — choose a longer conveyor for more height". Si se acorta la cinta con una altura mayor, se baja al tope con aviso; lo que llega por enlace o desde una configuración guardada se normaliza en silencio.
+- Mini mix (salida fija 3,6 m) queda deshabilitada con candado si el largo no la alcanza ("needs a longer conveyor"). La pivotante tiene la misma regla (no ocurre con la altura ya acotada; test).
+- Cinta pivotante: durante la animación el vehículo retrocede a lo largo del carril lo mínimo para quedar fuera de la zona barrida (cajas `barrido-*`, + 1 m), la cinta va y vuelve, y el vehículo vuelve al punto 1 (`pivotVehicleClearance`, test en todos los modelos × largos × alturas).

@@ -1,7 +1,7 @@
 // Reglas de opciones leídas del JSON: applies_to, value_applies_to, requires, allowed_by, max_rule.
 // Funciones puras, compartidas por la UI, la escena y el Worker.
 import type { Family, FiboConfig, InlinerConfig, Model, OptionDef, OptionValue, Selection } from '../config/types';
-import { has, t } from './text';
+import { has, len, t } from './text';
 
 export function modelById(cfg: FiboConfig, id: string): Model {
   const m = cfg.models.find((x) => x.id === id);
@@ -30,6 +30,20 @@ export function optionMax(cfg: FiboConfig, opt: OptionDef, sel: Selection): numb
   return Number.isFinite(max) ? max : 0;
 }
 
+/**
+ * Pendiente máxima de la cinta (supuesto de la demo, no dato de fibo): con más de 24° la cinta toca el fondo del
+ * mezclador. Da la altura de salida máxima para cada largo: inlet_y + L·sin 24°, en pasos de 0,1 m.
+ */
+export const MAX_CONVEYOR_ANGLE_DEG = 24;
+export function maxDischargeHeight(cfg: FiboConfig, sel: Selection): number {
+  const dh = cfg.options.find((o) => o.id === 'discharge_height');
+  const top = dh?.max ?? 4.6;
+  const L = Number(sel.conveyor_length);
+  if (!Number.isFinite(L) || L <= 0) return top;
+  const reach = cfg.parts.conveyor.inlet_y.value + L * Math.sin((MAX_CONVEYOR_ANGLE_DEG * Math.PI) / 180);
+  return Math.min(top, Math.floor(reach * 10 + 1e-6) / 10);
+}
+
 export interface Availability {
   available: boolean;
   reason?: 'not_available' | 'requires';
@@ -53,6 +67,13 @@ export function availability(cfg: FiboConfig, opt: OptionDef, sel: Selection): A
     if (String(sel[r.option]) !== String(r.equals)) {
       return { available: false, reason: 'requires', message: requirementMessage(cfg, opt) };
     }
+  }
+  // Largo de la cinta: mini mix (salida fija a 3,6 m) y pivotante necesitan que la cinta no quede demasiado empinada.
+  if (opt.id === 'minimix_kit' && cfg.parts.conveyor.minimix_outlet_y.value > maxDischargeHeight(cfg, sel) + 1e-9) {
+    return { available: false, reason: 'requires', message: t(cfg, 'messages.minimix_requires_longer') };
+  }
+  if (opt.id === 'pivoting_conveyor' && Number(sel.discharge_height) > maxDischargeHeight(cfg, sel) + 1e-9) {
+    return { available: false, reason: 'requires', message: t(cfg, 'messages.pivot_requires_longer') };
   }
   return { available: true };
 }
@@ -125,6 +146,9 @@ export function normalize(cfg: FiboConfig, input: Partial<Selection>, prev?: Sel
     sel[opt.id] = coerce(opt, input[opt.id], cfg.defaults[opt.id]);
   }
   if (!cfg.models.some((m) => m.id === sel.model)) sel.model = cfg.defaults.model;
+  // la altura pedida queda dentro de lo que alcanza el largo pedido antes de evaluar mini mix / pivotante
+  const askedHeight = Number(sel.discharge_height);
+  if (askedHeight > maxDischargeHeight(cfg, sel)) sel.discharge_height = maxDischargeHeight(cfg, sel);
 
   for (const opt of cfg.options) {
     if (opt.type === 'included') continue;
@@ -160,5 +184,11 @@ export function normalize(cfg: FiboConfig, input: Partial<Selection>, prev?: Sel
   }
   const dh = optionById(cfg, 'discharge_height');
   if (dh) sel.discharge_height = coerce(dh, sel.discharge_height, cfg.defaults.discharge_height);
+  // tope por largo de cinta (supuesto: pendiente ≤ 24°); se avisa si la altura pedida se bajó
+  const cap = maxDischargeHeight(cfg, sel);
+  if (Number(sel.discharge_height) > cap) sel.discharge_height = cap;
+  if (prev && askedHeight > cap + 1e-9 && Number(sel.discharge_height) < askedHeight) {
+    notices.push({ optionId: 'discharge_height', message: t(cfg, 'messages.discharge_height_lowered', { value: len(cfg, Number(sel.discharge_height)), length: String(sel.conveyor_length) }) });
+  }
   return { selection: sel, notices };
 }

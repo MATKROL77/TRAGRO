@@ -3,7 +3,7 @@
 // checkbox y range nativos ocultos o estilizados) y con objetivos ≥ 44 px.
 import type { FiboConfig, OptionDef, OptionValue, Selection } from '../config/types';
 import { fromPrice, valueLabel } from '../core/price';
-import { availability, hopperCount, modelOf, optionMax, valueAllowed } from '../core/rules';
+import { availability, hopperCount, maxDischargeHeight, modelOf, optionMax, valueAllowed } from '../core/rules';
 import { has, len, money, moneyDelta, num, t } from '../core/text';
 import { h } from './dom';
 import { CHECK_SVG, icon } from './icons';
@@ -273,16 +273,29 @@ function range(cfg: FiboConfig, opt: OptionDef, handlers: ControlHandlers, c: Ct
     bubble.textContent = fmt(v);
   };
   input.addEventListener('input', () => {
+    // sin pasar el tope (altura de salida según el largo de la cinta): nada de avisos mientras se arrastra
+    if (Number(input.value) > cap) input.value = String(cap);
     paint(Number(input.value));
     handlers.onChange(opt.id, Number(input.value));
   });
+  let cap = max;
   const wrap = h('div', { class: 'range-wrap' }, bubble, input, ticks);
-  const row = h('div', { class: 'opt range-card', id: `row-${opt.id}` }, head(c, c.id), c.desc ? h('p', { class: 'opt-desc', id: c.descId, text: c.desc }) : null, wrap, c.note);
+  // Altura de salida: tope según el largo de la cinta (pendiente ≤ 24°, supuesto); lo de arriba queda rayado
+  const capped = opt.id === 'discharge_height';
+  const help = capped ? h('p', { class: 'opt-help', hidden: true }) : null;
+  const row = h('div', { class: 'opt range-card', id: `row-${opt.id}` }, head(c, c.id), c.desc ? h('p', { class: 'opt-desc', id: c.descId, text: c.desc }) : null, wrap, help, c.note);
   const state = makeState(cfg, opt, row, c.note);
   return {
     opt, row,
     sync(sel) {
       state(sel, [input]);
+      if (capped && help) {
+        cap = maxDischargeHeight(cfg, sel);
+        wrap.style.setProperty('--cap', String((cap - min) / (max - min)));
+        wrap.classList.toggle('is-capped', cap < max);
+        help.hidden = cap >= max;
+        help.textContent = t(cfg, 'messages.discharge_height_cap', { max: len(cfg, cap), length: String(sel.conveyor_length) });
+      }
       const locked = sel.minimix_kit === true;
       input.disabled = locked;
       row.classList.toggle('is-disabled', locked);

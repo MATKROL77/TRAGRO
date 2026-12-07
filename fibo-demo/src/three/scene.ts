@@ -17,6 +17,7 @@ import { buildPlant } from './build-plant';
 import { buildContactShadows, buildDimensions, buildPad } from './build-site';
 import { buildRoad, buildYard, buildYardProps, LANE_TOP, yardRect } from './build-yard';
 import { buildSurroundings } from './build-surroundings';
+import { pivotVehicleClearance } from './scene-constants';
 import { buildTruck, TRUCK } from './build-truck';
 import { HORIZON, loadKtx, loadModels, loadSky, resetModels, resetSky, SKY_ROT, SUN_COLOR, SUN_DIR, STUDIO_SUN_DIR, type Models, type Sky } from './env-assets';
 import { MaterialLib } from './materials';
@@ -72,6 +73,8 @@ export const yieldTask = () => new Promise<void>((resolve) => {
   else setTimeout(resolve, 0);
 });
 
+/** Cinta pivotante: tiempos (s) de la animación. */
+const PIVOT_DRIVE = 1.2, PIVOT_SWING = 2.5;
 interface CameraTween { from: Vector3; to: Vector3; fromT: Vector3; toT: Vector3; start: number; dur: number }
 
 export class FiboScene {
@@ -446,11 +449,15 @@ export class FiboScene {
 
   /** Animación de la cinta pivotante al activarla (ida al punto 2 y vuelta, ≈ 2,5 s cada tramo). */
   private pivotAnim: { start: number } | null = null;
+  /** Corrimiento del vehículo a lo largo del carril durante el giro (m). */
+  private vehOffset = 0;
+  /** Hacia dónde y cuánto se aparta el vehículo: lejos del punto 2 (el giro positivo va hacia −Z). */
+  private vehicleClearance(): number { return this.sel ? pivotVehicleClearance(this.cfg, this.sel, this.plan) : 0; }
   private pivotPending = false;
 
   update(sel: Selection, view: ViewState): void {
     if (this.sel && sel.pivoting_conveyor === true && (this.sel.pivoting_conveyor !== true || sel.discharge_height !== this.sel.discharge_height || sel.conveyor_length !== this.sel.conveyor_length)) this.pivotPending = true;
-    if (sel.pivoting_conveyor !== true) { this.pivotPending = false; this.pivotAnim = null; }
+    if (sel.pivoting_conveyor !== true) { this.pivotPending = false; this.pivotAnim = null; this.vehOffset = 0; }
     if (this.disposed) return;
     // "See it in action": cualquier cambio corta la secuencia; el montón se quita si cambia la configuración, la calidad o se oculta el vehículo
     if (this.sel) this.action.sceneChanged(JSON.stringify(sel) !== JSON.stringify(this.sel) || view.quality !== this.view.quality || (this.view.show_vehicle && !view.show_vehicle));
@@ -589,7 +596,7 @@ export class FiboScene {
     if (kiosk) kiosk.position.set(endX + dx, 0, this.plan.kiosk.z);
     if (lane) lane.position.x = endX;
     if (veh) {
-      veh.position.set(endX, this.laneTop(), this.plan.vehicle.z); // ruedas sobre la carpeta del carril (Site)
+      veh.position.set(endX, this.laneTop(), this.plan.vehicle.z + this.vehOffset); // ruedas sobre la carpeta del carril (Site)
       veh.rotation.y = this.plan.vehicle.dir === 1 ? 0 : Math.PI;
     }
   }
@@ -1047,11 +1054,17 @@ export class FiboScene {
     let active = false;
 
     if (this.pivotAnim && this.rig) {
-      const t = Math.max(0, now - this.pivotAnim.start) / 2500;
-      const v = t < 1 ? easeInOut(t) : t < 2 ? 1 - easeInOut(t - 1) : 0;
+      // el vehículo retrocede fuera del arco (1,2 s), la cinta va al punto 2 y vuelve (2,5 s + 2,5 s) y el vehículo
+      // vuelve al punto 1 (1,2 s): el cabezal y la manga nunca atraviesan la cabina
+      const s = Math.max(0, now - this.pivotAnim.start) / 1000;
+      const D = PIVOT_DRIVE, S = PIVOT_SWING;
+      const out = s < D ? easeInOut(s / D) : s < D + 2 * S ? 1 : s < 2 * D + 2 * S ? 1 - easeInOut((s - D - 2 * S) / D) : 0;
+      const sw = s - D;
+      const v = sw <= 0 ? 0 : sw < S ? easeInOut(sw / S) : sw < 2 * S ? 1 - easeInOut((sw - S) / S) : 0;
       this.rig.setPivot(v);
+      this.vehOffset = out * this.vehicleClearance();
       this.placeDynamic();
-      if (t >= 2) { this.pivotAnim = null; this.rig.setPivot(0); }
+      if (s >= 2 * D + 2 * S) { this.pivotAnim = null; this.rig.setPivot(0); this.vehOffset = 0; this.placeDynamic(); }
       this.renderer.shadowMap.needsUpdate = true;
       active = true;
     }

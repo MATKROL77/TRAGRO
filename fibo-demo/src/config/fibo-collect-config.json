@@ -3664,7 +3664,11 @@
       "conveyor_length_adjusted": "Conveyor length changed to {value} m, the nearest length available for this conveyor type.",
       "minimix_requires_hydraulic": "Mini mix truck loading needs the hydraulic conveyor.",
       "option_unavailable_for_model": "{option} is not available for the {model}.",
-      "fp_requires_inliner": "FP models need an Inliner configuration."
+      "fp_requires_inliner": "FP models need an Inliner configuration.",
+      "minimix_requires_longer": "Mini mix truck loading needs a longer conveyor (8 m or more).",
+      "pivot_requires_longer": "Pivoting conveyor needs a longer conveyor at this discharge height.",
+      "discharge_height_lowered": "Discharge height lowered to {value} m: a {length} m conveyor reaches up to that height.",
+      "discharge_height_cap": "Up to {max} m with a {length} m conveyor — choose a longer conveyor for more height."
     },
     "price": {
       "heading": "Price",
