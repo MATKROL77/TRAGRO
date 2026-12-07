@@ -1,0 +1,7 @@
+F1200-L6|{"model":"F1200","conveyor_length":6}|{"show_vehicle":true}|lane,orbit,subsystems|silo-carril|vehiculo-top|orb-hi-(0|90|180|270)|tornillo-(a|b)$|silo-patas$|cinta-larga|extremo-zmax|tolvas-top2
+F1800-L6|{"model":"F1800","conveyor_length":6}|{"show_vehicle":true}|lane,orbit,subsystems|silo-carril|vehiculo-top|orb-hi-(0|90|180|270)|tornillo-(a|b)$|silo-patas$|cinta-larga|extremo-zmax|tolvas-top2
+F2200-L6|{"model":"F2200","conveyor_length":6}|{"show_vehicle":true}|lane,orbit,subsystems|silo-carril|vehiculo-top|orb-hi-(0|90|180|270)|tornillo-(a|b)$|silo-patas$|cinta-larga|extremo-zmax|tolvas-top2
+FS1200-L6|{"model":"FS1200","conveyor_length":6}|{"show_vehicle":true}|lane,orbit,subsystems|silo-carril|vehiculo-top|orb-hi-(0|90|180|270)|tornillo-(a|b)$|silo-patas$|cinta-larga|extremo-zmax|tolvas-top2
+FS1800-L6|{"model":"FS1800","conveyor_length":6}|{"show_vehicle":true}|lane,orbit,subsystems|silo-carril|vehiculo-top|orb-hi-(0|90|180|270)|tornillo-(a|b)$|silo-patas$|cinta-larga|extremo-zmax|tolvas-top2
+FP1200-L6|{"model":"FP1200","conveyor_length":6}|{"show_vehicle":true}|lane,orbit,subsystems|silo-carril|vehiculo-top|orb-hi-(0|90|180|270)|tornillo-(a|b)$|silo-patas$|cinta-larga|extremo-zmax|tolvas-top2
+F1200-L10|{"model":"F1200"}|{"show_vehicle":true}|orbit|orb-hi-(0|180)

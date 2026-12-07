@@ -5,7 +5,7 @@ const L = require('./lib.cjs'); const path = require('path');
   const OUT = process.env.OUT || '/tmp/claude-0/s/651022363160/scratchpad/cap';
   const { browser, page, build } = await L.open({ vw: +vw, vh: +vh, device: device || null, hideUi: false, query: process.env.QUERY || '' });
   if (device && +vw) await page.setViewportSize({ width: +vw, height: +vh });
-  for (const m of ['FS1200', 'FS1800', 'F1200', 'F1800', 'F2200', 'FP1200', 'FP1800', 'FP2200']) {
+  for (const m of (process.env.MODELS || 'FS1200,FS1800,F1200,F1800,F2200,FP1200,FP1800,FP2200').split(',')) {
     await L.setSel(page, { model: m }, { show_vehicle: true });
     const items = [];
     for (let i = 0; i < 6; i++) {
