@@ -1,0 +1,29 @@
+{
+ "cases": 278,
+ "fails": [],
+ "locks": {
+  "hopper_extended_sides|Not available for this model": [
+   "FP1200"
+  ],
+  "hopper_cover=pvc_manual|off": [
+   "FP1200"
+  ],
+  "conveyor_length=14|off": [
+   "FP1200",
+   "FP1200",
+   "FS1800",
+   "FS1800"
+  ],
+  "minimix_kit|Mini mix truck loading needs the hydraulic conveyor.": [
+   "FP1200",
+   "FS1800"
+  ],
+  "aggregate_bypass_conveyor|Not available for this model": [
+   "FS1800"
+  ]
+ },
+ "notes": [
+  "FP1200: URL final https://fibo-collect-demo.matiascolimodio.workers.dev/?model=FP1200&inliner_config=25x6&hopper_cover=automated&vibrators=1&bulk_bag_splitters=1&moisture_probes=1&additive_pumps=1&telescopic_chute=1&winter_package=1&silo_size=57&big_bag_silo=1&conveyor_type=fixed_800&conveyor_length=6&discharge_height=1.4&generator=1&custom_color=ral_3020 total 420700",
+  "FS1800: URL final https://fibo-collect-demo.matiascolimodio.workers.dev/?model=FS1800&fs_application=mortar_screed&hopper_extended_sides=1&hopper_cover=automated&vibrators=1&bulk_bag_splitters=1&moisture_probes=1&additive_pumps=1&telescopic_chute=1&winter_package=1&silo_size=57&big_bag_silo=1&conveyor_type=fixed_800&conveyor_length=6&discharge_height=1.4&generator=1&custom_color=ral_3020 total 344300"
+ ]
+}

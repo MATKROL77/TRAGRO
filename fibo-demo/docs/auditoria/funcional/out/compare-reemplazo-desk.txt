@@ -1,0 +1,78 @@
+Compare configurations
+My configurations
+Pre-built models
+
+Save what you configure as A and B on this computer, keep changing the current one and compare price, specifications and options.
+
+A and B are both saved. Replace one with the current configuration:
+
+Replace Configuration A
+Replace Configuration B
+Cancel
+Show differences only
+Specifications
+	
+Current
+€340,900
+	
+AConfiguration A
+€509,600
++€168,700 vs current
+	
+BConfiguration B
+€410,900
++€70,000 vs current
+
+PRICE
+Base price	€250,000	€260,000	€300,000
+Inliner	—	€106,000	—
+Options	€90,900	€143,600	€110,900
+Indicative total	€340,900	€509,600	€410,900
+SPECIFICATIONS
+Model	FS1200	FP2200 + Inliner	F1800
+Application	Concrete and screed	—	—
+Hoppers / boxes	2 hoppers	8 boxes × 10 m³ (80 m³)	4 hoppers
+Aggregate storage	4.8 m³	80 m³	9.6 m³
+Mixer	1,200 L	2,200 L	1,800 L
+Output	10–16 m³/h	25–45 m³/h	20–30 m³/h
+W × H × L	2.5 × 2.6 × 5.9 m	3.7 × 2.6 × 2.9 m	3.4 × 2.6 × 8.8 m
+Weight	5,500 kg	6,500 kg	9,500 kg
+Power	45 kVA	86 kVA	55 kVA
+Minimum site	8.5 × 12 m	15 × 24 m	11 × 12 m
+Cement silo	57 m³ vertical silo	57 m³ vertical silo	57 m³ vertical silo
+Conveyor	Hydraulic, 1.0 m belt (self-adjusting) · 14 m	Hydraulic, 1.0 m belt (self-adjusting) · 14 m	Hydraulic, 1.0 m belt (self-adjusting) · 14 m
+Plant colour	Traffic red (RAL 3020)	Gentian blue (RAL 5010)	Traffic red (RAL 3020)
+AGGREGATES
+Hopper covers	✓ €7,000 (× 2)	✓ €28,000 (× 8)	✓ €14,000 (× 4)
+Hopper vibrators	✓ €2,400 (× 2)	✓ €9,600 (× 8)	✓ €2,400 (× 2)
+Moisture probes	✓ €7,000 (× 2)	✓ €17,500 (× 5)	✓ €14,000 (× 4)
+Additive pumps	✓ €18,000 (× 4)	✓ €18,000 (× 4)	✓ €18,000 (× 4)
+MIXING & WATER
+Winter package	✓ €8,500	✓ €8,500	✓ €8,500
+Self-cleaning mixer	Included	Included	Included
+Closed-loop water recycling	Included	Included	Included
+CEMENT & CONVEYOR
+Cement silo size	✓ €12,000	✓ €12,000	✓ €12,000
+Conveyor length	✓ €5,000	✓ €5,000	✓ €5,000
+Mini mix truck loading	✓ €9,500	✓ €9,500	✓ €9,500
+PAYMENT & POWER
+Card payment terminal	Included	Included	Included
+fibo Link remote monitoring	Included	Included	Included
+Diesel generator	✓ €18,000	✓ €32,000	✓ €24,000
+
+Load this configuration
+	
+Save as A
+Save as B
+	
+Load this configuration
+Rename
+Remove
+Copy link
+	
+Load this configuration
+Rename
+Remove
+Copy link
+
+Indicative price, subject to confirmation by fibo

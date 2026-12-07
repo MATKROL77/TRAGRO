@@ -1,0 +1,566 @@
+[
+ {
+  "id": "FS1200 cámaras: 6 presets distintos",
+  "ok": true,
+  "info": 6
+ },
+ {
+  "id": "FS1200 popover Cameras cierra con Escape",
+  "ok": true
+ },
+ {
+  "id": "FS1200 popover More cierra con clic fuera",
+  "ok": true
+ },
+ {
+  "id": "FS1200 Studio: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "false",
+   "a1": "true"
+  }
+ },
+ {
+  "id": "FS1200 Site: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "false",
+   "a1": "true"
+  }
+ },
+ {
+  "id": "FS1200 Dimensions: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "false",
+   "a1": "true"
+  }
+ },
+ {
+  "id": "FS1200 Dimensions: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "true",
+   "a1": "false"
+  }
+ },
+ {
+  "id": "FS1200 Vehicle: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "true",
+   "a1": "false"
+  }
+ },
+ {
+  "id": "FS1200 Vehicle: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "false",
+   "a1": "true"
+  }
+ },
+ {
+  "id": "FS1200 menú …: ítems",
+  "ok": true,
+  "info": [
+   "Rotate automatically[false]",
+   "Auto[true]",
+   "Low[false]",
+   "High[false]",
+   "Credits[]"
+  ]
+ },
+ {
+  "id": "FS1200 calidad Low",
+  "ok": false,
+  "info": null
+ },
+ {
+  "id": "FS1200 calidad High",
+  "ok": false,
+  "info": null
+ },
+ {
+  "id": "FS1200 calidad Auto",
+  "ok": false,
+  "info": null
+ },
+ {
+  "id": "FS1200 auto-rotate gira",
+  "ok": true
+ },
+ {
+  "id": "FS1200 auto-rotate se detiene",
+  "ok": true
+ },
+ {
+  "id": "FS1200 Credits abre",
+  "ok": true,
+  "info": "Credits\n\nThird-party media used in this demo. The fibo plant is modelled in code from public fibo intercon data.\n\nSky: “Kloofendal 48d Partly Cloudy” HDRI by Greg Zaal, Poly Haven (CC0). Field: “Aerial Grass Rock” texture by Rob Tuytel, Poly Haven (CC0).\nRoad barriers, tyres, utility box, security c"
+ },
+ {
+  "id": "FS1200 Credits: Escape cierra y foco vuelve",
+  "ok": "more-btn",
+  "info": "more-btn"
+ },
+ {
+  "id": "FS1200 Save image: archivo válido y no vacío",
+  "ok": true,
+  "info": {
+   "file": "fibo-collect-FS1200.png",
+   "bytes": 2262852,
+   "w": 1500,
+   "h": 1019,
+   "colors": 234
+  }
+ },
+ {
+  "id": "FS1200 arrastrar rota",
+  "ok": true
+ },
+ {
+  "id": "FS1200 rueda hace zoom",
+  "ok": true
+ },
+ {
+  "id": "FS1200 rueda no desplaza la página",
+  "ok": true
+ },
+ {
+  "id": "FS1200 botón derecho hace pan",
+  "ok": true
+ },
+ {
+  "id": "FS1200 Full screen entra y sale",
+  "ok": true,
+  "info": {
+   "fs1": true,
+   "fs2": false
+  }
+ },
+ {
+  "id": "FS1200 reposo: contadores sin cambio en 4 s",
+  "ok": true,
+  "info": {
+   "g0": "[\"lost:0\",\"recreated:0\",\"released:0\",\"tier:low\",\"contextLost:false\",\"gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\"]",
+   "g1": "[\"lost:0\",\"recreated:0\",\"released:0\",\"tier:low\",\"contextLost:false\",\"gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\"]"
+  }
+ },
+ {
+  "id": "FS1200 action: arranca",
+  "ok": true,
+  "info": {
+   "a0": "{\"s\":\"idle\",\"ph\":\"idle\",\"t\":0,\"d\":12.75,\"btn\":\"See it in action\",\"hud\":\"Illustrative sequence\"}",
+   "a1": "{\"s\":\"playing\",\"ph\":\"conveying\",\"t\":4.1,\"d\":12.75,\"btn\":\"Stop\",\"hud\":\"Conveyor running · 0.8 m³ batch Illustrative sequence\"}"
+  }
+ },
+ {
+  "id": "FS1200 action: cambiar paso/opción durante la secuencia deja estado coherente",
+  "ok": true,
+  "info": {
+   "a2": "{\"s\":\"idle\",\"ph\":\"idle\",\"t\":0,\"d\":12.75,\"btn\":\"See it in action\",\"hud\":\"Finishing · 0.8 m³ batchIllustrative sequence\"}",
+   "a3": "{\"s\":\"idle\",\"ph\":\"idle\",\"t\":0,\"d\":12.75,\"btn\":\"See it in action\",\"hud\":\"Finishing · 0.8 m³ batchIllustrative sequence\"}"
+  }
+ },
+ {
+  "id": "FS1200 action: fin natural vuelve a reposo",
+  "ok": false,
+  "info": "{\"s\":\"playing\",\"ph\":\"discharging\",\"t\":10.8,\"d\":12.75,\"btn\":\"Stop\",\"hud\":\"Loading the vehicle · 0.8 m³ batch Illustrative sequence\"}"
+ },
+ {
+  "id": "FS1200 action: repetir",
+  "ok": true,
+  "info": "{\"s\":\"idle\",\"ph\":\"idle\",\"t\":0,\"d\":12.75,\"btn\":\"See it in action\",\"hud\":\"Loading the vehicle · 0.8 m³ batchIllustrative sequence\"}"
+ },
+ {
+  "id": "FS1200 action: cambiar modelo durante la secuencia",
+  "ok": true,
+  "info": "{\"s\":\"idle\",\"ph\":\"idle\",\"t\":0,\"d\":12.75,\"btn\":\"See it in action\",\"hud\":\"Loading the vehicle · 0.8 m³ batchIllustrative sequence\"}"
+ },
+ {
+  "id": "FS1200 visor: consola/red limpia",
+  "ok": true,
+  "info": {
+   "e": [],
+   "pe": [],
+   "bad": []
+  }
+ },
+ {
+  "id": "F1800 cámaras: 6 presets distintos",
+  "ok": true,
+  "info": 6
+ },
+ {
+  "id": "F1800 popover Cameras cierra con Escape",
+  "ok": true
+ },
+ {
+  "id": "F1800 popover More cierra con clic fuera",
+  "ok": true
+ },
+ {
+  "id": "F1800 Studio: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "false",
+   "a1": "true"
+  }
+ },
+ {
+  "id": "F1800 Site: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "false",
+   "a1": "true"
+  }
+ },
+ {
+  "id": "F1800 Dimensions: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "false",
+   "a1": "true"
+  }
+ },
+ {
+  "id": "F1800 Dimensions: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "true",
+   "a1": "false"
+  }
+ },
+ {
+  "id": "F1800 Vehicle: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "true",
+   "a1": "false"
+  }
+ },
+ {
+  "id": "F1800 Vehicle: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "false",
+   "a1": "true"
+  }
+ },
+ {
+  "id": "F1800 menú …: ítems",
+  "ok": true,
+  "info": [
+   "Rotate automatically[false]",
+   "Auto[true]",
+   "Low[false]",
+   "High[false]",
+   "Credits[]"
+  ]
+ },
+ {
+  "id": "F1800 calidad Low",
+  "ok": false,
+  "info": null
+ },
+ {
+  "id": "F1800 calidad High",
+  "ok": false,
+  "info": null
+ },
+ {
+  "id": "F1800 calidad Auto",
+  "ok": false,
+  "info": null
+ },
+ {
+  "id": "F1800 auto-rotate gira",
+  "ok": true
+ },
+ {
+  "id": "F1800 auto-rotate se detiene",
+  "ok": true
+ },
+ {
+  "id": "F1800 Credits abre",
+  "ok": true,
+  "info": "Credits\n\nThird-party media used in this demo. The fibo plant is modelled in code from public fibo intercon data.\n\nSky: “Kloofendal 48d Partly Cloudy” HDRI by Greg Zaal, Poly Haven (CC0). Field: “Aerial Grass Rock” texture by Rob Tuytel, Poly Haven (CC0).\nRoad barriers, tyres, utility box, security c"
+ },
+ {
+  "id": "F1800 Credits: Escape cierra y foco vuelve",
+  "ok": "more-btn",
+  "info": "more-btn"
+ },
+ {
+  "id": "F1800 Save image: archivo válido y no vacío",
+  "ok": true,
+  "info": {
+   "file": "fibo-collect-F1800.png",
+   "bytes": 2236235,
+   "w": 1500,
+   "h": 1019,
+   "colors": 234
+  }
+ },
+ {
+  "id": "F1800 arrastrar rota",
+  "ok": true
+ },
+ {
+  "id": "F1800 rueda hace zoom",
+  "ok": true
+ },
+ {
+  "id": "F1800 rueda no desplaza la página",
+  "ok": true
+ },
+ {
+  "id": "F1800 botón derecho hace pan",
+  "ok": true
+ },
+ {
+  "id": "F1800 Full screen entra y sale",
+  "ok": true,
+  "info": {
+   "fs1": true,
+   "fs2": false
+  }
+ },
+ {
+  "id": "F1800 reposo: contadores sin cambio en 4 s",
+  "ok": true,
+  "info": {
+   "g0": "[\"lost:0\",\"recreated:0\",\"released:0\",\"tier:low\",\"contextLost:false\",\"gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\"]",
+   "g1": "[\"lost:0\",\"recreated:0\",\"released:0\",\"tier:low\",\"contextLost:false\",\"gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\"]"
+  }
+ },
+ {
+  "id": "F1800 action: arranca",
+  "ok": true,
+  "info": {
+   "a0": "{\"s\":\"idle\",\"ph\":\"idle\",\"t\":0,\"d\":12.75,\"btn\":\"See it in action\",\"hud\":\"Illustrative sequence\"}",
+   "a1": "{\"s\":\"playing\",\"ph\":\"conveying\",\"t\":3.9,\"d\":12.75,\"btn\":\"Stop\",\"hud\":\"Conveyor running · 1.1 m³ batch Illustrative sequence\"}"
+  }
+ },
+ {
+  "id": "F1800 action: cambiar paso/opción durante la secuencia deja estado coherente",
+  "ok": true,
+  "info": {
+   "a2": "{\"s\":\"idle\",\"ph\":\"idle\",\"t\":0,\"d\":12.75,\"btn\":\"See it in action\",\"hud\":\"Finishing · 1.1 m³ batchIllustrative sequence\"}",
+   "a3": "{\"s\":\"idle\",\"ph\":\"idle\",\"t\":0,\"d\":12.75,\"btn\":\"See it in action\",\"hud\":\"Finishing · 1.1 m³ batchIllustrative sequence\"}"
+  }
+ },
+ {
+  "id": "F1800 action: fin natural vuelve a reposo",
+  "ok": false,
+  "info": "{\"s\":\"playing\",\"ph\":\"discharging\",\"t\":10.8,\"d\":12.75,\"btn\":\"Stop\",\"hud\":\"Loading the vehicle · 1.1 m³ batch Illustrative sequence\"}"
+ },
+ {
+  "id": "F1800 action: repetir",
+  "ok": true,
+  "info": "{\"s\":\"idle\",\"ph\":\"idle\",\"t\":0,\"d\":12.75,\"btn\":\"See it in action\",\"hud\":\"Loading the vehicle · 1.1 m³ batchIllustrative sequence\"}"
+ },
+ {
+  "id": "F1800 action: cambiar modelo durante la secuencia",
+  "ok": true,
+  "info": "{\"s\":\"idle\",\"ph\":\"idle\",\"t\":0,\"d\":12.75,\"btn\":\"See it in action\",\"hud\":\"Loading the vehicle · 1.1 m³ batchIllustrative sequence\"}"
+ },
+ {
+  "id": "F1800 visor: consola/red limpia",
+  "ok": true,
+  "info": {
+   "e": [],
+   "pe": [],
+   "bad": []
+  }
+ },
+ {
+  "id": "FP2200 cámaras: 6 presets distintos",
+  "ok": true,
+  "info": 6
+ },
+ {
+  "id": "FP2200 popover Cameras cierra con Escape",
+  "ok": true
+ },
+ {
+  "id": "FP2200 popover More cierra con clic fuera",
+  "ok": true
+ },
+ {
+  "id": "FP2200 Studio: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "false",
+   "a1": "true"
+  }
+ },
+ {
+  "id": "FP2200 Site: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "false",
+   "a1": "true"
+  }
+ },
+ {
+  "id": "FP2200 Dimensions: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "false",
+   "a1": "true"
+  }
+ },
+ {
+  "id": "FP2200 Dimensions: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "true",
+   "a1": "false"
+  }
+ },
+ {
+  "id": "FP2200 Vehicle: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "true",
+   "a1": "false"
+  }
+ },
+ {
+  "id": "FP2200 Vehicle: aria-pressed cambia",
+  "ok": true,
+  "info": {
+   "a0": "false",
+   "a1": "true"
+  }
+ },
+ {
+  "id": "FP2200 menú …: ítems",
+  "ok": true,
+  "info": [
+   "Rotate automatically[false]",
+   "Auto[true]",
+   "Low[false]",
+   "High[false]",
+   "Credits[]"
+  ]
+ },
+ {
+  "id": "FP2200 calidad Low",
+  "ok": false,
+  "info": null
+ },
+ {
+  "id": "FP2200 calidad High",
+  "ok": false,
+  "info": null
+ },
+ {
+  "id": "FP2200 calidad Auto",
+  "ok": false,
+  "info": null
+ },
+ {
+  "id": "FP2200 auto-rotate gira",
+  "ok": true
+ },
+ {
+  "id": "FP2200 auto-rotate se detiene",
+  "ok": true
+ },
+ {
+  "id": "FP2200 Credits abre",
+  "ok": true,
+  "info": "Credits\n\nThird-party media used in this demo. The fibo plant is modelled in code from public fibo intercon data.\n\nSky: “Kloofendal 48d Partly Cloudy” HDRI by Greg Zaal, Poly Haven (CC0). Field: “Aerial Grass Rock” texture by Rob Tuytel, Poly Haven (CC0).\nRoad barriers, tyres, utility box, security c"
+ },
+ {
+  "id": "FP2200 Credits: Escape cierra y foco vuelve",
+  "ok": "more-btn",
+  "info": "more-btn"
+ },
+ {
+  "id": "FP2200 Save image: archivo válido y no vacío",
+  "ok": true,
+  "info": {
+   "file": "fibo-collect-FP2200.png",
+   "bytes": 2187397,
+   "w": 1500,
+   "h": 1019,
+   "colors": 258
+  }
+ },
+ {
+  "id": "FP2200 arrastrar rota",
+  "ok": true
+ },
+ {
+  "id": "FP2200 rueda hace zoom",
+  "ok": true
+ },
+ {
+  "id": "FP2200 rueda no desplaza la página",
+  "ok": true
+ },
+ {
+  "id": "FP2200 botón derecho hace pan",
+  "ok": true
+ },
+ {
+  "id": "FP2200 Full screen entra y sale",
+  "ok": true,
+  "info": {
+   "fs1": true,
+   "fs2": false
+  }
+ },
+ {
+  "id": "FP2200 reposo: contadores sin cambio en 4 s",
+  "ok": true,
+  "info": {
+   "g0": "[\"lost:0\",\"recreated:0\",\"released:0\",\"tier:low\",\"contextLost:false\",\"gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\"]",
+   "g1": "[\"lost:0\",\"recreated:0\",\"released:0\",\"tier:low\",\"contextLost:false\",\"gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\"]"
+  }
+ },
+ {
+  "id": "FP2200 action: arranca",
+  "ok": true,
+  "info": {
+   "a0": "{\"s\":\"idle\",\"ph\":\"idle\",\"t\":0,\"d\":12.75,\"btn\":\"See it in action\",\"hud\":\"Illustrative sequence\"}",
+   "a1": "{\"s\":\"playing\",\"ph\":\"conveying\",\"t\":4.3,\"d\":12.75,\"btn\":\"Stop\",\"hud\":\"Conveyor running · 1.4 m³ batch Illustrative sequence\"}"
+  }
+ },
+ {
+  "id": "FP2200 action: cambiar paso/opción durante la secuencia deja estado coherente",
+  "ok": true,
+  "info": {
+   "a2": "{\"s\":\"done\",\"ph\":\"done\",\"t\":12.8,\"d\":12.75,\"btn\":\"Play again\",\"hud\":\"Loaded · 1.4 m³ batch Illustrative sequence\"}",
+   "a3": "{\"s\":\"idle\",\"ph\":\"idle\",\"t\":0,\"d\":12.75,\"btn\":\"See it in action\",\"hud\":\"Loaded · 1.4 m³ batchIllustrative sequence\"}"
+  }
+ },
+ {
+  "id": "FP2200 action: fin natural vuelve a reposo",
+  "ok": false,
+  "info": "{\"s\":\"playing\",\"ph\":\"discharging\",\"t\":10.8,\"d\":12.75,\"btn\":\"Stop\",\"hud\":\"Loading the vehicle · 1.4 m³ batch Illustrative sequence\"}"
+ },
+ {
+  "id": "FP2200 action: repetir",
+  "ok": true,
+  "info": "{\"s\":\"idle\",\"ph\":\"idle\",\"t\":0,\"d\":12.75,\"btn\":\"See it in action\",\"hud\":\"Loading the vehicle · 1.4 m³ batchIllustrative sequence\"}"
+ },
+ {
+  "id": "FP2200 action: cambiar modelo durante la secuencia",
+  "ok": true,
+  "info": "{\"s\":\"idle\",\"ph\":\"idle\",\"t\":0,\"d\":12.75,\"btn\":\"See it in action\",\"hud\":\"Loading the vehicle · 1.4 m³ batchIllustrative sequence\"}"
+ },
+ {
+  "id": "FP2200 visor: consola/red limpia",
+  "ok": true,
+  "info": {
+   "e": [],
+   "pe": [],
+   "bad": []
+  }
+ }
+]

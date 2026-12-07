@@ -1,0 +1,576 @@
+[
+ {
+  "id": "carga config rica",
+  "ok": true,
+  "info": {
+   "total": 509600
+  }
+ },
+ {
+  "id": "modal price-details: foco entra",
+  "ok": true,
+  "info": "BUTTON#"
+ },
+ {
+  "id": "modal price-details: entra en pantalla",
+  "ok": true
+ },
+ {
+  "id": "modal price-details: foco atrapado (40 Tab)",
+  "ok": false
+ },
+ {
+  "id": "modal price-details: Escape cierra",
+  "ok": true
+ },
+ {
+  "id": "modal price-details: foco vuelve al botón",
+  "ok": true,
+  "info": "BUTTON#price-details-btn.link-btn"
+ },
+ {
+  "id": "modal price-details: clic fuera cierra",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "modal summary-modal: foco entra",
+  "ok": true,
+  "info": "BUTTON#"
+ },
+ {
+  "id": "modal summary-modal: entra en pantalla",
+  "ok": true
+ },
+ {
+  "id": "modal summary-modal: foco atrapado (40 Tab)",
+  "ok": false
+ },
+ {
+  "id": "modal summary-modal: Escape cierra",
+  "ok": true
+ },
+ {
+  "id": "modal summary-modal: foco vuelve al botón",
+  "ok": true,
+  "info": "BUTTON#summary-button.btn btn-ghost"
+ },
+ {
+  "id": "modal summary-modal: clic fuera cierra",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "modal quote: foco entra",
+  "ok": true,
+  "info": "INPUT#q-name"
+ },
+ {
+  "id": "modal quote: entra en pantalla",
+  "ok": true
+ },
+ {
+  "id": "modal quote: foco atrapado (40 Tab)",
+  "ok": false
+ },
+ {
+  "id": "modal quote: Escape cierra",
+  "ok": true
+ },
+ {
+  "id": "modal quote: foco vuelve al botón",
+  "ok": true,
+  "info": "BUTTON#quote-button.btn btn-primary"
+ },
+ {
+  "id": "modal quote: clic fuera cierra",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "modal share-modal: foco entra",
+  "ok": true,
+  "info": "BUTTON#"
+ },
+ {
+  "id": "modal share-modal: entra en pantalla",
+  "ok": true
+ },
+ {
+  "id": "modal share-modal: foco atrapado (40 Tab)",
+  "ok": false
+ },
+ {
+  "id": "modal share-modal: Escape cierra",
+  "ok": true
+ },
+ {
+  "id": "modal share-modal: foco vuelve al botón",
+  "ok": true,
+  "info": "BUTTON#share-button.btn btn-ghost btn-sm share-btn"
+ },
+ {
+  "id": "modal share-modal: clic fuera cierra",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "modal compare: foco entra",
+  "ok": true,
+  "info": "BUTTON#"
+ },
+ {
+  "id": "modal compare: entra en pantalla",
+  "ok": true
+ },
+ {
+  "id": "modal compare: foco atrapado (40 Tab)",
+  "ok": false
+ },
+ {
+  "id": "modal compare: Escape cierra",
+  "ok": true
+ },
+ {
+  "id": "modal compare: foco vuelve al botón",
+  "ok": true,
+  "info": "BUTTON#compare-fab.compare-fab"
+ },
+ {
+  "id": "modal compare: clic fuera cierra",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "price details: suma líneas = total = oráculo",
+  "ok": true,
+  "info": {
+   "sum": 509600,
+   "total": "€509,600"
+  }
+ },
+ {
+  "id": "summary: suma = total",
+  "ok": true,
+  "info": {
+   "sum": 509600,
+   "total": "€509,600",
+   "heads": [
+    "Aggregates4 extras · €73,100",
+    "Mixing & water1 extra · €8,500",
+    "Cement & conveyor3 extras · €26,500",
+    "Payment & power1 extra · €32,000",
+    "Finish1 extra · €3,500"
+   ]
+  }
+ },
+ {
+  "id": "summary: sin texto sospechoso",
+  "ok": true
+ },
+ {
+  "id": "copy summary: portapapeles con total",
+  "ok": true,
+  "info": {
+   "len": 2602,
+   "toast": "Summary copied"
+  }
+ },
+ {
+  "id": "copy summary: sin texto sospechoso",
+  "ok": true
+ },
+ {
+  "id": "share: copia enlace",
+  "ok": true,
+  "info": {
+   "clip": "https://fibo-collect-demo.matiascolimodio.workers.dev/?model=FP2200&inliner_config=10x8&hopper_cover=automated&vibrators=8&moisture_probes=5&additive_pumps=4&winter_package=1&silo_size=57&conveyor_length=14&discharge_height=3.6&minimix_kit=1&generator=1&custom_color=ral_5010",
+   "btns": [
+    "BUTTON:Close",
+    "INPUT:Configuration link",
+    "BUTTON:Copy link"
+   ]
+  }
+ },
+ {
+  "id": "share: enlace reproduce selección y total",
+  "ok": true,
+  "info": {
+   "total": 509600
+  }
+ },
+ {
+  "id": "compare: vacío al inicio",
+  "ok": true
+ },
+ {
+  "id": "compare: guarda A",
+  "ok": true,
+  "info": " | dlg:"
+ },
+ {
+  "id": "compare: guarda B",
+  "ok": true,
+  "info": "Saved as Configuration A. | dlg:"
+ },
+ {
+  "id": "compare: contador en botón",
+  "ok": true,
+  "info": "Compare · 2"
+ },
+ {
+  "id": "compare: 3er guardado pide reemplazo explícito",
+  "ok": true,
+  "info": "Saved as Configuration B. | dlg:compare"
+ },
+ {
+  "id": "compare: cancelar reemplazo no cambia",
+  "ok": true
+ },
+ {
+  "id": "compare: 3 columnas",
+  "ok": true,
+  "info": [
+   "Specifications",
+   "Current €340,900",
+   "AConfiguration A €509,600 +€168,700 vs current",
+   "BConfiguration B €410,900 +€70,000 vs current"
+  ]
+ },
+ {
+  "id": "compare: totales Current/A/B presentes",
+  "ok": true,
+  "info": [
+   "€340,900",
+   "€509,600",
+   "€410,900"
+  ]
+ },
+ {
+  "id": "compare: Δ correctos",
+  "ok": true,
+  "info": {
+   "dA": 168700,
+   "dB": 70000,
+   "priceRows": [
+    [
+     "Base price",
+     "€250,000",
+     "€260,000",
+     "€300,000"
+    ],
+    [
+     "Inliner",
+     "—",
+     "€106,000",
+     "—"
+    ],
+    [
+     "Options",
+     "€90,900",
+     "€143,600",
+     "€110,900"
+    ],
+    [
+     "Indicative total",
+     "€340,900",
+     "€509,600",
+     "€410,900"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "compare: sin texto sospechoso",
+  "ok": true
+ },
+ {
+  "id": "compare: Show differences only reduce filas",
+  "ok": true,
+  "info": {
+   "n0": 37,
+   "n1": 24
+  }
+ },
+ {
+  "id": "compare: encabezado fijo al desplazar",
+  "ok": true,
+  "info": {
+   "y0": 276.484375,
+   "y1": 276.484375,
+   "visible": true
+  }
+ },
+ {
+  "id": "compare: Copy link de A abre A",
+  "ok": true,
+  "info": {
+   "clip": "https://fibo-collect-demo.matiascolimodio.workers.dev/?model=FP2200&inliner_config=10x8&hopper_cover=automated&vibrators=8&moisture_probes=5&additive_pumps=4&winter_package=1&silo_size=57&conveyor_length=14&discharge_height=3.6&minimix_kit=1&generator=1&custom_color=ral_5010",
+   "total": 509600,
+   "exp": 509600
+  }
+ },
+ {
+  "id": "compare: Rename no inyecta HTML",
+  "ok": true,
+  "info": [
+   "Specifications",
+   "Current\n€340,900",
+   "A<img src=x onerror=window.__xss=1> 😀 xx\n€509,600\n+€168,700 vs current",
+   "BConfiguration B\n€410,900\n+€70,000 vs current"
+  ]
+ },
+ {
+  "id": "compare: Load B carga B",
+  "ok": false,
+  "info": {
+   "total": 340900,
+   "exp": 410900,
+   "open": [
+    "compare"
+   ]
+  }
+ },
+ {
+  "id": "compare: persiste tras recargar",
+  "ok": true,
+  "info": {
+   "n": 2
+  }
+ },
+ {
+  "id": "compare: Remove quita una",
+  "ok": true,
+  "info": {
+   "n": 1
+  }
+ },
+ {
+  "id": "compare: Pre-built sin texto sospechoso",
+  "ok": true,
+  "info": [
+   "Select this model: FS1200",
+   "Select this model: FS1800",
+   "Select this model: F1200",
+   "Select this model: F1800",
+   "Select this model: F2200",
+   "Select this model: FP1200 + Inliner",
+   "Select this model: FP1800 + Inliner",
+   "Select this model: FP2200 + Inliner"
+  ]
+ },
+ {
+  "id": "compare: elegir modelo pre-armado carga",
+  "ok": false,
+  "info": [
+   "Select this model->FS1800:371900",
+   "Select this model->F1200:372900",
+   "Select this model->F1800:403900",
+   "Select this model->F2200:426900",
+   "Select this model->FP1200:372900",
+   "Select this model->FP1800:393900",
+   "Select this model->FP2200:421900"
+  ]
+ },
+ {
+  "id": "quote: vacío → errores en cada obligatorio y foco en el primero",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-name-err:This field is required.",
+    "q-company-err:This field is required.",
+    "q-email-err:This field is required.",
+    "q-country-err:This field is required.",
+    "q-consent-err:Please accept to continue."
+   ],
+   "inv": [
+    "q-name",
+    "q-company",
+    "q-email",
+    "q-country",
+    "q-consent"
+   ],
+   "focus": "q-name",
+   "status": "",
+   "open": true,
+   "txt": "Request a quote\n\nSend this configuration and indicative price to fibo. You will receive a confirmed offer.\n\nYour configuration: FP2200 + Inliner · Total €509,600 · Indicative price, subject to confirmation by fibo\n\nFull name\n\nThis field is required.\n\nCompany\n\nThis field is required.\n\nEmail\n\nThis field is required.\n\nPhone (optional)\nCountry\n\nThis field is required.\n\nMessage (optional)\nLeave this fi"
+  }
+ },
+ {
+  "id": "quote: email inválido \"foo\" rechazado",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-email-err:Enter a valid email address."
+   ],
+   "posts": 0
+  }
+ },
+ {
+  "id": "quote: email inválido \"foo@\" rechazado",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-email-err:Enter a valid email address."
+   ],
+   "posts": 0
+  }
+ },
+ {
+  "id": "quote: email inválido \"@bar.com\" rechazado",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-email-err:Enter a valid email address."
+   ],
+   "posts": 0
+  }
+ },
+ {
+  "id": "quote: email inválido \"a b@c.com\" rechazado",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-email-err:Enter a valid email address."
+   ],
+   "posts": 0
+  }
+ },
+ {
+  "id": "quote: email inválido \"foo@bar\" rechazado",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-email-err:Enter a valid email address."
+   ],
+   "posts": 0
+  }
+ },
+ {
+  "id": "quote: email inválido \"foo@@bar.com\" rechazado",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-email-err:Enter a valid email address."
+   ],
+   "posts": 0
+  }
+ },
+ {
+  "id": "quote: sin consentimiento rechazado",
+  "ok": true,
+  "info": [
+   "q-consent-err:Please accept to continue."
+  ]
+ },
+ {
+  "id": "quote: solo espacios rechazado",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-name-err:This field is required.",
+    "q-company-err:This field is required."
+   ],
+   "posts": 0
+  }
+ },
+ {
+  "id": "quote: maxlength recorta textos largos",
+  "ok": true,
+  "info": [
+   200,
+   2000,
+   15
+  ]
+ },
+ {
+  "id": "quote: doble clic → un solo POST",
+  "ok": true,
+  "info": {
+   "posts": 1,
+   "during": {
+    "dis": true,
+    "status": "Sending…"
+   }
+  }
+ },
+ {
+  "id": "quote: pantalla de éxito",
+  "ok": true,
+  "info": {
+   "status": "Thank you. Your request has been sent. Reference: AUDIT-INTERCEPT",
+   "txt": "Request a quote\n\nSend this configuration and indicative price to fibo. You will receive a confirmed offer.\n\nYour configuration: FP2200 + Inliner · Total €509,600 · Indicative price, subject to confirm"
+  }
+ },
+ {
+  "id": "quote: POST lleva modelo y total correctos",
+  "ok": true,
+  "info": [
+   "config",
+   "contact",
+   "clientTotal",
+   "locale",
+   "userAgent"
+  ]
+ },
+ {
+  "id": "quote: abort → mensaje de error, formulario abierto y datos conservados",
+  "ok": true,
+  "info": {
+   "status": "Sorry, something went wrong. Please try again later.",
+   "kept": "keep me",
+   "posts": 1
+  }
+ },
+ {
+  "id": "quote: abort → se puede reintentar",
+  "ok": true,
+  "info": {
+   "dis": false
+  }
+ },
+ {
+  "id": "quote: 429 → mensaje de error, formulario abierto y datos conservados",
+  "ok": true,
+  "info": {
+   "status": "Sorry, something went wrong. Please try again later.",
+   "kept": "keep me",
+   "posts": 1
+  }
+ },
+ {
+  "id": "quote: 429 → se puede reintentar",
+  "ok": true,
+  "info": {
+   "dis": false
+  }
+ },
+ {
+  "id": "quote: 500 → mensaje de error, formulario abierto y datos conservados",
+  "ok": true,
+  "info": {
+   "status": "Sorry, something went wrong. Please try again later.",
+   "kept": "keep me",
+   "posts": 1
+  }
+ },
+ {
+  "id": "quote: 500 → se puede reintentar",
+  "ok": true,
+  "info": {
+   "dis": false
+  }
+ },
+ {
+  "id": "consola/red sin errores",
+  "ok": true,
+  "info": {
+   "errsC": [],
+   "pe": [],
+   "bad": [
+    "429 POST https://fibo-collect-demo.matiascolimodio.workers.dev/api/quote",
+    "500 POST https://fibo-collect-demo.matiascolimodio.workers.dev/api/quote"
+   ]
+  }
+ }
+]

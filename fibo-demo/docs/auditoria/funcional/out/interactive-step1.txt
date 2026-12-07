@@ -1,0 +1,124 @@
+a#.skip type= name="Skip to options" 8,-60 137x42  
+a#.skip type= name="Skip to summary" 8,-60 151x42  
+button#share-button.btn.btn-ghost.btn-sm.share-btn type=button name="Share" 1813,8 87x44  
+canvas#. type= name="3D view of the configured fibo Collect station. Us" 0,61 1500x1019  
+button#.icon-btn.pcard-collapse type=button name="Collapse price card" 321,84 44x44  
+button#price-details-btn.link-btn type=button name="Price details" 31,238 101x44  
+button#save-compare-btn.link-btn type=button name="Save to compare" 148,238 129x44  
+button#summary-button.btn.btn-ghost type=button name="Summary" 31,286 105x44  
+button#quote-button.btn.btn-primary type=button name="Request a quote" 144,286 213x44  
+button#action-btn.tb-btn.tb-action type=button name="See it in action" 362,1014 143x44  
+button#cam-btn.tb-btn. type=button name="Cameras" 518,1014 105x44  
+button#.pop-item type=button name="Overview" 0,0 0x0  HID
+button#.pop-item type=button name="Plant" 0,0 0x0  HID
+button#.pop-item type=button name="Conveyor" 0,0 0x0  HID
+button#.pop-item type=button name="Conveyor inlet" 0,0 0x0  HID
+button#.pop-item type=button name="Kiosk" 0,0 0x0  HID
+button#.pop-item type=button name="Silo" 0,0 0x0  HID
+button#.seg-btn type=button name="Site" 638,1014 48x44  
+button#.seg-btn type=button name="Studio" 688,1014 65x44  
+button#.tb-btn.tb-toggle type=button name="Dimensions" 767,1014 124x44  
+button#.tb-btn.tb-toggle type=button name="Vehicle" 894,1014 95x44  
+button#more-btn.tb-btn.tb-icon type=button name="More" 1002,1014 44x44  
+button#.pop-item.pop-switch type=button name="Rotate automatically" 0,0 0x0  HID
+button#.seg-btn type=button name="Auto" 0,0 0x0  HID
+button#.seg-btn type=button name="Low" 0,0 0x0  HID
+button#.seg-btn type=button name="High" 0,0 0x0  HID
+button#credits-btn.pop-item type=button name="Credits" 0,0 0x0  HID
+button#capture-btn.tb-btn.tb-icon type=button name="Save image" 1048,1014 44x44  
+button#fullscreen-btn.tb-btn.tb-icon type=button name="Full screen" 1094,1014 44x44  
+button#compare-fab.compare-fab type=button name="Compare" 1359,1016 125x48  
+button#tab-configure.tab type=button name="Configure" 1517,71 97x44  
+button#tab-technical.tab type=button name="Technical data" 1618,71 128x44  
+button#.step-btn type=button name="1 Model" 1513,128 64x56  
+button#.step-btn type=button name="2 Aggregates" 1579,128 64x56  
+button#.step-btn type=button name="3 Mixing & water" 1645,128 64x64  
+button#.step-btn type=button name="4 Cement & conveyor" 1711,128 64x64  
+button#.step-btn type=button name="5 Payment & power" 1778,128 64x64  
+button#.step-btn type=button name="6 Finish" 1844,128 64x56  
+h2#step-title.step-title type= name="Choose your plant" 1521,240 379x26  
+form#options.step-body type= name="Plant model FS FS1200 2 hoppers, 1,200 L mixer. Co" 1521,317 379x716  
+input#opt-model-FS1200.vh type=radio name="FS1200" 1520,353 1x1  
+input#opt-model-FS1800.vh type=radio name="FS1800" 1714,353 1x1  
+input#opt-model-F1200.vh type=radio name="F1200" 1520,516 1x1  
+input#opt-model-F1800.vh type=radio name="F1800" 1714,516 1x1  
+input#opt-model-F2200.vh type=radio name="F2200" 1520,646 1x1  
+input#opt-model-FP1200.vh type=radio name="FP1200" 1520,777 1x1  
+input#opt-model-FP1800.vh type=radio name="FP1800" 1714,777 1x1  
+input#opt-model-FP2200.vh type=radio name="FP2200" 1520,943 1x1  
+input#opt-inliner_config-10x4.vh type=radio name="10x4" 0,0 0x0 DIS 
+input#opt-inliner_config-10x6.vh type=radio name="10x6" 0,0 0x0 DIS 
+input#opt-inliner_config-10x8.vh type=radio name="10x8" 0,0 0x0 DIS 
+input#opt-inliner_config-15x3.vh type=radio name="15x3" 0,0 0x0 DIS 
+input#opt-inliner_config-15x6.vh type=radio name="15x6" 0,0 0x0 DIS 
+input#opt-inliner_config-25x3.vh type=radio name="25x3" 0,0 0x0 DIS 
+input#opt-inliner_config-25x6.vh type=radio name="25x6" 0,0 0x0 DIS 
+input#opt-fs_application-concrete_screed.vh type=radio name="concrete_screed" 0,0 0x0 DIS 
+input#opt-fs_application-mortar_screed.vh type=radio name="mortar_screed" 0,0 0x0 DIS 
+input#opt-hopper_extended_sides.vh type=checkbox name="on" 0,0 0x0  
+input#opt-hopper_cover-none.vh type=radio name="none" 0,0 0x0  
+input#opt-hopper_cover-pvc_manual.vh type=radio name="pvc_manual" 0,0 0x0  
+input#opt-hopper_cover-automated.vh type=radio name="automated" 0,0 0x0  
+button#.qty-btn.dec type=button name="Decrease Hopper vibrators" 0,0 0x0 DIS HID
+button#.qty-btn.inc type=button name="Increase Hopper vibrators" 0,0 0x0  HID
+button#.qty-btn.dec type=button name="Decrease Bulk bag splitters" 0,0 0x0 DIS HID
+button#.qty-btn.inc type=button name="Increase Bulk bag splitters" 0,0 0x0  HID
+button#.qty-btn.dec type=button name="Decrease Moisture probes" 0,0 0x0 DIS HID
+button#.qty-btn.inc type=button name="Increase Moisture probes" 0,0 0x0  HID
+button#.qty-btn.dec type=button name="Decrease Additive pumps" 0,0 0x0 DIS HID
+button#.qty-btn.inc type=button name="Increase Additive pumps" 0,0 0x0  HID
+input#opt-fibre_dispenser.vh type=checkbox name="on" 0,0 0x0  
+input#opt-cement_preweighing.vh type=checkbox name="on" 0,0 0x0  
+input#opt-silo_weighing_cells.vh type=checkbox name="on" 0,0 0x0  
+input#opt-dust_filter.vh type=checkbox name="on" 0,0 0x0  
+input#opt-wattmeter.vh type=checkbox name="on" 0,0 0x0  
+input#opt-frequency_converter.vh type=checkbox name="on" 0,0 0x0  
+input#opt-noise_isolation.vh type=checkbox name="on" 0,0 0x0  
+input#opt-recycled_water_pump.vh type=checkbox name="on" 0,0 0x0  
+input#opt-telescopic_chute.vh type=checkbox name="on" 0,0 0x0  
+input#opt-ph_neutraliser.vh type=checkbox name="on" 0,0 0x0  
+input#opt-extra_water_storage.vh type=checkbox name="on" 0,0 0x0  
+input#opt-self_cleaning.vh type=checkbox name="on" 0,0 0x0 DIS 
+input#opt-water_recycling.vh type=checkbox name="on" 0,0 0x0 DIS 
+input#opt-winter_package.vh type=checkbox name="on" 0,0 0x0  
+input#opt-water_heater.vh type=checkbox name="on" 0,0 0x0  
+input#opt-water_temp_sensor.vh type=checkbox name="on" 0,0 0x0  
+input#opt-silo_size-30.vh type=radio name="30" 0,0 0x0  
+input#opt-silo_size-57.vh type=radio name="57" 0,0 0x0  
+input#opt-big_bag_silo.vh type=checkbox name="on" 0,0 0x0  
+input#opt-conveyor_type-hydraulic_1000.vh type=radio name="hydraulic_1000" 0,0 0x0  
+input#opt-conveyor_type-fixed_1000.vh type=radio name="fixed_1000" 0,0 0x0  
+input#opt-conveyor_type-fixed_800.vh type=radio name="fixed_800" 0,0 0x0  
+input#opt-conveyor_length-6.vh type=radio name="6" 0,0 0x0  
+input#opt-conveyor_length-8.vh type=radio name="8" 0,0 0x0  
+input#opt-conveyor_length-10.vh type=radio name="10" 0,0 0x0  
+input#opt-conveyor_length-12.vh type=radio name="12" 0,0 0x0  
+input#opt-conveyor_length-14.vh type=radio name="14" 0,0 0x0  
+input#opt-discharge_height.range type=range name="2.2" 0,0 0x0  HID
+input#opt-pivoting_conveyor.vh type=checkbox name="on" 0,0 0x0  
+input#opt-minimix_kit.vh type=checkbox name="on" 0,0 0x0  
+input#opt-aggregate_bypass_conveyor.vh type=checkbox name="on" 0,0 0x0 DIS 
+input#opt-payment_card.vh type=checkbox name="on" 0,0 0x0 DIS 
+input#opt-payment_rfid.vh type=checkbox name="on" 0,0 0x0  
+input#opt-payment_pos_barcode.vh type=checkbox name="on" 0,0 0x0  
+input#opt-payment_manager.vh type=checkbox name="on" 0,0 0x0  
+input#opt-fibo_link.vh type=checkbox name="on" 0,0 0x0 DIS 
+input#opt-api_integration.vh type=checkbox name="on" 0,0 0x0  
+input#opt-generator.vh type=checkbox name="on" 0,0 0x0  
+input#opt-custom_color-fibo_yellow.vh type=radio name="fibo_yellow" 0,0 0x0  
+input#opt-custom_color-ral_9010.vh type=radio name="ral_9010" 0,0 0x0  
+input#opt-custom_color-ral_5010.vh type=radio name="ral_5010" 0,0 0x0  
+input#opt-custom_color-ral_6005.vh type=radio name="ral_6005" 0,0 0x0  
+input#opt-custom_color-ral_7016.vh type=radio name="ral_7016" 0,0 0x0  
+input#opt-custom_color-ral_3020.vh type=radio name="ral_3020" 0,0 0x0  
+section#summary.summary type= name="Configuration summaryModelF1200Mixer1,200 L (800 L" 0,0 0x0  HID
+button#.btn type=button name="Copy summary" 0,0 0x0  HID
+button#step-prev.btn.btn-ghost type=button name="Previous" 1517,1024 106x44 DIS 
+button#step-next.btn.btn-primary type=button name="Next: Aggregates" 1724,1024 180x44  
+div#pane-technical.pane.pane-tech type= name="Technical dataCurrent configuration. Each value sh" 0,0 0x0  HID
+button#.icon-btn.modal-close type=button name="Close price details" 0,0 0x0  HID
+button#details-save-compare.link-btn type=button name="Save to compare" 0,0 0x0  HID
+button#details-summary.btn.btn-ghost type=button name="Summary" 0,0 0x0  HID
+button#details-quote.btn.btn-primary type=button name="Request a quote" 0,0 0x0  HID
+button#.bar-price type=button name="Price details" 0,0 0x0  HID
+button#bar-primary.btn.btn-primary type=button name="Next" 0,0 0x0  HID
