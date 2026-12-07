@@ -50,10 +50,10 @@ describe('entorno del predio', () => {
           // nada (ni cordones, ni canteros, ni postes) sobre la salida
           expect(L.solids.filter((o) => overlaps(o, d)).map((o) => o.name), `${tag}: salida obstruida`).toEqual([]);
         }
-        // dentro del alcance de la cámara solo hay cosas bajas, postes delgados y los boxes (que se desvanecen de cerca)
+        // dentro del alcance de la cámara solo hay cosas bajas, postes delgados, y los boxes y autos (que se desvanecen de cerca)
         for (const o of L.solids) {
           if (!overlaps(o, L.reach)) continue;
-          if (o.kind === 'pole' || o.kind === 'bay') continue;
+          if (o.kind === 'pole' || o.kind === 'bay' || o.kind === 'car') continue;
           expect(o.h, `${tag}: ${o.name} (${o.kind}) alto dentro del alcance`).toBeLessThanOrEqual(ENV.lowMax);
         }
         // boxes de áridos: del lado −X, separados del cerco

@@ -41,7 +41,7 @@ export const ENV = {
 };
 
 export interface Rect { x0: number; x1: number; z0: number; z1: number }
-export type SolidKind = 'shed' | 'office' | 'tree' | 'pole' | 'bay' | 'low' | 'box';
+export type SolidKind = 'shed' | 'office' | 'tree' | 'pole' | 'bay' | 'low' | 'box' | 'car';
 /** Volumen del entorno (para tests de superposición y para las sombras). */
 export interface Solid extends Rect { name: string; kind: SolidKind; h: number }
 
@@ -55,12 +55,15 @@ export interface Shed extends Rect {
   row: number;
   seed: number;
 }
+/** `near`: árbol de alineación (el más cercano a la cámara, aunque fuera de su alcance): lleva más tarjetas. */
 export interface Tree { x: number; z: number; h: number; species: 0 | 1; rot: number; near: boolean }
 export interface Pole { x: number; z: number; h: number; arm: number; kind: 'lamp' | 'sign'; sign?: number }
 export interface Bay extends Rect { fill: 'sand' | 'gravel' | 'empty' }
 /** Mercadería del corralón sobre pallets (baja: no puede contener la cámara). */
 export interface Stock extends Rect { h: number; kind: 'bags' | 'blocks' | 'bricks' | 'bigbag' }
 export interface Hedge extends Rect { h: number }
+/** Auto estacionado (más alto que 1,3 m: se desvanece de cerca, como los boxes). */
+export interface Car { x: number; z: number; rot: number; model: 0 | 1; color: number }
 
 export interface Layout {
   yard: Box2;
@@ -78,6 +81,7 @@ export interface Layout {
   bays: { back: Rect; side: 1 | -1; cells: Bay[]; walls: Rect[] };
   stock: Stock[];
   hedges: Hedge[];
+  cars: Car[];
   /** Líneas pintadas: [x0, z0, x1, z1, ancho]. */
   marks: [number, number, number, number, number][];
   solids: Solid[];
@@ -211,7 +215,7 @@ export function surroundingsLayout(plan: Plan): Layout {
   const trees: Tree[] = farTrees.slice();
   const r = rng(77);
   const E = ENV.envelope, tN = E.zMax + ENV.reach + 5, tS = E.zMin - ENV.reach - 5, tE = E.xMax + ENV.reach + 5;
-  const row = (x: number, z: number) => trees.push({ x, z, h: 8 + r() * 3.5, species: 0, rot: r() * Math.PI, near: false });
+  const row = (x: number, z: number) => trees.push({ x, z, h: 8 + r() * 3.5, species: 0, rot: r() * Math.PI, near: true });
   for (let x = -214; x <= 250; x += 15) {
     if (Math.abs(x - ENV.east) < 12) continue;
     row(x + (r() - 0.5) * 3, tN);
@@ -292,6 +296,15 @@ export function surroundingsLayout(plan: Plan): Layout {
   // estacionamiento en batería contra el cantero del este y frente a los galpones de la primera hilera
   const pz0 = Math.max(Y.zMin, roads.s.z1 + sw + vg + 2), pz1 = Math.min(Y.zMax + 6, roads.n.z0 - sw - vg - 2), px = xE - sw - vg;
   for (let z = pz0; z <= pz1; z += 2.5) marks.push([px - 5, z, px - 0.1, z, 0.1]);
+  // autos en esos lugares (de punta contra el cantero) y frente al galpón del corralón
+  const cars: Car[] = [];
+  const cr = rng(31337);
+  const slots = Math.floor((pz1 - pz0) / 2.5);
+  for (let i = 0; i < slots && cars.length < 4; i++) {
+    if (cr() < 0.45) continue;
+    cars.push({ x: px - 2.7 + (cr() - 0.5) * 0.3, z: pz0 + 2.5 * (i + 0.5), rot: Math.PI / 2 + (cr() - 0.5) * 0.06 + (cr() < 0.25 ? Math.PI : 0), model: cr() < 0.55 ? 0 : 1, color: Math.floor(cr() * 6) });
+  }
+  for (let i = 0; i < 3; i++) cars.push({ x: ENV.west + 9 + (cr() - 0.5) * 0.4, z: 2 + i * 2.6 + (i === 2 ? 2.6 : 0), rot: -Math.PI / 2 + (cr() - 0.5) * 0.06, model: i === 1 ? 1 : 0, color: Math.floor(cr() * 6) });
   for (const s of sheds) {
     if (s.row !== 0) continue;
     if (s.front === 's') for (let x = s.x0 + 1; x <= s.x1 - 1; x += 2.5) marks.push([x, s.z0 - 20, x, s.z0 - 15, 0.1]);
@@ -301,6 +314,7 @@ export function surroundingsLayout(plan: Plan): Layout {
 
   const solids: Solid[] = [];
   for (const [i, t] of stock.entries()) solids.push({ ...t, name: `pallet-${i}`, kind: 'low' });
+  for (const [i, c] of cars.entries()) solids.push({ ...rect(c.x - 2.3, c.x + 2.3, c.z - 1.05, c.z + 1.05), name: `auto-${i}`, kind: 'car', h: 1.6 });
   for (const [i, t] of hedges.entries()) solids.push({ ...t, name: `seto-${i}`, kind: 'low' });
   for (const [i, s] of sheds.entries()) solids.push({ ...s, name: `galpon-${i}`, kind: 'shed' });
   solids.push({ ...office, name: 'oficina', kind: 'office' });
@@ -309,5 +323,5 @@ export function surroundingsLayout(plan: Plan): Layout {
   for (const [i, w] of walls.entries()) solids.push({ ...w, name: `box-muro-${i}`, kind: 'bay', h: B.rows * 0.8 });
   for (const [i, s] of sidewalks.entries()) solids.push({ ...s, name: `vereda-${i}`, kind: 'low', h: ENV.curb });
   for (const [i, s] of lawns.entries()) solids.push({ ...s, name: `cantero-${i}`, kind: 'low', h: ENV.curb });
-  return { yard: Y, reach, roads, driveways, lawns, sidewalks, sheds, office, trees, poles, bays, stock, hedges, marks, solids };
+  return { yard: Y, reach, roads, driveways, lawns, sidewalks, sheds, office, trees, poles, bays, stock, hedges, cars, marks, solids };
 }

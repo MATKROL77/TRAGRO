@@ -132,6 +132,71 @@ async function bleed(png, passes = 6) {
   return sharp(data, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
 }
 
+/**
+ * Autos estacionados: modelos low-poly CC BY 4.0 de Sketchfab (vía Objaverse), sin marcas ni patentes legibles.
+ * Se aplanan a una sola malla sin texturas: el color de cada material pasa a color por vértice y el de la
+ * carrocería (el material de mayor superficie) queda blanco para teñirlo por instancia en la escena.
+ * Largo a lo largo de Z, apoyados en y = 0 y centrados.
+ */
+const CARS = [
+  { name: 'car_a', uid: '9540ab3579ef46c5a81128f64f07f058', dir: '000-000', length: 4.45 },
+  { name: 'car_b', uid: 'b7e6963f9fa144cc84c3a10f93933f86', dir: '000-000', length: 3.75 },
+];
+async function carGeometry(c) {
+  const file = await get(`https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/${c.dir}/${c.uid}.glb`, join(cache, 'cars', `${c.uid}.glb`));
+  const { ALL_EXTENSIONS } = await import('@gltf-transform/extensions');
+  const doc = await new NodeIO().registerExtensions(ALL_EXTENSIONS).read(file);
+  const pos = [], nor = [], col = [], idx = [];
+  const area = new Map();
+  const parts = [];
+  for (const node of doc.getRoot().listNodes()) {
+    const mesh = node.getMesh();
+    if (!mesh) continue;
+    const m = node.getWorldMatrix();
+    for (const prim of mesh.listPrimitives()) {
+      const P = prim.getAttribute('POSITION'), N = prim.getAttribute('NORMAL'), I = prim.getIndices();
+      const mat = prim.getMaterial();
+      const key = mat ? mat.getName() : '-';
+      const base = pos.length / 3;
+      const v = [0, 0, 0];
+      for (let i = 0; i < P.getCount(); i++) {
+        P.getElement(i, v);
+        pos.push(m[0] * v[0] + m[4] * v[1] + m[8] * v[2] + m[12], m[1] * v[0] + m[5] * v[1] + m[9] * v[2] + m[13], m[2] * v[0] + m[6] * v[1] + m[10] * v[2] + m[14]);
+        if (N) N.getElement(i, v); else v[0] = v[2] = 0, v[1] = 1;
+        const n = [m[0] * v[0] + m[4] * v[1] + m[8] * v[2], m[1] * v[0] + m[5] * v[1] + m[9] * v[2], m[2] * v[0] + m[6] * v[1] + m[10] * v[2]];
+        const l = Math.hypot(...n) || 1;
+        nor.push(n[0] / l, n[1] / l, n[2] / l);
+      }
+      const n = I ? I.getCount() : P.getCount();
+      const first = idx.length;
+      for (let i = 0; i < n; i++) idx.push(base + (I ? I.getScalar(i) : i));
+      let a = 0;
+      for (let i = first; i < idx.length; i += 3) {
+        const [p, q, r] = [idx[i], idx[i + 1], idx[i + 2]].map((k) => [pos[k * 3], pos[k * 3 + 1], pos[k * 3 + 2]]);
+        const u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], w = [r[0] - p[0], r[1] - p[1], r[2] - p[2]];
+        a += Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) / 2;
+      }
+      area.set(key, (area.get(key) ?? 0) + a);
+      // vidrios: oscuros (en los originales son claros y translúcidos; acá la malla es opaca)
+      const glass = /glass|vidrio|window/i.test(key) || (mat && mat.getAlphaMode() === 'BLEND');
+      parts.push({ key, base, count: P.getCount(), color: glass ? [0.03, 0.04, 0.05] : mat ? mat.getBaseColorFactor().slice(0, 3) : [0.5, 0.5, 0.5] });
+    }
+  }
+  const body = [...area.entries()].sort((a, b) => b[1] - a[1])[0][0];
+  for (const p of parts) for (let i = 0; i < p.count; i++) col.push(...(p.key === body ? [1, 1, 1] : p.color));
+  // largo sobre Z, escala al largo real, apoyo en y = 0 y centro en XZ
+  const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < pos.length; i += 3) for (let k = 0; k < 3; k++) { min[k] = Math.min(min[k], pos[i + k]); max[k] = Math.max(max[k], pos[i + k]); }
+  const swap = max[0] - min[0] > max[2] - min[2];
+  const s = c.length / Math.max(max[0] - min[0], max[2] - min[2]);
+  for (let i = 0; i < pos.length; i += 3) {
+    const x = (pos[i] - (min[0] + max[0]) / 2) * s, y = (pos[i + 1] - min[1]) * s, z = (pos[i + 2] - (min[2] + max[2]) / 2) * s;
+    pos[i] = swap ? -z : x; pos[i + 1] = y; pos[i + 2] = swap ? x : z;
+    if (swap) { const nx = nor[i]; nor[i] = -nor[i + 2]; nor[i + 2] = nx; }
+  }
+  return { pos, nor, col, idx, body, size: [(swap ? max[2] - min[2] : max[0] - min[0]) * s, (max[1] - min[1]) * s, c.length] };
+}
+
 const TREES = ['jacaranda_tree', 'island_tree_02'];
 const tiers = [
   { suffix: '512', cell: 256, clad: 512, normal: 0, grass: 512, paving: 256 },
@@ -172,6 +237,18 @@ for (const t of tiers) {
   quad('grass', doc.createMaterial('grass').setBaseColorTexture(tex('grass', grass)).setRoughnessFactor(1).setMetallicFactor(0));
   quad('paving', doc.createMaterial('paving').setBaseColorTexture(tex('paving', paving)).setRoughnessFactor(0.9).setMetallicFactor(0));
   quad('trees', doc.createMaterial('trees').setBaseColorTexture(tex('trees', atlas)).setRoughnessFactor(0.9).setMetallicFactor(0).setAlphaMode('MASK').setAlphaCutoff(0.5).setDoubleSided(true));
+  const carMat = doc.createMaterial('car').setRoughnessFactor(0.45).setMetallicFactor(0.3);
+  for (const c of CARS) {
+    const g = await carGeometry(c);
+    const prim = doc.createPrimitive()
+      .setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(new Float32Array(g.pos)))
+      .setAttribute('NORMAL', doc.createAccessor().setType('VEC3').setArray(new Float32Array(g.nor)))
+      .setAttribute('COLOR_0', doc.createAccessor().setType('VEC3').setNormalized(true).setArray(new Uint8Array(g.col.map((v) => Math.round(Math.min(1, Math.max(0, v)) ** (1 / 2.2) * 255)))))
+      .setIndices(doc.createAccessor().setType('SCALAR').setArray(new Uint16Array(g.idx)))
+      .setMaterial(carMat);
+    scene.addChild(doc.createNode(c.name).setMesh(doc.createMesh(c.name).addPrimitive(prim)));
+    if (t.suffix === '1k') console.log(c.name, 'tamaño (m):', g.size.map((v) => +v.toFixed(2)), 'triángulos:', g.idx.length / 3, 'carrocería:', g.body);
+  }
   doc.createExtension((await import('@gltf-transform/extensions')).EXTTextureWebP).setRequired(true);
   const io = new NodeIO().registerExtensions((await import('@gltf-transform/extensions')).ALL_EXTENSIONS);
   const glb = await io.writeBinary(doc);
