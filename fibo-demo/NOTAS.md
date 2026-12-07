@@ -225,3 +225,8 @@ Todo lo de esta sección es **ambientación de escena (supuesto)**: ninguna medi
 - El arbolado lejano (cortinas y grupos, a más de 100 m) sigue en tarjetas, con la normal sin invertir por la cara de atrás: todos los planos de un árbol reciben la misma luz (antes uno quedaba claro y el cruzado casi negro). Se quitó el descarte de tarjetas de canto.
 - Tono y tamaño varían por árbol (deterministas por posición). Capturas: `docs/capturas/entorno-arboles-*.jpg` (high y low).
 
+
+### Tornillo de cemento centrado por construcción (tanda 8, pedido del usuario)
+
+- El eje del tornillo es la recta entre la vertical de la boca del cono del silo y la vertical de la entrada de cemento del mezclador (`screwAxis` y `cementInlet` en `pipes.ts`); boca de carga, bridas, poste, manga y motorreductor cuelgan de ese eje. El desvío que se veía venía de piezas cuadradas giradas (boca de carga y transición de descarga más anchas que el tubo) y de una riostra inclinada del poste: ahora la boca y la descarga son piezas de revolución coaxiales con sus verticales, la cola del tubo es corta (0,30 m más allá del eje de la boca) y el poste es vertical bajo el eje, con silleta y abrazadera.
+- Motorreductor acortado a 0,44 m desde la descarga. Test nuevo: desvío lateral eje–boca del silo, eje–entrada del mezclador y eje–poste ≤ 1 cm en los 8 modelos × 2 silos × con y sin opcionales (incluido big bag silo). Medidas publicadas sin cambios.

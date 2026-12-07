@@ -32,7 +32,9 @@ export function segDist(p1: P3, q1: P3, p2: P3, q2: P3): number {
 }
 
 /** Hasta dónde llega el motorreductor del tornillo, medido desde la bajada al mezclador (m). */
-export const SCREW_DRIVE_END = 0.5;
+export const SCREW_DRIVE_END = 0.44;
+/** Cola del tubo más allá del eje de la boca de carga (≈ radio de la boca + 1 diámetro del tubo). */
+export const SCREW_TAIL = 0.3;
 
 /** Eje del tornillo de cemento: de la boca bajo el cono del silo a la bajada sobre la tapa del mezclador. */
 export function screwAxis(cfg: FiboConfig, plan: Plan): { ux: number; uz: number; reach: number; radius: number; at(t: number, back?: number): P3; seg: Seg } {
@@ -45,7 +47,7 @@ export function screwAxis(cfg: FiboConfig, plan: Plan): { ux: number; uz: number
   const radius = cfg.parts.cement_screw.diameter.value / 2;
   const at = (t: number, back = 0): P3 => [x + ux * (reach * t - back), SC.outlet_y + (SC.inlet_y - SC.outlet_y) * t, z + uz * (reach * t - back)];
   // incluye el motorreductor del extremo de descarga y las bridas (radio × 1,5)
-  return { ux, uz, reach, radius, at, seg: { a: at(0, 0.35), b: at(1, -SCREW_DRIVE_END), r: radius * 1.5 } };
+  return { ux, uz, reach, radius, at, seg: { a: at(0, SCREW_TAIL + 0.08), b: at(1, -SCREW_DRIVE_END), r: radius * 1.5 } };
 }
 
 /**
@@ -222,4 +224,18 @@ export function bypassZ(startZ: number, boxLength: number, boxes: number, ratio:
 export function bypassBox(length: number, outletY: number, z: number, beltWidth: number): { xMin: number; xMax: number; zMin: number; zMax: number; yMax: number } {
   const pl = Math.sqrt(Math.max(0, length * length - (outletY - BYPASS.tailY) ** 2));
   return { xMin: -BYPASS.tailX - pl - 0.2 - BYPASS.bayHalf, xMax: -BYPASS.tailX, zMin: z - Math.max(BYPASS.bayHalf, beltWidth / 2 + 0.9), zMax: z + Math.max(BYPASS.bayHalf, beltWidth / 2 + 0.9), yMax: outletY + 0.4 };
+}
+
+/** Entrada de cemento sobre la tapa del mezclador (x, z): la vertical por la que baja la descarga del tornillo. */
+export function cementInlet(cfg: FiboConfig, plan: Plan): [number, number] {
+  const { x, z } = plan.silo;
+  const dl = Math.hypot(x, z) || 1;
+  const k = plan.model.geometry_3d.mixer_drum_diameter * cfg.visual_details.screw.inlet_offset_ratio;
+  return [(x / dl) * k, (z / dl) * k];
+}
+
+/** Distancia horizontal de un punto (x, z) a la recta que contiene el eje del tornillo. */
+export function lateralOffset(cfg: FiboConfig, plan: Plan, px: number, pz: number): number {
+  const sc = screwAxis(cfg, plan), a = sc.at(0);
+  return Math.abs((px - a[0]) * sc.uz - (pz - a[2]) * sc.ux);
 }
