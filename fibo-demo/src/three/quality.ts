@@ -28,7 +28,8 @@ export const TIERS: Record<Tier, TierSettings> = {
 export const ORDER: Tier[] = ['low', 'medium', 'high'];
 
 const WEAK_GPU = /(swiftshader|llvmpipe|softpipe|mali-[gt]?[0-9]{1,2}\b|mali-4|adreno \(tm\) [1-5][0-9]{2}\b|powervr|sgx|intel\(r\) (hd|uhd) graphics( [1-6][0-9]{2})?\b|intel hd|gma|apple a[7-9]\b|videocore)/i;
-const STRONG_GPU = /(nvidia|geforce|rtx|gtx|quadro|radeon (rx|pro)|apple m[1-9]|apple gpu|iris xe|arc a)/i;
+// Solo GPU dedicadas (y Apple M): las integradas (Iris Xe, Radeon Graphics/Vega) y las desconocidas arrancan en medium.
+const STRONG_GPU = /(nvidia|geforce|rtx|gtx|quadro|radeon (rx|pro)|apple m[1-9]|apple gpu|arc a)/i;
 
 export interface HardwareInfo { cores: number; memory: number | undefined; coarse: boolean; screen: number; gpu: string }
 
@@ -59,7 +60,6 @@ export function detectTier(hw: HardwareInfo): Tier {
   }
   if (weak || hw.cores <= 2 || (hw.memory !== undefined && hw.memory <= 2)) return 'low';
   if (strong && hw.cores >= 6 && (hw.memory ?? 8) >= 8) return 'high';
-  if (hw.cores >= 8 && (hw.memory ?? 8) >= 8 && !/intel/i.test(hw.gpu)) return 'high';
   return 'medium';
 }
 

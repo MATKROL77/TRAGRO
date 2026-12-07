@@ -178,7 +178,17 @@ export function buildRoad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   const legX = inlet.x + (plan.conveyor.endX - inlet.x) * cfg.parts.conveyor.support_position_ratio.value - ln.x;
   // con la cinta pivotante los caballetes barren el piso: sin bolardos en su recorrido
   if (!plan.conveyor.pivot && legX > bx - 3) for (const dz of [-1, 1]) bollards.push(mat4(Math.min(bx + 0.3, legX + 0.9), B.h / 2, inlet.z + dz * (plan.conveyor.frameWidth / 2 + 0.45)));
-  kit.inst(new CylinderGeometry(B.r, B.r, B.h, 14), 'hazard', bollards);
+  // cinta pivotante: ningún bolardo dentro del arco que barre la cinta (radio ≈ largo en planta, entre el punto 1 y el 2)
+  const cv = plan.conveyor;
+  const swept = (m: Matrix4) => {
+    if (!cv.pivot || Math.abs(cv.pivotAngle) < 0.02) return false;
+    const p = new Vector3().setFromMatrixPosition(m);
+    const dx = p.x + ln.x - cv.inlet.x, dz = p.z - cv.inlet.z;
+    const r = Math.hypot(dx, dz), a = Math.atan2(-dz, dx);
+    const a0 = Math.min(0, cv.pivotAngle) - 0.2, a1 = Math.max(0, cv.pivotAngle) + 0.2;
+    return r < cv.planLength + 1.6 && a > a0 && a < a1;
+  };
+  kit.inst(new CylinderGeometry(B.r, B.r, B.h, 14), 'hazard', bollards.filter((m) => !swept(m)));
   // carteles: altura máxima en la entrada, advertencia antes del kiosco
   const sign = (u0: number, x: number, z: number, h: number) => {
     kit.cyl('galv', 0.035, 0.035, h, x, h / 2, z, 'y', 10);

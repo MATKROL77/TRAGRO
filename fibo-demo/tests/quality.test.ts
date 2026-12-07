@@ -11,6 +11,11 @@ describe('calidad adaptativa', () => {
     expect(detectTier(hw({ gpu: 'Apple M2' }))).toBe('high');
     expect(detectTier(hw({ cores: 4, memory: 8, gpu: 'Intel(R) Iris(R) Xe Graphics' }))).toBe('medium');
     expect(detectTier(hw({ cores: 2 }))).toBe('low');
+    // integradas o desconocidas: medium (sube solo si se redujo y el frame time lo permite)
+    expect(detectTier(hw({ cores: 12, memory: 16, gpu: 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11)' }))).toBe('medium');
+    expect(detectTier(hw({ cores: 16, memory: 16, gpu: 'ANGLE (AMD, AMD Radeon(TM) Graphics Direct3D11)' }))).toBe('medium');
+    expect(detectTier(hw({ cores: 16, memory: 16, gpu: '' }))).toBe('medium');
+    expect(detectTier(hw({ cores: 8, memory: 16, gpu: 'ANGLE (AMD, AMD Radeon RX 6600)' }))).toBe('high');
   });
 
   it('parámetros por tier según la sección D', () => {
