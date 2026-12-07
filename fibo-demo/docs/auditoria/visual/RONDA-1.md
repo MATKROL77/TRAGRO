@@ -20,8 +20,9 @@
 | Mini mix (F1200), cotas (FS1200), Studio (FP1200, 5 primeros planos) | Mirado. |
 | Inliner 10x8 y 25x6 (FP1800), color antracita (F1800), bypass (FP2200) | Mirado. |
 | Calidades Low/High (F1200) | Mirado. |
-| Otros 4 colores, otras 4 configuraciones de Inliner, opciones una por una (vibradores, sondas, agua…) | Capturado; **sin mirar**. |
-| Z-fighting (pares de capturas a 2 cm) | F1200: 8 pares mirados, 6 capturados sin mirar. Otros modelos: no hecho. |
+| Otros 4 colores (F1800), otras 4 configuraciones de Inliner (FP1800) | Mirado. |
+| Opciones una por una (vibradores, sondas, agua…) | No aisladas: miradas juntas en el caso todo-activado de F1200, F2200, FP1200 y FP1800. |
+| Z-fighting (pares de capturas a 2 cm) | F1200: 14 pares mirados. FP1200: 4 pares mirados, 10 sin mirar. FS1200: capturado, sin mirar. |
 | Encuadres por paso × 3 tamaños, móvil | iPhone 13 vertical y 1366×768: hecho por `frame()` en los 8 modelos (96 casos dentro del área libre); a ojo solo FP2200 (iPhone) y FP1200 (1366). 1920×925: `frame()` OK en los 48 casos, sin mirar a ojo. iPhone horizontal: hecho, ver V-013. |
 
 ## (b) Hallazgos
@@ -106,7 +107,11 @@
 ### V-014 — BAJA (a confirmar) — Chapita naranja suelta junto al caño de carga del silo
 - **Dónde:** FP1800 con todo activado; `look([4.94,2.8,4.5],[4.94,1.4,0])`. Se ve un rectángulo naranja chico en el aire entre el caño de carga y la jaula de la escalera; no pude identificar a qué pertenece (¿celda de pesaje, cartel?). **Captura:** `r1/V-014-chapa-naranja-suelta.jpg`. **A quién:** `build-equipment.ts`.
 
+### V-015 — BAJA (a confirmar) — Cerco del predio: alambres marrones en diagonal sobre la malla, en la esquina del lado del estacionamiento
+- **Dónde:** F1200 por defecto; `look([23.87,3,-19.1],[29.87,0,-25.1])`. Sobre la malla gris se ve un abanico de alambres marrones inclinados que no sigue la cuadrícula; parece un segundo paño girado o una textura mal mapeada en ese tramo. **Captura:** `r1/V-015-cerco-alambres-marrones.jpg`. **A quién:** `build-yard.ts` (cerco).
+
 ## (c) Verificado sin defectos a la vista
+- **Quinta tanda:** los otros 4 colores en F1800 (blanco, azul, verde, rojo): mezclador, tolvas, plataforma y tanque pintados enteros, logo y número legibles (`r1/lamina-colores-F1800.jpg`). Inliner 10x4, 10x6, 15x6 y 25x3 en FP1800 con bypass: dentro de la losa, bypass entre patas (`r1/lamina-inliner-FP1800.jpg`). F1200 con todo activado, tolvas y agua (tapas automáticas, vibradores, bomba, neutralizador, tanque extra, big bag silo): cada pieza apoyada y en su lugar, a tamaño de lámina reducido. Z-fighting: los 6 pares restantes de F1200 (logos, rejilla, portón, estacionamiento, pasto) y 4 pares de FP1200 (cebrado, flecha, cordón, borde de losa) sin cambio de patrón; FS1200 capturado, sin mirar.
 - **Cuarta tanda:** z-fighting en F1200 con pares a 2 cm (cebrado y flecha del carril, cordón contra losa, borde de losa, base del kiosco, pie del tanque, pie de tolva): ningún cambio de patrón entre las dos capturas (`r1/lamina-zfighting-F1200-*.jpg`); los otros 6 pares (logos, rejilla, portón, estacionamiento, pasto) están capturados y no los miré. Calidad Low contra High en F1200 (silo, mezclador, cabezal, camión): las mismas piezas en las dos; en Low solo cambian texturas y sombras. Encuadres 1920×925, 6 pasos × 8 modelos: `frame()` dentro del área libre en los 48 casos (sin mirar a ojo). FP1800 con todo activado en primer plano (mezclador, cinta, cabezal, camión): sin nada nuevo, salvo V-003 repetido y V-014.
 - **Tercera tanda:** Inliner 10x8 y 25x6 en FP1800 con bypass (órbita alta): entra en la losa, bypass saliendo entre patas, nada cruzado con el cerco. Antracita en F1800: mezclador, tolvas y tanque pintados sin piezas olvidadas en amarillo.
 - **Segunda tanda:** todo activado en FS1800, FP2200 (órbita alta) y F1800 (órbita baja): nada flotando ni cruzado a distancia de planta. "See it in action" con pivotante (F1200), con bypass (FP1200) y con mini mix (FS1800): material dentro de la caja, la manga no toca el camión, estado final igual al inicial (láminas `r1/lamina-*-accion-*.jpg`). Bypass FP2200: cola bajo el Inliner, caballetes apoyados, big bag bajo la manga. Tapas automáticas en F1800: rodillos en su lugar. Encuadres 1366×768, 6 pasos × 8 modelos: `frame()` dentro del área libre en los 48 casos; a ojo solo FP1200 (`r1/lamina-1366-FP1200-pasos.jpg`).
