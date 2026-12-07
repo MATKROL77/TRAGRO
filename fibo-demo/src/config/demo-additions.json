@@ -306,7 +306,8 @@
       "logo_alt": "fibo intercon",
       "loading_progress": "Loading 3D view",
       "share_short": "Share",
-      "concept": "Concept demo"
+      "concept": "Concept demo",
+      "webgl_fallback": "Your browser cannot display the 3D view. You can still configure the station and order it."
     },
     "price": {
       "option_value": "{label}: {value}",
@@ -400,7 +401,12 @@
         "email": "Email",
         "phone": "Phone",
         "country": "Country"
-      }
+      },
+      "button": "Order",
+      "dialog_title": "Order",
+      "consent": "I agree that fibo may contact me about this order.",
+      "submit": "Send order",
+      "success": "Thank you, your order has been sent. fibo will contact you shortly. Reference: {id}"
     },
     "controls": {
       "decrease": "Decrease {label}",
@@ -612,6 +618,9 @@
       "live_done": "Sequence finished: the vehicle is loaded with {volume} m³ of concrete.",
       "live_stopped": "Sequence stopped.",
       "live_reduced": "Animation skipped (reduced motion). The vehicle is shown loaded with {volume} m³ of concrete."
+    },
+    "footer": {
+      "privacy": "Your details are used only to process this order."
     }
   },
   "steps": [

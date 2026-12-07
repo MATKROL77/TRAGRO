@@ -3409,7 +3409,7 @@
       "product_note": "fibo Collect is a self-service collection station built on fibo compact batching plants.",
       "demo_note": "Concept demo. Specifications come from public fibo intercon documents; some dimensions and all prices are estimates.",
       "loading": "Loading 3D view…",
-      "webgl_fallback": "Your browser cannot display the 3D view. You can still configure the station and request a quote.",
+      "webgl_fallback": "Your browser cannot display the 3D view. You can still configure the station and order it.",
       "skip_to_options": "Skip to options",
       "skip_to_summary": "Skip to summary",
       "update_available": "A new version of the configurator is available.",
@@ -3735,8 +3735,8 @@
       "conveyor_short": "{type}, {length} m"
     },
     "quote": {
-      "button": "Request a quote",
-      "dialog_title": "Request a quote",
+      "button": "Order",
+      "dialog_title": "Order",
       "intro": "Send this configuration and indicative price to fibo. You will receive a confirmed offer.",
       "fields": {
         "name": "Full name",
@@ -3746,11 +3746,11 @@
         "country": "Country",
         "message": "Message (optional)"
       },
-      "consent": "I agree that fibo may contact me about this request.",
-      "submit": "Send request",
+      "consent": "I agree that fibo may contact me about this order.",
+      "submit": "Send order",
       "cancel": "Cancel",
       "sending": "Sending…",
-      "success": "Thank you. Your request has been sent. Reference: {id}",
+      "success": "Thank you, your order has been sent. fibo will contact you shortly. Reference: {id}",
       "error": "Sorry, something went wrong. Please try again later.",
       "validation": {
         "required": "This field is required.",
@@ -3842,7 +3842,7 @@
     },
     "footer": {
       "sources": "Sources: fibo intercon brochures, datasheets and website.",
-      "privacy": "Your details are used only to answer this quote request."
+      "privacy": "Your details are used only to process this order."
     },
     "controls": {
       "decrease": "Decrease {label}",

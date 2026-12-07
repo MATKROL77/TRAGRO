@@ -84,6 +84,10 @@ async function noPageJump(browser) {
     const page = await ctx.newPage();
     await page.goto(`${BASE}/?model=FP2200&inliner_config=25x6&hopper_cover=automated&vibrators=1&moisture_probes=1&dust_filter=1&wattmeter=1&frequency_converter=1&noise_isolation=1`);
     await ready(page);
+    if (vp.width === 1920) {
+      const txt = await page.evaluate(() => ['#quote-button', '#details-quote'].map((q) => document.querySelector(q)?.textContent?.trim()));
+      check(txt.every((x) => x === 'Order'), `escritorio: botones de pedido dicen "Order" (${txt.join(', ')})`);
+    }
     for (let i = 0; i < 6; i++) for (const mode of ['click', 'key']) {
       await page.evaluate((k) => window.__fibo.step(k), i);
       await settle(page, 400);
@@ -468,7 +472,7 @@ async function mobile(browser) {
   await page.locator('#price-details').waitFor();
   await settle(page, 400);
   await page.screenshot({ path: `${shots}/mobile-5-precio.png` });
-  check(await page.locator('#details-summary').isVisible() && await page.locator('#details-quote').isVisible(), 'celular: la hoja de precio tiene Summary y Request a quote');
+  check(await page.locator('#details-summary').isVisible() && await page.locator('#details-quote').isVisible(), 'celular: la hoja de precio tiene Summary y Order');
   await page.locator('#details-quote').click();
   await page.locator('dialog.quote').waitFor();
   check(await page.locator('dialog.quote').isVisible(), 'celular: cotización desde la hoja de precio');
@@ -690,7 +694,7 @@ async function captures(browser) {
 
 /** F-006: en teléfonos (320/360/390/412 px, táctil) ningún paso desborda a lo ancho (scrollWidth ≤ innerWidth). */
 async function noSideScroll(browser) {
-  const bad = [];
+  const bad = [], orders = [];
   for (const width of [320, 360, 390, 412]) {
     const ctx = await browser.newContext({ viewport: { width, height: 640 }, hasTouch: true, isMobile: true });
     const page = await ctx.newPage();
@@ -702,9 +706,13 @@ async function noSideScroll(browser) {
       const r = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, vw: document.documentElement.clientWidth, right: Math.max(...[...document.querySelectorAll('.step-btn, .tb-btn')].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect().right)) }));
       if (r.sw > r.iw || r.sw > width || r.right > width + 0.5) bad.push(`${width} px paso ${i + 1}: ancho ${r.sw}/${r.iw}, borde ${Math.round(r.right)}`);
     }
+    // último paso: el botón principal de la barra dice "Order" y no crece (una línea, ≤ 52 px de alto)
+    const ob = await page.evaluate(() => { const b = document.querySelector('.mbar .btn-primary'); const r = b?.getBoundingClientRect(); return { text: b?.textContent?.trim(), h: r ? Math.round(r.height) : 0, right: r ? r.right : 0 }; });
+    if (ob.text !== 'Order' || ob.h > 52 || ob.right > width) orders.push(`${width} px: "${ob.text}" alto ${ob.h} borde ${Math.round(ob.right)}`);
     await ctx.close();
   }
   check(bad.length === 0, `celular 320/360/390/412 px: sin desborde horizontal en los 6 pasos${bad.length ? ' — ' + bad.slice(0, 4).join(' | ') : ''}`);
+  check(orders.length === 0, `celular 320/360/390/412 px: el botón final dice "Order" en una línea${orders.length ? ' — ' + orders.join(' | ') : ''}`);
 }
 
 try {
@@ -713,7 +721,7 @@ try {
   // E2E_ONLY=noSideScroll,noPageJump,mobile: corre solo esas partes (publicaciones de solo CSS)
   const only = (process.env.E2E_ONLY ?? '').split(',').filter(Boolean);
   if (only.length) {
-    const parts = { noSideScroll, noPageJump, mobile, compareFlow, desktop, resilience };
+    const parts = { noSideScroll, noPageJump, mobile, compareFlow, desktop, resilience, gpuRecovery };
     for (const k of only) await parts[k](browser);
   } else {
   await noSideScroll(browser);
