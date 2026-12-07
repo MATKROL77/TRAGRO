@@ -34,7 +34,18 @@ export interface ConveyorPlan {
   pivotFeasible: boolean;
   /** Motivo cuando no es factible: 'steep' (pendiente) o 'no-room' (giro libre menor a MIN_PIVOT_ANGLE). */
   pivotReason: '' | 'steep' | 'no-room';
+  /**
+   * Altura de salida a la que la cinta tiene que subir para girar por encima de un vehículo parado en el punto 1
+   * (manga extendida, margen PIVOT_CLEARANCE). Igual a outletY si ya pasa. `null` si no puede alcanzarla (cinta
+   * fija, o quedaría demasiado empinada): en ese caso el giro solo se hace con el carril libre.
+   */
+  pivotLift: number | null;
 }
+
+/** Margen vertical entre la boca de la manga y el vehículo al girar (supuesto). */
+export const PIVOT_CLEARANCE = 0.15;
+/** De la altura de salida a la boca inferior de la manga extendida (cabezal + collar + 1 m de manga), ver build-conveyor. */
+export const SOCK_DROP = 1.46;
 
 /** Pendiente máxima de la cinta de descarga que entra bajo el mezclador sin tocarlo (supuesto geométrico). */
 export const MAX_CONVEYOR_ANGLE = (24 * Math.PI) / 180;
@@ -165,13 +176,18 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
   const conveyor: ConveyorPlan = {
     type, hydraulic: !!ct.outlet_height_range, length, beltWidth: ct.belt_width, frameWidth,
     inlet, outletY, angle, planLength, endX, pivot: sel.pivoting_conveyor === true,
-    pivotAngle: 0, laneEdgeX: endX - P.site.lane_width.value / 2, tooSteep: angle > MAX_CONVEYOR_ANGLE + 1e-9, pivotFeasible: true, pivotReason: '',
+    pivotAngle: 0, laneEdgeX: endX - P.site.lane_width.value / 2, tooSteep: angle > MAX_CONVEYOR_ANGLE + 1e-9, pivotFeasible: true, pivotReason: '', pivotLift: null,
   };
   {
     const swing = pivotSwing(cfg, { w: mixerSection.w, l: mixerSection.l }, ffs, inlet, frameWidth, planLength);
     conveyor.pivotReason = conveyor.tooSteep ? 'steep' : Math.abs(swing) < MIN_PIVOT_ANGLE ? 'no-room' : '';
     conveyor.pivotFeasible = conveyor.pivotReason === '';
     conveyor.pivotAngle = conveyor.pivotFeasible ? swing : 0;
+    // altura para girar sobre el vehículo de referencia: hidráulica dentro de su rango y sin pasar la pendiente máxima
+    const need = Math.max(outletY, P.site.reference_vehicle.h + PIVOT_CLEARANCE + SOCK_DROP);
+    const maxByAngle = inletY + length * Math.sin(MAX_CONVEYOR_ANGLE);
+    const maxByType = ct.outlet_height_range ? ct.outlet_height_range[1] : outletY;
+    conveyor.pivotLift = conveyor.pivotFeasible && need <= Math.min(maxByAngle, maxByType) + 1e-9 ? need : null;
   }
 
   // Silo
