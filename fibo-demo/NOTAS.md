@@ -203,3 +203,10 @@ Todo lo de esta sección es **ambientación de escena (supuesto)**: ninguna medi
 - **Low:** sin texturas KTX2 el asfalto del polígono toma el tono del playón del predio.
 - **Costo final:** 17 mallas en medium/high y 13 en low. GLB del entorno: 347 KB (low) / 854 KB (medium y high).
 - **Sin hacer:** suciedad y marcas de neumáticos en las calles, contenedor, cercos linderos, cartelería en fachadas. Los vidrios de uno de los autos quedan del color de la carrocería (en el original comparten material).
+
+### Árboles de alineación con volumen (pedido del usuario)
+
+- Los árboles frente a los galpones (los más cercanos a la cámara, ≥ 57 m del predio) dejaron de ser tarjetas cruzadas: ahora son tronco y ramas en malla y una copa de 5 (low) o 9 (medium/high) "matas" (icosferas deformadas) con un núcleo opaco oscuro y tres ramilletes por mata con el follaje del atlas en recorte alfa, que rompen la silueta. Las normales salen del centro de la copa: se sombrea como un volumen (lado al sol, lado en sombra) y ningún plano se lee suelto. ≈800 triángulos por árbol en medium/high, ≈450 en low; van en la misma malla que el arbolado lejano (sin draw calls nuevos).
+- El arbolado lejano (cortinas y grupos, a más de 100 m) sigue en tarjetas, con la normal sin invertir por la cara de atrás: todos los planos de un árbol reciben la misma luz (antes uno quedaba claro y el cruzado casi negro). Se quitó el descarte de tarjetas de canto.
+- Tono y tamaño varían por árbol (deterministas por posición). Capturas: `docs/capturas/entorno-arboles-*.jpg` (high y low).
+
