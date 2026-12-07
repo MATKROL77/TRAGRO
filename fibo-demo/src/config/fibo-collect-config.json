@@ -3898,7 +3898,7 @@
       "save": "Save to compare",
       "saved": "Saved as {name}.",
       "tab_mine": "My configurations",
-      "tab_models": "All models",
+      "tab_models": "Pre-built models",
       "mine": {
         "title": "Compare configurations",
         "intro": "Save what you configure as A and B on this computer, keep changing the current one and compare price, specifications and options.",

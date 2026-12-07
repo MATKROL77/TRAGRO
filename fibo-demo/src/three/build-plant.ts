@@ -3,6 +3,7 @@ import { BoxGeometry, BufferGeometry, CylinderGeometry, ExtrudeGeometry, Float32
 import type { FiboConfig, Selection } from '../config/types';
 import { heapGeometry, hopperGeometry, Kit, mat4, segmentMatrix, type Vec } from './kit';
 import type { MatKey, MaterialLib } from './materials';
+import { BYPASS, bypassZ } from './pipes';
 import type { Plan } from './plan';
 import type { TierSettings } from './quality';
 
@@ -567,19 +568,84 @@ async function buildFP(c: Ctx) {
   kit.bars('galvP', [[[-(fc.width / 2 + 0.05), 0, (a[2] + b[2]) / 2], [-(fc.width / 2 + 0.05), mid[1] - 0.2, (a[2] + b[2]) / 2]], [[fc.width / 2 + 0.05, 0, (a[2] + b[2]) / 2], [fc.width / 2 + 0.05, mid[1] - 0.2, (a[2] + b[2]) / 2]]], 0.1);
   kit.box('paint', 0.6, 0.5, 0.6, 0, fc.outlet_y - 0.3, fc.to_z - 0.15, 0.03);
 
-  // cinta bypass de áridos sueltos
+  // Cinta bypass de áridos sueltos (publicado: "Add loose aggregates", venta directa desde el Inliner). Supuesto
+  // visual: un desviador sobre la cinta pesadora vuelca por una canaleta lateral a la cola del bypass, que sube
+  // por el lado −X (el opuesto al carril) hasta una manga sobre un punto de retiro marcado en la losa.
   if (sel.aggregate_bypass_conveyor === true) {
     const BP = cfg.visual_details.bypass_conveyor;
-    const z = inl.startZ + beltLen * BP.from_inliner_ratio;
-    const x0 = inl.width / 2 + 0.2;
-    const dy = BP.outlet_y - inl.beltY;
-    const pl = Math.sqrt(BP.length ** 2 - dy ** 2);
-    const angle = Math.asin(dy / BP.length);
-    const cx = x0 + pl / 2, cy = inl.beltY + dy / 2;
-    kit.boxM('galvP', BP.length, 0.22, BP.belt_width + 0.15, cx, cy - 0.11, z, [0, 0, angle]);
-    kit.box('belt', BP.length, 0.02, BP.belt_width, cx, cy + 0.01, z, 0, [0, 0, angle]);
-    kit.bars('galvP', [[[x0 + pl * 0.62, 0, z], [x0 + pl * 0.62, inl.beltY + dy * 0.62 - 0.2, z]]], 0.12);
-    kit.box('paint', 0.6, 0.45, 0.7, x0 + pl + 0.15, BP.outlet_y - 0.25, z, 0.03);
+    const bz = bypassZ(inl.startZ, inl.boxLength, inl.boxes, BP.from_inliner_ratio);
+    const bw = BP.belt_width, hw = bw / 2 + 0.06;
+    const x0 = -BYPASS.tailX, y0 = BYPASS.tailY;
+    const dy = BP.outlet_y - y0, Lb = BP.length;
+    const an = Math.asin(dy / Lb), co = Math.cos(an), si = Math.sin(an);
+    const at = (sd: number, nn = 0, zz = 0): Vec => [x0 - sd * co + nn * si, y0 + sd * si + nn * co, bz + zz];
+    const rot: Vec = [0, 0, -an];
+    // largueros, banda, retorno, rodillos y tambores (mismo lenguaje que la cinta de descarga)
+    for (const sd of [-1, 1]) {
+      const c0 = at(Lb / 2, -0.07, sd * hw);
+      kit.boxM('galvP', Lb + 0.3, 0.22, 0.012, c0[0], c0[1], c0[2], rot);
+      const c1 = at(Lb / 2, 0.04, sd * (hw + 0.022));
+      kit.boxM('galvP', Lb + 0.3, 0.012, 0.045, c1[0], c1[1], c1[2], rot, { cast: false });
+    }
+    const cb = at(Lb / 2, 0.005), cr = at(Lb / 2, -0.2);
+    kit.box('belt', Lb, 0.02, bw, cb[0], cb[1], cb[2], 0, rot);
+    kit.box('rubber', Lb - 0.2, 0.012, bw * 0.96, cr[0], cr[1], cr[2], 0, rot, { cast: false });
+    const idl: Matrix4[] = [];
+    for (let sd = 0.5; sd < Lb - 0.3; sd += 0.9) { const q = at(sd, -0.045); idl.push(mat4(q[0], q[1], q[2], Math.PI / 2, 0, 0)); }
+    kit.inst(new CylinderGeometry(0.04, 0.04, bw + 0.04, 8), 'steel', idl, { cast: false });
+    for (const sd of [0, Lb]) { const q = at(sd, -0.1); kit.cyl('steel', 0.1, 0.1, bw + 0.03, q[0], q[1], q[2], 'z', 14); }
+    const hd = at(Lb, -0.1);
+    for (const sd of [-1, 1]) kit.cyl('capYellow', 0.075, 0.075, 0.05, hd[0], hd[1], hd[2] + sd * (hw + 0.03), 'z', 12);
+    // cola: canaleta desde el borde de la cinta pesadora, tolvín con faldones y desviador con su cilindro
+    {
+      const wbHalf = cfg.inliner.feed_conveyor.width / 2;
+      const sl = Math.hypot(BYPASS.tailX - wbHalf + 0.1, inl.beltY - y0 - 0.12);
+      kit.boxM('galvP', sl, 0.012, bw + 0.2, -(wbHalf + BYPASS.tailX) / 2 + 0.02, (inl.beltY + y0 + 0.14) / 2, bz, [0, 0, Math.atan2(inl.beltY - y0 - 0.12, BYPASS.tailX - wbHalf + 0.1)]);
+      for (const sd of [-1, 1]) {
+        kit.boxM('galvP', BYPASS.tailX - wbHalf + 0.5, 0.34, 0.012, -(wbHalf + BYPASS.tailX + 0.4) / 2, y0 + 0.24, bz + sd * (bw / 2 + 0.1));
+        const q = at(0.55, 0.11, sd * (bw / 2 - 0.04));
+        kit.boxM('galvP', 0.9, 0.14, 0.01, q[0], q[1], q[2], rot);
+        const q2 = at(0.55, 0.03, sd * (bw / 2 - 0.05));
+        kit.box('rubberDS', 0.9, 0.06, 0.01, q2[0], q2[1], q2[2], 0, rot, { cast: false });
+      }
+      // desviador: pala oblicua sobre la cinta pesadora, brazo a un pivote y cilindro neumático
+      kit.box('steel', 0.02, 0.13, wbHalf * 2 + 0.25, 0, inl.beltY + 0.09, bz, 0, [0, 0.62, 0]);
+      kit.tube('galvP', [wbHalf + 0.12, inl.beltY + 0.16, bz - 0.5], [0, inl.beltY + 0.16, bz], 0.02, 6);
+      kit.cyl('galvP', 0.035, 0.035, 0.42, wbHalf + 0.3, inl.beltY + 0.16, bz - 0.2, 'z', 10);
+      kit.boxOn('steel', 0.08, inl.beltY + 0.2, 0.08, wbHalf + 0.3, 0, bz - 0.5, 0.008);
+    }
+    // dos caballetes en A con cruz y placas base
+    const feet: [number, number][] = [];
+    for (const f of [0.42, 0.82]) {
+      const top = at(Lb * f, -0.19), H = top[1];
+      const zt2 = hw - 0.02, zf = zt2 + 0.1 + 0.09 * H;
+      for (const sd of [-1, 1]) {
+        kit.bar('galvP', [top[0], 0.016, bz + sd * zf], [top[0], top[1], bz + sd * zt2], 0.07);
+        kit.bar('galvP', [top[0], H * 0.14, bz - sd * (zf + (zt2 - zf) * 0.14)], [top[0], H * 0.88, bz + sd * (zf + (zt2 - zf) * 0.88)], 0.045, { cast: false });
+        const up = at(Lb * f - Math.min(1.3, H * 0.6), -0.19);
+        kit.bar('galvP', [top[0], 0.03, bz + sd * zf], [up[0], up[1], bz + sd * zt2], 0.045);
+        feet.push([top[0], bz + sd * zf]);
+      }
+      kit.bar('galvP', [top[0], top[1], bz - zt2 - 0.05], [top[0], top[1], bz + zt2 + 0.05], 0.07, { cast: false });
+      kit.bar('galvP', [top[0], H * 0.08, bz - zf * 0.97], [top[0], H * 0.08, bz + zf * 0.97], 0.045, { cast: false });
+    }
+    basePlates(c, feet, 0.2);
+    // cabezal: capota negra y manga vertical hasta 1,6 m sobre el punto de retiro
+    const sx2 = hd[0] - 0.2, sTop = hd[1] - 0.05, sBot = BYPASS.sockBottom;
+    kit.add(new CylinderGeometry(0.28, 0.28, hw * 2 + 0.03, 14, 1, true, Math.PI, Math.PI * 0.9).rotateX(Math.PI / 2), 'rubberDS', mat4(hd[0], hd[1], hd[2], 0, 0, -an));
+    for (const sd of [-1, 1]) kit.box('rubberDS', 0.5, 0.42, 0.01, hd[0] - 0.02, hd[1] - 0.02, bz + sd * (hw + 0.015), 0, rot, { cast: false });
+    kit.add(new CylinderGeometry(0.3, 0.2, 0.24, 16, 1, true), 'rubberDS', mat4(sx2, sTop - 0.12, bz));
+    kit.add(new CylinderGeometry(0.2, 0.2, Math.max(0.2, sTop - 0.24 - sBot), 16, 1, true), 'rubberDS', mat4(sx2, (sTop - 0.24 + sBot) / 2, bz));
+    kit.cyl('galvP', 0.212, 0.212, 0.04, sx2, sTop - 0.27, bz, 'y', 16, true, { cast: false });
+    // punto de retiro: recuadro cebrado en la losa y un big bag sobre tarima bajo la manga
+    for (let i = -2; i <= 2; i++) kit.box('marking', 2.3, 0.004, 0.14, sx2, 0.006, bz + i * 0.48, 0, [0, 0.6, 0], { cast: false, receive: false });
+    for (const sd of [-1, 1]) {
+      kit.box('marking', 2.2, 0.004, 0.09, sx2, 0.006, bz + sd * 1.25, 0, [0, 0, 0], { cast: false, receive: false });
+      kit.box('marking', 0.09, 0.004, 2.5, sx2 + sd * 1.1, 0.006, bz, 0, [0, 0, 0], { cast: false, receive: false });
+    }
+    kit.boxOn('galvP', 1.1, 0.14, 1.1, sx2, 0.006, bz, 0.01);
+    kit.boxOn('bigBag', 0.94, 1.0, 0.94, sx2, 0.146, bz, 0.09);
+    for (const sxx of [-1, 1]) for (const szz of [-1, 1]) kit.tube('bigBag', [sx2 + sxx * 0.4, 1.12, bz + szz * 0.4], [sx2 + sxx * 0.3, 1.34, bz + szz * 0.3], 0.018, 5, { cast: false });
   }
 }
 

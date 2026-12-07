@@ -1,6 +1,7 @@
 // Plan de la escena: posiciones y medidas derivadas del JSON y de la selección. Puro (sin three) y testeable.
 import type { Family, FiboConfig, InlinerConfig, Model, ModelGeometryFFS, ModelGeometryFP, Selection, SiloVariant } from '../config/types';
 import { familyOf, inlinerOf, modelOf } from '../core/rules';
+import { bypassBox, bypassZ } from './pipes';
 
 export interface Box2 { xMin: number; xMax: number; zMin: number; zMax: number }
 const box = (xMin: number, xMax: number, zMin: number, zMax: number): Box2 => ({ xMin, xMax, zMin, zMax });
@@ -20,6 +21,13 @@ export interface ConveyorPlan {
   planLength: number;
   endX: number;
   pivot: boolean;
+  /**
+   * Giro efectivo (rad, > 0 = hacia −Z) de la cinta pivotante entre el punto de descarga 1 y el 2: el ángulo del
+   * JSON (supuesto) recortado a lo que deja libre el bastidor del mezclador y a que el punto 2 quede sobre el carril.
+   */
+  pivotAngle: number;
+  /** Borde del carril del lado de la planta (x). */
+  laneEdgeX: number;
 }
 
 export interface StairPlan {
@@ -142,9 +150,12 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
   const planLength = Math.sqrt(length * length - (outletY - inletY) ** 2);
   const inlet = { x: L.conveyor_inlet.x, y: inletY, z: L.conveyor_inlet.z };
   const endX = inlet.x + planLength;
+  const frameWidth = ct.belt_width + P.conveyor.frame_width_extra.value;
   const conveyor: ConveyorPlan = {
-    type, hydraulic: !!ct.outlet_height_range, length, beltWidth: ct.belt_width, frameWidth: ct.belt_width + P.conveyor.frame_width_extra.value,
+    type, hydraulic: !!ct.outlet_height_range, length, beltWidth: ct.belt_width, frameWidth,
     inlet, outletY, angle, planLength, endX, pivot: sel.pivoting_conveyor === true,
+    pivotAngle: pivotSwing(cfg, { w: mixerSection.w, l: mixerSection.l }, ffs, inlet, frameWidth, planLength),
+    laneEdgeX: endX - P.site.lane_width.value / 2,
   };
 
   // Silo
@@ -206,6 +217,28 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
   return plan;
 }
 
+/**
+ * Giro que puede hacer la cinta pivotante alrededor de su cola (bajo el mezclador) sin tocar la columna +X del
+ * bastidor ni la unidad de tolvas de ese lado, y dejando el segundo punto de descarga sobre el carril.
+ */
+export function pivotSwing(cfg: FiboConfig, section: { w: number; l: number }, ffs: ModelGeometryFFS | null, inlet: { x: number; z: number }, frameWidth: number, planLength: number): number {
+  const P = cfg.parts, V = cfg.visual_details;
+  const want = Math.abs(P.conveyor.pivot_alt_angle_deg.value) * Math.PI / 180;
+  const side = P.conveyor.pivot_alt_angle_deg.value < 0 ? -1 : 1; // negativo: hacia −Z
+  const ls = P.plant_frame.leg_section.value;
+  const hw = frameWidth / 2 + 0.08;
+  // obstáculos del lado del giro: (x, |z| libre hasta el obstáculo, medido desde el eje de la cinta)
+  const obstacles: [number, number][] = [[section.w / 2 - ls / 2 - inlet.x, section.l / 2 - 0.04 - ls / 2 - 0.04 - side * inlet.z]];
+  if (ffs && ffs.hopper_unit_z_centers.some((zc) => Math.sign(zc) === side)) {
+    obstacles.push([ffs.plant_frame_width / 2 + 0.12 - inlet.x, section.l / 2 - P.hopper_unit.rim_overhang.value - 0.08 - side * inlet.z]);
+  }
+  const laneRoom = P.site.lane_width.value / 2 - V.pickup.bed_inner_width / 2 - 0.35;
+  let a = want;
+  const ok = (t: number) => obstacles.every(([ox, free]) => ox * Math.tan(t) + hw / Math.cos(t) <= free) && planLength * (1 - Math.cos(t)) <= laneRoom;
+  while (a > 0 && !ok(a)) a -= Math.PI / 360;
+  return Math.max(0, a) * (side < 0 ? 1 : -1);
+}
+
 /** Losa, envolvente y altura máxima (después de resolver choques). */
 function envelope(cfg: FiboConfig, sel: Selection, p: Plan): void {
   const P = cfg.parts;
@@ -229,8 +262,9 @@ function envelope(cfg: FiboConfig, sel: Selection, p: Plan): void {
   for (const st of stairs) content = union(content, box(st.x - st.width / 2, st.x + st.width / 2, Math.min(st.zTop, st.zTop - st.dir * st.run), Math.max(st.zTop, st.zTop - st.dir * st.run)));
   content = union(content, box(service.xOut, service.xIn, service.zMin, service.zMax));
   if (inliner && sel.aggregate_bypass_conveyor === true) {
-    const z = inliner.startZ + inliner.weighing_belt_length * V.bypass_conveyor.from_inliner_ratio;
-    content = union(content, box(inliner.width / 2, inliner.width / 2 + V.bypass_conveyor.length, z - 1, z + 1));
+    // el bypass sale por el lado −X (opuesto al carril) hasta su punto de retiro
+    const bb = bypassBox(V.bypass_conveyor.length, V.bypass_conveyor.outlet_y, bypassZ(inliner.startZ, inliner.boxLength, inliner.boxes, V.bypass_conveyor.from_inliner_ratio), V.bypass_conveyor.belt_width);
+    content = union(content, box(bb.xMin, bb.xMax, bb.zMin, bb.zMax));
   }
   const m = P.site.pad_margin.value;
   const pad = box(content.xMin - m, content.xMax + m, content.zMin - m, content.zMax + m);
@@ -298,8 +332,8 @@ export function collisionBoxes(cfg: FiboConfig, sel: Selection, plan: Plan): Box
     add('inliner', -iw, iw, 0, inl.height, inl.startZ, inl.startZ + inl.weighing_belt_length);
     if (sel.aggregate_bypass_conveyor === true) {
       const BP = V.bypass_conveyor;
-      const z = inl.startZ + inl.weighing_belt_length * BP.from_inliner_ratio;
-      add('bypass', inl.width / 2, inl.width / 2 + BP.length + 0.5, 0, BP.outlet_y + 0.3, z - BP.belt_width / 2 - 0.2, z + BP.belt_width / 2 + 0.2);
+      const bb = bypassBox(BP.length, BP.outlet_y, bypassZ(inl.startZ, inl.boxLength, inl.boxes, BP.from_inliner_ratio), BP.belt_width);
+      add('bypass', bb.xMin, -inl.width / 2, 0, bb.yMax, bb.zMin, bb.zMax);
     }
   }
   for (const st of plan.stairs) {
@@ -353,6 +387,22 @@ export function collisionBoxes(cfg: FiboConfig, sel: Selection, plan: Plan): Box
 
   // cinta en tramos que siguen la pendiente
   const c = plan.conveyor;
+  if (c.pivot && Math.abs(c.pivotAngle) > 0.02) {
+    // zona barrida por la cinta pivotante (cinta, caballete y manga) y vehículo en el punto 2: nada sólido adentro
+    const steps = 4, hwS = c.frameWidth / 2 + 0.3;
+    for (let k = 1; k <= steps; k++) {
+      const t = (c.pivotAngle * k) / steps, co = Math.cos(t), si = Math.sin(t);
+      for (let i = 1; i <= 6; i++) {
+        const r0 = (c.planLength * (i - 1)) / 6, r1 = (c.planLength * i) / 6 + (i === 6 ? 0.6 : 0);
+        if (r1 < plan.mixerSection.w / 2) continue;
+        const xs = [c.inlet.x + r0 * co, c.inlet.x + r1 * co], zs = [c.inlet.z - r0 * si, c.inlet.z - r1 * si];
+        add(`barrido-${k}`, Math.min(...xs) - hwS, Math.max(...xs) + hwS, 0, c.inlet.y + (c.outletY - c.inlet.y) * (i / 6) + 0.5, Math.min(...zs) - hwS, Math.max(...zs) + hwS);
+      }
+    }
+    const hx = c.inlet.x + c.planLength * Math.cos(c.pivotAngle), hz = c.inlet.z - c.planLength * Math.sin(c.pivotAngle);
+    const veh = P.site.reference_vehicle;
+    add('barrido-punto-2', hx - veh.w / 2 - 0.2, hx + veh.w / 2 + 0.2, 0, veh.h + 0.1, hz - veh.l / 2, hz + veh.l / 2);
+  }
   const n = 6;
   const hw = c.frameWidth / 2;
   for (let i = 0; i < n; i++) {
@@ -378,6 +428,8 @@ const ALLOWED: [RegExp, RegExp][] = [
   [/^tolvas/, /^mezclador$/],
   [/^escalera/, /^mezclador$/],
   [/^plataforma$/, /^(mezclador|escalera|tolvas)/],
+  // la cinta pivotante barre por encima del carril y sale del bastidor del mezclador
+  [/^barrido/, /^(barrido|cinta$|carril$|mezclador$|tolvas|acceso-|pasillo-|plataforma$)/],
   [/^bypass$/, /^inliner$/],
   [/^silo-/, /^silo-/],
   [/^cinta$/, /^cinta$/],
