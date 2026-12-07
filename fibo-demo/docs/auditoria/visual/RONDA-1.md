@@ -19,9 +19,10 @@
 | "See it in action" (cada 1,5 s) | Mirado: F1200 por defecto, F1200 con pivotante, FP1200 con bypass, FS1800 con mini mix. |
 | Mini mix (F1200), cotas (FS1200), Studio (FP1200, 5 primeros planos) | Mirado. |
 | Inliner 10x8 y 25x6 (FP1800), color antracita (F1800), bypass (FP2200) | Mirado. |
-| Otros 4 colores, otras 4 configuraciones de Inliner, calidades Low/High, opciones una por una (vibradores, sondas, agua…) | Capturado; **sin mirar**. |
-| Z-fighting (pares de capturas a 2 cm) | Solo la rejilla del carril (sin cambio de patrón). Resto pendiente. |
-| Encuadres por paso × 3 tamaños, móvil | iPhone 13 vertical y 1366×768: hecho por `frame()` en los 8 modelos (96 casos dentro del área libre); a ojo solo FP2200 (iPhone) y FP1200 (1366). 1920×925 e iPhone horizontal: **no hecho.** |
+| Calidades Low/High (F1200) | Mirado. |
+| Otros 4 colores, otras 4 configuraciones de Inliner, opciones una por una (vibradores, sondas, agua…) | Capturado; **sin mirar**. |
+| Z-fighting (pares de capturas a 2 cm) | F1200: 8 pares mirados, 6 capturados sin mirar. Otros modelos: no hecho. |
+| Encuadres por paso × 3 tamaños, móvil | iPhone 13 vertical y 1366×768: hecho por `frame()` en los 8 modelos (96 casos dentro del área libre); a ojo solo FP2200 (iPhone) y FP1200 (1366). 1920×925: `frame()` OK en los 48 casos, sin mirar a ojo. iPhone horizontal: hecho, ver V-013. |
 
 ## (b) Hallazgos
 
@@ -97,7 +98,16 @@
 - **Dónde:** `__fibo.set({model:'F1800', custom_color:'ral_7016'})`. La placa azul oscuro del logo queda sin contraste sobre la pintura oscura; se lee "fibo 4" pero la placa desaparece.
 - **Reproducir:** `look([4.2,4.6,-4.02],[0,2.4,0.18])`. **Captura:** `r1/V-012-logo-sobre-antracita.jpg`. **A quién:** `materials.ts` / `textures.ts` (placa del logo según color).
 
+### V-013 — MEDIA — iPhone 13 horizontal: el 3D queda en una franja de ~140 px y la barra de herramientas tapa su mitad inferior
+- **Dónde:** 844×390, los 8 modelos, los 6 pasos. `frame()` da área libre `[0,0,714,140]`.
+- **Qué:** la planta se ve muy chica en la vista general y en los pasos 2 y 3 el silo sale cortado por arriba; la barra (See it in action, Cameras, Site/Studio…) ocupa la mitad baja del visor. En FP2200 paso 2 `frame()` marca el sujeto 4 px fuera del área libre.
+- **Captura:** `r1/V-013-iphone-horizontal-FP2200.jpg`. **A quién:** `styles.css` (alto del visor en apaisado) y encuadre en `scene.ts`; se solapa con la auditoría de interfaz.
+
+### V-014 — BAJA (a confirmar) — Chapita naranja suelta junto al caño de carga del silo
+- **Dónde:** FP1800 con todo activado; `look([4.94,2.8,4.5],[4.94,1.4,0])`. Se ve un rectángulo naranja chico en el aire entre el caño de carga y la jaula de la escalera; no pude identificar a qué pertenece (¿celda de pesaje, cartel?). **Captura:** `r1/V-014-chapa-naranja-suelta.jpg`. **A quién:** `build-equipment.ts`.
+
 ## (c) Verificado sin defectos a la vista
+- **Cuarta tanda:** z-fighting en F1200 con pares a 2 cm (cebrado y flecha del carril, cordón contra losa, borde de losa, base del kiosco, pie del tanque, pie de tolva): ningún cambio de patrón entre las dos capturas (`r1/lamina-zfighting-F1200-*.jpg`); los otros 6 pares (logos, rejilla, portón, estacionamiento, pasto) están capturados y no los miré. Calidad Low contra High en F1200 (silo, mezclador, cabezal, camión): las mismas piezas en las dos; en Low solo cambian texturas y sombras. Encuadres 1920×925, 6 pasos × 8 modelos: `frame()` dentro del área libre en los 48 casos (sin mirar a ojo). FP1800 con todo activado en primer plano (mezclador, cinta, cabezal, camión): sin nada nuevo, salvo V-003 repetido y V-014.
 - **Tercera tanda:** Inliner 10x8 y 25x6 en FP1800 con bypass (órbita alta): entra en la losa, bypass saliendo entre patas, nada cruzado con el cerco. Antracita en F1800: mezclador, tolvas y tanque pintados sin piezas olvidadas en amarillo.
 - **Segunda tanda:** todo activado en FS1800, FP2200 (órbita alta) y F1800 (órbita baja): nada flotando ni cruzado a distancia de planta. "See it in action" con pivotante (F1200), con bypass (FP1200) y con mini mix (FS1800): material dentro de la caja, la manga no toca el camión, estado final igual al inicial (láminas `r1/lamina-*-accion-*.jpg`). Bypass FP2200: cola bajo el Inliner, caballetes apoyados, big bag bajo la manga. Tapas automáticas en F1800: rodillos en su lugar. Encuadres 1366×768, 6 pasos × 8 modelos: `frame()` dentro del área libre en los 48 casos; a ojo solo FP1200 (`r1/lamina-1366-FP1200-pasos.jpg`).
 - **Agregado tras el primer envío:** F1800 por defecto (órbita alta) sin nada raro. Mini mix en F1200 (salida a 3,6 m): manga sobre la caja, caballete y cilindro bien. Cotas en FS1200: etiquetas legibles y apuntando a lo que dicen. Pivotante 14 m × tope y 6 m × 1,4 m en posición 2: camión apartado, sin cruces a la vista (salvo V-004).
