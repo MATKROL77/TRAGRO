@@ -106,13 +106,9 @@ export function buildYard(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
     const j: [number, number, number, number][] = [[(x0 + x1) / 2, z0, x1 - x0, 0.05], [(x0 + x1) / 2, z1, x1 - x0, 0.05], [x0, (z0 + z1) / 2, 0.05, z1 - z0], [x1, (z0 + z1) / 2, 0.05, z1 - z0]];
     for (const [jx, jz, jw, jd] of j) kit.add(new PlaneGeometry(jw, jd).rotateX(-Math.PI / 2).translate(jx, 0.012, jz), 'darkMetal', undefined, { cast: false, receive: true });
   }
-  // zona mojada junto al lavado (lado del tanque de reciclaje) y manchas de áridos junto a las tolvas
+  // manchas de áridos junto a las tolvas
   {
-    const t = plan.tank;
-    const wz = t.z - t.sizeZ / 2 - 1.0;
-    for (const [dx, dz, sx, sz, r] of [[0, 0, 2.8, 1.6, 0.2], [0.9, -0.5, 1.6, 1.1, -0.4], [-1.1, 0.3, 1.2, 0.8, 0.6]]) {
-      kit.add(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), 'wetSpot', mat4(t.x + dx, 0.024, wz + dz, 0, r, 0, sx, 1, sz), { cast: false, receive: true });
-    }
+    // (sin zona mojada junto al tanque: se leía como sombra difusa; pedido del usuario)
     const pb = plan.plantBox;
     const spots: [number, number, number][] = [];
     for (let i = 0; i < 6; i++) {
