@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONFIG } from '../src/config';
 import { normalize } from '../src/core/rules';
-import { collisionBoxes, collisions, computePlan } from '../src/three/plan';
+import { collisionBoxes, collisions, computePlan, MAX_CONVEYOR_ANGLE, MIN_PIVOT_ANGLE } from '../src/three/plan';
 
 const MODELS = CONFIG.models.map((m) => m.id);
 
@@ -80,5 +80,35 @@ describe('cinta bypass de áridos (FP)', () => {
       // la losa cubre el punto de retiro
       expect(plan.pad.xMin, `${model} ${inl}`).toBeLessThan(bp.xMin);
     }
+  });
+});
+
+describe('pivotante × altura de descarga', () => {
+  const HEIGHTS = [1.4, 1.8, 2.2, 2.6, 3.0, 3.4, 3.6, 3.8, 4.2, 4.6];
+  it('8 modelos × 2 tipos × 3 largos × todo el rango de altura: sin choques en reposo ni en el barrido (9 posiciones), o la combinación queda marcada como no factible', () => {
+    const restricted = new Set<string>();
+    for (const model of MODELS) for (const type of ['hydraulic_1000', 'fixed_1000']) for (const length of [6, 10, 14]) for (const height of HEIGHTS) {
+      const sel = normalize(CONFIG, { model, pivoting_conveyor: true, conveyor_type: type, conveyor_length: length, discharge_height: height, minimix_kit: height === 3.6, generator: true, big_bag_silo: true, additive_pumps: 4, inliner_config: '10x8', aggregate_bypass_conveyor: true }).selection;
+      const plan = computePlan(CONFIG, sel), c = plan.conveyor;
+      const name = `${model} ${type} ${length} m @ ${c.outletY} m`;
+      // nada sólido en la cinta en reposo ni en la zona barrida (las cajas `barrido-k`, k = 1…8, más la cinta en t = 0)
+      expect(collisions(collisionBoxes(CONFIG, sel, plan)), name).toEqual([]);
+      expect(c.tooSteep, name).toBe(c.angle > MAX_CONVEYOR_ANGLE + 1e-9);
+      if (!c.pivotFeasible) {
+        expect(c.pivotAngle, name).toBe(0);
+        expect(['steep', 'no-room'], name).toContain(c.pivotReason);
+        restricted.add(`${length} m @ ${c.outletY} m: ${c.pivotReason}`);
+        continue;
+      }
+      expect(Math.abs(c.pivotAngle), name).toBeGreaterThanOrEqual(MIN_PIVOT_ANGLE);
+      // la tolva de recepción (0,26 m sobre la banda, hasta 0,92 m de la cola) no llega al fondo del tambor en el borde del mezclador
+      const r = plan.model.geometry_3d.mixer_drum_diameter / 2, bot = CONFIG.parts.mixer.drum_top_y.value - CONFIG.parts.mixer.drum_height.value;
+      expect(c.inlet.y + Math.min(r, 0.92) * Math.sin(c.angle) + 0.26 * Math.cos(c.angle), name).toBeLessThanOrEqual(bot + 0.03);
+      // el punto 2 queda sobre el carril
+      expect(c.inlet.x + c.planLength * Math.cos(c.pivotAngle), name).toBeGreaterThan(c.laneEdgeX + CONFIG.visual_details.pickup.bed_inner_width / 2);
+    }
+    // combinaciones restringidas: solo por pendiente (cintas cortas con salidas altas)
+    expect([...restricted].every((x) => x.endsWith('steep'))).toBe(true);
+    console.log('pivotante no factible:', [...restricted].sort().join(' | '));
   });
 });

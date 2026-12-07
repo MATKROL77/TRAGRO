@@ -28,7 +28,18 @@ export interface ConveyorPlan {
   pivotAngle: number;
   /** Borde del carril del lado de la planta (x). */
   laneEdgeX: number;
+  /** La pendiente supera MAX_CONVEYOR_ANGLE: con la cola bajo el mezclador, la cinta tocaría el fondo del tambor. */
+  tooSteep: boolean;
+  /** Con la opción pivotante: si queda un giro útil para esta combinación de modelo, largo y altura de descarga. */
+  pivotFeasible: boolean;
+  /** Motivo cuando no es factible: 'steep' (pendiente) o 'no-room' (giro libre menor a MIN_PIVOT_ANGLE). */
+  pivotReason: '' | 'steep' | 'no-room';
 }
+
+/** Pendiente máxima de la cinta de descarga que entra bajo el mezclador sin tocarlo (supuesto geométrico). */
+export const MAX_CONVEYOR_ANGLE = (24 * Math.PI) / 180;
+/** Giro mínimo para que el segundo punto de descarga tenga sentido (supuesto). */
+export const MIN_PIVOT_ANGLE = (8 * Math.PI) / 180;
 
 export interface StairPlan {
   /** Lado de la planta: −1 (−X) o +1 (+X). */
@@ -154,9 +165,14 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
   const conveyor: ConveyorPlan = {
     type, hydraulic: !!ct.outlet_height_range, length, beltWidth: ct.belt_width, frameWidth,
     inlet, outletY, angle, planLength, endX, pivot: sel.pivoting_conveyor === true,
-    pivotAngle: pivotSwing(cfg, { w: mixerSection.w, l: mixerSection.l }, ffs, inlet, frameWidth, planLength),
-    laneEdgeX: endX - P.site.lane_width.value / 2,
+    pivotAngle: 0, laneEdgeX: endX - P.site.lane_width.value / 2, tooSteep: angle > MAX_CONVEYOR_ANGLE + 1e-9, pivotFeasible: true, pivotReason: '',
   };
+  {
+    const swing = pivotSwing(cfg, { w: mixerSection.w, l: mixerSection.l }, ffs, inlet, frameWidth, planLength);
+    conveyor.pivotReason = conveyor.tooSteep ? 'steep' : Math.abs(swing) < MIN_PIVOT_ANGLE ? 'no-room' : '';
+    conveyor.pivotFeasible = conveyor.pivotReason === '';
+    conveyor.pivotAngle = conveyor.pivotFeasible ? swing : 0;
+  }
 
   // Silo
   const siloKey = String(sel.silo_size);
@@ -261,6 +277,11 @@ function envelope(cfg: FiboConfig, sel: Selection, p: Plan): void {
   for (const w of waterParts) content = union(content, around(w.x, w.z, w.w / 2, w.d / 2));
   for (const st of stairs) content = union(content, box(st.x - st.width / 2, st.x + st.width / 2, Math.min(st.zTop, st.zTop - st.dir * st.run), Math.max(st.zTop, st.zTop - st.dir * st.run)));
   content = union(content, box(service.xOut, service.xIn, service.zMin, service.zMax));
+  if (conveyor.pivot && Math.abs(conveyor.pivotAngle) > 0.02) {
+    // el segundo punto de descarga (con su vehículo) queda dentro del predio
+    const hx = inlet.x + conveyor.planLength * Math.cos(conveyor.pivotAngle), hz = inlet.z - conveyor.planLength * Math.sin(conveyor.pivotAngle);
+    content = union(content, around(hx, hz, 1.2, P.site.reference_vehicle.l / 2));
+  }
   if (inliner && sel.aggregate_bypass_conveyor === true) {
     // el bypass sale por el lado −X (opuesto al carril) hasta su punto de retiro
     const bb = bypassBox(V.bypass_conveyor.length, V.bypass_conveyor.outlet_y, bypassZ(inliner.startZ, inliner.boxLength, inliner.boxes, V.bypass_conveyor.from_inliner_ratio), V.bypass_conveyor.belt_width);
@@ -389,7 +410,7 @@ export function collisionBoxes(cfg: FiboConfig, sel: Selection, plan: Plan): Box
   const c = plan.conveyor;
   if (c.pivot && Math.abs(c.pivotAngle) > 0.02) {
     // zona barrida por la cinta pivotante (cinta, caballete y manga) y vehículo en el punto 2: nada sólido adentro
-    const steps = 4, hwS = c.frameWidth / 2 + 0.3;
+    const steps = 8, hwS = c.frameWidth / 2 + 0.3;
     for (let k = 1; k <= steps; k++) {
       const t = (c.pivotAngle * k) / steps, co = Math.cos(t), si = Math.sin(t);
       for (let i = 1; i <= 6; i++) {

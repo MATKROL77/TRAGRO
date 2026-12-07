@@ -117,10 +117,11 @@ function mixer(c: Ctx, W: number, Lz: number) {
   const cols: [number, number][] = [[-lx, -lz], [lx, -lz], [-lx, lz], [lx, lz]];
   kit.bars('paint', cols.map(([x, z]) => [[x, 0, z], [x, ringTop, z]] as [Vec, Vec]), ls);
   basePlates(c, cols, ls * 2.2);
-  for (const sx of [-1, 1]) kit.box('paint', ls, ringH, Lz, sx * lx, ringMid, 0, fr);
+  // el lado +X no lleva viga ni larguero: por ahí sale la cinta, con cualquier pendiente y también al pivotar
+  kit.box('paint', ls, ringH, Lz, -lx, ringMid, 0, fr);
   for (const sz of [-1, 1]) kit.box('paint', W, ringH, 0.08, 0, ringMid, sz * lz, fr);
   const bx = r + 0.09;
-  if (bx < lx - ls) for (const sx of [-1, 1]) kit.box('paint', 0.1, ringH, Lz - 0.16, sx * bx, ringMid, 0, fr);
+  if (bx < lx - ls) kit.box('paint', 0.1, ringH, Lz - 0.16, -bx, ringMid, 0, fr);
   // arriostrado bajo: travesaños en −X y ±Z y cruz en −X. El lado +X queda libre para la cinta.
   kit.box('paint', ls, beam, Lz - 0.08, -lx, (frameTop + under) / 2, 0, fr);
   for (const sz of [-1, 1]) kit.box('paint', W - ls, beam, 0.08, 0, (frameTop + under) / 2, sz * lz, fr);

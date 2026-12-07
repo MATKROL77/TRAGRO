@@ -60,7 +60,7 @@ const D = {
   sockR: 0.25, // manga de descarga: Ø 0,5 m
   sockMax: 1.0, // largo máximo de la manga
   sockClear: 1.5, // la boca de la manga no baja de esta altura (pasa el vehículo con la caja)
-  hopperTop: 0.42, // boca de la tolva de recepción sobre la línea de la banda
+  hopperTop: 0.26, // boca de la tolva de recepción sobre la línea de la banda
 };
 
 /** Banda en artesa: plana sobre los tambores y acanalada entre ternas. Cara superior e inferior. */
@@ -173,9 +173,10 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
   // Tolva de recepción bajo la compuerta del mezclador (chapas inclinadas) y faldones con labio de goma
   {
     const fi = V.funnel_inlet;
-    const hx = 0.1 + fi.l / 2, top = D.hopperTop, bot = 0.07;
+    const lxH = Math.min(fi.l, 0.82); // corta: su extremo alto no llega al fondo del tambor con la cinta empinada
+    const hx = 0.1 + lxH / 2, top = D.hopperTop, bot = 0.07;
     const zt = Math.min(fi.w, fw - 0.1) / 2, zb = c + 0.03;
-    const lx = fi.l, sl = Math.hypot(zt - zb, top - bot), sa = Math.atan2(zt - zb, top - bot);
+    const lx = lxH, sl = Math.hypot(zt - zb, top - bot), sa = Math.atan2(zt - zb, top - bot);
     for (const s of [-1, 1]) kit.boxM('galvP', lx, sl, 0.012, hx, (top + bot) / 2, s * (zt + zb) / 2, [s * sa, 0, 0]);
     // chapa trasera inclinada y refuerzo de boca
     const bl = Math.hypot(0.16, top - bot);
@@ -190,7 +191,7 @@ export function buildConveyor(cfg: FiboConfig, plan: ConveyorPlan, lib: Material
     // faldones: chapa guía + labio de goma hasta que la carga se asienta
     const skL = Math.min(1.6, L * 0.22), skx = hx + lx / 2 + skL / 2;
     for (const s of [-1, 1]) {
-      kit.boxM('galvP', skL, 0.15, 0.01, skx, 0.165, s * (zb + 0.045), [s * 0.18, 0, 0]);
+      kit.boxM('galvP', skL, 0.12, 0.01, skx, 0.135, s * (zb + 0.04), [s * 0.18, 0, 0]);
       kit.box('rubberDS', skL, 0.09, 0.012, skx, 0.06, s * (zb + 0.025), 0, [s * 0.18, 0, 0], { cast: false });
     }
     const clamps: Matrix4[] = [];
