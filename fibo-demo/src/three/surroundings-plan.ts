@@ -296,15 +296,12 @@ export function surroundingsLayout(plan: Plan): Layout {
   // estacionamiento en batería contra el cantero del este y frente a los galpones de la primera hilera
   const pz0 = Math.max(Y.zMin, roads.s.z1 + sw + vg + 2), pz1 = Math.min(Y.zMax + 6, roads.n.z0 - sw - vg - 2), px = xE - sw - vg;
   for (let z = pz0; z <= pz1; z += 2.5) marks.push([px - 5, z, px - 0.1, z, 0.1]);
-  // autos en esos lugares (de punta contra el cantero) y frente al galpón del corralón
+  // autos frente al galpón del corralón
   const cars: Car[] = [];
   const cr = rng(31337);
-  const slots = Math.floor((pz1 - pz0) / 2.5);
-  for (let i = 0; i < slots && cars.length < 4; i++) {
-    if (cr() < 0.45) continue;
-    cars.push({ x: px - 2.7 + (cr() - 0.5) * 0.3, z: pz0 + 2.5 * (i + 0.5), rot: Math.PI / 2 + (cr() - 0.5) * 0.06 + (cr() < 0.25 ? Math.PI : 0), model: cr() < 0.55 ? 0 : 1, color: Math.floor(cr() * 6) });
-  }
-  for (let i = 0; i < 3; i++) cars.push({ x: ENV.west + 9 + (cr() - 0.5) * 0.4, z: 2 + i * 2.6 + (i === 2 ? 2.6 : 0), rot: -Math.PI / 2 + (cr() - 0.5) * 0.06, model: i === 1 ? 1 : 0, color: Math.floor(cr() * 6) });
+  // (el estacionamiento del este queda vacío: desde la vista inicial, sobre todo en celular, un auto ahí queda
+  // pegado a la cámara y cortado por el borde)
+  for (let i = 0; i < 5; i++) cars.push({ x: ENV.west + 9 + (cr() - 0.5) * 0.4, z: -6 + i * 2.6 + (i >= 2 ? 2.6 : 0), rot: -Math.PI / 2 + (cr() - 0.5) * 0.06, model: i % 2 ? 1 : 0, color: Math.floor(cr() * 6) });
   for (const s of sheds) {
     if (s.row !== 0) continue;
     if (s.front === 's') for (let x = s.x0 + 1; x <= s.x1 - 1; x += 2.5) marks.push([x, s.z0 - 20, x, s.z0 - 15, 0.1]);
