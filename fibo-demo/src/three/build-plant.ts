@@ -640,7 +640,21 @@ async function buildFP(c: Ctx) {
     kit.add(new CylinderGeometry(0.2, 0.2, Math.max(0.2, sTop - 0.24 - sBot), 16, 1, true), 'rubberDS', mat4(sx2, (sTop - 0.24 + sBot) / 2, bz));
     kit.cyl('galvP', 0.212, 0.212, 0.04, sx2, sTop - 0.27, bz, 'y', 16, true, { cast: false });
     // punto de retiro: recuadro cebrado en la losa y un big bag sobre tarima bajo la manga
-    for (let i = -2; i <= 2; i++) kit.box('marking', 2.3, 0.004, 0.14, sx2, 0.006, bz + i * 0.48, 0, [0, 0.6, 0], { cast: false, receive: false });
+    // V-011: rayas recortadas al interior del recuadro (antes se salían por los lados)
+    {
+      const ra = 0.6, dx = Math.cos(ra), dz = -Math.sin(ra), nx = -dz, nz = dx, hx = 1.0, hz = 1.15;
+      for (let i = -4; i <= 4; i++) {
+        const cx = nx * i * 0.48, cz = nz * i * 0.48;
+        let t0 = -Infinity, t1 = Infinity;
+        for (const [p0, d0, h] of [[cx, dx, hx], [cz, dz, hz]] as const) {
+          const a = (-h - p0) / d0, b = (h - p0) / d0;
+          t0 = Math.max(t0, Math.min(a, b)); t1 = Math.min(t1, Math.max(a, b));
+        }
+        if (t1 - t0 < 0.3) continue;
+        const tm = (t0 + t1) / 2;
+        kit.box('marking', t1 - t0 - 0.1, 0.004, 0.14, sx2 + cx + dx * tm, 0.006, bz + cz + dz * tm, 0, [0, ra, 0], { cast: false, receive: false });
+      }
+    }
     for (const sd of [-1, 1]) {
       kit.box('marking', 2.2, 0.004, 0.09, sx2, 0.006, bz + sd * 1.25, 0, [0, 0, 0], { cast: false, receive: false });
       kit.box('marking', 0.09, 0.004, 2.5, sx2 + sd * 1.1, 0.006, bz, 0, [0, 0, 0], { cast: false, receive: false });

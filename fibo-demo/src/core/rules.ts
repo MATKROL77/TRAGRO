@@ -179,6 +179,10 @@ export function normalize(cfg: FiboConfig, input: Partial<Selection>, prev?: Sel
   const conv = cfg.parts.conveyor;
   if (sel.minimix_kit === true) {
     sel.discharge_height = conv.minimix_outlet_y.value;
+  } else if (prev && prev.conveyor_type === sel.conveyor_type && prev.minimix_kit === true && input.minimix_kit !== false) {
+    // F-001: mini mix se cayó porque el largo nuevo no la alcanza (no la destildó el usuario): queda la altura más
+    // cercana a 3,6 m que llega la cinta (el tope), y el aviso dice ese valor real.
+    sel.discharge_height = askedHeight;
   } else if (prev && (prev.conveyor_type !== sel.conveyor_type || prev.minimix_kit === true)) {
     sel.discharge_height = defaultOutlet(cfg, String(sel.conveyor_type));
   }

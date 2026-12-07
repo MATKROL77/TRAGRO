@@ -28,3 +28,19 @@ describe('hallazgos visuales ronda 1', () => {
     for (const { label, plan } of combos()) expect(dustFilterSpot(CONFIG, plan).clearance, label).toBeGreaterThanOrEqual(0.03);
   });
 });
+
+describe('F-001: mini mix que se cae por el largo', () => {
+  it('FS1200, mini mix y cinta de 6 m: la altura queda en el tope real (3,0 m) y el aviso dice eso', () => {
+    const prev = normalize(CONFIG, { model: 'FS1200', minimix_kit: true }).selection;
+    expect(prev.minimix_kit).toBe(true);
+    const r = normalize(CONFIG, { ...prev, conveyor_length: 6 }, prev);
+    expect(r.selection.minimix_kit).toBe(false);
+    expect(r.selection.discharge_height).toBe(3);
+    const n = r.notices.find((x) => x.optionId === 'discharge_height');
+    expect(n?.message).toMatch(/3(\.0)? m: a 6 m conveyor/);
+    // destildar a mano sigue volviendo al valor por defecto del tipo, sin aviso de altura
+    const off = normalize(CONFIG, { ...prev, minimix_kit: false }, prev);
+    expect(off.selection.discharge_height).not.toBe(3.6);
+    expect(off.notices.some((x) => x.optionId === 'discharge_height')).toBe(false);
+  });
+});

@@ -505,7 +505,7 @@ export class FiboScene {
     switch (slot) {
       case 'yard': return [t, r2(p.pad.xMin), r2(p.pad.xMax), r2(p.pad.zMin), r2(p.pad.zMax), ...Object.values(yardRect(p)).map(r2)].join();
       case 'yardProps': return [t, ...Object.values(yardRect(p)).map(r2), r2(p.pad.xMin), r2(p.pad.zMin), r2(p.pad.zMax), r2(p.lane.x), p.lane.dir, `m:${!!this.models}`].join();
-      case 'pad': return [t, r2(p.pad.xMin), r2(p.pad.xMax), r2(p.pad.zMin), r2(p.pad.zMax)].join();
+      case 'pad': return [t, r2(p.pad.xMin), r2(p.pad.xMax), r2(p.pad.zMin), r2(p.pad.zMax), r2(p.vehicle.x), r2(p.vehicle.z)].join();
       case 'road': return [t, ...Object.values(yardRect(p)).map(r2), p.lane.zCenter, p.lane.width, p.lane.dir, r2(p.vehicle.z), r2(p.kiosk.z), r2(p.conveyor.inlet.z), r2(p.conveyor.endX), p.conveyor.frameWidth].join();
       case 'contact': return [t, JSON.stringify(p.plantBox), p.silo.key, p.silo.x, p.tank.x, p.tank.z, p.generator?.kva].join();
       case 'plant': return [t, s.model, s.conveyor_type, s.inliner_config, s.hopper_extended_sides, s.hopper_cover, s.vibrators, s.bulk_bag_splitters, s.dust_filter, s.fibre_dispenser, s.aggregate_bypass_conveyor].join();

@@ -19,7 +19,12 @@ function planarUV(g: BufferGeometry, scale: number, ox = 0, oz = 0): BufferGeome
 export function buildPad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: TierSettings): Group {
   const kit = new Kit(lib, tier);
   const th = cfg.parts.site.pad_thickness.value;
-  const p = plan.pad;
+  // V-009: en Studio la losa también cubre al vehículo de referencia (con 1,5 m de margen) para que apoye
+  const veh = cfg.parts.site.reference_vehicle, vm = 1.5;
+  const p = {
+    xMin: Math.min(plan.pad.xMin, plan.vehicle.x - veh.w / 2 - vm), xMax: Math.max(plan.pad.xMax, plan.vehicle.x + veh.w / 2 + vm),
+    zMin: Math.min(plan.pad.zMin, plan.vehicle.z - veh.l / 2 - vm), zMax: Math.max(plan.pad.zMax, plan.vehicle.z + veh.l / 2 + vm),
+  };
   const w = p.xMax - p.xMin, d = p.zMax - p.zMin;
   const g = new BoxGeometry(w, th, d);
   g.translate((p.xMin + p.xMax) / 2, -th / 2, (p.zMin + p.zMax) / 2);

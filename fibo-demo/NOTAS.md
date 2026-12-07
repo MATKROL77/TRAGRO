@@ -272,3 +272,4 @@ Todo lo de esta sección es **ambientación de escena (supuesto)**: ninguna medi
 - **V-004 cinta pivotante:** un solo cebrado, el de la zona de detención pintada en el carril. El punto 2 se marca con el arco punteado y dos líneas transversales, que no se dibujan encima de esa zona.
 - **V-005:** el cartel de altura máxima de la entrada va por fuera de las barreras New Jersey.
 - **V-008:** la rejilla de desagüe termina 0,15 m antes de cada cordón.
+- **Mini-lote (en el repo, publicado solo si la supervisora lo pide):** F-001 (si mini mix se cae porque el largo nuevo no la alcanza, la altura queda en el tope real de ese largo y el aviso dice ese valor; destildarla a mano sigue volviendo al valor por defecto del tipo); V-011 (las rayas del punto de retiro del bypass quedan recortadas dentro del recuadro); V-010 (poste de la canaleta telescópica bajo su centro, con travesaño); V-009 (en Studio la losa cubre también al vehículo con 1,5 m de margen).

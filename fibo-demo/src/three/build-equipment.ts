@@ -552,7 +552,9 @@ export function buildWater(cfg: FiboConfig, _sel: Selection, plan: Plan, lib: Ma
     const zc = z - ev * 0.2;
     kit.boxM('galvP', len, 0.03, VT.chute_width, cx, cyy, zc, [0, 0, ang]);
     for (const s of [-1, 1]) kit.boxM('galvP', len, 0.16, 0.02, cx, cyy + 0.07, zc + s * VT.chute_width / 2, [0, 0, ang]);
-    kit.bar('galvP', [cx, 0, zc + VT.chute_width / 2 + 0.05], [cx, cyy - 0.05, zc + VT.chute_width / 2 + 0.05], 0.06);
+    // V-010: poste de apoyo bajo el centro de la canaleta, con un travesaño que la recibe
+    kit.bar('galvP', [cx, 0, zc], [cx, cyy - 0.06, zc], 0.06);
+    kit.box('galvP', 0.08, 0.04, VT.chute_width + 0.08, cx, cyy - 0.04, zc, 0);
   }
   // Accesorios en las posiciones del plan (sin choques, ver plan.ts)
   for (const wp of plan.waterParts) {
