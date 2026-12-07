@@ -3,7 +3,7 @@ import { BoxGeometry, CircleGeometry, CylinderGeometry, SphereGeometry, ExtrudeG
 import type { FiboConfig, Selection } from '../config/types';
 import { Kit, mat4, type Vec } from './kit';
 import type { MaterialLib } from './materials';
-import { fillPipe, screwAxis, siloFrame, siloLadder, washHose } from './pipes';
+import { fillPipe, SCREW_DRIVE_END, screwAxis, screwSupport, siloFrame, siloLadder, washHose } from './pipes';
 import type { Plan } from './plan';
 import type { TierSettings } from './quality';
 
@@ -198,47 +198,85 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
     kit.add(new CylinderGeometry(r * 1.45, r * 1.45, 0.04, 12), 'capYellow', mat4(c[0] + ox * 0.03, c[1], c[2] + oz * 0.03, 0, yaw, Math.PI / 2));
     kit.tube('steel', [c[0] + ox * 0.03, c[1] + r * 1.4, c[2] + oz * 0.03], [leg[0], c[1] + 0.3, leg[2]], 0.005, 4, { cast: false });
   }
-  // Tornillo de cemento (sinfín tubular): boca bajo la válvula del silo, tramos con bridas abulonadas, soporte,
-  // motorreductor azul en el extremo de descarga y bajada con manga a la tapa del mezclador
+  // Tornillo de cemento (sinfín tubular, Ø y alturas publicados). Extremo del silo, coaxial bajo el cono: brida del
+  // cono → válvula mariposa con palanca → brida → boca de carga (tolvín soldado sobre el tubo); el tubo arranca
+  // antes de la boca, con tapa ciega y rodamiento. Extremo del mezclador: boca de descarga hacia abajo con brida →
+  // manga flexible → collar abulonado sobre la tapa; después, brida y motorreductor azul coaxial. Poste de apoyo
+  // con abrazadera sobre la losa. Recorrido y distancias en pipes.ts.
   {
     const SC = cfg.visual_details.screw;
     const sa = screwAxis(cfg, plan);
     const { ux, uz, reach } = sa, sr = sa.radius, pt = sa.at;
-    const ts = Math.max(8, Math.round(tier.segments / 2));
-    const p0 = pt(0, 0.35), p1 = pt(1, -0.3);
-    kit.tube('galvP', p0, p1, sr, ts);
-    const flG = new CylinderGeometry(sr * 1.5, sr * 1.5, 0.03, ts);
+    const ts = Math.max(10, Math.round(tier.segments / 2));
     const yaw = Math.atan2(-uz, ux), pitch = Math.atan2(SC.inlet_y - SC.outlet_y, reach);
+    const along = (g: CylinderGeometry, q: Vec, mat: Parameters<Kit['box']>[0], cast = true) => kit.add(g, mat, mat4(q[0], q[1], q[2], 0, yaw, Math.PI / 2 + pitch), { cast });
+    const after = (m: number) => pt(1 + m / reach); // m metros después de la bajada, hacia el motor
+    // tubo, de la tapa ciega a la brida del motorreductor
+    kit.tube('galvP', pt(0, 0.42), after(0.2), sr, ts);
     const fl: Matrix4[] = [];
-    for (const t of [-0.35 / reach, 0.02, 0.5, 0.98, 1 + 0.3 / reach]) { const q = pt(t); fl.push(mat4(q[0], q[1], q[2], 0, yaw, Math.PI / 2 + pitch)); }
-    kit.inst(flG, 'galvP', fl, { cast: false });
-    // Bajo el cono, de arriba hacia abajo y sin huecos ni solapes: brida del cono, válvula de cierre con palanca,
-    // brida, boca de carga y montura abulonada sobre el tubo del tornillo
+    for (const t of [-0.42 / reach, 0.33, 0.66, 1 + 0.2 / reach]) { const q = pt(t); fl.push(mat4(q[0], q[1], q[2], 0, yaw, Math.PI / 2 + pitch)); }
+    kit.inst(new CylinderGeometry(sr * 1.45, sr * 1.45, 0.028, ts), 'galvP', fl, { cast: false });
+    // tapa ciega con rodamiento en el extremo del silo
+    along(new CylinderGeometry(sr * 0.45, sr * 0.45, 0.1, ts), pt(0, 0.48), 'steel');
+    along(new CylinderGeometry(sr * 0.2, sr * 0.2, 0.08, 8), pt(0, 0.56), 'galvP', false);
+
+    // extremo del silo: todo coaxial y en vertical bajo el cono, brida contra brida
     {
-      const tip = v.cone_tip_y, tubeTop = SC.outlet_y + sr;
-      kit.cyl('paint', r * 1.45, r * 1.45, 0.03, x, tip - 0.015, z, 'y', 14);
-      kit.box('steel', r * 2.7, 0.08, r * 2.7, x, tip - 0.07, z, 0.01);
-      kit.tube('galvP', [x + r * 1.35, tip - 0.07, z], [x + r * 1.35 + 0.3, tip - 0.07, z], 0.012, 6);
-      kit.cyl('vibRed', 0.02, 0.02, 0.07, x + r * 1.35 + 0.3, tip - 0.07, z, 'x', 8, false, { cast: false });
-      kit.cyl('galvP', r * 1.45, r * 1.45, 0.03, x, tip - 0.125, z, 'y', 14);
-      const h2 = Math.max(0.02, tip - 0.14 - tubeTop + sr * 0.35);
-      kit.cyl('galvP', r, r, h2, x, tip - 0.14 - h2 / 2, z, 'y', 14);
-      kit.box('galvP', sr * 2.3, 0.03, sr * 2.3, x, tubeTop - sr * 0.22, z, 0.008, [0, Math.atan2(-uz, ux), 0]);
+      const tip = v.cone_tip_y, tubeTop = SC.outlet_y + sr, fr2 = r * 1.5;
+      kit.cyl('paint', fr2, fr2, 0.022, x, tip - 0.011, z, 'y', 16);
+      kit.cyl('steel', r * 1.12, r * 1.12, 0.05, x, tip - 0.047, z, 'y', 16); // cuerpo de la válvula mariposa
+      kit.cyl('galvP', fr2, fr2, 0.022, x, tip - 0.083, z, 'y', 16);
+      // eje y palanca de la válvula, hacia el lado libre
+      const sx = -uz, sz = ux;
+      kit.tube('steel', [x, tip - 0.047, z], [x + sx * (r * 1.12 + 0.12), tip - 0.047, z + sz * (r * 1.12 + 0.12)], 0.014, 6);
+      kit.tube('vibRed', [x + sx * (r * 1.12 + 0.12), tip - 0.047, z + sz * (r * 1.12 + 0.12)], [x + sx * (r * 1.12 + 0.12) + ux * 0.26, tip - 0.047, z + sz * (r * 1.12 + 0.12) + uz * 0.26], 0.012, 6);
+      // boca de carga: tolvín soldado sobre el tubo, de la brida inferior al lomo del tubo
+      const top2 = tip - 0.094, bot2 = tubeTop - sr * 0.45, hh = top2 - bot2;
+      kit.box('galvP', r * 2.5, hh, r * 2.5, x, (top2 + bot2) / 2, z, 0.006, [0, yaw, 0]);
+      kit.box('galvP', r * 2.9, 0.016, r * 2.9, x, top2 + 0.002, z, 0, [0, yaw, 0], { cast: false });
     }
-    // motorreductor en el extremo del lado del mezclador (después de la descarga)
-    const m0 = pt(1 + 0.3 / reach), m1 = pt(1 + 0.52 / reach), m2 = pt(1 + 0.92 / reach);
-    kit.tube('gearBlue', m0, m1, sr * 1.25, ts);
-    kit.tube('gearBlue', m1, m2, sr * 0.95, ts);
-    kit.tube('steel', m2, pt(1 + 0.98 / reach), sr * 1.02, ts);
-    // bajada a la tapa del mezclador: brida, manga flexible y brida sobre la tapa
-    const drop = pt(1), lidY = cfg.parts.mixer.drum_top_y.value + 0.04;
-    kit.cyl('galvP', sr * 0.9, sr * 0.9, 0.12, drop[0], drop[1] - sr - 0.04, drop[2], 'y', ts);
-    kit.cyl('rubber', sr * 0.86, sr * 0.86, Math.max(0.05, drop[1] - sr - 0.1 - lidY - 0.06), drop[0], (drop[1] - sr - 0.1 + lidY + 0.06) / 2, drop[2], 'y', ts);
-    kit.cyl('galvP', sr * 1.35, sr * 1.35, 0.03, drop[0], drop[1] - sr - 0.1, drop[2], 'y', ts, false, { cast: false });
-    kit.cyl('paint', sr * 1.35, sr * 1.35, 0.08, drop[0], lidY + 0.02, drop[2], 'y', ts);
-    // soporte a media luz: tensor a la pata del silo
-    const mid = pt(0.42);
-    kit.tube('galvP', [mid[0], mid[1] + sr, mid[2]], [x, coneTop - 0.1, z], 0.012, 5, { cast: false });
+
+    // extremo del mezclador
+    {
+      const drop = pt(1), lidY = cfg.parts.mixer.drum_top_y.value + 0.06;
+      const tubeBot = drop[1] - sr;
+      // boca de descarga hacia abajo (transición soldada bajo el tubo) con brida
+      kit.box('galvP', sr * 2.1, 0.1, sr * 2.1, drop[0], tubeBot - 0.02, drop[2], 0.006, [0, yaw, 0]);
+      kit.cyl('galvP', sr * 1.5, sr * 1.5, 0.022, drop[0], tubeBot - 0.08, drop[2], 'y', ts, false, { cast: false });
+      // collar con brida abulonada sobre la tapa, centrado en su abertura
+      kit.cyl('paint', sr * 1.2, sr * 1.2, 0.08, drop[0], lidY + 0.03, drop[2], 'y', ts);
+      kit.cyl('paint', sr * 1.75, sr * 1.75, 0.02, drop[0], lidY, drop[2], 'y', ts, false, { cast: false });
+      kit.cyl('galvP', sr * 1.5, sr * 1.5, 0.022, drop[0], lidY + 0.08, drop[2], 'y', ts, false, { cast: false });
+      const bolts: Matrix4[] = [];
+      for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; bolts.push(mat4(drop[0] + Math.cos(a) * sr * 1.55, lidY + 0.015, drop[2] + Math.sin(a) * sr * 1.55)); }
+      kit.inst(new CylinderGeometry(0.012, 0.012, 0.02, 6), 'steel', bolts, { cast: false });
+      // manga flexible entre las dos bridas, con abrazaderas
+      const s0 = lidY + 0.091, s1 = tubeBot - 0.091;
+      if (s1 - s0 > 0.03) {
+        kit.cyl('rubber', sr * 1.05, sr * 1.05, s1 - s0, drop[0], (s0 + s1) / 2, drop[2], 'y', ts);
+        for (const yy of [s0 + 0.02, s1 - 0.02]) kit.cyl('galvP', sr * 1.1, sr * 1.1, 0.016, drop[0], yy, drop[2], 'y', ts, false, { cast: false });
+      }
+      // motorreductor azul coaxial, abridado al extremo del tubo: reductor, motor con aletas y tapa de ventilador
+      const E = SCREW_DRIVE_END;
+      kit.tube('gearBlue', after(0.214), after(0.33), sr * 1.25, ts);
+      kit.tube('gearBlue', after(0.33), after(E - 0.04), sr * 0.92, ts);
+      kit.tube('steel', after(E - 0.04), after(E), sr * 0.98, ts);
+      const fins: Matrix4[] = [];
+      for (let i = 0; i < 3; i++) { const q = after(0.35 + i * 0.035); fins.push(mat4(q[0], q[1], q[2], 0, yaw, Math.PI / 2 + pitch)); }
+      kit.inst(new CylinderGeometry(sr * 1.0, sr * 1.0, 0.01, ts), 'gearBlue', fins, { cast: false });
+      const tb = after(0.38);
+      kit.box('gearBlue', 0.09, 0.06, 0.09, tb[0], tb[1] + sr * 0.95, tb[2], 0.008, [0, yaw, 0], { cast: false });
+    }
+
+    // poste de apoyo sobre la losa: placa base abulonada, cuna y abrazadera en U
+    {
+      const sp = screwSupport(cfg, plan);
+      kit.bar('galvP', sp.base, [sp.top[0], sp.top[1] - 0.03, sp.top[2]], 0.07);
+      kit.boxOn('steel', 0.2, 0.014, 0.2, sp.base[0], 0, sp.base[2], 0, { cast: false });
+      kit.box('galvP', sr * 2.6, 0.03, 0.1, sp.top[0], sp.top[1] - 0.015, sp.top[2], 0, [0, yaw + Math.PI / 2, 0]);
+      along(new CylinderGeometry(sr * 1.12, sr * 1.12, 0.04, ts), [sp.top[0], sp.top[1] + sr, sp.top[2]], 'steel', false);
+      kit.bar('galvP', [sp.base[0] + ux * 0.4, 0.02, sp.base[2] + uz * 0.4], [sp.top[0], sp.top[1] * 0.6, sp.top[2]], 0.04, { cast: false });
+    }
   }
   if (plan.bigBag) buildBigBag(kit, cfg, plan);
   return kit.build('silo');

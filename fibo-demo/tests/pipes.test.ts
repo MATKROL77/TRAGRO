@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONFIG } from '../src/config';
 import { normalize } from '../src/core/rules';
-import { fillPipe, frameColumns, screwAxis, segDist, siloFrame, siloLadder, washHose } from '../src/three/pipes';
+import { fillPipe, frameColumns, mixerDrive, screwAxis, screwSupport, segDist, siloFrame, siloLadder, washHose } from '../src/three/pipes';
 import { computePlan } from '../src/three/plan';
 
 const MODELS = CONFIG.models.map((m) => m.id);
@@ -30,6 +30,21 @@ describe('cañerías: no atraviesan estructura', () => {
       expect(sc.at(0)[2], name).toBeCloseTo(plan.silo.z);
       expect(top, name).toBeLessThan(plan.silo.variant.cone_tip_y);
       expect(plan.silo.variant.cone_tip_y - top, name).toBeLessThan(0.3);
+    }
+  });
+
+  it('uniones del tornillo: el motorreductor no pisa el motor del mezclador y el poste de apoyo cae en la losa, fuera de planta y cinta', () => {
+    for (const [name, plan] of cases) {
+      const sc = screwAxis(CONFIG, plan), md = mixerDrive(CONFIG, plan), sp = screwSupport(CONFIG, plan), fr = siloFrame(CONFIG, plan);
+      expect(segDist(sc.seg.a, sc.seg.b, md.a, md.b), name).toBeGreaterThanOrEqual(sc.radius + md.r + CLEAR);
+      // la bajada cae dentro de la tapa del mezclador
+      const drop = sc.at(1);
+      expect(Math.hypot(drop[0], drop[2]) + sc.radius * 1.75, name).toBeLessThan(plan.model.geometry_3d.mixer_drum_diameter / 2);
+      // poste: bajo el tubo, fuera del ancho de la planta, lejos de la cinta y de patas y riostras del silo
+      expect(sp.base[1], name).toBe(0);
+      expect(sp.base[0], name).toBeGreaterThan(plan.mixerSection.w / 2 + 0.2);
+      expect(Math.abs(sp.base[2] - plan.conveyor.inlet.z), name).toBeGreaterThan(plan.conveyor.frameWidth / 2 + 0.1);
+      for (const m of [...fr.legs, ...fr.braces]) expect(segDist(sp.seg.a, sp.seg.b, m.a, m.b), name).toBeGreaterThanOrEqual(sp.seg.r + m.r + CLEAR);
     }
   });
 
