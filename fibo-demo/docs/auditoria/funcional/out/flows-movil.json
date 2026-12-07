@@ -1,0 +1,305 @@
+[
+ {
+  "id": "carga config rica",
+  "ok": true,
+  "info": {
+   "total": 509600
+  }
+ },
+ {
+  "id": "modal price-details: foco entra",
+  "ok": true,
+  "info": "BUTTON#"
+ },
+ {
+  "id": "modal price-details: entra en pantalla",
+  "ok": true
+ },
+ {
+  "id": "modal price-details: foco atrapado (40 Tab)",
+  "ok": true,
+  "info": true
+ },
+ {
+  "id": "modal price-details: Escape cierra",
+  "ok": true
+ },
+ {
+  "id": "modal price-details: foco vuelve al botón",
+  "ok": true,
+  "info": "BUTTON#.bar-price"
+ },
+ {
+  "id": "modal price-details: clic fuera cierra",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "id": "price details: suma líneas = total = oráculo",
+  "ok": true,
+  "info": {
+   "sum": 509600,
+   "total": "€509,600"
+  }
+ },
+ {
+  "id": "summary: suma = total",
+  "ok": true,
+  "info": {
+   "sum": 509600,
+   "total": "€509,600",
+   "heads": [
+    "Aggregates4 extras · €73,100",
+    "Mixing & water1 extra · €8,500",
+    "Cement & conveyor3 extras · €26,500",
+    "Payment & power1 extra · €32,000",
+    "Finish1 extra · €3,500"
+   ]
+  }
+ },
+ {
+  "id": "summary: sin texto sospechoso",
+  "ok": true
+ },
+ {
+  "id": "copy summary: portapapeles con total",
+  "ok": true,
+  "info": {
+   "len": 2602,
+   "toast": "Summary copied"
+  }
+ },
+ {
+  "id": "copy summary: sin texto sospechoso",
+  "ok": true
+ },
+ {
+  "id": "share: copia enlace",
+  "ok": true,
+  "info": {
+   "clip": "https://fibo-collect-demo.matiascolimodio.workers.dev/?model=FP2200&inliner_config=10x8&hopper_cover=automated&vibrators=8&moisture_probes=5&additive_pumps=4&winter_package=1&silo_size=57&conveyor_length=14&discharge_height=3.6&minimix_kit=1&generator=1&custom_color=ral_5010",
+   "btns": [
+    "BUTTON:Close",
+    "INPUT:Configuration link",
+    "BUTTON:Copy link"
+   ]
+  }
+ },
+ {
+  "id": "share: enlace reproduce selección y total",
+  "ok": true,
+  "info": {
+   "total": 509600
+  }
+ },
+ {
+  "id": "compare: vacío al inicio",
+  "ok": true
+ },
+ {
+  "id": "compare",
+  "ok": false,
+  "info": "EXC page.evaluate: TypeError: Cannot read properties of null (reading 'innerText')"
+ },
+ {
+  "id": "quote: vacío → errores en cada obligatorio y foco en el primero",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-name-err:This field is required.",
+    "q-company-err:This field is required.",
+    "q-email-err:This field is required.",
+    "q-country-err:This field is required.",
+    "q-consent-err:Please accept to continue."
+   ],
+   "inv": [
+    "q-name",
+    "q-company",
+    "q-email",
+    "q-country",
+    "q-consent"
+   ],
+   "focus": "q-name",
+   "status": "",
+   "open": true,
+   "txt": "Request a quote\n\nSend this configuration and indicative price to fibo. You will receive a confirmed offer.\n\nYour configuration: FP2200 + Inliner · Total €509,600 · Indicative price, subject to confirmation by fibo\n\nFull name\n\nThis field is required.\n\nCompany\n\nThis field is required.\n\nEmail\n\nThis field is required.\n\nPhone (optional)\nCountry\n\nThis field is required.\n\nMessage (optional)\nLeave this fi"
+  }
+ },
+ {
+  "id": "quote: email inválido \"foo\" rechazado",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-email-err:Enter a valid email address."
+   ],
+   "posts": 0
+  }
+ },
+ {
+  "id": "quote: email inválido \"foo@\" rechazado",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-email-err:Enter a valid email address."
+   ],
+   "posts": 0
+  }
+ },
+ {
+  "id": "quote: email inválido \"@bar.com\" rechazado",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-email-err:Enter a valid email address."
+   ],
+   "posts": 0
+  }
+ },
+ {
+  "id": "quote: email inválido \"a b@c.com\" rechazado",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-email-err:Enter a valid email address."
+   ],
+   "posts": 0
+  }
+ },
+ {
+  "id": "quote: email inválido \"foo@bar\" rechazado",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-email-err:Enter a valid email address."
+   ],
+   "posts": 0
+  }
+ },
+ {
+  "id": "quote: email inválido \"foo@@bar.com\" rechazado",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-email-err:Enter a valid email address."
+   ],
+   "posts": 0
+  }
+ },
+ {
+  "id": "quote: sin consentimiento rechazado",
+  "ok": true,
+  "info": [
+   "q-consent-err:Please accept to continue."
+  ]
+ },
+ {
+  "id": "quote: solo espacios rechazado",
+  "ok": true,
+  "info": {
+   "e": [
+    "q-name-err:This field is required.",
+    "q-company-err:This field is required."
+   ],
+   "posts": 0
+  }
+ },
+ {
+  "id": "quote: maxlength recorta textos largos",
+  "ok": true,
+  "info": [
+   200,
+   2000,
+   15
+  ]
+ },
+ {
+  "id": "quote: doble clic → un solo POST",
+  "ok": true,
+  "info": {
+   "posts": 1,
+   "during": {
+    "dis": true,
+    "status": "Sending…"
+   }
+  }
+ },
+ {
+  "id": "quote: pantalla de éxito",
+  "ok": true,
+  "info": {
+   "status": "Thank you. Your request has been sent. Reference: AUDIT-INTERCEPT",
+   "txt": "Request a quote\n\nSend this configuration and indicative price to fibo. You will receive a confirmed offer.\n\nYour configuration: FP2200 + Inliner · Total €509,600 · Indicative price, subject to confirm"
+  }
+ },
+ {
+  "id": "quote: POST lleva modelo y total correctos",
+  "ok": true,
+  "info": [
+   "config",
+   "contact",
+   "clientTotal",
+   "locale",
+   "userAgent"
+  ]
+ },
+ {
+  "id": "quote: abort → mensaje de error, formulario abierto y datos conservados",
+  "ok": true,
+  "info": {
+   "status": "Sorry, something went wrong. Please try again later.",
+   "kept": "keep me",
+   "posts": 1
+  }
+ },
+ {
+  "id": "quote: abort → se puede reintentar",
+  "ok": true,
+  "info": {
+   "dis": false
+  }
+ },
+ {
+  "id": "quote: 429 → mensaje de error, formulario abierto y datos conservados",
+  "ok": true,
+  "info": {
+   "status": "Sorry, something went wrong. Please try again later.",
+   "kept": "keep me",
+   "posts": 1
+  }
+ },
+ {
+  "id": "quote: 429 → se puede reintentar",
+  "ok": true,
+  "info": {
+   "dis": false
+  }
+ },
+ {
+  "id": "quote: 500 → mensaje de error, formulario abierto y datos conservados",
+  "ok": true,
+  "info": {
+   "status": "Sorry, something went wrong. Please try again later.",
+   "kept": "keep me",
+   "posts": 1
+  }
+ },
+ {
+  "id": "quote: 500 → se puede reintentar",
+  "ok": true,
+  "info": {
+   "dis": false
+  }
+ },
+ {
+  "id": "consola/red sin errores",
+  "ok": true,
+  "info": {
+   "errsC": [],
+   "pe": [],
+   "bad": [
+    "429 POST https://fibo-collect-demo.matiascolimodio.workers.dev/api/quote",
+    "500 POST https://fibo-collect-demo.matiascolimodio.workers.dev/api/quote"
+   ]
+  }
+ }
+]

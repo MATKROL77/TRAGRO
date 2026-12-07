@@ -1,4 +1,4 @@
-# Auditoría funcional — Ronda 1 (parcial, corte 09:00 UTC)
+# Auditoría funcional — Ronda 1 (actualizado 09:15 UTC)
 
 - URL: https://fibo-collect-demo.matiascolimodio.workers.dev/?v=10e723b557
 - Build auditado: `index-BIRo2N_K.js` / `scene-entry-B22uJ4Oc.js` (rama `claude/demo-fibo-collect` @ 4da5db2 para el JSON del oráculo).
@@ -17,12 +17,15 @@
 | Barra del visor (`misc.js visor`; FS1200, F1800, FP2200) | 6 cámaras (poses distintas), Escape/clic fuera en popovers, Site/Studio, Dimensions, Vehicle, menú … (auto-rotate gira y se detiene, Auto/Low/High, Credits con Escape y foco de vuelta), Save image (PNG 1500×1019, ~2 MB, no vacío), arrastrar, rueda (sin scroll de página), pan, Full screen entrar/salir, See it in action (arranca, fin "Loaded/Play again", cambiar paso/opción/modelo durante la secuencia), consola limpia | 3 × ~28 | OK (los FAIL "calidad" y "fin natural" del log son artefactos del script: leía `aria-pressed` donde no lo hay y usaba `action.seek`, que no es alcanzable por el usuario) |
 | Robustez (`misc.js`) | 27 URLs inválidas/absurdas (modelo inexistente, Inliner 99x9, cantidades 999/−5/1e9/abc/2.7, altura 99/−1/NaN, incompatibles, claves desconocidas, 5.000 caracteres, `<script>`, duplicados): siempre estado válido y URL corregida, sin XSS ni errores; atrás del navegador; recarga a mitad de carga ×4; localStorage bloqueado/lleno/con basura; chunk 404 (aviso "A new version of the configurator is available." + fallback usable); GLB 404; sin WebGL (mensaje y configurador usable); `prefers-reduced-motion`; 8 pestañas | 40 | OK |
 | Pérdida de contexto WebGL (`t4.js`) | `loseContext()` una vez: aparece "Restoring 3D view…", canvas nuevo y vuelve a `ready` solo en ~14 s (render por software); después cambiar de modelo actualiza el 3D | 2 corridas | OK. Con 4 pérdidas forzadas cada 5 s (antes de que termine de recuperar) queda en "Restoring 3D view…" durante la prueba; caso artificial, no concluyente |
+| Request a quote (`flows.js`, escritorio y iPhone 13, todo interceptado) | vacío → error en cada obligatorio, `aria-invalid` y foco en el primero; 6 emails inválidos; sin consentimiento; solo espacios; textos de 6.000 caracteres/emoji/`<script>` (maxlength 200/2000/40, sin inyección); doble clic → 1 solo POST, botón deshabilitado y "Sending…"; éxito con referencia; el POST lleva `config` y `clientTotal` correctos; red caída, 429 y 500 → mensaje, formulario abierto, datos conservados, reintento posible | 2 × 22 | OK; ver F-005 |
+| Envío real | 1 de 2: F1800 + 2 vibradores + silo 57 + generador (€338.400), empresa "AUDIT TEST", audit@example.com, doble clic en enviar | 1 | **201**, un solo POST, "Thank you. Your request has been sent. Reference: 72ab3097-a2a5-4108-a309-27dbe4c4431a" (`capturas/flujos-quote-real-exito.png`) |
+| Móvil iPhone 13 (`flows.js mobile`, `t5.js`, toques reales) | barra inferior (precio → Price details, Next ×5 → "Request a quote" abre el formulario), Summary, Copy summary, Share, Compare (vacío, guardar A desde el modal y B desde Price details, tabla desplazable, cerrar con X), sin desborde horizontal | 36 + manual | OK |
+| Technical data (`misc.js tech`) | 12 campos (mezclador bruto/neto, producción, peso, kVA, A, motor, sitio mínimo y área, tanque de agua, ancho, generador recomendado) × 8 modelos (FP con 2 Inliners) contra el JSON | 132 | OK |
 | Tamaños (`sizes.js`) | 15 de 17 viewports recorridos (6 pasos, Technical data, modales, menús): sin desborde horizontal ni salto de página en ninguno | 15 | Sin hallazgos confirmados; la heurística de "tapado" da falsos positivos con paneles desplazables y hay que revisar capturas (pendiente) |
 
 ### No probado todavía (sigo con esto)
 - Prueba aleatoria (≥ 300 `__fibo.set` + ≥ 100 recorridos con clics): el script está (`random.js`) pero el contenedor se reinició antes de que terminara.
-- Request a quote: validaciones, 429/500/red, doble clic y los envíos reales "AUDIT TEST" (0 de 2 hechos).
-- Flujos en móvil (iPhone 13), Technical data vs JSON, revisión visual de capturas por tamaño, Pixel 7 y 667×375, axe-core y orden de tabulación, red lenta y offline con service worker, ortografía.
+- Revisión visual de capturas por tamaño (solo miré iPhone 13: correcto), Pixel 7 y 667×375, axe-core y orden de tabulación completo, red lenta y offline con service worker, revisión de ortografía, gestos táctiles sobre el 3D, tipos de vehículo (no encontré selector de tipo en la barra: solo Vehicle sí/no).
 
 ## b) Hallazgos
 
@@ -47,6 +50,12 @@
 - Pasos: con una configuración con extras, Compare → Pre-built models → "Select this model: F1200".
 - Obtenido: la pestaña dice "Prices are indicative base prices", pero al elegir F1200 el total queda en €372.900 (base €275.000 + los extras que ya tenía la configuración actual), sin aviso.
 - Esperado: o cargar el modelo "de fábrica", o aclarar que se conservan las opciones actuales.
+
+### F-005 — BAJA — El límite de envíos (429) muestra el mismo error genérico
+- Pasos: Request a quote con datos válidos y el servidor respondiendo 429 `{"error":"rate_limited"}` (interceptado; es la respuesta real del Worker al pasar 5 envíos por minuto).
+- Obtenido: "Sorry, something went wrong. Please try again later." (igual que con 500 o sin red). Los datos se conservan y se puede reintentar.
+- Esperado: un texto propio del límite ("Too many requests, please wait a minute"), ya que el Worker manda `Retry-After: 60`.
+- Captura: `capturas/flujos-desk-quote-429.png`.
 
 ## c) Verificado OK
 Todo lo marcado OK en la matriz. En particular: precio coherente en las 1.098 verificaciones de los 8 modelos, candados con motivo en cada opción no disponible, ningún estado inválido alcanzado, enlaces compartibles reproducibles, 0 errores de consola / 404 / pageerror en matriz, visor y robustez, 0 colisiones.

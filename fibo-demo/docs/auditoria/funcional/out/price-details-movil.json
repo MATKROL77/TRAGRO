@@ -1,0 +1,83 @@
+{
+ "lines": [
+  [
+   "base",
+   "Base station (FP2200 + Inliner)",
+   "€260,000",
+   null
+  ],
+  [
+   "inliner",
+   "Inliner 8 boxes × 10 m³ (80 m³)",
+   "€106,000",
+   null
+  ],
+  [
+   "hopper_cover",
+   "Hopper covers: Fully automated hopper covers",
+   "€28,000",
+   "8 × €3,500 per hopper"
+  ],
+  [
+   "vibrators",
+   "Hopper vibrators",
+   "€9,600",
+   "8 × €1,200"
+  ],
+  [
+   "moisture_probes",
+   "Moisture probes",
+   "€17,500",
+   "5 × €3,500"
+  ],
+  [
+   "additive_pumps",
+   "Additive pumps",
+   "€18,000",
+   "4 × €4,500"
+  ],
+  [
+   "winter_package",
+   "Winter package",
+   "€8,500",
+   null
+  ],
+  [
+   "silo_size",
+   "Cement silo size: 57 m³ vertical silo",
+   "€12,000",
+   null
+  ],
+  [
+   "conveyor_length",
+   "Conveyor length: 14 m",
+   "€5,000",
+   null
+  ],
+  [
+   "minimix_kit",
+   "Mini mix truck loading",
+   "€9,500",
+   null
+  ],
+  [
+   "generator",
+   "Diesel generator: 150 kVA",
+   "€32,000",
+   null
+  ],
+  [
+   "custom_color",
+   "Plant color: Gentian blue (RAL 5010)",
+   "€3,500",
+   null
+  ],
+  [
+   "included",
+   "Included: Card payment terminal, fibo Link remote monitoring, Self-cleaning mixer, Closed-loop water recycling",
+   null,
+   null
+  ]
+ ],
+ "total": "€509,600"
+}
