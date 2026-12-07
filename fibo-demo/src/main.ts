@@ -48,15 +48,34 @@ const state = () => ({ sel, price });
 
 // ---------- Acciones compartidas ----------
 function openQuote(opener: HTMLElement) {
-  void import('./ui/quote').then(({ openQuote: open }) => open(CONFIG, state, opener));
+  void import('./ui/quote').then(({ openQuote: open }) => open(CONFIG, state, opener)).catch(lazyFail);
 }
 function shareUrl() { return `${location.origin}${location.pathname}${encodeSelection(CONFIG, sel)}`; }
 function openShare(opener: HTMLElement) {
-  void import('./ui/dialogs').then((d) => d.openShare(CONFIG, shareUrl(), opener, toast));
+  void import('./ui/dialogs').then((d) => d.openShare(CONFIG, shareUrl(), opener, toast)).catch(lazyFail);
 }
 function openSummary(opener: HTMLElement) {
-  void import('./ui/dialogs').then((d) => d.openSummary(CONFIG, state, { onQuote: openQuote, onShare: openShare }, opener, toast));
+  void import('./ui/dialogs').then((d) => d.openSummary(CONFIG, state, { onQuote: openQuote, onShare: openShare }, opener, toast)).catch(lazyFail);
 }
+
+// ---------- Versión nueva publicada mientras la pestaña estaba abierta ----------
+// Un chunk perezoso de la versión anterior ya no existe (404): aviso corto con "Reload" (una vez por sesión, sin bucle).
+let updateShown = false;
+function showUpdate() {
+  if (updateShown) return;
+  updateShown = true;
+  const btn = h('button', { type: 'button', class: 'btn btn-primary btn-sm', text: t(CONFIG, 'app.update_reload') }) as HTMLButtonElement;
+  btn.addEventListener('click', () => location.reload());
+  document.body.append(h('div', { class: 'update-banner', role: 'alert' }, h('span', { text: t(CONFIG, 'app.update_available') }), btn));
+}
+const CHUNK_ERR = /dynamically imported module|Importing a module script failed|error loading dynamically imported|Failed to fetch dynamically/i;
+function lazyFail(err: unknown) {
+  if (CHUNK_ERR.test(String((err as Error)?.message ?? err))) showUpdate();
+  else console.error(err);
+}
+window.addEventListener('vite:preloadError', (e) => { e.preventDefault(); showUpdate(); });
+window.addEventListener('unhandledrejection', (e) => { if (CHUNK_ERR.test(String((e.reason as Error)?.message ?? e.reason))) { e.preventDefault(); showUpdate(); } });
+
 // ---------- Comparar: configuraciones guardadas en este navegador (A y B) + todos los modelos ----------
 const compareStore = createCompareStore(CONFIG, browserStorage());
 const compareDeps = {
@@ -69,12 +88,12 @@ const compareDeps = {
   toast,
 };
 function openCompare(opener: HTMLElement, opts: { replace?: boolean } = {}) {
-  void import('./ui/compare').then((c) => c.openCompare(CONFIG, compareDeps, opener, opts));
+  void import('./ui/compare').then((c) => c.openCompare(CONFIG, compareDeps, opener, opts)).catch(lazyFail);
 }
 /** "Save to compare": primer hueco libre (A, después B); con los dos ocupados se elige cuál reemplazar. */
 function saveToCompare(opener: HTMLElement) {
   if (!compareStore.firstFree()) { openCompare(opener, { replace: true }); return; }
-  void import('./ui/compare').then((c) => c.saveCurrent(CONFIG, compareDeps));
+  void import('./ui/compare').then((c) => c.saveCurrent(CONFIG, compareDeps)).catch(lazyFail);
 }
 
 // ---------- Panel por pasos ----------
@@ -125,7 +144,7 @@ const toolbar = mountToolbar($('view-tools'), CONFIG, view, {
     a.click();
     a.remove();
   },
-  onCredits(opener) { void import('./ui/dialogs').then((d) => d.openCredits(CONFIG, opener)); },
+  onCredits(opener) { void import('./ui/dialogs').then((d) => d.openCredits(CONFIG, opener)).catch(lazyFail); },
   onFullscreen() {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void viewer.requestFullscreen?.().catch(() => undefined);
@@ -298,6 +317,7 @@ function load3d() {
     })
     .catch((e: unknown) => {
       console.warn('3D view unavailable', e);
+      if (CHUNK_ERR.test(String((e as Error)?.message ?? e))) showUpdate();
       fallback();
     });
 }

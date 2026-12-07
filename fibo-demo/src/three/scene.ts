@@ -449,7 +449,7 @@ export class FiboScene {
   private pivotPending = false;
 
   update(sel: Selection, view: ViewState): void {
-    if (this.sel && sel.pivoting_conveyor === true && this.sel.pivoting_conveyor !== true) this.pivotPending = true;
+    if (this.sel && sel.pivoting_conveyor === true && (this.sel.pivoting_conveyor !== true || sel.discharge_height !== this.sel.discharge_height || sel.conveyor_length !== this.sel.conveyor_length)) this.pivotPending = true;
     if (sel.pivoting_conveyor !== true) { this.pivotPending = false; this.pivotAnim = null; }
     if (this.disposed) return;
     // "See it in action": cualquier cambio corta la secuencia; el montón se quita si cambia la configuración, la calidad o se oculta el vehículo

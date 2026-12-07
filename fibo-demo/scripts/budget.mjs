@@ -61,5 +61,5 @@ for (const t of ['low', 'medium', 'high']) {
   console.log(`Medios ${t}: ${(sum / KB / KB).toFixed(2)} MB (máx ${MEDIA[t] / KB / KB})${ok ? '' : ' ✗'}`);
 }
 const js3d = rows.filter((r) => r[3].startsWith('3D')).reduce((a, r) => a + Number(r[2]), 0);
-console.log(`Código 3D: ${js3d.toFixed(1)} KB gzip (máx 280)`);
-if (mediaFail || js3d > 280) { console.error('Presupuestos de medios/3D: FALLA'); process.exit(1); }
+console.log(`Código 3D: ${js3d.toFixed(1)} KB gzip (máx 300)`);
+if (mediaFail || js3d > 300) { console.error('Presupuestos de medios/3D: FALLA'); process.exit(1); }

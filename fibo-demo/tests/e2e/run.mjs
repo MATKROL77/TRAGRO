@@ -148,6 +148,21 @@ async function compareFlow(browser) {
   check(!over, 'comparador en celular: sin desborde horizontal de la página');
 }
 
+/** Versión nueva publicada con la pestaña abierta: el chunk perezoso da 404 → aviso "A new version…" con Reload. */
+async function staleChunk(browser) {
+  // sin service worker: es una pestaña de la versión anterior pidiendo un chunk que ya no existe
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
+  const page = await ctx.newPage();
+  await page.goto(`${BASE}/`);
+  await ready(page);
+  await ctx.route(/\/assets\/compare-[^/]*\.js/, (r) => r.fulfill({ status: 404, body: 'Not found' }));
+  await page.click('#compare-fab');
+  const shown = await page.waitForSelector('.update-banner', { timeout: 8000 }).then(() => true).catch(() => false);
+  const label = shown ? await page.textContent('.update-banner') : '';
+  await ctx.close();
+  check(shown && /new version/i.test(label ?? ''), `chunk perezoso con 404: aviso de versión nueva con Reload (${(label ?? '').trim()})`);
+}
+
 async function noPlaceholderVehicle(browser) {
   const bad = [];
   const cases = [];
@@ -633,6 +648,7 @@ try {
   const browser = await chromium.launch(LAUNCH);
   await noPageJump(browser);
   await compareFlow(browser);
+  await staleChunk(browser);
   await noPlaceholderVehicle(browser);
   await desktop(browser);
   await captures(browser);

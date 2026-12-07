@@ -237,3 +237,9 @@ Todo lo de esta sección es **ambientación de escena (supuesto)**: ninguna medi
 
 - El eje del tornillo es la recta entre la vertical de la boca del cono del silo y la vertical de la entrada de cemento del mezclador (`screwAxis` y `cementInlet` en `pipes.ts`); boca de carga, bridas, poste, manga y motorreductor cuelgan de ese eje. El desvío que se veía venía de piezas cuadradas giradas (boca de carga y transición de descarga más anchas que el tubo) y de una riostra inclinada del poste: ahora la boca y la descarga son piezas de revolución coaxiales con sus verticales, la cola del tubo es corta (0,30 m más allá del eje de la boca) y el poste es vertical bajo el eje, con silleta y abrazadera.
 - Motorreductor acortado a 0,44 m desde la descarga. Test nuevo: desvío lateral eje–boca del silo, eje–entrada del mezclador y eje–poste ≤ 1 cm en los 8 modelos × 2 silos × con y sin opcionales (incluido big bag silo). Medidas publicadas sin cambios.
+
+## Publicaciones con pestañas abiertas y presupuesto 3D
+
+- Si un chunk perezoso de la versión anterior ya no existe (404 tras un deploy), aparece el aviso "A new version of the configurator is available." con "Reload" (vite:preloadError, rechazos de import() y la carga del 3D). Test e2e staleChunk (sin service worker, 404 simulado del chunk de Compare).
+- La animación de la cinta pivotante corre también al cambiar la altura de descarga o el largo con la pivotante activa.
+- Tope del código 3D: 280 → 300 KB gzip (autorizado por la supervisora; es carga diferida). Hoy: 278,2 KB.
