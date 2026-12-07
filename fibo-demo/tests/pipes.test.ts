@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONFIG } from '../src/config';
 import { normalize } from '../src/core/rules';
-import { fillPipe, frameColumns, mixerDrive, screwAxis, screwSupport, segDist, siloFrame, siloLadder, washHose } from '../src/three/pipes';
+import { cementInlet, fillPipe, frameColumns, lateralOffset, mixerDrive, screwAxis, screwSupport, segDist, siloFrame, siloLadder, washHose } from '../src/three/pipes';
 import { computePlan } from '../src/three/plan';
 
 const MODELS = CONFIG.models.map((m) => m.id);
@@ -45,6 +45,21 @@ describe('cañerías: no atraviesan estructura', () => {
       expect(sp.base[0], name).toBeGreaterThan(plan.mixerSection.w / 2 + 0.2);
       expect(Math.abs(sp.base[2] - plan.conveyor.inlet.z), name).toBeGreaterThan(plan.conveyor.frameWidth / 2 + 0.1);
       for (const m of [...fr.legs, ...fr.braces]) expect(segDist(sp.seg.a, sp.seg.b, m.a, m.b), name).toBeGreaterThanOrEqual(sp.seg.r + m.r + CLEAR);
+    }
+  });
+
+  it('el tornillo está centrado por construcción: eje bajo la boca del silo, sobre la entrada del mezclador y sobre el poste (≤ 1 cm)', () => {
+    for (const [name, plan] of cases) {
+      const [ix, iz] = cementInlet(CONFIG, plan), sp = screwSupport(CONFIG, plan), sc = screwAxis(CONFIG, plan);
+      expect(lateralOffset(CONFIG, plan, plan.silo.x, plan.silo.z), name).toBeLessThanOrEqual(0.01);
+      expect(lateralOffset(CONFIG, plan, ix, iz), name).toBeLessThanOrEqual(0.01);
+      expect(lateralOffset(CONFIG, plan, sp.base[0], sp.base[2]), name).toBeLessThanOrEqual(0.01);
+      // la descarga del tubo (t = 1) cae en la entrada de cemento, y el poste toca el tubo por abajo
+      expect(Math.hypot(sc.at(1)[0] - ix, sc.at(1)[2] - iz), name).toBeLessThanOrEqual(0.01);
+      expect(sp.top[0], name).toBeCloseTo(sp.base[0]);
+      expect(sp.top[2], name).toBeCloseTo(sp.base[2]);
+      // la cola del tubo es corta: no más de ≈1 diámetro más allá de la boca de carga
+      expect(Math.hypot(sc.seg.a[0] - plan.silo.x, sc.seg.a[2] - plan.silo.z), name).toBeLessThanOrEqual(0.15 + sc.radius * 2 + 0.02);
     }
   });
 

@@ -225,8 +225,15 @@ Todo lo de esta sección es **ambientación de escena (supuesto)**: ninguna medi
 - **Zona barrida.** `collisionBoxes` agrega cajas `barrido-*` (cinta girada en 4 posiciones, del piso a la banda) y `barrido-punto-2` (vehículo en el punto 2); el resolvedor aparta el kiosco y el resto de las piezas movibles. Test en `tests/collisions.test.ts`.
 - **Bypass de áridos (FP).** Publicado: "Add loose aggregates" (venta de áridos sueltos desde el Inliner). Todo lo demás es supuesto: un desviador sobre la cinta pesadora vuelca por una canaleta a la cola del bypass (junto a la cinta pesadora, bajo la caja central del Inliner, entre sus patas); la cinta sube 8 m hasta 3,0 m (valores de `visual_details.bypass_conveyor`, supuestos) con dos caballetes en A, tambor motriz, capota y manga hasta 1,6 m sobre un punto de retiro cebrado, con un big bag sobre tarima. **Cambió de lado:** ahora sale hacia −X, el opuesto al carril; hacia +X, con cintas de descarga cortas, cruzaba el carril a la altura de los vehículos.
 
+### Árboles de alineación con volumen (pedido del usuario)
+
 ## Cinta pivotante y límites de cámara
 
 - Al activar "Pivoting conveyor" la cinta real gira una vez al punto de descarga 2 y vuelve al 1 (≈ 2,5 s cada tramo, easing; con prefers-reduced-motion no se anima y queda en el punto 1). El vehículo y See it in action siguen en el punto 1. Render on demand: el loop corre solo durante el giro.
 - Con la cinta pivotante no se ponen los bolardos de la pata de la cinta (los caballetes barren ese piso).
 - Distancia máxima de órbita: 48 → 70 m. El tope de 48 venía del fondo proyectado al piso (driving_school), que ya no existe; con el cielo en el infinito no hay estiramiento, y los FP con Inliner y bypass de áridos necesitan más distancia para entrar en cuadro.
+
+### Tornillo de cemento centrado por construcción (tanda 8, pedido del usuario)
+
+- El eje del tornillo es la recta entre la vertical de la boca del cono del silo y la vertical de la entrada de cemento del mezclador (`screwAxis` y `cementInlet` en `pipes.ts`); boca de carga, bridas, poste, manga y motorreductor cuelgan de ese eje. El desvío que se veía venía de piezas cuadradas giradas (boca de carga y transición de descarga más anchas que el tubo) y de una riostra inclinada del poste: ahora la boca y la descarga son piezas de revolución coaxiales con sus verticales, la cola del tubo es corta (0,30 m más allá del eje de la boca) y el poste es vertical bajo el eje, con silleta y abrazadera.
+- Motorreductor acortado a 0,44 m desde la descarga. Test nuevo: desvío lateral eje–boca del silo, eje–entrada del mezclador y eje–poste ≤ 1 cm en los 8 modelos × 2 silos × con y sin opcionales (incluido big bag silo). Medidas publicadas sin cambios.
