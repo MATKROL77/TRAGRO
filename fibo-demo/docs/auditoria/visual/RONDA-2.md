@@ -9,7 +9,7 @@
 |---|---|---|
 | V-001 | **Corregido** | Con cinta de 6 m el silo ya no toca el carril en los 8 modelos: separación silo–borde del carril 1,32–1,36 m (plan), y a ojo en F1200 y FP1200 (cenital y rasante). Con 8 m (FS1800) 1,38 m. `r2/V-001-ok-silo-fuera-del-carril.jpg`. |
 | V-002 | **Corregido** | A 1,4 m pedidos la cabeza queda sobre la baranda con la manga visible, con 6 m (dibujada a 2,07 m) y 14 m (1,91 m); 10 m da 1,94 m por plan, sin mirar. `r2/V-002-ok-6m.jpg`, `r2/V-002-ok-14m.jpg`. |
-| V-003 | **Corregido** | El filtro quedó al costado del tornillo en FP1200 y F2200; ya no lo atraviesa. En FP1200 queda pegado al motorreductor azul, sin cruce visible. `r2/V-003-ok-*.jpg`. FS1200 capturado, sin mirar. |
+| V-003 | **Corregido** | El filtro quedó al costado del tornillo en FP1200 y F2200; ya no lo atraviesa. En FP1200 queda pegado al motorreductor azul, sin cruce visible. `r2/V-003-ok-*.jpg`. Confirmado comparando la misma cámara con y sin `dust_filter` en FP1200 y con filtro en F1200 (`r2/V-003-ok-con-y-sin-filtro.jpg`): sin filtro no hay cilindro gris; con filtro el cilindro está parado sobre la tapa al lado del tubo, con luz entre ambos en la cenital `look([0.21,7.5,0.2],[0.2,3,0.2])`. La pieza chica gris con brida bajo el extremo del tubo es la boca de descarga del tornillo y está también sin filtro. FS1200 capturado, sin mirar. |
 | V-004 | **Corregido** | Un solo cebrado limpio con 6, 10 y 14 m; el segundo punto queda marcado con una raya corta aparte. `r2/V-004-ok-*.jpg`. |
 | V-005 | **Corregido** | El poste de la señal quedó fuera de la barrera, a su lado. `r2/V-005-ok.jpg`. |
 | V-008 | **Corregido** | La rejilla termina en los cordones. `r2/V-008-ok.jpg`. |
