@@ -1,0 +1,104 @@
+{
+ "axe": {
+  "paso1": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     ".brand-name :: Fix any of the following: Element has insufficient color contrast of 4.18 (foreground color: #008e5a, background color: #ffffff, font size: 13.5pt (18px), font ",
+     ".step-kicker :: Fix any of the following: Element has insufficient color contrast of 4.18 (foreground color: #008e5a, background color: #ffffff, font size: 8.6pt (11.5px), font"
+    ]
+   }
+  ],
+  "paso2": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     ".brand-name :: Fix any of the following: Element has insufficient color contrast of 4.18 (foreground color: #008e5a, background color: #ffffff, font size: 13.5pt (18px), font ",
+     ".step-kicker :: Fix any of the following: Element has insufficient color contrast of 4.18 (foreground color: #008e5a, background color: #ffffff, font size: 8.6pt (11.5px), font"
+    ]
+   }
+  ],
+  "paso3": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     ".brand-name :: Fix any of the following: Element has insufficient color contrast of 4.18 (foreground color: #008e5a, background color: #ffffff, font size: 13.5pt (18px), font ",
+     ".step-kicker :: Fix any of the following: Element has insufficient color contrast of 4.18 (foreground color: #008e5a, background color: #ffffff, font size: 8.6pt (11.5px), font"
+    ]
+   }
+  ],
+  "paso4": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     ".brand-name :: Fix any of the following: Element has insufficient color contrast of 4.18 (foreground color: #008e5a, background color: #ffffff, font size: 13.5pt (18px), font ",
+     ".step-kicker :: Fix any of the following: Element has insufficient color contrast of 4.18 (foreground color: #008e5a, background color: #ffffff, font size: 8.6pt (11.5px), font"
+    ]
+   }
+  ],
+  "paso5": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     ".brand-name :: Fix any of the following: Element has insufficient color contrast of 4.18 (foreground color: #008e5a, background color: #ffffff, font size: 13.5pt (18px), font ",
+     ".step-kicker :: Fix any of the following: Element has insufficient color contrast of 4.18 (foreground color: #008e5a, background color: #ffffff, font size: 8.6pt (11.5px), font"
+    ]
+   }
+  ],
+  "paso6": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 2,
+    "ex": [
+     ".brand-name :: Fix any of the following: Element has insufficient color contrast of 4.18 (foreground color: #008e5a, background color: #ffffff, font size: 13.5pt (18px), font ",
+     ".step-kicker :: Fix any of the following: Element has insufficient color contrast of 4.18 (foreground color: #008e5a, background color: #ffffff, font size: 8.6pt (11.5px), font"
+    ]
+   }
+  ],
+  "technical": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     ".brand-name :: Fix any of the following: Element has insufficient color contrast of 4.18 (foreground color: #008e5a, background color: #ffffff, font size: 13.5pt (18px), font "
+    ]
+   }
+  ],
+  "price-details": [],
+  "summary": [],
+  "quote": [],
+  "share": [],
+  "compare": []
+ },
+ "tab": [
+  "button#share-button \"Share\"",
+  "canvas. \"3D view of the configured fibo\"",
+  "button.icon-btn \"Collapse price card\"",
+  "button#price-details-btn \"Price details\"",
+  "button#save-compare-btn \"Save to compare\"",
+  "button#summary-button \"Summary\"",
+  "button#quote-button \"Request a quote\"",
+  "button#action-btn \"See it in action\"",
+  "button#cam-btn \"Cameras\"",
+  "button.seg-btn \"Site\"",
+  "↺ button.seg-btn"
+ ],
+ "notes": [
+  "lang=en title=\"fibo Collect Configurator\" h1=1 headings=H1:fibo Collect Configurator | H2:Indicative price | H2:Aggregates and dosing",
+  "sin nombre accesible: []",
+  "offline: ok {\"scene\":\"ready\",\"total\":275000}",
+  "red lenta: {\"ph\":\"Loading 3D view…\",\"bar\":\"12\",\"price\":\"€275,000\",\"usable\":true} ready ok 22s"
+ ]
+}

@@ -1,4 +1,4 @@
-# Auditoría funcional — Ronda 1 (actualizado 09:47 UTC)
+# Auditoría funcional — Ronda 1 (actualizado 10:00 UTC)
 
 - URL: https://fibo-collect-demo.matiascolimodio.workers.dev/?v=10e723b557
 - Build auditado: `index-BIRo2N_K.js` / `scene-entry-B22uJ4Oc.js` (rama `claude/demo-fibo-collect` @ 4da5db2 para el JSON del oráculo).
@@ -26,9 +26,17 @@
 | Tamaños (`sizes.js`) | 15 de 17 viewports recorridos (6 pasos, Technical data, modales, menús): sin desborde horizontal ni salto de página en ninguno | 15 | Sin hallazgos confirmados; la heurística de "tapado" da falsos positivos con paneles desplazables y hay que revisar capturas (pendiente) |
 
 ### No probado todavía
-- Revisión visual de capturas por tamaño (solo miré iPhone 13: correcto), Pixel 7 y 667×375, axe-core y orden de tabulación completo, red lenta y offline con service worker, revisión de ortografía, gestos táctiles sobre el 3D, tipos de vehículo (no encontré selector de tipo en la barra: solo Vehicle sí/no).
+- Offline en segunda visita (service worker): abre, el 3D funciona y cambiar de modelo responde; red lenta a 50 KB/s: precio y pasos usables desde el inicio, 3D listo en 22 s; axe-core hecho (ver F-007). Falta: orden de tabulación completo (solo 11 paradas registradas, todas con foco visible), revisión de ortografía, gestos táctiles sobre el 3D, tipos de vehículo (no encontré selector de tipo en la barra: solo Vehicle sí/no).
 
 ## b) Hallazgos
+
+### F-006 — ALTA — En teléfonos de 360 px de ancho (Android habitual) y 320 px la página desborda hacia el costado
+- Pasos: viewport 360×640 táctil (también 320×568) → abrir `/?model=FP2200&inliner_config=10x8&vibrators=8&generator=1` (pasa con cualquier configuración) → tocar "Next" dos o tres veces.
+- Obtenido: el ancho del documento pasa de 360 a 385 px (`scrollWidth` 385; en 320 llega a 354): todo el contenido queda corrido, con el borde izquierdo cortado ("TEP 3 OF 6", "Mixing…", el "€" del precio, el botón de cámaras) y una franja blanca a la derecha; el paso 6 queda fuera de pantalla. La causa visible es la fila de pasos, que mide 400 px fijos (el botón "6 Finish" termina en x=400) y no entra. En iPhone 13 (390 px) el mismo botón queda cortado 10 px; en Pixel 7 (412 px) no pasa.
+- En 320 px además la barra del visor no entra: "Full screen" termina en x=355 y queda fuera.
+- Esperado: sin desborde horizontal en ningún ancho entre 320 y 390 px (fila de pasos que se achique o se desplace dentro de su propio contenedor).
+- Capturas: `capturas/movil-360-paso4.png`, `capturas/movil-320-paso4.png`, `capturas/movil-320-paso1.png`. Script: `scripts/t8.js`.
+- Nota: en esas mismas corridas varios toques sobre "Next" y sobre la barra de precio no se registraron en 8 s (el botón no quedaba "estable"); no lo pude separar de la lentitud del render por software, queda sin concluir.
 
 ### F-001 — BAJA — Aviso con dato incorrecto al acortar la cinta con mini mix activo
 - Pasos: abrir `/?model=FS1200` (pasa en cualquier modelo) → paso 4 → tildar "Mini mix truck loading" (altura queda en 3,6 m) → elegir "Conveyor length: 6 m". Viewport 1920×1080.
@@ -57,6 +65,14 @@
 - Obtenido: "Sorry, something went wrong. Please try again later." (igual que con 500 o sin red). Los datos se conservan y se puede reintentar.
 - Esperado: un texto propio del límite ("Too many requests, please wait a minute"), ya que el Worker manda `Retry-After: 60`.
 - Captura: `capturas/flujos-desk-quote-429.png`.
+
+### F-007 — BAJA — Contraste insuficiente en dos textos verdes (axe-core)
+- axe-core en los 6 pasos y Technical data: `color-contrast` (serio) en `.brand-name` ("fibo intercon") y `.step-kicker` ("STEP 1 OF 6", 11,5 px): #008e5a sobre blanco = 4,18:1 (mínimo 4,5:1). En los 5 modales, 0 violaciones.
+- Esperado: un verde un poco más oscuro para el texto chico.
+
+### F-008 — BAJA — Textos cortados o fuera de lugar en tamaños chicos
+- 911×512 (zoom 150 % de 1366×768): el dato "Output" de la tarjeta de precio se corta con puntos suspensivos ("25–45 m…") y en Price details el botón "Request a quote" queda 26 px debajo del borde (`capturas/layout-zoom150-1366-paso1.png`).
+- Compare en teléfono dice "Save what you configure as A and B on this computer".
 
 ### O-1 — Observación (no concluyente, depende del entorno) — La interfaz tarda en responder mientras el 3D se reconstruye
 - Con render por software, cada cambio del paso 4 (tipo/largo de cinta, pivotante, mini mix, silo) bloquea el hilo principal en tramos de 0,6–1,6 s durante varios segundos; un clic en "Mini mix truck loading" justo después de tildar "Pivoting conveyor" tardó 7,4 s en registrarse (`t7.js`). Ningún clic se pierde: todos terminan aplicándose.
