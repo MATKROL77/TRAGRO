@@ -221,7 +221,7 @@ function materials(lib: MaterialLib, tier: TierSettings): Mats {
   const clad = std('#ffffff', 0.5, 0.35, { map: (lib.m.shed as MeshStandardMaterial).map, vertexColors: true });
   addDirt(clad, { top: 2.2, bottom: 0, amount: 0.3 });
   const detail = std('#ffffff', 0.62, 0.1, { map: detailAtlas(tier.tier === 'low' ? 256 : 512), vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-  const trees = std('#ffffff', 0.95, 0, { side: DoubleSide, alphaTest: 0.5, visible: false, vertexColors: true });
+  const trees = std('#ffffff', 0.95, 0, { side: DoubleSide, alphaTest: 0.36, visible: false, vertexColors: true });
   // las vistas del atlas traen sombras internas muy cerradas: se levantan (gamma) antes de teñir por árbol
   patchMaterial(trees, 'tree-lift', (shader) => {
     shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
@@ -275,7 +275,7 @@ function adoptKit(M: Mats, kit: Object3D): void {
   if (src.paving?.map) { M.paving.map = tile(src.paving.map, 2.4); M.paving.color.set('#d8d5cc'); M.paving.needsUpdate = true; }
   if (src.trees?.map) {
     M.trees.map = src.trees.map;
-    M.trees.color.setRGB(1.5, 1.5, 1.38); // las vistas se renderizaron sin tone mapping: quedan oscuras
+    M.trees.color.setRGB(1.18, 1.5, 1.05); // y se corren del oliva al verde // las vistas se renderizaron sin tone mapping: quedan oscuras
     M.trees.visible = true;
     M.trees.needsUpdate = true;
   }
@@ -451,7 +451,7 @@ const SPECIES = [{ half: 13.1, height: 19.47, row: 0 }, { half: 3.01, height: 3.
 function treeCards(q: Quads, x: number, z: number, h: number, species: number, rot: number, full = false): void {
   // tono propio por árbol (más seco o más oscuro), determinista por posición
   const f = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1, g2 = Math.abs(Math.sin(x * 4.1 + z * 9.7) * 1543.3) % 1;
-  const tint: RGB = [0.82 + 0.3 * f, 0.86 + 0.2 * g2, 0.74 + 0.22 * (1 - f)];
+  const tint: RGB = [0.84 + 0.16 * f, 0.88 + 0.16 * g2, 0.8 + 0.16 * (1 - f)];
   const S = SPECIES[species], k = h / S.height, hw = S.half * k;
   const up: V3 = [0.12, 0.98, -0.16];
   // las texturas del GLB no se voltean (flipY = false): v = 0 es el borde superior de la imagen
@@ -481,6 +481,8 @@ export function buildSurroundings(_cfg: FiboConfig, plan: Plan, lib: MaterialLib
   const low = tier.tier === 'low';
   const M = materials(lib, tier);
   if (models?.surround) adoptKit(M, models.surround);
+  // bordes del follaje suavizados con MSAA (alpha-to-coverage) donde el contexto tiene antialias
+  if (M.trees.alphaToCoverage !== tier.antialias) { M.trees.alphaToCoverage = tier.antialias; M.trees.needsUpdate = true; }
   M.sync();
   const L = surroundingsLayout(plan);
   const Y = L.yard;
