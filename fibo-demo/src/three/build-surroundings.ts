@@ -220,8 +220,17 @@ function materials(lib: MaterialLib, tier: TierSettings): Mats {
   const clad = std('#ffffff', 0.5, 0.35, { map: (lib.m.shed as MeshStandardMaterial).map, vertexColors: true });
   addDirt(clad, { top: 2.2, bottom: 0, amount: 0.3 });
   const detail = std('#ffffff', 0.62, 0.1, { map: detailAtlas(tier.tier === 'low' ? 256 : 512), vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-  const trees = std('#ffffff', 0.95, 0, { side: DoubleSide, alphaTest: 0.5, visible: false });
-  addNearFade(trees, 3, 7);
+  const trees = std('#ffffff', 0.95, 0, { side: DoubleSide, alphaTest: 0.5, visible: false, vertexColors: true });
+  // las vistas del atlas traen sombras internas muy cerradas: se levantan (gamma) antes de teñir por árbol
+  patchMaterial(trees, 'tree-lift', (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+  diffuseColor.rgb = pow(max(diffuseColor.rgb, vec3(0.0)), vec3(0.72));
+  {
+    // una tarjeta vista casi de canto es una línea (la cenital desde el piso, las laterales desde arriba): no se dibuja
+    vec3 rkFn = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));
+    if (abs(dot(rkFn, normalize(vViewPosition))) < 0.2) discard;
+  }`);
+  });
   const wear = wearTexture(256);
   wear.repeat.set(1 / 3, 1 / 3);
   const mark = std('#d6d5cc', 0.8, 0, { alphaMap: wear, alphaTest: 0.42, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
@@ -263,7 +272,7 @@ function adoptKit(M: Mats, kit: Object3D): void {
   if (src.paving?.map) { M.paving.map = tile(src.paving.map, 2.4); M.paving.color.set('#d8d5cc'); M.paving.needsUpdate = true; }
   if (src.trees?.map) {
     M.trees.map = src.trees.map;
-    M.trees.color.setRGB(2.1, 2.1, 1.9); // las vistas se renderizaron sin tone mapping: quedan oscuras
+    M.trees.color.setRGB(1.5, 1.5, 1.38); // las vistas se renderizaron sin tone mapping: quedan oscuras
     M.trees.visible = true;
     M.trees.needsUpdate = true;
   }
@@ -437,16 +446,19 @@ const SPECIES = [{ half: 13.1, height: 19.47, row: 0 }, { half: 3.01, height: 3.
 
 /** Árbol de tarjetas: dos vistas laterales cruzadas y la vista cenital a media copa. Normales hacia arriba. */
 function treeCards(q: Quads, x: number, z: number, h: number, species: number, rot: number): void {
+  // tono propio por árbol (más seco o más oscuro), determinista por posición
+  const f = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1, g2 = Math.abs(Math.sin(x * 4.1 + z * 9.7) * 1543.3) % 1;
+  const tint: RGB = [0.82 + 0.3 * f, 0.86 + 0.2 * g2, 0.74 + 0.22 * (1 - f)];
   const S = SPECIES[species], k = h / S.height, hw = S.half * k;
   const up: V3 = [0.12, 0.98, -0.16];
   // las texturas del GLB no se voltean (flipY = false): v = 0 es el borde superior de la imagen
   const v0 = (S.row + 1) / 2 - 0.004, v1 = S.row / 2 + 0.004;
   for (const [i, a] of [rot, rot + Math.PI / 2].entries()) {
     const cx = Math.cos(a) * hw, cz = Math.sin(a) * hw;
-    q.quad([x - cx, 0, z - cz], [x + cx, 0, z + cz], [x + cx, 2 * hw, z + cz], [x - cx, 2 * hw, z - cz], [i / 3 + 0.004, v0, (i + 1) / 3 - 0.004, v1], undefined, up);
+    q.quad([x - cx, 0, z - cz], [x + cx, 0, z + cz], [x + cx, 2 * hw, z + cz], [x - cx, 2 * hw, z - cz], [i / 3 + 0.004, v0, (i + 1) / 3 - 0.004, v1], tint, up);
   }
   const y = h * 0.6, c = Math.cos(rot) * hw, s = Math.sin(rot) * hw;
-  q.quad([x - c + s, y, z - s - c], [x + c + s, y, z + s - c], [x + c - s, y, z + s + c], [x - c - s, y, z - s + c], [2 / 3 + 0.004, v0, 1 - 0.004, v1], undefined, up);
+  q.quad([x - c + s, y, z - s - c], [x + c + s, y, z + s - c], [x + c - s, y, z + s + c], [x - c - s, y, z - s + c], [2 / 3 + 0.004, v0, 1 - 0.004, v1], tint, up);
 }
 
 /**
@@ -555,16 +567,20 @@ export function buildSurroundings(_cfg: FiboConfig, plan: Plan, lib: MaterialLib
     }
     boxShadow(sh, st, st.h, 0.03);
   }
+  // setos recortados a mano: tramos de ≈1 m con alto, ancho y tono distintos, y algún hueco
+  const hr = rng(8842);
   for (const hd of L.hedges) {
-    const n = Math.max(1, Math.round(Math.max(hd.x1 - hd.x0, hd.z1 - hd.z0) / 2));
-    for (let k = 0; k < n; k++) {
-      const alongX = hd.x1 - hd.x0 > hd.z1 - hd.z0;
-      const a = k / n, b = (k + 1) / n;
-      const r = alongX ? { x0: hd.x0 + (hd.x1 - hd.x0) * a, x1: hd.x0 + (hd.x1 - hd.x0) * b, z0: hd.z0, z1: hd.z1 } : { x0: hd.x0, x1: hd.x1, z0: hd.z0 + (hd.z1 - hd.z0) * a, z1: hd.z0 + (hd.z1 - hd.z0) * b };
-      const j = 0.92 + 0.16 * Math.abs(Math.sin(k * 12.9898 + hd.x0));
-      det.box(r, 0, hd.h * j, cell(D.hedge), cell(D.hedge), [0.8 * j, 0.9 * j, 0.7 * j]);
+    const alongX = hd.x1 - hd.x0 > hd.z1 - hd.z0;
+    const len = alongX ? hd.x1 - hd.x0 : hd.z1 - hd.z0, wid = alongX ? hd.z1 - hd.z0 : hd.x1 - hd.x0;
+    for (let a = 0; a < len - 0.5;) {
+      const l = Math.min(len - a, 0.8 + hr() * 0.9);
+      if (hr() < 0.07) { a += l; continue; }
+      const in0 = hr() * 0.14 * wid, in1 = hr() * 0.14 * wid, j = 0.8 + hr() * 0.3, d = 0.8 + hr() * 0.35;
+      const r = alongX ? { x0: hd.x0 + a - 0.04, x1: hd.x0 + a + l + 0.04, z0: hd.z0 + in0, z1: hd.z1 - in1 } : { x0: hd.x0 + in0, x1: hd.x1 - in1, z0: hd.z0 + a - 0.04, z1: hd.z0 + a + l + 0.04 };
+      det.box(r, 0, hd.h * j, cell(D.hedge), cell(D.hedge), [0.62 * d, 0.66 * d, 0.52 * d]);
+      a += l;
     }
-    boxShadow(sh, hd, hd.h, 0.03);
+    boxShadow(sh, hd, hd.h * 0.9, 0.03);
   }
   // --- boxes de áridos: bloques de hormigón encastrables y pilas ---
   const blocks: Matrix4[] = [];
@@ -609,7 +625,9 @@ export function buildSurroundings(_cfg: FiboConfig, plan: Plan, lib: MaterialLib
   add(meshOf(grass, M.grass, 'surroundings:grass', false, true, tier));
   add(meshOf(marks, M.mark, 'surroundings:marks', false, true, tier));
   add(meshOf(det, M.detail, 'surroundings:props', true));
-  add(meshOf(trees, M.trees, 'surroundings:trees'));
+  // recorte alfa: fuera de la oclusión ambiental (el pase de AO no recorta y dejaría un rectángulo gris por tarjeta)
+  const treeMesh = meshOf(trees, M.trees, 'surroundings:trees', true);
+  if (treeMesh) { treeMesh.userData.noAO = true; group.add(treeMesh); }
   const fixedMesh = (g: BufferGeometry, mat: Material, name: string, order = 0) => {
     const m = new Mesh(g, mat);
     m.name = name; m.matrixAutoUpdate = false; m.userData.sharedGeometry = true; m.renderOrder = order;
