@@ -16,11 +16,11 @@
 | Pivotante 10 m × 2,2 m, a mitad de giro y en posición 2 (F1200) | Mirado. Otras alturas/largos/familias: en captura, sin mirar. |
 | Filtro de polvo + big bag silo, tapa del mezclador | Mirado en FP1200 y F2200; resto en captura. |
 | Predio: cercos, portones, carril, horizonte, cielo (F1200) | Mirado. |
-| "See it in action" F1200 por defecto (cada 1,5 s) | Mirado. FS/FP, pivotante, bypass, mini mix: **pendiente**. |
+| "See it in action" (cada 1,5 s) | Mirado: F1200 por defecto, F1200 con pivotante, FP1200 con bypass, FS1800 con mini mix. |
 | Mini mix (F1200), cotas (FS1200), Studio (FP1200, 5 primeros planos) | Mirado. |
 | Opciones una por una (tapas, vibradores, sondas, agua…), colores, Inliner por configuración, bypass, calidades Low/High | Capturado en parte; **sin mirar**. |
 | Z-fighting (pares de capturas a 2 cm) | Solo la rejilla del carril (sin cambio de patrón). Resto pendiente. |
-| Encuadres por paso × 3 tamaños, móvil | iPhone 13 vertical: hecho por `frame()` en los 8 modelos, a ojo solo FP2200. 1366×768: en captura. 1920×925 e iPhone horizontal: **no hecho.** |
+| Encuadres por paso × 3 tamaños, móvil | iPhone 13 vertical y 1366×768: hecho por `frame()` en los 8 modelos (96 casos dentro del área libre); a ojo solo FP2200 (iPhone) y FP1200 (1366). 1920×925 e iPhone horizontal: **no hecho.** |
 
 ## (b) Hallazgos
 
@@ -58,9 +58,9 @@
 - **Captura:** `r1/V-005-poste-en-barrera.jpg`.
 - **A quién:** `build-surroundings.ts` / `surroundings-plan.ts`.
 
-### V-006 — MEDIA (a confirmar) — Los IBC de aditivos y el generador quedan al pie de la escalera de acceso
+### V-006 — MEDIA — Los IBC de aditivos y el generador quedan al pie de la escalera de acceso
 - **Dónde:** FP1200 y F2200 con todo activado (`additive_pumps:4, generator:true`).
-- **Qué:** los cuatro IBC y el generador ocupan el lugar donde desembarca la escalera de la plataforma; no vi cruce de mallas, pero el paso queda tapado. Falta el primer plano a nivel de piso para medir la separación.
+- **Qué:** los cuatro IBC y el generador ocupan el lugar donde desembarca la escalera de la plataforma; confirmado desde arriba en FP2200 y F1800 con todo activado: la fila de IBC arranca pegada al pie de la escalera (en FP2200 la baranda toca la jaula del último IBC) y el generador va pegado a la fila; no queda paso. Cenitales: FP2200 `look([-3.5,9,-2.99],[-3.5,0,-3])`, F1800 `look([-4,12,4.01],[-4,0,4])`; capturas `r1/V-006-ibc-escalera-top.jpg`, `r1/V-006-ibc-top-F1800.jpg`.
 - **Reproducir:** `look([-5.09,2.3,-4.6],[-1.59,0.83,-2.4])`.
 - **Captura:** `r1/V-006-ibc-al-pie-de-escalera.jpg`.
 - **A quién:** `plan.ts` (ubicación de extras).
@@ -78,7 +78,22 @@
 - **Capturas:** `r1/V-009-studio-rueda-sin-apoyo.jpg`, `r1/V-009-studio-rueda-b.jpg`.
 - **A quién:** `scene.ts` (`laneTop()` / tamaño del piso de Studio) y `build-site.ts`.
 
+### V-010 — MEDIA — Canaleta telescópica: un poste de apoyo queda suelto, parado en la losa sin tocar la canaleta
+- **Dónde:** `__fibo.set({model:'F1800', telescopic_chute:true})` (visto con todo activado).
+- **Qué:** junto al tanque hay un poste marrón vertical que no llega a la canaleta ni sostiene nada; desde arriba se ve separado de ella.
+- **Reproducir:** `look([-4.5,3.4,2.8],[-4,1.4,-0.4])` y `look([-4,8,-0.39],[-4,0,-0.4])`.
+- **Capturas:** `r1/V-010-canaleta-poste-suelto.jpg`, `r1/V-010-canaleta-top.jpg`.
+- **A quién:** `build-equipment.ts` (agua / canaleta).
+
+### V-011 — MEDIA — Bypass de áridos: las rayas del punto de retiro se salen del recuadro pintado
+- **Dónde:** `__fibo.set({model:'FP2200', aggregate_bypass_conveyor:true})`.
+- **Qué:** bajo la manga del bypass hay un recuadro blanco con rayas diagonales que lo atraviesan y siguen por fuera; mismo aspecto de garabato que V-004.
+- **Reproducir:** `look([-5,16,9.01],[-5,0,9])` y `look([-12,2.2,7],[-8.5,1.2,9.5])`.
+- **Capturas:** `r1/V-011-bypass-cebrado.jpg`, `r1/V-011-bypass-cebrado-b.jpg`.
+- **A quién:** `build-yard.ts` / `pipes.ts` (marca del punto de retiro).
+
 ## (c) Verificado sin defectos a la vista
+- **Segunda tanda:** todo activado en FS1800, FP2200 (órbita alta) y F1800 (órbita baja): nada flotando ni cruzado a distancia de planta. "See it in action" con pivotante (F1200), con bypass (FP1200) y con mini mix (FS1800): material dentro de la caja, la manga no toca el camión, estado final igual al inicial (láminas `r1/lamina-*-accion-*.jpg`). Bypass FP2200: cola bajo el Inliner, caballetes apoyados, big bag bajo la manga. Tapas automáticas en F1800: rodillos en su lugar. Encuadres 1366×768, 6 pasos × 8 modelos: `frame()` dentro del área libre en los 48 casos; a ojo solo FP1200 (`r1/lamina-1366-FP1200-pasos.jpg`).
 - **Agregado tras el primer envío:** F1800 por defecto (órbita alta) sin nada raro. Mini mix en F1200 (salida a 3,6 m): manga sobre la caja, caballete y cilindro bien. Cotas en FS1200: etiquetas legibles y apuntando a lo que dicen. Pivotante 14 m × tope y 6 m × 1,4 m en posición 2: camión apartado, sin cruces a la vista (salvo V-004).
 - **Encuadres en iPhone 13 vertical, 6 pasos × 8 modelos:** `frame()` da el sujeto dentro del área libre en los 48 casos; confirmado a ojo solo en FP2200 (`r1/lamina-iphone-FP2200-pasos.jpg`). 1366×768 y 1920×925: en captura, sin mirar. iPhone horizontal: no hecho.
 - F1200 por defecto: silo (cono, patas, riostras, escalera, techo), tornillo de punta a punta contra riostras (no las cruza), mezclador, tolvas, tanque, kiosco, vehículo apoyado en el carril, bolardos.
