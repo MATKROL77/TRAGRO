@@ -11,10 +11,8 @@ type State = () => { sel: Selection; price: PriceResult };
 
 // ---------- Comparar modelos ----------
 
-let compare: Modal | null = null;
-export function openCompare(cfg: FiboConfig, state: State, onSelect: (model: string) => void, opener: HTMLElement) {
-  if (!compare) compare = createModal({ id: 'compare', title: t(cfg, 'compare.title'), intro: t(cfg, 'compare.intro'), closeLabel: t(cfg, 'compare.close'), cls: 'wide' });
-  const m = compare;
+/** Tabla de los 8 modelos base (pestaña "All models" del comparador). `onSelect` elige el modelo y cierra. */
+export function modelsTable(cfg: FiboConfig, state: State, onSelect: (model: string) => void): HTMLElement[] {
   const current = String(state().sel.model);
   const C = (k: string, v?: Record<string, string | number>) => t(cfg, `compare.${k}`, v);
   const inl = cfg.inliner.configs;
@@ -57,7 +55,7 @@ export function openCompare(cfg: FiboConfig, state: State, onSelect: (model: str
   for (const mo of models) {
     const b = h('button', { type: 'button', class: `btn ${mo.id === current ? 'btn-ghost' : 'btn-primary'} btn-sm`, 'data-select-model': mo.id, disabled: mo.id === current, text: mo.id === current ? C('current') : C('select') }) as HTMLButtonElement;
     b.setAttribute('aria-label', `${C('select')}: ${t(cfg, `models.${mo.id}.label`)}`);
-    b.addEventListener('click', () => { onSelect(mo.id); m.close(); });
+    b.addEventListener('click', () => onSelect(mo.id));
     actions.append(h('td', { class: mo.id === current ? 'is-current' : null }, b));
   }
   tbody.append(actions);
@@ -69,11 +67,10 @@ export function openCompare(cfg: FiboConfig, state: State, onSelect: (model: str
     wrap.classList.toggle('more-left', scroller.scrollLeft > 4);
   };
   scroller.addEventListener('scroll', edge, { passive: true });
-  m.body.replaceChildren(wrap,
-    h('p', { class: 'cmp-legend' }, h('span', { class: 'est-dot', 'aria-hidden': 'true' }), ` ${C('legend')}`),
-    h('p', { class: 'cmp-legend', text: t(cfg, 'price.disclaimer') }));
   requestAnimationFrame(edge);
-  m.open(opener);
+  return [wrap,
+    h('p', { class: 'cmp-legend' }, h('span', { class: 'est-dot', 'aria-hidden': 'true' }), ` ${C('legend')}`),
+    h('p', { class: 'cmp-legend', text: t(cfg, 'price.disclaimer') })];
 }
 
 // ---------- Resumen ----------

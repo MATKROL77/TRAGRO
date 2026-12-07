@@ -14,6 +14,7 @@ import { mountSteps } from './ui/steps-panel';
 import { mountSummary } from './ui/summary-view';
 import { mountToolbar } from './ui/toolbar';
 import { decodeSelection, encodeSelection } from './ui/url-state';
+import { browserStorage, createCompareStore } from './core/compare-store';
 import type { ActionApi, ActionEvent } from './three/action-types';
 import type { FiboScene, ViewState } from './three/scene-entry';
 
@@ -56,8 +57,24 @@ function openShare(opener: HTMLElement) {
 function openSummary(opener: HTMLElement) {
   void import('./ui/dialogs').then((d) => d.openSummary(CONFIG, state, { onQuote: openQuote, onShare: openShare }, opener, toast));
 }
-function openCompare(opener: HTMLElement) {
-  void import('./ui/dialogs').then((d) => d.openCompare(CONFIG, state, (m) => setOption('model', m), opener));
+// ---------- Comparar: configuraciones guardadas en este navegador (A y B) + todos los modelos ----------
+const compareStore = createCompareStore(CONFIG, browserStorage());
+const compareDeps = {
+  state,
+  store: compareStore,
+  capture: () => { try { return scene?.capture() ?? null; } catch { return null; } },
+  onLoad(next: Selection) { sel = normalize(CONFIG, next).selection; refresh(); },
+  onSelectModel(id: string) { setOption('model', id); },
+  onStoreChange: () => updateCompareCount(),
+  toast,
+};
+function openCompare(opener: HTMLElement, opts: { replace?: boolean } = {}) {
+  void import('./ui/compare').then((c) => c.openCompare(CONFIG, compareDeps, opener, opts));
+}
+/** "Save to compare": primer hueco libre (A, después B); con los dos ocupados se elige cuál reemplazar. */
+function saveToCompare(opener: HTMLElement) {
+  if (!compareStore.firstFree()) { openCompare(opener, { replace: true }); return; }
+  void import('./ui/compare').then((c) => c.saveCurrent(CONFIG, compareDeps));
 }
 
 // ---------- Panel por pasos ----------
@@ -82,6 +99,7 @@ const priceCard = mountPriceCard($('overlay'), CONFIG, live, {
     if (steps.current < steps.count - 1) steps.go(steps.current + 1);
     else openQuote(opener);
   },
+  onSaveCompare: saveToCompare,
 });
 function syncBarPrimary() {
   priceCard.setBarPrimary(steps.current < steps.count - 1 ? t(CONFIG, 'nav.next') : t(CONFIG, 'quote.button'));
@@ -125,7 +143,11 @@ document.addEventListener('keydown', (e) => {
 
 // Comparar (FAB) y compartir (cabecera)
 const compareBtn = $('compare-fab') as HTMLButtonElement;
-compareBtn.innerHTML = `${icon('compare', 18)}<span>${t(CONFIG, 'compare.button')}</span>`;
+function updateCompareCount() {
+  const n = compareStore.count();
+  compareBtn.innerHTML = `${icon('compare', 18)}<span>${n ? t(CONFIG, 'compare.button_count', { count: n }) : t(CONFIG, 'compare.button')}</span>`;
+}
+updateCompareCount();
 compareBtn.addEventListener('click', () => openCompare(compareBtn));
 const shareBtn = $('share-button') as HTMLButtonElement;
 shareBtn.innerHTML = `${icon('share', 18)}<span>${t(CONFIG, 'share.button')}</span>`;
@@ -206,6 +228,7 @@ refresh();
 (window as unknown as { __fibo: unknown }).__fibo = {
   set(input: Partial<Selection>) { sel = normalize(CONFIG, { ...sel, ...input }, sel).selection; refresh(); },
   /** view({...}) cambia el estado de la vista; view('plant') es un atajo de camera('plant'). */
+  compareCount() { return compareStore.count(); },
   view(v: Partial<ViewState> | string) { if (typeof v === 'string') { scene?.setCameraPreset(v); return; } Object.assign(view, v); refresh(); },
   paintProbe() { return scene?.paintProbe(); },
   look(pos: number[], target: number[]) { scene?.lookAt(pos, target); },

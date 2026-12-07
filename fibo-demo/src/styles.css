@@ -377,6 +377,50 @@ dialog.modal.wide { width: min(1260px, calc(100% - 32px)); }
 .cmp-model { display: block; }
 .cmp-current { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--c-accent); color: #fff; font-size: 11px; }
 .cmp-actions td, .cmp-actions th { border-bottom: 0; }
+/* Comparador de configuraciones (Current | A | B) */
+.pcard-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: -6px 0; }
+.pcard .pcard-links .link-btn { margin: 0; }
+.cmpx-tabs { display: flex; gap: 4px; padding: 3px; margin-bottom: 12px; background: var(--soft-2); border-radius: 12px; width: max-content; max-width: 100%; }
+.cmpx-tab { min-height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent; color: var(--c-primary); font-weight: 600; font-size: 13.5px; cursor: pointer; }
+.cmpx-tab[aria-selected='true'] { background: var(--c-white); box-shadow: var(--shadow-sm); }
+.cmpx-tab:focus-visible { outline: var(--focus); }
+.cmpx-note { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+.cmpx-switch { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--c-primary); cursor: pointer; }
+.cmpx-switch input { width: 18px; height: 18px; accent-color: var(--c-accent); }
+.cmpx-replace { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; margin-bottom: 12px; border: var(--line); border-radius: var(--r); background: var(--soft); }
+.cmpx-replace p { flex-basis: 100%; margin: 0 0 2px; font-weight: 600; font-size: 13.5px; }
+.cmpx-empty { padding: 20px; border: 1px dashed rgb(0 61 51 / 0.25); border-radius: var(--r); }
+.cmpx-empty h3 { margin: 0 0 8px; font-size: 16px; color: var(--c-primary); }
+.cmpx-empty ol { margin: 0 0 16px; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; }
+.cmpx { --cmp-first: 170px; }
+.cmpx-table th, .cmpx-table td { width: 200px; }
+.cmpx-table thead th { vertical-align: top; }
+.cmpx-thumb { display: block; width: 100%; max-width: 180px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; background: var(--soft-2); margin-bottom: 6px; }
+.cmpx-thumb.is-blank { display: grid; place-items: center; font-size: 28px; font-weight: 700; color: rgb(0 61 51 / 0.25); }
+.cmpx-slot { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%; background: var(--c-primary); color: #fff; font-size: 12px; font-weight: 700; vertical-align: middle; }
+.cmpx-name { font-size: 14px; font-weight: 700; color: var(--c-primary); }
+.cmpx-rename { width: 100%; min-height: 36px; padding: 4px 8px; font: inherit; font-size: 14px; border: var(--line); border-radius: 8px; }
+.cmpx-total { display: block; margin-top: 6px; font-size: 20px; font-weight: 700; color: var(--c-primary); font-variant-numeric: tabular-nums; }
+.cmpx-delta { display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
+.cmpx-delta.up { color: #a4161a; }
+.cmpx-delta.down { color: var(--c-green-dark); }
+.cmpx-empty-note { display: block; margin-top: 6px; font-size: 12px; font-weight: 400; color: var(--muted); white-space: normal; }
+.cmpx-table .cmpx-sec th { width: auto; padding-top: 16px; background: var(--c-white); color: var(--c-primary); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+.cmpx-sec-label { position: sticky; left: 10px; }
+.cmpx-table td { color: var(--c-text); }
+.cmpx-table td.is-none { color: var(--muted); }
+.cmpx-table td.is-included { color: var(--muted); font-style: italic; }
+.cmpx-table tr.is-diff-row th.sticky { color: var(--c-primary); }
+.cmpx-table tr.is-diff-row td:not(.is-empty) { background: rgb(255 196 0 / 0.1); font-weight: 600; }
+.cmpx-table tr.is-diff-row td.is-current { background: rgb(255 196 0 / 0.16); }
+.cmpx-table td.is-empty, .cmpx-table th.is-empty { background: repeating-linear-gradient(135deg, transparent 0 8px, rgb(0 61 51 / 0.03) 8px 16px); }
+.cmpx-table .cmp-actions td { display: table-cell; }
+.cmpx-table .cmp-actions .btn { display: flex; width: 100%; margin-bottom: 6px; white-space: normal; }
+.cmpx-links { display: flex; flex-wrap: wrap; gap: 0 12px; }
+@media (max-width: 899.98px) {
+  .cmpx { --cmp-first: 116px; }
+  .cmpx-table th, .cmpx-table td { width: 168px; }
+}
 .cmp-actions .btn { width: 100%; padding: 0 8px; white-space: normal; line-height: 1.15; }
 .est-dot { display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: #d9a514; vertical-align: 1px; }
 .cmp-note { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; color: var(--muted); white-space: normal; }

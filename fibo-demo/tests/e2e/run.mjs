@@ -102,6 +102,52 @@ async function noPageJump(browser) {
   check(bad.length === 0, `tildar la última opción de cada paso no desplaza la página${bad.length ? ' — ' + bad.slice(0, 4).join(' | ') : ''}`);
 }
 
+/** Comparador: Save A → cambiar → Save B → cambiar → Compare con 3 columnas; Load A; recarga conserva; Remove; móvil. */
+async function compareFlow(browser) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(`${BASE}/`);
+  await ready(page);
+  await page.evaluate(() => window.__fibo.set({ model: 'F1200', dust_filter: true }));
+  await page.click('#save-compare-btn');
+  await page.waitForFunction(() => window.__fibo.compareCount() === 1, null, { timeout: 10000 });
+  await page.evaluate(() => window.__fibo.set({ model: 'FP2200', inliner_config: '25x6', wattmeter: true }));
+  await settle(page, 500);
+  await page.click('#save-compare-btn');
+  await page.waitForFunction(() => window.__fibo.compareCount() === 2, null, { timeout: 10000 });
+  await page.evaluate(() => window.__fibo.set({ model: 'FS1800' }));
+  await settle(page, 500);
+  await page.click('#compare-fab');
+  await page.waitForSelector('#compare[open] .cmpx-table');
+  const cols = await page.$$eval('#compare .cmpx-table thead th[data-col]', (ths) => ths.map((t) => [t.dataset.col, t.querySelector('.cmpx-total')?.dataset.total ?? '']));
+  const totals = await page.evaluate(() => ({ cur: document.getElementById('price-total').dataset.total }));
+  const diff = await page.$$eval('#compare tr.is-diff-row', (r) => r.length);
+  await page.screenshot({ path: `${shots}/compare-3col-desktop.png` });
+  await page.click('[data-load=A]');
+  await page.click('[data-load-anyway=A]');
+  await settle(page, 600);
+  const afterA = await page.evaluate(() => ({ model: window.__fibo.selection.model, dust: window.__fibo.selection.dust_filter, total: document.getElementById('price-total').dataset.total }));
+  await page.reload();
+  await ready(page);
+  const kept = await page.evaluate(() => window.__fibo.compareCount());
+  await page.click('#compare-fab');
+  await page.waitForSelector('#compare[open] .cmpx-table');
+  await page.click('[data-remove=B]');
+  const removed = await page.evaluate(() => window.__fibo.compareCount());
+  await ctx.close();
+  check(cols.length === 3 && cols[0][1] === totals.cur && cols[1][1] === afterA.total && diff > 5 && afterA.model === 'F1200' && afterA.dust === true && kept === 2 && removed === 1,
+    `comparador: 3 columnas (${cols.map((c) => c.join(' ')).join(' | ')}), ${diff} filas distintas, Load A → ${afterA.model} ${afterA.total}, recarga ${kept}, Remove → ${removed}`);
+  const m = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  const q = await m.newPage();
+  await q.goto(`${BASE}/`);
+  await ready(q);
+  await q.click('#compare-fab');
+  await q.waitForSelector('#compare[open]');
+  const over = await q.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+  await m.close();
+  check(!over, 'comparador en celular: sin desborde horizontal de la página');
+}
+
 async function noPlaceholderVehicle(browser) {
   const bad = [];
   const cases = [];
@@ -586,6 +632,7 @@ try {
   await waitServer();
   const browser = await chromium.launch(LAUNCH);
   await noPageJump(browser);
+  await compareFlow(browser);
   await noPlaceholderVehicle(browser);
   await desktop(browser);
   await captures(browser);
