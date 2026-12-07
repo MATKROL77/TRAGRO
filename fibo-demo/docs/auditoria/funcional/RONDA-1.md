@@ -31,9 +31,15 @@
 ### Regresión sobre `?v=596c40010f` (index-s5sz7nkl.js), 09:50–10:02 UTC
 Matriz completa repetida (8 modelos × 6 pasos × cada control): **1.098 verificaciones, 0 fallos** (precio visible = Price details = oráculo, reglas, sin colisiones, enlace recargado, consola limpia). Logs en `out/v596/`. F-006 vuelto a comprobar en esta versión con `t8.js` (ver resultado en el mensaje a la supervisora).
 
+### Regresión sobre la versión final `?v=9c65e6d691` (index-B0xuKzrR.js), 10:25–10:38 UTC
+- Matriz completa (8 modelos × 6 pasos × cada control): **1.098 verificaciones, 0 fallos**. Logs en `out/v9c65/`.
+- **F-006 CORREGIDO**: en 320, 360, 390 y 412 px (táctil, `scripts/t9.js`) el documento mide exactamente el ancho del teléfono antes y después de 5 "Next"; la fila de pasos entra (de x=6 a ancho−6), "Full screen" queda dentro (x=311 en 320 px), los 6 pasos se alcanzan tocando su número y la barra de precio abre Price details. Capturas `capturas/f006-v9c65-*.png`.
+- Toques que "no se registraban": descartado como defecto. El primer toque automatizado tras la carga falla por la comprobación de estabilidad de la herramienta bajo carga; un toque directo en las coordenadas del botón apenas carga la página avanza de paso, y el botón no se mueve ni está tapado (`scripts/t10.js`).
+- O-2 (observación, BAJA): la animación CSS `breathe` del logo de carga (`.load-logo`) sigue corriendo indefinidamente después de que el 3D está listo, aunque el cartel ya no se ve.
+
 ## b) Hallazgos
 
-### F-006 — ALTA — En teléfonos de 360 px de ancho (Android habitual) y 320 px la página desborda hacia el costado
+### F-006 — ALTA — CORREGIDO en `?v=9c65e6d691` — En teléfonos de 360 px de ancho (Android habitual) y 320 px la página desborda hacia el costado
 - Pasos: viewport 360×640 táctil (también 320×568) → abrir `/?model=FP2200&inliner_config=10x8&vibrators=8&generator=1` (pasa con cualquier configuración) → tocar "Next" dos o tres veces.
 - Obtenido: el ancho del documento pasa de 360 a 385 px (`scrollWidth` 385; en 320 llega a 354): todo el contenido queda corrido, con el borde izquierdo cortado ("TEP 3 OF 6", "Mixing…", el "€" del precio, el botón de cámaras) y una franja blanca a la derecha; el paso 6 queda fuera de pantalla. La causa visible es la fila de pasos, que mide 400 px fijos (el botón "6 Finish" termina en x=400) y no entra. En iPhone 13 (390 px) el mismo botón queda cortado 10 px; en Pixel 7 (412 px) no pasa.
 - En 320 px además la barra del visor no entra: "Full screen" termina en x=355 y queda fuera.
