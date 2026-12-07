@@ -1,8 +1,9 @@
 // Silo de cemento + tornillo, kiosco, tanque de reciclaje y opcionales de agua, big bag, grupo electrógeno e IBC.
-import { BoxGeometry, CircleGeometry, CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, PlaneGeometry, Shape, TorusGeometry, Vector2, type Matrix4 } from 'three';
+import { BoxGeometry, CircleGeometry, CylinderGeometry, SphereGeometry, ExtrudeGeometry, Group, LatheGeometry, PlaneGeometry, Shape, TorusGeometry, Vector2, type Matrix4 } from 'three';
 import type { FiboConfig, Selection } from '../config/types';
 import { Kit, mat4, type Vec } from './kit';
 import type { MaterialLib } from './materials';
+import { fillPipe, screwAxis, siloFrame, siloLadder, washHose } from './pipes';
 import type { Plan } from './plan';
 import type { TierSettings } from './quality';
 
@@ -33,31 +34,18 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   kit.inst(new TorusGeometry(R + 0.012, 0.022, 6, segs), 'paint', rings, { cast: false });
   // válvula de salida
   kit.cyl('steel', r * 1.1, r * 1.1, VS.outlet_valve_h, x, v.cone_tip_y - VS.outlet_valve_h / 2, z, 'y', 12);
-  // patas con riostras
-  const legs: [Vec, Vec][] = [];
-  const braces: [Vec, Vec][] = [];
-  const legR = R * 0.9;
-  const corners: [number, number][] = [];
-  for (let i = 0; i < S.legs.value; i++) {
-    const a = Math.PI / 4 + (i * Math.PI * 2) / S.legs.value;
-    corners.push([x + Math.cos(a) * legR, z + Math.sin(a) * legR]);
-  }
-  for (const [cx, cz] of corners) legs.push([[cx, 0, cz], [cx, coneTop + 0.25, cz]]);
-  for (let i = 0; i < corners.length; i++) {
-    const [ax, az] = corners[i], [bx, bz] = corners[(i + 1) % corners.length];
-    braces.push([[ax, 0.3, az], [bx, coneTop - 0.4, bz]]);
-    braces.push([[bx, 0.3, bz], [ax, coneTop - 0.4, az]]);
-    braces.push([[ax, coneTop, az], [bx, coneTop, bz]]);
-  }
+  // patas con riostras (el vano por donde sale el tornillo de cemento no lleva cruz: ver pipes.ts)
+  const frame = siloFrame(cfg, plan);
+  const corners = frame.corners;
+  const legs: [Vec, Vec][] = frame.legs.map((l) => [l.a, l.b]);
+  const braces: [Vec, Vec][] = frame.braces.map((l) => [l.a, l.b]);
   kit.bars('paint', legs, VS.leg_section);
   kit.bars('paint', braces, VS.brace_section);
   kit.inst(new CylinderGeometry(VS.leg_section * 1.3, VS.leg_section * 1.3, 0.04, 8), 'steel', corners.map(([cx, cz]) => mat4(cx, 0.02, cz)), { cast: false });
   // Rótulo "fibo" (tipográfico, provisorio: el logo oficial no está autorizado) en la virola superior: uno dentro
   // del arco que mira al carril y a la vista inicial, y otro del lado opuesto. Sin banda alrededor.
-  const labelAspect = 1.3;
-  const labelH = Math.min(1.45, (R * 1.62) / labelAspect);
-  const labelArc = (labelH * labelAspect) / (R + 0.006);
-  const facing = plan.family === 'FP' ? -0.56 : -0.35; // entre +X (carril) y la cámara inicial (−Z)
+  const ladder = siloLadder(cfg, plan);
+  const { labelH, labelArc, facing } = ladder;
   for (const f of [facing, facing + Math.PI]) {
     // CylinderGeometry: x = r·sin(θ), z = r·cos(θ) → θ = π/2 − azimut
     const g = new CylinderGeometry(R + 0.006, R + 0.006, labelH, 24, 1, true, Math.PI / 2 - f - labelArc / 2, labelArc);
@@ -73,9 +61,7 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
   const top = cylTop + rh;
   const ry = Math.round(cylTop * 5) / 10; // descanso a media altura
   const cageR = 0.36, cageOut = 0.2, cageHalf = (125 * Math.PI) / 180;
-  const shift = 0.95; // corrimiento en tangente entre tramos
-  const a2 = facing + labelArc / 2 + (lw + 0.2) / lr + 0.07;
-  const a1 = a2 - shift / lr;
+  const a2 = ladder.a2, a1 = ladder.a1;
   const at = (a: number, rad: number, y: number): Vec => [x + Math.cos(a) * rad, y, z + Math.sin(a) * rad];
   const rungG = new CylinderGeometry(0.015, 0.015, VS.ladder_width, 6);
   const hoopG = new TorusGeometry(cageR, 0.014, 5, Math.max(12, Math.round(segs * 0.6)), cageHalf * 2);
@@ -187,36 +173,38 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
     kit.cyl('paint', 0.3, 0.3, 0.08, mx, cylTop + 0.16, mz, 'y', 14);
     kit.tube('galvP', [mx - 0.1, cylTop + 0.23, mz], [mx + 0.1, cylTop + 0.23, mz], 0.012, 6);
   }
-  // Cañería de carga neumática (del camión cisterna): sube por la virola con abrazaderas y entra por el techo
+  // Cañería de carga neumática (la llena el camión cisterna): entra por el techo, baja por la virola con
+  // abrazaderas, pasa a la pata más cercana y termina a 1,1 m del piso en un acople horizontal hacia afuera,
+  // con tapa y cadena. Recorrido en pipes.ts (testeado contra patas, riostras y escalera).
   {
-    const fa = a2 + (cageR + 0.1) / lr + 0.28, pr = R + 0.11, r = 0.055; // detrás de la escalera, lejos de la cinta
-    const y0 = 1.25, y1 = cylTop + 0.45;
-    const [px, , pz] = at(fa, pr, 0);
-    kit.tube('galvP', [px, y0, pz], [px, y1, pz], r, 10);
-    const inn = at(fa, R * 0.55, y1);
-    kit.tube('galvP', [px, y1, pz], inn, r, 10);
-    kit.tube('galvP', inn, [inn[0], cylTop + 0.1, inn[2]], r, 10);
-    for (const p of [[px, y1, pz], inn] as Vec[]) kit.cyl('galvP', r * 1.25, r * 1.25, r * 2.5, p[0], p[1], p[2], 'y', 10);
-    // acople para la manguera del camión, con tapa
-    const out = at(fa, pr + 0.22, y0 - 0.12);
-    kit.tube('galvP', [px, y0, pz], out, r, 10);
-    kit.cyl('capYellow', r * 1.5, r * 1.5, 0.05, out[0], out[1], out[2], 'y', 10);
+    const fp = fillPipe(cfg, plan), r = fp.radius;
+    for (const sg of fp.segs) kit.tube('galvP', sg.a, sg.b, r, 10);
+    const elbow = new SphereGeometry(r * 1.08, 10, 8);
+    kit.inst(elbow, 'galvP', fp.pts.slice(1, -1).map((p) => mat4(p[0], p[1], p[2])), { cast: false });
+    // abrazaderas a la virola y a la pata
     const clamps: [Vec, Vec][] = [];
-    for (let yy = coneTop + 0.4; yy < cylTop; yy += 2.4) clamps.push([at(fa, R, yy), at(fa, pr + 0.02, yy)]);
+    for (let yy = coneTop + 1.2; yy < cylTop; yy += 2.4) clamps.push([at(fp.shellAngle, R, yy), at(fp.shellAngle, R + 0.13, yy)]);
     kit.bars('galvP', clamps, 0.05, false, { cast: false });
-    kit.bar('galvP', at(fa, R * 0.75, coneTop - 0.5), [px, coneTop - 0.5, pz], 0.04, { cast: false });
+    const leg = fp.pts[fp.pts.length - 2];
+    const rings: Matrix4[] = [];
+    for (let yy = 1.5; yy < coneTop; yy += 0.9) rings.push(mat4(leg[0], yy, leg[2]));
+    kit.inst(new CylinderGeometry(r * 1.35, r * 1.35, 0.04, 10), 'steel', rings, { cast: false });
+    for (let yy = 1.5; yy < coneTop; yy += 0.9) kit.bar('steel', [leg[0], yy, leg[2]], [corners[fp.legIndex][0], yy, corners[fp.legIndex][1]], 0.03, { cast: false });
+    // acople: brida, boca con levas y tapa; cadena de la tapa a la pata
+    const c = fp.coupling, [ox, oz] = fp.out;
+    const yaw = Math.atan2(-oz, ox);
+    kit.add(new CylinderGeometry(r * 1.6, r * 1.6, 0.025, 12), 'steel', mat4(c[0] - ox * 0.12, c[1], c[2] - oz * 0.12, 0, yaw, Math.PI / 2), { cast: false });
+    kit.add(new CylinderGeometry(r * 1.3, r * 1.3, 0.1, 12), 'steel', mat4(c[0] - ox * 0.04, c[1], c[2] - oz * 0.04, 0, yaw, Math.PI / 2));
+    kit.add(new CylinderGeometry(r * 1.45, r * 1.45, 0.04, 12), 'capYellow', mat4(c[0] + ox * 0.03, c[1], c[2] + oz * 0.03, 0, yaw, Math.PI / 2));
+    kit.tube('steel', [c[0] + ox * 0.03, c[1] + r * 1.4, c[2] + oz * 0.03], [leg[0], c[1] + 0.3, leg[2]], 0.005, 4, { cast: false });
   }
   // Tornillo de cemento (sinfín tubular): boca bajo la válvula del silo, tramos con bridas abulonadas, soporte,
   // motorreductor azul en el extremo de descarga y bajada con manga a la tapa del mezclador
   {
     const SC = cfg.visual_details.screw;
-    const d = plan.model.geometry_3d.mixer_drum_diameter;
-    const dl = Math.hypot(x, z) || 1;
-    const ux = -x / dl, uz = -z / dl;
-    const reach = dl - d * SC.inlet_offset_ratio;
-    const sr = cfg.parts.cement_screw.diameter.value / 2;
+    const sa = screwAxis(cfg, plan);
+    const { ux, uz, reach } = sa, sr = sa.radius, pt = sa.at;
     const ts = Math.max(8, Math.round(tier.segments / 2));
-    const pt = (t: number, back = 0): Vec => [x + ux * (reach * t - back), SC.outlet_y + (SC.inlet_y - SC.outlet_y) * t, z + uz * (reach * t - back)];
     const p0 = pt(0, 0.35), p1 = pt(1, -0.3);
     kit.tube('galvP', p0, p1, sr, ts);
     const flG = new CylinderGeometry(sr * 1.5, sr * 1.5, 0.03, ts);
@@ -224,11 +212,19 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
     const fl: Matrix4[] = [];
     for (const t of [-0.35 / reach, 0.02, 0.5, 0.98, 1 + 0.3 / reach]) { const q = pt(t); fl.push(mat4(q[0], q[1], q[2], 0, yaw, Math.PI / 2 + pitch)); }
     kit.inst(flG, 'galvP', fl, { cast: false });
-    // válvula de cierre y boca de carga bajo el cono
-    kit.cyl('steel', r * 1.25, r * 1.25, 0.05, x, v.cone_tip_y - 0.03, z, 'y', 12);
-    kit.box('steel', r * 2.6, 0.07, r * 2.6, x, v.cone_tip_y - 0.09, z, 0.01);
-    kit.tube('galvP', [x + r * 1.3, v.cone_tip_y - 0.09, z], [x + r * 1.3 + 0.28, v.cone_tip_y - 0.09, z], 0.012, 6);
-    kit.cyl('galvP', r * 0.95, r * 0.95, Math.max(0.05, v.cone_tip_y - 0.12 - SC.outlet_y - sr * 0.6), x, (v.cone_tip_y - 0.12 + SC.outlet_y + sr * 0.6) / 2, z, 'y', 12);
+    // Bajo el cono, de arriba hacia abajo y sin huecos ni solapes: brida del cono, válvula de cierre con palanca,
+    // brida, boca de carga y montura abulonada sobre el tubo del tornillo
+    {
+      const tip = v.cone_tip_y, tubeTop = SC.outlet_y + sr;
+      kit.cyl('paint', r * 1.45, r * 1.45, 0.03, x, tip - 0.015, z, 'y', 14);
+      kit.box('steel', r * 2.7, 0.08, r * 2.7, x, tip - 0.07, z, 0.01);
+      kit.tube('galvP', [x + r * 1.35, tip - 0.07, z], [x + r * 1.35 + 0.3, tip - 0.07, z], 0.012, 6);
+      kit.cyl('vibRed', 0.02, 0.02, 0.07, x + r * 1.35 + 0.3, tip - 0.07, z, 'x', 8, false, { cast: false });
+      kit.cyl('galvP', r * 1.45, r * 1.45, 0.03, x, tip - 0.125, z, 'y', 14);
+      const h2 = Math.max(0.02, tip - 0.14 - tubeTop + sr * 0.35);
+      kit.cyl('galvP', r, r, h2, x, tip - 0.14 - h2 / 2, z, 'y', 14);
+      kit.box('galvP', sr * 2.3, 0.03, sr * 2.3, x, tubeTop - sr * 0.22, z, 0.008, [0, Math.atan2(-uz, ux), 0]);
+    }
     // motorreductor en el extremo del lado del mezclador (después de la descarga)
     const m0 = pt(1 + 0.3 / reach), m1 = pt(1 + 0.52 / reach), m2 = pt(1 + 0.92 / reach);
     kit.tube('gearBlue', m0, m1, sr * 1.25, ts);
@@ -483,20 +479,22 @@ export function buildWater(cfg: FiboConfig, _sel: Selection, plan: Plan, lib: Ma
     kit.box('capYellow', 0.05, 0.05, 0.05, kn[0], kn[1], kn[2], 0.008, [0, 0, 0], { cast: false });
     kit.cyl('vibRed', 0.016, 0.016, 0.03, kn[0] + (alongX ? toPlant * 0.03 : 0), kn[1], kn[2] + (alongX ? 0 : toPlant * 0.03), uAxis, 8, false, { cast: false });
   }
-  // Manguera de lavado (verde, como en la foto de Videbaek): del desagüe del mezclador baja por la columna, cruza
-  // el pasillo por el piso bajo un pasacables y sube a la cámara 1. No va con la canaleta telescópica.
+  // Manguera de lavado (verde, como las de la foto de Videbaek): sale del desagüe bajo el mezclador con abrazadera,
+  // baja por fuera del bastidor, corre apoyada en la losa y entra a la cámara 1 del tanque por una brida.
+  // Recorrido en pipes.ts (testeado contra columnas y postes). No va con la canaleta telescópica.
   if (!plan.tank.chute) {
-    const rD = plan.model.geometry_3d.mixer_drum_diameter / 2;
-    const bot = cfg.parts.mixer.drum_top_y.value - cfg.parts.mixer.drum_height.value;
-    const lx = plan.mixerSection.w / 2 - 0.06, zc = -e * (plan.mixerSection.l / 2 - 0.2);
-    const end = P(hu, 0, -ev * (hv - 0.3));
-    const hose: Vec[] = [[-rD * 0.7, bot - 0.05, zc * 0.4], [-lx - 0.1, bot - 0.2, zc], [-lx - 0.1, 0.05, zc], [end[0] + toPlant * 0.12 * (alongX ? 1 : 0), 0.05, end[2] + (alongX ? 0 : toPlant * 0.12)], [end[0] + (alongX ? toPlant * 0.12 : 0), h + 0.12, end[2] + (alongX ? 0 : toPlant * 0.12)]];
-    const into = P(hu - 0.2, wl + 0.1, -ev * (hv - 0.3));
-    hose.push([into[0], h + 0.12, into[2]], into);
-    pipe(hose, 'hose', 0.038);
-    kit.cyl('galvP', 0.05, 0.05, 0.08, hose[0][0], hose[0][1], hose[0][2], 'y', 8);
-    const a = hose[2], b = hose[3];
-    kit.box('capYellow', Math.abs(b[0] - a[0]) * 0.55 + 0.05, 0.07, Math.abs(b[2] - a[2]) * 0.55 + 0.3, (a[0] + b[0]) / 2, 0.035, (a[2] + b[2]) / 2, 0.02, [0, 0, 0], { cast: false });
+    const wh = washHose(cfg, plan), hr = wh.radius;
+    for (const sg of wh.segs) kit.tube('hose', sg.a, sg.b, hr, 10);
+    kit.inst(new SphereGeometry(hr * 1.02, 10, 8), 'hose', wh.pts.slice(1, -1).map((p) => mat4(p[0], p[1], p[2])), { cast: false });
+    // desagüe del mezclador: tubuladura con abrazadera
+    const d0 = wh.pts[0];
+    kit.cyl('steel', hr * 1.25, hr * 1.25, 0.1, d0[0], d0[1] + 0.03, d0[2], 'y', 10);
+    kit.cyl('galvP', hr * 1.3, hr * 1.3, 0.025, d0[0], d0[1] - 0.04, d0[2], 'y', 10, false, { cast: false });
+    // entrada al tanque: brida sobre la pared de cabecera y abrazadera
+    const dn = wh.pts[wh.pts.length - 1], dp = wh.pts[wh.pts.length - 2];
+    const ix = wh.inletAxis === 'x' ? wh.inward : 0, iz = wh.inletAxis === 'z' ? wh.inward : 0;
+    kit.cyl('galvP', hr * 2, hr * 2, 0.024, dn[0] - ix * 0.035, dn[1], dn[2] - iz * 0.035, wh.inletAxis, 12, false, { cast: false });
+    kit.cyl('galvP', hr * 1.3, hr * 1.3, 0.025, dp[0] + ix * 0.03, dp[1], dp[2] + iz * 0.03, wh.inletAxis, 10, false, { cast: false });
   }
   // válvula de purga de lodos al pie de la cámara 1 (lado opuesto a la cañería)
   {

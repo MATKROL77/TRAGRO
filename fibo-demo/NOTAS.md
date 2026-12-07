@@ -203,3 +203,10 @@ Todo lo de esta sección es **ambientación de escena (supuesto)**: ninguna medi
 - **Low:** sin texturas KTX2 el asfalto del polígono toma el tono del playón del predio.
 - **Costo final:** 17 mallas en medium/high y 13 en low. GLB del entorno: 347 KB (low) / 854 KB (medium y high).
 - **Sin hacer:** suciedad y marcas de neumáticos en las calles, contenedor, cercos linderos, cartelería en fachadas. Los vidrios de uno de los autos quedan del color de la carrocería (en el original comparten material).
+
+### Retoques de cañerías pedidos por el usuario (tanda 6)
+
+- **Tornillo de cemento:** ya no corta la cruz de arriostrado del silo. El vano por el que sale el tornillo no lleva cruz (queda el travesaño superior, como en los silos reales); la altura publicada del tornillo no cambió. Bajo el cono: brida, válvula de cierre con palanca, brida, boca de carga y montura sobre el tubo, sin huecos ni solapes.
+- **Carga neumática del silo:** baja por la virola detrás de la escalera, pasa a la pata más cercana y sigue por su cara exterior con abrazaderas hasta un acople horizontal hacia afuera a 1,1 m del piso, con tapa y cadena (ya no termina en un codo contra la losa). Posición y medidas: supuesto.
+- **Manguera de lavado:** se quitó el bloque amarillo. Sale del desagüe bajo el mezclador con abrazadera, baja por fuera del bastidor, corre apoyada en la losa y entra a la cámara 1 por una brida en la pared de cabecera del tanque.
+- Los tres recorridos están en `src/three/pipes.ts` (geometría pura) y `tests/pipes.test.ts` controla, en los 8 modelos × 2 silos × con y sin opcionales, que cada caño quede a más de (suma de radios + 2 cm) de patas, riostras, escalera, columnas, cruz y postes.
