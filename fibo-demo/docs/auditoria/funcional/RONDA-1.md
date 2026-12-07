@@ -28,6 +28,9 @@
 ### No probado todavía
 - Offline en segunda visita (service worker): abre, el 3D funciona y cambiar de modelo responde; red lenta a 50 KB/s: precio y pasos usables desde el inicio, 3D listo en 22 s; axe-core hecho (ver F-007). Falta: orden de tabulación completo (solo 11 paradas registradas, todas con foco visible), revisión de ortografía, gestos táctiles sobre el 3D, tipos de vehículo (no encontré selector de tipo en la barra: solo Vehicle sí/no).
 
+### Regresión sobre `?v=596c40010f` (index-s5sz7nkl.js), 09:50–10:02 UTC
+Matriz completa repetida (8 modelos × 6 pasos × cada control): **1.098 verificaciones, 0 fallos** (precio visible = Price details = oráculo, reglas, sin colisiones, enlace recargado, consola limpia). Logs en `out/v596/`. F-006 vuelto a comprobar en esta versión con `t8.js` (ver resultado en el mensaje a la supervisora).
+
 ## b) Hallazgos
 
 ### F-006 — ALTA — En teléfonos de 360 px de ancho (Android habitual) y 320 px la página desborda hacia el costado
