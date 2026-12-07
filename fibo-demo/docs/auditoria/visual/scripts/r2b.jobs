@@ -1,0 +1,3 @@
+F1200-L6reg|{"model":"F1200","conveyor_length":6}|{"show_vehicle":true}|orbit,subsystems|orb-hi-(0|90|180|270)|tornillo-(a|b)$|silo-patas$|silo-escalera$|kiosco-frente|cinta-larga
+FP2200-L6reg|{"model":"FP2200","conveyor_length":6}|{"show_vehicle":true}|orbit,subsystems|orb-hi-(0|90|180|270)|tornillo-(a|b)$|silo-patas$|silo-escalera$|kiosco-frente|cinta-larga
+FS1800-L8reg|{"model":"FS1800","conveyor_length":8}|{"show_vehicle":true}|orbit,subsystems|orb-hi-(0|90|180|270)|tornillo-(a|b)$|silo-patas$|silo-escalera$|kiosco-frente|cinta-larga
