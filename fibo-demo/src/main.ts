@@ -217,12 +217,25 @@ insetRo.observe(viewer);
 // ---------- Estado ----------
 let urlTimer = 0;
 /** Precio, panel y resumen se actualizan en el mismo frame del input; el 3D después. */
+// Reconstrucción lenta del 3D (> 1,5 s, p. ej. cambio de modelo en tier bajo): pastilla sobre el visor mientras dura.
+let rebuildTimer = 0;
+const rebuildPill = h('div', { class: 'rebuild-pill', role: 'status', hidden: true }, h('span', { class: 'spinner', 'aria-hidden': 'true' }), h('span', { text: t(CONFIG, 'app.updating_3d') }));
+viewer.append(rebuildPill);
+function watchRebuild() {
+  clearTimeout(rebuildTimer);
+  rebuildTimer = window.setTimeout(function poll() {
+    const busy = !!scene?.rebuilding;
+    rebuildPill.hidden = !busy;
+    if (busy) rebuildTimer = window.setTimeout(poll, 200);
+  }, 1500);
+}
 function refresh(notice = '') {
   price = computePrice(sel, CONFIG);
   priceCard.update(price, sel, notice);
   summaryView.update(sel, price);
   steps.update(sel);
   scene?.update(sel, view);
+  watchRebuild();
   clearTimeout(urlTimer);
   urlTimer = window.setTimeout(() => {
     try { history.replaceState(null, '', `${location.pathname}${encodeSelection(CONFIG, sel)}`); } catch { /* sin history */ }

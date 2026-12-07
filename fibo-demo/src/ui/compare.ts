@@ -140,7 +140,12 @@ function render(cfg: FiboConfig, deps: CompareDeps, replace = false) {
     const col = cols.find((c) => c.key === key);
     if (key === 'current') {
       const c = col!;
+      const live = h('span', { class: 'cmpx-thumb is-blank', 'aria-hidden': 'true' });
+      void makeThumb(deps.capture()).then((src) => {
+        if (src) live.replaceWith(h('img', { class: 'cmpx-thumb', src, alt: M('thumb_alt', { name: c.label }), width: 160, height: 100 }));
+      });
       thead.append(h('th', { scope: 'col', class: 'is-current', 'data-col': 'current' },
+        live,
         h('span', { class: 'cmpx-name', text: c.label }),
         h('span', { class: 'cmpx-total', 'data-total': money(cfg, c.price.total), text: money(cfg, c.price.total) })));
       const td = h('td', { class: 'is-current' });

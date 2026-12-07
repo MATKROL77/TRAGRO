@@ -292,6 +292,7 @@
     "app": {
       "update_available": "A new version of the configurator is available.",
       "update_reload": "Reload",
+      "updating_3d": "Updating 3D view…",
       "brand_name": "fibo intercon",
       "logo_alt": "fibo intercon",
       "loading_progress": "Loading 3D view",

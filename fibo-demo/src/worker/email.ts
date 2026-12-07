@@ -2,7 +2,7 @@
 // Bloques: de un vistazo, contacto, datos de la planta, opciones agrupadas por paso, precio.
 import type { FiboConfig, Selection } from '../config/types';
 import type { PriceResult } from '../core/price';
-import { extrasLabel, groupOptions, includedLine, optionsText, plantFacts, TEXT_WIDTH, textRow, wrapText, type OptionGroup } from '../core/summary';
+import { extrasCount, extrasLabel, groupOptions, includedLine, optionsText, plantFacts, TEXT_WIDTH, textRow, wrapText, type OptionGroup } from '../core/summary';
 import { money, t } from '../core/text';
 import { encodeSelection } from '../ui/url-state';
 
@@ -81,7 +81,7 @@ function view(cfg: FiboConfig, input: QuoteEmailInput): View {
     contact,
     facts: plantFacts(cfg, input.selection),
     groups,
-    extrasCount: groups.reduce((s, g) => s + g.lines.length, 0),
+    extrasCount: groups.reduce((s, g) => s + extrasCount(g), 0),
     optionsSum: groups.reduce((s, g) => s + g.subtotal, 0),
     head: price.lines.filter((l) => l.kind === 'base' || l.kind === 'inliner'),
     differ: input.clientTotal !== null && input.clientTotal !== price.total
@@ -187,7 +187,7 @@ function kvTable(rows: [string, string][]): string {
 }
 
 function groupTable(cfg: FiboConfig, g: OptionGroup): string {
-  const count = extrasLabel(cfg, g.lines.length);
+  const count = extrasLabel(cfg, extrasCount(g));
   const right = g.lines.length ? `${escapeHtml(count)} · <b style="${NUM}">${escapeHtml(money(cfg, g.subtotal))}</b>` : escapeHtml(count);
   let rows = `<tr><td class="e-gh e-br" bgcolor="${C.groupBg}" style="background:${C.groupBg};padding:8px 12px;font:700 14px/20px ${FONT};color:${C.brand};border-radius:6px 0 0 6px;">${escapeHtml(g.label)}</td>`
     + `<td class="e-gh e-br" bgcolor="${C.groupBg}" align="right" style="background:${C.groupBg};padding:8px 12px;font:13px/20px ${FONT};color:${C.brand};white-space:nowrap;border-radius:0 6px 6px 0;">${right}</td></tr>`;

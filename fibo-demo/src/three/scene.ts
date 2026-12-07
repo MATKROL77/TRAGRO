@@ -896,6 +896,8 @@ export class FiboScene {
   stopAction(keepHeap: boolean): void { if (this.action.playing || !keepHeap) this.action.stop(); }
   /** Para el e2e: la cinta pivotante se está animando. */
   get pivotAnimating(): boolean { return !!this.pivotAnim; }
+  /** Hay una reconstrucción en curso o en cola (cambio de modelo/opciones que todavía no llegó a la escena). */
+  get rebuilding(): boolean { return this.busy || !!this.queued; }
   get actionRunning(): boolean { return this.action.playing; }
   /** Para el e2e: mallas del grupo del vehículo (glb = cuántas vienen del GLB real). */
   vehicleMeshes(): { glb: number; names: string[] } | null {

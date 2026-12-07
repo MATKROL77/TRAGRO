@@ -99,6 +99,9 @@ export function groupOptions(cfg: FiboConfig, price: PriceResult): OptionGroup[]
   return groups;
 }
 
+/** Cantidad de extras de un grupo: solo lo que suma (una opción que resta precio es un ajuste, no un extra). */
+export function extrasCount(g: { lines: { amount: number }[] }): number { return g.lines.filter((l) => l.amount > 0).length; }
+
 /** "4 extras" / "1 extra" / "No extras". */
 export function extrasLabel(cfg: FiboConfig, count: number): string {
   if (count === 0) return t(cfg, 'summary.no_extras');
@@ -107,7 +110,7 @@ export function extrasLabel(cfg: FiboConfig, count: number): string {
 
 /** Cabecera de grupo: "Mixing & water · 4 extras · €14,600". */
 export function groupHeading(cfg: FiboConfig, g: OptionGroup): string {
-  return [g.label, extrasLabel(cfg, g.lines.length), g.lines.length ? money(cfg, g.subtotal) : ''].filter(Boolean).join(' · ');
+  return [g.label, extrasLabel(cfg, extrasCount(g)), g.lines.length ? money(cfg, g.subtotal) : ''].filter(Boolean).join(' · ');
 }
 
 export function includedLine(cfg: FiboConfig, g: OptionGroup): string {
@@ -171,7 +174,7 @@ export function optionsText(cfg: FiboConfig, groups: OptionGroup[], width = TEXT
   const out: string[] = [];
   groups.forEach((g, i) => {
     if (i && (g.lines.length || includedLine(cfg, g) || groups[i - 1].lines.length || includedLine(cfg, groups[i - 1]))) out.push('');
-    out.push(...textRow(`${g.label} · ${extrasLabel(cfg, g.lines.length)}`, g.lines.length ? money(cfg, g.subtotal) : '', width));
+    out.push(...textRow(`${g.label} · ${extrasLabel(cfg, extrasCount(g))}`, g.lines.length ? money(cfg, g.subtotal) : '', width));
     const inc = includedLine(cfg, g);
     if (g.lines.length || inc) out.push('-'.repeat(width));
     for (const l of g.lines) {

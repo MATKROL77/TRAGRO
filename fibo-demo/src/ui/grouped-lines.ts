@@ -2,7 +2,7 @@
 // con sus opciones elegidas, subtotal y los incluidos colapsados en una línea.
 import type { FiboConfig } from '../config/types';
 import type { PriceResult } from '../core/price';
-import { extrasLabel, groupOptions, includedLine } from '../core/summary';
+import { extrasCount, extrasLabel, groupOptions, includedLine } from '../core/summary';
 import { money } from '../core/text';
 import { h } from './dom';
 
@@ -12,7 +12,7 @@ export function groupedPriceLines(cfg: FiboConfig, price: PriceResult): HTMLElem
     ul.append(h('li', { class: l.kind }, h('span', { text: l.label }), h('span', { class: 'amt', text: money(cfg, l.amount) })));
   }
   for (const g of groupOptions(cfg, price)) {
-    const meta = g.lines.length ? `${extrasLabel(cfg, g.lines.length)} · ${money(cfg, g.subtotal)}` : extrasLabel(cfg, 0);
+    const meta = g.lines.length ? `${extrasLabel(cfg, extrasCount(g))} · ${money(cfg, g.subtotal)}` : extrasLabel(cfg, 0);
     ul.append(h('li', { class: 'grp-head', 'data-group': g.id }, h('span', { text: g.label }), h('span', { class: 'amt', text: meta })));
     for (const l of g.lines) {
       const li = h('li', { class: 'option' }, h('span', { text: l.label }), h('span', { class: 'amt', text: money(cfg, l.amount) }));
