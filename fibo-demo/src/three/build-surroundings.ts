@@ -7,7 +7,7 @@
 // este módulo no entran al mapa de sombras del sol (su frustum cubre solo el predio): llevan sombras proyectadas
 // planas, calculadas con la dirección del sol del cielo.
 import {
-  BufferGeometry, CanvasTexture, Color, DoubleSide, Float32BufferAttribute, Group, InstancedMesh, LessDepth, LinearFilter, LinearMipmapLinearFilter,
+  BufferGeometry, CanvasTexture, IcosahedronGeometry, Color, DoubleSide, Float32BufferAttribute, Group, InstancedMesh, LessDepth, LinearFilter, LinearMipmapLinearFilter,
   Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, type Material, type Object3D, type Texture,
 } from 'three';
 import type { FiboConfig } from '../config/types';
@@ -35,6 +35,12 @@ class Quads {
     for (let k = 0; k < 4; k++) { this.nor.push(...n); this.col.push(...color); }
     this.uv.push(uv[0], uv[1], uv[2], uv[1], uv[2], uv[3], uv[0], uv[3]);
     this.idx.push(i, i + 1, i + 2, i, i + 2, i + 3);
+  }
+  /** Triángulo con normal, uv y color por vértice. */
+  tri(p: [V3, V3, V3], n: [V3, V3, V3], uv: [number, number][], c: [RGB, RGB, RGB]): void {
+    const i = this.pos.length / 3;
+    for (let k = 0; k < 3; k++) { this.pos.push(...p[k]); this.nor.push(...n[k]); this.uv.push(uv[k][0], uv[k][1]); this.col.push(...c[k]); }
+    this.idx.push(i, i + 1, i + 2);
   }
   /** Rectángulo horizontal a la altura y, con uv en metros divididos por `tile`. */
   flat(r: Rect, y: number, tile = 1, color?: RGB): void {
@@ -225,12 +231,10 @@ function materials(lib: MaterialLib, tier: TierSettings): Mats {
   // las vistas del atlas traen sombras internas muy cerradas: se levantan (gamma) antes de teñir por árbol
   patchMaterial(trees, 'tree-lift', (shader) => {
     shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-  diffuseColor.rgb = pow(max(diffuseColor.rgb, vec3(0.0)), vec3(0.72));
-  {
-    // una tarjeta vista casi de canto es una línea (la cenital desde el piso, las laterales desde arriba): no se dibuja
-    vec3 rkFn = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));
-    if (abs(dot(rkFn, normalize(vViewPosition))) < 0.2) discard;
-  }`);
+  diffuseColor.rgb = pow(max(diffuseColor.rgb, vec3(0.0)), vec3(0.72));`).replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
+  // misma luz por las dos caras: la normal del vértice sin invertir (en las tarjetas apunta al cielo y en las copas
+  // sale del centro de la copa), así ningún plano queda negro por estar de espaldas
+  normal = normalize(vNormal);`);
   });
   const wear = wearTexture(256);
   wear.repeat.set(1 / 3, 1 / 3);
@@ -444,6 +448,88 @@ function fixedGeometry(M: Mats, L: Layout, low: boolean, withTrees: boolean): { 
   return out;
 }
 
+const ICO = new IcosahedronGeometry(1, 1);
+const hash = (a: number, b: number, c = 0): number => { const v = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return v - Math.floor(v); };
+
+/**
+ * Árbol con volumen (los de alineación, los más cercanos a la cámara): tronco y ramas como prismas y la copa como
+ * "matas" (icosferas deformadas) con la vista cenital del follaje del atlas sobre la superficie, en recorte alfa,
+ * y un núcleo opaco oscuro detrás de los huecos. Las normales salen del centro de la copa: se sombrea como un
+ * volumen (un lado al sol, otro en sombra) sin saltos entre matas. Todo en la misma malla que las tarjetas lejanas.
+ */
+function treeVolume(q: Quads, x: number, z: number, h: number, low: boolean): void {
+  const seed = hash(x, z) * 1000;
+  const rnd = (k: number) => hash(seed, k, 3.3);
+  const tone = 0.86 + 0.2 * rnd(1), warm = rnd(2);
+  const leaf: RGB = [tone * (0.92 + 0.16 * warm), tone, tone * (0.72 + 0.12 * (1 - warm))];
+  const R = h * (0.34 + 0.07 * rnd(3)), cy = h * 0.6, cH = h * 0.34;
+  const centre: V3 = [x, cy, z];
+  // uv: zona densa de la vista cenital (fila 0, columna 2) para las hojas; un texel del tronco de la vista lateral
+  const LU = 2 / 3 + 1 / 6, LV = 0.25, LS = 0.11;
+  const bark: [number, number] = [1 / 6, 0.5 - 0.03];
+  const brown: RGB = [0.5, 0.36, 0.27];
+  const up: V3 = [0.1, 0.99, -0.1];
+  const prism = (a: V3, b: V3, r0: number, r1: number) => {
+    const n = 5, ax = sub(b, a), ref: V3 = Math.abs(ax[1]) > 0.9 * Math.hypot(...ax) ? [1, 0, 0] : [0, 1, 0];
+    const u = cross(ax, ref), v = cross(ax, u);
+    const ring = (c: V3, r: number, k: number): V3 => { const t = (k / n) * Math.PI * 2; return [c[0] + (u[0] * Math.cos(t) + v[0] * Math.sin(t)) * r, c[1] + (u[1] * Math.cos(t) + v[1] * Math.sin(t)) * r, c[2] + (u[2] * Math.cos(t) + v[2] * Math.sin(t)) * r]; };
+    for (let k = 0; k < n; k++) {
+      const p0 = ring(a, r0, k), p1 = ring(a, r0, k + 1), p2 = ring(b, r1, k + 1), p3 = ring(b, r1, k);
+      q.tri([p0, p1, p2], [up, up, up], [bark, bark, bark], [brown, brown, brown]);
+      q.tri([p0, p2, p3], [up, up, up], [bark, bark, bark], [brown, brown, brown]);
+    }
+  };
+  prism([x, 0, z], [x + (rnd(4) - 0.5) * 0.3, cy - cH * 0.5, z + (rnd(5) - 0.5) * 0.3], h * 0.042, h * 0.026);
+  const P = ICO.attributes.position;
+  const blob = (c: V3, rx: number, ry: number, core: boolean, k: number) => {
+    const rot = rnd(k + 40) * 6.283, cr = Math.cos(rot), sr = Math.sin(rot);
+    const vert = (i: number): { p: V3; n: V3; uv: [number, number]; c: RGB } => {
+      const lx = P.getX(i), ly = P.getY(i), lz = P.getZ(i);
+      const d = core ? 1 : 0.7 + 0.6 * hash(lx * 3.1 + k, ly * 2.7, lz * 3.9);
+      const p: V3 = [c[0] + lx * rx * d, c[1] + ly * ry * d, c[2] + lz * rx * d];
+      // normal: mitad desde el centro de la copa, mitad desde el centro de la mata
+      const a = sub(p, centre), la = Math.hypot(...a) || 1;
+      const n: V3 = [a[0] / la * 0.6 + lx * 0.4, a[1] / la * 0.6 + ly * 0.4 + 0.15, a[2] / la * 0.6 + lz * 0.4];
+      const ln = Math.hypot(...n) || 1;
+      // más oscuro abajo y adentro (oclusión propia de la copa)
+      const hgt = Math.min(1, Math.max(0, (p[1] - (cy - cH)) / (2 * cH)));
+      const sh = core ? 0.34 : 0.62 + 0.38 * hgt;
+      const uu = lx * cr - lz * sr, vv = lx * sr + lz * cr;
+      return { p, n: [n[0] / ln, n[1] / ln, n[2] / ln], uv: core ? [LU, LV] : [LU + (uu * 0.8 + ly * 0.25) * LS, LV + (vv * 0.8 + ly * 0.2) * LS * 1.5], c: [leaf[0] * sh, leaf[1] * sh, leaf[2] * sh] };
+    };
+    for (let i = 0; i < P.count; i += 3) {
+      const a = vert(i), b = vert(i + 1), d = vert(i + 2);
+      q.tri([a.p, b.p, d.p], [a.n, b.n, d.n], [a.uv, b.uv, d.uv], [a.c, b.c, d.c]);
+    }
+  };
+  // ramilletes: tres planos por mata con el follaje completo de la vista cenital (borde de hojas, con huecos), más
+  // grandes que la mata; con la normal radial se sombrean igual que el volumen y solo rompen la silueta
+  const FU0 = 2 / 3 + 0.02, FU1 = 1 - 0.02, FV0 = 0.48, FV1 = 0.02;
+  const spray = (c: V3, r: number, k: number) => {
+    for (let j = 0; j < 3; j++) {
+      const a = rnd(k * 7 + j + 70) * 6.283, tilt = (rnd(k * 5 + j + 80) - 0.5) * 1.6;
+      const ux: V3 = [Math.cos(a), 0, Math.sin(a)], vx: V3 = [-Math.sin(a) * Math.sin(tilt), Math.cos(tilt), Math.cos(a) * Math.sin(tilt)];
+      const pt = (su: number, sv: number): V3 => [c[0] + (ux[0] * su + vx[0] * sv) * r, c[1] + (ux[1] * su + vx[1] * sv) * r, c[2] + (ux[2] * su + vx[2] * sv) * r];
+      const nrm = (p: V3): V3 => { const d = sub(p, centre), l = Math.hypot(...d) || 1; return [d[0] / l, d[1] / l + 0.2, d[2] / l]; };
+      const col = (p: V3): RGB => { const hg = Math.min(1, Math.max(0, (p[1] - (cy - cH)) / (2 * cH))), sh = 0.6 + 0.4 * hg; return [leaf[0] * sh, leaf[1] * sh, leaf[2] * sh]; };
+      const A = pt(-1, -1), B = pt(1, -1), C = pt(1, 1), Dd = pt(-1, 1);
+      q.tri([A, B, C], [nrm(A), nrm(B), nrm(C)], [[FU0, FV0], [FU1, FV0], [FU1, FV1]], [col(A), col(B), col(C)]);
+      q.tri([A, C, Dd], [nrm(A), nrm(C), nrm(Dd)], [[FU0, FV0], [FU1, FV1], [FU0, FV1]], [col(A), col(C), col(Dd)]);
+    }
+  };
+  // núcleo opaco y matas alrededor
+  blob(centre, R * 0.62, cH * 0.7, true, 0);
+  const n = low ? 5 : 9;
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * 6.283 + rnd(k + 10) * 0.9, rr = k === 0 ? 0 : R * (0.42 + 0.22 * rnd(k + 20));
+    const c: V3 = [x + Math.cos(a) * rr, cy + (k === 0 ? cH * 0.55 : (rnd(k + 30) - 0.45) * cH * 0.9), z + Math.sin(a) * rr];
+    const br = R * (0.42 + 0.2 * rnd(k + 50));
+    blob(c, br, br * (0.72 + 0.2 * rnd(k + 60)), false, k + 1);
+    spray(c, br * 1.5, k + 1);
+    if (!low && k > 0 && k % 3 === 0) prism([x, cy - cH * 0.6, z], [c[0], c[1] - br * 0.3, c[2]], h * 0.016, h * 0.008);
+  }
+}
+
 /** Tamaño real de las vistas del atlas: semiancho de la celda y altura del árbol original (m). */
 const SPECIES = [{ half: 13.1, height: 19.47, row: 0 }, { half: 3.01, height: 3.41, row: 1 }];
 
@@ -451,7 +537,7 @@ const SPECIES = [{ half: 13.1, height: 19.47, row: 0 }, { half: 3.01, height: 3.
 function treeCards(q: Quads, x: number, z: number, h: number, species: number, rot: number, full = false): void {
   // tono propio por árbol (más seco o más oscuro), determinista por posición
   const f = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1, g2 = Math.abs(Math.sin(x * 4.1 + z * 9.7) * 1543.3) % 1;
-  const tint: RGB = [0.84 + 0.16 * f, 0.88 + 0.16 * g2, 0.8 + 0.16 * (1 - f)];
+  const tint: RGB = [0.66 + 0.12 * f, 0.72 + 0.12 * g2, 0.6 + 0.12 * (1 - f)];
   const S = SPECIES[species], k = h / S.height, hw = S.half * k;
   const up: V3 = [0.12, 0.98, -0.16];
   // las texturas del GLB no se voltean (flipY = false): v = 0 es el borde superior de la imagen
@@ -548,7 +634,7 @@ export function buildSurroundings(_cfg: FiboConfig, plan: Plan, lib: MaterialLib
   const trees = new Quads();
   if (withTrees) {
     for (const t of L.trees) {
-      treeCards(trees, t.x, t.z, t.h, t.species, t.rot, t.near && !low);
+      if (t.near) treeVolume(trees, t.x, t.z, t.h, low); else treeCards(trees, t.x, t.z, t.h, t.species, t.rot);
       if (t.near) blobShadow(sh, t.x, t.z, t.h, t.h * 0.34, 0.03);
     }
   }
