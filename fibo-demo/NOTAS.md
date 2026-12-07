@@ -256,3 +256,10 @@ Todo lo de esta sección es **ambientación de escena (supuesto)**: ninguna medi
 - El deslizador "Discharge height" no pasa del tope (tramo rayado) y muestra "Up to X m with a N m conveyor — choose a longer conveyor for more height". Si se acorta la cinta con una altura mayor, se baja al tope con aviso; lo que llega por enlace o desde una configuración guardada se normaliza en silencio.
 - Mini mix (salida fija 3,6 m) queda deshabilitada con candado si el largo no la alcanza ("needs a longer conveyor"). La pivotante tiene la misma regla (no ocurre con la altura ya acotada; test).
 - Cinta pivotante: durante la animación el vehículo retrocede a lo largo del carril lo mínimo para quedar fuera de la zona barrida (cajas `barrido-*`, + 1 m), la cinta va y vuelve, y el vehículo vuelve al punto 1 (`pivotVehicleClearance`, test en todos los modelos × largos × alturas).
+
+## Pérdida del contexto WebGL (visor en blanco)
+
+- Al perder el contexto (reinicio de la GPU del navegador o descarte por muchas pestañas): se oculta el canvas y aparece "Restoring 3D view…" (o el póster del último frame). Si el navegador restaura el contexto, o si no lo hace en 1,5 s, o al volver a la pestaña (visibilitychange / pageshow / focus), se crea un renderer con canvas nuevo conservando selección, cámara y vista; hasta 3 intentos con espera creciente, bajando un tier por intento, y ese tope queda para la sesión (sessionStorage `fibo-collect:gpu-cap`). Si todo falla: "The 3D view stopped. Your configuration is safe." con "Reload 3D view".
+- Vigía: requestRender y el render comprueban `isContextLost()`; el render va en try/catch.
+- Prevención: con la pestaña oculta 25 s se guarda un póster JPEG/PNG del último frame y se libera la GPU (dispose + forceContextLoss); al volver se ve el póster y se reconstruye detrás. Al recrear el renderer, el viejo se libera de verdad (dispose + forceContextLoss). La miniatura del comparador y "Save image" usan el mismo renderer (sin segundo contexto).
+- `__fibo.debug().gpu`: pérdidas, recreaciones, liberaciones, tier, contexto perdido y GPU detectada.

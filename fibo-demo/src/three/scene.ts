@@ -48,6 +48,12 @@ export interface SceneEvents {
   onVehicleAvailable?(available: boolean): void;
   /** Terminó (o se cortó) "See it in action". */
   onActionEnd?(): void;
+  /** El visor perdió el contexto WebGL (o se liberó la GPU con la pestaña oculta): mostrar el aviso/póster. */
+  onGpuLost?(kind: 'lost' | 'released', poster: string | null): void;
+  /** La escena volvió a dibujar después de una pérdida o liberación. */
+  onGpuRestored?(): void;
+  /** No se pudo recuperar el 3D tras los intentos: panel con "Reload 3D view". */
+  onGpuFatal?(): void;
 }
 
 type Slot = 'yard' | 'yardProps' | 'pad' | 'road' | 'contact' | 'plant' | 'conveyor' | 'silo' | 'kiosk' | 'water' | 'extras' | 'vehicle' | 'dims';
@@ -75,6 +81,9 @@ export const yieldTask = () => new Promise<void>((resolve) => {
 
 /** Cinta pivotante: tiempos (s) de la animación. */
 const PIVOT_DRIVE = 1.2, PIVOT_SWING = 2.5;
+/** Tope de calidad de la sesión tras una pérdida de contexto, y espera antes de liberar la GPU con la pestaña oculta. */
+const GPU_CAP_KEY = 'fibo-collect:gpu-cap';
+const GPU_RELEASE_MS = 25000;
 interface CameraTween { from: Vector3; to: Vector3; fromT: Vector3; toT: Vector3; start: number; dur: number }
 
 export class FiboScene {
@@ -135,6 +144,12 @@ export class FiboScene {
     hw.gpu = probeGpu;
     this.initialTier = detectTier(hw);
     this.settings = TIERS[choice === 'auto' ? this.initialTier : choice];
+    // tope de calidad de esta sesión tras una pérdida de contexto (presión de GPU)
+    try {
+      const capT = sessionStorage.getItem(GPU_CAP_KEY) as Tier | null;
+      if (capT && ORDER.includes(capT) && ORDER.indexOf(capT) < ORDER.indexOf(this.settings.tier)) { this.settings = TIERS[capT]; this.initialTier = capT; }
+    } catch { /* sin storage */ }
+    this.gpuName = probeGpu;
     this.slots = Object.fromEntries(SLOTS.map((s) => [s, { group: null, key: '' }])) as FiboScene['slots'];
 
     const bg = new Color(cfg.visual_details.colors.background);
@@ -152,6 +167,8 @@ export class FiboScene {
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(stage);
     document.addEventListener('visibilitychange', this.onVisibility);
+    window.addEventListener('pageshow', this.onWake);
+    window.addEventListener('focus', this.onWake);
     this.reduced.addEventListener('change', this.applyMotionPrefs);
     this.action = new ActionSequence({
       cfg, scene: this.scene,
@@ -253,6 +270,8 @@ export class FiboScene {
 
   private createRenderer(): void {
     const old = this.renderer;
+    const fail = (globalThis as { __fiboFailRecreate?: number }).__fiboFailRecreate;
+    if (old && fail && fail > 0) { (globalThis as { __fiboFailRecreate?: number }).__fiboFailRecreate = fail - 1; throw new Error('recreación simulada que falla (e2e)'); }
     const renderer = new WebGLRenderer({ antialias: this.settings.antialias, powerPreference: 'high-performance', alpha: false, stencil: false });
     renderer.toneMapping = NeutralToneMapping;
     renderer.toneMappingExposure = 1.0;
@@ -270,6 +289,7 @@ export class FiboScene {
       old.domElement.removeEventListener('webglcontextlost', this.onContextLost);
       old.domElement.removeEventListener('webglcontextrestored', this.onContextRestored);
       old.dispose();
+      try { old.forceContextLoss(); } catch { /* ya perdido */ }
     } else {
       this.stage.prepend(canvas);
     }
@@ -417,6 +437,7 @@ export class FiboScene {
     let cast = 0, recv = 0;
     this.scene.traverse((o) => { if ((o as Mesh).isMesh) { if (o.castShadow) cast++; if (o.receiveShadow) recv++; } });
     out.frames = [String(this.frames)];
+    out.gpu = this.gpuStats();
     out.action = [this.action.state, this.action.phase, `group:${!!this.scene.getObjectByName('action')}`, `vehicle:${!!this.slots.vehicle.group?.visible}`];
     out.shadowInfo = [`cast:${cast}`, `recv:${recv}`, `sun:${this.sun.position.toArray().map((n) => n.toFixed(1))}`, `cam:${this.sun.shadow.camera.left},${this.sun.shadow.camera.far}`, `calls:${this.renderer.info.render.calls}`];
     return out;
@@ -1019,6 +1040,7 @@ export class FiboScene {
   }
 
   requestRender = (): void => {
+    if (!this.contextLost && this.ready && !this.disposed && this.renderer.getContext().isContextLost()) { this.handleLoss('lost'); return; }
     if (this.raf || !this.ready || this.disposed || this.contextLost || document.hidden) return;
     this.raf = requestAnimationFrame(this.frame);
   };
@@ -1042,9 +1064,16 @@ export class FiboScene {
 
   /** withAO: el frame final (escena quieta) lleva oclusión ambiental; durante la interacción no. */
   private renderNow(withAO = true): void {
-    if (this.post && withAO) this.post.render();
-    else this.renderer.render(this.scene, this.camera);
-    if (this.view?.show_dimensions) this.labels.render(this.scene, this.camera);
+    if (this.contextLost) return;
+    try {
+      if (this.post && withAO) this.post.render();
+      else this.renderer.render(this.scene, this.camera);
+      if (this.view?.show_dimensions) this.labels.render(this.scene, this.camera);
+    } catch (e) {
+      // una excepción de GL no deja el bucle muerto: si el contexto se perdió, se recupera
+      if (this.renderer.getContext().isContextLost()) this.handleLoss('lost');
+      else console.error(e);
+    }
   }
 
   private readonly frame = (now: number): void => {
@@ -1202,31 +1231,117 @@ export class FiboScene {
   }
 
   private readonly onVisibility = (): void => {
-    if (document.hidden) { cancelAnimationFrame(this.raf); this.raf = 0; this.last = 0; this.monitor.reset(); }
+    if (document.hidden) {
+      cancelAnimationFrame(this.raf); this.raf = 0; this.last = 0; this.monitor.reset();
+      // pestaña oculta un rato: liberar la GPU (con 6 pestañas abiertas no se retienen 6 escenas en VRAM)
+      clearTimeout(this.releaseTimer);
+      if (this.ready && !this.contextLost) this.releaseTimer = window.setTimeout(() => this.releaseGpu(), GPU_RELEASE_MS);
+      return;
+    }
+    clearTimeout(this.releaseTimer);
+    if (this.contextLost || this.renderer.getContext().isContextLost()) { this.contextLost = true; void this.recover(); }
     else this.requestRender();
   };
+  private readonly onWake = (): void => { if (!document.hidden && (this.contextLost || this.renderer.getContext().isContextLost())) { this.contextLost = true; void this.recover(); } };
+
+  // ---------- Pérdida del contexto WebGL y recuperación ----------
+  private gpuName = '';
+  private gpuLosses = 0;
+  private gpuRecreations = 0;
+  private gpuReleases = 0;
+  private recovering = false;
+  private released = false;
+  private releaseTimer = 0;
+  private lostTimer = 0;
+  private poster: string | null = null;
 
   private readonly onContextLost = (e: Event): void => {
     e.preventDefault();
+    this.handleLoss(this.released ? 'released' : 'lost');
+  };
+
+  private handleLoss(kind: 'lost' | 'released'): void {
+    if (this.contextLost) return;
     this.contextLost = true;
     cancelAnimationFrame(this.raf);
     this.raf = 0;
-  };
+    if (kind === 'lost') this.gpuLosses++;
+    this.events.onGpuLost?.(kind, this.poster);
+    if (kind === 'released') return; // se reconstruye al volver a la pestaña
+    // si el navegador no restaura el contexto en 1,5 s (caso habitual tras un reinicio de GPU), canvas nuevo
+    clearTimeout(this.lostTimer);
+    this.lostTimer = window.setTimeout(() => { if (this.contextLost && !document.hidden) void this.recover(); }, 1500);
+  }
 
   private readonly onContextRestored = (): void => {
-    this.contextLost = false;
-    const pmrem = new PMREMGenerator(this.renderer);
-    this.envTex?.dispose();
-    this.envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    pmrem.dispose();
-    this.scene.environment = this.envTex;
-    this.sky = null;
-    resetSky();
-    this.loadMedia();
-    this.applyAtmosphere();
-    this.renderer.shadowMap.needsUpdate = true;
-    this.requestRender();
+    clearTimeout(this.lostTimer);
+    if (!document.hidden) void this.recover(false);
   };
+
+  /** Pestaña oculta > 25 s: póster del último frame y GPU liberada. */
+  releaseGpu(): void {
+    if (this.disposed || this.contextLost || !this.ready) return;
+    try { this.poster = this.renderer.domElement.width ? this.capture() : null; } catch { this.poster = null; }
+    this.released = true;
+    this.gpuReleases++;
+    this.post?.dispose(); this.post = null;
+    this.handleLoss('released');
+    try { this.renderer.dispose(); this.renderer.forceContextLoss(); } catch { /* ya liberada */ }
+  }
+
+  /**
+   * Renderer nuevo con canvas nuevo (misma ruta que el cambio de calidad), conservando selección, cámara y vista.
+   * Tras una pérdida real baja un tier por intento (presión de GPU) y lo recuerda para la sesión; hasta 3 intentos.
+   */
+  async recover(downgrade = true): Promise<boolean> {
+    if (this.recovering || this.disposed) return false;
+    this.recovering = true;
+    clearTimeout(this.lostTimer);
+    const wasReleased = this.released;
+    try {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt) await new Promise((r) => setTimeout(r, 400 * 2 ** attempt));
+        try {
+          this.gpuRecreations++;
+          let tier = this.settings.tier;
+          if (downgrade && !wasReleased) {
+            tier = ORDER[Math.max(0, ORDER.indexOf(tier) - 1)];
+            try { sessionStorage.setItem(GPU_CAP_KEY, tier); } catch { /* sin storage */ }
+          }
+          this.settings = TIERS[tier];
+          this.createRenderer();
+          if (this.renderer.getContext().isContextLost()) throw new Error('contexto perdido al crearlo');
+          this.contextLost = false;
+          this.released = false;
+          await this.setTier(tier, true);
+          this.applyShadowSettings();
+          this.resize();
+          this.renderer.shadowMap.needsUpdate = true;
+          this.renderNow(false);
+          if (this.contextLost || this.renderer.getContext().isContextLost()) throw new Error('perdido al dibujar');
+          this.poster = null;
+          this.events.onGpuRestored?.();
+          this.requestRender();
+          return true;
+        } catch (e) {
+          console.warn('3D view recovery failed', e);
+          this.contextLost = true;
+        }
+      }
+      this.events.onGpuFatal?.();
+      return false;
+    } finally {
+      this.recovering = false;
+    }
+  }
+
+  /** Botón "Reload 3D view" del panel de error. */
+  retryGpu(): void { void this.recover(false); }
+
+  /** Contadores para auditoría (__fibo.debug().gpu). */
+  gpuStats(): string[] {
+    return [`lost:${this.gpuLosses}`, `recreated:${this.gpuRecreations}`, `released:${this.gpuReleases}`, `tier:${this.settings.tier}`, `contextLost:${this.contextLost}`, `gpu:${this.gpuName}`];
+  }
 
   dispose(): void {
     this.disposed = true;
@@ -1234,6 +1349,9 @@ export class FiboScene {
     cancelAnimationFrame(this.raf);
     this.ro.disconnect();
     document.removeEventListener('visibilitychange', this.onVisibility);
+    window.removeEventListener('pageshow', this.onWake);
+    window.removeEventListener('focus', this.onWake);
+    clearTimeout(this.releaseTimer); clearTimeout(this.lostTimer);
     for (const s of SLOTS) { const g = this.slots[s].group; if (g) disposeGroup(g); }
     this.lib?.dispose();
     this.post?.dispose();

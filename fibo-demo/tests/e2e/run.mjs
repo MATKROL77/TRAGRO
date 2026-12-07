@@ -163,6 +163,48 @@ async function staleChunk(browser) {
   check(shown && /new version/i.test(label ?? ''), `chunk perezoso con 404: aviso de versión nueva con Reload (${(label ?? '').trim()})`);
 }
 
+/** Pérdida del contexto WebGL: sin restore, con restore, GPU liberada con la pestaña oculta y 3 recreaciones fallidas. */
+async function gpuRecovery(browser) {
+  const ctx = await browser.newContext({ viewport: { width: 1200, height: 760 } });
+  await ctx.addInitScript(() => localStorage.setItem('fibo-collect-quality', 'low'));
+  const page = await ctx.newPage();
+  await page.goto(`${BASE}/`);
+  await ready(page);
+  await settle(page, 1000);
+  const lose = (restore) => page.evaluate((r) => { const c = document.querySelector('#stage canvas'); const x = (c.getContext('webgl2') || c.getContext('webgl')).getExtension('WEBGL_lose_context'); x.loseContext(); if (r) setTimeout(() => x.restoreContext(), 300); }, restore);
+  const alive = () => page.evaluate(() => { const c = document.querySelector('#stage canvas'); const gl = c.getContext('webgl2') || c.getContext('webgl'); const px = window.__fibo.paintProbe(); return document.documentElement.dataset.scene === 'ready' && !gl.isContextLost() && document.querySelector('.gpu-panel').hidden && px.length === 3 && !(px[0] > 245 && px[1] > 245 && px[2] > 245); });
+  const back = () => page.waitForFunction(() => document.documentElement.dataset.scene === 'ready' && !window.__fibo.debug().gpu.includes('contextLost:true'), null, { timeout: 15000 }).then(() => true).catch(() => false);
+  await lose(false);
+  const r1 = (await back()) && (await alive());
+  await lose(true);
+  const r2 = (await back()) && (await alive());
+  await page.evaluate(() => window.__fiboScene.releaseGpu());
+  const poster = await page.evaluate(() => !document.querySelector('.gpu-poster').hidden);
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  const r4 = poster && (await back()) && (await alive());
+  await page.evaluate(() => { window.__fiboFailRecreate = 3; });
+  await lose(false);
+  const fatal = await page.waitForSelector('#gpu-retry', { timeout: 20000 }).then(() => true).catch(() => false);
+  await page.click('#gpu-retry').catch(() => {});
+  const r3 = fatal && (await back()) && (await alive());
+  await ctx.close();
+  check(r1 && r2 && r3 && r4, `pérdida de contexto WebGL: sin restore ${r1}, con restore ${r2}, GPU liberada y vuelta ${r4}, 3 fallos → panel y reintento ${r3}`);
+  // 8 pestañas del mismo origen: ninguna queda en blanco al traerla al frente
+  const many = await browser.newContext({ viewport: { width: 1000, height: 700 } });
+  await many.addInitScript(() => localStorage.setItem('fibo-collect-quality', 'low'));
+  const pages = [];
+  for (let i = 0; i < 8; i++) { const p = await many.newPage(); await p.goto(`${BASE}/`); pages.push(p); }
+  let okTabs = 0;
+  for (const p of pages) {
+    await ready(p);
+    await p.bringToFront();
+    const ok = await p.waitForFunction(() => document.documentElement.dataset.scene === 'ready', null, { timeout: 20000 }).then(() => p.evaluate(() => { const c = document.querySelector('#stage canvas'); const gl = c.getContext('webgl2') || c.getContext('webgl'); return !gl.isContextLost() && document.querySelector('.gpu-panel').hidden; })).catch(() => false);
+    if (ok) okTabs++;
+  }
+  await many.close();
+  check(okTabs === 8, `8 pestañas abiertas: ${okTabs}/8 con el 3D vivo al traerlas al frente`);
+}
+
 async function noPlaceholderVehicle(browser) {
   const bad = [];
   const cases = [];
@@ -649,6 +691,7 @@ try {
   await noPageJump(browser);
   await compareFlow(browser);
   await staleChunk(browser);
+  await gpuRecovery(browser);
   await noPlaceholderVehicle(browser);
   await desktop(browser);
   await captures(browser);

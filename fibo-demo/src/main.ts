@@ -295,6 +295,38 @@ const progress = (pct: number) => {
   bar.style.setProperty('--p', String(pct / 100));
   bar.setAttribute('aria-valuenow', String(Math.round(pct)));
 };
+// ---------- Pérdida del contexto WebGL: nunca un rectángulo en blanco ----------
+const posterImg = h('img', { class: 'gpu-poster', alt: '', hidden: true }) as HTMLImageElement;
+const gpuPanel = h('div', { class: 'gpu-panel', role: 'alert', hidden: true });
+stage.after(posterImg, gpuPanel);
+function gpuLost(kind: 'lost' | 'released', poster: string | null) {
+  stage.classList.add('is-gpu-lost');
+  gpuPanel.hidden = true;
+  if (poster) { posterImg.src = poster; posterImg.hidden = false; }
+  if (kind === 'released') return; // al volver a la pestaña se ve el póster y se reconstruye detrás
+  document.documentElement.dataset.scene = 'restoring';
+  if (!poster) {
+    gpuPanel.replaceChildren(h('span', { class: 'spinner', 'aria-hidden': 'true' }), h('p', { text: t(CONFIG, 'app.restoring_3d') }));
+    gpuPanel.hidden = false;
+  }
+}
+function gpuRestored() {
+  stage.classList.remove('is-gpu-lost');
+  posterImg.hidden = true; posterImg.removeAttribute('src');
+  gpuPanel.hidden = true;
+  document.documentElement.dataset.scene = 'ready';
+}
+function gpuFatal() {
+  const btn = h('button', { type: 'button', class: 'btn btn-primary', id: 'gpu-retry', text: t(CONFIG, 'app.gpu_retry') }) as HTMLButtonElement;
+  btn.addEventListener('click', () => {
+    gpuPanel.replaceChildren(h('span', { class: 'spinner', 'aria-hidden': 'true' }), h('p', { text: t(CONFIG, 'app.restoring_3d') }));
+    scene?.retryGpu();
+  });
+  gpuPanel.replaceChildren(h('p', { text: t(CONFIG, 'app.gpu_fatal') }), btn);
+  gpuPanel.hidden = false;
+  document.documentElement.dataset.scene = 'gpu-fatal';
+}
+
 function fallback() {
   placeholder.classList.add('is-fallback');
   placeholder.querySelector('.placeholder-text')!.textContent = t(CONFIG, 'app.webgl_fallback');
@@ -315,6 +347,9 @@ function load3d() {
           document.documentElement.dataset.scene = 'ready';
         },
         onCameraChange(name) { toolbar.setCamera(name); },
+        onGpuLost(kind, poster) { gpuLost(kind, poster); },
+        onGpuRestored() { gpuRestored(); },
+        onGpuFatal() { gpuFatal(); },
         onVehicleAvailable(ok) { toolbar.setVehicleAvailable(ok); },
         onInteract: hideHelp,
         onAction(e: ActionEvent) { toolbar.setAction(e); hud.update(e); },
