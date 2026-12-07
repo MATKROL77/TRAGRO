@@ -189,6 +189,7 @@ function addNearFade(mat: Material, r0: number, r1: number): void {
 interface Mats {
   asphalt: MeshStandardMaterial; paving: MeshStandardMaterial; grass: MeshStandardMaterial; clad: MeshStandardMaterial; detail: MeshStandardMaterial;
   trees: MeshStandardMaterial; mark: MeshStandardMaterial; shadow: MeshBasicMaterial; block: MeshStandardMaterial; sand: MeshStandardMaterial; gravel: MeshStandardMaterial;
+  car: MeshStandardMaterial;
   /** Copia los mapas que la biblioteca cambia al llegar las texturas KTX2. */
   sync(): void;
   kit: Object3D | null;
@@ -236,8 +237,10 @@ function materials(lib: MaterialLib, tier: TierSettings): Mats {
   const mark = std('#d6d5cc', 0.8, 0, { alphaMap: wear, alphaTest: 0.42, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
   // sombras planas: escriben profundidad y comparan con "menor", así dos sombras superpuestas no oscurecen dos veces
   const shadow = new MeshBasicMaterial({ color: 0x0b0d12, transparent: true, opacity: 0.4, depthFunc: LessDepth, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const car = std('#ffffff', 0.42, 0.35, { vertexColors: true });
+  addNearFade(car, 2.4, 4.6);
   m = {
-    asphalt, paving, grass, clad, detail, trees, mark, shadow, block, sand, gravel, kit: null, geoms: new Map(),
+    asphalt, paving, grass, clad, detail, trees, mark, shadow, block, sand, gravel, car, kit: null, geoms: new Map(),
     sync() {
       for (const mr of mirrors) {
         if (mr.seen === mr.src.version) continue;
@@ -445,7 +448,7 @@ function fixedGeometry(M: Mats, L: Layout, low: boolean, withTrees: boolean): { 
 const SPECIES = [{ half: 13.1, height: 19.47, row: 0 }, { half: 3.01, height: 3.41, row: 1 }];
 
 /** Árbol de tarjetas: dos vistas laterales cruzadas y la vista cenital a media copa. Normales hacia arriba. */
-function treeCards(q: Quads, x: number, z: number, h: number, species: number, rot: number): void {
+function treeCards(q: Quads, x: number, z: number, h: number, species: number, rot: number, full = false): void {
   // tono propio por árbol (más seco o más oscuro), determinista por posición
   const f = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1, g2 = Math.abs(Math.sin(x * 4.1 + z * 9.7) * 1543.3) % 1;
   const tint: RGB = [0.82 + 0.3 * f, 0.86 + 0.2 * g2, 0.74 + 0.22 * (1 - f)];
@@ -453,9 +456,18 @@ function treeCards(q: Quads, x: number, z: number, h: number, species: number, r
   const up: V3 = [0.12, 0.98, -0.16];
   // las texturas del GLB no se voltean (flipY = false): v = 0 es el borde superior de la imagen
   const v0 = (S.row + 1) / 2 - 0.004, v1 = S.row / 2 + 0.004;
-  for (const [i, a] of [rot, rot + Math.PI / 2].entries()) {
-    const cx = Math.cos(a) * hw, cz = Math.sin(a) * hw;
-    q.quad([x - cx, 0, z - cz], [x + cx, 0, z + cz], [x + cx, 2 * hw, z + cz], [x - cx, 2 * hw, z - cz], [i / 3 + 0.004, v0, (i + 1) / 3 - 0.004, v1], tint, up);
+  // de alineación: cuatro planos a 45° (las dos vistas alternadas, dos espejadas) y dos copas cenitales a distinta
+  // altura, para que la copa tenga cuerpo desde cualquier azimut; el resto, dos planos en cruz
+  const angles = full ? [0, Math.PI / 4, Math.PI / 2, (3 * Math.PI) / 4] : [0, Math.PI / 2];
+  for (const [i, da] of angles.entries()) {
+    const a = rot + da, cx = Math.cos(a) * hw, cz = Math.sin(a) * hw, c0 = i % 2;
+    const u0 = c0 / 3 + 0.004, u1 = (c0 + 1) / 3 - 0.004, mirror = i >= 2;
+    const shade: RGB = [tint[0] * (1 - 0.06 * i), tint[1] * (1 - 0.05 * i), tint[2] * (1 - 0.06 * i)];
+    q.quad([x - cx, 0, z - cz], [x + cx, 0, z + cz], [x + cx, 2 * hw, z + cz], [x - cx, 2 * hw, z - cz], [mirror ? u1 : u0, v0, mirror ? u0 : u1, v1], shade, up);
+  }
+  if (full) {
+    const y2 = h * 0.78, k2 = 0.62, c2 = Math.cos(rot + 1) * hw * k2, s2 = Math.sin(rot + 1) * hw * k2;
+    q.quad([x - c2 + s2, y2, z - s2 - c2], [x + c2 + s2, y2, z + s2 - c2], [x + c2 - s2, y2, z + s2 + c2], [x - c2 - s2, y2, z - s2 + c2], [2 / 3 + 0.004, v0, 1 - 0.004, v1], [tint[0] * 1.08, tint[1] * 1.08, tint[2] * 1.05], up);
   }
   const y = h * 0.6, c = Math.cos(rot) * hw, s = Math.sin(rot) * hw;
   q.quad([x - c + s, y, z - s - c], [x + c + s, y, z + s - c], [x + c - s, y, z + s + c], [x - c - s, y, z - s + c], [2 / 3 + 0.004, v0, 1 - 0.004, v1], tint, up);
@@ -534,7 +546,7 @@ export function buildSurroundings(_cfg: FiboConfig, plan: Plan, lib: MaterialLib
   const trees = new Quads();
   if (withTrees) {
     for (const t of L.trees) {
-      treeCards(trees, t.x, t.z, t.h, t.species, t.rot);
+      treeCards(trees, t.x, t.z, t.h, t.species, t.rot, t.near && !low);
       if (t.near) blobShadow(sh, t.x, t.z, t.h, t.h * 0.34, 0.03);
     }
   }
@@ -619,6 +631,25 @@ export function buildSurroundings(_cfg: FiboConfig, plan: Plan, lib: MaterialLib
     m.name = `surroundings:pile-${k}`;
     m.matrixAutoUpdate = false;
     group.add(m);
+  }
+  // --- autos estacionados (del GLB del entorno; sin GLB no hay autos: nunca un sustituto en código) ---
+  if (models?.surround) {
+    const PAINT = ['#d9dadb', '#2b2e33', '#8a9096', '#f1efe9', '#5d6f84', '#7a2a25'];
+    const col = new Color();
+    for (const [mi, name] of ['car_a', 'car_b'].entries()) {
+      if (low && mi === 1) continue; // en low un solo modelo (una malla menos)
+      const src = models.surround.getObjectByName(name) as Mesh | undefined;
+      const list = L.cars.filter((c) => (low ? true : c.model === mi));
+      if (!src?.geometry || !list.length) continue;
+      const im = new InstancedMesh(src.geometry, M.car, list.length);
+      list.forEach((c, i) => { im.setMatrixAt(i, mat4(c.x, 0.006, c.z, 0, c.rot, 0)); im.setColorAt(i, col.set(PAINT[c.color % PAINT.length])); });
+      im.instanceMatrix.needsUpdate = true;
+      if (im.instanceColor) im.instanceColor.needsUpdate = true;
+      im.computeBoundingSphere();
+      im.name = `surroundings:${name}`; im.matrixAutoUpdate = false; im.userData.sharedGeometry = true;
+      group.add(im);
+    }
+    for (const c of L.cars) blobShadow(sh, c.x - (-SUN_DIR.x / SUN_DIR.y) * 0.9, c.z - (-SUN_DIR.z / SUN_DIR.y) * 0.9, 1.45, 2.3, 0.03);
   }
   add(meshOf(ground, M.asphalt, 'surroundings:asphalt', true, true, tier));
   add(meshOf(paving, M.paving, 'surroundings:paving', false, true, tier));

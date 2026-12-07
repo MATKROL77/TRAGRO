@@ -20,6 +20,8 @@ Todo lo que no es la planta configurable viene de fotos y modelos con licencia l
 | `public/models/surround_{512,1k}.glb` (chapa de galpones) | Box Profile Metal Sheet (diffuse + normal 1k) | Poly Haven | https://polyhaven.com/a/box_profile_metal_sheet | CC0 1.0 | Color pasado a gris claro neutro (se tiñe por edificio), 512 px; normal 1024 px (solo medium/high); WebP |
 | `public/models/surround_{512,1k}.glb` (pasto de canteros) | Leafy Grass (diffuse 1k) | Poly Haven | https://polyhaven.com/a/leafy_grass | CC0 1.0 | Matiz corrido al verde, 512/1024 px, WebP |
 | `public/models/surround_{512,1k}.glb` (veredas) | Concrete Pavement (diffuse 1k) | Poly Haven | https://polyhaven.com/a/concrete_pavement | CC0 1.0 | 256/512 px, WebP |
+| `public/models/surround_{512,1k}.glb` (auto estacionado, sedán) | Car low poly | saqib24 | https://sketchfab.com/3d-models/9540ab3579ef46c5a81128f64f07f058 (vía Objaverse) | CC BY 4.0 | Modificado: una sola malla sin texturas, color de cada material pasado a color por vértice, carrocería en blanco para teñirla por instancia, escala a 4,45 m de largo |
+| `public/models/surround_{512,1k}.glb` (auto estacionado, compacto) | Mini Car | discodancer | https://sketchfab.com/3d-models/b7e6963f9fa144cc84c3a10f93933f86 (vía Objaverse) | CC BY 4.0 | Ídem, escala a 3,75 m de largo |
 | `public/tex/asphalt_*.ktx2` | Asphalt 031 | ambientCG / Lennart Demes | https://ambientcg.com/a/Asphalt031 | CC0 1.0 | KTX2 del repo |
 | `public/tex/gravel_*.ktx2` | Gravel 032 | ambientCG / Lennart Demes | https://ambientcg.com/a/Gravel032 | CC0 1.0 | KTX2 del repo |
 | `public/tex/galvanized_*.ktx2` | Sheet Metal 002 | ambientCG / Lennart Demes | https://ambientcg.com/a/SheetMetal002 | CC0 1.0 | KTX2 del repo |
