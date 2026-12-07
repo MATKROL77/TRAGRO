@@ -35,7 +35,7 @@ Con 6 m el silo pasa de (x 3,06; z 2,1) a (x 1,36; z 6,6–7,4), detrás del ext
 - **FP con 6 m** (FP1200 de cerca, FP2200 en primeros planos): el silo corrido a (1,4; 2,2–2,5) queda entre la cinta de descarga y la cinta del Inliner; patas, escalera y caño sin cruces, kiosco y camión en su lugar. Queda justo: un caballete de la cinta del Inliner a centímetros de una pata.
 - **F1200 con 6 m:** escalera, baranda superior, caño de carga, kiosco (a 2,3 m del silo) y camión bien; órbita en `r2/lamina-F1200-6m-orbita.jpg`.
 - **FS1800 con 8 m:** órbita alta sin nada raro.
-- **Por defecto (10 m), 8 modelos:** el plan da el silo en la misma posición que en la ronda 1 y `collisions()` vacío; a ojo solo miré F1200 (órbita). Las láminas de los otros siete están capturadas y no las miré.
+- **Por defecto (10 m), 8 modelos:** el plan da el silo en la misma posición que en la ronda 1 y `collisions()` vacío; a ojo miré F1200 y FS1200 (órbita), FP1800 (órbita) y F2200 (silo, tornillo, tanque, cinta): sin cambios respecto de la ronda 1. F1800, FS1800, FP1200 y FP2200 capturados, sin mirar.
 - **Predio F1200:** portones, carril, flechas y rejilla bien.
 
 ## Pendiente de versiones posteriores
