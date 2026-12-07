@@ -1,0 +1,8 @@
+FP1200-studio|{"model":"FP1200"}|{"show_vehicle":true,"environment":"studio"}|orbit,subsystems|orb-lo-(45|135|315)|orb-hi-(0|180)|vehiculo-(ruedas|lado|frente)|kiosco-base
+F1200-studio|{"model":"F1200"}|{"show_vehicle":true,"environment":"studio"}|orbit,subsystems|orb-lo-(45|225)|vehiculo-ruedas
+F1200-L6h14|{"model":"F1200","conveyor_length":6,"discharge_height":1.4}|{"show_vehicle":true}|lane|
+F1200-L14h14|{"model":"F1200","conveyor_length":14,"discharge_height":1.4}|{"show_vehicle":true}|lane|cabezal
+FP1200-filtro|{"model":"FP1200","dust_filter":true,"big_bag_silo":true}|{"show_vehicle":true}|mixtop|mixtop-(60|180|240)
+F1200-piv10-pp100|{"model":"F1200","pivoting_conveyor":true,"conveyor_length":10,"discharge_height":2.2}|{"show_vehicle":true}|lane|vehiculo-top|cabezal-caja-top
+F1200-yard|{"model":"F1200"}|{"show_vehicle":true}|yard|carril-porton-b|carril-cenital-a
+F1200-def|{"model":"F1200"}|{"show_vehicle":true}|orbit|orb-hi
