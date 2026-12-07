@@ -2,7 +2,7 @@
 const L = require('./lib'); const fs = require('fs');
 const N = Number(process.argv[2] || 300), W = Number(process.argv[3] || 100), seed = Number(process.argv[4] || 20261207);
 (async () => {
-  const b = await L.launch(); const { page, log, context } = await L.open(b); const r = L.rng(seed); const fails = []; let links = 0;
+  const b = await L.launch(); const { page, log, context } = await L.open(b); const r = L.rng(seed); const fails = []; const _push = fails.push.bind(fails); fails.push = (x) => { console.log('FAIL', JSON.stringify(x).slice(0, 1500)); return _push(x); }; let links = 0;
   const p2 = await context.newPage();
   const verify = async (label) => {
     await page.waitForTimeout(60);
@@ -33,6 +33,6 @@ const N = Number(process.argv[2] || 300), W = Number(process.argv[3] || 100), se
   }
   const errs = log.console.filter((x) => !/Service Worker|GPU stall|GL Driver/.test(x));
   const out = { N, W, seed, clicks, links, fails, console: errs, pageerror: log.pageerror, bad: log.bad };
-  fs.writeFileSync(`${L.OUT}/random.json`, JSON.stringify(out, null, 1)); console.log('walks', W, 'clicks', clicks, 'links', links, 'fails', fails.length, 'console', errs.length, 'pageerror', log.pageerror.length, 'bad', log.bad.length); console.log(JSON.stringify(fails.slice(0, 6)).slice(0, 1800));
+  fs.writeFileSync(`${L.OUT}/random-${N}-${W}.json`, JSON.stringify(out, null, 1)); console.log('walks', W, 'clicks', clicks, 'links', links, 'fails', fails.length, 'console', errs.length, 'pageerror', log.pageerror.length, 'bad', log.bad.length); console.log(JSON.stringify(fails.slice(0, 6)).slice(0, 1800));
   await b.close();
 })().catch((e) => { console.error('CRASH', String(e).slice(0, 500)); process.exit(1); });

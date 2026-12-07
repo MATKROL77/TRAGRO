@@ -1,4 +1,4 @@
-# Auditoría funcional — Ronda 1 (actualizado 09:15 UTC)
+# Auditoría funcional — Ronda 1 (actualizado 09:47 UTC)
 
 - URL: https://fibo-collect-demo.matiascolimodio.workers.dev/?v=10e723b557
 - Build auditado: `index-BIRo2N_K.js` / `scene-entry-B22uJ4Oc.js` (rama `claude/demo-fibo-collect` @ 4da5db2 para el JSON del oráculo).
@@ -21,10 +21,11 @@
 | Envío real | 1 de 2: F1800 + 2 vibradores + silo 57 + generador (€338.400), empresa "AUDIT TEST", audit@example.com, doble clic en enviar | 1 | **201**, un solo POST, "Thank you. Your request has been sent. Reference: 72ab3097-a2a5-4108-a309-27dbe4c4431a" (`capturas/flujos-quote-real-exito.png`) |
 | Móvil iPhone 13 (`flows.js mobile`, `t5.js`, toques reales) | barra inferior (precio → Price details, Next ×5 → "Request a quote" abre el formulario), Summary, Copy summary, Share, Compare (vacío, guardar A desde el modal y B desde Price details, tabla desplazable, cerrar con X), sin desborde horizontal | 36 + manual | OK |
 | Technical data (`misc.js tech`) | 12 campos (mezclador bruto/neto, producción, peso, kVA, A, motor, sitio mínimo y área, tanque de agua, ancho, generador recomendado) × 8 modelos (FP con 2 Inliners) contra el JSON | 132 | OK |
+| Aleatoria por `__fibo.set` (`random.js 300 0`, semilla 20261207) | 300 selecciones al azar (incluye valores fuera de rango e incompatibles): precio visible = total = suma de líneas = oráculo, invariantes, sin scroll ni texto roto; cada 10: `collisions()` y recarga del enlace en otra pestaña (30 enlaces) | 300 + 30 | **0 fallos reales**. El único FAIL del log (caso 263, precio visible €418.451 con total €355.600) era la animación del precio sin terminar por carga de la máquina: repetido aislado (`t6.js`) converge en ~1 s |
+| Aleatoria con clics reales (`random.js 0 100`, semilla 777) | recorridos al azar: paso al azar + hasta 6 clics en controles habilitados, mismas verificaciones | en curso al cierre (último recorrido registrado: w76 de 100) | 0 fallos de precio/reglas/enlaces/colisiones. 41 clics no llegaron a registrarse en 4 s (casi todos en el paso 4) — ver observación O-1 |
 | Tamaños (`sizes.js`) | 15 de 17 viewports recorridos (6 pasos, Technical data, modales, menús): sin desborde horizontal ni salto de página en ninguno | 15 | Sin hallazgos confirmados; la heurística de "tapado" da falsos positivos con paneles desplazables y hay que revisar capturas (pendiente) |
 
-### No probado todavía (sigo con esto)
-- Prueba aleatoria (≥ 300 `__fibo.set` + ≥ 100 recorridos con clics): el script está (`random.js`) pero el contenedor se reinició antes de que terminara.
+### No probado todavía
 - Revisión visual de capturas por tamaño (solo miré iPhone 13: correcto), Pixel 7 y 667×375, axe-core y orden de tabulación completo, red lenta y offline con service worker, revisión de ortografía, gestos táctiles sobre el 3D, tipos de vehículo (no encontré selector de tipo en la barra: solo Vehicle sí/no).
 
 ## b) Hallazgos
@@ -56,6 +57,10 @@
 - Obtenido: "Sorry, something went wrong. Please try again later." (igual que con 500 o sin red). Los datos se conservan y se puede reintentar.
 - Esperado: un texto propio del límite ("Too many requests, please wait a minute"), ya que el Worker manda `Retry-After: 60`.
 - Captura: `capturas/flujos-desk-quote-429.png`.
+
+### O-1 — Observación (no concluyente, depende del entorno) — La interfaz tarda en responder mientras el 3D se reconstruye
+- Con render por software, cada cambio del paso 4 (tipo/largo de cinta, pivotante, mini mix, silo) bloquea el hilo principal en tramos de 0,6–1,6 s durante varios segundos; un clic en "Mini mix truck loading" justo después de tildar "Pivoting conveyor" tardó 7,4 s en registrarse (`t7.js`). Ningún clic se pierde: todos terminan aplicándose.
+- No puedo afirmar que pase con GPU real. Conviene que alguien lo pruebe en una PC de oficina sin placa dedicada: si se nota, es candidato a MEDIA.
 
 ## c) Verificado OK
 Todo lo marcado OK en la matriz. En particular: precio coherente en las 1.098 verificaciones de los 8 modelos, candados con motivo en cada opción no disponible, ningún estado inválido alcanzado, enlaces compartibles reproducibles, 0 errores de consola / 404 / pageerror en matriz, visor y robustez, 0 colisiones.
