@@ -19,7 +19,9 @@ describe('hallazgos visuales ronda 1', () => {
   it('V-001: el silo (patas, escalera con jaula, caño de carga) queda fuera del carril con cordón y margen', () => {
     for (const { label, sel, plan } of combos()) {
       const b = collisionBoxes(CONFIG, sel, plan);
-      const huella = b.find((x) => x.name === 'silo-huella')!;
+      const huella = b.find((x) => x.name === 'silo-huella');
+      if (plan.family !== 'FP' && Number(sel.conveyor_length) <= 6) { expect(huella, label).toBeUndefined(); continue; }
+      if (!huella) throw new Error(label);
       const carril = b.find((x) => x.name === 'carril')!;
       expect(huella.xMax, label).toBeLessThanOrEqual(carril.xMin - 0.44);
     }
@@ -42,5 +44,19 @@ describe('F-001: mini mix que se cae por el largo', () => {
     const off = normalize(CONFIG, { ...prev, minimix_kit: false }, prev);
     expect(off.selection.discharge_height).not.toBe(3.6);
     expect(off.notices.some((x) => x.optionId === 'discharge_height')).toBe(false);
+  });
+});
+
+describe('V-016/V-017: F/FS con cinta de 6 m', () => {
+  it('el silo queda en la posición anterior a V-001 (no detrás de las tolvas sobre el gabinete)', () => {
+    for (const model of ['F1200', 'F1800', 'F2200', 'FS1200', 'FS1800']) for (const silo of ['30', '57']) {
+      const s6 = normalize(CONFIG, { model, silo_size: silo, conveyor_length: 6 }).selection;
+      const s8 = normalize(CONFIG, { model, silo_size: silo, conveyor_length: 8 }).selection;
+      const p6 = computePlan(CONFIG, s6), p8 = computePlan(CONFIG, s8);
+      void p8;
+      expect(p6.silo.z, `${model} ${silo}`).toBeLessThan(6);
+      // y no pasa detrás de las tolvas (la regresión lo llevaba a x 1,36 / z 6,6–7,4)
+      expect(p6.silo.x, `${model} ${silo}`).toBeGreaterThan(2.5);
+    }
   });
 });

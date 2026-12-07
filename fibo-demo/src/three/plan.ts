@@ -403,7 +403,9 @@ export function collisionBoxes(cfg: FiboConfig, sel: Selection, plan: Plan): Box
   add('silo-cuerpo', sx - R, sx + R, coneTop, sv.roof_y + P.cement_silo.roof_railing_height.value, sz - R, sz + R);
   // Huella completa del silo (patas, escalera con jaula y caño de carga con su acople) contra el carril con
   // cordón + margen: solo se prueban entre sí (V-001), así el silo se aparta en X sin alterar el resto.
-  {
+  // V-016/V-017: con cinta de 6 m en F/FS correr el silo lo deja sobre las tolvas y el gabinete; ahí queda la posición
+  // anterior (V-001 abierto solo para ese caso, ver NOTAS.md).
+  if (!(plan.family !== 'FP' && Number(sel.conveyor_length) <= 6)) {
     const L = siloLadder(cfg, plan), F = fillPipe(cfg, plan);
     const xs: number[] = [sx - R, sx + R], zs: number[] = [sz - R, sz + R];
     const rc = L.lr + L.cageOut + L.cageR + 0.05;

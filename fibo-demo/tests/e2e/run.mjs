@@ -688,9 +688,35 @@ async function captures(browser) {
   await ctx.close();
 }
 
+/** F-006: en teléfonos (320/360/390/412 px, táctil) ningún paso desborda a lo ancho (scrollWidth ≤ innerWidth). */
+async function noSideScroll(browser) {
+  const bad = [];
+  for (const width of [320, 360, 390, 412]) {
+    const ctx = await browser.newContext({ viewport: { width, height: 640 }, hasTouch: true, isMobile: true });
+    const page = await ctx.newPage();
+    await page.goto(`${BASE}/?model=FP2200&inliner_config=10x8&vibrators=8&generator=1`);
+    await page.waitForSelector('.step-btn');
+    for (let i = 0; i < 6; i++) {
+      await page.locator('.step-btn').nth(i).click();
+      await settle(page, 300);
+      const r = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, vw: document.documentElement.clientWidth, right: Math.max(...[...document.querySelectorAll('.step-btn, .tb-btn')].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect().right)) }));
+      if (r.sw > r.iw || r.sw > width || r.right > width + 0.5) bad.push(`${width} px paso ${i + 1}: ancho ${r.sw}/${r.iw}, borde ${Math.round(r.right)}`);
+    }
+    await ctx.close();
+  }
+  check(bad.length === 0, `celular 320/360/390/412 px: sin desborde horizontal en los 6 pasos${bad.length ? ' — ' + bad.slice(0, 4).join(' | ') : ''}`);
+}
+
 try {
   await waitServer();
   const browser = await chromium.launch(LAUNCH);
+  // E2E_ONLY=noSideScroll,noPageJump,mobile: corre solo esas partes (publicaciones de solo CSS)
+  const only = (process.env.E2E_ONLY ?? '').split(',').filter(Boolean);
+  if (only.length) {
+    const parts = { noSideScroll, noPageJump, mobile, compareFlow, desktop, resilience };
+    for (const k of only) await parts[k](browser);
+  } else {
+  await noSideScroll(browser);
   await noPageJump(browser);
   await compareFlow(browser);
   await staleChunk(browser);
@@ -701,6 +727,7 @@ try {
   await actionSuite(browser, { BASE, shots, check, watch, ready, settle });
   await mobile(browser);
   await resilience(browser);
+  }
   await browser.close();
 } catch (e) {
   failures.push(String(e?.stack ?? e));
