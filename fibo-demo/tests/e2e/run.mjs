@@ -717,7 +717,7 @@ async function noSideScroll(browser) {
 
 /** Última configuración: recargar sin parámetros la recupera; Start new vuelve al default; el enlace manda; sin storage no rompe. */
 async function lastConfig(browser) {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, keepLast: true });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -751,7 +751,7 @@ async function lastConfig(browser) {
   check(!/@|name|email|phone|company/i.test(saved), 'lo guardado no tiene datos personales');
   await ctx.close();
   // almacenamiento bloqueado (getItem/setItem lanzan): la app arranca sin errores
-  const ctx2 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const ctx2 = await browser.newContext({ viewport: { width: 1440, height: 900 }, keepLast: true });
   await ctx2.addInitScript(() => {
     const boom = () => { throw new DOMException('blocked', 'SecurityError'); };
     Object.defineProperty(window, 'localStorage', { get: boom, configurable: true });
@@ -769,7 +769,7 @@ async function lastConfig(browser) {
   // aviso en celular: no desborda ni tapa la barra inferior
   const bad = [];
   for (const width of [320, 360, 390]) {
-    const c = await browser.newContext({ viewport: { width, height: 640 }, hasTouch: true, isMobile: true });
+    const c = await browser.newContext({ viewport: { width, height: 640 }, hasTouch: true, isMobile: true, keepLast: true });
     await c.addInitScript(() => { try { localStorage.setItem('fibo-collect:last-config', JSON.stringify({ v: 1, query: '?model=FP2200&inliner_config=10x8&vibrators=8&generator=1', step: 5 })); } catch {} });
     const p = await c.newPage();
     await p.goto(`${BASE}/`);
@@ -786,6 +786,15 @@ async function lastConfig(browser) {
 try {
   await waitServer();
   const browser = await chromium.launch(LAUNCH);
+  // Visitante nuevo por defecto: cada página arranca sin "última configuración" guardada (las pruebas que la
+  // usan crean su contexto con keepLast: true).
+  const newContext = browser.newContext.bind(browser);
+  browser.newContext = async (opts = {}) => {
+    const { keepLast, ...rest } = opts;
+    const ctx = await newContext(rest);
+    if (!keepLast) await ctx.addInitScript(() => { try { localStorage.removeItem('fibo-collect:last-config'); } catch { /* bloqueado */ } });
+    return ctx;
+  };
   // E2E_ONLY=noSideScroll,noPageJump,mobile: corre solo esas partes (publicaciones de solo CSS)
   const only = (process.env.E2E_ONLY ?? '').split(',').filter(Boolean);
   if (only.length) {
