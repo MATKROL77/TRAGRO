@@ -715,16 +715,85 @@ async function noSideScroll(browser) {
   check(orders.length === 0, `celular 320/360/390/412 px: el botón final dice "Order" en una línea${orders.length ? ' — ' + orders.join(' | ') : ''}`);
 }
 
+/** Última configuración: recargar sin parámetros la recupera; Start new vuelve al default; el enlace manda; sin storage no rompe. */
+async function lastConfig(browser) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(`${BASE}/`);
+  await ready(page);
+  await page.evaluate(() => { window.__fibo.set({ model: 'FP2200', inliner_config: '25x6', wattmeter: true, dust_filter: true }); window.__fibo.step(3); });
+  await settle(page, 900);
+  const before = await page.evaluate(() => window.__fibo.state());
+  await page.goto(`${BASE}/`);
+  const note = await page.locator('#restore-note').waitFor({ timeout: 8000 }).then(() => true, () => false);
+  const after = await page.evaluate(() => window.__fibo.state());
+  const clicked = await page.evaluate(() => { const b = document.querySelector('#restore-start-new'); b?.click(); return !!b; });
+  await ready(page);
+  check(before.query !== '' && after.query === before.query && after.total === before.total && after.step === 3 && note, `recargar sin parámetros recupera la configuración, el total y el paso, con aviso (${after.query}, ${after.total})`);
+  check(clicked, 'el aviso tiene "Start new"');
+  await settle(page, 700);
+  const fresh = await page.evaluate(() => window.__fibo.state());
+  await page.goto(`${BASE}/`);
+  await ready(page);
+  await settle(page, 500);
+  const fresh2 = await page.evaluate(() => window.__fibo.state());
+  check(fresh.query === '' && fresh.step === 0 && fresh2.query === '' && !(await page.locator('#restore-note').count()), 'Start new: vuelve al default y sigue así al recargar');
+  await page.evaluate(() => window.__fibo.set({ model: 'F1800', wattmeter: true }));
+  await settle(page, 700);
+  await page.goto(`${BASE}/?model=FS1200`);
+  await ready(page);
+  await settle(page, 500);
+  const linked = await page.evaluate(() => window.__fibo.state());
+  check(linked.query === '?model=FS1200' && !(await page.locator('#restore-note').count()), `el enlace compartido manda sobre lo guardado (${linked.query})`);
+  const saved = await page.evaluate(() => localStorage.getItem('fibo-collect:last-config') ?? '');
+  check(!/@|name|email|phone|company/i.test(saved), 'lo guardado no tiene datos personales');
+  await ctx.close();
+  // almacenamiento bloqueado (getItem/setItem lanzan): la app arranca sin errores
+  const ctx2 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx2.addInitScript(() => {
+    const boom = () => { throw new DOMException('blocked', 'SecurityError'); };
+    Object.defineProperty(window, 'localStorage', { get: boom, configurable: true });
+  });
+  const p2 = await ctx2.newPage();
+  const errs2 = [];
+  p2.on('pageerror', (e) => errs2.push(e.message));
+  await p2.goto(`${BASE}/`);
+  await ready(p2);
+  await p2.evaluate(() => window.__fibo.set({ model: 'F2200' }));
+  await settle(p2, 700);
+  const st2 = await p2.evaluate(() => window.__fibo.state());
+  check(errs2.length === 0 && st2.query === '?model=F2200', `sin almacenamiento: funciona y sin errores${errs2.length ? ': ' + errs2.slice(0, 2).join(' | ') : ''}`);
+  await ctx2.close();
+  // aviso en celular: no desborda ni tapa la barra inferior
+  const bad = [];
+  for (const width of [320, 360, 390]) {
+    const c = await browser.newContext({ viewport: { width, height: 640 }, hasTouch: true, isMobile: true });
+    await c.addInitScript(() => { try { localStorage.setItem('fibo-collect:last-config', JSON.stringify({ v: 1, query: '?model=FP2200&inliner_config=10x8&vibrators=8&generator=1', step: 5 })); } catch {} });
+    const p = await c.newPage();
+    await p.goto(`${BASE}/`);
+    await p.waitForSelector('#restore-note');
+    await settle(p, 400);
+    const r = await p.evaluate(() => { const n = document.querySelector('#restore-note').getBoundingClientRect(), b = document.querySelector('.mbar')?.getBoundingClientRect(); return { sw: document.documentElement.scrollWidth, n: [n.left, n.right, n.bottom], bar: b ? b.top : 1e9 }; });
+    if (r.sw > width || r.n[0] < 0 || r.n[1] > width || r.n[2] > r.bar) bad.push(`${width}: ${JSON.stringify(r)}`);
+    await c.close();
+  }
+  check(bad.length === 0, `aviso de configuración recuperada en 320/360/390 px: sin desborde y sin tapar la barra${bad.length ? ' — ' + bad.join(' | ') : ''}`);
+  check(errors.length === 0, `última configuración: cero errores de consola${errors.length ? ': ' + errors.slice(0, 2).join(' | ') : ''}`);
+}
+
 try {
   await waitServer();
   const browser = await chromium.launch(LAUNCH);
   // E2E_ONLY=noSideScroll,noPageJump,mobile: corre solo esas partes (publicaciones de solo CSS)
   const only = (process.env.E2E_ONLY ?? '').split(',').filter(Boolean);
   if (only.length) {
-    const parts = { noSideScroll, noPageJump, mobile, compareFlow, desktop, resilience, gpuRecovery };
+    const parts = { noSideScroll, noPageJump, mobile, compareFlow, desktop, resilience, gpuRecovery, lastConfig };
     for (const k of only) await parts[k](browser);
   } else {
   await noSideScroll(browser);
+  await lastConfig(browser);
   await noPageJump(browser);
   await compareFlow(browser);
   await staleChunk(browser);

@@ -307,7 +307,10 @@
       "loading_progress": "Loading 3D view",
       "share_short": "Share",
       "concept": "Concept demo",
-      "webgl_fallback": "Your browser cannot display the 3D view. You can still configure the station and order it."
+      "webgl_fallback": "Your browser cannot display the 3D view. You can still configure the station and order it.",
+      "restored": "Your last configuration was restored.",
+      "restore_start_new": "Start new",
+      "restore_dismiss": "Dismiss"
     },
     "price": {
       "option_value": "{label}: {value}",
@@ -620,7 +623,7 @@
       "live_reduced": "Animation skipped (reduced motion). The vehicle is shown loaded with {volume} m³ of concrete."
     },
     "footer": {
-      "privacy": "Your details are used only to process this order."
+      "privacy": "Your details are used only to process this order. Your last configuration is stored only in this browser."
     }
   },
   "steps": [

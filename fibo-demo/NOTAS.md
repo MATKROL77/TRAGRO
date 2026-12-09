@@ -283,3 +283,11 @@ El precio del configurador es el precio: los textos visibles no hablan de cotiza
 - `ui.quote.dialog_title` → "Order"; `ui.quote.submit` "Send request" → "Send order"; `ui.quote.consent` "…about this request." → "…about this order."; `ui.quote.success` → "Thank you, your order has been sent. fibo will contact you shortly. Reference: {id}".
 - `ui.app.webgl_fallback` "…and request a quote." → "…and order it."; `ui.footer.privacy` "…to answer this quote request." → "…to process this order."
 - Sin cambios: "Indicative price, subject to confirmation by fibo", la introducción del formulario ("…You will receive a confirmed offer."), precios, asunto y cuerpo del mail interno, y la ruta `/api/quote`.
+
+## Última configuración en este navegador (pedido del usuario)
+
+- Se guarda en `localStorage` (`fibo-collect:last-config`, esquema 1) lo mismo que el enlace de Share (modelo, opciones y color, solo lo distinto del default) y el paso actual, con 300 ms de espera tras cada cambio. Nada más: ni datos del formulario, ni cookies, ni identificadores; no se manda al servidor (`src/core/last-config.ts`).
+- Al cargar: si la URL trae configuración (enlace compartido o `?model=`), manda la URL. Si no, se aplica lo guardado con la misma validación y recorte que un enlace; si es inválido o de otro esquema, se ignora y se borra. Con el default en el paso 1 no se guarda nada (y se borra lo que hubiera).
+- Aviso "Your last configuration was restored." con "Start new" (vuelve al default, paso 1, y borra lo guardado) y ✕; se cierra solo a los 12 s. Escritorio: arriba al centro del visor; celular: sobre la barra inferior, sin tapar Order.
+- Sin almacenamiento (modo privado o bloqueado) la app funciona igual que antes, sin recuperar nada.
+- Pie (Technical data): "Your last configuration is stored only in this browser." agregado al texto de privacidad.

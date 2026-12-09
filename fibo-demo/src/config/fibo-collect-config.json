@@ -3422,7 +3422,10 @@
       "logo_alt": "fibo intercon",
       "loading_progress": "Loading 3D view",
       "share_short": "Share",
-      "concept": "Concept demo"
+      "concept": "Concept demo",
+      "restored": "Your last configuration was restored.",
+      "restore_start_new": "Start new",
+      "restore_dismiss": "Dismiss"
     },
     "groups": {
       "model": "Plant model",
@@ -3842,7 +3845,7 @@
     },
     "footer": {
       "sources": "Sources: fibo intercon brochures, datasheets and website.",
-      "privacy": "Your details are used only to process this order."
+      "privacy": "Your details are used only to process this order. Your last configuration is stored only in this browser."
     },
     "controls": {
       "decrease": "Decrease {label}",

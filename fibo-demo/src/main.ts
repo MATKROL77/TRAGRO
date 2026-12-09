@@ -15,6 +15,7 @@ import { mountSummary } from './ui/summary-view';
 import { mountToolbar } from './ui/toolbar';
 import { decodeSelection, encodeSelection } from './ui/url-state';
 import { browserStorage, createCompareStore } from './core/compare-store';
+import { clearLast, loadLast, saveLast, urlHasConfig } from './core/last-config';
 import type { ActionApi, ActionEvent } from './three/action-types';
 import type { FiboScene, ViewState } from './three/scene-entry';
 
@@ -39,7 +40,11 @@ function storedQuality(): ViewState['quality'] {
   } catch { return 'auto'; }
 }
 
-let sel: Selection = normalize(CONFIG, decodeSelection(CONFIG, location.search)).selection;
+// Última configuración en este navegador: si la URL no trae configuración, se recupera la guardada.
+const lastStorage = browserStorage();
+const lastSaved = urlHasConfig(CONFIG, location.search) ? null : loadLast(CONFIG, lastStorage, CONFIG.steps.length);
+const restored = !!lastSaved && (lastSaved.query !== '' || lastSaved.step > 0);
+let sel: Selection = restored ? lastSaved!.selection : normalize(CONFIG, decodeSelection(CONFIG, location.search)).selection;
 let price: PriceResult = computePrice(sel, CONFIG);
 const view: ViewState = { ...CONFIG.defaults.view, environment: 'site', quality: storedQuality() } as ViewState;
 let scene: FiboScene | null = null;
@@ -240,6 +245,33 @@ function refresh(notice = '') {
   urlTimer = window.setTimeout(() => {
     try { history.replaceState(null, '', `${location.pathname}${encodeSelection(CONFIG, sel)}`); } catch { /* sin history */ }
   }, 250);
+  rememberLast();
+}
+
+let lastTimer = 0;
+function rememberLast() {
+  clearTimeout(lastTimer);
+  lastTimer = window.setTimeout(() => {
+    if (encodeSelection(CONFIG, sel) === '' && steps.current === 0) clearLast(lastStorage);
+    else saveLast(CONFIG, lastStorage, sel, steps.current);
+  }, 300);
+}
+function restoreNote() {
+  let timer = 0;
+  const close = () => { clearTimeout(timer); note.remove(); };
+  const startNew = h('button', { type: 'button', class: 'btn btn-ghost', id: 'restore-start-new', text: t(CONFIG, 'app.restore_start_new') });
+  const x = h('button', { type: 'button', class: 'restore-x', 'aria-label': t(CONFIG, 'app.restore_dismiss'), text: '✕' });
+  const note = h('div', { class: 'restore-note', id: 'restore-note', role: 'status' }, h('span', { text: t(CONFIG, 'app.restored') }), startNew, x);
+  startNew.addEventListener('click', () => {
+    sel = normalize(CONFIG, {}).selection;
+    clearLast(lastStorage);
+    steps.go(0);
+    refresh();
+    close();
+  });
+  x.addEventListener('click', close);
+  document.body.append(note);
+  timer = window.setTimeout(close, 12000);
 }
 
 function setOption(id: string, value: OptionValue) {
@@ -254,13 +286,17 @@ function setOption(id: string, value: OptionValue) {
   refresh(msg);
 }
 
+if (restored && lastSaved!.step > 0) steps.go(lastSaved!.step);
+steps.onStepChange(() => rememberLast());
 refresh();
+if (restored) restoreNote();
 
 // Gancho de pruebas (e2e): aplicar selección/vista y leer estado.
 (window as unknown as { __fibo: unknown }).__fibo = {
   set(input: Partial<Selection>) { sel = normalize(CONFIG, { ...sel, ...input }, sel).selection; refresh(); },
   /** view({...}) cambia el estado de la vista; view('plant') es un atajo de camera('plant'). */
   compareCount() { return compareStore.count(); },
+  state() { return { query: encodeSelection(CONFIG, sel), total: price.total, step: steps.current }; },
   pivotAnimating() { return !!scene?.pivotAnimating; },
   view(v: Partial<ViewState> | string) { if (typeof v === 'string') { scene?.setCameraPreset(v); return; } Object.assign(view, v); refresh(); },
   paintProbe() { return scene?.paintProbe(); },
