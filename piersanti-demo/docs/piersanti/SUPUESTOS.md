@@ -25,6 +25,9 @@ Todo lo de esta lista se puede cambiar en minutos en `docs/piersanti/datos-df210
 14. Ubicación y cantidad de ruedas de apoyo; diámetro de las ruedas.
 15. Medidas del carro de transporte (trocha, largo de lanza, altura de la cuna).
 16. ¿El molinete tiene siempre Ø 1,08 m? El folleto dice también "diámetro optimizado para cada tamaño".
+16b. ¿Cómo es el mando Schumacher en la máquina real (caja, motor, cubrecorrea)? No está en los renders: la demo lo dibuja supuesto.
+16c. ¿Fotos o planos de la máscara para cada marca? Hoy las máscaras difieren poco y Case IH / New Holland usan la misma (interfaz CNH).
+16d. ¿Plazo de entrega para mostrar? Hoy la demo no muestra plazo.
 
 ## Marca y textos
 17. ¿Podemos usar el logo y los renders en la demo pública? (Hoy: logo oficial de la web; los renders no se suben, solo se usaron de referencia.)
