@@ -226,6 +226,13 @@ export class DraperModel extends GenericMachine {
       // nervios de la pared (refuerzos horizontales del lado de atrás)
       b.box(x1 - x0, 0.05, 0.05, m.paintMain, V(s * (x0 + x1) / 2, 0.5, WALL_Z - 0.04), undefined, 0.01);
     }
+    // espalda: larguero inferior y montantes traseros (como en el render "espalda")
+    for (const s of [-1, 1]) b.box(xw - tw - 0.1, 0.1, 0.08, m.paintMain, V(s * (xw + tw + 0.1) / 2, 0.17, 0.04), undefined, 0.015);
+    for (const x of this.postXs()) {
+      b.box(0.1, TOP_TUBE.y - 0.12, 0.08, m.paintMain, V(x, 0.12 + (TOP_TUBE.y - 0.12) / 2, 0.04), undefined, 0.015);
+      // cartela del montante contra el tubo principal
+      b.add(prismX([[0.0, TOP_TUBE.y - 0.14], [0.08, TOP_TUBE.y - 0.14], [0.08, TOP_TUBE.y - 0.34]], 0.012, 0.003), m.paintMain, V(x + 0.056, 0, 0));
+    }
     // viga trasera intermedia (rectangular) a ambos lados de la boca
     for (const s of [-1, 1]) b.box(xw - tw - 0.1, 0.18, 0.1, m.paintMain, V(s * (xw + tw + 0.1) / 2, 0.5, 0.1), undefined, 0.02);
     // postes, diagonales y refuerzos triangulares cada ~1,5 m
@@ -828,11 +835,16 @@ export class DraperModel extends GenericMachine {
           if (i) hole.lineTo(Math.cos(a) * r, Math.sin(a) * r);
           else hole.moveTo(Math.cos(a) * r, Math.sin(a) * r);
         }
-        sh.holes.push(hole);
+        void hole;
         const cam = new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.006, bevelSegments: 1, curveSegments: 2 });
         cam.translate(0, 0, -0.015);
         cam.rotateY(-Math.PI / 2);
-        hb.add(cam, m.paintMain, V(x, 0, 0));
+        hb.add(cam, m.castIron, V(x, 0, 0));
+        // rodillos de leva en la pista (uno por barra)
+        for (let i = 0; i < DDIM.reelBats; i++) {
+          const a = (i / DDIM.reelBats) * Math.PI * 2 + 0.3;
+          hb.add(drumX(0.035, 0.05, 10, 0.006), m.galvanized, V(x + s * 0.03, Math.sin(a) * (BAT_R - 0.04), Math.cos(a) * (BAT_R - 0.04)));
+        }
         hb.add(drumX(0.1, 0.08, 20, 0.01), m.castIron, V(x, 0, 0));
       }
     }
@@ -1082,9 +1094,9 @@ export class DraperModel extends GenericMachine {
     this.yokeAxes = [];
     // cajas de entrada sobre el tubo principal (a ambos lados del preembocador)
     const boxX = DDIM.throatWidth / 2 + 0.32;
-    const caseX = Math.min(half - 1.2, 2.4);
+    const caseX = boxX + 0.95;
     for (const s of [-1, 1]) {
-      // caja reenvío (fundición) abulonada al tubo
+      // caja central de reenvío (fundición) abulonada al tubo, a cada lado del preembocador
       b.box(0.26, 0.24, 0.22, m.castIron, V(s * boxX, TOP_TUBE.y - 0.02, TOP_TUBE.z - TOP_TUBE.d / 2 - 0.1), undefined, 0.03);
       b.add(drumX(0.07, 0.3, 14, 0.01), m.castIron, V(s * boxX, TOP_TUBE.y - 0.02, TOP_TUBE.z - TOP_TUBE.d / 2 - 0.1));
       // caja de la correa dentada Gates Poly Chain (carcasa oscura), lado de la lona
@@ -1116,16 +1128,23 @@ export class DraperModel extends GenericMachine {
       b.add(drumX(0.1, 0.07, 24, 0.01), m.steel, V(s * (caseX - s * 0.11), c0[1], c0[0]));
       b.add(drumX(0.06, 0.07, 18, 0.01), m.steel, V(s * (caseX - s * 0.11), c1[1], c1[0]));
       b.box(0.03, 0.66, 0.06, m.paintMain, V(s * (caseX - s * 0.16), cy, cz + 0.23), undefined, 0.01);
-      // cardán amarillo: de la caja de entrada (alto) a la caja de la correa (bajo)
-      this.cardan(b, V(s * (boxX + 0.12), TOP_TUBE.y - 0.02, TOP_TUBE.z - TOP_TUBE.d / 2 - 0.1), V(s * (caseX + 0.1), 0.66, zb - 0.02));
-      // cardán horizontal a lo largo de la espalda hasta la caja de mando de la cuchilla
-      const kx = half - 0.38;
-      this.cardan(b, V(s * (caseX + 0.1), 0.32, zb), V(s * kx, 0.3, zb));
-      b.box(0.22, 0.26, 0.2, m.castIron, V(s * (kx + 0.08), 0.3, zb + 0.06), undefined, 0.03);
-      // soportes del eje (cojinetes)
-      for (let x = caseX + 0.7; x < kx - 0.4; x += 1.3) {
-        b.box(0.08, 0.16, 0.12, m.paintMain, V(s * x, 0.32, zb + 0.04), undefined, 0.01);
-        b.add(drumX(0.045, 0.09, 12, 0.008), m.castIron, V(s * x, 0.32, zb));
+      // cardán amarillo corto e inclinado: de la caja central (alta) a la caja de la correa (baja)
+      this.cardan(b, V(s * (boxX + 0.12), TOP_TUBE.y - 0.02, TOP_TUBE.z - TOP_TUBE.d / 2 - 0.1), V(s * (caseX + 0.1), 0.62, zb - 0.02));
+      // cardán corto que sube de la caja central al mando del molinete (bomba sobre el tubo)
+      const pump = V(s * 0.5, TOP_TUBE.y + TOP_TUBE.h / 2 + 0.11, -0.02);
+      b.add(drumX(0.075, 0.2, 16, 0.012), m.castIron, pump.clone().add(V(s * 0.06, 0, 0)));
+      b.box(0.14, 0.1, 0.18, m.castIron, pump.clone().add(V(s * 0.02, -0.09, 0.06)), undefined, 0.02);
+      this.cardan(b, V(s * (boxX - 0.08), TOP_TUBE.y + 0.04, TOP_TUBE.z - TOP_TUBE.d / 2 - 0.18), pump.clone().add(V(s * 0.17, 0, -0.04)));
+      // eje de transmisión (acero, detrás del bastidor) hacia el mando de la cuchilla por cardán
+      if (!this.L.schumacher) {
+        const x0 = caseX + 0.12;
+        const x1 = half - 0.12;
+        b.add(cylinderX(0.024, x1 - x0, seg(10, 6)), m.castIron, V((s * (x0 + x1)) / 2, 0.33, -0.04));
+        for (let x = x0 + 0.6; x < x1 - 0.2; x += 1.4) {
+          b.box(0.07, 0.12, 0.1, m.paintMain, V(s * x, 0.33, 0.0), undefined, 0.01);
+          b.add(drumX(0.042, 0.08, 12, 0.008), m.castIron, V(s * x, 0.33, -0.04));
+        }
+        b.box(0.14, 0.2, 0.14, m.castIron, V(s * x1, 0.33, -0.02), undefined, 0.02);
       }
     }
     // multiacople hidráulico (a la izquierda de la boca, arriba)
@@ -1151,20 +1170,36 @@ export class DraperModel extends GenericMachine {
     this.cableChain(b, V(mx - 0.3, ty, 0.1), V(mx - 1.0, ty, 0.1), 0.18);
     // bridas de las mangueras sobre el tubo
     for (let x = -half + 0.8; x < half - 0.6; x += 1.2) b.box(0.03, 0.05, 0.14, m.castIron, V(x, ty + 0.04, 0.1), undefined, 0.006);
-    // caja de mando de cuchilla en los extremos (cardánica con zafe, o Schumacher)
+    // mando de cuchilla en los extremos, sobre el final de la lona, del lado interno del escudo
     for (const s of [-1, 1]) {
-      const kx = s * (half - 0.17);
+      const kx = s * (half - 0.12);
       if (this.L.schumacher) {
-        // Schumacher: caja chata con polea y correa en V, gris
-        b.box(0.2, 0.2, 0.36, m.paintMain, V(kx, 0.28, KNIFE_Z - 0.38), undefined, 0.03);
-        b.add(drumX(0.12, 0.05, 24, 0.008), m.castIron, V(kx - s * 0.13, 0.33, KNIFE_Z - 0.48));
-        b.add(drumX(0.05, 0.06, 14, 0.006), m.steel, V(kx - s * 0.13, 0.33, KNIFE_Z - 0.48));
-        b.bar(V(kx, 0.2, KNIFE_Z - 0.2), V(kx, 0.11, KNIFE_Z - 0.03), 0.02, m.steel);
+        // Schumacher: caja de mando arriba (gris, con motor hidráulico oscuro) y cubrecorrea negro que baja a la
+        // caja de la cuchilla; en la versión por cardán, en ese mismo recorrido va el cardán amarillo
+        const top = V(kx, 1.36, WALL_Z + 0.02);
+        b.box(0.16, 0.16, 0.2, m.paintMain, V(kx, 1.19, WALL_Z - 0.02), undefined, 0.02);
+        const bot = V(kx, 0.45, KNIFE_Z - 0.6);
+        b.box(0.26, 0.2, 0.3, m.paintMain, top, undefined, 0.04);
+        b.add(drumX(0.08, 0.22, 18, 0.012), m.castIron, top.clone().add(V(-s * 0.2, 0.02, 0)));
+        b.add(tube([top.clone().add(V(-s * 0.3, 0.05, 0)), top.clone().add(V(-s * 0.45, 0.12, -0.2)), V(kx - s * 0.6, TOP_TUBE.y + TOP_TUBE.h / 2 + 0.04, 0.1)], 0.013, 16, 6), m.hose);
+        this.plate(b, top.clone().add(V(0, -0.05, 0.12)), bot, 0.2, this.dm.shield);
+        // volante grande de la caja (oscuro, con cubo gris), a la vista entre el escudo y el brazo del molinete
+        b.add(drumX(0.19, 0.05, 32, 0.01), this.dm.shield, V(kx + s * 0.16, 1.3, WALL_Z + 0.12));
+        b.add(drumX(0.06, 0.08, 16, 0.01), m.paintMain, V(kx + s * 0.18, 1.3, WALL_Z + 0.12));
+        b.box(0.22, 0.3, 0.34, m.paintMain, V(kx, 0.38, KNIFE_Z - 0.4), undefined, 0.04);
+        b.add(drumX(0.14, 0.08, 24, 0.01), this.dm.shield, V(kx, 0.5, KNIFE_Z - 0.56));
+        b.bar(V(kx, 0.25, KNIFE_Z - 0.2), V(kx, 0.11, KNIFE_Z - 0.03), 0.022, m.steel);
       } else {
-        // cardánica: caja oscilante de fundición + zafe (embrague a fricción) amarillo
-        b.box(0.22, 0.26, 0.3, m.castIron, V(kx, 0.3, KNIFE_Z - 0.4), undefined, 0.035);
-        b.add(drumX(0.09, 0.1, 18, 0.01), m.paintAccent, V(kx, 0.36, KNIFE_Z - 0.62));
-        b.add(drumX(0.05, 0.16, 14, 0.008), m.castIron, V(kx, 0.36, KNIFE_Z - 0.74));
+        // cardánica: caja de bielas (fundición) + cardán amarillo inclinado que baja desde la pared, con zafe
+        b.box(0.22, 0.28, 0.3, m.castIron, V(kx, 0.34, KNIFE_Z - 0.4), undefined, 0.035);
+        b.add(drumX(0.1, 0.1, 18, 0.01), m.paintAccent, V(kx, 0.42, KNIFE_Z - 0.6));
+        // caja de reenvío sobre la pestaña del tubo y cardán que baja, a la vista sobre el escudo
+        b.box(0.16, 0.16, 0.2, m.paintMain, V(kx, 1.19, WALL_Z - 0.02), undefined, 0.02);
+        b.box(0.2, 0.2, 0.22, m.castIron, V(kx, 1.36, WALL_Z - 0.02), undefined, 0.025);
+        this.cardan(b, V(kx, 1.36, WALL_Z + 0.09), V(kx, 0.45, KNIFE_Z - 0.66));
+        // zafe (embrague a fricción) amarillo arriba, a la vista sobre el brazo del molinete
+        b.add(drumX(0.13, 0.12, 24, 0.012), m.paintAccent, V(kx + s * 0.13, 1.36, WALL_Z - 0.02));
+        b.add(drumX(0.05, 0.1, 12, 0.008), m.castIron, V(kx + s * 0.22, 1.36, WALL_Z - 0.02));
         b.bar(V(kx, 0.22, KNIFE_Z - 0.26), V(kx, 0.11, KNIFE_Z - 0.03), 0.022, m.steel);
       }
     }
@@ -1178,6 +1213,19 @@ export class DraperModel extends GenericMachine {
       this.hdr.add(this.yokes);
       this.updateYokes();
     }
+  }
+
+  /** chapa plana (ancho w hacia los costados, espesor 12 mm) entre dos puntos: la cara mira hacia adelante/arriba */
+  private plate(b: Batch, a: THREE.Vector3, c: THREE.Vector3, w: number, mat: THREE.Material) {
+    const dir = c.clone().sub(a);
+    const len = dir.length();
+    dir.normalize();
+    const xa = V(1, 0, 0).addScaledVector(dir, -dir.x).normalize();
+    const za = new THREE.Vector3().crossVectors(xa, dir);
+    const g = rbox(w, len, 0.012, 0.004, 1);
+    g.applyMatrix4(new THREE.Matrix4().makeBasis(xa, dir, za));
+    g.translate((a.x + c.x) / 2, (a.y + c.y) / 2, (a.z + c.z) / 2);
+    b.add(g, mat);
   }
 
   /** cardán: protector amarillo con fuelles en los extremos y crucetas (horquillas giratorias) */
@@ -1245,12 +1293,12 @@ export class DraperModel extends GenericMachine {
     const tires: THREE.BufferGeometry[] = [];
     const rims: THREE.BufferGeometry[] = [];
     for (const s of [-1, 1]) {
-      const x = s * (half - 1.45);
+      const x = s * (half - 0.32);
       // soporte abulonado al tubo inferior y brazo (pliega hacia arriba en transporte)
       b.box(0.16, 0.24, 0.12, m.paintMain, V(x, LOW_TUBE.y + 0.04, LOW_TUBE.z - LOW_TUBE.s / 2 - 0.04), undefined, 0.015);
       fb.bar(P(x, piv.y, piv.z), P(x, R + 0.06, -0.55), 0.045, m.paintMain, true);
       fb.add(drumX(0.05, 0.2, 14, 0.01), m.paintMain, P(x, piv.y, piv.z));
-      fb.add(cylinderX(0.035, 0.26, 12), m.castIron, P(x + s * 0.06, R, -0.62));
+      fb.add(cylinderX(0.035, 0.26, 12), m.castIron, P(x - s * 0.05, R, -0.62));
       // pulmón neumático entre el brazo y una ménsula del tubo principal
       const by = R + 0.22;
       b.bar(V(x, TOP_TUBE.y - 0.1, TOP_TUBE.z - TOP_TUBE.d / 2), V(x, TOP_TUBE.y - 0.05, -0.3), 0.04, m.paintMain, true);
@@ -1260,7 +1308,7 @@ export class DraperModel extends GenericMachine {
       fb.bar(P(x, R + 0.06, -0.3), P(x, by, -0.3), 0.03, m.paintMain, true);
       // rueda de ruta (sin tacos)
       const w = wheelSet(R, 0.17, { rimR: R * 0.55, lugs: 30, lugH: 0.008, outward: s });
-      const wx = x + s * 0.12;
+      const wx = x - s * 0.1;
       tires.push(w.tire.translate(wx, 0, 0));
       rims.push(w.rim.translate(wx, 0, 0), w.metal.translate(wx, 0, 0), w.dark.translate(wx, 0, 0));
       w.lugs.dispose();
@@ -1360,25 +1408,29 @@ export class DraperModel extends GenericMachine {
     }
     for (const s of [-1, 1]) {
       const xs = s * L.shieldX;
-      // puntera abridora: dos varillas largas en V sobre una zapata
+      // puntera abridora: nariz de chapa en punta y dos chapas anchas y planas que abren en V hacia atrás
       if (L.openerDivider) {
-        const tip = V(xs + s * 0.06, 0.12, 2.8);
+        const nx = xs + s * 0.05;
         b.add(
           loftZ(
             [
-              { z: 2.5, w: 0.1, h: 0.12, y: 0.16 },
-              { z: 2.85, w: 0.06, h: 0.06, y: 0.13 },
-              { z: 3.05, w: 0.01, h: 0.01, y: 0.12 },
+              { z: 2.42, w: 0.16, h: 0.2, y: 0.2 },
+              { z: 2.7, w: 0.13, h: 0.14, y: 0.16 },
+              { z: 2.92, w: 0.07, h: 0.07, y: 0.13 },
+              { z: 3.06, w: 0.01, h: 0.012, y: 0.115 },
             ],
             4,
-            10,
+            12,
           ),
           m.paintMain,
-          V(xs + s * 0.06, 0, 0),
+          V(nx, 0, 0),
         );
-        b.bar(V(tip.x, 0.18, 2.75), V(xs - s * 0.3, 1.25, 1.15), 0.03, m.paintMain, true);
-        b.bar(V(tip.x, 0.18, 2.7), V(xs + s * 0.08, 0.95, 1.4), 0.03, m.paintMain, true);
-        b.box(0.08, 0.1, 0.14, m.paintAccent, V(tip.x, 0.24, 2.62), undefined, 0.02);
+        const base = V(nx, 0.24, 2.62);
+        this.plate(b, base.clone().add(V(-s * 0.02, 0, 0)), V(xs - s * 0.28, 1.28, 1.5), 0.22, m.paintMain);
+        this.plate(b, base.clone().add(V(s * 0.02, -0.02, -0.04)), V(xs + s * 0.02, 0.8, 1.3), 0.2, m.paintMain);
+        // bisagra y bulones de la base
+        b.box(0.12, 0.12, 0.16, m.castIron, base.clone().add(V(0, -0.02, -0.02)), undefined, 0.02);
+        b.add(cylinderX(0.02, 0.16, 8), m.galvanized, base.clone().add(V(0, 0.02, -0.04)));
       }
       // cuchilla vertical de colza (1,2 m) al frente de la puntera, del lado interno
       if (L.verticalKnife) {
@@ -1414,13 +1466,14 @@ export class DraperModel extends GenericMachine {
         );
       }
     }
-    // palpador de altura (varillas amarillas curvas debajo de la barra)
+    // palpador de altura: patín amarillo curvo que asoma bajo la barra hacia adelante (render "sensor de altura")
     if (L.heightSensor) {
-      for (const s of [-1, 1]) {
-        const x = s * (half - 1.1);
-        b.box(0.12, 0.05, 0.14, m.galvanized, V(x, 0.05, KNIFE_Z - 0.28), undefined, 0.01);
-        b.box(0.05, 0.06, 0.05, m.castIron, V(x, 0.05, KNIFE_Z - 0.2), undefined, 0.008);
-        b.add(tube([V(x, 0.045, KNIFE_Z - 0.22), V(x, 0.03, KNIFE_Z - 0.45), V(x, 0.012, KNIFE_Z - 0.85), V(x, 0.03, KNIFE_Z - 1.15)], 0.016, 28, 8), m.paintAccent);
+      for (const x of [-(half - 1.1), 0, half - 1.1]) {
+        b.box(0.14, 0.04, 0.22, m.galvanized, V(x, 0.085, KNIFE_Z - 0.4), undefined, 0.01);
+        b.box(0.06, 0.07, 0.06, m.castIron, V(x, 0.06, KNIFE_Z - 0.33), undefined, 0.01);
+        const pts = [V(x, 0.06, KNIFE_Z - 0.32), V(x, 0.035, KNIFE_Z - 0.05), V(x + 0.02, 0.04, KNIFE_Z + 0.32), V(x + 0.04, 0.13, KNIFE_Z + 0.62), V(x + 0.05, 0.3, KNIFE_Z + 0.78)];
+        b.add(tube(pts, 0.026, 32, 8), m.paintAccent);
+        b.add(new THREE.SphereGeometry(0.034, seg(10, 5), seg(6, 3)), m.paintAccent, pts[4]);
       }
     }
   }
@@ -1430,7 +1483,7 @@ export class DraperModel extends GenericMachine {
   private buildCropFlow() {
     const L = this.L;
     // menos manojos con menos detalle (presupuesto de triángulos en celulares)
-    const n = seg(Math.round(L.cutWidth * 22), 60);
+    const n = seg(Math.round(L.cutWidth * 30), 60);
     const g = this.track(cropBundleGeo());
     this.crop = new THREE.InstancedMesh(g, this.dm.crop, n);
     this.crop.castShadow = true;
@@ -1628,7 +1681,7 @@ export class DraperModel extends GenericMachine {
     this.anchor('hs-cutter', this.hdr, V(half * 0.3, 0.1, KNIFE_Z + 0.08));
     this.anchor('hs-coupling', this.hdr, V(0, DRAPER_COUPLING.y, -0.02));
     this.anchor('hs-auger', this.hdr, V(0, AUGER.y + DDIM.augerDiameter / 2, AUGER.z));
-    this.anchor('hs-wheels', this.hdr, L.gaugeWheels ? V(half - 1.45, DDIM.gaugeWheelDiameter, -0.6) : V(half - 1.45, LOW_TUBE.y, 0));
+    this.anchor('hs-wheels', this.hdr, L.gaugeWheels ? V(half - 0.42, DDIM.gaugeWheelDiameter, -0.6) : V(half - 0.42, LOW_TUBE.y, 0));
     this.anchor('hs-divider', this.hdr, V(L.shieldX, 0.3, 2.4));
   }
 

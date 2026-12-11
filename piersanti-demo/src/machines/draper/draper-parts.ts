@@ -110,35 +110,43 @@ export function loftZ(sections: { z: number; w: number; h: number; x?: number; y
   return g;
 }
 
-/** Aleta helicoidal de sinfín (cinta entre rIn y rOut), eje X, de x0 a x1. */
+/**
+ * Aleta helicoidal de sinfín (cinta entre rIn y rOut), eje X, de x0 a x1. Dos caras opuestas sobre los
+ * mismos puntos (cada una con sus normales) y un canto exterior: se ve opaca desde cualquier lado.
+ */
 export function flightX(x0: number, x1: number, rIn: number, rOut: number, pitch: number, hand = 1, thick = 0.008): THREE.BufferGeometry {
   const turns = Math.abs(x1 - x0) / pitch;
   const n = Math.max(12, Math.round(turns * seg(28, 10)));
-  const pos: number[] = [];
-  const idx: number[] = [];
-  for (let side = 0; side < 2; side++) {
-    const off = (side ? 1 : -1) * thick * 0.5;
+  const ring = (r: number, dx: number) => {
+    const out: number[] = [];
     for (let i = 0; i <= n; i++) {
       const t = i / n;
       const a = hand * t * turns * Math.PI * 2;
-      const x = x0 + (x1 - x0) * t + off;
-      const c = Math.cos(a);
-      const s = Math.sin(a);
-      pos.push(x, c * rIn, s * rIn, x, c * rOut, s * rOut);
+      out.push(x0 + (x1 - x0) * t + dx, Math.cos(a) * r, Math.sin(a) * r);
     }
-  }
-  const row = (n + 1) * 2;
-  for (let i = 0; i < n; i++) {
-    const a = i * 2;
-    idx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3);
-    const b = row + i * 2;
-    idx.push(b, b + 2, b + 1, b + 2, b + 3, b + 1);
-    // canto exterior
-    idx.push(a + 1, b + 1, a + 3, a + 3, b + 1, b + 3);
-  }
+    return out;
+  };
+  const inner = ring(rIn, 0);
+  const outer = ring(rOut, 0);
+  const outer2 = ring(rOut, thick);
+  const pos: number[] = [];
+  const quad = (A: number[], B: number[], flip: boolean) => {
+    for (let i = 0; i < n; i++) {
+      const p = (arr: number[], k: number) => arr.slice(k * 3, k * 3 + 3);
+      const a = p(A, i);
+      const b = p(B, i);
+      const c = p(A, i + 1);
+      const d = p(B, i + 1);
+      if (flip) pos.push(...a, ...c, ...b, ...c, ...d, ...b);
+      else pos.push(...a, ...b, ...c, ...c, ...b, ...d);
+    }
+  };
+  quad(inner, outer, false);
+  quad(inner, outer, true);
+  quad(outer, outer2, false);
+  quad(outer, outer2, true);
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setIndex(idx);
   g.computeVertexNormals();
   return g;
 }
@@ -248,14 +256,14 @@ export function cropBundleGeo(): THREE.BufferGeometry {
   for (let i = 0; i < n; i++) {
     const len = 0.36 + ((i * 7) % 5) * 0.025;
     const oy = ((i * 3) % 4) * 0.008;
-    const oz = (i - 3) * 0.009;
+    const oz = (i - 3) * 0.018;
     const tilt = ((i % 3) - 1) * 0.035;
-    const st = new THREE.CylinderGeometry(low ? 0.005 : 0.004, low ? 0.006 : 0.005, len, rs, 1, low);
+    const st = new THREE.CylinderGeometry(low ? 0.008 : 0.007, low ? 0.009 : 0.008, len, rs, 1, low);
     st.rotateZ(Math.PI / 2 + tilt);
     st.translate(((i * 5) % 3) * 0.02, oy, oz);
     parts.push(st);
     // espiga dorada en la punta
-    const ear = new THREE.CylinderGeometry(0.011, 0.008, 0.075, low ? 3 : 5, 1, low);
+    const ear = new THREE.CylinderGeometry(0.016, 0.011, 0.085, low ? 3 : 5, 1, low);
     ear.rotateZ(Math.PI / 2 + tilt);
     ear.translate(len / 2 + 0.035 + ((i * 5) % 3) * 0.02, oy + tilt * (len / 2), oz);
     parts.push(ear);
