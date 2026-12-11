@@ -1534,8 +1534,9 @@ export class DraperModel extends GenericMachine {
         // cae detrás de la barra sobre la lona
         const u = d / drop;
         z = BELT_Z1 + 0.05 + (zl - BELT_Z1 - 0.05) * u;
-        y = beltY(z) + 0.03 + 0.35 * (1 - u * u);
-        pitch = -0.6 * (1 - u);
+        // cae acostado (no parece espiga en pie entre los listones)
+        y = beltY(z) + 0.03 + 0.08 * (1 - u);
+        pitch = -0.1 * (1 - u);
         sc = Math.min(1, u * 3 + 0.2);
       } else if (d < drop + lat) {
         // viaja en la lona lateral hacia el centro
