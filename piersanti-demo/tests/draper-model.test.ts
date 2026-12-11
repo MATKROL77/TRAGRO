@@ -136,11 +136,12 @@ describe('draper DF2100 · modelo 3D', () => {
     m.dispose();
   });
 
-  it('presupuesto de calidad baja de la app: 45 pies, todas las opciones, flujo de cultivo, detalle 0,4 ≤ 85 mil', () => {
+  it('presupuesto de calidad baja de la app: 45 pies, todas las opciones, flujo de cultivo, detalle 0,4 ≤ 65 mil', () => {
     const m = build(cfgOf('df2145', OPTION_SETS[1]), 0.4);
     m.setCropFlow(true);
     const s = stats(m);
-    expect(s.tris).toBeLessThanOrEqual(85_000);
+    console.log(`detalle 0,4 con flujo, 45 pies y todas las opciones: ${s.tris} triángulos`);
+    expect(s.tris).toBeLessThanOrEqual(65_000);
     expect(s.calls).toBeLessThanOrEqual(60);
     m.dispose();
   });
