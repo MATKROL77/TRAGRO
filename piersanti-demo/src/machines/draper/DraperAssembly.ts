@@ -14,6 +14,8 @@ import { DRAPER_COUPLING, DraperModel } from './DraperModel';
 /** Máscara por marca (supuesto: representación genérica, ver docs/piersanti/SUPUESTOS.md). */
 export const MASK_BY_BRAND: Record<string, MaskId> = { deere: 'deere', caseih: 'cnh', nh: 'cnh', claas: 'claas', mf: 'agco', vassalli: 'nacional' };
 /** Boca del embocador si la marca no la publica (supuesto, por clase). */
+/** separación de la cosechadora en la vista "Detalle del acople" (m) */
+const COUPLING_GAP = 2.8;
 const FEEDER_BY_CLASS: Record<number, number> = { 5: 1.12, 6: 1.2, 7: 1.4, 8: 1.4, 9: 1.4, 10: 1.72 };
 /** Carrocería neutra (sin colores de marca). */
 export const COMBINE_PAINT = '#d5d9dd';
@@ -42,6 +44,17 @@ export class DraperAssembly extends DraperModel {
     this.anchor('hs-feeder', this.root, new THREE.Vector3(0, DRAPER_COUPLING.y + 0.6, -1.2));
   }
 
+  /** true cuando la cosechadora terminó de moverse en la vista del acople (para recalcular la sombra) */
+  gapSettled(): boolean {
+    const want = useStore.getState().couplingOpen && this.scene === 'studio' ? COUPLING_GAP : 0;
+    return Math.abs(want - this.gap) < 1e-4;
+  }
+
+  /** cambia cuando la cosechadora aparece/desaparece o se separa: la sombra de contacto se recalcula */
+  shadowKey(): number {
+    return (this.combine?.root.visible ? 2 : 0) + (this.gap > COUPLING_GAP / 2 ? 1 : 0);
+  }
+
   private combineVisible(): boolean {
     return this.state.poseT < 0.02 && useStore.getState().showTractor;
   }
@@ -60,8 +73,8 @@ export class DraperAssembly extends DraperModel {
     const changed = this.combine.root.visible !== vis;
     this.combine.root.visible = vis;
     const b = vis && this.combine.update(dt, this.scene === 'field' ? distance : 0, this.working);
-    // vista del acople: la cosechadora retrocede 2,6 m (y vuelve al salir de la vista)
-    const want = useStore.getState().couplingOpen && this.scene === 'studio' ? 2.6 : 0;
+    // vista del acople: la cosechadora retrocede COUPLING_GAP (y vuelve al salir de la vista)
+    const want = useStore.getState().couplingOpen && this.scene === 'studio' ? COUPLING_GAP : 0;
     let g = false;
     if (Math.abs(want - this.gap) > 1e-4) {
       const k = 1 - Math.exp(-Math.min(dt, 0.1) * 3.2);

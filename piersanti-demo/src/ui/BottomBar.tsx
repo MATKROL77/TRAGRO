@@ -63,6 +63,11 @@ export function PriceHeader() {
   const openModal = useStore((s) => s.openModal);
   const [open, setOpen] = useState(true);
   const [details, setDetails] = useState(false);
+  // vistas de detalle en pantallas medianas: la tarjeta se pliega sola para no tapar el acople o las lonas
+  const camRequest = useStore((s) => s.camRequest);
+  useEffect(() => {
+    if (camRequest && (camRequest.preset === 'coupling' || camRequest.preset === 'belts') && window.innerWidth < 1366) setOpen(false);
+  }, [camRequest]);
   const legend = t('price.legendLocal');
   return (
     <div className={`price-head pcard${open ? '' : ' is-closed'}`} data-total={price.total}>

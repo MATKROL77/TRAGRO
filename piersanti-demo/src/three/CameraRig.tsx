@@ -167,11 +167,12 @@ export function presetShot(p: CamPreset, aspect: number, scene: string, opts: Sh
     case 'front':
       return fitPoints(pts, new THREE.Vector3(0.02, 0.2, 1), aspect, pads, 1.06, 6);
     case 'coupling': {
-      // con la cosechadora separada 2,6 m: de costado y desde arriba, se ven la máscara del cabezal y la boca del embocador
+      // con la cosechadora separada 2,8 m: la cámara se mete de costado en el hueco, así se ven de frente
+      // la máscara del cabezal (a la izquierda) y la boca del embocador (a la derecha)
       const a = anchorPos('hs-coupling') ?? new THREE.Vector3(0, 0.8, 0);
-      const target = a.clone().add(new THREE.Vector3(0, -0.1, -1.0));
-      const off = new THREE.Vector3(4.5, 2.6, -3.2);
-      return { pos: target.clone().addScaledVector(off, narrow ? 1.45 : 1), target };
+      const target = a.clone().add(new THREE.Vector3(0, -0.05, -1.4));
+      const off = new THREE.Vector3(6.4, 2.6, 0.4);
+      return { pos: target.clone().addScaledVector(off, narrow ? 1.6 : 1), target };
     }
     case 'belts': {
       const o = runtime.model?.anchors['cam-belts'];

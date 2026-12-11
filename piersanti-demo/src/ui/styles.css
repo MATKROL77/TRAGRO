@@ -572,7 +572,7 @@ input[type='range'] { accent-color: var(--primary); }
 .scene-switch, .toolbar { display: none !important; }
 
 /* tarjeta de precio / datos (abajo a la izquierda) */
-.price-float { top: auto; right: auto; left: 14px; bottom: 14px; width: min(400px, 46%); max-width: none; }
+.price-float { top: auto; right: auto; left: 14px; bottom: 14px; width: clamp(304px, 46%, 400px); max-width: none; }
 .price-float .price-head { pointer-events: auto; text-shadow: none; align-items: stretch; }
 .pcard { background: rgba(247, 245, 241, 0.98); border-radius: 14px; box-shadow: 0 6px 24px rgba(27, 39, 71, 0.12); padding: 0 !important; gap: 0 !important; overflow: hidden; }
 .pcard-head { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: transparent; padding: 10px 14px; text-align: left; }
