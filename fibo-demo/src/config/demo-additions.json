@@ -1,0 +1,691 @@
+{
+  "meta": {
+    "demo_copy_note": "Copia de docs/fibo/fibo-collect-config.json para el demo. Generada por scripts/sync-config.mjs (original + src/config/demo-additions.json). Todo lo agregado está listado en meta.demo_additions y en NOTAS.md.",
+    "demo_additions": [
+      {
+        "path": "layouts.FP.kiosk",
+        "status": "supuesto",
+        "source": null,
+        "reason": "El layout FP ponía el kiosco a 1,6 m del fin de la cinta, dentro del carril, y el resolvedor lo corría 7,9 m a lo largo del carril. Se usa la misma posición relativa que en los F: 3,52 m al costado del fin de la cinta y 5,9 m detrás del centro del vehículo (z = −4,8)."
+      },
+      {
+        "path": "visual_details",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Medidas y colores cosméticos del modelo 3D (rodillos, peldaños, barandas, pickup, suelo, áridos) que no publica fibo. No afectan precio ni cotas publicadas."
+      },
+      {
+        "path": "layouts.F.generator.x / layouts.FS.generator.x",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Se corrió el grupo electrógeno de x −4,0 a −4,6 para que no choque con la segunda fila de IBC (ambas posiciones ya eran supuestas)."
+      },
+      {
+        "path": "ui.price.option_value, show_details, hide_details, included_list, show_all, show_less",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Textos de interfaz que faltaban."
+      },
+      {
+        "path": "ui.summary.*_format, ui.summary.none, ui.summary.application, ui.summary.inliner, ui.summary.extras_*, ui.summary.no_extras, ui.summary.options_subtotal, ui.summary.conveyor_short",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Plantillas del resumen."
+      },
+      {
+        "path": "ui.view.dimension_labels, ui.view.quality_medium, ui.view.hide_options, ui.view.toolbar_label, ui.controls.*",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Etiquetas de cotas, de la barra de vista y de los botones del stepper."
+      },
+      {
+        "path": "ui.app.brand_name, ui.app.logo_alt",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Texto alternativo del logo."
+      },
+      {
+        "path": "ui.quote.honeypot_label, ui.quote.close, ui.quote.summary_heading, ui.quote.email_*",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Textos del diálogo de cotización y del email (asunto según la sección D)."
+      },
+      {
+        "path": "steps, ui.tabs, ui.steps, ui.nav, ui.kpis, ui.compare, ui.share, ui.tech, ui.view.* (barra del visor), ui.price.indicative/details/summary",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Estructura y textos de la interfaz v2 (brief v2, sección A)."
+      },
+      {
+        "path": "layouts.{F,FS,FP}.conveyor_inlet.x",
+        "value": 0,
+        "status": "supuesto",
+        "note": "La cinta nace bajo la compuerta del mezclador (feedback del cliente): la tolva de recepción queda centrada bajo la descarga. El plano estimado daba x = 1 (F/FS) y 0,3 (FP)."
+      },
+      {
+        "path": "ui.action",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Textos del botón “See it in action” (secuencia ilustrativa de carga): botón, etapas, aviso del visor y anuncios para lectores de pantalla."
+      }
+    ]
+  },
+  "layouts": {
+    "F": {
+      "generator": {
+        "x": -4.6,
+        "z": 4
+      },
+      "conveyor_inlet": {
+        "x": 0,
+        "z": 0.18
+      }
+    },
+    "FS": {
+      "generator": {
+        "x": -4.6,
+        "z": 3.5
+      },
+      "conveyor_inlet": {
+        "x": 0,
+        "z": 0.18
+      }
+    },
+    "FP": {
+      "recycling_tank": {
+        "x": -2.34,
+        "z": 0.27
+      },
+      "conveyor_inlet": {
+        "x": 0,
+        "z": 0
+      },
+      "kiosk": {
+        "dx_from_conveyor_end": -3.52,
+        "z": -4.8
+      }
+    }
+  },
+  "visual_details": {
+    "status": "supuesto",
+    "source": null,
+    "note": "Detalles cosméticos para el render procedural. No son datos de fibo.",
+    "logo_word": "fibo",
+    "hopper": {
+      "straight_wall_height": 0.75,
+      "outlet_size": 0.4,
+      "fill_below_rim": 0.34,
+      "logo_plate_w": 1.05,
+      "logo_plate_h": 0.5,
+      "corner_radius": 0.04,
+      "rim_lip": 0.06
+    },
+    "frame": {
+      "brace_section": 0.07,
+      "beam_depth": 0.15,
+      "corner_radius": 0.02
+    },
+    "mixer": {
+      "drum_support_y": 1.2,
+      "platform_thickness": 0.05,
+      "railing_height": 1,
+      "railing_post_spacing": 0.9,
+      "rail_tube_d": 0.042,
+      "stair_rung_spacing": 0.25,
+      "stair_run_ratio": 0.6,
+      "drive_offset_ratio": 0.18,
+      "gate_size": 0.45
+    },
+    "conveyor": {
+      "roller_spacing": 1.1,
+      "roller_d": 0.11,
+      "frame_depth": 0.28,
+      "belt_thickness": 0.02,
+      "pattern_period": 0.45,
+      "funnel_inlet": {
+        "w": 1.15,
+        "h": 0.4,
+        "l": 1
+      },
+      "funnel_outlet": {
+        "w": 0.7,
+        "h": 0.45,
+        "l": 0.5
+      },
+      "cylinder_d": 0.16,
+      "rod_d": 0.075,
+      "leg_section": 0.14,
+      "base_plate": 0.6,
+      "drum_d": 0.32
+    },
+    "silo": {
+      "leg_section": 0.22,
+      "railing_post_spacing": 0.75,
+      "ladder_width": 0.48,
+      "ladder_rung_spacing": 0.3,
+      "cage_hoop_spacing": 0.9,
+      "cage_radius": 0.38,
+      "cage_start_y": 2.6,
+      "rest_platform_ratio": 0.5,
+      "rest_platform_size": 0.9,
+      "roof_dome_height": 0.22,
+      "brace_section": 0.08,
+      "outlet_valve_h": 0.25
+    },
+    "screw": {
+      "outlet_y": 2.45,
+      "inlet_y": 2.6,
+      "inlet_offset_ratio": 0.3
+    },
+    "kiosk": {
+      "card_reader": {
+        "w": 0.09,
+        "h": 0.14,
+        "d": 0.05
+      },
+      "rfid_reader": {
+        "w": 0.12,
+        "h": 0.12,
+        "d": 0.03
+      },
+      "barcode_scanner": {
+        "w": 0.1,
+        "h": 0.07,
+        "d": 0.12
+      },
+      "base_size": 0.4
+    },
+    "recycling_tank": {
+      "wall": 0.06,
+      "water_below_top": 0.28,
+      "chute_width": 0.42,
+      "chute_drop": 0.6
+    },
+    "pickup": {
+      "note": "Pickup doble cabina de referencia (supuesto visual). Largo, ancho y alto de parts.site.reference_vehicle.",
+      "bed_length": 3.3,
+      "bed_inner_width": 1.55,
+      "bed_rim_y": 0.95,
+      "bed_floor_y": 0.62,
+      "hood_y": 1.05,
+      "wheelbase": 3.2,
+      "front_axle_from_front": 0.95,
+      "wheel_d": 0.78,
+      "wheel_w": 0.27,
+      "ground_clearance": 0.24,
+      "windshield_base_from_front": 1.7,
+      "roof_front_from_front": 2.35,
+      "roof_rear_from_front": 3.4,
+      "cab_rear_from_front": 3.55,
+      "panel_thickness": 0.05
+    },
+    "site": {
+      "ground_size": 150,
+      "lane_marking_width": 0.12,
+      "dash_length": 2,
+      "dash_gap": 2,
+      "stop_line_width": 0.35,
+      "contact_shadow_opacity": 0.55,
+      "piece_clearance": 0.3,
+      "stair_access": 1,
+      "service_aisle": 0.8
+    },
+    "bypass_conveyor": {
+      "length": 8,
+      "outlet_y": 3,
+      "belt_width": 0.65,
+      "from_inliner_ratio": 0.5
+    },
+    "big_bag": {
+      "frame_section": 0.1,
+      "bag_top_ratio": 0.92,
+      "cone_height": 1
+    },
+    "ibc": {
+      "cage_tube": 0.03,
+      "pallet_h": 0.15
+    },
+    "generator": {
+      "base_h": 0.12
+    },
+    "dimensions": {
+      "offset": 0.9,
+      "tick": 0.35,
+      "label_lift": 0.25
+    },
+    "camera": {
+      "fov": 36,
+      "min_distance": 6,
+      "max_distance": 110,
+      "azimuth_deg": -32,
+      "elevation_deg": 8,
+      "fit_margin": 1.08,
+      "min_polar_margin_deg": 3,
+      "azimuth_deg_fp": -64,
+      "portrait_extra_elevation_deg": 5,
+      "kiosk_fill": 0.72
+    },
+    "colors": {
+      "background": "#F3F5F4",
+      "ground": "#E4E7E3",
+      "sand": "#D9C49A",
+      "gravel": "#77746E",
+      "water": "#3E5E62",
+      "rubber": "#161616",
+      "grating": "#8B9196",
+      "pickup_body": "#9EA4AA",
+      "pickup_glass": "#33434C",
+      "tyre": "#1B1B1B",
+      "big_bag": "#ECEBE5",
+      "ibc_tank": "#EFEEE8",
+      "generator_canopy": "#55606A",
+      "vibrator_motor": "#2E3A44",
+      "cover_automated": "#3A3F45",
+      "cover_pvc": "#5C6770",
+      "dimension_line": "#003D33",
+      "logo_plate": "#FFFFFF",
+      "logo_green": "#008E5A",
+      "screen_glow": "#2A6F8F"
+    }
+  },
+  "ui": {
+    "messages": {
+      "minimix_requires_longer": "Mini mix truck loading needs a longer conveyor (8 m or more).",
+      "pivot_requires_longer": "Pivoting conveyor needs a longer conveyor at this discharge height.",
+      "discharge_height_lowered": "Discharge height lowered to {value} m: a {length} m conveyor reaches up to that height.",
+      "discharge_height_cap": "Up to {max} m with a {length} m conveyor — choose a longer conveyor for more height."
+    },
+    "app": {
+      "update_available": "A new version of the configurator is available.",
+      "update_reload": "Reload",
+      "updating_3d": "Updating 3D view…",
+      "restoring_3d": "Restoring 3D view…",
+      "gpu_fatal": "The 3D view stopped. Your configuration is safe.",
+      "gpu_retry": "Reload 3D view",
+      "brand_name": "fibo intercon",
+      "logo_alt": "fibo intercon",
+      "loading_progress": "Loading 3D view",
+      "share_short": "Share",
+      "concept": "Concept demo",
+      "webgl_fallback": "Your browser cannot display the 3D view. You can still configure the station and order it.",
+      "restored": "Your last configuration was restored.",
+      "restore_start_new": "Start new",
+      "restore_dismiss": "Dismiss"
+    },
+    "price": {
+      "option_value": "{label}: {value}",
+      "show_details": "Show price details",
+      "hide_details": "Hide price details",
+      "included_list": "Included: {items}",
+      "show_all": "Show all ({count})",
+      "show_less": "Show fewer",
+      "indicative": "Indicative price",
+      "details": "Price details",
+      "summary": "Summary",
+      "close_details": "Close price details",
+      "collapse": "Collapse price card",
+      "expand": "Expand price card",
+      "total_label": "Indicative total"
+    },
+    "summary": {
+      "application": "Application",
+      "inliner": "Inliner",
+      "none": "None",
+      "mixer_format": "{gross} L ({net} L net)",
+      "output_format": "{min}–{max} m³/h",
+      "hoppers_format": "{count} × {volume} m³",
+      "conveyor_format": "{type}, {length} m, outlet at {height} m",
+      "dimensions_format": "{w} × {h} × {l} m",
+      "power_format": "{kva} kVA, {amps} A, {voltage}",
+      "footprint_format": "{w} × {l} m ({area} m²)",
+      "close": "Close",
+      "breakdown": "Price breakdown",
+      "share": "Share",
+      "extras_one": "1 extra",
+      "extras_many": "{count} extras",
+      "no_extras": "No extras",
+      "options_subtotal": "Options subtotal",
+      "conveyor_short": "{type}, {length} m"
+    },
+    "view": {
+      "quality_medium": "Medium",
+      "hide_options": "View options",
+      "dimension_labels": {
+        "plant_length": "L {value} m",
+        "plant_width": "W {value} m",
+        "plant_height": "H {value} m",
+        "silo_height": "Silo {value} m",
+        "conveyor_length": "Conveyor {value} m",
+        "outlet_height": "Outlet {value} m",
+        "inliner_length": "Inliner {value} m"
+      },
+      "toolbar_label": "View options",
+      "cameras": "Cameras",
+      "scene_label": "Scene",
+      "scene_site": "Site",
+      "scene_studio": "Studio",
+      "more": "More",
+      "capture": "Save image",
+      "fullscreen": "Full screen",
+      "exit_fullscreen": "Exit full screen",
+      "help": "Drag to rotate · Scroll or pinch to zoom",
+      "vehicle": "Vehicle",
+      "dimensions": "Dimensions",
+      "driver": "Driver's view",
+      "close_menu": "Close menu",
+      "credits": "Credits",
+      "inlet": "Conveyor inlet",
+      "action": "See it in action",
+      "action_stop": "Stop"
+    },
+    "quote": {
+      "honeypot_label": "Leave this field empty",
+      "close": "Close",
+      "summary_heading": "Your configuration",
+      "email_subject": "Quote request · {model} · {total} · {company} ({country})",
+      "email_contact_heading": "Contact details",
+      "email_consent_given": "Consent to be contacted: yes",
+      "email_totals_differ": "Note: the client total ({client}) differs from the server total ({server}).",
+      "email_kicker": "fibo Collect configurator",
+      "email_title": "New quote request",
+      "email_open": "Open this configuration",
+      "email_date": "Date",
+      "email_request_id": "Request ID",
+      "email_model": "Model",
+      "email_total": "Indicative total",
+      "email_message": "Customer message",
+      "email_plant_heading": "Plant",
+      "email_options_heading": "Options",
+      "email_price_heading": "Price",
+      "email_reply_hint": "Reply to this email to answer {name} directly.",
+      "email_labels": {
+        "name": "Name",
+        "company": "Company",
+        "email": "Email",
+        "phone": "Phone",
+        "country": "Country"
+      },
+      "button": "Order",
+      "dialog_title": "Order",
+      "consent": "I agree that fibo may contact me about this order.",
+      "submit": "Send order",
+      "success": "Thank you, your order has been sent. fibo will contact you shortly. Reference: {id}"
+    },
+    "controls": {
+      "decrease": "Decrease {label}",
+      "increase": "Increase {label}",
+      "max": "Max. {max}",
+      "selected": "Selected",
+      "unit_each": "{price} each",
+      "inliner_boxes": "{boxes} × {volume} m³",
+      "inliner_total": "{total} m³ storage",
+      "standard": "Standard",
+      "locked": "Always included"
+    },
+    "tabs": {
+      "configure": "Configure",
+      "technical": "Technical data"
+    },
+    "steps": {
+      "model": {
+        "label": "Model",
+        "title": "Choose your plant",
+        "sub": "A compact fibo batching plant becomes your drive-thru station."
+      },
+      "aggregates": {
+        "label": "Aggregates",
+        "title": "Aggregates and dosing",
+        "sub": "Hopper options, moisture control and additives."
+      },
+      "mixing": {
+        "label": "Mixing & water",
+        "title": "Mixing, cleaning and water",
+        "sub": "Mixer extras, water recycling and cold-weather kit."
+      },
+      "cement": {
+        "label": "Cement & conveyor",
+        "title": "Cement silo and conveyor",
+        "sub": "Silo size and how concrete reaches the customer's vehicle."
+      },
+      "payment": {
+        "label": "Payment & power",
+        "title": "Kiosk, payment and power",
+        "sub": "How customers pay and how the station is powered."
+      },
+      "finish": {
+        "label": "Finish",
+        "title": "Finish and review",
+        "sub": "Choose the colour and review your station."
+      }
+    },
+    "nav": {
+      "previous": "Previous",
+      "next": "Next",
+      "next_to": "Next: {step}",
+      "step_of": "Step {n} of {total}"
+    },
+    "kpis": {
+      "mixer": "Mixer",
+      "output": "Output",
+      "storage": "Aggregates"
+    },
+    "compare": {
+      "button": "Compare",
+      "button_count": "Compare · {count}",
+      "save": "Save to compare",
+      "saved": "Saved as {name}.",
+      "tab_mine": "My configurations",
+      "tab_models": "Pre-built models",
+      "mine": {
+        "title": "Compare configurations",
+        "intro": "Save what you configure as A and B on this computer, keep changing the current one and compare price, specifications and options.",
+        "current": "Current",
+        "slot": "Configuration {slot}",
+        "saved_at": "Saved {date}",
+        "vs_current": "{delta} vs current",
+        "same_as_current": "Same price as current",
+        "price": "Price",
+        "base": "Base price",
+        "inliner": "Inliner",
+        "options_subtotal": "Options",
+        "total": "Indicative total",
+        "specs": "Specifications",
+        "model": "Model",
+        "application": "Application",
+        "silo": "Cement silo",
+        "conveyor": "Conveyor",
+        "color": "Plant colour",
+        "included": "Included",
+        "diff_only": "Show differences only",
+        "load": "Load this configuration",
+        "rename": "Rename",
+        "rename_label": "Name of configuration {slot}",
+        "remove": "Remove",
+        "copy_link": "Copy link",
+        "link_copied": "Link copied.",
+        "save_here": "Save current configuration here",
+        "save_as": "Save as {slot}",
+        "empty_slot": "Nothing saved in {slot} yet. Save the current configuration to compare it later.",
+        "empty_title": "Compare your own configurations",
+        "empty_1": "Configure a plant and press “Save to compare”: it becomes Configuration A.",
+        "empty_2": "Change the model or options and save again as Configuration B.",
+        "empty_3": "Keep configuring: open Compare to see Current, A and B side by side.",
+        "replace_title": "A and B are both saved. Replace one with the current configuration:",
+        "replace": "Replace {name}",
+        "cancel": "Cancel",
+        "load_unsaved": "Your current configuration is not saved. Save it before loading {name}?",
+        "load_save_first": "Save current as {slot}, then load",
+        "load_anyway": "Load without saving",
+        "memory_only": "Your browser blocks storage: saved configurations last until you close this tab.",
+        "thumb_alt": "3D view of {name}"
+      },
+      "title": "Compare models",
+      "intro": "All fibo Collect models side by side. Prices are indicative base prices.",
+      "select": "Select this model",
+      "current": "Current",
+      "from": "from {price}",
+      "inliner_note": "incl. smallest Inliner ({config})",
+      "rows": {
+        "storage": "Aggregate storage",
+        "hoppers": "Hoppers / boxes",
+        "mixer": "Mixer",
+        "output": "Output",
+        "dims": "W × H × L",
+        "weight": "Weight",
+        "power": "Power",
+        "site": "Minimum site",
+        "price": "Base price"
+      },
+      "hoppers_value": "{count} hoppers",
+      "inliner_value": "Inliner, {min}–{max} boxes",
+      "storage_inliner": "{min}–{max} m³",
+      "mixer_value": "{value} L",
+      "output_value": "{min}–{max} m³/h",
+      "storage_value": "{value} m³",
+      "weight_value": "{value} kg",
+      "power_value": "{value} kVA",
+      "site_value": "{w} × {l} m",
+      "estimated": "Estimated",
+      "close": "Close",
+      "feature": "Specification",
+      "legend": "Estimated · no mark = published by fibo"
+    },
+    "share": {
+      "button": "Share",
+      "title": "Share this configuration",
+      "intro": "Anyone with this link opens the same configuration.",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "close": "Close",
+      "link_label": "Configuration link"
+    },
+    "tech": {
+      "heading": "Technical data",
+      "intro": "Current configuration. Each value shows whether it is published by fibo or estimated.",
+      "dims_working": "Working W × H × L",
+      "dims_extended": "With extended sides",
+      "dims_transport": "Transport W × H × L",
+      "weight": "Weight",
+      "power": "Power supply",
+      "generator": "Recommended generator",
+      "site": "Minimum site",
+      "mixer": "Mixer (gross / net)",
+      "motor": "Mixer motor",
+      "output": "Output",
+      "storage": "Aggregate storage",
+      "water": "Water tank",
+      "conveyor": "Conveyor",
+      "silo": "Cement silo",
+      "status": {
+        "publicado": "Published",
+        "estimado": "Estimated",
+        "supuesto": "Assumption",
+        "no publicado": "Not published"
+      },
+      "col_item": "Item",
+      "col_value": "Value",
+      "col_status": "Status",
+      "motor_format": "{value} kW",
+      "litres_format": "{value} L",
+      "kg_format": "{value} kg",
+      "kva_format": "{value} kVA",
+      "belt_format": "{type}, {length} m",
+      "sources": "Sources"
+    },
+    "credits": {
+      "title": "Credits",
+      "intro": "Third-party media used in this demo. The fibo plant is modelled in code from public fibo intercon data.",
+      "close": "Close",
+      "items": {
+        "env": "Sky: “Kloofendal 48d Partly Cloudy” HDRI by Greg Zaal, Poly Haven (CC0). Field: “Aerial Grass Rock” texture by Rob Tuytel, Poly Haven (CC0).",
+        "models": "Road barriers, tyres, utility box, security camera, barrels, crates and cement bags: Poly Haven models (CC0).",
+        "tex": "Asphalt, gravel, galvanized steel and diamond plate textures: ambientCG (CC0).",
+        "basis": "Basis Universal transcoder: Binomial LLC (Apache 2.0).",
+        "font": "Noto Sans: Google (SIL Open Font License 1.1).",
+        "truck": "Truck cab: “LCT 3000 '95 - Low poly model” by Daniel Zhabotinsky (sketchfab.com/3d-models/lct-3000-95-low-poly-model-663a0953c038434a918cb85725c88ffa), CC BY 4.0, modified: cargo box replaced, badges and plates removed, textures recompressed."
+      }
+    },
+    "action": {
+      "button": "See it in action",
+      "stop": "Stop",
+      "replay": "Play again",
+      "phase_batching": "Weighing aggregates",
+      "phase_mixing": "Mixing",
+      "phase_conveying": "Conveyor running",
+      "phase_discharging": "Loading the vehicle",
+      "phase_finishing": "Finishing",
+      "phase_done": "Loaded",
+      "batch": "{volume} m³ batch",
+      "illustrative": "Illustrative sequence",
+      "live_start": "Loading sequence started: a {volume} m³ batch is mixed, conveyed and loaded into the vehicle. Illustrative sequence.",
+      "live_done": "Sequence finished: the vehicle is loaded with {volume} m³ of concrete.",
+      "live_stopped": "Sequence stopped.",
+      "live_reduced": "Animation skipped (reduced motion). The vehicle is shown loaded with {volume} m³ of concrete."
+    },
+    "footer": {
+      "privacy": "Your details are used only to process this order. Your last configuration is stored only in this browser."
+    }
+  },
+  "steps": [
+    {
+      "id": "model",
+      "groups": [
+        "model"
+      ],
+      "camera": "overview"
+    },
+    {
+      "id": "aggregates",
+      "groups": [
+        "hoppers",
+        "dosing"
+      ],
+      "camera": "plant"
+    },
+    {
+      "id": "mixing",
+      "groups": [
+        "mixer",
+        "water",
+        "winter"
+      ],
+      "camera": "mixing"
+    },
+    {
+      "id": "cement",
+      "groups": [
+        "cement",
+        "conveyor"
+      ],
+      "camera": "cement"
+    },
+    {
+      "id": "payment",
+      "groups": [
+        "payment",
+        "power"
+      ],
+      "camera": "kiosk"
+    },
+    {
+      "id": "finish",
+      "groups": [
+        "appearance"
+      ],
+      "camera": "overview"
+    }
+  ],
+  "parts": {
+    "site": {
+      "reference_vehicle": {
+        "type": "light_tipper_3_5t",
+        "l": 5.52,
+        "w": 2.0,
+        "h": 2.05,
+        "bed_height": 0.95,
+        "status": "supuesto",
+        "note": "Camión liviano de 3,5 t con caja volcadora de barandas (foto principal de fibo Collect). Cabina: modelo CC BY 4.0 a escala 0,0233."
+      }
+    }
+  }
+}

@@ -1,0 +1,4293 @@
+{
+  "meta": {
+    "product": "fibo Collect",
+    "manufacturer": "fibo intercon A/S (Denmark)",
+    "definition_es": "Estación drive-thru / de autoservicio para retiro de hormigón, mortero y carpeta (screed), montada sobre las plantas dosificadoras compactas de fibo (modelos FS, F y FP + Inliner). No es una 'mobile batching plant'.",
+    "version": "1.0",
+    "generated": "2026-12-06",
+    "units": {
+      "length": "m",
+      "mass": "kg",
+      "volume": "m3",
+      "power": "kW",
+      "currency": "EUR"
+    },
+    "status_legend": {
+      "publicado": "Dato publicado por fibo (web, brochure, ficha técnica o caso de cliente).",
+      "estimado": "Derivado de material oficial de fibo (escala de planos o fotos, o cálculo a partir de datos publicados). El método está en 'method' o 'ref'.",
+      "supuesto": "Elección razonable sin fuente. Reemplazar si fibo publica el dato.",
+      "no publicado": "fibo no publica el dato."
+    },
+    "coordinate_system": {
+      "origin": "Centro del mezclador planetario (pan mixer), a nivel del suelo.",
+      "x": "+X a lo largo de la cinta de descarga, hacia el carril drive-thru.",
+      "y": "+Y hacia arriba.",
+      "z": "+Z hacia el lado del silo de cemento y del kiosco (en F/FS).",
+      "units": "metros",
+      "source": "brochure_digital_2026",
+      "ref": "p.8–9, planos de planta FS range / F range / FP Inliner Standard / FP Inliner Extended",
+      "status": "estimado"
+    },
+    "page_citation_note": "Las páginas citadas del brochure 2026 son las impresas (p.8–9 = hoja 5 del PDF digital).",
+    "single_source_of_truth": "Todo precio y toda dimensión del demo sale de este archivo. El código no debe tener números de negocio hardcodeados.",
+    "demo_copy_note": "Copia de docs/fibo/fibo-collect-config.json para el demo. Generada por scripts/sync-config.mjs (original + src/config/demo-additions.json). Todo lo agregado está listado en meta.demo_additions y en NOTAS.md.",
+    "demo_additions": [
+      {
+        "path": "layouts.FP.kiosk",
+        "status": "supuesto",
+        "source": null,
+        "reason": "El layout FP ponía el kiosco a 1,6 m del fin de la cinta, dentro del carril, y el resolvedor lo corría 7,9 m a lo largo del carril. Se usa la misma posición relativa que en los F: 3,52 m al costado del fin de la cinta y 5,9 m detrás del centro del vehículo (z = −4,8)."
+      },
+      {
+        "path": "visual_details",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Medidas y colores cosméticos del modelo 3D (rodillos, peldaños, barandas, pickup, suelo, áridos) que no publica fibo. No afectan precio ni cotas publicadas."
+      },
+      {
+        "path": "layouts.F.generator.x / layouts.FS.generator.x",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Se corrió el grupo electrógeno de x −4,0 a −4,6 para que no choque con la segunda fila de IBC (ambas posiciones ya eran supuestas)."
+      },
+      {
+        "path": "ui.price.option_value, show_details, hide_details, included_list, show_all, show_less",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Textos de interfaz que faltaban."
+      },
+      {
+        "path": "ui.summary.*_format, ui.summary.none, ui.summary.application, ui.summary.inliner, ui.summary.extras_*, ui.summary.no_extras, ui.summary.options_subtotal, ui.summary.conveyor_short",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Plantillas del resumen."
+      },
+      {
+        "path": "ui.view.dimension_labels, ui.view.quality_medium, ui.view.hide_options, ui.view.toolbar_label, ui.controls.*",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Etiquetas de cotas, de la barra de vista y de los botones del stepper."
+      },
+      {
+        "path": "ui.app.brand_name, ui.app.logo_alt",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Texto alternativo del logo."
+      },
+      {
+        "path": "ui.quote.honeypot_label, ui.quote.close, ui.quote.summary_heading, ui.quote.email_*",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Textos del diálogo de cotización y del email (asunto según la sección D)."
+      },
+      {
+        "path": "steps, ui.tabs, ui.steps, ui.nav, ui.kpis, ui.compare, ui.share, ui.tech, ui.view.* (barra del visor), ui.price.indicative/details/summary",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Estructura y textos de la interfaz v2 (brief v2, sección A)."
+      },
+      {
+        "path": "layouts.{F,FS,FP}.conveyor_inlet.x",
+        "value": 0,
+        "status": "supuesto",
+        "note": "La cinta nace bajo la compuerta del mezclador (feedback del cliente): la tolva de recepción queda centrada bajo la descarga. El plano estimado daba x = 1 (F/FS) y 0,3 (FP)."
+      },
+      {
+        "path": "ui.action",
+        "status": "supuesto",
+        "source": null,
+        "reason": "Textos del botón “See it in action” (secuencia ilustrativa de carga): botón, etapas, aviso del visor y anuncios para lectores de pantalla."
+      }
+    ]
+  },
+  "sources": {
+    "web_collect": {
+      "title": "fibo Collect – drive-thru concrete, mortar & screed",
+      "url": "https://fibointercon.com/fibo-collect-drive-thru-concrete-mortar-screed/",
+      "type": "web oficial"
+    },
+    "web_batching": {
+      "title": "Concrete batching plant (FS / F / FP)",
+      "url": "https://fibointercon.com/concrete-plant-solutions/concrete-batching-plant/",
+      "type": "web oficial"
+    },
+    "web_drivethru": {
+      "title": "Drive-through concrete",
+      "url": "https://fibointercon.com/drive-through-concrete/",
+      "type": "web oficial"
+    },
+    "web_selfservice": {
+      "title": "Self-service concrete",
+      "url": "https://fibointercon.com/self-service-concrete/",
+      "type": "web oficial"
+    },
+    "web_comparison": {
+      "title": "fibo Collect vs fibo Smart comparison",
+      "url": "https://fibointercon.com/fibo-collect-vs-fibo-smart-comparison/",
+      "type": "web oficial"
+    },
+    "web_fmodel": {
+      "title": "F model",
+      "url": "https://fibointercon.com/mobile-concrete-batching-plant-f-model/",
+      "type": "web oficial"
+    },
+    "web_silos": {
+      "title": "Equipment – Silos",
+      "url": "https://fibointercon.com/concrete-plant-solutions/equipment/silos/",
+      "type": "web oficial"
+    },
+    "web_conveyors": {
+      "title": "Equipment – Conveyor belts",
+      "url": "https://fibointercon.com/concrete-plant-solutions/equipment/conveyor-belts/",
+      "type": "web oficial"
+    },
+    "web_hoppers": {
+      "title": "Equipment – Hoppers and outlets",
+      "url": "https://fibointercon.com/concrete-plant-solutions/equipment/hoppers-and-outlets/",
+      "type": "web oficial"
+    },
+    "web_inliner": {
+      "title": "Equipment – Inliner",
+      "url": "https://fibointercon.com/concrete-plant-solutions/equipment/inliner/",
+      "type": "web oficial"
+    },
+    "web_recycling": {
+      "title": "Equipment – Recycling water",
+      "url": "https://fibointercon.com/concrete-plant-solutions/equipment/recycling-water/",
+      "type": "web oficial"
+    },
+    "web_software": {
+      "title": "Equipment – Software (fibo Link, Payment Manager)",
+      "url": "https://fibointercon.com/concrete-plant-solutions/equipment/software/",
+      "type": "web oficial"
+    },
+    "web_winter": {
+      "title": "Equipment – Winter package",
+      "url": "https://fibointercon.com/concrete-plant-solutions/equipment/winter-package/",
+      "type": "web oficial"
+    },
+    "web_roi": {
+      "title": "Calculate ROI (formulario, sin precios)",
+      "url": "https://fibointercon.com/concrete-plant-solutions/concrete-batching-plant/calculate-roi/",
+      "type": "web oficial"
+    },
+    "brochure_digital_2026": {
+      "title": "fibo Collect brochure ENG digital (febrero 2026)",
+      "url": "https://fibointercon.com/wp-content/uploads/2026/11/fibo-Collect-brochure_ENG-digital.pdf",
+      "type": "PDF oficial"
+    },
+    "brochure_print_2024": {
+      "title": "fibo Collect brochure print (septiembre 2024)",
+      "url": "https://fibointercon.com/wp-content/uploads/2025/05/fiboCollect_brochure_print.pdf",
+      "type": "PDF oficial"
+    },
+    "ds_f": {
+      "title": "Ficha técnica F 1200 / 1800 / 2200 (octubre 2026)",
+      "url": "https://fibointercon.com/wp-content/uploads/2026/10/F-1200-1800-2200_online.pdf",
+      "type": "PDF oficial"
+    },
+    "ds_fs": {
+      "title": "Ficha técnica FS 500 / 1200 / 1800 (octubre 2026)",
+      "url": "https://fibointercon.com/wp-content/uploads/2026/10/FS-500-1200-1800_online.pdf",
+      "type": "PDF oficial"
+    },
+    "ds_fp": {
+      "title": "Ficha técnica FP 1200 / 1800 / 2200 (octubre 2026)",
+      "url": "https://fibointercon.com/wp-content/uploads/2026/10/FP-1200-1800-2200_online.pdf",
+      "type": "PDF oficial"
+    },
+    "onepager": {
+      "title": "fibo Collect vs fibo SMART — One-Pager",
+      "url": "https://7385045.fs1.hubspotusercontent-na1.net/hubfs/7385045/fibo%20Collect/Brochures/ENG/fibo%20Collect%20vs%20fibo%20SMART%20%E2%80%94%20One-Pager.pdf",
+      "type": "PDF oficial (HubSpot de fibo)"
+    },
+    "uk_design_system_png": {
+      "title": "fibo Collect UK Design System (solo imagen; el PDF devuelve 404)",
+      "url": "https://fibointercon.com/wp-content/uploads/2026/09/fibo-Collect-UK-Design-System.pdf.png",
+      "type": "imagen oficial"
+    },
+    "photo_f_model": {
+      "title": "Foto de estudio del modelo F",
+      "url": "https://fibointercon.com/wp-content/uploads/2025/05/fibo-Collect-F-Model.png",
+      "type": "imagen oficial"
+    },
+    "photo_videbaek": {
+      "title": "Instalación en Videbæk",
+      "url": "https://fibointercon.com/wp-content/uploads/2025/05/Videbaek_1.jpg",
+      "type": "imagen oficial"
+    },
+    "photo_fp_inliner": {
+      "title": "FP + Inliner (amarillo)",
+      "url": "https://fibointercon.com/wp-content/uploads/2025/06/FP-Inliner_gul.png",
+      "type": "imagen oficial"
+    },
+    "render_f1200": {
+      "title": "Render isométrico F1200",
+      "url": "https://fibointercon.com/wp-content/uploads/2026/06/F1200.png",
+      "type": "imagen oficial"
+    },
+    "css_elementor": {
+      "title": "Variables globales Elementor (--e-global-color-*, tipografía) en el HTML de la página fibo Collect",
+      "url": "https://fibointercon.com/fibo-collect-drive-thru-concrete-mortar-screed/",
+      "type": "CSS oficial"
+    },
+    "logo_svg": {
+      "title": "Logo fibo intercon (SVG)",
+      "url": "https://fibointercon.com/wp-content/uploads/2025/05/fibointercon_logo.svg",
+      "type": "SVG oficial"
+    },
+    "logo_globe_svg": {
+      "title": "Isotipo globo (SVG)",
+      "url": "https://fibointercon.com/wp-content/uploads/2025/05/fibointercon_globe.svg",
+      "type": "SVG oficial"
+    },
+    "logo_globe_square_svg": {
+      "title": "Isotipo globo cuadrado (SVG)",
+      "url": "https://fibointercon.com/wp-content/uploads/2025/05/fibointercon_globe-square.svg",
+      "type": "SVG oficial"
+    },
+    "favicon": {
+      "title": "Favicon",
+      "url": "https://fibointercon.com/wp-content/uploads/2025/04/cropped-2gbtnbbz2iw4sr8b_250_250-192x192.webp",
+      "type": "imagen oficial"
+    },
+    "case_thorncliffe": {
+      "title": "Caso Thorncliffe (pantalla táctil de 21\")",
+      "url": "https://fibointercon.com/case-story/thorncliffe-building-supply-expand-fibo-collect-across-north-wales/",
+      "type": "caso oficial"
+    },
+    "case_jjbolger": {
+      "title": "Caso JJ Bolger (cinta pivotante robotizada, dos puntos de descarga)",
+      "url": "https://fibointercon.com/case-story/jj-bolger-irelands-newest-fibo-collect-serves-two-sides-of-the-business/",
+      "type": "caso oficial"
+    },
+    "case_minimix": {
+      "title": "Caso Dutton: mini mix + collection (cinta elevada a 3,6 m)",
+      "url": "https://fibointercon.com/case-story/concrete-batching-plant-for-mini-mix-and-collection/",
+      "type": "caso oficial"
+    },
+    "case_fielden": {
+      "title": "Caso Fielden (FS1200 + silo big bag + silo vertical compacto)",
+      "url": "https://fibointercon.com/case-story/fielden-factors-embrace-innovation-with-fibo-collect-technology/",
+      "type": "caso oficial"
+    },
+    "case_tplg": {
+      "title": "Caso TPLG Poilly-lez-Gien (fibo Collect + Aggregates)",
+      "url": "https://fibointercon.com/case-story/a-groundbreaking-innovation-in-poilly-lez-gien-france/",
+      "type": "caso oficial"
+    },
+    "case_recycled_sand": {
+      "title": "Caso con procedimiento de uso (bajar la cinta hidráulica, pagar con tarjeta)",
+      "url": "https://fibointercon.com/case-story/recycled-sand-aggregates-company-invest-into-fibo/",
+      "type": "caso oficial"
+    },
+    "listing_pe_fp1200": {
+      "title": "Plant & Equipment – 2026 fibo intercon FP1200, nuevo, Kaunas (LT)",
+      "url": "https://www.plantandequipment.com/equipment-items/2026-fibo-intercon-fp1200",
+      "type": "aviso de venta"
+    },
+    "listing_ms_b1200": {
+      "title": "Machineseeker – fibo intercon B 1200 (2010), usado reacondicionado, Buchs (CH)",
+      "url": "https://www.machineseeker.com/fibo+intercon-b+1200/i-22100018",
+      "type": "aviso de venta"
+    },
+    "listing_ml_f2200": {
+      "title": "Machineryline – fibo intercon F2200 nuevo, Kaunas (LT)",
+      "url": "https://machineryline.my/-/sale/mobile-concrete-plants/Fibo-Intercon/F2200--24031423524454181300",
+      "type": "aviso de venta"
+    },
+    "listing_ts24_fs1800": {
+      "title": "TruckScout24 – FIBO FS1800 (2024), usado, Estonia",
+      "url": "https://www.truckscout24.de/tsp/ts-227-61-852",
+      "type": "aviso de venta"
+    },
+    "listing_fymas_b1800": {
+      "title": "Fymas Auctions – B1800 (2022), subasta sin ofertas",
+      "url": "https://fymasauctions.dk/en/Listing/Details/23230724",
+      "type": "subasta"
+    }
+  },
+  "brand": {
+    "logo": {
+      "primary_svg": {
+        "url": "https://fibointercon.com/wp-content/uploads/2025/05/fibointercon_logo.svg",
+        "viewBox": "0 0 215 284.83",
+        "fill": "#008E5A",
+        "background": "#FFFFFF",
+        "note": "Logo vertical; el texto está convertido a trazos (56 paths, sin <text>).",
+        "source": "logo_svg",
+        "status": "publicado"
+      },
+      "globe_svg": {
+        "url": "https://fibointercon.com/wp-content/uploads/2025/05/fibointercon_globe.svg",
+        "viewBox": "0 0 512 512",
+        "source": "logo_globe_svg",
+        "status": "publicado"
+      },
+      "globe_square_svg": {
+        "url": "https://fibointercon.com/wp-content/uploads/2025/05/fibointercon_globe-square.svg",
+        "viewBox": "0 0 215 215",
+        "source": "logo_globe_square_svg",
+        "status": "publicado"
+      },
+      "favicon": {
+        "url": "https://fibointercon.com/wp-content/uploads/2025/04/cropped-2gbtnbbz2iw4sr8b_250_250-192x192.webp",
+        "source": "favicon",
+        "status": "publicado"
+      },
+      "usage": "Servir una copia local del SVG desde el Worker (no hotlink). Sin licencia declarada: uso de marca sujeto a autorización de fibo."
+    },
+    "fonts": {
+      "web": {
+        "family": "Noto Sans",
+        "source": "css_elementor",
+        "ref": "toda la tipografía global de Elementor usa 'Noto Sans'",
+        "status": "publicado",
+        "load": "Google Fonts, pesos 400/600/700, display=swap, solo subset latin"
+      },
+      "print": {
+        "family": "Myriad Pro",
+        "source": "brochure_digital_2026",
+        "ref": "fuentes embebidas en brochure y fichas (Black/Bold/Semibold/Regular)",
+        "status": "publicado",
+        "note": "Fuente comercial de Adobe; no usar en la web. Usar Noto Sans."
+      }
+    }
+  },
+  "colors": {
+    "brand": {
+      "primary": {
+        "hex": "#003D33",
+        "css_var": "--e-global-color-primary",
+        "source": "css_elementor",
+        "status": "publicado"
+      },
+      "secondary": {
+        "hex": "#074553",
+        "css_var": "--e-global-color-secondary",
+        "source": "css_elementor",
+        "status": "publicado"
+      },
+      "text": {
+        "hex": "#121212",
+        "css_var": "--e-global-color-text",
+        "source": "css_elementor",
+        "status": "publicado"
+      },
+      "accent": {
+        "hex": "#008E5A",
+        "css_var": "--e-global-color-accent",
+        "source": "css_elementor",
+        "status": "publicado",
+        "note": "Mismo verde que el logo."
+      },
+      "green_bright": {
+        "hex": "#00B874",
+        "css_var": "--e-global-color-1076b32",
+        "source": "css_elementor",
+        "status": "publicado"
+      },
+      "green_dark": {
+        "hex": "#00594B",
+        "css_var": "--e-global-color-fb88cc7",
+        "source": "css_elementor",
+        "status": "publicado"
+      },
+      "petrol": {
+        "hex": "#10697D",
+        "css_var": "--e-global-color-8226115",
+        "source": "css_elementor",
+        "status": "publicado"
+      },
+      "grey": {
+        "hex": "#6E6E6E",
+        "css_var": "--e-global-color-5ef4155",
+        "source": "css_elementor",
+        "status": "publicado"
+      },
+      "grey_light": {
+        "hex": "#E6E6E6",
+        "css_var": "--e-global-color-94663c2",
+        "source": "css_elementor",
+        "status": "publicado"
+      },
+      "white": {
+        "hex": "#FFFFFF",
+        "css_var": "--e-global-color-79cfeb2",
+        "source": "css_elementor",
+        "status": "publicado"
+      },
+      "overlay": {
+        "hex": "#23232325",
+        "css_var": "--e-global-color-b22a1b7",
+        "source": "css_elementor",
+        "status": "publicado",
+        "note": "Hex de 8 dígitos (alfa 0x25 ≈ 15 %)."
+      }
+    },
+    "design_system_pdf": {
+      "status": "no publicado",
+      "note": "El PDF 'fibo Collect UK Design System' devuelve 404; solo existe una imagen PNG (foto de instalación) sin tokens de color.",
+      "source": "uk_design_system_png"
+    },
+    "materials": {
+      "plant_paint": {
+        "hex": "#E9A11F",
+        "status": "supuesto",
+        "source": "photo_f_model",
+        "method": "Muestreo de color en fotos oficiales: estudio F mediana #D38E21 (cuartil claro #E29C28); FP-Inliner_gul #D79201/#F7B224; Videbæk exterior #FBAC15. Se eligió un valor medio. Aproxima la zona RAL 1028 (no publicado). Avisos de venta lo describen como 'yellow' (Machineseeker) y 'Golden' (Machineryline)."
+      },
+      "silo_paint": {
+        "hex": "#E9A11F",
+        "status": "supuesto",
+        "note": "Igual que la planta en fotos oficiales; en la imagen UK el silo se ve naranja (#CE7A27). Personalizable."
+      },
+      "hopper_dark": {
+        "hex": "#3F4B55",
+        "status": "estimado",
+        "source": "uk_design_system_png",
+        "method": "Muestreo de la tolva antracita en la imagen UK."
+      },
+      "conveyor_frame": {
+        "hex": "#3C3F46",
+        "status": "supuesto",
+        "source": "brochure_digital_2026",
+        "ref": "La cinta aparece gris oscuro en los planos de planta."
+      },
+      "conveyor_belt": {
+        "hex": "#1C1C1C",
+        "status": "supuesto"
+      },
+      "galvanised_steel": {
+        "hex": "#A7ABAF",
+        "status": "supuesto",
+        "note": "Escaleras, barandas y jaula del silo se ven galvanizadas en fotos."
+      },
+      "kiosk_body": {
+        "hex": "#D9DCDF",
+        "status": "supuesto",
+        "note": "Gris claro/blanco en fotos de casos; amarillo en el render F1200."
+      },
+      "kiosk_screen": {
+        "hex": "#0B0F14",
+        "status": "supuesto"
+      },
+      "recycling_tank": {
+        "hex": "#E9A11F",
+        "status": "supuesto"
+      },
+      "concrete_pad": {
+        "hex": "#B9B6AE",
+        "status": "supuesto"
+      },
+      "asphalt": {
+        "hex": "#4A4A4A",
+        "status": "supuesto"
+      },
+      "lane_marking": {
+        "hex": "#F2F2F2",
+        "status": "supuesto"
+      },
+      "mesh_guard": {
+        "hex": "#8C9196",
+        "status": "supuesto",
+        "note": "Malla de protección lateral visible en la foto del modelo F."
+      }
+    },
+    "custom_color_presets": [
+      {
+        "id": "fibo_yellow",
+        "hex": "#E9A11F",
+        "status": "supuesto",
+        "note": "Color estándar estimado"
+      },
+      {
+        "id": "ral_9010",
+        "hex": "#F1ECE1",
+        "status": "supuesto",
+        "note": "Equivalencia RAL→sRGB aproximada"
+      },
+      {
+        "id": "ral_5010",
+        "hex": "#0E4C8A",
+        "status": "supuesto",
+        "note": "Equivalencia RAL→sRGB aproximada"
+      },
+      {
+        "id": "ral_6005",
+        "hex": "#114232",
+        "status": "supuesto",
+        "note": "Equivalencia RAL→sRGB aproximada"
+      },
+      {
+        "id": "ral_7016",
+        "hex": "#383E42",
+        "status": "supuesto",
+        "note": "Equivalencia RAL→sRGB aproximada"
+      },
+      {
+        "id": "ral_3020",
+        "hex": "#C1121C",
+        "status": "supuesto",
+        "note": "Equivalencia RAL→sRGB aproximada"
+      }
+    ]
+  },
+  "models": [
+    {
+      "id": "FS1200",
+      "family": "FS",
+      "mixer_size": 1200,
+      "collect_range": {
+        "value": "FS range",
+        "source": "brochure_digital_2026",
+        "ref": "p.8–9",
+        "status": "publicado"
+      },
+      "mixer": {
+        "gross_l": 1200,
+        "net_l": 800,
+        "output_m3h": [
+          10,
+          16
+        ],
+        "motor_kw": 18.5,
+        "source": "brochure_digital_2026",
+        "ref": "p.14 FS model specifications; igual en ds_fs",
+        "status": "publicado"
+      },
+      "aggregate_hoppers": {
+        "count": 2,
+        "volume_m3": 2.4,
+        "extended_volume_m3": 3.9,
+        "source": "brochure_digital_2026",
+        "ref": "p.14 y p.20–21 (extended sides)",
+        "status": "publicado"
+      },
+      "water_tank_l": {
+        "value": 500,
+        "source": "brochure_digital_2026",
+        "ref": "p.14",
+        "status": "publicado"
+      },
+      "dimensions": {
+        "working": {
+          "w": 2.5,
+          "h": 2.6,
+          "l": 5.9,
+          "source": "ds_fs",
+          "status": "publicado"
+        },
+        "extended_sides": {
+          "w": 2.5,
+          "h": 3.1,
+          "l": 6,
+          "source": "ds_fs",
+          "status": "publicado"
+        },
+        "transport": {
+          "w": 2.3,
+          "h": 2.6,
+          "l": 5.6,
+          "source": "ds_fs",
+          "status": "publicado"
+        },
+        "collect_brochure": {
+          "w": 2.3,
+          "h": 2.5,
+          "l": 5.3,
+          "source": "brochure_digital_2026",
+          "ref": "p.14",
+          "status": "publicado",
+          "note": "Cifra alternativa (fibo Collect)."
+        }
+      },
+      "weight_kg": {
+        "value": 5500,
+        "alternatives": [
+          {
+            "value": 4000,
+            "source": "brochure_digital_2026"
+          }
+        ],
+        "source": "ds_fs",
+        "status": "publicado"
+      },
+      "power": {
+        "amps": 63,
+        "kva": 45,
+        "voltage": "3 x 400V N PE 50Hz",
+        "alternatives": [
+          {
+            "amps": 50,
+            "kva": 35,
+            "source": "brochure_digital_2026"
+          }
+        ],
+        "source": "ds_fs",
+        "status": "publicado"
+      },
+      "recommended_generator_kva": {
+        "value": 65,
+        "source": "brochure_digital_2026",
+        "ref": "p.14",
+        "status": "publicado"
+      },
+      "min_site_m": {
+        "w": 8.5,
+        "l": 12,
+        "area_m2": 102,
+        "alternatives": [
+          {
+            "w": 8,
+            "l": 12,
+            "source": "web_batching"
+          }
+        ],
+        "source": "web_selfservice",
+        "status": "publicado"
+      },
+      "applications": {
+        "value": [
+          "concrete_screed",
+          "mortar_screed"
+        ],
+        "rule": "elegir una de las dos",
+        "source": "web_drivethru",
+        "ref": "FS1200 se especifica para mortero y carpeta, o para hormigón y carpeta",
+        "status": "publicado"
+      },
+      "geometry_3d": {
+        "hopper_units": 1,
+        "hopper_unit_length": 3.6,
+        "mixer_section_length": 2.3,
+        "mixer_section_width": 2.5,
+        "plant_frame_width": 2.277,
+        "plant_z_min": -1.15,
+        "plant_z_max": 4.75,
+        "hopper_unit_z_centers": [
+          2.95
+        ],
+        "end_module_z_center": 5.66,
+        "mixer_drum_diameter": 1.75,
+        "status": "estimado",
+        "method": "Largo L de ds_fs = unidad de tolvas (3,6 m, escala plano FS brochure p.8–9) + sección mezclador (L − 3,6). Mezclador centrado en Z=0 dentro de su sección; la unidad de tolvas hacia +Z."
+      }
+    },
+    {
+      "id": "FS1800",
+      "family": "FS",
+      "mixer_size": 1800,
+      "collect_range": {
+        "value": "FS range",
+        "source": "brochure_digital_2026",
+        "ref": "p.8–9",
+        "status": "publicado"
+      },
+      "mixer": {
+        "gross_l": 1800,
+        "net_l": 1100,
+        "output_m3h": [
+          20,
+          30
+        ],
+        "motor_kw": 30,
+        "source": "brochure_digital_2026",
+        "ref": "p.14",
+        "status": "publicado"
+      },
+      "aggregate_hoppers": {
+        "count": 2,
+        "volume_m3": 2.4,
+        "extended_volume_m3": 3.9,
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "water_tank_l": {
+        "value": 500,
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "dimensions": {
+        "working": {
+          "w": 3,
+          "h": 2.6,
+          "l": 6.4,
+          "source": "ds_fs",
+          "status": "publicado",
+          "note": "La columna de ds_fs está rotulada 'F1800' (probable errata por FS1800)."
+        },
+        "extended_sides": {
+          "w": 2.7,
+          "h": 3.1,
+          "l": 6.5,
+          "source": "ds_fs",
+          "status": "publicado"
+        },
+        "transport": {
+          "w": 2.3,
+          "h": 2.6,
+          "l": 6.1,
+          "source": "ds_fs",
+          "status": "publicado"
+        },
+        "collect_brochure": {
+          "w": 2.3,
+          "h": 2.5,
+          "l": 5.9,
+          "source": "brochure_digital_2026",
+          "ref": "p.14",
+          "status": "publicado"
+        }
+      },
+      "weight_kg": {
+        "value": 7500,
+        "alternatives": [
+          {
+            "value": 6500,
+            "source": "brochure_digital_2026"
+          }
+        ],
+        "source": "ds_fs",
+        "status": "publicado"
+      },
+      "power": {
+        "amps": 80,
+        "kva": 55,
+        "voltage": "3 x 400V N PE 50Hz",
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "recommended_generator_kva": {
+        "value": 100,
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "min_site_m": {
+        "w": 8,
+        "l": 12,
+        "area_m2": 96,
+        "source": "web_batching",
+        "ref": "mínimo de la familia FS",
+        "status": "publicado"
+      },
+      "applications": {
+        "value": [
+          "concrete_screed",
+          "mortar_screed"
+        ],
+        "rule": "elegir una de las dos",
+        "source": "web_drivethru",
+        "status": "supuesto",
+        "note": "La web solo lo dice del FS1200; se asume igual para FS1800."
+      },
+      "geometry_3d": {
+        "hopper_units": 1,
+        "hopper_unit_length": 3.6,
+        "mixer_section_length": 2.8,
+        "mixer_section_width": 3,
+        "plant_frame_width": 2.277,
+        "plant_z_min": -1.4,
+        "plant_z_max": 5,
+        "hopper_unit_z_centers": [
+          3.2
+        ],
+        "end_module_z_center": 5.91,
+        "mixer_drum_diameter": 2,
+        "status": "estimado",
+        "method": "Igual regla que FS1200 con L = 6,4 m (ds_fs)."
+      }
+    },
+    {
+      "id": "F1200",
+      "family": "F",
+      "mixer_size": 1200,
+      "collect_range": {
+        "value": "F range",
+        "source": "brochure_digital_2026",
+        "ref": "p.8–9",
+        "status": "publicado"
+      },
+      "mixer": {
+        "gross_l": 1200,
+        "net_l": 800,
+        "output_m3h": [
+          10,
+          16
+        ],
+        "motor_kw": 18.5,
+        "source": "brochure_digital_2026",
+        "ref": "p.15",
+        "status": "publicado"
+      },
+      "aggregate_hoppers": {
+        "count": 4,
+        "volume_m3": 2.4,
+        "extended_volume_m3": 3.9,
+        "source": "ds_f",
+        "status": "publicado"
+      },
+      "water_tank_l": {
+        "value": 500,
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "dimensions": {
+        "working": {
+          "w": 3,
+          "h": 2.6,
+          "l": 8.5,
+          "source": "ds_f",
+          "status": "publicado"
+        },
+        "extended_sides": {
+          "w": 3,
+          "h": 3.1,
+          "l": 8.9,
+          "source": "ds_f",
+          "status": "publicado"
+        },
+        "transport": {
+          "w": 2.3,
+          "h": 2.6,
+          "l": 8.5,
+          "source": "ds_f",
+          "status": "publicado"
+        },
+        "collect_brochure": {
+          "w": 2.3,
+          "h": 2.61,
+          "l": 8.7,
+          "source": "brochure_digital_2026",
+          "ref": "p.15",
+          "status": "publicado"
+        }
+      },
+      "weight_kg": {
+        "value": 7500,
+        "alternatives": [
+          {
+            "value": 6500,
+            "source": "brochure_digital_2026"
+          }
+        ],
+        "source": "ds_f",
+        "status": "publicado"
+      },
+      "power": {
+        "amps": 63,
+        "kva": 45,
+        "voltage": "3 x 400V N PE 50Hz",
+        "alternatives": [
+          {
+            "amps": 50,
+            "kva": 35,
+            "source": "brochure_digital_2026"
+          }
+        ],
+        "source": "ds_f",
+        "status": "publicado"
+      },
+      "recommended_generator_kva": {
+        "value": 65,
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "min_site_m": {
+        "w": 12,
+        "l": 12,
+        "area_m2": 144,
+        "alternatives": [
+          {
+            "w": 11,
+            "l": 12,
+            "source": "web_batching"
+          }
+        ],
+        "source": "web_selfservice",
+        "status": "publicado"
+      },
+      "applications": {
+        "value": [
+          "concrete",
+          "mortar",
+          "screed"
+        ],
+        "source": "web_drivethru",
+        "ref": "el F1200 hace los tres",
+        "status": "publicado"
+      },
+      "geometry_3d": {
+        "hopper_units": 2,
+        "hopper_unit_length": 3.3,
+        "mixer_section_length": 1.9,
+        "mixer_section_width": 3,
+        "plant_frame_width": 2.277,
+        "plant_z_min": -4.25,
+        "plant_z_max": 4.25,
+        "hopper_unit_z_centers": [
+          -2.6,
+          2.6
+        ],
+        "end_module_z_center": 5.11,
+        "mixer_drum_diameter": 1.75,
+        "status": "estimado",
+        "method": "Foto lateral de ds_f escalada a L = 8,5 m: unidades de tolvas de 3,0–3,3 m a cada lado del mezclador. Unidad = 3,3 m; sección mezclador = L − 2×3,3. El plano del brochure da 3,55 m por unidad (incluye los bordes superiores que sobresalen)."
+      }
+    },
+    {
+      "id": "F1800",
+      "family": "F",
+      "mixer_size": 1800,
+      "collect_range": {
+        "value": "F range",
+        "source": "brochure_digital_2026",
+        "ref": "p.8–9",
+        "status": "publicado"
+      },
+      "mixer": {
+        "gross_l": 1800,
+        "net_l": 1100,
+        "output_m3h": [
+          20,
+          30
+        ],
+        "motor_kw": 30,
+        "source": "brochure_digital_2026",
+        "ref": "p.15",
+        "status": "publicado"
+      },
+      "aggregate_hoppers": {
+        "count": 4,
+        "volume_m3": 2.4,
+        "extended_volume_m3": 3.9,
+        "source": "ds_f",
+        "status": "publicado"
+      },
+      "water_tank_l": {
+        "value": 500,
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "dimensions": {
+        "working": {
+          "w": 3.4,
+          "h": 2.6,
+          "l": 8.8,
+          "source": "ds_f",
+          "status": "publicado"
+        },
+        "extended_sides": {
+          "w": 3.4,
+          "h": 3.1,
+          "l": 9.3,
+          "source": "ds_f",
+          "status": "publicado"
+        },
+        "transport": {
+          "w": 2.3,
+          "h": 2.6,
+          "l": 8.8,
+          "source": "ds_f",
+          "status": "publicado"
+        },
+        "collect_brochure": {
+          "w": 2.4,
+          "h": 2.61,
+          "l": 8.9,
+          "source": "brochure_digital_2026",
+          "ref": "p.15",
+          "status": "publicado"
+        }
+      },
+      "weight_kg": {
+        "value": 9500,
+        "source": "ds_f",
+        "status": "publicado"
+      },
+      "power": {
+        "amps": 80,
+        "kva": 55,
+        "voltage": "3 x 400V N PE 50Hz",
+        "source": "ds_f",
+        "status": "publicado"
+      },
+      "recommended_generator_kva": {
+        "value": 100,
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "min_site_m": {
+        "w": 11,
+        "l": 12,
+        "area_m2": 132,
+        "source": "web_batching",
+        "ref": "mínimo de la familia F",
+        "status": "publicado"
+      },
+      "applications": {
+        "value": [
+          "concrete",
+          "mortar",
+          "screed"
+        ],
+        "source": "web_batching",
+        "status": "supuesto",
+        "note": "La web solo lo afirma explícitamente para el F1200."
+      },
+      "geometry_3d": {
+        "hopper_units": 2,
+        "hopper_unit_length": 3.3,
+        "mixer_section_length": 2.2,
+        "mixer_section_width": 3.4,
+        "plant_frame_width": 2.277,
+        "plant_z_min": -4.4,
+        "plant_z_max": 4.4,
+        "hopper_unit_z_centers": [
+          -2.75,
+          2.75
+        ],
+        "end_module_z_center": 5.26,
+        "mixer_drum_diameter": 2,
+        "status": "estimado",
+        "method": "Igual regla que F1200 con L = 8,8 m (ds_f)."
+      }
+    },
+    {
+      "id": "F2200",
+      "family": "F",
+      "mixer_size": 2200,
+      "collect_range": {
+        "value": "no figura en la tabla del brochure Collect; la comparativa lista mezclador de 2.200 L para fibo Collect",
+        "source": "web_comparison",
+        "status": "publicado"
+      },
+      "mixer": {
+        "gross_l": 2200,
+        "net_l": 1400,
+        "output_m3h": [
+          25,
+          45
+        ],
+        "motor_kw": 55,
+        "source": "ds_fs",
+        "ref": "columna '2200' de la ficha FS; web_comparison: pan mixer 1.200/1.800/2.200 L",
+        "status": "publicado"
+      },
+      "aggregate_hoppers": {
+        "count": 4,
+        "volume_m3": 2.4,
+        "extended_volume_m3": 3.9,
+        "source": "ds_f",
+        "status": "publicado"
+      },
+      "water_tank_l": {
+        "value": 500,
+        "source": "brochure_digital_2026",
+        "status": "supuesto",
+        "note": "Publicado solo para 1200/1800."
+      },
+      "dimensions": {
+        "working": {
+          "w": 2.5,
+          "h": 2.6,
+          "l": 9.1,
+          "source": "ds_f",
+          "status": "publicado",
+          "note": "W = 2,5 parece repetir el ancho de transporte; con laterales extendidos ds_f da W = 3,7."
+        },
+        "extended_sides": {
+          "w": 3.7,
+          "h": 3.1,
+          "l": 9.6,
+          "source": "ds_f",
+          "status": "publicado"
+        },
+        "transport": {
+          "w": 2.5,
+          "h": 2.6,
+          "l": 9.1,
+          "source": "ds_f",
+          "status": "publicado"
+        },
+        "dealer_listing": {
+          "w": 2.58,
+          "h": 2.65,
+          "l": 9,
+          "source": "listing_ml_f2200",
+          "status": "publicado",
+          "note": "Dato del vendedor, no de fibo."
+        }
+      },
+      "weight_kg": {
+        "value": 10500,
+        "source": "ds_f",
+        "status": "publicado"
+      },
+      "power": {
+        "amps": 125,
+        "kva": 86,
+        "voltage": "3 x 400V N PE 50Hz",
+        "source": "ds_f",
+        "status": "publicado"
+      },
+      "recommended_generator_kva": {
+        "value": 150,
+        "source": null,
+        "status": "supuesto",
+        "method": "Misma proporción que 1200 (35→65 kVA) y 1800 (55→100 kVA): 86 × 1,8 ≈ 155 → 150 kVA. fibo ofrece grupos de 30–200 kVA (web_fmodel)."
+      },
+      "min_site_m": {
+        "w": 11,
+        "l": 12,
+        "area_m2": 132,
+        "source": "web_batching",
+        "ref": "mínimo de la familia F",
+        "status": "supuesto"
+      },
+      "applications": {
+        "value": [
+          "concrete",
+          "mortar",
+          "screed"
+        ],
+        "source": "web_batching",
+        "status": "supuesto"
+      },
+      "geometry_3d": {
+        "hopper_units": 2,
+        "hopper_unit_length": 3.3,
+        "mixer_section_length": 2.5,
+        "mixer_section_width": 3.7,
+        "plant_frame_width": 2.277,
+        "plant_z_min": -4.55,
+        "plant_z_max": 4.55,
+        "hopper_unit_z_centers": [
+          -2.9,
+          2.9
+        ],
+        "end_module_z_center": 5.41,
+        "mixer_drum_diameter": 2.15,
+        "status": "estimado",
+        "method": "Igual regla que F1200 con L = 9,1 m. Ancho de la sección mezclador = 3,7 m (ancho con laterales extendidos de ds_f y de FP2200 en ds_fp)."
+      }
+    },
+    {
+      "id": "FP1200",
+      "family": "FP",
+      "mixer_size": 1200,
+      "collect_range": {
+        "value": "FP Inliner Standard / FP Inliner Extended",
+        "source": "brochure_digital_2026",
+        "ref": "p.8–9",
+        "status": "publicado"
+      },
+      "mixer": {
+        "gross_l": 1200,
+        "net_l": 800,
+        "output_m3h": [
+          10,
+          16
+        ],
+        "motor_kw": 18.5,
+        "source": "brochure_digital_2026",
+        "ref": "p.16",
+        "status": "publicado"
+      },
+      "aggregate_hoppers": {
+        "count": 0,
+        "note": "El FP no tiene tolvas propias: se combina con un Inliner (configuración obligatoria).",
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "water_tank_l": {
+        "value": 500,
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "dimensions": {
+        "working": {
+          "w": 2.3,
+          "h": 2.6,
+          "l": 2.8,
+          "source": "ds_fp",
+          "status": "publicado"
+        },
+        "transport": {
+          "w": 2.3,
+          "h": 2.6,
+          "l": 2.2,
+          "source": "ds_fp",
+          "status": "publicado"
+        },
+        "collect_brochure": {
+          "w": 2.1,
+          "h": 2.3,
+          "l": 3.7,
+          "source": "brochure_digital_2026",
+          "ref": "p.16",
+          "status": "publicado"
+        }
+      },
+      "weight_kg": {
+        "value": 3500,
+        "alternatives": [
+          {
+            "value": 3000,
+            "source": "brochure_digital_2026"
+          }
+        ],
+        "source": "ds_fp",
+        "status": "publicado"
+      },
+      "power": {
+        "amps": 63,
+        "kva": 45,
+        "voltage": "3 x 400V N PE 50Hz",
+        "alternatives": [
+          {
+            "amps": 50,
+            "kva": 35,
+            "source": "brochure_digital_2026"
+          }
+        ],
+        "source": "ds_fp",
+        "status": "publicado"
+      },
+      "recommended_generator_kva": {
+        "value": 65,
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "min_site_m": {
+        "w": 15,
+        "l": 24,
+        "area_m2": 360,
+        "alternatives": [
+          {
+            "w": 12,
+            "l": 24,
+            "source": "web_batching"
+          }
+        ],
+        "source": "web_selfservice",
+        "status": "publicado"
+      },
+      "applications": {
+        "value": [
+          "concrete",
+          "mortar",
+          "screed",
+          "loose_aggregates"
+        ],
+        "source": "brochure_digital_2026",
+        "ref": "p.8–9 FP Inliner Extended: 'Add loose aggregates'",
+        "status": "publicado"
+      },
+      "geometry_3d": {
+        "body_w_x": 2.3,
+        "body_l_z": 2.8,
+        "mixer_drum_diameter": 1.75,
+        "status": "estimado",
+        "method": "Cuerpo = W × L de ds_fp, centrado en el mezclador."
+      }
+    },
+    {
+      "id": "FP1800",
+      "family": "FP",
+      "mixer_size": 1800,
+      "collect_range": {
+        "value": "FP Inliner Standard / FP Inliner Extended",
+        "source": "brochure_digital_2026",
+        "ref": "p.8–9",
+        "status": "publicado"
+      },
+      "mixer": {
+        "gross_l": 1800,
+        "net_l": 1100,
+        "output_m3h": [
+          20,
+          30
+        ],
+        "motor_kw": 30,
+        "source": "brochure_digital_2026",
+        "ref": "p.16",
+        "status": "publicado"
+      },
+      "aggregate_hoppers": {
+        "count": 0,
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "water_tank_l": {
+        "value": 500,
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "dimensions": {
+        "working": {
+          "w": 2.5,
+          "h": 2.6,
+          "l": 3.4,
+          "source": "ds_fp",
+          "status": "publicado"
+        },
+        "collect_brochure": {
+          "w": 2.3,
+          "h": 2.5,
+          "l": 4.2,
+          "source": "brochure_digital_2026",
+          "ref": "p.16",
+          "status": "publicado"
+        }
+      },
+      "weight_kg": {
+        "value": 5000,
+        "alternatives": [
+          {
+            "value": 4500,
+            "source": "brochure_digital_2026"
+          }
+        ],
+        "source": "ds_fp",
+        "status": "publicado"
+      },
+      "power": {
+        "amps": 80,
+        "kva": 55,
+        "voltage": "3 x 400V N PE 50Hz",
+        "source": "ds_fp",
+        "status": "publicado"
+      },
+      "recommended_generator_kva": {
+        "value": 100,
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "min_site_m": {
+        "w": 15,
+        "l": 24,
+        "area_m2": 360,
+        "source": "web_selfservice",
+        "status": "publicado"
+      },
+      "applications": {
+        "value": [
+          "concrete",
+          "mortar",
+          "screed",
+          "loose_aggregates"
+        ],
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "geometry_3d": {
+        "body_w_x": 2.5,
+        "body_l_z": 3.4,
+        "mixer_drum_diameter": 2,
+        "status": "estimado",
+        "method": "Cuerpo = W × L de ds_fp."
+      }
+    },
+    {
+      "id": "FP2200",
+      "family": "FP",
+      "mixer_size": 2200,
+      "collect_range": {
+        "value": "no figura en la tabla del brochure Collect; la comparativa lista mezclador de 2.200 L",
+        "source": "web_comparison",
+        "status": "publicado"
+      },
+      "mixer": {
+        "gross_l": 2200,
+        "net_l": 1400,
+        "output_m3h": [
+          25,
+          45
+        ],
+        "motor_kw": 55,
+        "source": "ds_fp",
+        "status": "publicado"
+      },
+      "aggregate_hoppers": {
+        "count": 0,
+        "source": "ds_fp",
+        "status": "publicado"
+      },
+      "water_tank_l": {
+        "value": 500,
+        "source": "brochure_digital_2026",
+        "status": "supuesto"
+      },
+      "dimensions": {
+        "working": {
+          "w": 3.7,
+          "h": 2.6,
+          "l": 2.9,
+          "source": "ds_fp",
+          "status": "publicado"
+        }
+      },
+      "weight_kg": {
+        "value": 6500,
+        "source": "ds_fp",
+        "status": "publicado"
+      },
+      "power": {
+        "amps": 125,
+        "kva": 86,
+        "voltage": "3 x 400V N PE 50Hz",
+        "source": "ds_fp",
+        "status": "publicado"
+      },
+      "recommended_generator_kva": {
+        "value": 150,
+        "source": null,
+        "status": "supuesto",
+        "method": "Ver F2200."
+      },
+      "min_site_m": {
+        "w": 15,
+        "l": 24,
+        "area_m2": 360,
+        "source": "web_selfservice",
+        "status": "supuesto"
+      },
+      "applications": {
+        "value": [
+          "concrete",
+          "mortar",
+          "screed",
+          "loose_aggregates"
+        ],
+        "source": "brochure_digital_2026",
+        "status": "supuesto"
+      },
+      "geometry_3d": {
+        "body_w_x": 3.7,
+        "body_l_z": 2.9,
+        "mixer_drum_diameter": 2.15,
+        "status": "estimado",
+        "method": "Cuerpo = W × L de ds_fp."
+      }
+    }
+  ],
+  "inliner": {
+    "applies_to": [
+      "FP"
+    ],
+    "required_for": [
+      "FP"
+    ],
+    "description_es": "Fila de cajas de áridos sobre una cinta de pesaje que alimenta al mezclador FP.",
+    "configs": [
+      {
+        "id": "10x4",
+        "box_volume_m3": 10,
+        "boxes": 4,
+        "total_m3": 40,
+        "width": 2.44,
+        "transport_height": 2.95,
+        "weighing_belt_length": 11.5,
+        "weighing_cells": "4x2000"
+      },
+      {
+        "id": "10x6",
+        "box_volume_m3": 10,
+        "boxes": 6,
+        "total_m3": 60,
+        "width": 2.44,
+        "transport_height": 2.95,
+        "weighing_belt_length": 22.5,
+        "weighing_cells": "8x2000"
+      },
+      {
+        "id": "10x8",
+        "box_volume_m3": 10,
+        "boxes": 8,
+        "total_m3": 80,
+        "width": 2.44,
+        "transport_height": 2.95,
+        "weighing_belt_length": 23.5,
+        "weighing_cells": "8x2000"
+      },
+      {
+        "id": "15x3",
+        "box_volume_m3": 15,
+        "boxes": 3,
+        "total_m3": 45,
+        "width": 2.32,
+        "transport_height": 2.95,
+        "weighing_belt_length": 11.5,
+        "weighing_cells": "4x2000"
+      },
+      {
+        "id": "15x6",
+        "box_volume_m3": 15,
+        "boxes": 6,
+        "total_m3": 90,
+        "width": 2.32,
+        "transport_height": 2.95,
+        "weighing_belt_length": 22.5,
+        "weighing_cells": "8x2000"
+      },
+      {
+        "id": "25x3",
+        "box_volume_m3": 25,
+        "boxes": 3,
+        "total_m3": 75,
+        "width": 2.32,
+        "transport_height": 2.95,
+        "weighing_belt_length": 11.5,
+        "weighing_cells": "4x2000"
+      },
+      {
+        "id": "25x6",
+        "box_volume_m3": 25,
+        "boxes": 6,
+        "total_m3": 150,
+        "width": 2.32,
+        "transport_height": 2.95,
+        "weighing_belt_length": 22.5,
+        "weighing_cells": "8x2000"
+      }
+    ],
+    "configs_source": "brochure_digital_2026",
+    "configs_ref": "p.17 Inliner specifications (volumen por caja, cajas, ancho, altura de transporte, largo de cinta de pesaje, celdas)",
+    "configs_status": "publicado",
+    "range_note": {
+      "value": "3–8 cajas de 10–25 m³ (40–150 m³)",
+      "source": "web_selfservice",
+      "status": "publicado"
+    },
+    "box_length_rule": {
+      "formula": "weighing_belt_length / boxes (una sola fila)",
+      "status": "estimado",
+      "method": "No hay largo de caja publicado. Las cajas se reparten a lo largo de la cinta de pesaje publicada. El dibujo FP Inliner Standard muestra 2 filas × 3 cajas y el Extended 1 fila × 8; el demo usa una fila para simplificar."
+    },
+    "box_height": {
+      "value": 2.95,
+      "source": "brochure_digital_2026",
+      "ref": "altura de transporte",
+      "status": "publicado"
+    },
+    "belt_height_y": {
+      "value": 0.6,
+      "status": "supuesto"
+    },
+    "start_z": {
+      "value": 5.2,
+      "source": "brochure_digital_2026",
+      "ref": "plano FP Inliner p.8–9, escalado con ancho 2,32 m (14,78 mm/px)",
+      "status": "estimado"
+    },
+    "feed_conveyor": {
+      "from_z": 5.2,
+      "to_z": 1.4,
+      "outlet_y": 2.6,
+      "width": 0.8,
+      "status": "supuesto",
+      "note": "Tramo inclinado de la cinta de pesaje hasta la boca del mezclador FP."
+    },
+    "box_options": {
+      "value": [
+        "vibrator",
+        "removable bracing",
+        "bag splitting",
+        "automated covers"
+      ],
+      "source": "web_selfservice",
+      "status": "publicado"
+    }
+  },
+  "parts": {
+    "plant_frame": {
+      "frame_width_x": {
+        "value": 2.277,
+        "source": "ds_f",
+        "ref": "plano, cota 2277 mm (ancho de la unidad de tolvas)",
+        "status": "publicado",
+        "alternatives": [
+          {
+            "value": 2.225,
+            "source": "brochure_print_2024",
+            "ref": "plano F, ancho de tolva 2.225 mm"
+          }
+        ]
+      },
+      "underside_y": {
+        "value": 0.75,
+        "source": "ds_f",
+        "ref": "foto lateral escalada a L 8,5 m / H 2,6 m",
+        "status": "estimado"
+      },
+      "top_y": {
+        "value": 0.9,
+        "source": "ds_f",
+        "ref": "foto lateral escalada",
+        "status": "estimado"
+      },
+      "legs_per_hopper_unit": {
+        "value": 4,
+        "source": "ds_f",
+        "ref": "foto lateral: patas con riostra diagonal",
+        "status": "estimado"
+      },
+      "leg_section": {
+        "value": 0.12,
+        "status": "supuesto"
+      },
+      "mesh_side_guards": {
+        "value": true,
+        "source": "ds_f",
+        "ref": "foto: malla lateral bajo las tolvas",
+        "status": "estimado"
+      },
+      "access_stairs": {
+        "count": 2,
+        "width": 0.6,
+        "status": "estimado",
+        "source": "brochure_digital_2026",
+        "ref": "plano F p.8–9: dos escaleras cortas junto al mezclador (lados −X y +X)"
+      }
+    },
+    "hopper_unit": {
+      "hoppers_per_unit": {
+        "value": 2,
+        "source": "brochure_digital_2026",
+        "ref": "plano F p.8–9: dos tolvas lado a lado en X por unidad",
+        "status": "estimado"
+      },
+      "length_z_by_family": {
+        "F": 3.3,
+        "FS": 3.6,
+        "source": "ds_f",
+        "ref": "foto lateral (F) y plano FS p.8–9",
+        "status": "estimado"
+      },
+      "rim_top_y": {
+        "value": 2.6,
+        "source": "ds_f",
+        "ref": "H publicado",
+        "status": "publicado"
+      },
+      "rim_top_y_extended": {
+        "value": 3.1,
+        "source": "ds_f",
+        "ref": "H con laterales extendidos",
+        "status": "publicado"
+      },
+      "outlet_y": {
+        "value": 1,
+        "source": "ds_f",
+        "ref": "foto lateral escalada: fondo del embudo",
+        "status": "estimado"
+      },
+      "rim_overhang": {
+        "value": 0.15,
+        "source": "brochure_digital_2026",
+        "ref": "en el plano las tolvas ocupan 3,55 m frente a 3,3 m de estructura",
+        "status": "estimado"
+      },
+      "volume_m3": {
+        "value": 2.4,
+        "source": "ds_f",
+        "status": "publicado"
+      },
+      "volume_extended_m3": {
+        "value": 3.9,
+        "source": "brochure_digital_2026",
+        "ref": "p.20–21: +1,5 m³ por tolva (+60 %)",
+        "status": "publicado"
+      },
+      "shape": {
+        "value": "tronco de pirámide invertido con borde superior rectangular; logo fibo en la cara frontal",
+        "source": "photo_f_model",
+        "status": "estimado"
+      }
+    },
+    "mixer": {
+      "drum_diameter_by_size": {
+        "1200": 1.75,
+        "1800": 2,
+        "2200": 2.15,
+        "status": "estimado",
+        "source": "ds_f",
+        "method": "1200 L: foto lateral escalada. 1800/2200: 1,75 × (volumen/1200)^(1/3)."
+      },
+      "drum_top_y": {
+        "value": 2,
+        "source": "ds_f",
+        "ref": "foto lateral escalada",
+        "status": "estimado"
+      },
+      "drum_height": {
+        "value": 0.8,
+        "source": "ds_f",
+        "ref": "foto lateral escalada",
+        "status": "estimado"
+      },
+      "drive_top_y": {
+        "value": 2.7,
+        "source": "ds_f",
+        "ref": "motor/reductor sobre la tapa; supera apenas la H publicada de 2,6 m",
+        "status": "estimado"
+      },
+      "drive_size": {
+        "w": 0.45,
+        "h": 0.7,
+        "d": 0.45,
+        "status": "supuesto"
+      },
+      "type": {
+        "value": "mezclador planetario (pan mixer), autolimpiante",
+        "source": "web_comparison",
+        "status": "publicado"
+      },
+      "self_cleaning_nozzles": {
+        "value": 9,
+        "source": "web_drivethru",
+        "ref": "9 jet nozzles",
+        "status": "publicado"
+      },
+      "load_cells": {
+        "value": "3 x 5,000 kg",
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      }
+    },
+    "end_module": {
+      "size_by_family": {
+        "F": {
+          "x": 1.92,
+          "z": 1.22
+        },
+        "FS": {
+          "x": 1.93,
+          "z": 1.32
+        },
+        "source": "brochure_digital_2026",
+        "ref": "plano p.8–9, bloque sin rótulo en el extremo +Z",
+        "status": "estimado"
+      },
+      "height": {
+        "value": 2,
+        "status": "supuesto"
+      },
+      "gap_to_hoppers": {
+        "value": 0.25,
+        "status": "estimado",
+        "source": "brochure_digital_2026"
+      },
+      "function": {
+        "value": "gabinete técnico (tablero de control / bombas)",
+        "status": "supuesto",
+        "note": "El brochure menciona un gabinete para bombas de aditivo y de limpieza de alta presión (winter package) y un tablero de control (noise isolation)."
+      },
+      "applies_to": [
+        "F",
+        "FS"
+      ]
+    },
+    "electrical_box": {
+      "size": {
+        "w": 0.35,
+        "h": 0.5,
+        "d": 0.2,
+        "source": "ds_f",
+        "ref": "foto lateral: caja gris con tomas en el extremo de la unidad −Z",
+        "status": "estimado"
+      },
+      "bottom_y": {
+        "value": 1,
+        "status": "estimado",
+        "source": "ds_f"
+      }
+    },
+    "conveyor": {
+      "types": {
+        "hydraulic_1000": {
+          "belt_width": 1,
+          "lengths": [
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outlet_height_range": [
+            1.4,
+            4.6
+          ],
+          "drum_motor_kw": 4,
+          "inverted_scraper": true,
+          "manual_override": true,
+          "source": "web_selfservice",
+          "ref": "hidráulica 1,0 m: 6/8/10/12/14 m, salida 1,4–4,6 m, 4 kW; brochure p.19: 10/12/14 m",
+          "status": "publicado"
+        },
+        "fixed_1000": {
+          "belt_width": 1,
+          "lengths": [
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "outlet_height_range": null,
+          "drum_motor_kw": 7.5,
+          "source": "web_selfservice",
+          "ref": "fija 1,0 m: 6–14 m, 7,5 kW; brochure p.18: 8–14 m, salida 'Adjustable'",
+          "status": "publicado"
+        },
+        "fixed_800": {
+          "belt_width": 0.8,
+          "lengths": [
+            6,
+            8,
+            10,
+            12
+          ],
+          "outlet_height_range": null,
+          "drum_motor_kw": 4,
+          "source": "web_selfservice",
+          "ref": "fija 0,8 m: 6–12 m, 4 kW; brochure p.18: 8–12 m",
+          "status": "publicado"
+        }
+      },
+      "belt_speed_ms": {
+        "value": 1.6,
+        "source": "brochure_digital_2026",
+        "ref": "p.18–19",
+        "status": "publicado"
+      },
+      "scrapers": {
+        "value": 2,
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "funnels": {
+        "inlet": 1,
+        "outlet": 1,
+        "source": "brochure_digital_2026",
+        "status": "publicado"
+      },
+      "frame_width_extra": {
+        "value": 0.15,
+        "source": "brochure_digital_2026",
+        "ref": "plano: bastidor 0,94–1,05 m de ancho",
+        "status": "estimado",
+        "note": "Ancho de bastidor = ancho de banda + 0,15."
+      },
+      "inlet_y": {
+        "value": 0.6,
+        "status": "estimado",
+        "source": "ds_f",
+        "ref": "bajo la compuerta del mezclador (foto lateral)"
+      },
+      "default_outlet_y_hydraulic": {
+        "value": 2.2,
+        "status": "supuesto"
+      },
+      "default_outlet_y_fixed": {
+        "value": 3,
+        "status": "supuesto"
+      },
+      "lowered_above_load_bed": {
+        "value": [
+          0.3,
+          0.4
+        ],
+        "source": "web_selfservice",
+        "ref": "la banda baja a 30–40 cm sobre la caja de carga",
+        "status": "publicado"
+      },
+      "minimix_outlet_y": {
+        "value": 3.6,
+        "source": "case_minimix",
+        "ref": "botón bypass que eleva la cinta a 3,6 m",
+        "status": "publicado"
+      },
+      "support_position_ratio": {
+        "value": 0.6,
+        "source": "brochure_digital_2026",
+        "ref": "plano F: pata/cilindro a X 7,08 sobre 1,0→10,93",
+        "status": "estimado"
+      },
+      "plan_length_formula": "sqrt(length^2 - (outlet_y - inlet_y)^2)",
+      "status_formula": "estimado",
+      "pivot_alt_angle_deg": {
+        "value": -50,
+        "status": "supuesto",
+        "note": "Ángulo de la segunda posición de descarga (cinta pivotante, caso JJ Bolger); el caso no publica el ángulo."
+      }
+    },
+    "cement_silo": {
+      "variants": {
+        "30": {
+          "volume_m3": 30,
+          "diameter": 2.2,
+          "cone_height": 1.25,
+          "cone_outlet_diameter": 0.3,
+          "cone_tip_y": 2.7,
+          "cylinder_height": 7.4,
+          "roof_y": 11.35
+        },
+        "57": {
+          "volume_m3": 57,
+          "diameter": 2.75,
+          "cone_height": 1.6,
+          "cone_outlet_diameter": 0.3,
+          "cone_tip_y": 2.7,
+          "cylinder_height": 9,
+          "roof_y": 13.3
+        }
+      },
+      "volume_30_source": {
+        "source": "web_selfservice",
+        "ref": "el silo tiene 30 m³ de cemento",
+        "status": "publicado"
+      },
+      "volume_57_source": {
+        "source": "web_silos",
+        "ref": "silos verticales 30–100 t, 15–57 m³",
+        "status": "publicado",
+        "note": "Aplicabilidad del silo de 57 m³ a fibo Collect: supuesto."
+      },
+      "diameter_30": {
+        "value": 2.2,
+        "source": "brochure_digital_2026",
+        "ref": "plano p.8–9 (17,44 mm/px); el plano print 2024 da 2,43 m",
+        "status": "estimado"
+      },
+      "diameter_57": {
+        "value": 2.75,
+        "status": "supuesto"
+      },
+      "cone_tip_y": {
+        "value": 2.7,
+        "source": "photo_videbaek",
+        "ref": "proporción en foto",
+        "status": "estimado"
+      },
+      "cylinder_height_formula": {
+        "formula": "(V − V_cono) / (π r²), V_cono = π h/3 (R² + R r + r²)",
+        "status": "estimado",
+        "note": "Da 7,4 m para 30 m³ y 9,0 m para 57 m³."
+      },
+      "legs": {
+        "value": 4,
+        "source": "brochure_digital_2026",
+        "ref": "plano: 4 orejas de apoyo",
+        "status": "estimado"
+      },
+      "roof_railing_height": {
+        "value": 1.1,
+        "status": "supuesto"
+      },
+      "cage_ladder_with_rest_platform": {
+        "value": true,
+        "source": "photo_videbaek",
+        "status": "estimado"
+      },
+      "auger_diameter": {
+        "value": 0.219,
+        "source": "web_silos",
+        "ref": "tornillo Ø219 para silos verticales",
+        "status": "publicado"
+      },
+      "load_cells_optional": {
+        "value": true,
+        "source": "web_silos",
+        "status": "publicado"
+      }
+    },
+    "cement_screw": {
+      "from": "salida del cono del silo (y 2,45)",
+      "to": "boca de cemento del mezclador (y 2,6)",
+      "plan_length_f": {
+        "value": 3.9,
+        "source": "brochure_digital_2026",
+        "ref": "plano F p.8–9",
+        "status": "estimado"
+      },
+      "diameter": {
+        "value": 0.219,
+        "source": "web_silos",
+        "status": "publicado"
+      },
+      "end_heights": {
+        "status": "estimado",
+        "note": "Casi horizontal; deriva de cone_tip_y y drum_top_y."
+      }
+    },
+    "kiosk": {
+      "screen": {
+        "diagonal_in": 21,
+        "w": 0.262,
+        "h": 0.465,
+        "orientation": "portrait",
+        "source": "case_thorncliffe",
+        "ref": "21\" touch screen terminal; medidas calculadas para 16:9 vertical",
+        "status": "publicado"
+      },
+      "body": {
+        "w": 0.6,
+        "h": 0.65,
+        "d": 0.3,
+        "status": "estimado",
+        "source": "web_collect",
+        "ref": "proporción con la pantalla de 21\" en fotos"
+      },
+      "screen_center_y": {
+        "value": 1.45,
+        "status": "supuesto"
+      },
+      "hood": {
+        "w": 1,
+        "d": 0.9,
+        "top_y": 2.3,
+        "status": "estimado",
+        "source": "web_collect",
+        "ref": "fotos del kiosco con techito"
+      },
+      "post_section": {
+        "value": 0.12,
+        "status": "supuesto"
+      },
+      "footprint": {
+        "x": 0.9,
+        "z": 0.9,
+        "source": "brochure_digital_2026",
+        "ref": "plano p.8–9; print 2024: 0,92 × 0,95",
+        "status": "estimado"
+      },
+      "devices": {
+        "card_terminal": true,
+        "rfid_reader": "opcional",
+        "barcode_scanner": "opcional",
+        "source": "brochure_digital_2026",
+        "ref": "p.10–11 kiosco",
+        "status": "publicado"
+      },
+      "recipes_in_kiosk": {
+        "value": 60,
+        "source": "brochure_digital_2026",
+        "status": "publicado",
+        "alternatives": [
+          {
+            "value": 100,
+            "source": "web_comparison"
+          }
+        ]
+      }
+    },
+    "recycling_tank": {
+      "size": {
+        "x": 3.05,
+        "z": 1.17,
+        "source": "brochure_digital_2026",
+        "ref": "plano F p.8–9",
+        "status": "estimado",
+        "alternatives": [
+          {
+            "x": 1.62,
+            "z": 1.86,
+            "source": "brochure_print_2024",
+            "note": "otra disposición, opuesta a la cinta"
+          }
+        ]
+      },
+      "height": {
+        "value": 1.3,
+        "status": "supuesto"
+      },
+      "chambers": {
+        "value": 3,
+        "source": "web_drivethru",
+        "ref": "three-chamber tank",
+        "status": "publicado"
+      },
+      "filters_lamellas": {
+        "value": true,
+        "source": "web_recycling",
+        "status": "publicado"
+      },
+      "telescopic_chute_offset_x": {
+        "value": -2,
+        "status": "supuesto",
+        "note": "Con la opción chute telescópico el tanque se aleja 2 m de la máquina."
+      }
+    },
+    "big_bag_silo": {
+      "volume_m3": {
+        "value": 3,
+        "source": "web_silos",
+        "status": "publicado"
+      },
+      "footprint": {
+        "x": 1.1,
+        "z": 1.1,
+        "source": "brochure_digital_2026",
+        "ref": "unidad octogonal sin rótulo junto al silo en el plano F (función supuesta)",
+        "status": "estimado"
+      },
+      "height": {
+        "value": 4,
+        "status": "supuesto"
+      },
+      "auger_diameter": {
+        "value": 0.193,
+        "source": "web_silos",
+        "status": "publicado"
+      }
+    },
+    "generator": {
+      "size_by_kva": {
+        "65": {
+          "x": 2.6,
+          "z": 1.1,
+          "h": 1.6
+        },
+        "100": {
+          "x": 3,
+          "z": 1.15,
+          "h": 1.8
+        },
+        "150": {
+          "x": 3.4,
+          "z": 1.2,
+          "h": 2
+        }
+      },
+      "status": "supuesto",
+      "range_source": {
+        "source": "web_fmodel",
+        "ref": "grupos diésel opcionales de 30–200 kVA",
+        "status": "publicado"
+      }
+    },
+    "small_equipment": {
+      "vibrator": {
+        "w": 0.3,
+        "h": 0.18,
+        "d": 0.18,
+        "model": "MVE 100/3",
+        "model_source": "brochure_digital_2026",
+        "status": "supuesto",
+        "note": "Modelo publicado; medidas supuestas. Montaje en lado izquierdo o derecho de la tolva (publicado)."
+      },
+      "dust_filter": {
+        "diameter": 0.45,
+        "h": 0.9,
+        "status": "supuesto",
+        "note": "Sobre la tapa del mezclador."
+      },
+      "fibre_dispenser": {
+        "w": 0.6,
+        "h": 0.8,
+        "d": 0.6,
+        "status": "supuesto"
+      },
+      "additive_ibc": {
+        "w": 1,
+        "h": 1.16,
+        "d": 1.2,
+        "status": "supuesto",
+        "note": "Un contenedor IBC de 1.000 L por bomba de aditivo (solo visual)."
+      },
+      "ph_neutraliser": {
+        "w": 0.6,
+        "h": 1.2,
+        "d": 0.6,
+        "status": "supuesto"
+      },
+      "extra_water_tank": {
+        "x": 1.5,
+        "z": 1.17,
+        "h": 1.3,
+        "status": "supuesto"
+      },
+      "recycled_water_pump": {
+        "w": 0.5,
+        "h": 0.4,
+        "d": 0.4,
+        "status": "supuesto"
+      },
+      "automated_cover": {
+        "status": "supuesto",
+        "note": "Lona enrollable gris antracita con tubo motorizado sobre cada tolva o caja."
+      },
+      "pvc_cover": {
+        "status": "supuesto",
+        "note": "Lona de PVC con malacate manual (publicado: 'heavy-duty PVC', 'manual winch')."
+      }
+    },
+    "site": {
+      "pad_margin": {
+        "value": 1.5,
+        "status": "supuesto",
+        "note": "Losa = caja envolvente de todas las piezas + 1,5 m."
+      },
+      "pad_thickness": {
+        "value": 0.2,
+        "status": "supuesto"
+      },
+      "lane_width": {
+        "value": 4,
+        "status": "supuesto"
+      },
+      "lane_axis": {
+        "value": "Z, centrado en X = extremo de la cinta",
+        "status": "estimado",
+        "source": "brochure_digital_2026"
+      },
+      "lane_length": {
+        "value": 16,
+        "status": "supuesto"
+      },
+      "reference_vehicle": {
+        "type": "light_tipper_3_5t",
+        "l": 5.52,
+        "w": 2,
+        "h": 2.05,
+        "bed_height": 0.95,
+        "status": "supuesto",
+        "note": "Camión liviano de 3,5 t con caja volcadora de barandas (foto principal de fibo Collect). Cabina: modelo CC BY 4.0 a escala 0,0233."
+      }
+    }
+  },
+  "layouts": {
+    "F": {
+      "conveyor_inlet": {
+        "x": 0,
+        "z": 0.18
+      },
+      "silo": {
+        "x": 4.16,
+        "z": 2.1
+      },
+      "kiosk": {
+        "dx_from_conveyor_end": -3.52,
+        "z": 5
+      },
+      "recycling_tank": {
+        "x": -3.23,
+        "z": -0.4
+      },
+      "big_bag_silo": {
+        "x": 2.3,
+        "z": 2.75
+      },
+      "generator": {
+        "x": -4.6,
+        "z": 4
+      },
+      "additive_ibc_row": {
+        "x": -2.6,
+        "z": 2.6,
+        "step_z": 1.3
+      },
+      "source": "brochure_digital_2026",
+      "ref": "plano F range p.8–9 (17,44 mm/px). Plano completo: 15,66 × 10,28 m (cotas 15661 y 10278 en ds_f).",
+      "status": "estimado",
+      "generator_status": "supuesto",
+      "additive_status": "supuesto"
+    },
+    "FS": {
+      "conveyor_inlet": {
+        "x": 0,
+        "z": 0.18
+      },
+      "silo": {
+        "x": 4.16,
+        "z": 2.1
+      },
+      "kiosk": {
+        "dx_from_conveyor_end": -3.52,
+        "z": 5
+      },
+      "recycling_tank": {
+        "x": -3.23,
+        "z": -0.4
+      },
+      "big_bag_silo": {
+        "x": 2.3,
+        "z": 2.75
+      },
+      "generator": {
+        "x": -4.6,
+        "z": 3.5
+      },
+      "additive_ibc_row": {
+        "x": -2.6,
+        "z": 2.2,
+        "step_z": 1.3
+      },
+      "source": "brochure_digital_2026",
+      "ref": "plano FS range p.8–9 (X ≈ 16,95 mm/px, Z ≈ 17,6 mm/px); misma disposición que F. Plano completo ≈ 15,77 × 7,71 m.",
+      "status": "estimado",
+      "generator_status": "supuesto",
+      "additive_status": "supuesto"
+    },
+    "FP": {
+      "conveyor_inlet": {
+        "x": 0,
+        "z": 0
+      },
+      "silo": {
+        "x": 3.1,
+        "z": 1.52
+      },
+      "kiosk": {
+        "dx_from_conveyor_end": -3.52,
+        "z": -4.8
+      },
+      "recycling_tank": {
+        "x": -2.34,
+        "z": 0.27
+      },
+      "big_bag_silo": {
+        "x": -2.4,
+        "z": 2.4
+      },
+      "generator": {
+        "x": -4,
+        "z": -2.5
+      },
+      "additive_ibc_row": {
+        "x": -2,
+        "z": -1.6,
+        "step_z": -1.3
+      },
+      "inliner_start_z": 5.2,
+      "source": "brochure_digital_2026",
+      "ref": "plano FP Inliner Standard p.8–9, rotado para que la descarga corra en +X (14,78 mm/px a partir del ancho 2,32 m); Extended: 22,6 mm/px a partir de 2,44 m.",
+      "status": "estimado",
+      "big_bag_status": "supuesto",
+      "generator_status": "supuesto",
+      "additive_status": "supuesto"
+    }
+  },
+  "options": [
+    {
+      "id": "model",
+      "group": "model",
+      "type": "select",
+      "values": [
+        "FS1200",
+        "FS1800",
+        "F1200",
+        "F1800",
+        "F2200",
+        "FP1200",
+        "FP1800",
+        "FP2200"
+      ],
+      "source": "brochure_digital_2026",
+      "ref": "p.8–9, p.14–17; F2200/FP2200: ds_f, ds_fp, web_comparison",
+      "status": "publicado"
+    },
+    {
+      "id": "inliner_config",
+      "group": "model",
+      "type": "select",
+      "values": [
+        "10x4",
+        "10x6",
+        "10x8",
+        "15x3",
+        "15x6",
+        "25x3",
+        "25x6"
+      ],
+      "applies_to": [
+        "FP"
+      ],
+      "required_for": [
+        "FP"
+      ],
+      "source": "brochure_digital_2026",
+      "ref": "p.17",
+      "status": "publicado"
+    },
+    {
+      "id": "fs_application",
+      "group": "model",
+      "type": "select",
+      "values": [
+        "concrete_screed",
+        "mortar_screed"
+      ],
+      "applies_to": [
+        "FS"
+      ],
+      "source": "web_drivethru",
+      "status": "publicado",
+      "visual": "ninguno"
+    },
+    {
+      "id": "hopper_extended_sides",
+      "group": "hoppers",
+      "type": "boolean",
+      "applies_to": [
+        "FS",
+        "F"
+      ],
+      "visual": "Bordes de tolva de 2,6 a 3,1 m de altura",
+      "source": "brochure_digital_2026",
+      "ref": "p.20–21 'Extended hopper sides': +1,5 m³, 3,9 m³ por tolva (+60 %)",
+      "status": "publicado"
+    },
+    {
+      "id": "hopper_cover",
+      "group": "hoppers",
+      "type": "select",
+      "values": [
+        "none",
+        "pvc_manual",
+        "automated"
+      ],
+      "value_applies_to": {
+        "pvc_manual": [
+          "FS",
+          "F"
+        ],
+        "automated": [
+          "FS",
+          "F",
+          "FP"
+        ]
+      },
+      "exclusive": true,
+      "exclusive_status": "supuesto",
+      "visual": "Lona PVC con malacate o cubierta automática enrollable",
+      "source": "brochure_digital_2026",
+      "ref": "p.10 'Fully Automated Hopper Covers'; p.20–21 'Water protection cover' (PVC, malacate manual); web_selfservice: covers automáticas para cajas del Inliner",
+      "status": "publicado",
+      "note": "Si las cubiertas automáticas son de serie no está publicado; se tratan como opción (supuesto)."
+    },
+    {
+      "id": "vibrators",
+      "group": "hoppers",
+      "type": "quantity",
+      "min": 0,
+      "max_rule": "aggregate_hoppers.count o inliner boxes",
+      "visual": "Motor vibrador en el lateral de cada tolva/caja",
+      "source": "brochure_digital_2026",
+      "ref": "p.20–21 'Vibrator MVE 100/3'; web_selfservice: vibrador para cajas del Inliner",
+      "status": "publicado"
+    },
+    {
+      "id": "bulk_bag_splitters",
+      "group": "hoppers",
+      "type": "quantity",
+      "min": 0,
+      "max_rule": "aggregate_hoppers.count o inliner boxes",
+      "visual": "Cuchilla rompe-bolsas sobre la tolva",
+      "source": "brochure_digital_2026",
+      "ref": "p.20–21 'Bulk Bag Splitters'",
+      "status": "publicado",
+      "note": "Precio por unidad; cantidad máxima = tolvas (supuesto)."
+    },
+    {
+      "id": "moisture_probes",
+      "group": "dosing",
+      "type": "quantity",
+      "min": 0,
+      "max": 5,
+      "max_rule": "min(5, tolvas o cajas)",
+      "max_rule_status": "supuesto",
+      "visual": "ninguno",
+      "source": "web_selfservice",
+      "ref": "hasta 5 sondas de humedad; onepager: hasta 5",
+      "status": "publicado"
+    },
+    {
+      "id": "additive_pumps",
+      "group": "dosing",
+      "type": "quantity",
+      "min": 0,
+      "max": 4,
+      "visual": "Un IBC por bomba",
+      "source": "web_selfservice",
+      "ref": "hasta 4 bombas de aditivo; brochure p.20–21 'Additive pump and flow meter'",
+      "status": "publicado"
+    },
+    {
+      "id": "fibre_dispenser",
+      "group": "dosing",
+      "type": "boolean",
+      "visual": "Dosificador junto al mezclador",
+      "source": "brochure_digital_2026",
+      "ref": "p.20–21 'Fibre dispenser'",
+      "status": "publicado"
+    },
+    {
+      "id": "cement_preweighing",
+      "group": "dosing",
+      "type": "boolean",
+      "visual": "ninguno",
+      "source": "web_fmodel",
+      "ref": "silo de cemento con prepesaje opcional (±1 %)",
+      "status": "publicado"
+    },
+    {
+      "id": "silo_weighing_cells",
+      "group": "dosing",
+      "type": "boolean",
+      "visual": "ninguno",
+      "source": "web_silos",
+      "ref": "celdas de pesaje opcionales",
+      "status": "publicado"
+    },
+    {
+      "id": "dust_filter",
+      "group": "mixer",
+      "type": "boolean",
+      "visual": "Filtro cilíndrico sobre el mezclador",
+      "source": "brochure_digital_2026",
+      "ref": "p.20–21 'Dust filter for the mixer'",
+      "status": "publicado"
+    },
+    {
+      "id": "wattmeter",
+      "group": "mixer",
+      "type": "boolean",
+      "visual": "ninguno",
+      "source": "brochure_digital_2026",
+      "ref": "p.20–21 'Wattmeter'",
+      "status": "publicado"
+    },
+    {
+      "id": "frequency_converter",
+      "group": "mixer",
+      "type": "boolean",
+      "visual": "ninguno",
+      "source": "brochure_digital_2026",
+      "ref": "p.20–21 'Frequency converter'",
+      "status": "publicado"
+    },
+    {
+      "id": "noise_isolation",
+      "group": "mixer",
+      "type": "boolean",
+      "visual": "ninguno",
+      "source": "brochure_digital_2026",
+      "ref": "p.20–21 'Noise Isolation'",
+      "status": "publicado"
+    },
+    {
+      "id": "recycled_water_pump",
+      "group": "water",
+      "type": "boolean",
+      "visual": "Bomba pequeña junto al tanque",
+      "source": "brochure_digital_2026",
+      "ref": "p.20–21 'Recycled Water Pump to Cleaning System'; web_drivethru: fibo Loop (2026)",
+      "status": "publicado"
+    },
+    {
+      "id": "telescopic_chute",
+      "group": "water",
+      "type": "boolean",
+      "visual": "Aleja el tanque 2 m y agrega una canaleta",
+      "source": "brochure_digital_2026",
+      "ref": "p.20–21 'Telescopic Chute for Recycling Tank'",
+      "status": "publicado"
+    },
+    {
+      "id": "ph_neutraliser",
+      "group": "water",
+      "type": "boolean",
+      "visual": "Gabinete junto al tanque",
+      "source": "brochure_digital_2026",
+      "ref": "p.20–21 'pH Neutraliser'",
+      "status": "publicado"
+    },
+    {
+      "id": "extra_water_storage",
+      "group": "water",
+      "type": "boolean",
+      "visual": "Tanque adicional contiguo",
+      "source": "web_recycling",
+      "ref": "posible capacidad extra de almacenamiento",
+      "status": "publicado"
+    },
+    {
+      "id": "winter_package",
+      "group": "winter",
+      "type": "boolean",
+      "visual": "ninguno",
+      "source": "web_winter",
+      "ref": "cinta calefactora, calefactores radiantes, tanque de agua aislado y calefaccionado; web_selfservice: hasta −5 °C de noche y −10 °C por períodos cortos",
+      "status": "publicado"
+    },
+    {
+      "id": "water_heater",
+      "group": "winter",
+      "type": "boolean",
+      "visual": "ninguno",
+      "source": "brochure_digital_2026",
+      "ref": "p.20–21 'Water heater'",
+      "status": "publicado"
+    },
+    {
+      "id": "water_temp_sensor",
+      "group": "winter",
+      "type": "boolean",
+      "visual": "ninguno",
+      "source": "brochure_digital_2026",
+      "ref": "p.20–21 'Temperature sensor for the water tank'",
+      "status": "publicado"
+    },
+    {
+      "id": "silo_size",
+      "group": "cement",
+      "type": "select",
+      "values": [
+        "30",
+        "57"
+      ],
+      "visual": "Cambia diámetro y altura del silo",
+      "source": "web_selfservice",
+      "ref": "30 m³ (web_selfservice); 57 m³ = máximo vertical en web_silos",
+      "status": "publicado"
+    },
+    {
+      "id": "big_bag_silo",
+      "group": "cement",
+      "type": "boolean",
+      "visual": "Silo big bag de 3 m³ junto al silo de cemento",
+      "source": "web_silos",
+      "ref": "silo big bag 3 m³; caso Fielden: big bag para arena seca",
+      "status": "publicado"
+    },
+    {
+      "id": "conveyor_type",
+      "group": "conveyor",
+      "type": "select",
+      "values": [
+        "hydraulic_1000",
+        "fixed_1000",
+        "fixed_800"
+      ],
+      "visual": "Ancho de banda y cilindro hidráulico",
+      "source": "web_selfservice",
+      "ref": "tabla de cintas",
+      "status": "publicado"
+    },
+    {
+      "id": "conveyor_length",
+      "group": "conveyor",
+      "type": "select",
+      "values": [
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "allowed_by": {
+        "conveyor_type": {
+          "hydraulic_1000": [
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "fixed_1000": [
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          "fixed_800": [
+            6,
+            8,
+            10,
+            12
+          ]
+        }
+      },
+      "on_conflict": "ajustar al largo permitido más cercano y avisar",
+      "visual": "Largo de la cinta; mueve kiosco y carril",
+      "source": "web_selfservice",
+      "ref": "brochure p.18–19 es más restrictivo (hidráulica 10/12/14; fijas desde 8 m)",
+      "status": "publicado"
+    },
+    {
+      "id": "discharge_height",
+      "group": "conveyor",
+      "type": "range",
+      "min": 1.4,
+      "max": 4.6,
+      "step": 0.1,
+      "unit": "m",
+      "price": "no afecta",
+      "visual": "Altura de salida de la cinta (anima el cilindro)",
+      "source": "brochure_digital_2026",
+      "ref": "p.19 salida mín. 1,4 / máx. 4,6 m (hidráulica)",
+      "status": "publicado",
+      "note": "En cintas fijas la altura se elige al instalar (brochure: 'Adjustable')."
+    },
+    {
+      "id": "pivoting_conveyor",
+      "group": "conveyor",
+      "type": "boolean",
+      "visual": "Muestra la segunda posición de descarga",
+      "source": "case_jjbolger",
+      "ref": "robotic pivoting conveyor, dos puntos de descarga",
+      "status": "publicado"
+    },
+    {
+      "id": "minimix_kit",
+      "group": "conveyor",
+      "type": "boolean",
+      "requires": [
+        {
+          "option": "conveyor_type",
+          "equals": "hydraulic_1000",
+          "status": "supuesto"
+        }
+      ],
+      "visual": "Fija la salida en 3,6 m",
+      "source": "case_minimix",
+      "ref": "bypass que eleva la cinta a 3,6 m, segunda salida de agua y caudalímetros extra",
+      "status": "publicado"
+    },
+    {
+      "id": "aggregate_bypass_conveyor",
+      "group": "conveyor",
+      "type": "boolean",
+      "applies_to": [
+        "FP"
+      ],
+      "visual": "Cinta lateral desde el Inliner para venta de áridos sueltos",
+      "source": "case_tplg",
+      "ref": "fibo Collect + Aggregates; brochure p.8–9 'Add loose aggregates'",
+      "status": "publicado"
+    },
+    {
+      "id": "payment_card",
+      "group": "payment",
+      "type": "included",
+      "visual": "Terminal de tarjeta en el kiosco",
+      "source": "case_recycled_sand",
+      "ref": "'Pay by card to start the mixing process'",
+      "status": "publicado",
+      "note": "Incluido de serie: supuesto."
+    },
+    {
+      "id": "payment_rfid",
+      "group": "payment",
+      "type": "boolean",
+      "visual": "Lector RFID en el kiosco",
+      "source": "brochure_digital_2026",
+      "ref": "p.11 RFID tokens",
+      "status": "publicado"
+    },
+    {
+      "id": "payment_pos_barcode",
+      "group": "payment",
+      "type": "boolean",
+      "visual": "Lector de código de barras en el kiosco",
+      "source": "brochure_digital_2026",
+      "ref": "p.11 POS-generated barcodes",
+      "status": "publicado"
+    },
+    {
+      "id": "payment_manager",
+      "group": "payment",
+      "type": "boolean",
+      "visual": "ninguno",
+      "source": "web_software",
+      "ref": "Payment Manager, add-on para fibo Collect",
+      "status": "publicado"
+    },
+    {
+      "id": "fibo_link",
+      "group": "payment",
+      "type": "included",
+      "visual": "ninguno",
+      "source": "onepager",
+      "ref": "remote monitoring included; web_comparison: monitoreo remoto vía fibo Link",
+      "status": "publicado",
+      "note": "La página del modelo F lo da como licencia opcional."
+    },
+    {
+      "id": "api_integration",
+      "group": "payment",
+      "type": "boolean",
+      "visual": "ninguno",
+      "source": "onepager",
+      "ref": "API / integración con terceros opcional",
+      "status": "publicado"
+    },
+    {
+      "id": "self_cleaning",
+      "group": "water",
+      "type": "included",
+      "visual": "ninguno",
+      "source": "web_comparison",
+      "ref": "lavado automático de serie",
+      "status": "publicado"
+    },
+    {
+      "id": "water_recycling",
+      "group": "water",
+      "type": "included",
+      "visual": "Tanque de 3 cámaras",
+      "source": "web_comparison",
+      "ref": "reciclaje en circuito cerrado de serie",
+      "status": "publicado"
+    },
+    {
+      "id": "generator",
+      "group": "power",
+      "type": "boolean",
+      "size_by_mixer": {
+        "1200": 65,
+        "1800": 100,
+        "2200": 150
+      },
+      "size_status": {
+        "1200": "publicado",
+        "1800": "publicado",
+        "2200": "supuesto"
+      },
+      "visual": "Grupo electrógeno carrozado",
+      "source": "web_fmodel",
+      "ref": "grupos diésel opcionales 30–200 kVA; brochure p.14–16: 65 / 100 kVA",
+      "status": "publicado"
+    },
+    {
+      "id": "custom_color",
+      "group": "appearance",
+      "type": "color",
+      "presets": [
+        "fibo_yellow",
+        "ral_9010",
+        "ral_5010",
+        "ral_6005",
+        "ral_7016",
+        "ral_3020"
+      ],
+      "priced_when": "preset distinto de fibo_yellow",
+      "visual": "Pinta planta, tolvas, silo y tanque",
+      "source": "brochure_digital_2026",
+      "ref": "p.20–21 'Customized color'",
+      "status": "publicado"
+    }
+  ],
+  "defaults": {
+    "model": "F1200",
+    "model_reason": {
+      "value": "modelo más frecuente en los casos de clientes",
+      "source": "case_thorncliffe",
+      "status": "estimado"
+    },
+    "inliner_config": "15x3",
+    "fs_application": "concrete_screed",
+    "hopper_extended_sides": false,
+    "hopper_cover": "none",
+    "vibrators": 0,
+    "bulk_bag_splitters": 0,
+    "moisture_probes": 0,
+    "additive_pumps": 0,
+    "fibre_dispenser": false,
+    "cement_preweighing": false,
+    "silo_weighing_cells": false,
+    "dust_filter": false,
+    "wattmeter": false,
+    "frequency_converter": false,
+    "noise_isolation": false,
+    "recycled_water_pump": false,
+    "telescopic_chute": false,
+    "ph_neutraliser": false,
+    "extra_water_storage": false,
+    "winter_package": false,
+    "water_heater": false,
+    "water_temp_sensor": false,
+    "silo_size": "30",
+    "big_bag_silo": false,
+    "conveyor_type": "hydraulic_1000",
+    "conveyor_length": 10,
+    "discharge_height": 2.2,
+    "pivoting_conveyor": false,
+    "minimix_kit": false,
+    "aggregate_bypass_conveyor": false,
+    "payment_rfid": false,
+    "payment_pos_barcode": false,
+    "payment_manager": false,
+    "api_integration": false,
+    "generator": false,
+    "custom_color": "fibo_yellow",
+    "view": {
+      "show_vehicle": true,
+      "show_dimensions": false,
+      "auto_rotate": false,
+      "quality": "auto",
+      "camera": "overview"
+    }
+  },
+  "pricing": {
+    "currency": "EUR",
+    "locale": "en-IE",
+    "basis_es": "Precio ex works, sin IVA, sin transporte, obra civil, montaje ni puesta en marcha.",
+    "published_by_fibo": "no publicado",
+    "status": "estimado",
+    "uncertainty_pct": 20,
+    "rounding": 500,
+    "disclaimer_ui_key": "price.disclaimer",
+    "method_es": "Precio base = redondeo a 5.000 de [117.651 (FP1200 nuevo, aviso de venta) + (peso de ficha − 3.500 kg) × 13 €/kg + 105.000 (paquete Collect)]. Detalle en investigacion-fibo-collect.md, sección A.5.",
+    "anchors": [
+      {
+        "item": "fibo intercon FP1200",
+        "year": 2026,
+        "condition": "nuevo",
+        "price": 117651,
+        "currency": "EUR",
+        "also": "USD 125,887 / GBP 97,773",
+        "country": "Lituania (Kaunas)",
+        "seller": "concesionario",
+        "source": "listing_pe_fp1200",
+        "status": "publicado"
+      },
+      {
+        "item": "fibo intercon B 1200",
+        "year": 2010,
+        "condition": "usado, reacondicionado",
+        "price": 69000,
+        "currency": "EUR",
+        "terms": "EXW + IVA",
+        "country": "Suiza (Buchs)",
+        "stated_new_price": {
+          "value": 230000,
+          "currency": "CHF"
+        },
+        "source": "listing_ms_b1200",
+        "status": "publicado"
+      },
+      {
+        "item": "fibo intercon F2200",
+        "year": null,
+        "condition": "nuevo",
+        "price": null,
+        "note": "precio a consultar",
+        "country": "Lituania (Kaunas)",
+        "source": "listing_ml_f2200",
+        "status": "no publicado"
+      },
+      {
+        "item": "FIBO FS1800",
+        "year": 2024,
+        "condition": "usado",
+        "price": null,
+        "note": "precio oculto / a consultar",
+        "country": "Estonia",
+        "source": "listing_ts24_fs1800",
+        "status": "no publicado"
+      },
+      {
+        "item": "fibo B1800",
+        "year": 2022,
+        "condition": "subasta",
+        "price": null,
+        "note": "terminó sin ofertas; no alcanzó la reserva",
+        "country": "Dinamarca",
+        "source": "listing_fymas_b1800",
+        "status": "no publicado"
+      }
+    ],
+    "fx_assumptions": {
+      "CHF_per_EUR_2010_avg": 1.38,
+      "CHF_per_EUR_2026": 0.94,
+      "status": "supuesto"
+    },
+    "collect_package_breakdown": {
+      "cement_silo_30m3_with_screw": 30000,
+      "hydraulic_conveyor_1000_10m": 25000,
+      "kiosk_card_terminal_software": 20000,
+      "automatic_washing_system": 12000,
+      "recycling_tank": 18000,
+      "total": 105000,
+      "status": "supuesto",
+      "note": "Orden de magnitud por componente; sin fuente de mercado."
+    },
+    "marginal_steel_eur_per_kg": {
+      "value": 13,
+      "status": "supuesto"
+    },
+    "base_includes": [
+      "plant",
+      "control_system",
+      "mixer_self_cleaning",
+      "cement_silo_30",
+      "cement_screw",
+      "conveyor_hydraulic_1000_10m",
+      "kiosk_card_payment",
+      "water_recycling_tank",
+      "fibo_link"
+    ],
+    "models": {
+      "FS1200": {
+        "base": 250000,
+        "weight_used_kg": 5500,
+        "status": "estimado",
+        "published": "no publicado"
+      },
+      "FS1800": {
+        "base": 275000,
+        "weight_used_kg": 7500,
+        "status": "estimado",
+        "published": "no publicado",
+        "note": "Peso de la columna 'F1800' de ds_fs (brochure: 6.500 kg)."
+      },
+      "F1200": {
+        "base": 275000,
+        "weight_used_kg": 7500,
+        "status": "estimado",
+        "published": "no publicado"
+      },
+      "F1800": {
+        "base": 300000,
+        "weight_used_kg": 9500,
+        "status": "estimado",
+        "published": "no publicado"
+      },
+      "F2200": {
+        "base": 315000,
+        "weight_used_kg": 10500,
+        "status": "estimado",
+        "published": "no publicado"
+      },
+      "FP1200": {
+        "base": 225000,
+        "weight_used_kg": 3500,
+        "status": "estimado",
+        "published": "no publicado",
+        "note": "Sin Inliner (se suma aparte, obligatorio)."
+      },
+      "FP1800": {
+        "base": 240000,
+        "weight_used_kg": 5000,
+        "status": "estimado",
+        "published": "no publicado",
+        "note": "Sin Inliner."
+      },
+      "FP2200": {
+        "base": 260000,
+        "weight_used_kg": 6500,
+        "status": "estimado",
+        "published": "no publicado",
+        "note": "Sin Inliner."
+      }
+    },
+    "inliner_configs": {
+      "unit_prices": {
+        "box_10m3": 8500,
+        "box_15m3": 10500,
+        "box_25m3": 14000,
+        "weighing_belt_11_5m": 22000,
+        "weighing_belt_22_5_or_23_5m": 38000,
+        "status": "supuesto"
+      },
+      "10x4": {
+        "price": 56000,
+        "status": "estimado"
+      },
+      "10x6": {
+        "price": 89000,
+        "status": "estimado"
+      },
+      "10x8": {
+        "price": 106000,
+        "status": "estimado"
+      },
+      "15x3": {
+        "price": 53500,
+        "status": "estimado"
+      },
+      "15x6": {
+        "price": 101000,
+        "status": "estimado"
+      },
+      "25x3": {
+        "price": 64000,
+        "status": "estimado"
+      },
+      "25x6": {
+        "price": 122000,
+        "status": "estimado"
+      }
+    },
+    "options": {
+      "hopper_extended_sides": {
+        "price": 1800,
+        "unit": "per_hopper",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Chapa de acero adicional (~1,5 m³ de borde por tolva) + montaje."
+      },
+      "hopper_cover": {
+        "values": {
+          "none": 0,
+          "pvc_manual": 600,
+          "automated": 3500
+        },
+        "unit": "per_hopper",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "PVC: lona + malacate manual. Automática: lona enrollable motorizada + control."
+      },
+      "vibrators": {
+        "price": 1200,
+        "unit": "each",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Motovibrador industrial + cableado y llave."
+      },
+      "bulk_bag_splitters": {
+        "price": 2500,
+        "unit": "each",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Cuchilla y bastidor soldado."
+      },
+      "moisture_probes": {
+        "price": 3500,
+        "unit": "each",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Sonda de humedad por microondas + integración al control."
+      },
+      "additive_pumps": {
+        "price": 4500,
+        "unit": "each",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Bomba dosificadora + caudalímetro electromagnético (publicado: 'pump and flow meter')."
+      },
+      "fibre_dispenser": {
+        "price": 9000,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Dosificador automático de fibra sintética."
+      },
+      "cement_preweighing": {
+        "price": 8000,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Tolva de prepesaje con celdas."
+      },
+      "silo_weighing_cells": {
+        "price": 5500,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "3–4 celdas de carga + electrónica."
+      },
+      "dust_filter": {
+        "price": 6000,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Filtro de mangas compacto."
+      },
+      "wattmeter": {
+        "price": 2000,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Medidor de potencia + software."
+      },
+      "frequency_converter": {
+        "price": 5500,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Variador para motor de 18,5–55 kW."
+      },
+      "noise_isolation": {
+        "price": 7000,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Gabinete insonorizado bajo el tablero."
+      },
+      "recycled_water_pump": {
+        "price": 4500,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Bomba + cañerías al sistema de limpieza."
+      },
+      "telescopic_chute": {
+        "price": 2000,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Canaleta telescópica de acero."
+      },
+      "ph_neutraliser": {
+        "price": 6500,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Dosificación de CO2/ácido con sensor de pH."
+      },
+      "extra_water_storage": {
+        "price": 5000,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Tanque adicional."
+      },
+      "winter_package": {
+        "price": 8500,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Cinta calefactora, aislación, calefactor radiante y tanque calefaccionado."
+      },
+      "water_heater": {
+        "price": 2500,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Resistencia con termostato y llave."
+      },
+      "water_temp_sensor": {
+        "price": 600,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Sensor + entrada al PLC."
+      },
+      "silo_size": {
+        "values": {
+          "30": 0,
+          "57": 12000
+        },
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Diferencia de acero de ~27 m³ adicionales de silo."
+      },
+      "big_bag_silo": {
+        "price": 12000,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Bastidor big bag + tornillo Ø193."
+      },
+      "conveyor_type": {
+        "values": {
+          "hydraulic_1000": 0,
+          "fixed_1000": -9000,
+          "fixed_800": -11000
+        },
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Descuento por quitar cilindro hidráulico, central y automatismo de altura."
+      },
+      "conveyor_length": {
+        "values": {
+          "6": -4000,
+          "8": -2000,
+          "10": 0,
+          "12": 2500,
+          "14": 5000
+        },
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "~1.250 € por metro de bastidor, banda y rodillos (base 10 m)."
+      },
+      "pivoting_conveyor": {
+        "price": 22000,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Corona de giro motorizada + control de posición + segunda salida."
+      },
+      "minimix_kit": {
+        "price": 9500,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Bypass de altura, segunda salida de agua y caudalímetros extra (caso Dutton)."
+      },
+      "aggregate_bypass_conveyor": {
+        "price": 18000,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Cinta adicional de ~8 m con tolva de descarga."
+      },
+      "payment_card": {
+        "price": 0,
+        "unit": "included",
+        "status": "supuesto"
+      },
+      "payment_rfid": {
+        "price": 3500,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Lector RFID + lote inicial de tokens + software."
+      },
+      "payment_pos_barcode": {
+        "price": 4500,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Lector + integración con el POS de la tienda."
+      },
+      "payment_manager": {
+        "price": 2500,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Licencia de software (pago único, supuesto)."
+      },
+      "api_integration": {
+        "price": 5000,
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Horas de integración."
+      },
+      "fibo_link": {
+        "price": 0,
+        "unit": "included",
+        "status": "publicado",
+        "note": "Monitoreo remoto incluido según onepager."
+      },
+      "self_cleaning": {
+        "price": 0,
+        "unit": "included",
+        "status": "publicado"
+      },
+      "water_recycling": {
+        "price": 0,
+        "unit": "included",
+        "status": "publicado"
+      },
+      "generator": {
+        "values_by_kva": {
+          "65": 18000,
+          "100": 24000,
+          "150": 32000
+        },
+        "unit": "fixed",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Orden de magnitud de grupos diésel insonorizados de 65–150 kVA en Europa (supuesto)."
+      },
+      "custom_color": {
+        "price": 3500,
+        "unit": "fixed",
+        "applies_when": "preset != fibo_yellow",
+        "status": "estimado",
+        "published": "no publicado",
+        "method": "Cambio de línea de pintura."
+      }
+    },
+    "per_hopper_count_rule": "FS/F: aggregate_hoppers.count; FP: cajas de la configuración Inliner."
+  },
+  "ui": {
+    "app": {
+      "title": "fibo Collect Configurator",
+      "subtitle": "Configure your drive-thru station for concrete, mortar and screed",
+      "product_note": "fibo Collect is a self-service collection station built on fibo compact batching plants.",
+      "demo_note": "Concept demo. Specifications come from public fibo intercon documents; some dimensions and all prices are estimates.",
+      "loading": "Loading 3D view…",
+      "webgl_fallback": "Your browser cannot display the 3D view. You can still configure the station and order it.",
+      "skip_to_options": "Skip to options",
+      "skip_to_summary": "Skip to summary",
+      "update_available": "A new version of the configurator is available.",
+      "update_reload": "Reload",
+      "updating_3d": "Updating 3D view…",
+      "restoring_3d": "Restoring 3D view…",
+      "gpu_fatal": "The 3D view stopped. Your configuration is safe.",
+      "gpu_retry": "Reload 3D view",
+      "brand_name": "fibo intercon",
+      "logo_alt": "fibo intercon",
+      "loading_progress": "Loading 3D view",
+      "share_short": "Share",
+      "concept": "Concept demo",
+      "restored": "Your last configuration was restored.",
+      "restore_start_new": "Start new",
+      "restore_dismiss": "Dismiss"
+    },
+    "groups": {
+      "model": "Plant model",
+      "hoppers": "Aggregate hoppers",
+      "dosing": "Dosing and moisture",
+      "mixer": "Mixer",
+      "water": "Cleaning and water recycling",
+      "winter": "Cold weather",
+      "cement": "Cement silo",
+      "conveyor": "Discharge conveyor",
+      "payment": "Kiosk, payment and software",
+      "power": "Power supply",
+      "appearance": "Appearance"
+    },
+    "models": {
+      "FS1200": {
+        "label": "FS1200",
+        "description": "2 hoppers, 1,200 L mixer. Compact choice for smaller yards."
+      },
+      "FS1800": {
+        "label": "FS1800",
+        "description": "2 hoppers, 1,800 L mixer."
+      },
+      "F1200": {
+        "label": "F1200",
+        "description": "4 hoppers, 1,200 L mixer. Concrete, mortar and screed."
+      },
+      "F1800": {
+        "label": "F1800",
+        "description": "4 hoppers, 1,800 L mixer."
+      },
+      "F2200": {
+        "label": "F2200",
+        "description": "4 hoppers, 2,200 L mixer."
+      },
+      "FP1200": {
+        "label": "FP1200 + Inliner",
+        "description": "Stand-alone 1,200 L mixer fed by an Inliner of aggregate boxes."
+      },
+      "FP1800": {
+        "label": "FP1800 + Inliner",
+        "description": "Stand-alone 1,800 L mixer fed by an Inliner."
+      },
+      "FP2200": {
+        "label": "FP2200 + Inliner",
+        "description": "Stand-alone 2,200 L mixer fed by an Inliner."
+      }
+    },
+    "inliner_configs": {
+      "label": "Inliner configuration",
+      "10x4": "4 boxes × 10 m³ (40 m³)",
+      "10x6": "6 boxes × 10 m³ (60 m³)",
+      "10x8": "8 boxes × 10 m³ (80 m³)",
+      "15x3": "3 boxes × 15 m³ (45 m³)",
+      "15x6": "6 boxes × 15 m³ (90 m³)",
+      "25x3": "3 boxes × 25 m³ (75 m³)",
+      "25x6": "6 boxes × 25 m³ (150 m³)"
+    },
+    "options": {
+      "fs_application": {
+        "label": "Application",
+        "values": {
+          "concrete_screed": "Concrete and screed",
+          "mortar_screed": "Mortar and screed"
+        }
+      },
+      "hopper_extended_sides": {
+        "label": "Extended hopper sides",
+        "description": "Adds 1.5 m³ per hopper (3.9 m³ each)."
+      },
+      "hopper_cover": {
+        "label": "Hopper covers",
+        "values": {
+          "none": "None",
+          "pvc_manual": "PVC water protection cover (manual winch)",
+          "automated": "Fully automated hopper covers"
+        }
+      },
+      "vibrators": {
+        "label": "Hopper vibrators",
+        "description": "Vibrator MVE 100/3 to empty sand from the hopper."
+      },
+      "bulk_bag_splitters": {
+        "label": "Bulk bag splitters",
+        "description": "Safe unloading of bagged sand and aggregates."
+      },
+      "moisture_probes": {
+        "label": "Moisture probes",
+        "description": "Measure moisture in sand and aggregates and adjust water automatically."
+      },
+      "additive_pumps": {
+        "label": "Additive pumps",
+        "description": "Dosing pump with electromagnetic flow meter, one per additive."
+      },
+      "fibre_dispenser": {
+        "label": "Fibre dispenser",
+        "description": "Automated synthetic fibre dosing."
+      },
+      "cement_preweighing": {
+        "label": "Cement pre-weighing",
+        "description": "Pre-weighed cement dosing (±1%)."
+      },
+      "silo_weighing_cells": {
+        "label": "Silo weighing cells",
+        "description": "Load cells to monitor cement stock."
+      },
+      "dust_filter": {
+        "label": "Mixer dust filter",
+        "description": "Reduces cement dust during dosing."
+      },
+      "wattmeter": {
+        "label": "Wattmeter",
+        "description": "Measures mixer motor load."
+      },
+      "frequency_converter": {
+        "label": "Frequency converter",
+        "description": "Variable mixer speed."
+      },
+      "noise_isolation": {
+        "label": "Noise isolation",
+        "description": "Motors housed in a sound-insulated cabinet."
+      },
+      "recycled_water_pump": {
+        "label": "Recycled water to cleaning system",
+        "description": "Reuses recycled water for mixer cleaning."
+      },
+      "telescopic_chute": {
+        "label": "Telescopic chute for recycling tank",
+        "description": "Lets the recycling tank sit away from the machine."
+      },
+      "ph_neutraliser": {
+        "label": "pH neutraliser",
+        "description": "Balances the pH of excess water."
+      },
+      "extra_water_storage": {
+        "label": "Extra water storage",
+        "description": "Additional recycled water capacity."
+      },
+      "winter_package": {
+        "label": "Winter package",
+        "description": "Trace heating, insulation and heated cabinet."
+      },
+      "water_heater": {
+        "label": "Water heater",
+        "description": "Electric frost protection for the water tank."
+      },
+      "water_temp_sensor": {
+        "label": "Water temperature sensor",
+        "description": "Monitors water tank temperature."
+      },
+      "silo_size": {
+        "label": "Cement silo size",
+        "values": {
+          "30": "30 m³ vertical silo",
+          "57": "57 m³ vertical silo"
+        }
+      },
+      "big_bag_silo": {
+        "label": "Big bag silo (3 m³)",
+        "description": "Extra silo for bagged dry materials."
+      },
+      "conveyor_type": {
+        "label": "Conveyor type",
+        "values": {
+          "hydraulic_1000": "Hydraulic, 1.0 m belt (self-adjusting)",
+          "fixed_1000": "Fixed, 1.0 m belt",
+          "fixed_800": "Fixed, 0.8 m belt"
+        }
+      },
+      "conveyor_length": {
+        "label": "Conveyor length",
+        "value_format": "{value} m"
+      },
+      "discharge_height": {
+        "label": "Discharge height",
+        "value_format": "{value} m",
+        "description": "Visual only. Hydraulic range 1.4–4.6 m."
+      },
+      "pivoting_conveyor": {
+        "label": "Pivoting conveyor (second discharge point)",
+        "description": "Robotic pivot to serve two discharge points."
+      },
+      "minimix_kit": {
+        "label": "Mini mix truck loading",
+        "description": "Raises the conveyor to 3.6 m to load a mini mix truck."
+      },
+      "aggregate_bypass_conveyor": {
+        "label": "Loose aggregate bypass conveyor",
+        "description": "Sell loose aggregates directly from the Inliner."
+      },
+      "payment_card": {
+        "label": "Card payment terminal"
+      },
+      "payment_rfid": {
+        "label": "RFID tokens",
+        "description": "Fast access for regular customers."
+      },
+      "payment_pos_barcode": {
+        "label": "In-store POS barcode",
+        "description": "Pay at the counter, scan the barcode at the kiosk."
+      },
+      "payment_manager": {
+        "label": "Payment Manager",
+        "description": "Payment management add-on."
+      },
+      "fibo_link": {
+        "label": "fibo Link remote monitoring"
+      },
+      "api_integration": {
+        "label": "API / third-party integration"
+      },
+      "self_cleaning": {
+        "label": "Self-cleaning mixer"
+      },
+      "water_recycling": {
+        "label": "Closed-loop water recycling"
+      },
+      "generator": {
+        "label": "Diesel generator",
+        "value_format": "{kva} kVA"
+      },
+      "custom_color": {
+        "label": "Plant color",
+        "values": {
+          "fibo_yellow": "fibo yellow (standard)",
+          "ral_9010": "Pure white (RAL 9010)",
+          "ral_5010": "Gentian blue (RAL 5010)",
+          "ral_6005": "Moss green (RAL 6005)",
+          "ral_7016": "Anthracite (RAL 7016)",
+          "ral_3020": "Traffic red (RAL 3020)"
+        }
+      }
+    },
+    "badges": {
+      "included": "Included",
+      "estimated": "Estimated",
+      "not_available": "Not available for this model",
+      "requires": "Requires {option}",
+      "adjusted": "Adjusted to {value} for this conveyor type"
+    },
+    "messages": {
+      "conveyor_length_adjusted": "Conveyor length changed to {value} m, the nearest length available for this conveyor type.",
+      "minimix_requires_hydraulic": "Mini mix truck loading needs the hydraulic conveyor.",
+      "option_unavailable_for_model": "{option} is not available for the {model}.",
+      "fp_requires_inliner": "FP models need an Inliner configuration.",
+      "minimix_requires_longer": "Mini mix truck loading needs a longer conveyor (8 m or more).",
+      "pivot_requires_longer": "Pivoting conveyor needs a longer conveyor at this discharge height.",
+      "discharge_height_lowered": "Discharge height lowered to {value} m: a {length} m conveyor reaches up to that height.",
+      "discharge_height_cap": "Up to {max} m with a {length} m conveyor — choose a longer conveyor for more height."
+    },
+    "price": {
+      "heading": "Price",
+      "base": "Base station ({model})",
+      "base_includes": "Includes plant, 30 m³ cement silo, hydraulic 10 m conveyor, kiosk with card payment, self-cleaning mixer, water recycling and fibo Link.",
+      "inliner": "Inliner {config}",
+      "line_quantity": "{qty} × {unit}",
+      "per_hopper": "per hopper",
+      "included": "Included",
+      "total": "Total",
+      "disclaimer": "Indicative price, subject to confirmation by fibo",
+      "terms": "Ex works, excluding VAT, freight, groundworks and installation.",
+      "live_region_update": "Total updated: {total}",
+      "option_value": "{label}: {value}",
+      "show_details": "Show price details",
+      "hide_details": "Hide price details",
+      "included_list": "Included: {items}",
+      "show_all": "Show all ({count})",
+      "show_less": "Show fewer",
+      "indicative": "Indicative price",
+      "details": "Price details",
+      "summary": "Summary",
+      "close_details": "Close price details",
+      "collapse": "Collapse price card",
+      "expand": "Expand price card",
+      "total_label": "Indicative total"
+    },
+    "summary": {
+      "heading": "Configuration summary",
+      "model": "Model",
+      "mixer": "Mixer",
+      "output": "Output",
+      "hoppers": "Aggregate storage",
+      "conveyor": "Conveyor",
+      "silo": "Cement silo",
+      "payment": "Payment",
+      "options": "Options",
+      "footprint": "Minimum site (published)",
+      "plant_dimensions": "Plant W × H × L",
+      "power": "Power",
+      "total": "Indicative total",
+      "copy": "Copy summary",
+      "copied": "Summary copied",
+      "application": "Application",
+      "inliner": "Inliner",
+      "none": "None",
+      "mixer_format": "{gross} L ({net} L net)",
+      "output_format": "{min}–{max} m³/h",
+      "hoppers_format": "{count} × {volume} m³",
+      "conveyor_format": "{type}, {length} m, outlet at {height} m",
+      "dimensions_format": "{w} × {h} × {l} m",
+      "power_format": "{kva} kVA, {amps} A, {voltage}",
+      "footprint_format": "{w} × {l} m ({area} m²)",
+      "close": "Close",
+      "breakdown": "Price breakdown",
+      "share": "Share",
+      "extras_one": "1 extra",
+      "extras_many": "{count} extras",
+      "no_extras": "No extras",
+      "options_subtotal": "Options subtotal",
+      "conveyor_short": "{type}, {length} m"
+    },
+    "quote": {
+      "button": "Order",
+      "dialog_title": "Order",
+      "intro": "Send this configuration and indicative price to fibo. You will receive a confirmed offer.",
+      "fields": {
+        "name": "Full name",
+        "company": "Company",
+        "email": "Email",
+        "phone": "Phone (optional)",
+        "country": "Country",
+        "message": "Message (optional)"
+      },
+      "consent": "I agree that fibo may contact me about this order.",
+      "submit": "Send order",
+      "cancel": "Cancel",
+      "sending": "Sending…",
+      "success": "Thank you, your order has been sent. fibo will contact you shortly. Reference: {id}",
+      "error": "Sorry, something went wrong. Please try again later.",
+      "validation": {
+        "required": "This field is required.",
+        "email": "Enter a valid email address.",
+        "consent": "Please accept to continue."
+      },
+      "honeypot_label": "Leave this field empty",
+      "close": "Close",
+      "summary_heading": "Your configuration",
+      "email_subject": "Quote request · {model} · {total} · {company} ({country})",
+      "email_contact_heading": "Contact details",
+      "email_consent_given": "Consent to be contacted: yes",
+      "email_totals_differ": "Note: the client total ({client}) differs from the server total ({server}).",
+      "email_kicker": "fibo Collect configurator",
+      "email_title": "New quote request",
+      "email_open": "Open this configuration",
+      "email_date": "Date",
+      "email_request_id": "Request ID",
+      "email_model": "Model",
+      "email_total": "Indicative total",
+      "email_message": "Customer message",
+      "email_plant_heading": "Plant",
+      "email_options_heading": "Options",
+      "email_price_heading": "Price",
+      "email_reply_hint": "Reply to this email to answer {name} directly.",
+      "email_labels": {
+        "name": "Name",
+        "company": "Company",
+        "email": "Email",
+        "phone": "Phone",
+        "country": "Country"
+      }
+    },
+    "view": {
+      "camera_presets": "Camera views",
+      "overview": "Overview",
+      "plant": "Plant",
+      "conveyor": "Conveyor",
+      "kiosk": "Kiosk",
+      "silo": "Silo",
+      "reset": "Reset view",
+      "show_dimensions": "Show dimensions",
+      "show_vehicle": "Show vehicle for scale",
+      "auto_rotate": "Rotate automatically",
+      "quality": "Graphics quality",
+      "quality_auto": "Auto",
+      "quality_low": "Low",
+      "quality_high": "High",
+      "canvas_label": "3D view of the configured fibo Collect station. Use the camera buttons or drag to rotate.",
+      "dimension_estimated_suffix": "(est.)",
+      "quality_medium": "Medium",
+      "hide_options": "View options",
+      "dimension_labels": {
+        "plant_length": "L {value} m",
+        "plant_width": "W {value} m",
+        "plant_height": "H {value} m",
+        "silo_height": "Silo {value} m",
+        "conveyor_length": "Conveyor {value} m",
+        "outlet_height": "Outlet {value} m",
+        "inliner_length": "Inliner {value} m"
+      },
+      "toolbar_label": "View options",
+      "cameras": "Cameras",
+      "scene_label": "Scene",
+      "scene_site": "Site",
+      "scene_studio": "Studio",
+      "more": "More",
+      "capture": "Save image",
+      "fullscreen": "Full screen",
+      "exit_fullscreen": "Exit full screen",
+      "help": "Drag to rotate · Scroll or pinch to zoom",
+      "vehicle": "Vehicle",
+      "dimensions": "Dimensions",
+      "driver": "Driver's view",
+      "close_menu": "Close menu",
+      "credits": "Credits",
+      "inlet": "Conveyor inlet",
+      "action": "See it in action",
+      "action_stop": "Stop"
+    },
+    "units": {
+      "m": "m",
+      "m3": "m³",
+      "m3h": "m³/h",
+      "kw": "kW",
+      "kva": "kVA",
+      "kg": "kg",
+      "l": "L"
+    },
+    "footer": {
+      "sources": "Sources: fibo intercon brochures, datasheets and website.",
+      "privacy": "Your details are used only to process this order. Your last configuration is stored only in this browser."
+    },
+    "controls": {
+      "decrease": "Decrease {label}",
+      "increase": "Increase {label}",
+      "max": "Max. {max}",
+      "selected": "Selected",
+      "unit_each": "{price} each",
+      "inliner_boxes": "{boxes} × {volume} m³",
+      "inliner_total": "{total} m³ storage",
+      "standard": "Standard",
+      "locked": "Always included"
+    },
+    "tabs": {
+      "configure": "Configure",
+      "technical": "Technical data"
+    },
+    "steps": {
+      "model": {
+        "label": "Model",
+        "title": "Choose your plant",
+        "sub": "A compact fibo batching plant becomes your drive-thru station."
+      },
+      "aggregates": {
+        "label": "Aggregates",
+        "title": "Aggregates and dosing",
+        "sub": "Hopper options, moisture control and additives."
+      },
+      "mixing": {
+        "label": "Mixing & water",
+        "title": "Mixing, cleaning and water",
+        "sub": "Mixer extras, water recycling and cold-weather kit."
+      },
+      "cement": {
+        "label": "Cement & conveyor",
+        "title": "Cement silo and conveyor",
+        "sub": "Silo size and how concrete reaches the customer's vehicle."
+      },
+      "payment": {
+        "label": "Payment & power",
+        "title": "Kiosk, payment and power",
+        "sub": "How customers pay and how the station is powered."
+      },
+      "finish": {
+        "label": "Finish",
+        "title": "Finish and review",
+        "sub": "Choose the colour and review your station."
+      }
+    },
+    "nav": {
+      "previous": "Previous",
+      "next": "Next",
+      "next_to": "Next: {step}",
+      "step_of": "Step {n} of {total}"
+    },
+    "kpis": {
+      "mixer": "Mixer",
+      "output": "Output",
+      "storage": "Aggregates"
+    },
+    "compare": {
+      "button": "Compare",
+      "button_count": "Compare · {count}",
+      "save": "Save to compare",
+      "saved": "Saved as {name}.",
+      "tab_mine": "My configurations",
+      "tab_models": "Pre-built models",
+      "mine": {
+        "title": "Compare configurations",
+        "intro": "Save what you configure as A and B on this computer, keep changing the current one and compare price, specifications and options.",
+        "current": "Current",
+        "slot": "Configuration {slot}",
+        "saved_at": "Saved {date}",
+        "vs_current": "{delta} vs current",
+        "same_as_current": "Same price as current",
+        "price": "Price",
+        "base": "Base price",
+        "inliner": "Inliner",
+        "options_subtotal": "Options",
+        "total": "Indicative total",
+        "specs": "Specifications",
+        "model": "Model",
+        "application": "Application",
+        "silo": "Cement silo",
+        "conveyor": "Conveyor",
+        "color": "Plant colour",
+        "included": "Included",
+        "diff_only": "Show differences only",
+        "load": "Load this configuration",
+        "rename": "Rename",
+        "rename_label": "Name of configuration {slot}",
+        "remove": "Remove",
+        "copy_link": "Copy link",
+        "link_copied": "Link copied.",
+        "save_here": "Save current configuration here",
+        "save_as": "Save as {slot}",
+        "empty_slot": "Nothing saved in {slot} yet. Save the current configuration to compare it later.",
+        "empty_title": "Compare your own configurations",
+        "empty_1": "Configure a plant and press “Save to compare”: it becomes Configuration A.",
+        "empty_2": "Change the model or options and save again as Configuration B.",
+        "empty_3": "Keep configuring: open Compare to see Current, A and B side by side.",
+        "replace_title": "A and B are both saved. Replace one with the current configuration:",
+        "replace": "Replace {name}",
+        "cancel": "Cancel",
+        "load_unsaved": "Your current configuration is not saved. Save it before loading {name}?",
+        "load_save_first": "Save current as {slot}, then load",
+        "load_anyway": "Load without saving",
+        "memory_only": "Your browser blocks storage: saved configurations last until you close this tab.",
+        "thumb_alt": "3D view of {name}"
+      },
+      "title": "Compare models",
+      "intro": "All fibo Collect models side by side. Prices are indicative base prices.",
+      "select": "Select this model",
+      "current": "Current",
+      "from": "from {price}",
+      "inliner_note": "incl. smallest Inliner ({config})",
+      "rows": {
+        "storage": "Aggregate storage",
+        "hoppers": "Hoppers / boxes",
+        "mixer": "Mixer",
+        "output": "Output",
+        "dims": "W × H × L",
+        "weight": "Weight",
+        "power": "Power",
+        "site": "Minimum site",
+        "price": "Base price"
+      },
+      "hoppers_value": "{count} hoppers",
+      "inliner_value": "Inliner, {min}–{max} boxes",
+      "storage_inliner": "{min}–{max} m³",
+      "mixer_value": "{value} L",
+      "output_value": "{min}–{max} m³/h",
+      "storage_value": "{value} m³",
+      "weight_value": "{value} kg",
+      "power_value": "{value} kVA",
+      "site_value": "{w} × {l} m",
+      "estimated": "Estimated",
+      "close": "Close",
+      "feature": "Specification",
+      "legend": "Estimated · no mark = published by fibo"
+    },
+    "share": {
+      "button": "Share",
+      "title": "Share this configuration",
+      "intro": "Anyone with this link opens the same configuration.",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "close": "Close",
+      "link_label": "Configuration link"
+    },
+    "tech": {
+      "heading": "Technical data",
+      "intro": "Current configuration. Each value shows whether it is published by fibo or estimated.",
+      "dims_working": "Working W × H × L",
+      "dims_extended": "With extended sides",
+      "dims_transport": "Transport W × H × L",
+      "weight": "Weight",
+      "power": "Power supply",
+      "generator": "Recommended generator",
+      "site": "Minimum site",
+      "mixer": "Mixer (gross / net)",
+      "motor": "Mixer motor",
+      "output": "Output",
+      "storage": "Aggregate storage",
+      "water": "Water tank",
+      "conveyor": "Conveyor",
+      "silo": "Cement silo",
+      "status": {
+        "publicado": "Published",
+        "estimado": "Estimated",
+        "supuesto": "Assumption",
+        "no publicado": "Not published"
+      },
+      "col_item": "Item",
+      "col_value": "Value",
+      "col_status": "Status",
+      "motor_format": "{value} kW",
+      "litres_format": "{value} L",
+      "kg_format": "{value} kg",
+      "kva_format": "{value} kVA",
+      "belt_format": "{type}, {length} m",
+      "sources": "Sources"
+    },
+    "credits": {
+      "title": "Credits",
+      "intro": "Third-party media used in this demo. The fibo plant is modelled in code from public fibo intercon data.",
+      "close": "Close",
+      "items": {
+        "env": "Sky: “Kloofendal 48d Partly Cloudy” HDRI by Greg Zaal, Poly Haven (CC0). Field: “Aerial Grass Rock” texture by Rob Tuytel, Poly Haven (CC0).",
+        "models": "Road barriers, tyres, utility box, security camera, barrels, crates and cement bags: Poly Haven models (CC0).",
+        "tex": "Asphalt, gravel, galvanized steel and diamond plate textures: ambientCG (CC0).",
+        "basis": "Basis Universal transcoder: Binomial LLC (Apache 2.0).",
+        "font": "Noto Sans: Google (SIL Open Font License 1.1).",
+        "truck": "Truck cab: “LCT 3000 '95 - Low poly model” by Daniel Zhabotinsky (sketchfab.com/3d-models/lct-3000-95-low-poly-model-663a0953c038434a918cb85725c88ffa), CC BY 4.0, modified: cargo box replaced, badges and plates removed, textures recompressed."
+      }
+    },
+    "action": {
+      "button": "See it in action",
+      "stop": "Stop",
+      "replay": "Play again",
+      "phase_batching": "Weighing aggregates",
+      "phase_mixing": "Mixing",
+      "phase_conveying": "Conveyor running",
+      "phase_discharging": "Loading the vehicle",
+      "phase_finishing": "Finishing",
+      "phase_done": "Loaded",
+      "batch": "{volume} m³ batch",
+      "illustrative": "Illustrative sequence",
+      "live_start": "Loading sequence started: a {volume} m³ batch is mixed, conveyed and loaded into the vehicle. Illustrative sequence.",
+      "live_done": "Sequence finished: the vehicle is loaded with {volume} m³ of concrete.",
+      "live_stopped": "Sequence stopped.",
+      "live_reduced": "Animation skipped (reduced motion). The vehicle is shown loaded with {volume} m³ of concrete."
+    }
+  },
+  "visual_details": {
+    "status": "supuesto",
+    "source": null,
+    "note": "Detalles cosméticos para el render procedural. No son datos de fibo.",
+    "logo_word": "fibo",
+    "hopper": {
+      "straight_wall_height": 0.75,
+      "outlet_size": 0.4,
+      "fill_below_rim": 0.34,
+      "logo_plate_w": 1.05,
+      "logo_plate_h": 0.5,
+      "corner_radius": 0.04,
+      "rim_lip": 0.06
+    },
+    "frame": {
+      "brace_section": 0.07,
+      "beam_depth": 0.15,
+      "corner_radius": 0.02
+    },
+    "mixer": {
+      "drum_support_y": 1.2,
+      "platform_thickness": 0.05,
+      "railing_height": 1,
+      "railing_post_spacing": 0.9,
+      "rail_tube_d": 0.042,
+      "stair_rung_spacing": 0.25,
+      "stair_run_ratio": 0.6,
+      "drive_offset_ratio": 0.18,
+      "gate_size": 0.45
+    },
+    "conveyor": {
+      "roller_spacing": 1.1,
+      "roller_d": 0.11,
+      "frame_depth": 0.28,
+      "belt_thickness": 0.02,
+      "pattern_period": 0.45,
+      "funnel_inlet": {
+        "w": 1.15,
+        "h": 0.4,
+        "l": 1
+      },
+      "funnel_outlet": {
+        "w": 0.7,
+        "h": 0.45,
+        "l": 0.5
+      },
+      "cylinder_d": 0.16,
+      "rod_d": 0.075,
+      "leg_section": 0.14,
+      "base_plate": 0.6,
+      "drum_d": 0.32
+    },
+    "silo": {
+      "leg_section": 0.22,
+      "railing_post_spacing": 0.75,
+      "ladder_width": 0.48,
+      "ladder_rung_spacing": 0.3,
+      "cage_hoop_spacing": 0.9,
+      "cage_radius": 0.38,
+      "cage_start_y": 2.6,
+      "rest_platform_ratio": 0.5,
+      "rest_platform_size": 0.9,
+      "roof_dome_height": 0.22,
+      "brace_section": 0.08,
+      "outlet_valve_h": 0.25
+    },
+    "screw": {
+      "outlet_y": 2.45,
+      "inlet_y": 2.6,
+      "inlet_offset_ratio": 0.3
+    },
+    "kiosk": {
+      "card_reader": {
+        "w": 0.09,
+        "h": 0.14,
+        "d": 0.05
+      },
+      "rfid_reader": {
+        "w": 0.12,
+        "h": 0.12,
+        "d": 0.03
+      },
+      "barcode_scanner": {
+        "w": 0.1,
+        "h": 0.07,
+        "d": 0.12
+      },
+      "base_size": 0.4
+    },
+    "recycling_tank": {
+      "wall": 0.06,
+      "water_below_top": 0.28,
+      "chute_width": 0.42,
+      "chute_drop": 0.6
+    },
+    "pickup": {
+      "note": "Pickup doble cabina de referencia (supuesto visual). Largo, ancho y alto de parts.site.reference_vehicle.",
+      "bed_length": 3.3,
+      "bed_inner_width": 1.55,
+      "bed_rim_y": 0.95,
+      "bed_floor_y": 0.62,
+      "hood_y": 1.05,
+      "wheelbase": 3.2,
+      "front_axle_from_front": 0.95,
+      "wheel_d": 0.78,
+      "wheel_w": 0.27,
+      "ground_clearance": 0.24,
+      "windshield_base_from_front": 1.7,
+      "roof_front_from_front": 2.35,
+      "roof_rear_from_front": 3.4,
+      "cab_rear_from_front": 3.55,
+      "panel_thickness": 0.05
+    },
+    "site": {
+      "ground_size": 150,
+      "lane_marking_width": 0.12,
+      "dash_length": 2,
+      "dash_gap": 2,
+      "stop_line_width": 0.35,
+      "contact_shadow_opacity": 0.55,
+      "piece_clearance": 0.3,
+      "stair_access": 1,
+      "service_aisle": 0.8
+    },
+    "bypass_conveyor": {
+      "length": 8,
+      "outlet_y": 3,
+      "belt_width": 0.65,
+      "from_inliner_ratio": 0.5
+    },
+    "big_bag": {
+      "frame_section": 0.1,
+      "bag_top_ratio": 0.92,
+      "cone_height": 1
+    },
+    "ibc": {
+      "cage_tube": 0.03,
+      "pallet_h": 0.15
+    },
+    "generator": {
+      "base_h": 0.12
+    },
+    "dimensions": {
+      "offset": 0.9,
+      "tick": 0.35,
+      "label_lift": 0.25
+    },
+    "camera": {
+      "fov": 36,
+      "min_distance": 6,
+      "max_distance": 110,
+      "azimuth_deg": -32,
+      "elevation_deg": 8,
+      "fit_margin": 1.08,
+      "min_polar_margin_deg": 3,
+      "azimuth_deg_fp": -64,
+      "portrait_extra_elevation_deg": 5,
+      "kiosk_fill": 0.72
+    },
+    "colors": {
+      "background": "#F3F5F4",
+      "ground": "#E4E7E3",
+      "sand": "#D9C49A",
+      "gravel": "#77746E",
+      "water": "#3E5E62",
+      "rubber": "#161616",
+      "grating": "#8B9196",
+      "pickup_body": "#9EA4AA",
+      "pickup_glass": "#33434C",
+      "tyre": "#1B1B1B",
+      "big_bag": "#ECEBE5",
+      "ibc_tank": "#EFEEE8",
+      "generator_canopy": "#55606A",
+      "vibrator_motor": "#2E3A44",
+      "cover_automated": "#3A3F45",
+      "cover_pvc": "#5C6770",
+      "dimension_line": "#003D33",
+      "logo_plate": "#FFFFFF",
+      "logo_green": "#008E5A",
+      "screen_glow": "#2A6F8F"
+    }
+  },
+  "steps": [
+    {
+      "id": "model",
+      "groups": [
+        "model"
+      ],
+      "camera": "overview"
+    },
+    {
+      "id": "aggregates",
+      "groups": [
+        "hoppers",
+        "dosing"
+      ],
+      "camera": "plant"
+    },
+    {
+      "id": "mixing",
+      "groups": [
+        "mixer",
+        "water",
+        "winter"
+      ],
+      "camera": "mixing"
+    },
+    {
+      "id": "cement",
+      "groups": [
+        "cement",
+        "conveyor"
+      ],
+      "camera": "cement"
+    },
+    {
+      "id": "payment",
+      "groups": [
+        "payment",
+        "power"
+      ],
+      "camera": "kiosk"
+    },
+    {
+      "id": "finish",
+      "groups": [
+        "appearance"
+      ],
+      "camera": "overview"
+    }
+  ]
+}

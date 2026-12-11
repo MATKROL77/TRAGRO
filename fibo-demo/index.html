@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>%ui.app.title%</title>
+    <meta name="description" content="%ui.app.subtitle%" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/brand/favicon.svg" />
+    <link rel="preload" href="/src/assets/fonts/noto-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/noto-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <style>%brand-css%</style>
+  </head>
+  <body>
+    <a class="skip" href="#options">%ui.app.skip_to_options%</a>
+    <a class="skip" href="#summary">%ui.app.skip_to_summary%</a>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-logo" role="img" aria-label="%ui.app.logo_alt%">%logo-svg%</span>
+        <span class="brand-name" aria-hidden="true">%ui.app.brand_name%</span>
+      </div>
+      <div class="titles">
+        <h1>%ui.app.title%</h1>
+        <p>%ui.app.subtitle%</p>
+      </div>
+      <span class="concept-tag" title="%ui.app.demo_note%">%ui.app.concept%</span>
+      <button type="button" class="btn btn-ghost btn-sm share-btn" id="share-button" aria-haspopup="dialog">%ui.share.button%</button>
+    </header>
+    <main class="layout">
+      <section class="viewer" id="viewer" aria-label="%ui.view.canvas_label%">
+        <div class="stage" id="stage">
+          <div class="placeholder" id="placeholder">
+            <span class="load-logo" aria-hidden="true">%logo-svg%</span>
+            <p class="placeholder-text">%ui.app.loading%</p>
+            <div class="load-bar" id="load-bar" role="progressbar" aria-label="%ui.app.loading_progress%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+          </div>
+        </div>
+        <div class="overlay" id="overlay"></div>
+        <p class="help-pill" id="help-pill" aria-hidden="true">%ui.view.help%</p>
+        <div class="view-tools" id="view-tools"></div>
+        <button type="button" class="compare-fab" id="compare-fab" aria-haspopup="dialog">%ui.compare.button%</button>
+      </section>
+      <aside class="panel" id="panel" aria-label="%ui.tabs.configure%"></aside>
+    </main>
+    <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
