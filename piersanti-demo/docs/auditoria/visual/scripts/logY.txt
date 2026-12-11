@@ -1,0 +1,14 @@
+== sección Y
+Y-heightSensor-off-frente-bajo.jpg [0,1.2,9] [0,0.4,1.5]
+Y-heightSensor-off-izq.jpg [-9.5,2.2,3.5] [-5,0.5,1.2]
+Y-heightSensor-off-der.jpg [9.5,2.2,3.5] [5,0.5,1.2]
+Y-heightSensor-on-frente-bajo.jpg [0,1.2,9] [0,0.4,1.5]
+Y-heightSensor-on-izq.jpg [-9.5,2.2,3.5] [-5,0.5,1.2]
+Y-heightSensor-on-der.jpg [9.5,2.2,3.5] [5,0.5,1.2]
+Y-knifeDrive-cardan-frente-bajo.jpg [0,1.2,9] [0,0.4,1.5]
+Y-knifeDrive-cardan-izq.jpg [-9.5,2.2,3.5] [-5,0.5,1.2]
+Y-knifeDrive-cardan-der.jpg [9.5,2.2,3.5] [5,0.5,1.2]
+Y-knifeDrive-schumacher-frente-bajo.jpg [0,1.2,9] [0,0.4,1.5]
+Y-knifeDrive-schumacher-izq.jpg [-9.5,2.2,3.5] [-5,0.5,1.2]
+Y-knifeDrive-schumacher-der.jpg [9.5,2.2,3.5] [5,0.5,1.2]
+== fin Y 308 s
