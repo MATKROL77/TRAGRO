@@ -92,7 +92,7 @@ No encontré ningún **BLOQUEANTE**. Todos los hallazgos se reprodujeron al meno
 
 **V-005 — Opciones sin diferencia visible.**
 - **Molinete a levas frente a orbital:** la diferencia de píxeles es del 2–4 % en las mismas cámaras (`C2-reel-orbital-0/1` frente a `C2-reel-cam-0/1`); a simple vista son iguales. "A levas con púas de acero" difiere en un 5 % (púas más claras).
-- **Mando Schumacher frente a cardán y sensor de altura activado frente a desactivado:** 0,0 % de diferencia en las cámaras del extremo izquierdo y de la barra de corte (`C2-knifeDrive-*`, `C2-heightSensor-*`). La sección Y (vistas izquierda, derecha y frontal baja, con la opción activada y desactivada) busca dónde aparecen; ver el anexo.
+- **Mando Schumacher frente a cardán y sensor de altura activado frente a desactivado:** 0,0 % de diferencia en las cámaras del extremo izquierdo y de la barra de corte (`C2-knifeDrive-*`, `C2-heightSensor-*`). Sección Y, sin cosechadora, con la opción activada y desactivada: vista frontal baja `pos [0,1.2,9] → tgt [0,0.4,1.5]`, izquierda `pos [-9.5,2.2,3.5] → tgt [-5,0.5,1.2]` y derecha `pos [9.5,2.2,3.5] → tgt [5,0.5,1.2]`. **Schumacher: 0,0 % en las tres vistas.** Sensor de altura: 0,0 / 0,1 / 0,09 % (unos pocos píxeles lejanos). Capturas `Y-*.jpg`, lámina `L4b-sensor-schumacher.jpg`.
 - Para un configurador, una opción que se cobra y no se ve es un problema de producto.
 
 **V-009 — Las máscaras de las 6 marcas casi no se distinguen.**
@@ -142,6 +142,7 @@ No encontré ningún **BLOQUEANTE**. Todos los hallazgos se reprodujeron al meno
 | `L2-orbita-cosechadora.jpg`, `L2-orbita-todo-on.jpg`, `L2-orbita-todo-off-35.jpg` | Órbitas de 8 ángulos × 2 alturas |
 | `L3-anchos.jpg` | Los 6 anchos |
 | `L4-opciones.jpg` | Opciones con geometría |
+| `L4b-sensor-schumacher.jpg` | Sensor de altura y Schumacher, activados y desactivados |
 | `L5-acople-marcas.jpg` | Acople con las 6 marcas |
 | `L6-cosechadora.jpg` | Cosechadora con 30 y 45 pies |
 | `L7-zfighting.jpg` | Pares a 2 cm |
