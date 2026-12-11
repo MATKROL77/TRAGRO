@@ -58,6 +58,7 @@ setMachineColors('#c4c7c9', '#f0bc00');
 let spec: CombineSpec = { cls: 7, feederWidth: 1.4, mask: 'deere', paint: '#d4d7d9' };
 let model: CombineModel | null = null;
 let distance = 0;
+let detail = 1;
 let working = false;
 
 // "preembocador" del cabezal: caja gris de 1,45 × 0,62 en z > 0 delante de la máscara
@@ -70,7 +71,7 @@ scene.add(throat);
 function rebuild() {
   const y = model?.getCouplingHeight();
   model?.dispose();
-  model = new CombineModel(spec, mats);
+  model = new CombineModel(spec, mats, detail);
   scene.add(model.root, model.mask);
   if (y !== undefined) model.setCouplingHeight(y);
   placeThroat();
@@ -92,6 +93,10 @@ const lab = {
     camera.position.set(...pos);
     controls.target.set(...target);
     controls.update();
+  },
+  detail(d: number) {
+    detail = d;
+    rebuild();
   },
   set(s: Partial<CombineSpec>) {
     spec = { ...spec, ...s };

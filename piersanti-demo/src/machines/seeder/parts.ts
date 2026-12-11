@@ -316,13 +316,19 @@ export interface WheelGeos {
  * Rueda agrícola completa (eje X): cubierta cerrada, tacos en V apoyados sobre la banda,
  * llanta con aro, disco con agujeros, cubo, bulones y taza. `outward` = lado visible (+1 o -1).
  */
-export function wheelSet(R: number, W: number, opts: { rimR?: number; lugs?: number; lugH?: number; outward?: number } = {}): WheelGeos {
+/**
+ * `segScale` (opcional, por defecto 1 = sin cambios): escala los segmentos fijos de cubierta, llanta, aros y cubo
+ * para niveles de detalle bajos (la cantidad de tacos no cambia).
+ */
+export function wheelSet(R: number, W: number, opts: { rimR?: number; lugs?: number; lugH?: number; outward?: number; segScale?: number } = {}): WheelGeos {
+  const sc = opts.segScale ?? 1;
+  const S = (k: number, min: number) => (sc === 1 ? k : Math.max(min, Math.round(k * sc)));
   const rimR = opts.rimR ?? R * 0.6;
   const out = opts.outward ?? 1;
   const lugH = opts.lugH ?? R * 0.07;
   const n = opts.lugs ?? Math.round(R * 52);
   const tread = R - lugH * 0.55;
-  const tire = tireGeo(tread, W, rimR * 1.02, { segs: 64, squareness: 0.45 });
+  const tire = tireGeo(tread, W, rimR * 1.02, { segs: S(64, 16), squareness: 0.45 });
   // tacos en chevron que cubren toda la banda y bajan al hombro
   const lugParts: THREE.BufferGeometry[] = [];
   for (let i = 0; i < n; i++) {
@@ -347,15 +353,15 @@ export function wheelSet(R: number, W: number, opts: { rimR?: number; lugs?: num
   lugs.computeVertexNormals();
   // llanta: barril + aros + disco + cubo
   const bw = W * 0.82;
-  const barrel = new THREE.CylinderGeometry(rimR, rimR, bw, 48, 1, true);
-  const innerDisc = new THREE.CylinderGeometry(rimR * 0.99, rimR * 0.99, 0.008, 48).translate(0, -out * bw * 0.32, 0);
-  const faceDisc = new THREE.CylinderGeometry(rimR * 0.97, rimR * 0.97, 0.012, 48).translate(0, out * bw * 0.12, 0);
-  const dish = new THREE.CylinderGeometry(rimR * 0.55, rimR * 0.97, bw * 0.18, 48, 1, true).translate(0, out * bw * 0.21, 0);
+  const barrel = new THREE.CylinderGeometry(rimR, rimR, bw, S(48, 12), 1, true);
+  const innerDisc = new THREE.CylinderGeometry(rimR * 0.99, rimR * 0.99, 0.008, S(48, 12)).translate(0, -out * bw * 0.32, 0);
+  const faceDisc = new THREE.CylinderGeometry(rimR * 0.97, rimR * 0.97, 0.012, S(48, 12)).translate(0, out * bw * 0.12, 0);
+  const dish = new THREE.CylinderGeometry(rimR * 0.55, rimR * 0.97, bw * 0.18, S(48, 12), 1, true).translate(0, out * bw * 0.21, 0);
   if (out < 0) dish.rotateX(Math.PI);
-  const hub = new THREE.CylinderGeometry(rimR * 0.3, rimR * 0.34, bw * 0.42, 24).translate(0, out * bw * 0.32, 0);
+  const hub = new THREE.CylinderGeometry(rimR * 0.3, rimR * 0.34, bw * 0.42, S(24, 8)).translate(0, out * bw * 0.32, 0);
   const rimParts = [barrel, innerDisc, faceDisc, dish, hub].map((g) => g.toNonIndexed());
   for (const s of [-1, 1]) {
-    const fl = new THREE.TorusGeometry(rimR * 1.01, rimR * 0.035, 8, 48).rotateX(Math.PI / 2).translate(0, s * bw * 0.5, 0);
+    const fl = new THREE.TorusGeometry(rimR * 1.01, rimR * 0.035, S(8, 3), S(48, 12)).rotateX(Math.PI / 2).translate(0, s * bw * 0.5, 0);
     rimParts.push(fl.toNonIndexed());
   }
   const rim = mergeGeometries(rimParts)!;
@@ -369,7 +375,7 @@ export function wheelSet(R: number, W: number, opts: { rimR?: number; lugs?: num
     const b = new THREE.CylinderGeometry(rimR * 0.045, rimR * 0.045, rimR * 0.08, 6).translate(Math.cos(a) * rimR * 0.21, out * (bw * 0.53 + rimR * 0.04), Math.sin(a) * rimR * 0.21);
     metalParts.push(b.toNonIndexed());
   }
-  metalParts.push(new THREE.SphereGeometry(rimR * 0.12, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.8, 1).rotateX(out > 0 ? 0 : Math.PI).translate(0, out * bw * 0.53, 0).toNonIndexed());
+  metalParts.push(new THREE.SphereGeometry(rimR * 0.12, S(16, 6), S(8, 3), 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.8, 1).rotateX(out > 0 ? 0 : Math.PI).translate(0, out * bw * 0.53, 0).toNonIndexed());
   const metal = mergeGeometries(metalParts)!;
   metal.computeVertexNormals();
   metal.rotateZ(-Math.PI / 2);
@@ -378,7 +384,7 @@ export function wheelSet(R: number, W: number, opts: { rimR?: number; lugs?: num
   const nh = 8;
   for (let i = 0; i < nh; i++) {
     const a = (i / nh + 0.0625) * Math.PI * 2;
-    const h = new THREE.CylinderGeometry(rimR * 0.11, rimR * 0.11, 0.014, 16).scale(1, 1, 1.35).rotateY(-a).translate(Math.cos(a) * rimR * 0.66, out * bw * 0.125, Math.sin(a) * rimR * 0.66);
+    const h = new THREE.CylinderGeometry(rimR * 0.11, rimR * 0.11, 0.014, S(16, 6)).scale(1, 1, 1.35).rotateY(-a).translate(Math.cos(a) * rimR * 0.66, out * bw * 0.125, Math.sin(a) * rimR * 0.66);
     darkParts.push(h.toNonIndexed());
   }
   const dark = mergeGeometries(darkParts)!;

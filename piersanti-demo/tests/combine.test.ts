@@ -141,3 +141,19 @@ describe('cosechadora genérica', () => {
     lo.dispose();
   });
 });
+
+describe('cosechadora en calidad baja', () => {
+  for (const cls of [5, 10]) {
+    it(`clase ${cls} con detalle 0,4: ≤ 30 mil triángulos y ≤ 40 llamadas`, () => {
+      for (const mask of MASK_IDS) {
+        const c = new CombineModel(spec(cls, mask), mats, 0.4);
+        const s = c.stats();
+        expect(s.triangles).toBeLessThanOrEqual(30000);
+        expect(s.drawCalls).toBeLessThanOrEqual(40);
+        c.setMask(mask === 'deere' ? 'nacional' : 'deere');
+        expect(c.stats().triangles).toBeLessThanOrEqual(30000);
+        c.dispose();
+      }
+    });
+  }
+});

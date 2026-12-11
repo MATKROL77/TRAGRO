@@ -105,6 +105,9 @@ export class CombineModel {
   private chainT = 0;
   private spin = 0;
   private detail: number;
+  private get plain() {
+    return this.detail < 0.5;
+  }
 
   constructor(spec: CombineSpec, mats: MaterialSet, detail = 1) {
     this.spec = { ...spec };
@@ -161,7 +164,7 @@ export class CombineModel {
     const m = this.mats;
     const body = this.body;
     const dark = m.paintDark;
-    const b = new MatBatch(this.t);
+    const b = new MatBatch(this.t, this.plain);
     const { bodyHW, upperHW, yD, zP, zA, zRA, zE, py, hF } = D;
 
     // ---------- cuerpo inferior (trilla/separación) entre las ruedas: dos tonos (arriba carrocería, abajo grafito)
@@ -280,7 +283,7 @@ export class CombineModel {
     // rejilla rotativa del radiador (gira al trabajar)
     this.screenDisc.position.set(-(D.upperHW + 0.06), (yD + D.yE) / 2 - 0.02, D.zTankR - 0.78);
     this.root.add(this.screenDisc);
-    const sd = new MatBatch(this.t);
+    const sd = new MatBatch(this.t, this.plain);
     const r = Math.min(0.5, (D.yE - yD) / 2 - 0.08);
     const ring = new THREE.TorusGeometry(r, 0.03, seg(8, 4), seg(40, 14));
     ring.rotateY(Math.PI / 2);
@@ -667,7 +670,7 @@ export class CombineModel {
     const set = (R: number, W: number, x: number, grp: THREE.Group, lugH: number) => {
       const parts: Record<'tire' | 'rim' | 'dark', THREE.BufferGeometry[]> = { tire: [], rim: [], dark: [] };
       for (const s of [-1, 1]) {
-        const w = wheelSet(R, W, { outward: s, lugH, rimR: R * 0.62 });
+        const w = wheelSet(R, W, { outward: s, lugH, rimR: R * 0.62, segScale: this.detail < 1 ? Math.max(0.3, this.detail) : 1 });
         for (const g of [w.tire, w.lugs, w.rim, w.metal, w.dark]) g.translate(s * x, 0, 0);
         parts.tire.push(w.tire, w.lugs);
         parts.rim.push(w.metal);
@@ -718,7 +721,7 @@ export class CombineModel {
     const zTopF = Lf - (hF / 2) * tn;
     const zBotF = Lf + (hF / 2) * tn;
     const sleeve = 0.55;
-    const b = new MatBatch(this.t);
+    const b = new MatBatch(this.t, this.plain);
     // cuerpo cerrado (de la caja de la trilla hasta la manga delantera)
     const prof: P2[] = roundPoly(
       [
@@ -826,7 +829,7 @@ export class CombineModel {
   private buildMask() {
     this.clearGroup(this.mask, this.maskGeos);
     const m = this.mats;
-    const b = new MatBatch((g) => this.maskGeos.push(g));
+    const b = new MatBatch((g) => this.maskGeos.push(g), this.plain);
     this.maskGeom = buildMask(b, this.spec.mask, this.D.fw, this.D.fh, { frame: m.paintMain, steel: m.paintDark, dark: m.steel, bolt: m.galvanized });
     b.flush(this.mask);
     this.anchor('hs-mask', this.mask, this.maskGeom.hook.clone());
@@ -839,7 +842,7 @@ export class CombineModel {
     const m = this.mats;
     const dark = m.paintDark;
     const mg = this.maskGeom!;
-    const b = new MatBatch((g) => this.faceGeos.push(g));
+    const b = new MatBatch((g) => this.faceGeos.push(g), this.plain);
     const hw = D.fw / 2;
     const hh = D.hF / 2;
     const ow = hw - 0.06;
@@ -958,7 +961,7 @@ export class CombineModel {
     const m = this.mats;
     this.clearGroup(this.dyn, this.dynGeos);
     if (!this.dyn.parent) this.root.add(this.dyn);
-    const b = new MatBatch((g) => this.dynGeos.push(g));
+    const b = new MatBatch((g) => this.dynGeos.push(g), this.plain);
     for (const s of [-1, 1]) {
       const x = s * (D.fw * 0.525 + 0.1);
       const base = V(x, D.py - D.hF - 0.32, D.zP + 0.02);

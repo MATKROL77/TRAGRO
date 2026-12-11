@@ -225,7 +225,11 @@ export function hose(points: THREE.Vector3[], r: number, tub = 28, rad = 8): THR
 /** Acumulador por material: todo lo que se agrega se fusiona en una malla por material al hacer `flush`. */
 export class MatBatch {
   private byMat = new Map<THREE.Material, THREE.BufferGeometry[]>();
-  constructor(private track: (g: THREE.BufferGeometry) => void) {}
+  /** plain = cajas sin bisel (detalle bajo: 12 triángulos en lugar de ~100) */
+  constructor(
+    private track: (g: THREE.BufferGeometry) => void,
+    private plain = false,
+  ) {}
   add(geo: THREE.BufferGeometry, mat: THREE.Material, pos?: THREE.Vector3, rot?: [number, number, number], scale?: THREE.Vector3): this {
     const m = new THREE.Matrix4();
     const q = new THREE.Quaternion();
@@ -238,7 +242,7 @@ export class MatBatch {
     return this;
   }
   box(w: number, h: number, d: number, mat: THREE.Material, pos: THREE.Vector3, rot?: [number, number, number], r = 0.015): this {
-    return this.add(roundedBox(w, h, d, r), mat, pos, rot);
+    return this.add(this.plain ? new THREE.BoxGeometry(w, h, d) : roundedBox(w, h, d, r), mat, pos, rot);
   }
   rod(a: THREE.Vector3, b: THREE.Vector3, r: number, mat: THREE.Material, segs = 12): this {
     return this.add(rod(a, b, r, segs), mat);
