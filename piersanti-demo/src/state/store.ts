@@ -273,7 +273,9 @@ export const useStore = create<AppState>((set, get) => ({
   setPose: (pose) => set({ pose, sowing: get().scene === 'road' ? pose === 'transport' && get().sowing : pose === 'transport' ? false : get().sowing }),
   setSowing: (sowing) => {
     if (sowing && get().scene === 'studio') {
+      // un solo toque: pasa a Campo y arranca a cosechar
       get().setScene('field');
+      set({ sowing: true });
       return;
     }
     set({ sowing });
