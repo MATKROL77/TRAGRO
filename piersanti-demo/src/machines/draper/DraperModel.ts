@@ -12,9 +12,9 @@ import * as THREE from 'three';
 import type { Configuration } from '../../domain/types';
 import type { MaterialSet } from '../../three/materials';
 import { GenericMachine, V, phase, type Batch } from '../common/GenericMachine';
-import { airbagGeo, cylinderX, cylinderZ, roundedBox, seg, tube, wheelSet, mergeAll } from '../seeder/parts';
+import { airbagGeo, cylinderX, cylinderZ, seg, tube, wheelSet, mergeAll } from '../seeder/parts';
 import { DDIM, draperLayout, type DraperLayout } from './layout';
-import { cropBundleGeo, drumX, flightX, guardGeo, knifeSectionGeo, loftZ, prismX, ringX, roundedProfile, tineGeo, toothedBeltGeo, type ZY } from './draper-parts';
+import { cropBundleGeo, isLowDetail, rbox, drumX, flightX, guardGeo, knifeSectionGeo, loftZ, prismX, ringX, roundedProfile, tineGeo, toothedBeltGeo, type ZY } from './draper-parts';
 import { brandPanelTexture, modelDecalTexture } from './draper-textures';
 
 /* ------------------------------------------------------------ medidas de dibujo (S = supuesto, ver informe) */
@@ -112,6 +112,14 @@ export class DraperModel extends GenericMachine {
   private cleatKind: Uint8Array = new Uint8Array(0);
   private cleatBase: Float32Array = new Float32Array(0);
   private knife = new THREE.Group();
+  private rollers: THREE.InstancedMesh | null = null;
+  private rollerDefs: { pos: THREE.Vector3; axis: 'x' | 'z'; len: number; dir: number }[] = [];
+  /** pulmones de las ruedas de apoyo: unidos a la ménsula fija y al brazo que pliega */
+  private airbags: THREE.InstancedMesh | null = null;
+  private airbagEnds: { top: THREE.Vector3; armLocal: THREE.Vector3 }[] = [];
+  private airbagLen = 1;
+  private readonly _v = new THREE.Vector3();
+  private readonly _w = new THREE.Vector3();
   private augers: THREE.Object3D[] = [];
   private yokes: THREE.InstancedMesh | null = null;
   private yokeAxes: { a: THREE.Vector3; b: THREE.Vector3; n: number }[] = [];
@@ -171,6 +179,17 @@ export class DraperModel extends GenericMachine {
     this.applyPose(0, true);
     this.updateReel();
     this.updateCleats();
+    this.updateRollers();
+  }
+
+  /** con detalle bajo, las cajas chicas (bisel < 3 cm) del Batch salen sin bisel: 12 triángulos cada una */
+  override batch(parent: THREE.Object3D = this.root): Batch {
+    const b = super.batch(parent);
+    if (isLowDetail()) {
+      const rounded = b.box.bind(b);
+      b.box = (w, h, d, mat, pos, rot, r = 0.02) => (r >= 0.03 ? rounded(w, h, d, mat, pos, rot, r) : b.add(new THREE.BoxGeometry(w, h, d), mat, pos, rot));
+    }
+    return b;
   }
 
   /* ============================================================ bastidor */
@@ -372,7 +391,7 @@ export class DraperModel extends GenericMachine {
       sg.translate(x0 + i * pitch, 0, 0);
       secs.push(sg);
     }
-    secs.push(roundedBox(L.cutWidth - 0.1, 0.012, 0.03, 0.004).translate(0, 0.004, -0.012));
+    secs.push(rbox(L.cutWidth - 0.1, 0.012, 0.03, 0.004).translate(0, 0.004, -0.012));
     const kg = this.track(mergeAll(secs));
     secs.forEach((s) => s.dispose());
     this.knife.position.set(0, 0.097, KNIFE_Z - 0.02);
@@ -398,8 +417,8 @@ export class DraperModel extends GenericMachine {
       // lona (banda superior) y rodillos en los extremos
       b.box(L.sideBeltWidth - 0.1, 0.012, depth - 0.02, this.dm.belt, V(s * (xi + L.sideBeltWidth / 2), yc, zc), rot, 0.004);
       for (const x of [xi + 0.05, half - 0.05]) {
-        b.add(cylinderZ(0.05, depth, seg(16, 8)), this.dm.belt, V(s * x, yc - 0.05, zc), rot);
         b.add(cylinderZ(0.03, depth + 0.08, seg(10, 6)), m.steel, V(s * x, yc - 0.05, zc), rot);
+        this.rollerDefs.push({ pos: V(s * x, yc - 0.05, zc), axis: 'z', len: depth, dir: s > 0 ? 1 : -1 });
       }
       // bordes de goma (adelante contra la barra y atrás contra la pared)
       b.box(L.sideBeltWidth - 0.05, 0.03, 0.02, m.rubber, V(s * (xi + L.sideBeltWidth / 2), beltY(BELT_Z0) + 0.01, BELT_Z0 + 0.01), undefined, 0.006);
@@ -407,8 +426,17 @@ export class DraperModel extends GenericMachine {
     // lona central (lleva hacia atrás, al preembocador)
     const cw = DDIM.centerBeltWidth - 0.06;
     b.box(cw, 0.012, depth - 0.12, this.dm.belt, V(0, yc, zc + 0.05), rot, 0.004);
-    b.add(cylinderX(0.05, cw, seg(16, 8)), this.dm.belt, V(0, beltY(BELT_Z1 - 0.05) - 0.05, BELT_Z1 - 0.05));
-    b.add(cylinderX(0.05, cw, seg(16, 8)), this.dm.belt, V(0, beltY(BELT_Z0 + 0.07) - 0.05, BELT_Z0 + 0.07));
+    this.rollerDefs.push({ pos: V(0, beltY(BELT_Z1 - 0.05) - 0.05, BELT_Z1 - 0.05), axis: 'x', len: cw, dir: -1 });
+    this.rollerDefs.push({ pos: V(0, beltY(BELT_Z0 + 0.07) - 0.05, BELT_Z0 + 0.07), axis: 'x', len: cw, dir: -1 });
+    // rodillos (instancias que giran con las lonas): tambor con nervios para que se vea el giro
+    const rg: THREE.BufferGeometry[] = [new THREE.CylinderGeometry(0.05, 0.05, 1, seg(16, 6), 1)];
+    for (let k = 0; k < 4; k++) rg.push(new THREE.BoxGeometry(0.012, 0.98, 0.012).translate(0, 0, 0.05).rotateY((k * Math.PI) / 2));
+    const rollerG = this.track(mergeAll(rg));
+    rg.forEach((x) => x.dispose());
+    this.rollers = new THREE.InstancedMesh(rollerG, this.dm.belt, this.rollerDefs.length);
+    this.rollers.castShadow = true;
+    this.rollers.frustumCulled = false;
+    this.hdr.add(this.rollers);
     // laterales de la lona central (chapas guía)
     for (const s of [-1, 1]) b.box(0.012, 0.06, depth - 0.1, m.steel, V(s * (DDIM.centerBeltWidth / 2), yc + 0.01, zc + 0.05), rot, 0.004);
     // tacos transversales (instancias que corren)
@@ -429,12 +457,36 @@ export class DraperModel extends GenericMachine {
     }
     this.cleatKind = Uint8Array.from(kinds);
     this.cleatBase = Float32Array.from(base);
-    const cg = this.track(roundedBox(1, 1, 1, 0.3, 1));
+    const cg = this.track(rbox(1, 1, 1, 0.3, 1));
     this.cleats = new THREE.InstancedMesh(cg, m.rubber, kinds.length);
     this.cleats.castShadow = false;
     this.cleats.receiveShadow = true;
     this.cleats.frustumCulled = false;
     this.hdr.add(this.cleats);
+  }
+
+  /** rodillos girando con el avance de las lonas (sin asignaciones) */
+  private updateRollers() {
+    const r = this.rollers;
+    if (!r) return;
+    for (let i = 0; i < this.rollerDefs.length; i++) {
+      const d = this.rollerDefs[i];
+      const ang = (d.dir * this.beltS) / 0.05;
+      if (d.axis === 'z') {
+        // eje Z con la pendiente de la lona; giro alrededor del eje propio
+        this._q.setFromAxisAngle(this._x, BELT_SLOPE + Math.PI / 2);
+      } else {
+        this._e.set(0, 0, -Math.PI / 2);
+        this._q.setFromEuler(this._e);
+      }
+      this._q2.setFromAxisAngle(this._y, ang);
+      this._q.multiply(this._q2);
+      this._s.set(1, d.len, 1);
+      this._m.compose(d.pos, this._q, this._s);
+      r.setMatrixAt(i, this._m);
+    }
+    this._s.set(1, 1, 1);
+    r.instanceMatrix.needsUpdate = true;
   }
 
   /** posición de los tacos según el avance de las lonas */
@@ -894,11 +946,11 @@ export class DraperModel extends GenericMachine {
     b.add(drumX(0.06, 0.1, 16, 0.01), m.galvanized, V(x + side * 0.05, 0, 0));
     for (let i = 0; i < 10; i++) {
       const a = (i / 10) * Math.PI * 2;
-      const spoke = roundedBox(0.03, R - 0.17, 0.09, 0.008, 1);
+      const spoke = rbox(0.03, R - 0.17, 0.09, 0.008, 1);
       spoke.translate(0, 0.17 + (R - 0.17) / 2 - 0.01, 0);
       spoke.rotateX(a);
       b.add(spoke, m.paintMain, V(x, 0, 0));
-      const fl = roundedBox(0.05, R - 0.19, 0.01, 0.003, 1);
+      const fl = rbox(0.05, R - 0.19, 0.01, 0.003, 1);
       fl.translate(0, 0.18 + (R - 0.19) / 2, 0.035);
       fl.rotateX(a);
       b.add(fl, m.paintMain, V(x, 0, 0));
@@ -916,7 +968,7 @@ export class DraperModel extends GenericMachine {
     b.add(drumX(0.2, 0.03, 20, 0.006), m.paintMain, V(x, 0, 0));
     for (let i = 0; i < DDIM.reelBats; i++) {
       const a = (i / DDIM.reelBats) * Math.PI * 2;
-      const arm = roundedBox(0.03, BAT_R - 0.12, 0.05, 0.008, 1);
+      const arm = rbox(0.03, BAT_R - 0.12, 0.05, 0.008, 1);
       arm.translate(0, 0.12 + (BAT_R - 0.12) / 2, 0);
       arm.rotateX(a + Math.PI);
       b.add(arm, m.paintMain, V(x, 0, 0));
@@ -938,7 +990,7 @@ export class DraperModel extends GenericMachine {
       const t = (i + 0.5) / n;
       const p = curve.getPointAt(t);
       const tan = curve.getTangentAt(t);
-      const g = roundedBox(0.07, 0.035, 0.05, 0.008, 1);
+      const g = rbox(0.07, 0.035, 0.05, 0.008, 1);
       const mtx = new THREE.Matrix4().lookAt(V(), tan, up);
       g.applyMatrix4(mtx);
       g.translate(p.x, p.y, p.z);
@@ -1119,7 +1171,7 @@ export class DraperModel extends GenericMachine {
     // horquillas de los cardanes (giran): instancias a lo largo de cada eje
     const n = this.yokeAxes.reduce((a, c) => a + c.n, 0);
     if (n) {
-      const yg = this.track(roundedBox(0.028, 0.06, 0.1, 0.008, 1));
+      const yg = this.track(rbox(0.028, 0.06, 0.1, 0.008, 1));
       this.yokes = new THREE.InstancedMesh(yg, m.castIron, n);
       this.yokes.castShadow = true;
       this.yokes.frustumCulled = false;
@@ -1203,7 +1255,7 @@ export class DraperModel extends GenericMachine {
       const by = R + 0.22;
       b.bar(V(x, TOP_TUBE.y - 0.1, TOP_TUBE.z - TOP_TUBE.d / 2), V(x, TOP_TUBE.y - 0.05, -0.3), 0.04, m.paintMain, true);
       b.box(0.2, 0.03, 0.2, m.castIron, V(x, TOP_TUBE.y - 0.08, -0.3), undefined, 0.008);
-      fb.add(airbagGeo(0.1, TOP_TUBE.y - 0.1 - by - 0.02), this.dm.airbag, P(x, by, -0.3));
+      this.airbagEnds.push({ top: V(x, TOP_TUBE.y - 0.1, -0.3), armLocal: P(x, by + 0.015, -0.3) });
       fb.box(0.2, 0.03, 0.2, m.castIron, P(x, by, -0.3), undefined, 0.008);
       fb.bar(P(x, R + 0.06, -0.3), P(x, by, -0.3), 0.03, m.paintMain, true);
       // rueda de ruta (sin tacos)
@@ -1214,6 +1266,13 @@ export class DraperModel extends GenericMachine {
       w.lugs.dispose();
     }
     fb.flush();
+    // pulmones: geometría de largo 1 estirada entre la ménsula fija y la placa del brazo (applyPose)
+    this.airbagLen = TOP_TUBE.y - 0.1 - (R + 0.22) - 0.015;
+    const ag = this.track(airbagGeo(0.1, 1));
+    this.airbags = new THREE.InstancedMesh(ag, this.dm.airbag, 2);
+    this.airbags.castShadow = true;
+    this.airbags.frustumCulled = false;
+    this.hdr.add(this.airbags);
     for (const [list, mat] of [
       [tires, m.tire],
       [rims, m.rimGrey],
@@ -1227,6 +1286,29 @@ export class DraperModel extends GenericMachine {
     }
     this.wheels.push({ obj: g, r: R });
     this.gaugeGroups.push(g);
+  }
+
+  /** pulmón entre la ménsula fija (arriba) y el brazo que pliega (abajo): se estira y adelgaza */
+  private updateAirbags(fold: number) {
+    const im = this.airbags;
+    if (!im) return;
+    const c = Math.cos(fold);
+    const sn = Math.sin(fold);
+    for (let i = 0; i < this.airbagEnds.length; i++) {
+      const { top, armLocal } = this.airbagEnds[i];
+      // abajo: punto del brazo girado alrededor del pivote (y = LOW_TUBE.y, z = LOW_TUBE.z - 0.1)
+      this._v.set(armLocal.x, LOW_TUBE.y + armLocal.y * c - armLocal.z * sn, LOW_TUBE.z - 0.1 + armLocal.y * sn + armLocal.z * c);
+      this._w.subVectors(top, this._v);
+      const len = this._w.length();
+      this._w.divideScalar(len);
+      this._q.setFromUnitVectors(this._y, this._w);
+      const k = Math.sqrt(this.airbagLen / len);
+      this._s.set(Math.max(0.55, k), len, Math.max(0.55, k));
+      this._m.compose(this._v, this._q, this._s);
+      im.setMatrixAt(i, this._m);
+    }
+    this._s.set(1, 1, 1);
+    im.instanceMatrix.needsUpdate = true;
   }
 
   /* ============================================================ opciones */
@@ -1567,6 +1649,7 @@ export class DraperModel extends GenericMachine {
     // ruedas de apoyo: se pliegan hacia arriba antes de subir al carro
     const fold = phase(t, 0.05, 0.3) * 1.5;
     for (const g of this.gaugeFolds) g.rotation.x = fold;
+    this.updateAirbags(fold);
     void L;
   }
 
@@ -1602,6 +1685,7 @@ export class DraperModel extends GenericMachine {
     for (const a of this.augers) a.rotation.x = this.spinA * 0.7;
     this.updateReel();
     this.updateCleats();
+    this.updateRollers();
     this.updateYokes();
     if (this.cropOn) {
       this.cropT += d * 1.6 * k;
@@ -1632,7 +1716,7 @@ export class DraperModel extends GenericMachine {
   }
 
   override dispose() {
-    for (const im of [this.bats, this.tines, this.cleats, this.yokes, this.liftBarrels, this.liftRods, this.crop]) im?.dispose();
+    for (const im of [this.bats, this.tines, this.cleats, this.yokes, this.liftBarrels, this.liftRods, this.crop, this.rollers, this.airbags]) im?.dispose();
     super.dispose();
   }
 }

@@ -136,6 +136,39 @@ describe('draper DF2100 · modelo 3D', () => {
     m.dispose();
   });
 
+  it('presupuesto de calidad baja de la app: 45 pies, todas las opciones, flujo de cultivo, detalle 0,4 ≤ 85 mil', () => {
+    const m = build(cfgOf('df2145', OPTION_SETS[1]), 0.4);
+    m.setCropFlow(true);
+    const s = stats(m);
+    expect(s.tris).toBeLessThanOrEqual(85_000);
+    expect(s.calls).toBeLessThanOrEqual(60);
+    m.dispose();
+  });
+
+  it('ruedas de apoyo plegadas: el pulmón sigue unido a la ménsula y al brazo', () => {
+    const m = build(cfgOf('df2145', { gaugeWheels: 'on' }));
+    for (const t of [0, 1]) {
+      m.applyPose(t, true);
+      m.root.updateMatrixWorld(true);
+      let bags: THREE.InstancedMesh | null = null;
+      m.root.traverse((o) => {
+        const im = o as THREE.InstancedMesh;
+        if (im.isInstancedMesh && (im.material as THREE.Material).name === 'drAirbag') bags = im;
+      });
+      expect(bags).toBeTruthy();
+      const im = bags! as THREE.InstancedMesh;
+      const mx = new THREE.Matrix4();
+      for (let i = 0; i < im.count; i++) {
+        im.getMatrixAt(i, mx);
+        // el extremo superior (y local = 1) queda en la ménsula fija, en coordenadas del cabezal
+        const top = new THREE.Vector3(0, 1, 0).applyMatrix4(mx);
+        expect(top.z).toBeCloseTo(-0.3, 3);
+        expect(top.y).toBeGreaterThan(0.8);
+      }
+    }
+    m.dispose();
+  });
+
   it('anclas de cámara y puntos de interés, y cara de acople', () => {
     const m = build(cfgOf('df2140'));
     for (const k of ['cam-overview', 'cam-front', 'cam-coupling', 'cam-belts', 'cam-reel', 'hs-reel', 'hs-belts', 'hs-cutter', 'hs-coupling', 'hs-auger', 'hs-wheels', 'hs-divider', 'hitch'])
