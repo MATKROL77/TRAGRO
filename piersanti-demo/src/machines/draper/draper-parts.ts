@@ -3,9 +3,17 @@
  * Todas respetan `seg()` para que la cantidad de segmentos baje con la calidad.
  */
 import * as THREE from 'three';
-import { seg } from '../seeder/parts';
+import { roundedBox, seg } from '../seeder/parts';
 
 export type ZY = [number, number];
+
+/** true con el detalle bajo (setDetail ≤ ~0,5): las piezas chicas se simplifican */
+export const isLowDetail = () => seg(10, 1) < 6;
+
+/** caja biselada; con detalle bajo, caja simple (12 triángulos) */
+export function rbox(w: number, h: number, d: number, r = 0.01, segs = 1): THREE.BufferGeometry {
+  return isLowDetail() ? new THREE.BoxGeometry(w, h, d) : roundedBox(w, h, d, r, segs);
+}
 
 /** Perfil (z, y) extruido a lo largo de X, centrado en x = 0, con bisel en los bordes. */
 export function prismX(profile: ZY[], width: number, bevel = 0.015, curveSeg = 2): THREE.BufferGeometry {
@@ -167,10 +175,11 @@ export function drumX(r: number, len: number, segs = 24, cham = 0.01): THREE.Buf
 
 /** Púa del molinete: cuerpo cónico que cuelga hacia -Y desde el origen, con abrazadera. */
 export function tineGeo(len: number, r0: number, r1: number): THREE.BufferGeometry {
-  const g = new THREE.CylinderGeometry(r1, r0, len, seg(6, 4), 1);
+  const low = isLowDetail();
+  const g = new THREE.CylinderGeometry(r1, r0, len, low ? 3 : seg(6, 4), 1, low);
   g.translate(0, -len / 2 - 0.02, 0);
-  // abrazadera a la barra
-  const clamp = new THREE.CylinderGeometry(0.033, 0.033, 0.04, seg(8, 4));
+  // abrazadera a la barra (con detalle bajo, un prisma de 3 caras sin tapas)
+  const clamp = new THREE.CylinderGeometry(0.033, 0.033, 0.04, low ? 3 : seg(8, 4), 1, low);
   clamp.rotateZ(Math.PI / 2);
   const m = mergeSimple([g, clamp]);
   return m;
@@ -185,9 +194,9 @@ export function guardGeo(): THREE.BufferGeometry {
       { z: 0.03, w: 0.032, h: 0.034, y: 0.004 },
       { z: 0.075, w: 0.018, h: 0.024, y: 0.006 },
       { z: 0.1, w: 0.006, h: 0.01, y: 0.012 },
-    ],
+    ].filter((_, i) => !isLowDetail() || i !== 1),
     3,
-    8,
+    isLowDetail() ? 4 : 8,
   );
 }
 
@@ -233,18 +242,20 @@ export function mergeSimple(geos: THREE.BufferGeometry[]): THREE.BufferGeometry 
 /** Manojo de tallos cortados (3–5 tallos con espiga), apoyado acostado a lo largo de X. */
 export function cropBundleGeo(): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
-  const n = 7;
+  const low = isLowDetail();
+  const n = low ? 4 : 7;
+  const rs = low ? 3 : 4;
   for (let i = 0; i < n; i++) {
     const len = 0.36 + ((i * 7) % 5) * 0.025;
     const oy = ((i * 3) % 4) * 0.008;
     const oz = (i - 3) * 0.009;
     const tilt = ((i % 3) - 1) * 0.035;
-    const st = new THREE.CylinderGeometry(0.004, 0.005, len, 4, 1);
+    const st = new THREE.CylinderGeometry(low ? 0.005 : 0.004, low ? 0.006 : 0.005, len, rs, 1, low);
     st.rotateZ(Math.PI / 2 + tilt);
     st.translate(((i * 5) % 3) * 0.02, oy, oz);
     parts.push(st);
     // espiga dorada en la punta
-    const ear = new THREE.CylinderGeometry(0.011, 0.008, 0.075, 5, 1);
+    const ear = new THREE.CylinderGeometry(0.011, 0.008, 0.075, low ? 3 : 5, 1, low);
     ear.rotateZ(Math.PI / 2 + tilt);
     ear.translate(len / 2 + 0.035 + ((i * 5) % 3) * 0.02, oy + tilt * (len / 2), oz);
     parts.push(ear);
