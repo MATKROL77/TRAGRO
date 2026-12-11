@@ -26,6 +26,8 @@ const BELT_Z0 = 0.55;
 const BELT_Z1 = BELT_Z0 + DDIM.beltDepth;
 /** S: línea de la cuchilla */
 const KNIFE_Z = 1.75;
+/** z de la cuchilla (la escena Campo corta el cultivo ahí) */
+export const DRAPER_KNIFE_Z = KNIFE_Z;
 /** S: alto de la cara superior de las lonas adelante / atrás (la lona sube un poco hacia la pared) */
 const BELT_Y_FRONT = 0.17;
 const BELT_Y_BACK = 0.25;

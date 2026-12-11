@@ -4,6 +4,9 @@ import * as THREE from 'three';
 import { useStore } from '../state/store';
 import { isSeederModel, runtime } from './runtime';
 import { CropSim } from './cropSim';
+import { WheatField } from './wheatField';
+import { draperLayout } from '../machines/draper/layout';
+import { DRAPER_KNIFE_Z } from '../machines/draper/DraperModel';
 import type { SprayerModel } from '../machines/sprayer/SprayerModel';
 import { KeyLight } from './StudioScene';
 import { SKY_HORIZON, SKY_ROT_Y, SKY_SUN_DIR, SharedEnvironment, sunPosition, useExposure } from '../render-kit/lighting';
@@ -150,6 +153,36 @@ function SowingSim() {
 
 /** Máquinas nuevas en Campo: avance (cabezal, pulverizadora), cultivo y trabajo (descarga, mezcla). */
 let crop: CropSim | null = null;
+let wheat: WheatField | null = null;
+
+/** Lote de trigo que corta el draper (la máquina queda quieta y el lote se desplaza con la distancia). */
+function WheatSim() {
+  const config = useStore((s) => s.config);
+  const quality = useStore((s) => s.quality);
+  const wf = useMemo(() => (wheat ??= new WheatField()), []);
+  useEffect(() => {
+    const L = draperLayout(config);
+    wf.setParams({ cutWidth: L.cutWidth, cutZ: DRAPER_KNIFE_Z, extraLeft: 26, extraRight: 40, density: quality === 'low' ? 0.5 : quality === 'medium' ? 0.75 : 1, crop: 'wheat' });
+    wf.update(runtime.distance);
+    runtime.invalidate();
+  }, [config, quality, wf]);
+  useFrame((_, dt) => {
+    const st = useStore.getState();
+    const p = st.machineParams[st.config.family] ?? {};
+    const target = st.sowing && st.pose === 'work' ? (p.speedKmh ?? 7) / 3.6 : 0;
+    const step = Math.min(dt, 0.05) * runtime.timeScale;
+    runtime.speed += (target - runtime.speed) * (1 - Math.exp(-step * 1.6));
+    if (target === 0 && runtime.speed < 0.085) runtime.speed = 0;
+    if (target > 0 && Math.abs(target - runtime.speed) < 0.004) runtime.speed = target;
+    runtime.distance += runtime.speed * step;
+    const m = runtime.model as unknown as { setCropFlow?: (on: boolean) => void } | null;
+    m?.setCropFlow?.(runtime.speed > 0.3);
+    if (wf.update(runtime.distance) || runtime.speed > 0 || target > 0) runtime.invalidate();
+  });
+  useEffect(() => () => (runtime.model as unknown as { setCropFlow?: (on: boolean) => void } | null)?.setCropFlow?.(false), []);
+  const warm = useWarmupObject(wf.group);
+  return warm ? null : <primitive object={wf.group} dispose={null} />;
+}
 function MachineSim() {
   const config = useStore((s) => s.config);
   const quality = useStore((s) => s.quality);
@@ -243,9 +276,9 @@ export default function FieldScene() {
       {/* sol alineado con el del HDR: las sombras coinciden con el cielo */}
       <KeyLight intensity={3.4} position={sunPosition(SKY_SUN_DIR)} color="#fff0db" />
       <mesh rotation-x={-Math.PI / 2} receiveShadow material={ground.material} geometry={fieldPlane()} />
-      {family === 'seeder' ? <SowingSim /> : <MachineSim />}
+      {family === 'seeder' ? <SowingSim /> : family === 'draper' ? <WheatSim /> : <MachineSim />}
       <FieldTractor />
-      <FieldDetail />
+      {family !== 'draper' && <FieldDetail />}
       <Horizon />
     </group>
   );
