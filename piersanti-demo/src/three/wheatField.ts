@@ -98,6 +98,13 @@ float wfTrack(vec2 p) {
 }
 `;
 
+/** Vegetación y paja casi no tienen brillo especular: a ángulo rasante el Fresnel del entorno las lavaba. */
+const SPEC = (k: string, diff = '1.0', ind = '1.0') => /* glsl */ `#include <lights_fragment_end>
+  reflectedLight.directSpecular *= ${k};
+  reflectedLight.indirectSpecular *= ${k};
+  reflectedLight.directDiffuse *= ${diff};
+  reflectedLight.indirectDiffuse *= ${ind};`;
+
 const HAZE = /* glsl */ `
   {
     float wfD = length(vViewPosition);
@@ -107,12 +114,13 @@ const HAZE = /* glsl */ `
 
 type U = Record<string, THREE.IUniform>;
 
-function patchCommon(sh: THREE.WebGLProgramParametersWithUniforms, u: U, vertDecl: string, fragDecl: string) {
+function patchCommon(sh: THREE.WebGLProgramParametersWithUniforms, u: U, vertDecl: string, fragDecl: string, spec = '0.3', diff = '1.0', ind = '1.0') {
   Object.assign(sh.uniforms, u);
   sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\n${GLSL_COMMON}\n${vertDecl}`);
   sh.fragmentShader = sh.fragmentShader
     .replace('#include <common>', `#include <common>\n${GLSL_COMMON}\n${fragDecl}`)
-    .replace('#include <opaque_fragment>', HAZE);
+    .replace('#include <opaque_fragment>', HAZE)
+    .replace('#include <lights_fragment_end>', SPEC(spec, diff, ind));
 }
 
 /* ------------------------------ geometrías ------------------------------ */
@@ -226,7 +234,7 @@ export class WheatField {
     const u = this.u;
     const cardMat = new THREE.MeshStandardMaterial({ roughness: 0.82, metalness: 0, side: THREE.DoubleSide });
     cardMat.name = 'wheat-cards';
-    cardMat.customProgramCacheKey = () => 'wheat-cards-1';
+    cardMat.customProgramCacheKey = () => 'wheat-cards-2';
     cardMat.onBeforeCompile = (sh) => {
       patchCommon(
         sh,
@@ -312,18 +320,22 @@ export class WheatField {
 
     const canopyMat = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, side: THREE.DoubleSide });
     canopyMat.name = 'wheat-canopy';
-    canopyMat.customProgramCacheKey = () => 'wheat-canopy-1';
+    canopyMat.customProgramCacheKey = () => 'wheat-canopy-2';
     canopyMat.onBeforeCompile = (sh) => {
       patchCommon(
         sh,
         u,
         `attribute float aK; varying vec3 vObj; varying float vK;`,
-        `uniform sampler2D uTex; uniform sampler2D uTop; varying vec3 vObj; varying float vK;`,
+        `uniform sampler2D uTop; varying vec3 vObj; varying float vK;`,
+        '(vK < 0.5 ? 0.3 : 0.0)',
+        // las paredes son el interior del cultivo: casi sin sol directo
+        '(vK < 0.5 ? 1.0 : 0.3)',
+        '(vK < 0.5 ? 1.0 : 0.6)',
       );
       sh.vertexShader = sh.vertexShader
         .replace(
           '#include <beginnormal_vertex>',
-          `vec3 objectNormal = aK < 0.5 ? vec3(0.0, 1.0, 0.0) : normalize(normal * 0.45 + vec3(0.0, 1.0, 0.0));`,
+          `vec3 objectNormal = aK < 0.5 ? vec3(0.0, 1.0, 0.0) : normal;`,
         )
         .replace(
           '#include <begin_vertex>',
@@ -342,14 +354,12 @@ export class WheatField {
              float wfFar = smoothstep(30.0, 60.0, vObj.z);
              wfCol *= mix(0.62, 0.92, wfFar);
            } else {
-             float wfU = (vK < 1.5 ? wfF.y : vObj.x) / uCardW;
-             float wfV = vObj.y / (uCropH * 0.9);
-             float wfVar = floor(wfHash(vec2(floor(wfU), vK)) * ${ATLAS_VARIANTS.toFixed(1)});
-             vec4 wfTx = texture2D(uTex, vec2((wfVar + 0.01 + fract(wfU) * 0.98) / ${ATLAS_VARIANTS.toFixed(1)}, clamp(wfV, 0.0, 1.0)));
-             float wfLow = 1.0 - smoothstep(0.35, 0.6, wfV);
-             if (max(wfTx.a, wfLow) < 0.5) discard;
-             // detrás de los tallos del borde: el interior del cultivo, en sombra
-             wfCol = mix(vec3(0.1, 0.075, 0.04), wfTx.rgb * mix(0.45, 1.0, smoothstep(0.1, 0.8, wfV)), wfTx.a);
+             // cierre de los bordes: el interior del cultivo en sombra (los tallos iluminados los ponen las
+             // matas del borde). Sin textura: a ángulo rasante un mip promediado se veía como un panel liso.
+             float wfU = (vK < 1.5 ? wfF.y : vObj.x);
+             float wfV = vObj.y / uCropH;
+             float wfStripe = 0.75 + 0.5 * wfNoise(vec2(wfU * 9.0, wfV * 2.0)) * wfNoise(vec2(wfU * 2.3, 0.5));
+             wfCol = mix(vec3(0.06, 0.045, 0.025), vec3(0.24, 0.18, 0.09), smoothstep(0.0, 0.6, wfV)) * wfStripe;
            }
            float wfPatch = wfNoise(wfF * 0.1) * 0.6 + wfNoise(wfF * 0.3 + 7.0) * 0.4;
            wfCol *= mix(vec3(0.92, 0.94, 0.9), vec3(1.06, 1.0, 0.9), wfPatch);
@@ -364,7 +374,7 @@ export class WheatField {
 
     const groundMat = new THREE.MeshStandardMaterial({ roughness: 0.92, metalness: 0, transparent: true, depthWrite: false });
     groundMat.name = 'wheat-stubble-ground';
-    groundMat.customProgramCacheKey = () => 'wheat-ground-1';
+    groundMat.customProgramCacheKey = () => 'wheat-ground-2';
     groundMat.onBeforeCompile = (sh) => {
       patchCommon(sh, u, `varying vec3 vObj;`, `uniform sampler2D uStraw; varying vec3 vObj;
         vec4 wfOver(vec4 a, vec4 b) {
@@ -409,7 +419,7 @@ export class WheatField {
 
     const wrMat = new THREE.MeshStandardMaterial({ roughness: 0.9, metalness: 0 });
     wrMat.name = 'wheat-windrow';
-    wrMat.customProgramCacheKey = () => 'wheat-windrow-1';
+    wrMat.customProgramCacheKey = () => 'wheat-windrow-2';
     wrMat.onBeforeCompile = (sh) => {
       patchCommon(
         sh,
@@ -602,7 +612,7 @@ export class WheatField {
   private buildStatic(H: number, L: number, R: number, cutZ: number) {
     // dosel: techo + paredes de tallos en los bordes del cultivo en pie (y en fracción de la altura del cultivo)
     const qb = new QuadBuilder();
-    const e = 0.22;
+    const e = 0.35;
     const cut = cutZ + 0.35;
     const R2 = H + R;
     const right = R > 0.5;
@@ -622,13 +632,13 @@ export class WheatField {
       for (let i = 0; i < zl.length - 1; i++) {
         const a = zl[i];
         const b = zl[i + 1];
-        const ha = Math.max(0.9, canopyY(a));
-        const hb = Math.max(0.9, canopyY(b));
+        const ha = canopyY(a) + 0.02;
+        const hb = canopyY(b) + 0.02;
         qb.quad([[x, 0, a], [x, 0, b], [x, ha, a], [x, hb, b]], [nx, 0, 0], 1);
       }
     };
     const wallX = (z: number, x0: number, x1: number, nz: number) => {
-      qb.quad([[x0, 0, z], [x1, 0, z], [x0, 0.9, z], [x1, 0.9, z]], [0, 0, nz], 2);
+      qb.quad([[x0, 0, z], [x1, 0, z], [x0, canopyY(z) + 0.02, z], [x1, canopyY(z) + 0.02, z]], [0, 0, nz], 2);
     };
     wallZ(-H + e, cut, Z_FAR, -1);
     if (right) {

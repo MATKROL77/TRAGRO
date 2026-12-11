@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { getMaterials } from './materials';
 
 /**
@@ -171,47 +172,94 @@ export class DustEmitter {
 
 /* ------------------------------ horizonte ------------------------------ */
 
-/** Copa de árbol (eucalipto) de pocas caras con variación; tronco como cilindro fino. */
-function treeLine(count: number, x0: number, x1: number, z: number, jitter: number, h: [number, number]) {
-  const crownGeo = new THREE.IcosahedronGeometry(1, 1);
-  // aplastar y deformar para que no sea una esfera perfecta
-  const pos = crownGeo.getAttribute('position') as THREE.BufferAttribute;
+/**
+ * Geometría de copa: icosaedro deformado con normales suaves y color por vértice (más oscuro abajo y
+ * adentro, con manchas): así la copa tiene volumen y sombreado propio aun en contraluz y con neblina.
+ */
+function crownGeometry(detail: number, seed: number): THREE.BufferGeometry {
+  let g: THREE.BufferGeometry = new THREE.IcosahedronGeometry(1, detail);
+  g.deleteAttribute('normal');
+  g.deleteAttribute('uv');
+  g = mergeVertices(g);
+  const pos = g.getAttribute('position') as THREE.BufferAttribute;
+  const col = new Float32Array(pos.count * 3);
   for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
     const y = pos.getY(i);
-    const n = 1 + (Math.sin(pos.getX(i) * 5.1) + Math.cos(pos.getZ(i) * 4.3)) * 0.08;
-    pos.setXYZ(i, pos.getX(i) * n, y * 1.35 * n, pos.getZ(i) * n);
+    const z = pos.getZ(i);
+    const n = 1 + (Math.sin(x * 5.1 + seed) + Math.cos(z * 4.3 - seed) + Math.sin(y * 6.7 + seed * 2)) * 0.09;
+    pos.setXYZ(i, x * n, y * 1.25 * n, z * n);
+    // abajo en sombra, arriba iluminado; manchas de follaje más claro/oscuro
+    const shade = (0.5 + 0.55 * Math.pow((y + 1) / 2, 0.8)) * (0.86 + 0.28 * Math.abs(Math.sin(x * 9 + z * 7 + seed)));
+    col[i * 3] = shade;
+    col[i * 3 + 1] = shade;
+    col[i * 3 + 2] = shade * 0.96;
   }
-  crownGeo.computeVertexNormals();
-  const trunkGeo = new THREE.CylinderGeometry(0.12, 0.2, 1, 5);
-  trunkGeo.translate(0, 0.5, 0);
-  const crownMat = new THREE.MeshStandardMaterial({ color: '#3f5a2c', roughness: 0.95, flatShading: true });
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  return g;
+}
+
+let crownMat: THREE.MeshStandardMaterial | null = null;
+/** Follaje: color por instancia × color por vértice; la neblina pesa un poco menos que en el resto (se leen las copas). */
+function treeCrownMaterial() {
+  if (crownMat) return crownMat;
+  crownMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.92, vertexColors: true });
   crownMat.name = 'treeCrown';
-  const trunkMat = new THREE.MeshStandardMaterial({ color: '#6b5a48', roughness: 0.95 });
+  crownMat.customProgramCacheKey = () => 'treeCrown-2';
+  crownMat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace('#include <fog_vertex>', '#include <fog_vertex>\n#ifdef USE_FOG\nvFogDepth *= 0.58;\n#endif');
+  };
+  return crownMat;
+}
+
+/** Cortina de árboles: tronco + copa principal + 4 copas chicas por árbol (3 mallas instanciadas). */
+function treeLine(count: number, x0: number, x1: number, z: number, jitter: number, h: [number, number]) {
+  const crownGeo = crownGeometry(1, 1.3);
+  const lobeGeo = crownGeometry(0, 2.1);
+  const trunkGeo = new THREE.CylinderGeometry(0.1, 0.22, 1, 5, 1, true);
+  trunkGeo.translate(0, 0.5, 0);
+  const trunkMat = new THREE.MeshStandardMaterial({ color: '#8b7c69', roughness: 0.95 });
   trunkMat.name = 'treeTrunk';
-  const crowns = new THREE.InstancedMesh(crownGeo, crownMat, count * 2);
+  const mat = treeCrownMaterial();
+  const crowns = new THREE.InstancedMesh(crownGeo, mat, count);
+  const lobes = new THREE.InstancedMesh(lobeGeo, mat, count * 4);
   const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, count);
   const m = new THREE.Matrix4();
   const q = new THREE.Quaternion();
+  const e = new THREE.Euler();
+  const v = new THREE.Vector3();
+  const sc = new THREE.Vector3();
   const c = new THREE.Color();
-  let k = 0;
+  const c2 = new THREE.Color();
   for (let i = 0; i < count; i++) {
     const x = x0 + ((x1 - x0) * i) / count + (rnd() - 0.5) * 3;
     const zz = z + (rnd() - 0.5) * jitter;
     const H = h[0] + rnd() * (h[1] - h[0]);
-    m.compose(new THREE.Vector3(x, 0, zz), q, new THREE.Vector3(1, H * 0.55, 1));
+    const lean = (rnd() - 0.5) * 0.08;
+    m.compose(v.set(x, 0, zz), q.setFromEuler(e.set(0, 0, lean)), sc.set(1 + H * 0.02, H * 0.62, 1 + H * 0.02));
     trunks.setMatrixAt(i, m);
-    for (let j = 0; j < 2; j++) {
-      const r = H * (0.22 + rnd() * 0.08);
-      m.compose(new THREE.Vector3(x + (rnd() - 0.5) * 1.5, H * (0.62 + j * 0.2), zz + (rnd() - 0.5) * 1.5), q.setFromEuler(new THREE.Euler(0, rnd() * 6, 0)), new THREE.Vector3(r, r, r));
-      crowns.setMatrixAt(k, m);
-      c.setHSL(0.24 + rnd() * 0.05, 0.3 + rnd() * 0.15, 0.2 + rnd() * 0.08);
-      crowns.setColorAt(k, c);
-      k++;
+    // eucaliptos (verde azulado) y algunos más oscuros (casuarinas / pinos); cada árbol con su tono
+    const dark = rnd() < 0.25;
+    c.setHSL(dark ? 0.27 + rnd() * 0.04 : 0.2 + rnd() * 0.07, dark ? 0.3 + rnd() * 0.1 : 0.32 + rnd() * 0.16, dark ? 0.08 + rnd() * 0.04 : 0.13 + rnd() * 0.06);
+    const r = H * (0.17 + rnd() * 0.07);
+    const cx = x + lean * H * 0.6;
+    m.compose(v.set(cx, H * 0.74, zz), q.setFromEuler(e.set(0, rnd() * 6, 0)), sc.set(r, r * (1.0 + rnd() * 0.4), r));
+    crowns.setMatrixAt(i, m);
+    crowns.setColorAt(i, c);
+    // copas secundarias: irregulares, a distintas alturas (silueta despareja de eucalipto)
+    for (let j = 0; j < 4; j++) {
+      const a = (j / 4) * Math.PI * 2 + rnd() * 1.2;
+      const rr = r * (0.48 + rnd() * 0.3);
+      const off = r * (0.6 + rnd() * 0.45);
+      m.compose(v.set(cx + Math.cos(a) * off, H * (0.48 + rnd() * 0.45), zz + Math.sin(a) * off * 0.7), q.setFromEuler(e.set(rnd(), rnd() * 6, 0)), sc.set(rr, rr * (0.9 + rnd() * 0.5), rr));
+      lobes.setMatrixAt(i * 4 + j, m);
+      c2.copy(c).offsetHSL((rnd() - 0.5) * 0.02, 0, (rnd() - 0.5) * 0.04);
+      lobes.setColorAt(i * 4 + j, c2);
     }
   }
-  crowns.count = k;
   const g = new THREE.Group();
-  g.add(trunks, crowns);
+  g.add(trunks, crowns, lobes);
   return g;
 }
 
