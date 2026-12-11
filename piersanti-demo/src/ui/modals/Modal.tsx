@@ -48,7 +48,8 @@ export function Modal({ title, onClose, children, wide = false, footer }: { titl
             <IconClose />
           </button>
         </div>
-        <div className="modal-body">{children}</div>
+        {/* enfocable: el contenido con scroll se puede recorrer con el teclado (axe: scrollable-region-focusable) */}
+        <div className="modal-body" tabIndex={0}>{children}</div>
         {footer && <div className="modal-foot">{footer}</div>}
       </motion.div>
     </div>

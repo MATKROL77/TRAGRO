@@ -92,7 +92,8 @@ export interface CatalogDef {
 export interface RuleDef {
   id: string;
   if: Condition;
-  then: { group: string; allowed: string[] };
+  /** nearest: al ajustar, el primer permitido de la lista (ordenada de menor a mayor), no el default del grupo */
+  then: { group: string; allowed: string[]; nearest?: boolean };
   revert?: { group: string; to: string };
 }
 

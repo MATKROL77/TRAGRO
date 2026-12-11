@@ -58,7 +58,7 @@ export default function CompareModal() {
         <table className="cmp">
           <thead>
             <tr>
-              <th />
+              <th scope="col"><span className="sr-only">{t('compare.feature')}</span></th>
               {cols.map((c, i) => (
                 <th key={c.key} scope="col">
                   {c.label}

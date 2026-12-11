@@ -89,13 +89,35 @@ export function PriceHeader() {
       )}
       {open && (
         <div className="pcard-links">
-          <button type="button" className="link small" aria-expanded={details} onClick={() => setDetails(!details)}>
+          <button
+            type="button"
+            className="link small"
+            aria-expanded={details}
+            onClick={() => setDetails(!details)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && details) {
+                e.stopPropagation();
+                setDetails(false);
+              }
+            }}
+          >
             <IconList size={14} /> {t('price.breakdown')}
           </button>
         </div>
       )}
       {open && details && (
-        <div className="pcard-details" role="region" aria-label={t('price.breakdown')}>
+        <div
+          className="pcard-details"
+          role="region"
+          aria-label={t('price.breakdown')}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              e.stopPropagation();
+              setDetails(false);
+              (e.currentTarget.previousElementSibling?.querySelector('button') as HTMLButtonElement | null)?.focus();
+            }
+          }}
+        >
           <PriceLines />
         </div>
       )}
@@ -175,11 +197,14 @@ export function MobileBar() {
 export function RestoredToast() {
   const t = useT();
   const restored = useStore((s) => s.restored);
+  const ready = useStore((s) => s.viewerReady);
+  // el aviso dura 15 s desde que la máquina se ve (con carga lenta no se vence antes de mostrarse);
+  // sin 3D (o si nunca termina de cargar) se vence a los 45 s
   useEffect(() => {
     if (!restored) return;
-    const id = window.setTimeout(() => useStore.setState({ restored: false }), 12000);
+    const id = window.setTimeout(() => useStore.setState({ restored: false }), ready ? 15000 : 45000);
     return () => window.clearTimeout(id);
-  }, [restored]);
+  }, [restored, ready]);
   if (!restored) return null;
   return (
     <div className="restored" role="status">

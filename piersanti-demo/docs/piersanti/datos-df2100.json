@@ -667,7 +667,8 @@
     "rules": {
       "combineMinClass": "El DF2100 es para cosechadoras clase 5 o superior. Para esta cosechadora, Piersanti tiene el DF1000.",
       "combineClassForWidth": "Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande.",
-      "gaugeWheelsStd": "De serie en 40, 42 y 45 pies."
+      "gaugeWheelsStd": "De serie en 40, 42 y 45 pies.",
+      "restored": "Con este ancho volvemos a lo que habías elegido."
     }
   }
 }

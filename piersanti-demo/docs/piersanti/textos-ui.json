@@ -76,6 +76,7 @@
   },
   "compare": {
     "hp": "Cosechadora",
+    "feature": "Característica",
     "hint": "Guardamos tu configuración actual como A. Cambiá lo que quieras (ancho, cosechadora, opciones) y guardala como B para verlas lado a lado.",
     "hintSame": "La opción A es igual a tu configuración actual. Cambiá algo (ancho, cosechadora u opciones) y tocá «Guardar como B».",
     "width": "Ancho de corte",

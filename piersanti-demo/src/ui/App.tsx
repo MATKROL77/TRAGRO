@@ -88,9 +88,10 @@ export function App() {
   return (
     <div className={`app${feria ? ' is-feria' : ''}${embed ? ' is-embed' : ''}`} onPointerDown={touchInteraction}>
       <a className="skip" href="#config-panel">{t('app.skipToPanel')}</a>
-      <h1 className="sr-only">{t(`families.${family}.title`)} · Piersanti</h1>
       {!embed && <Header />}
       <main className="main">
+        {/* título dentro de un landmark (axe: region) */}
+        <h1 className="sr-only">{t(`families.${family}.title`)} · Piersanti</h1>
         <div className="viewer" aria-label={t('a11y.viewer')} role="region">
           {webgl ? (
             <ViewerBoundary fallback={<ViewerError />}>

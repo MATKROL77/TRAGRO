@@ -135,7 +135,7 @@ export default function SummaryModal() {
               </tr>
             </tfoot>
           </table>
-          <p className="muted tiny">{summary.legend} {summary.leadTime}.</p>
+          <p className="muted tiny">{summary.legend}{summary.leadTime ? ` ${summary.leadTime}.` : ''}</p>
         </section>
         <section>
           <h3 className="sub">{t('summary.performance')}</h3>

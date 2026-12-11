@@ -68,13 +68,13 @@ for (const b of brands) {
   // clase < mínima: nunca (el DF2100 es para clase 5 o superior)
   const always = b.models.filter((m) => m.cls >= src.combines.minClass).map((m) => m.id);
   if (always.length < b.models.length) {
-    rules.push({ id: 'combineMinClass', if: { sel: { combineBrand: [b.id] } }, then: { group: `combine_${b.id}`, allowed: always } });
+    rules.push({ id: 'combineMinClass', if: { sel: { combineBrand: [b.id] } }, then: { group: `combine_${b.id}`, allowed: always, nearest: true } });
   }
   for (const w of src.widths) {
     const need = src.combines.minClassByWidth[String(w.ft)];
     const allowed = b.models.filter((m) => m.cls >= Math.max(need, src.combines.minClass)).map((m) => m.id);
     if (allowed.length && allowed.length < always.length) {
-      rules.push({ id: 'combineClassForWidth', if: { model: [w.id], sel: { combineBrand: [b.id] } }, then: { group: `combine_${b.id}`, allowed } });
+      rules.push({ id: 'combineClassForWidth', if: { model: [w.id], sel: { combineBrand: [b.id] } }, then: { group: `combine_${b.id}`, allowed, nearest: true } });
     }
   }
 }

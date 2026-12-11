@@ -1208,7 +1208,8 @@
     "mixVolMxl": "El UX MX 30 va de 14 a 30 m³.",
     "combineMinClass": "El DF2100 es para cosechadoras clase 5 o superior. Para esta cosechadora, Piersanti tiene el DF1000.",
     "combineClassForWidth": "Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande.",
-    "gaugeWheelsStd": "De serie en 40, 42 y 45 pies."
+    "gaugeWheelsStd": "De serie en 40, 42 y 45 pies.",
+    "restored": "Con este ancho volvemos a lo que habías elegido."
   },
   "custom": {
     "mainColor": "Color principal",
@@ -1622,7 +1623,8 @@
     "cta": "Comparar",
     "hint": "Guardamos tu configuración actual como A. Cambiá lo que quieras (ancho, cosechadora, opciones) y guardala como B para verlas lado a lado.",
     "hintSame": "La opción A es igual a tu configuración actual. Cambiá algo (ancho, cosechadora u opciones) y tocá «Guardar como B».",
-    "noExtras": "Todo de serie"
+    "noExtras": "Todo de serie",
+    "feature": "Característica"
   },
   "quote": {
     "title": "Enviar pedido",

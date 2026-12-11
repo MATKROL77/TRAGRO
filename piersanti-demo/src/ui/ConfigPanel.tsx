@@ -69,7 +69,8 @@ function OptionCard({ group, option }: { group: string; option: string }) {
       </span>
       {!group.startsWith('combine') && (
         <span className="opt-price">
-          <PriceTag amount={price} standard={def.standard} />
+          {/* bloqueada y sin precio (p. ej. "Sin ruedas" en 40+ pies): sin etiqueta "Estándar" que contradiga el bloqueo */}
+          {!(disabled && price === 0) && <PriceTag amount={price} standard={def.standard} />}
         </span>
       )}
     </button>

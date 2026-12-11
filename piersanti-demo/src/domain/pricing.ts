@@ -25,8 +25,6 @@ export interface PriceBreakdown { lines: PriceLine[]; total: number; currency: s
 
 export type Destination = 'local' | 'export';
 
-const DEFAULT_COLORS = ['brand', 'brand-accent'];
-
 export function optionPrice(cfg: Configuration, group: string, option: string): number {
   let sum = 0;
   for (const [key, e] of Object.entries(pricingFor(cfg.family).options)) {
@@ -49,10 +47,7 @@ export function computePrice(cfg: Configuration, destination: Destination = 'exp
     const amount = optionPrice(cfg, g.id, opt);
     if (amount) lines.push({ key: `${g.id}.${opt}`, amount });
   }
-  if (!DEFAULT_COLORS.includes(cfg.colors.mainRal) || !DEFAULT_COLORS.includes(cfg.colors.accentRal)) {
-    lines.push({ key: 'customPaint', amount: pricing.customPaint.base });
-  }
-  if (cfg.text.trim()) lines.push({ key: 'customText', amount: pricing.customText.base });
+  // sin recargos de pintura ni de texto: el DF2100 no los ofrece (F-001)
   const factor = destination === 'export' ? pricing.exportFactor : pricing.localFactor;
   const total = Math.round(lines.reduce((a, l) => a + l.amount, 0) * factor);
   return { lines, total, currency: pricing.currency };

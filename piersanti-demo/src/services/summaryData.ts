@@ -77,7 +77,8 @@ export function buildSummary(cfg: Configuration, field: FieldParams, lang: Lang,
     total: price.total,
     totalText: hidePrices ? t('price.hidden') : formatMoney(price.total, lang),
     legend: t(destination === 'export' ? 'price.legendExport' : 'price.legendLocal'),
-    leadTime: t('price.leadTime', { days: leadTimeDays(cfg) }),
+    // sin plazo de entrega cargado para el DF2100: no se muestra (nada de "0 días")
+    leadTime: leadTimeDays(cfg) > 0 ? t('price.leadTime', { days: leadTimeDays(cfg) }) : '',
     warnings: machineWarnings(cfg).map((w) => t(`warnings.${w.id}`, w.vars)),
   };
   if (!seeder) {

@@ -109,21 +109,15 @@ export function sanitizeConfig(input: Partial<Configuration> | null | undefined)
       if (typeof v === 'string' && g.options.some((o) => o.id === v)) selections[g.id] = v;
     }
   }
-  const hex = /^#[0-9a-fA-F]{6}$/;
-  const c = input.colors ?? base.colors;
+  // el DF2100 no ofrece pintura ni texto a pedido: colores de fábrica y sin texto, venga lo que venga en el link
   return {
     family: cat.family,
     model: model.id,
     rows,
     spacingCm: spacing,
     selections,
-    colors: {
-      main: hex.test(c.main ?? '') ? c.main : base.colors.main,
-      accent: hex.test(c.accent ?? '') ? c.accent : base.colors.accent,
-      mainRal: typeof c.mainRal === 'string' ? c.mainRal.slice(0, 16) : base.colors.mainRal,
-      accentRal: typeof c.accentRal === 'string' ? c.accentRal.slice(0, 16) : base.colors.accentRal,
-    },
-    text: typeof input.text === 'string' ? input.text.slice(0, 28) : '',
+    colors: { ...base.colors },
+    text: '',
   };
 }
 

@@ -40,11 +40,11 @@ export function isGroupVisible(groupId: string, cfg: Configuration): boolean {
   return g.visibleIf ? evalCondition(g.visibleIf, cfg) : true;
 }
 
-function firstAllowed(groupId: string, allowed: string[], cfg: Configuration): string {
+function firstAllowed(groupId: string, allowed: string[], cfg: Configuration, nearest = false): string {
   const g = getGroup(groupId);
   if (!g) return allowed[0];
   // Preferimos el default si está permitido, si no el primero permitido que no esté bloqueado por otra regla dura.
-  const candidates = [g.default, ...allowed].filter((o) => allowed.includes(o));
+  const candidates = (nearest ? allowed : [g.default, ...allowed]).filter((o) => allowed.includes(o));
   for (const o of candidates) {
     const trial = { ...cfg, selections: { ...cfg.selections, [groupId]: o } };
     if (!hardViolations(trial).some((r) => r.then.group === groupId)) return o;
@@ -81,7 +81,7 @@ export function resolve(input: Configuration, changedGroup?: string): { config: 
         notices.push({ ruleId: r.id, group: r.revert.group, from: cfg.selections[r.revert.group], to: r.revert.to });
         cfg.selections[r.revert.group] = r.revert.to;
       } else {
-        const to = firstAllowed(r.then.group, r.then.allowed, cfg);
+        const to = firstAllowed(r.then.group, r.then.allowed, cfg, r.then.nearest);
         notices.push({ ruleId: r.id, group: r.then.group, from: current, to });
         cfg.selections[r.then.group] = to;
       }

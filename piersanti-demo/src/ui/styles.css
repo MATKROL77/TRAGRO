@@ -931,3 +931,16 @@ body.labels-off .hotspot, body.labels-off .dim-label, body.labels-off .part-labe
 .restored .link { font-weight: 700; color: var(--primary); min-height: 36px; }
 .restored-x { border: 0; background: transparent; width: 36px; height: 36px; border-radius: 50%; color: var(--muted); }
 @media (max-width: 900px) { .restored { top: 62px; max-width: calc(100% - 24px); white-space: normal; } }
+.modal-body:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+/* objetivos táctiles de 44 px en la barra del visor (F-008) */
+.topbar .tb-btn { min-height: 44px; min-width: 44px; justify-content: center; }
+/* celulares angostos: la barra entra entera (alto táctil de 44 px; los botones de ícono se angostan un poco) */
+@media (max-width: 400px) {
+  .topbar { gap: 0; padding: 3px; }
+  .topbar .tb-sep { display: none; }
+  .topbar .tb-btn, .topbar .tb-scenes .tb-btn { min-width: 40px; padding: 0 8px; font-size: 13px; }
+  .tb-scenes { gap: 0; }
+}
+@media (max-width: 340px) {
+  .topbar .tb-btn, .topbar .tb-scenes .tb-btn { min-width: 36px; padding: 0 6px; font-size: 12.5px; }
+}

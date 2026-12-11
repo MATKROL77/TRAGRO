@@ -24,6 +24,8 @@ export interface AppState {
   restored: boolean;
   config: Configuration;
   notice: NoticeEvent | null;
+  /** lo que el cliente había elegido antes de que un cambio de ancho lo ajustara (se recupera al volver) */
+  forced: Record<string, string>;
   lang: Lang;
   langReady: boolean;
   units: UnitSystem;
@@ -131,6 +133,7 @@ export const useStore = create<AppState>((set, get) => ({
   restored: false,
   couplingOpen: false,
   notice: null,
+  forced: {},
   lang: brand.defaultLanguage as Lang,
   langReady: true,
   units: 'metric',
@@ -202,9 +205,22 @@ export const useStore = create<AppState>((set, get) => ({
   setModel: (id) => {
     const m = getModel(id);
     const cfg = get().config;
-    const r = resolve({ ...cfg, model: m.id, rows: m.defaultRows, spacingCm: cfg.spacingCm });
-    withNotices(set, { config: r.config, notices: r.notices.filter((n) => n.ruleId !== 'rowsRange') });
-    set({ desiredRows: r.config.rows });
+    const forced = { ...get().forced };
+    // primero se intenta volver a lo que el cliente había elegido antes de un ajuste automático (F-002)
+    const trySel = { ...cfg.selections, ...forced };
+    const r = resolve({ ...cfg, model: m.id, rows: m.defaultRows, spacingCm: cfg.spacingCm, selections: trySel });
+    const notices: Notice[] = [];
+    for (const [g, to] of Object.entries(r.config.selections)) {
+      const from = cfg.selections[g];
+      if (from === to) continue;
+      const restored = forced[g] === to;
+      const byRule = r.notices.find((n) => n.group === g);
+      notices.push({ ruleId: restored ? 'restored' : byRule?.ruleId ?? 'restored', group: g, from, to });
+      if (restored) delete forced[g];
+      else if (!(g in forced)) forced[g] = from;
+    }
+    withNotices(set, { config: r.config, notices });
+    set({ desiredRows: r.config.rows, forced });
     get().focus('overview');
   },
   applyBasic: () => {
@@ -234,6 +250,12 @@ export const useStore = create<AppState>((set, get) => ({
     const cfg = get().config;
     if (cfg.selections[group] === option) return;
     withNotices(set, applySelection(cfg, group, option));
+    // una elección explícita reemplaza a la que se guardaba para recuperar
+    if (group in get().forced) {
+      const forced = { ...get().forced };
+      delete forced[group];
+      set({ forced });
+    }
     const g = getGroup(group);
     if (g?.focus) get().focus(g.focus);
   },
@@ -247,9 +269,9 @@ export const useStore = create<AppState>((set, get) => ({
       set({ configsByFamily: { ...get().configsByFamily, [cur.family]: cur }, step: 0, scene: 'studio', pose: 'work', sowing: false, detail: false, exploded: false, hotspot: null });
       get().requestCam('front34');
     }
-    set({ config, notice: null, desiredRows: config.rows });
+    set({ config, notice: null, desiredRows: config.rows, forced: {} });
   },
-  reset: () => set({ config: createDefaultConfig(get().config.family), desiredRows: createDefaultConfig(get().config.family).rows, notice: null, step: 0, pose: 'work', sowing: false, detail: false, exploded: false, scene: 'studio' }),
+  reset: () => set({ forced: {}, config: createDefaultConfig(get().config.family), desiredRows: createDefaultConfig(get().config.family).rows, notice: null, step: 0, pose: 'work', sowing: false, detail: false, exploded: false, scene: 'studio' }),
   setStep: (step) => set({ step }),
   setScene: (scene) => {
     const s: Partial<AppState> = { scene, detail: false, exploded: false, couplingOpen: false };
