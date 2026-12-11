@@ -1347,7 +1347,8 @@ export class DraperModel extends GenericMachine {
 
   private buildCropFlow() {
     const L = this.L;
-    const n = Math.round(L.cutWidth * 22);
+    // menos manojos con menos detalle (presupuesto de triángulos en celulares)
+    const n = seg(Math.round(L.cutWidth * 22), 60);
     const g = this.track(cropBundleGeo());
     this.crop = new THREE.InstancedMesh(g, this.dm.crop, n);
     this.crop.castShadow = true;

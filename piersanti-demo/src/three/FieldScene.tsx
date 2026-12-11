@@ -162,7 +162,7 @@ function WheatSim() {
   const wf = useMemo(() => (wheat ??= new WheatField()), []);
   useEffect(() => {
     const L = draperLayout(config);
-    wf.setParams({ cutWidth: L.cutWidth, cutZ: DRAPER_KNIFE_Z, extraLeft: 26, extraRight: 40, density: quality === 'low' ? 0.5 : quality === 'medium' ? 0.75 : 1, crop: 'wheat' });
+    wf.setParams({ cutWidth: L.cutWidth, cutZ: DRAPER_KNIFE_Z, extraLeft: 26, extraRight: 40, density: quality === 'low' ? 0.4 : quality === 'medium' ? 0.7 : 1, crop: 'wheat' });
     wf.update(runtime.distance);
     runtime.invalidate();
   }, [config, quality, wf]);

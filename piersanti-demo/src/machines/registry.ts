@@ -7,6 +7,11 @@ import type { Configuration } from '../domain/types';
 import type { MaterialSet } from '../three/materials';
 import { DraperAssembly as DraperModel } from './draper/DraperAssembly';
 import { DDIM, draperLayout } from './draper/layout';
+import { setDetail } from './seeder/parts';
+import { useStore } from '../state/store';
+
+/** Detalle geométrico por calidad (segmentos de cilindros, tacos, etc.): presupuesto de triángulos por nivel. */
+export const DETAIL_BY_QUALITY: Record<string, number> = { low: 0.4, medium: 0.7, high: 1 };
 
 export interface MachineModel {
   root: THREE.Group;
@@ -40,7 +45,15 @@ const genericSignature = (cfg: Configuration) => `${cfg.model}|${Object.entries(
 export const draperFamily: MachineFamily = {
   id: 'draper',
   signature: genericSignature,
-  create: (cfg, mats) => new DraperModel(cfg, mats) as unknown as MachineModel,
+  create: (cfg, mats) => {
+    const d = DETAIL_BY_QUALITY[useStore.getState().quality] ?? 0.7;
+    setDetail(d);
+    try {
+      return new DraperModel(cfg, mats, d) as unknown as MachineModel;
+    } finally {
+      setDetail(1);
+    }
+  },
   transportDims: (cfg) => draperLayout(cfg).transportDims,
 };
 

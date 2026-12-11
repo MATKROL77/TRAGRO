@@ -26,11 +26,11 @@ export class DraperAssembly extends DraperModel {
   private gap = 0;
   private baseZ = 0;
 
-  constructor(cfg: Configuration, mats: MaterialSet) {
+  constructor(cfg: Configuration, mats: MaterialSet, detail = 1) {
     super(cfg, mats);
     const c = selectedCombine(cfg);
     const cls = Math.min(10, Math.max(5, c.cls || 7));
-    this.combine = new CombineModel({ cls, feederWidth: c.feederMm ? c.feederMm / 1000 : FEEDER_BY_CLASS[cls], mask: MASK_BY_BRAND[c.brand] ?? 'cnh', paint: COMBINE_PAINT }, mats);
+    this.combine = new CombineModel({ cls, feederWidth: c.feederMm ? c.feederMm / 1000 : FEEDER_BY_CLASS[cls], mask: MASK_BY_BRAND[c.brand] ?? 'cnh', paint: COMBINE_PAINT }, mats, detail);
     this.combine.setCouplingHeight(DRAPER_COUPLING.y);
     this.root.add(this.combine.root);
     // la máscara es parte del cabezal (viaja con él al carro)

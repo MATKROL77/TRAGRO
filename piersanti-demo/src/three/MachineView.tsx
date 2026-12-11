@@ -56,7 +56,8 @@ export function MachineView() {
     return () => window.clearTimeout(id);
   }, []);
   const waitGlb = !runtime.model && GLB_ENABLED && !glbFailed && !waitedOut && (!glbManifest || (glbStage === 'none' && machineGroups(config.family).length > 0));
-  const sig = waitGlb ? 'wait' : `${family.id}:${family.signature(config)}|${glbStage}`;
+  const quality = useStore((s) => s.quality);
+  const sig = waitGlb ? 'wait' : `${family.id}:${family.signature(config)}|${glbStage}|${quality}`;
   const stageRef = useRef(glbStage);
   const mats = useMemo(() => getMaterials(), []);
 
