@@ -4,6 +4,7 @@
  * Coordenadas: X lateral, Y arriba, Z adelante.
  */
 import * as THREE from 'three';
+import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js';
 import { mergeAll, roundedBox, seg } from '../seeder/parts';
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -222,6 +223,20 @@ export function hose(points: THREE.Vector3[], r: number, tub = 28, rad = 8): THR
   return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), seg(tub, 6), r, seg(rad, 4), false);
 }
 
+/** Caja con chaflán de un solo segmento en aristas (44 triángulos; la arista biselada atrapa la luz). */
+export function chamferBox(w: number, h: number, d: number, r: number): THREE.BufferGeometry {
+  const c = Math.min(r, w * 0.45, h * 0.45, d * 0.45);
+  const pts: THREE.Vector3[] = [];
+  for (const sx of [-1, 1])
+    for (const sy of [-1, 1])
+      for (const sz of [-1, 1]) {
+        pts.push(V(sx * (w / 2), sy * (h / 2 - c), sz * (d / 2 - c)));
+        pts.push(V(sx * (w / 2 - c), sy * (h / 2), sz * (d / 2 - c)));
+        pts.push(V(sx * (w / 2 - c), sy * (h / 2 - c), sz * (d / 2)));
+      }
+  return new ConvexGeometry(pts);
+}
+
 /** Acumulador por material: todo lo que se agrega se fusiona en una malla por material al hacer `flush`. */
 export class MatBatch {
   private byMat = new Map<THREE.Material, THREE.BufferGeometry[]>();
@@ -242,7 +257,12 @@ export class MatBatch {
     return this;
   }
   box(w: number, h: number, d: number, mat: THREE.Material, pos: THREE.Vector3, rot?: [number, number, number], r = 0.015): this {
-    return this.add(this.plain ? new THREE.BoxGeometry(w, h, d) : roundedBox(w, h, d, r), mat, pos, rot);
+    const m = Math.min(w, h, d);
+    let g: THREE.BufferGeometry;
+    if (this.plain || m < 0.03 || r < 0.004) g = new THREE.BoxGeometry(w, h, d);
+    else if (r >= 0.05 && m > 0.2) g = roundedBox(w, h, d, r, 2);
+    else g = chamferBox(w, h, d, Math.max(r, 0.006));
+    return this.add(g, mat, pos, rot);
   }
   rod(a: THREE.Vector3, b: THREE.Vector3, r: number, mat: THREE.Material, segs = 12): this {
     return this.add(rod(a, b, r, segs), mat);

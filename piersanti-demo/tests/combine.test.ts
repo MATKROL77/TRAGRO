@@ -61,7 +61,7 @@ describe('cosechadora genérica', () => {
         const c = new CombineModel(spec(cls, mask), mats);
         const s = c.stats();
         expect(s.triangles).toBeGreaterThan(20000);
-        expect(s.triangles).toBeLessThanOrEqual(120000);
+        expect(s.triangles).toBeLessThanOrEqual(70000);
         expect(s.drawCalls).toBeLessThanOrEqual(40);
         const b = c.box();
         for (const v of [...b.min.toArray(), ...b.max.toArray()]) expect(Number.isFinite(v)).toBe(true);
@@ -144,14 +144,14 @@ describe('cosechadora genérica', () => {
 
 describe('cosechadora en calidad baja', () => {
   for (const cls of [5, 10]) {
-    it(`clase ${cls} con detalle 0,4: ≤ 30 mil triángulos y ≤ 40 llamadas`, () => {
+    it(`clase ${cls} con detalle 0,4: ≤ 25 mil triángulos y ≤ 40 llamadas`, () => {
       for (const mask of MASK_IDS) {
         const c = new CombineModel(spec(cls, mask), mats, 0.4);
         const s = c.stats();
-        expect(s.triangles).toBeLessThanOrEqual(30000);
+        expect(s.triangles).toBeLessThanOrEqual(25000);
         expect(s.drawCalls).toBeLessThanOrEqual(40);
         c.setMask(mask === 'deere' ? 'nacional' : 'deere');
-        expect(c.stats().triangles).toBeLessThanOrEqual(30000);
+        expect(c.stats().triangles).toBeLessThanOrEqual(25000);
         c.dispose();
       }
     });

@@ -106,6 +106,12 @@ const lab = {
     model?.setCouplingHeight(y);
     placeThroat();
   },
+  /** separa la cosechadora g metros hacia atrás (como la vista "Detalle del acople" del configurador) */
+  gap(g: number) {
+    if (!model) return;
+    model.setCouplingHeight(model.getCouplingHeight());
+    model.root.position.z -= g;
+  },
   mask(id: MaskId) {
     spec = { ...spec, mask: id };
     model?.setMask(id);
