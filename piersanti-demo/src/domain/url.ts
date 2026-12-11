@@ -2,7 +2,7 @@ import { SLUGS, createDefaultConfig, sanitizeConfig, slugOf } from './catalog';
 import { resolve } from './rules';
 import type { Configuration, Lang, UnitSystem } from './types';
 
-export const LANGS: Lang[] = ['es-AR', 'en', 'pt-BR', 'ru'];
+export const LANGS: Lang[] = ['es-AR'];
 
 export interface SharedState {
   config: Configuration;
@@ -91,7 +91,7 @@ export function parseShareUrl(href: string): Partial<SharedState> {
 }
 
 /** Número de configuración estable (hash FNV-1a corto), estilo "UX-26-7F3K2Q". */
-export function configNumber(cfg: Configuration, prefix = 'UX'): string {
+export function configNumber(cfg: Configuration, prefix = 'PS'): string {
   const s = encodeConfig(cfg);
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) {

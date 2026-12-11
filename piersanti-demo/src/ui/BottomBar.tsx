@@ -5,6 +5,7 @@ import { useFmt } from './format';
 import { useCountUpText, useMachinePerf, usePrice } from './hooks';
 import { formatKpi } from '../services/summaryData';
 import { catalogOf } from '../domain/catalog';
+import { forgetSaved } from '../state/bootstrap';
 import { IconChevron, IconList } from './icons';
 
 /** Va al paso de Transporte del configurador (desde el semáforo de la tarjeta). */
@@ -162,5 +163,35 @@ export function MobileBar() {
         </div>
       )}
     </>
+  );
+}
+
+/** Aviso: se recuperó la última configuración de este navegador, con «Empezar de nuevo». */
+export function RestoredToast() {
+  const t = useT();
+  const restored = useStore((s) => s.restored);
+  useEffect(() => {
+    if (!restored) return;
+    const id = window.setTimeout(() => useStore.setState({ restored: false }), 12000);
+    return () => window.clearTimeout(id);
+  }, [restored]);
+  if (!restored) return null;
+  return (
+    <div className="restored" role="status">
+      <span>{t('app.restored')}</span>
+      <button
+        type="button"
+        className="link small"
+        onClick={() => {
+          forgetSaved();
+          useStore.getState().reset();
+          useStore.setState({ restored: false });
+          useStore.getState().requestCam('front34');
+        }}
+      >
+        {t('app.startNew')}
+      </button>
+      <button type="button" className="restored-x" aria-label={t('actions.close')} onClick={() => useStore.setState({ restored: false })}>✕</button>
+    </div>
   );
 }

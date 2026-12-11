@@ -1,6 +1,6 @@
 import { useStore } from './store';
 import { parseShareUrl, liveUrl, LANGS, decodeConfig, encodeConfig } from '../domain/url';
-import { FAMILIES, SLUGS } from '../domain/catalog';
+import { FAMILIES, SLUGS, createDefaultConfig } from '../domain/catalog';
 import { FAMILY_KEY } from '../boot/family';
 import type { Configuration } from '../domain/types';
 import { loadLang } from '../i18n';
@@ -56,9 +56,11 @@ export async function bootstrap() {
       }
       const fam = askedFamily ?? readFamily() ?? shared.config?.family;
       if (fam && saved[fam]) shared.config = saved[fam];
+      if (shared.config && encodeConfig(shared.config) !== encodeConfig(createDefaultConfig(shared.config.family))) restored = true;
     }
   }
   if (shared.config) st.loadConfig(shared.config);
+  if (restored) useStore.setState({ restored: true });
   // después de cargar (loadConfig guarda la máquina anterior): las guardadas mandan
   useStore.setState((s) => ({ configsByFamily: { ...s.configsByFamily, ...savedConfigs } }));
   if (shared.units) st.setUnits(shared.units);
@@ -84,8 +86,19 @@ export async function bootstrap() {
 }
 
 let savedConfigs: Record<string, Configuration> = {};
-const LAST_KEY = 'umbral:last';
-const CFG_KEY = (family: string) => `umbral:cfg:${family}`;
+let restored = false;
+
+/** Empezar de nuevo: vuelve a la configuración de fábrica y borra lo guardado en este navegador. */
+export function forgetSaved() {
+  try {
+    for (const f of FAMILIES) localStorage.removeItem(CFG_KEY(f));
+    localStorage.removeItem(LAST_KEY);
+  } catch {
+    /* sin almacenamiento */
+  }
+}
+const LAST_KEY = 'piersanti:last';
+const CFG_KEY = (family: string) => `piersanti:cfg:${family}`;
 
 function readCfg(family: string): Configuration | null {
   try {

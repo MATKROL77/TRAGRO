@@ -35,7 +35,7 @@ export interface SummaryData {
 /** Datos del resumen en el idioma y unidades elegidos (comparten Resumen, PDF y WhatsApp). */
 /** Texto de un dato de rendimiento (con unidades o con su sufijo traducido). */
 export function formatKpi(k: Kpi, lang: Lang, units: UnitSystem): string {
-  if (k.hp) return `${k.hp[0]}–${k.hp[1]} ${translate(lang, 'perf.hpUnit')}`;
+  if (k.hp) return k.hp[0] === k.hp[1] ? `${formatNumber(k.hp[0], lang, 0)} cv` : `${k.hp[0]}–${k.hp[1]} ${translate(lang, 'perf.hpUnit')}`;
   if (k.q) return formatQty(k.value, k.q, units, lang, k.digits ?? 1);
   return `${formatNumber(k.value, lang, k.digits ?? 0)}${k.unit ? ` ${translate(lang, k.unit)}` : ''}`;
 }

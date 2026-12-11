@@ -126,8 +126,7 @@ function MachinePerfPanel() {
             <div key={k.id}><dt>{t(`perf.k.${k.id}`)}</dt><dd>{formatKpi(k, lang, units)}</dd></div>
           ))}
         </dl>
-        <TransportCheckView />
-        <p className="muted tiny legend">{t('perf.legend')} · {t('app.demoBadge')}</p>
+        <p className="muted tiny legend">{t('perf.legend')}</p>
       </div>
     </section>
   );
@@ -243,7 +242,7 @@ function SeederPerformancePanel({ collapsible }: { collapsible: boolean }) {
           </dl>
           <button type="button" className="link" onClick={() => setMore(!more)}>{more ? t('perf.collapse') : t('perf.expand')}</button>
           <TransportCheckView />
-          <p className="muted tiny legend">{t('perf.legend')} · {t('app.demoBadge')}</p>
+          <p className="muted tiny legend">{t('perf.legend')}</p>
         </div>
       )}
     </section>

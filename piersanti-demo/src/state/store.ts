@@ -18,6 +18,8 @@ export type Quality = QualityLevel;
 export interface NoticeEvent { id: number; items: Notice[] }
 
 export interface AppState {
+  /** se recuperó la última configuración guardada en este navegador (aviso con «Empezar de nuevo») */
+  restored: boolean;
   config: Configuration;
   notice: NoticeEvent | null;
   lang: Lang;
@@ -124,6 +126,7 @@ function withNotices(set: (p: Partial<AppState>) => void, r: { config: Configura
 
 export const useStore = create<AppState>((set, get) => ({
   config: createDefaultConfig(),
+  restored: false,
   notice: null,
   lang: brand.defaultLanguage as Lang,
   langReady: true,

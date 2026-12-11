@@ -1,6 +1,6 @@
 /** Máquina activa al arrancar (sin importar los catálogos): ?maquina= / ?machine=, o la última usada. */
 export const SLUG_TO_FAMILY: Record<string, string> = { draper: 'draper' };
-export const FAMILY_KEY = 'umbral:family';
+export const FAMILY_KEY = 'piersanti:family';
 
 export function familyFromUrl(href = typeof window !== 'undefined' ? window.location.href : ''): string {
   try {

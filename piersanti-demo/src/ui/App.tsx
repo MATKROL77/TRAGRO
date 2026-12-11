@@ -5,7 +5,7 @@ import { useT } from '../i18n/useT';
 import { Header, LangUnitControls } from './Header';
 import { ConfigPanel } from './ConfigPanel';
 import { PerformancePanel } from './PerformancePanel';
-import { MobileBar, PriceHeader } from './BottomBar';
+import { MobileBar, PriceHeader, RestoredToast } from './BottomBar';
 import { LoadMarks } from './LoadMarks';
 import { useMediaQuery } from './hooks';
 import { IconCompare } from './icons';
@@ -110,6 +110,7 @@ export function App() {
           <DetailLegend />
           <HotspotCard />
           <NoticeToast />
+          <RestoredToast />
           <FeriaOverlay />
           {!mobile && (
             <div className="price-float">

@@ -6,18 +6,8 @@ type Tree = { [k: string]: string | Tree };
 
 const cache: Partial<Record<Lang, Tree>> = { 'es-AR': esAR as unknown as Tree };
 
-const loaders: Record<Exclude<Lang, 'es-AR'>, () => Promise<{ default: unknown }>> = {
-  en: () => import('./locales/en.json'),
-  'pt-BR': () => import('./locales/pt-BR.json'),
-  ru: () => import('./locales/ru.json'),
-};
-
-/** Carga diferida de idiomas no activos (code-splitting). */
-export async function loadLang(lang: Lang): Promise<void> {
-  if (cache[lang]) return;
-  const mod = await loaders[lang as Exclude<Lang, 'es-AR'>]();
-  cache[lang] = mod.default as Tree;
-}
+/** La demo Piersanti está solo en español rioplatense: cualquier otro idioma cae en es-AR. */
+export async function loadLang(_lang: Lang): Promise<void> {}
 
 export function hasLang(lang: Lang): boolean {
   return !!cache[lang];

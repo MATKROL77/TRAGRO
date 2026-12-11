@@ -7,7 +7,9 @@
     "noWebglBody": "Igual podés armar tu plataforma, ver el precio y enviar el pedido. Para ver el 3D, probá con Chrome, Edge, Safari o Firefox actualizados.",
     "contextLost": "El visor 3D se reinició para liberar memoria.",
     "error": "Algo salió mal en el visor. Recargá la página para seguir.",
-    "skipToPanel": "Ir al panel de configuración"
+    "skipToPanel": "Ir al panel de configuración",
+    "restored": "Recuperamos tu última configuración.",
+    "startNew": "Empezar de nuevo"
   },
   "steps": {
     "model": {
@@ -1256,7 +1258,7 @@
   },
   "perf": {
     "title": "Rendimiento",
-    "legend": "Cálculos orientativos.",
+    "legend": "Cálculo orientativo: ancho de corte × velocidad × eficiencia. El rinde lo elegís vos.",
     "width": "Ancho de labor",
     "speed": "Velocidad",
     "efficiency": "Eficiencia de campo",
@@ -1591,15 +1593,16 @@
     "slotB": "Opción B",
     "current": "Actual",
     "price": "Precio",
-    "width": "Ancho de labor",
+    "width": "Ancho de corte",
     "haH": "Capacidad",
-    "weight": "Peso vacía",
+    "weight": "Peso",
     "hp": "Cosechadora",
-    "transport": "Transporte",
+    "transport": "Opciones",
     "better": "mejor",
     "cta": "Comparar",
     "hint": "Guardamos tu configuración actual como A. Cambiá lo que quieras (ancho, cosechadora, opciones) y guardala como B para verlas lado a lado.",
-    "hintSame": "La opción A es igual a tu configuración actual. Cambiá algo (ancho, cosechadora u opciones) y tocá «Guardar como B»."
+    "hintSame": "La opción A es igual a tu configuración actual. Cambiá algo (ancho, cosechadora u opciones) y tocá «Guardar como B».",
+    "noExtras": "Todo de serie"
   },
   "quote": {
     "title": "Enviar pedido",
@@ -1618,7 +1621,7 @@
     "invalidEmail": "Revisá el email.",
     "invalidPhone": "Revisá el teléfono (por ejemplo +54 9 3472 55 0000).",
     "sent": "¡Listo! Se abrió {channel} con tu consulta.",
-    "privacy": "Usamos estos datos solo para gestionar tu pedido. No usamos cookies de seguimiento.",
+    "privacy": "Usamos estos datos solo para gestionar tu pedido. Tu última configuración queda guardada solo en este navegador; no usamos cookies de seguimiento.",
     "waGreeting": "Hola, quiero cotizar esta sembradora:",
     "waFooter": "Ver la configuración en 3D:",
     "subject": "Cotización sembradora {model} — {number}",

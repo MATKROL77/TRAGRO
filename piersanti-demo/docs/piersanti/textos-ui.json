@@ -4,7 +4,9 @@
     "title": "Configurador 3D Draper DF2100",
     "loading": "Preparando tu DF2100…",
     "demoBadge": "Demo",
-    "noWebglBody": "Igual podés armar tu plataforma, ver el precio y enviar el pedido. Para ver el 3D, probá con Chrome, Edge, Safari o Firefox actualizados."
+    "noWebglBody": "Igual podés armar tu plataforma, ver el precio y enviar el pedido. Para ver el 3D, probá con Chrome, Edge, Safari o Firefox actualizados.",
+    "restored": "Recuperamos tu última configuración.",
+    "startNew": "Empezar de nuevo"
   },
   "steps": {
     "model": {
@@ -29,7 +31,8 @@
       "totalWidth": "Largo total",
       "combineHp": "Potencia de tu cosechadora",
       "weightEmpty": "Peso"
-    }
+    },
+    "legend": "Cálculo orientativo: ancho de corte × velocidad × eficiencia. El rinde lo elegís vos."
   },
   "transport": {
     "length": "Largo con el carro",
@@ -73,7 +76,11 @@
   "compare": {
     "hp": "Cosechadora",
     "hint": "Guardamos tu configuración actual como A. Cambiá lo que quieras (ancho, cosechadora, opciones) y guardala como B para verlas lado a lado.",
-    "hintSame": "La opción A es igual a tu configuración actual. Cambiá algo (ancho, cosechadora u opciones) y tocá «Guardar como B»."
+    "hintSame": "La opción A es igual a tu configuración actual. Cambiá algo (ancho, cosechadora u opciones) y tocá «Guardar como B».",
+    "width": "Ancho de corte",
+    "weight": "Peso",
+    "transport": "Opciones",
+    "noExtras": "Todo de serie"
   },
   "quote": {
     "title": "Enviar pedido",
@@ -98,7 +105,7 @@
     "successNext": "Así le llega a la fábrica:",
     "rateLimited": "Mandaste varios pedidos seguidos. Esperá un minuto y probá de nuevo.",
     "error": "No pudimos enviar el pedido. Revisá la conexión y probá de nuevo: tus datos siguen acá.",
-    "privacy": "Usamos estos datos solo para gestionar tu pedido. No usamos cookies de seguimiento.",
+    "privacy": "Usamos estos datos solo para gestionar tu pedido. Tu última configuración queda guardada solo en este navegador; no usamos cookies de seguimiento.",
     "demoNote": "Demo: el pedido queda registrado como prueba; en la versión final le llega directo al equipo comercial de Piersanti.",
     "orderTitle": "Pedido Draper DF2100",
     "machine": "Plataforma",
