@@ -4,7 +4,7 @@ const gpuArgs = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-s
 
 export default defineConfig({
   testDir: 'e2e',
-  timeout: 300_000,
+  timeout: 600_000, // el render por software (sin GPU) tarda ~0,5 s por cuadro con la cosechadora detallada
   expect: { timeout: 60_000 },
   fullyParallel: false,
   workers: 1,

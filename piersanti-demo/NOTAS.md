@@ -32,3 +32,11 @@ Decisiones, supuestos y desvíos. Fuentes y datos: `docs/piersanti/` (FICHA.md, 
 ## Publicación
 - `npm run build && python3 deploy/deploy-worker.py`: sube `dist/` a KV (`piersanti-configurador-assets`), crea/migra D1, empaqueta el Worker con esbuild y lo publica. Solo toca recursos con prefijo `piersanti-configurador`.
 - `noindex`: meta robots, header `X-Robots-Tag` en todas las respuestas y `robots.txt` con `Disallow: /`.
+
+## Auditoría visual ronda 1 (cómo se resolvió)
+- V-001 fantasma: era la sombra de contacto vieja; ahora se recalcula al ocultar o separar la cosechadora.
+- V-002 estudio lavado: mapeo de tonos neutro en Estudio (AgX sigue en Campo/Ruta) y horizonte claro.
+- V-006: cámara del acople de costado dentro del hueco (cosechadora separada 2,8 m); tarjeta de precio ≥ 304 px y se pliega en las vistas de detalle por debajo de 1366 px.
+- V-003, V-005, V-008, V-011, V-007: sesión del modelo (tanda 3). V-004, V-009: sesión de la cosechadora (tanda 3). V-010 y línea de corte: sesión del campo (tanda 2).
+- No se cambia: V-012 (el rótulo DF21xx está en la foto real del DF2145), pulmón de las ruedas de apoyo (está en el render oficial y en el folleto), máscaras Case IH = New Holland (interfaz CNH compartida). Formas reales de cada máscara: falta dato (pedir a Adrián).
+- Pruebas e2e: tiempo máximo 10 min, porque el render por software tarda ~0,5 s por cuadro con la cosechadora detallada (en una GPU real la cosechadora pesa la mitad que antes: 22 mil triángulos en calidad baja).
