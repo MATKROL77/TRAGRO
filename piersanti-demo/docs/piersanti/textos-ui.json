@@ -117,7 +117,9 @@
   },
   "pdf": {
     "title": "Pedido de referencia",
-    "subtitle": "Plataforma draper flexible DF2100"
+    "subtitle": "Plataforma draper flexible DF2100",
+    "price": "Precio de referencia",
+    "demoNote": "Demo de configurador para Piersanti: precios de referencia, sin valor de oferta. Medidas y reglas no publicadas, a confirmar con la fábrica."
   },
   "a11y": {
     "viewer": "Visor 3D de la plataforma draper DF2100"

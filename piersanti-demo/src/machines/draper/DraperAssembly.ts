@@ -74,6 +74,12 @@ export class DraperAssembly extends DraperModel {
     return a || b || changed || g;
   }
 
+  override applyPose(t: number, force?: boolean) {
+    super.applyPose(t, force);
+    // las capturas (resumen, PDF) fijan la pose sin pasar por update(): la cosechadora se decide acá también
+    if (this.combine) this.combine.root.visible = t < 0.02 && useStore.getState().showTractor;
+  }
+
   override box(transport: boolean): THREE.Box3 {
     const b = super.box(transport);
     if (!transport && useStore.getState().showTractor) b.union(this.combineBox);

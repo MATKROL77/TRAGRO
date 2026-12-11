@@ -151,7 +151,7 @@ export default function SummaryModal() {
             ))}
           </dl>
           <p className={`tcheck-msg msg-${summary.transportLevel}`}>{summary.transportMsg}</p>
-          <p className="muted tiny">{t('perf.legend')} {t('transport.disclaimer')}</p>
+          <p className="muted tiny">{t('perf.legend')}</p>
         </section>
       </div>
     </Modal>

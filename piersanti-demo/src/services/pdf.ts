@@ -50,7 +50,7 @@ export async function generateQuotePdf(input: PdfInput): Promise<Blob> {
   const [reg, bold, logo] = await Promise.all([
     fontBase64(`${base}fonts/NotoSans-Regular.ttf`),
     fontBase64(`${base}fonts/NotoSans-Bold.ttf`),
-    svgToPng(input.logoUrl ?? `${base}brand/piersanti-logo.png`),
+    svgToPng(input.logoUrl ?? `${base}brand/piersanti-hojas.png`),
   ]);
   const doc: JsPDF = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
   doc.addFileToVFS('NotoSans-Regular.ttf', reg);
@@ -71,7 +71,12 @@ export async function generateQuotePdf(input: PdfInput): Promise<Blob> {
     doc.rect(0, 0, W, 26, 'F');
     doc.setFillColor(...accent);
     doc.rect(0, 26, W, 1.4, 'F');
-    if (logo) doc.addImage(logo, 'PNG', M, 5, 16, 16);
+    if (logo) {
+      // hojas del logo sobre una placa blanca (la hoja azul no se ve sobre el azul del encabezado)
+      doc.setFillColor(255, 255, 255);
+      doc.roundedRect(M - 1, 4, 18, 18, 2.5, 2.5, 'F');
+      doc.addImage(logo, 'PNG', M + 1, 6, 14, 14);
+    }
     doc.setTextColor(255, 255, 255);
     doc.setFont('Noto', 'bold');
     doc.setFontSize(15);
@@ -150,7 +155,7 @@ export async function generateQuotePdf(input: PdfInput): Promise<Blob> {
   doc.setFont('Noto', 'normal');
   doc.setFontSize(7.5);
   doc.setTextColor(100, 100, 100);
-  const legend = doc.splitTextToSize(`${S.legend} ${S.leadTime}. ${t('pdf.validity')}.`, 95);
+  const legend = doc.splitTextToSize(S.legend, 95);
   doc.text(legend, W - M - 5, y + 7, { align: 'right' });
   y += 30;
   y = sectionTitle(y, t('pdf.performance'));
@@ -230,13 +235,11 @@ export async function generateQuotePdf(input: PdfInput): Promise<Blob> {
   y += tm.length * 4 + 1;
   doc.setFontSize(7);
   doc.setTextColor(120, 120, 120);
-  const disc = doc.splitTextToSize(t('transport.disclaimer'), W - 2 * M);
-  doc.text(disc, M, y);
-  y += disc.length * 3.4 + 6;
+  y += 4;
   y = sectionTitle(y, t('pdf.conditions'));
   doc.setFontSize(8);
   doc.setTextColor(70, 70, 70);
-  const cond = [S.legend, `${S.leadTime}.`, `${t('pdf.validity')}.`, t('perf.legend'), t('pdf.demoNote')];
+  const cond = [S.legend, t('perf.legend'), t('pdf.demoNote')];
   cond.forEach((c) => {
     const ls = doc.splitTextToSize(`• ${c}`, W - 2 * M);
     doc.text(ls, M, y);
