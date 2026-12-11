@@ -7,7 +7,7 @@
 - **Scripts:** `scripts/` (CommonJS, `node scripts/<x>.cjs`) · **Resultados crudos:** `out/` · **Capturas:** `capturas/`
 - **Envíos reales:** 2 de 2 usados, ambos "AUDIT TEST" / `audit@example.com`: `PS-261211-1W1W` (API directa, config incompatible) y `PS-261211-5F5E` (UI, clics reales). El resto, interceptado con `page.route`.
 
-**Resumen:** lo más importante para el cliente (**no poder armar algo que la fábrica no fabrica**) se cumple: en 306 chequeos con clics, 300 cambios al azar, 33 URLs manipuladas y el endpoint directo, **ninguna combinación prohibida llegó a quedar armada**. Sin BLOQUEANTES. El defecto más serio (ALTA) es de **precio**: un link manipulado suma recargos de la plantilla genérica (pintura/texto) que no existen en el DF2100, muestra claves sin traducir y **el pedido llega a la fábrica con un total que no coincide con la suma de sus líneas**.
+**Resumen:** lo más importante para el cliente (**no poder armar algo que la fábrica no fabrica**) se cumple: en 306 chequeos con clics, 300 cambios al azar, 20 recorridos aleatorios con clics, 33 URLs manipuladas y el endpoint directo, **ninguna combinación prohibida llegó a quedar armada**. Sin BLOQUEANTES. El defecto más serio (ALTA) es de **precio**: un link manipulado suma recargos de la plantilla genérica (pintura/texto) que no existen en el DF2100, muestra claves sin traducir y **el pedido llega a la fábrica con un total que no coincide con la suma de sus líneas**.
 
 | Severidad | Cantidad |
 |---|---|
@@ -34,7 +34,7 @@
 | 8 | **Celular** | iPhone 13, 320, 360, 390, 412 (táctil) + zoom 150 % (911×512): barra inferior fija, "Siguiente" ×4 → "Enviar pedido", fila de pasos, elegir cosechadora tocando, hoja inferior del desglose, modal de pedido con botón alcanzable | OK: sin desborde, barra `position: fixed` al pie, nada tapa el botón principal, precio = oráculo. Ver F-008 | `movil.cjs` → `out/movil.json` |
 | 9 | **Robustez** | chunk JS 404 (×3), texturas/GLB 404, sin WebGL (`--disable-webgl`) y `getContext` que devuelve `null`, `prefers-reduced-motion`, red lenta (400 ms / 200 KB/s), offline en 2ª visita, `WEBGL_lose_context` (perder y restaurar) | Sin WebGL: mensaje claro y se puede configurar y pedir; reduced-motion: precio sin animación; red lenta: carga en ~13 s; texturas 404: sigue funcionando; pérdida de contexto: el panel sigue funcionando y se restaura. Ver F-003 (chunk 404). Offline: no hay service worker (no aplica) | `robustez.cjs`, `f-chunk404.cjs` |
 | 10 | **Accesibilidad** | axe-core 4.10.2 (cdnjs) en los 5 pasos y en los 3 modales; 70 Tab desde el inicio; objetivos < 44 px | Sin violaciones críticas. Ver F-007, F-008 | `a11y.cjs` → `out/a11y.json` |
-| 11 | **Aleatorio** | 300 cambios al azar por el store (semilla 20261211, incluye intentos prohibidos) + 60 recorridos con clics reales | ver resultado al final de esta tabla | `azar.cjs` → `out/azar.json` |
+| 11 | **Aleatorio** | 300 cambios al azar por el store (semilla 20261211, incluye intentos prohibidos: clase 4, clase insuficiente, quitar ruedas en 40+) + **20 de 60** recorridos con clics reales (97 clics; se cortó por tiempo: ~40 s por recorrido con render por software) | **0 fallas**: tras cada cambio/clic, reglas cumplidas y `data-total` = oráculo; al final de cada recorrido, texto visible = oráculo y sin claves sin traducir | `azar.cjs` → `out/azar-stdout.txt`, `out/azar.json`, `out/azar-clics-progreso.log` |
 
 ### Qué NO pude probar (y por qué)
 - **Que el servidor corrija la *cosechadora* incompatible**: la respuesta del endpoint solo trae `ref` y `total`; el precio no depende de la cosechadora y no tengo acceso a D1 (regla: no tocar Cloudflare). Verificado solo lo observable (ruedas y punteras corregidas vía el total).
@@ -43,6 +43,7 @@
 - **Rendimiento visual / fluidez del 3D**: render por software; los tiempos (~1–10 s por cambio con cosechadora) son del entorno.
 - **Safari/iOS real y Firefox**: solo Chromium (con emulación de iPhone 13).
 - **PDF del Resumen** ("Descargar PDF"): no abierto/validado en esta ronda.
+- **40 de los 60 recorridos aleatorios con clics**: cortados por tiempo (ver fila 11).
 - **Contraste**: solo lo que reporta axe (sin violaciones de `color-contrast`); sin revisión manual de estados hover/focus.
 
 ---
@@ -94,8 +95,8 @@ Todos con build `index-D_X1jAOw.js`, Chromium headless, URL base `https://piersa
 - **Pasos:** 30 pies → Vassalli / Don Roque → Vassalli DR550 Ax Mix (clase 5) → paso 1 → DF2135 · 35 pies.
 - **Esperado:** el modelo compatible más cercano (Vassalli 1550 EHD, clase 6, alcanza para 35 pies).
 - **Obtenido:** "Vassalli DR550 Ax Mix → Vassalli V760 2WD" (clase 8). Las otras marcas probadas caen en el más cercano porque coincide con su modelo por defecto. No afecta el precio; sí el pedido (la fábrica recibiría otra cosechadora).
-- **Reproducido:** 2/2 (ver `out/storage-avisos.json` y `out/f-repro-final.json`).
-- **Captura:** `capturas/06-aviso-vassalli.png`.
+- **Reproducido:** 3/3 (`out/storage-avisos.json` ×1, `out/f-repro-final.json` ×2).
+- **Captura:** `capturas/06-aviso-vassalli.png`, `F-vassalli-1.png`, `F-vassalli-2.png`.
 
 ### F-006 · BAJA · "Detalle del precio" (escritorio) no se cierra con Escape
 - **Viewport:** 1440×900.
@@ -119,7 +120,7 @@ Todos con build `index-D_X1jAOw.js`, Chromium headless, URL base `https://piersa
 
 ### F-009 · BAJA · Textos contradictorios o vacíos
 - **"Sin ruedas de apoyo"** aparece con la etiqueta **"Estándar"** en 40/42/45 pies, donde está bloqueada porque las ruedas son de serie (en la misma tarjeta dice "De serie en 40, 42 y 45 pies"). Reproducido en los 3 anchos × 2 corridas (`dom.cjs`, `matriz.cjs`).
-- **Resumen:** "Entrega estimada: **0 días**." (texto heredado de la plantilla; no hay plazo cargado para el DF2100). Reproducido 2/2 (`det.cjs`, `out/f-repro-final.json`).
+- **Resumen:** "Entrega estimada: **0 días**." (texto heredado de la plantilla; no hay plazo cargado para el DF2100). Reproducido 3/3 (`det.cjs` ×1, `out/f-repro-final.json` ×2).
 - **Captura:** `capturas/01-paso4.png`, `capturas/02-modal-Resumen.png`.
 
 ---

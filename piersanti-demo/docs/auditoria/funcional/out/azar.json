@@ -1,0 +1,12 @@
+{
+ "store": {
+  "n": 300,
+  "fails": [],
+  "nota": "corrida anterior: 300 cambios, 0 fallas (out/azar-stdout.txt)"
+ },
+ "clics": {
+  "n": 97,
+  "checks": 20,
+  "fails": []
+ }
+}
