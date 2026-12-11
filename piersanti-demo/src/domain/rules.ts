@@ -1,20 +1,16 @@
-import rulesJson from '../config/rules.json';
 import { catalogOf, getGroup, getModel, rowsRange, widthM } from './catalog';
 import type { Condition, Configuration, Notice, OptionStatus, RuleDef } from './types';
 
-/** Reglas de la sembradora (src/config/rules.json). */
-export const rules = (rulesJson as unknown as { rules: RuleDef[] }).rules;
-
-/** Reglas de la familia de la configuración (cada máquina tiene las suyas). */
+/** Reglas del draper (src/config/families/draper.json, generadas desde docs/piersanti/datos-df2100.json). */
 export function rulesFor(cfg: Pick<Configuration, 'family'>): RuleDef[] {
-  const c = catalogOf(cfg.family);
-  return c.family === 'seeder' ? rules : c.rules ?? [];
+  return catalogOf(cfg.family).rules ?? [];
 }
 
-/** Todas las reglas de todas las familias (para traducciones y pruebas). */
+/** Todas las reglas (para traducciones y pruebas). */
 export function allRules(): RuleDef[] {
-  return [...rules, ...['header', 'sprayer', 'cart', 'mixer'].flatMap((f) => catalogOf(f).rules ?? [])];
+  return catalogOf('draper').rules ?? [];
 }
+export const rules = allRules();
 
 export function evalCondition(c: Condition, cfg: Configuration): boolean {
   const model = getModel(cfg.model, cfg.family);
@@ -130,6 +126,6 @@ export function isValid(cfg: Configuration): boolean {
   return rulesFor(cfg).every((r) => !evalCondition(r.if, cfg) || r.then.allowed.includes(cfg.selections[r.then.group]));
 }
 
-export function allGroupIds(family = 'seeder'): string[] {
+export function allGroupIds(family = 'draper'): string[] {
   return catalogOf(family).groups.map((g) => g.id);
 }

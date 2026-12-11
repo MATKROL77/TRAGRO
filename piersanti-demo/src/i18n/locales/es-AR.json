@@ -1,19 +1,19 @@
 {
   "app": {
-    "title": "Configurador 3D de sembradoras",
-    "loading": "Preparando tu sembradora…",
-    "demoBadge": "Valores de demostración",
+    "title": "Configurador 3D Draper DF2100",
+    "loading": "Preparando tu DF2100…",
+    "demoBadge": "Demo",
     "noWebglTitle": "Tu navegador no puede mostrar el 3D",
-    "noWebglBody": "Igual podés configurar la máquina, ver el precio, calcular el rendimiento y pedir la cotización. Para ver el 3D, probá con Chrome, Edge, Safari o Firefox actualizados.",
+    "noWebglBody": "Igual podés armar tu plataforma, ver el precio y enviar el pedido. Para ver el 3D, probá con Chrome, Edge, Safari o Firefox actualizados.",
     "contextLost": "El visor 3D se reinició para liberar memoria.",
     "error": "Algo salió mal en el visor. Recargá la página para seguir.",
     "skipToPanel": "Ir al panel de configuración"
   },
   "steps": {
     "model": {
-      "name": "Modelo",
-      "hint": "Elegí el modelo según el ancho que necesitás.",
-      "hintMachine": "Elegí el modelo según la capacidad que necesitás."
+      "name": "Ancho",
+      "hint": "Elegí el ancho de corte: los seis anchos del DF2100.",
+      "hintMachine": "Elegí el ancho de corte: los seis anchos del DF2100."
     },
     "rows": {
       "name": "Surcos",
@@ -21,7 +21,7 @@
     },
     "transport": {
       "name": "Transporte",
-      "hint": "Cómo viaja por la ruta."
+      "hint": "Viaja a lo largo, sobre su propio carro. Incluido."
     },
     "hoppers": {
       "name": "Tolvas",
@@ -78,6 +78,18 @@
     "mixEquipStep": {
       "name": "Accesorios",
       "hint": "Descarga, cuchillas y balanza."
+    },
+    "combine": {
+      "name": "Cosechadora",
+      "hint": "Marca y modelo. El preembocador lleva la máscara de tu cosechadora."
+    },
+    "cutStep": {
+      "name": "Molinete y corte",
+      "hint": "Molinete, mando de cuchillas y punteras laterales."
+    },
+    "feedStep": {
+      "name": "Alimentación",
+      "hint": "Sinfín transversal, copiado de terreno y ruedas de apoyo."
     }
   },
   "nav": {
@@ -154,6 +166,36 @@
       "name": "UX MX 30",
       "tier": "Grande",
       "desc": "De 14 a 30 m³ para feedlots y tambos grandes."
+    },
+    "df2130": {
+      "name": "DF2130 · 30 pies",
+      "tier": "9,07 m de corte",
+      "desc": "Largo total 9,54 m · 3.594 kg."
+    },
+    "df2135": {
+      "name": "DF2135 · 35 pies",
+      "tier": "10,60 m de corte",
+      "desc": "Largo total 11,14 m · 3.898 kg."
+    },
+    "df2137": {
+      "name": "DF2137 · 37 pies",
+      "tier": "11,20 m de corte",
+      "desc": "Largo total 11,74 m · 4.050 kg."
+    },
+    "df2140": {
+      "name": "DF2140 · 40 pies",
+      "tier": "12,04 m de corte",
+      "desc": "Largo total 12,58 m · 4.286 kg. Ruedas de apoyo de serie."
+    },
+    "df2142": {
+      "name": "DF2142 · 42 pies",
+      "tier": "12,73 m de corte",
+      "desc": "Largo total 13,28 m · 4.520 kg. Ruedas de apoyo de serie."
+    },
+    "df2145": {
+      "name": "DF2145 · 45 pies",
+      "tier": "13,64 m de corte",
+      "desc": "Largo total 14,19 m · 5.000 kg. Ruedas de apoyo de serie."
     }
   },
   "rows": {
@@ -291,6 +333,53 @@
     },
     "mixScale": {
       "name": "Balanza"
+    },
+    "combineBrand": {
+      "name": "Marca de tu cosechadora",
+      "hint": "Adaptable a todas las marcas."
+    },
+    "combine_deere": {
+      "name": "Modelo John Deere",
+      "hint": ""
+    },
+    "combine_caseih": {
+      "name": "Modelo Case IH",
+      "hint": ""
+    },
+    "combine_nh": {
+      "name": "Modelo New Holland",
+      "hint": ""
+    },
+    "combine_claas": {
+      "name": "Modelo Claas",
+      "hint": ""
+    },
+    "combine_mf": {
+      "name": "Modelo Massey Ferguson",
+      "hint": ""
+    },
+    "combine_vassalli": {
+      "name": "Modelo Vassalli / Don Roque",
+      "hint": ""
+    },
+    "reel": {
+      "name": "Molinete"
+    },
+    "knifeDrive": {
+      "name": "Mando de cuchillas"
+    },
+    "dividers": {
+      "name": "Punteras laterales",
+      "hint": "Una sola opción por lado: van en el mismo lugar."
+    },
+    "crossAuger": {
+      "name": "Sinfín transversal"
+    },
+    "heightSensor": {
+      "name": "Copiado de terreno"
+    },
+    "gaugeWheels": {
+      "name": "Ruedas de apoyo"
     }
   },
   "options": {
@@ -861,6 +950,224 @@
         "name": "Con balanza",
         "desc": "Indicador al frente para cargar cada ingrediente por kilo."
       }
+    },
+    "combineBrand": {
+      "deere": {
+        "name": "John Deere",
+        "desc": "Series S5, S7 y X9."
+      },
+      "caseih": {
+        "name": "Case IH",
+        "desc": "Axial-Flow."
+      },
+      "nh": {
+        "name": "New Holland",
+        "desc": "TX y CR."
+      },
+      "claas": {
+        "name": "Claas",
+        "desc": "Trion y Lexion."
+      },
+      "mf": {
+        "name": "Massey Ferguson",
+        "desc": "Serie 9000 e IDEAL."
+      },
+      "vassalli": {
+        "name": "Vassalli / Don Roque",
+        "desc": "Fabricación nacional."
+      }
+    },
+    "combine_deere": {
+      "s440": {
+        "name": "S440",
+        "desc": "Clase 4."
+      },
+      "s5500": {
+        "name": "S5 500",
+        "desc": "275 cv · clase 6."
+      },
+      "s7600": {
+        "name": "S7 600",
+        "desc": "333 cv · clase 7."
+      },
+      "s7800": {
+        "name": "S7 800",
+        "desc": "473 cv · clase 9."
+      },
+      "x91000": {
+        "name": "X9 1000",
+        "desc": "630 hp · grupo de potencia 10."
+      }
+    },
+    "combine_caseih": {
+      "af4150": {
+        "name": "Axial-Flow 4150",
+        "desc": "253 cv · clase 5."
+      },
+      "af7150": {
+        "name": "Axial-Flow 7150",
+        "desc": "378 cv · clase 7."
+      },
+      "af8250": {
+        "name": "Axial-Flow 8250",
+        "desc": "503 cv · clase 9."
+      },
+      "af9250": {
+        "name": "Axial-Flow 9250",
+        "desc": "558 cv · clase 9 o más."
+      }
+    },
+    "combine_nh": {
+      "tx590": {
+        "name": "TX 5.90",
+        "desc": "258 cv · clase 5."
+      },
+      "cr680": {
+        "name": "CR 6.80",
+        "desc": "326 cv · clase 6."
+      },
+      "cr790": {
+        "name": "CR 7.90",
+        "desc": "378 cv · clase 7."
+      },
+      "cr890": {
+        "name": "CR 8.90",
+        "desc": "503 cv · clase 9."
+      },
+      "cr1090": {
+        "name": "CR 10.90",
+        "desc": "639 cv · clase 10."
+      }
+    },
+    "combine_claas": {
+      "trion710": {
+        "name": "Trion 710",
+        "desc": "326 CV · clase 6."
+      },
+      "trion720": {
+        "name": "Trion 720",
+        "desc": "367 CV · clase 7."
+      },
+      "trion740": {
+        "name": "Trion 740",
+        "desc": "435 CV · clase 8."
+      },
+      "lexion8700": {
+        "name": "Lexion 8700",
+        "desc": "626 CV · clase 9 o más."
+      }
+    },
+    "combine_mf": {
+      "mf9695": {
+        "name": "MF 9695",
+        "desc": "350 cv · clase 6."
+      },
+      "mf9795": {
+        "name": "MF 9795",
+        "desc": "410 cv · clase 7."
+      },
+      "mf9895": {
+        "name": "MF 9895",
+        "desc": "470 cv · clase 8."
+      },
+      "ideal8": {
+        "name": "MF IDEAL 8",
+        "desc": "549 hp · clase 9 o más."
+      }
+    },
+    "combine_vassalli": {
+      "rv125m": {
+        "name": "Don Roque RV 125 M",
+        "desc": "185 hp · clase 4."
+      },
+      "rv150": {
+        "name": "Don Roque RV 150 Electro",
+        "desc": "250 hp · clase 5."
+      },
+      "dr550": {
+        "name": "Vassalli DR550 Ax Mix",
+        "desc": "260 hp · clase 5."
+      },
+      "v1550": {
+        "name": "Vassalli 1550 EHD",
+        "desc": "284 hp · clase 6."
+      },
+      "v760": {
+        "name": "Vassalli V760 2WD",
+        "desc": "400 hp · clase 8."
+      },
+      "v770": {
+        "name": "Vassalli V770 4WD",
+        "desc": "440 hp · clase 8."
+      }
+    },
+    "reel": {
+      "orbital": {
+        "name": "Orbital a leva",
+        "desc": "De serie. Ø 1,08 m en dos tramos: alimentación pareja y suave."
+      },
+      "cam": {
+        "name": "Molinete a levas",
+        "desc": "Para lotes caídos o acamados."
+      },
+      "camSteel": {
+        "name": "A levas con púas de acero",
+        "desc": "La configuración para arroz."
+      }
+    },
+    "knifeDrive": {
+      "cardan": {
+        "name": "Cardánico con zafe",
+        "desc": "De serie. Sincroniza las cuchillas y las protege de sobrecargas."
+      },
+      "schumacher": {
+        "name": "Sistema de corte Schumacher",
+        "desc": "Cajas de mando Schumacher."
+      }
+    },
+    "dividers": {
+      "standard": {
+        "name": "Puntera plástica",
+        "desc": "De serie. De baja fricción: abre el cultivo sin voltearlo."
+      },
+      "opener": {
+        "name": "Puntera abridora regulable",
+        "desc": "Se regula en vertical y horizontal. Para arroz, trigo, cebada y avena."
+      },
+      "verticalKnife": {
+        "name": "Cuchilla de corte vertical",
+        "desc": "Corta hasta 1,2 m de alto en los laterales. Para colza."
+      }
+    },
+    "crossAuger": {
+      "off": {
+        "name": "Sin sinfín transversal",
+        "desc": "Las lonas solas llevan el cultivo al centro."
+      },
+      "on": {
+        "name": "Sinfín transversal",
+        "desc": "Para legumbres o cultivos de mucho volumen y poco peso."
+      }
+    },
+    "heightSensor": {
+      "off": {
+        "name": "Copiador Wi-Fi Box",
+        "desc": "De serie. Control del cabezal con pantalla en la cabina."
+      },
+      "on": {
+        "name": "Wi-Fi Box + sensor de altura",
+        "desc": "Palpadores para copiar el terreno y cortar en altura."
+      }
+    },
+    "gaugeWheels": {
+      "off": {
+        "name": "Sin ruedas de apoyo",
+        "desc": "El cabezal se apoya en los patines."
+      },
+      "on": {
+        "name": "Ruedas de apoyo",
+        "desc": "Con pulmones neumáticos regulables. De serie en 40, 42 y 45 pies."
+      }
     }
   },
   "status": {
@@ -896,7 +1203,10 @@
     "cartCapTvl": "La UX TA 36 va de 24 a 36 t.",
     "cartTandemFrom24": "Desde 24 t la tolva lleva tren tándem: un solo eje no soporta esa carga.",
     "mixVolMxs": "El UX MX 14 va de 6 a 14 m³.",
-    "mixVolMxl": "El UX MX 30 va de 14 a 30 m³."
+    "mixVolMxl": "El UX MX 30 va de 14 a 30 m³.",
+    "combineMinClass": "El DF2100 es para cosechadoras clase 5 o superior. Para esta cosechadora, Piersanti tiene el DF1000.",
+    "combineClassForWidth": "Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande.",
+    "gaugeWheelsStd": "De serie en 40, 42 y 45 pies."
   },
   "custom": {
     "mainColor": "Color principal",
@@ -917,15 +1227,15 @@
     "fewerColors": "Ver menos colores"
   },
   "price": {
-    "label": "Precio orientativo",
-    "legendExport": "Precio orientativo FOB, sin impuestos. Sujeto a confirmación del fabricante.",
-    "legendLocal": "Precio orientativo en USD, puesto en fábrica, sin IVA. Sujeto a confirmación del fabricante.",
+    "label": "Precio de referencia",
+    "legendExport": "Precio de referencia en USD, sin IVA.",
+    "legendLocal": "Precio de referencia en USD, sin IVA.",
     "destination": "Destino",
     "local": "Comprar en Argentina",
     "export": "Exportación",
     "hidden": "Precio a consultar",
     "breakdown": "Detalle del precio",
-    "base": "Modelo base",
+    "base": "DF2100 base",
     "rowsLine": "{rows} surcos",
     "customPaint": "Pintura especial",
     "customText": "Ploteo personalizado",
@@ -938,7 +1248,11 @@
     "recommended": "Configuración recomendada",
     "basic": "Configuración básica",
     "toBasic": "Ver la básica",
-    "toRecommended": "Volver a la recomendada"
+    "toRecommended": "Volver a la recomendada",
+    "total": "Total",
+    "included": "Incluido: carro de transporte, preembocador con máscara para tu cosechadora, copiador Wi-Fi Box, correa Gates Poly Chain y cobertores rotomoldeados.",
+    "collapse": "Plegar la tarjeta de precio",
+    "expand": "Desplegar la tarjeta de precio"
   },
   "perf": {
     "title": "Rendimiento",
@@ -958,7 +1272,7 @@
     "fertAutonomy": "Autonomía de fertilizante",
     "weightEmpty": "Peso vacía",
     "weightLoaded": "Peso cargada",
-    "hp": "Tractor sugerido",
+    "hp": "Cosechadora",
     "hpUnit": "HP",
     "perLoad": "por carga",
     "expand": "Ver más datos",
@@ -968,11 +1282,11 @@
     "k": {
       "width": "Ancho de labor",
       "haH": "Capacidad",
-      "combineHp": "Cosechadora sugerida",
+      "combineHp": "Potencia de tu cosechadora",
       "haDay": "Por jornada",
       "harvestTH": "Cosecha por hora",
       "harvestTDay": "Cosecha por jornada",
-      "weightEmpty": "Peso vacío",
+      "weightEmpty": "Peso",
       "boom": "Botalón",
       "haTank": "Hectáreas por tanque",
       "tractorHp": "Tractor sugerido",
@@ -993,7 +1307,9 @@
       "kgLoad": "Carga por mezcla",
       "headsLoad": "Cabezas por carga",
       "loadsDay": "Cargas por día",
-      "hoursDay": "Horas de trabajo por día"
+      "hoursDay": "Horas de trabajo por día",
+      "cutWidth": "Ancho de corte",
+      "totalWidth": "Largo total"
     },
     "u": {
       "nozzles": "picos",
@@ -1014,8 +1330,8 @@
     "title": "Transporte por ruta",
     "width": "Ancho",
     "height": "Alto",
-    "length": "Largo del tren (con tractor)",
-    "machineLength": "Largo de la sembradora",
+    "length": "Largo con el carro",
+    "machineLength": "Largo del cabezal",
     "limit": "Límite general {general} · especial {special}",
     "profile": "Referencia",
     "profiles": {
@@ -1040,7 +1356,7 @@
       "red": "Con {width} de ancho de labor, en ruta mide {w} de ancho y {h} de alto: necesita permiso especial y escolta."
     },
     "switchTo": "Cambiar a {mode}",
-    "machineLengthAny": "Largo de la máquina",
+    "machineLengthAny": "Largo del cabezal",
     "optLen": {
       "yellow": "En ruta mide {w} × {h} y el conjunto con el vehículo llega a {l} de largo: circula como maquinaria especial (balizas, horarios y permisos).",
       "red": "En ruta mide {w} × {h} y el conjunto con el vehículo llega a {l} de largo: necesita permiso especial y escolta."
@@ -1063,7 +1379,7 @@
       "field": "Campo",
       "road": "Ruta"
     },
-    "sow": "Ver sembrando",
+    "sow": "Ver cosechando",
     "stopSow": "Detener",
     "fold": "Plegar para transporte",
     "unfold": "Posición de trabajo",
@@ -1075,7 +1391,7 @@
     "fullscreen": "Pantalla completa",
     "exitFullscreen": "Salir de pantalla completa",
     "screenshot": "Captura PNG",
-    "tractor": "Tractor",
+    "tractor": "Cosechadora",
     "hotspots": "Puntos técnicos",
     "autoFocus": "Acercar al cambiar opciones",
     "stubble": {
@@ -1214,7 +1530,7 @@
   },
   "actions": {
     "summary": "Resumen",
-    "quote": "Pedir cotización",
+    "quote": "Enviar pedido",
     "compare": "Comparar A/B",
     "share": "Compartir",
     "copyLink": "Copiar link",
@@ -1244,7 +1560,7 @@
     "ru": "Русский"
   },
   "summary": {
-    "title": "Resumen de tu sembradora",
+    "title": "Tu pedido: Draper DF2100",
     "configNumber": "Configuración n.º",
     "choices": "Configuración",
     "performance": "Rendimiento",
@@ -1256,7 +1572,9 @@
       "front34": "3/4 delantero",
       "top": "Superior",
       "transport": "Transporte"
-    }
+    },
+    "coupling": "Acople",
+    "couplingValue": "Preembocador Piersanti con máscara para {brand}"
   },
   "compare": {
     "title": "Comparar configuraciones",
@@ -1268,40 +1586,58 @@
     "width": "Ancho de labor",
     "haH": "Capacidad",
     "weight": "Peso vacía",
-    "hp": "Tractor sugerido",
+    "hp": "Cosechadora",
     "transport": "Transporte",
     "better": "mejor",
     "cta": "Comparar",
-    "hint": "Guardamos tu configuración actual como A. Cambiá lo que quieras (modelo, surcos, opciones) y guardala como B para verlas lado a lado.",
-    "hintSame": "La opción A es igual a tu configuración actual. Cambiá algo (modelo, surcos u opciones) y tocá «Guardar como B»."
+    "hint": "Guardamos tu configuración actual como A. Cambiá lo que quieras (ancho, cosechadora, opciones) y guardala como B para verlas lado a lado.",
+    "hintSame": "La opción A es igual a tu configuración actual. Cambiá algo (ancho, cosechadora u opciones) y tocá «Guardar como B»."
   },
   "quote": {
-    "title": "Pedir cotización",
-    "intro": "Te respondemos con la cotización formal y las condiciones de entrega a tu país.",
+    "title": "Enviar pedido",
+    "intro": "Revisá tu DF2100 y dejanos tus datos: el pedido le llega completo a Piersanti.",
     "name": "Nombre y apellido",
     "company": "Empresa o establecimiento (opcional)",
     "country": "País (opcional)",
     "region": "Localidad (opcional)",
     "hectares": "Hectáreas que siembra por año (opcional)",
-    "phone": "Teléfono (opcional)",
-    "email": "Email (para respuesta por email)",
+    "phone": "Teléfono",
+    "email": "Email",
     "message": "Comentarios (opcional)",
     "sendWhatsapp": "Enviar por WhatsApp",
     "sendEmail": "Enviar por email",
     "required": "Completá este dato.",
     "invalidEmail": "Revisá el email.",
-    "invalidPhone": "Revisá el teléfono (con código de país, por ejemplo +54 9 341 555 0000).",
+    "invalidPhone": "Revisá el teléfono (por ejemplo +54 9 3472 55 0000).",
     "sent": "¡Listo! Se abrió {channel} con tu consulta.",
-    "privacy": "Usamos estos datos sólo para responder tu consulta.",
+    "privacy": "Usamos estos datos solo para gestionar tu pedido. No usamos cookies de seguimiento.",
     "waGreeting": "Hola, quiero cotizar esta sembradora:",
     "waFooter": "Ver la configuración en 3D:",
     "subject": "Cotización sembradora {model} — {number}",
-    "demoNote": "Demo: el mensaje se abre sin destinatario y la consulta queda registrada. En tu versión, le llega directo a tu equipo de ventas.",
-    "whichFields": "Por WhatsApp alcanza con tu nombre. Para respuesta por email, dejanos tu email."
+    "demoNote": "Demo: el pedido queda registrado como prueba; en la versión final le llega directo al equipo comercial de Piersanti.",
+    "whichFields": "Por WhatsApp alcanza con tu nombre. Para respuesta por email, dejanos tu email.",
+    "locality": "Localidad y provincia (opcional)",
+    "contactHint": "Dejanos un teléfono o un email para coordinar la entrega.",
+    "consent": "Acepto que Piersanti use estos datos para gestionar este pedido.",
+    "submit": "Enviar pedido",
+    "sending": "Enviando…",
+    "contactRequired": "Dejanos un teléfono o un email.",
+    "consentRequired": "Necesitamos tu conformidad para enviar el pedido.",
+    "successTitle": "¡Pedido enviado!",
+    "success": "Gracias. Tu pedido llegó a Piersanti con todo el detalle. Referencia: {ref}",
+    "successNext": "Así le llega a la fábrica:",
+    "rateLimited": "Mandaste varios pedidos seguidos. Esperá un minuto y probá de nuevo.",
+    "error": "No pudimos enviar el pedido. Revisá la conexión y probá de nuevo: tus datos siguen acá.",
+    "orderTitle": "Pedido Draper DF2100",
+    "machine": "Plataforma",
+    "combine": "Cosechadora",
+    "options": "Opciones",
+    "contact": "Contacto",
+    "newOrder": "Volver al configurador"
   },
   "pdf": {
-    "title": "Cotización orientativa",
-    "subtitle": "Sembradora de siembra directa de precisión",
+    "title": "Pedido de referencia",
+    "subtitle": "Plataforma draper flexible DF2100",
     "number": "Configuración n.º",
     "date": "Fecha",
     "validity": "Validez de la propuesta: 15 días",
@@ -1325,7 +1661,7 @@
     "shortcuts": "Atajos: 1–7 cámaras · C campo · E estudio · R ruta · T transporte · D cuerpo · P precios · 0 reiniciar"
   },
   "a11y": {
-    "viewer": "Visor 3D de la sembradora",
+    "viewer": "Visor 3D de la plataforma draper DF2100",
     "panel": "Panel de configuración",
     "priceLive": "Precio actualizado",
     "close": "Cerrar",
@@ -1367,6 +1703,13 @@
       "loading": "Preparando tu mixer…",
       "play": "Ver mezclando",
       "title": "Configurador 3D de mixers forrajeros"
+    },
+    "draper": {
+      "name": "Draper DF2100",
+      "short": "DF2100",
+      "loading": "Preparando tu DF2100…",
+      "play": "Ver cosechando",
+      "title": "Configurador 3D Draper DF2100"
     }
   },
   "params": {

@@ -6,8 +6,6 @@ import brand from '../config/brand.json';
 import type { Lang } from '../domain/types';
 import { IconCompare, IconGlobe, IconMore, IconReset, IconShare } from './icons';
 import { shareCurrent } from './share';
-import { MachineSelector } from './MachineSelector';
-import { useMediaQuery } from './hooks';
 
 export function LangUnitControls() {
   const t = useT();
@@ -53,7 +51,6 @@ export function Header() {
   const hidePrices = useStore((s) => s.hidePrices);
   const [menu, setMenu] = useState(false);
   const [copied, setCopied] = useState(false);
-  const wide = useMediaQuery('(min-width: 901px)');
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!menu) return;
@@ -73,16 +70,13 @@ export function Header() {
   return (
     <header className="header">
       <a className="brand" href="./" aria-label={brand.name}>
-        <img src={`${import.meta.env.BASE_URL}brand/logo-umbral.svg`} alt="Umbral_exp" width={34} height={34} />
+        <img className="brand-logo" src={`${import.meta.env.BASE_URL}brand/piersanti-logo.png`} alt="Piersanti" width={139} height={28} />
         <span className="brand-text">
-          <span className="brand-name">{brand.name}</span>
-          <span className="brand-tag">{(brand.tagline as Record<string, string>)[lang]}</span>
+          <span className="brand-tag">{(brand.tagline as Record<string, string>)[lang] ?? ''}</span>
         </span>
       </a>
       <span className="demo-badge">{t('app.demoBadge')}</span>
-      {wide && <MachineSelector />}
       <div className="header-right">
-        <LangUnitControls />
         <button type="button" className="btn-icon btn-icon-plain hide-sm" onClick={() => { const st = useStore.getState(); if (!st.slots.A) st.saveSlot('A'); st.openModal('compare'); }} aria-label={t('actions.compare')} title={t('actions.compare')}>
           <IconCompare size={18} />
         </button>

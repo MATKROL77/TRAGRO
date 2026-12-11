@@ -133,7 +133,7 @@ export const useStore = create<AppState>((set, get) => ({
   desiredRows: createDefaultConfig().rows,
   transportProfile: transportDef.defaultProfile,
   field: defaultFieldParams(),
-  machineParams: Object.fromEntries(FAMILIES.filter((f) => f !== 'seeder').map((f) => [f, defaultParams(f)])),
+  machineParams: Object.fromEntries(FAMILIES.map((f) => [f, defaultParams(f)])),
   configsByFamily: {},
   logoUrl: null,
   step: 0,

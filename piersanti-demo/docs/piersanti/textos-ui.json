@@ -1,0 +1,98 @@
+{
+  "_que_es": "Textos de interfaz de la demo Piersanti (español rioplatense). scripts/draper-catalog.mjs los mezcla en src/i18n/locales/es-AR.json.",
+  "app": {
+    "title": "Configurador 3D Draper DF2100",
+    "loading": "Preparando tu DF2100…",
+    "demoBadge": "Demo",
+    "noWebglBody": "Igual podés armar tu plataforma, ver el precio y enviar el pedido. Para ver el 3D, probá con Chrome, Edge, Safari o Firefox actualizados."
+  },
+  "steps": {
+    "model": {
+      "hintMachine": "Elegí el ancho de corte: los seis anchos del DF2100."
+    }
+  },
+  "price": {
+    "label": "Precio de referencia",
+    "legendLocal": "Precio de referencia en USD, sin IVA.",
+    "legendExport": "Precio de referencia en USD, sin IVA.",
+    "breakdown": "Detalle del precio",
+    "total": "Total",
+    "included": "Incluido: carro de transporte, preembocador con máscara para tu cosechadora, copiador Wi-Fi Box, correa Gates Poly Chain y cobertores rotomoldeados.",
+    "collapse": "Plegar la tarjeta de precio",
+    "expand": "Desplegar la tarjeta de precio",
+    "base": "DF2100 base"
+  },
+  "perf": {
+    "hp": "Cosechadora",
+    "k": {
+      "cutWidth": "Ancho de corte",
+      "totalWidth": "Largo total",
+      "combineHp": "Potencia de tu cosechadora",
+      "weightEmpty": "Peso"
+    }
+  },
+  "transport": {
+    "length": "Largo con el carro",
+    "machineLength": "Largo del cabezal",
+    "machineLengthAny": "Largo del cabezal"
+  },
+  "toolbar": {
+    "sow": "Ver cosechando",
+    "tractor": "Cosechadora"
+  },
+  "actions": {
+    "quote": "Enviar pedido"
+  },
+  "summary": {
+    "title": "Tu pedido: Draper DF2100",
+    "coupling": "Acople",
+    "couplingValue": "Preembocador Piersanti con máscara para {brand}"
+  },
+  "compare": {
+    "hp": "Cosechadora",
+    "hint": "Guardamos tu configuración actual como A. Cambiá lo que quieras (ancho, cosechadora, opciones) y guardala como B para verlas lado a lado.",
+    "hintSame": "La opción A es igual a tu configuración actual. Cambiá algo (ancho, cosechadora u opciones) y tocá «Guardar como B»."
+  },
+  "quote": {
+    "title": "Enviar pedido",
+    "intro": "Revisá tu DF2100 y dejanos tus datos: el pedido le llega completo a Piersanti.",
+    "name": "Nombre y apellido",
+    "company": "Empresa o establecimiento (opcional)",
+    "locality": "Localidad y provincia (opcional)",
+    "phone": "Teléfono",
+    "email": "Email",
+    "message": "Comentarios (opcional)",
+    "contactHint": "Dejanos un teléfono o un email para coordinar la entrega.",
+    "consent": "Acepto que Piersanti use estos datos para gestionar este pedido.",
+    "submit": "Enviar pedido",
+    "sending": "Enviando…",
+    "required": "Completá este dato.",
+    "contactRequired": "Dejanos un teléfono o un email.",
+    "invalidEmail": "Revisá el email.",
+    "invalidPhone": "Revisá el teléfono (por ejemplo +54 9 3472 55 0000).",
+    "consentRequired": "Necesitamos tu conformidad para enviar el pedido.",
+    "successTitle": "¡Pedido enviado!",
+    "success": "Gracias. Tu pedido llegó a Piersanti con todo el detalle. Referencia: {ref}",
+    "successNext": "Así le llega a la fábrica:",
+    "rateLimited": "Mandaste varios pedidos seguidos. Esperá un minuto y probá de nuevo.",
+    "error": "No pudimos enviar el pedido. Revisá la conexión y probá de nuevo: tus datos siguen acá.",
+    "privacy": "Usamos estos datos solo para gestionar tu pedido. No usamos cookies de seguimiento.",
+    "demoNote": "Demo: el pedido queda registrado como prueba; en la versión final le llega directo al equipo comercial de Piersanti.",
+    "orderTitle": "Pedido Draper DF2100",
+    "machine": "Plataforma",
+    "combine": "Cosechadora",
+    "options": "Opciones",
+    "contact": "Contacto",
+    "newOrder": "Volver al configurador"
+  },
+  "pdf": {
+    "title": "Pedido de referencia",
+    "subtitle": "Plataforma draper flexible DF2100"
+  },
+  "a11y": {
+    "viewer": "Visor 3D de la plataforma draper DF2100"
+  },
+  "status": {
+    "included": "Incluido"
+  }
+}

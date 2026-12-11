@@ -1,0 +1,673 @@
+{
+  "_que_es": "Fuente única de la demo Piersanti DF2100: anchos, cosechadoras, opciones, reglas, precios de referencia y textos. Después de editar: node scripts/draper-catalog.mjs (regenera src/config/families/draper.json y los textos). Fuentes en docs/piersanti/investigacion-piersanti.md y investigacion-cosechadoras.md.",
+  "_estado": "P = publicado por Piersanti; T = tercero (medio, concesionario, fabricante de cosechadoras); S = supuesto de la demo (a confirmar con Piersanti).",
+  "_precios": "Precios de REFERENCIA en USD, sin IVA. Ancla: DF2140 a USD 129.580 de lista (T: aviso de EMT Maquinarias en Agroads/Agrofy, dic-2026, probablemente + IVA). Resto de los anchos: S, ancla ± 2.900 USD por pie. Opcionales: S, estimados. Piersanti no publica precios.",
+  "widths": [
+    {
+      "id": "df2130",
+      "ft": 30,
+      "cutMm": 9070,
+      "totalMm": 9540,
+      "weightKg": 3594,
+      "priceUsd": 100580,
+      "_price": "S",
+      "name": "DF2130 · 30 pies",
+      "tierLabel": "9,07 m de corte",
+      "desc": "Largo total 9,54 m · 3.594 kg."
+    },
+    {
+      "id": "df2135",
+      "ft": 35,
+      "cutMm": 10600,
+      "totalMm": 11140,
+      "weightKg": 3898,
+      "priceUsd": 115080,
+      "_price": "S",
+      "name": "DF2135 · 35 pies",
+      "tierLabel": "10,60 m de corte",
+      "desc": "Largo total 11,14 m · 3.898 kg."
+    },
+    {
+      "id": "df2137",
+      "ft": 37,
+      "cutMm": 11200,
+      "totalMm": 11740,
+      "weightKg": 4050,
+      "priceUsd": 120880,
+      "_price": "S",
+      "name": "DF2137 · 37 pies",
+      "tierLabel": "11,20 m de corte",
+      "desc": "Largo total 11,74 m · 4.050 kg."
+    },
+    {
+      "id": "df2140",
+      "ft": 40,
+      "cutMm": 12040,
+      "totalMm": 12580,
+      "weightKg": 4286,
+      "priceUsd": 129580,
+      "_price": "T",
+      "name": "DF2140 · 40 pies",
+      "tierLabel": "12,04 m de corte",
+      "desc": "Largo total 12,58 m · 4.286 kg. Ruedas de apoyo de serie."
+    },
+    {
+      "id": "df2142",
+      "ft": 42,
+      "cutMm": 12725,
+      "totalMm": 13275,
+      "weightKg": 4520,
+      "priceUsd": 135380,
+      "_price": "S",
+      "name": "DF2142 · 42 pies",
+      "tierLabel": "12,73 m de corte",
+      "desc": "Largo total 13,28 m · 4.520 kg. Ruedas de apoyo de serie."
+    },
+    {
+      "id": "df2145",
+      "ft": 45,
+      "cutMm": 13640,
+      "totalMm": 14190,
+      "weightKg": 5000,
+      "priceUsd": 144080,
+      "_price": "S",
+      "name": "DF2145 · 45 pies",
+      "tierLabel": "13,64 m de corte",
+      "desc": "Largo total 14,19 m · 5.000 kg. Ruedas de apoyo de serie."
+    }
+  ],
+  "combines": {
+    "_clase": "Clase por potencia nominal (tabla INTA PRECOP: 5 = 215–267 HP, 6 = 268–322, 7 = 323–374, 8 = 375–410, 9 = más de 410). Si la marca publica la clase, se usa la de la marca. Ver investigacion-cosechadoras.md.",
+    "minClass": 5,
+    "_minClass": "P: 'Apto para cosechadoras Clase 5 o superiores'.",
+    "minClassByWidth": {
+      "30": 5,
+      "35": 6,
+      "37": 6,
+      "40": 7,
+      "42": 8,
+      "45": 8
+    },
+    "_minClassByWidth": "S (a confirmar con Piersanti): Piersanti no publica una tabla ancho × cosechadora. Se infirió de los anchos que los fabricantes de cosechadoras asocian a cada modelo (NH TX 5.90 clase 5 → 30 pies; MF 9695 clase 6 → 35 pies; Claas Trion 710 clase 6 → 37 pies; NH CR 7.90 y Case IH 7150 clase 7 → 40 pies; Claas Trion 740 y MF 9895 clase 8 → 42–45 pies) y de Piersanti 2015: el 37 pies 'para Clase VII'.",
+    "masks": [
+      "deere",
+      "cnh",
+      "claas",
+      "agco",
+      "nacional"
+    ],
+    "_masks": "P: 'Preembocador con máscara adaptable a diferentes modelos'. Qué máscara corresponde a cada marca y su forma: S (representación genérica).",
+    "defaultBrand": "caseih",
+    "brands": [
+      {
+        "id": "deere",
+        "name": "John Deere",
+        "mask": "deere",
+        "desc": "Series S5, S7 y X9.",
+        "default": "s7600",
+        "models": [
+          {
+            "id": "s440",
+            "name": "S440",
+            "cls": 4,
+            "hp": 238,
+            "desc": "Clase 4.",
+            "_src": "Clase 4 publicada (Agrofy, Infocampo)"
+          },
+          {
+            "id": "s5500",
+            "name": "S5 500",
+            "cls": 6,
+            "hp": 275,
+            "feederMm": 1120,
+            "desc": "275 cv · clase 6.",
+            "_src": "deere.com.ar"
+          },
+          {
+            "id": "s7600",
+            "name": "S7 600",
+            "cls": 7,
+            "hp": 333,
+            "feederMm": 1397,
+            "desc": "333 cv · clase 7.",
+            "_src": "deere.com.ar"
+          },
+          {
+            "id": "s7800",
+            "name": "S7 800",
+            "cls": 9,
+            "hp": 473,
+            "feederMm": 1397,
+            "desc": "473 cv · clase 9.",
+            "_src": "deere.com.ar"
+          },
+          {
+            "id": "x91000",
+            "name": "X9 1000",
+            "cls": 10,
+            "hp": 630,
+            "feederMm": 1720,
+            "desc": "630 hp · grupo de potencia 10.",
+            "_src": "deere.com, Agrofy"
+          }
+        ]
+      },
+      {
+        "id": "caseih",
+        "name": "Case IH",
+        "mask": "cnh",
+        "desc": "Axial-Flow.",
+        "default": "af7150",
+        "models": [
+          {
+            "id": "af4150",
+            "name": "Axial-Flow 4150",
+            "cls": 5,
+            "hp": 253,
+            "desc": "253 cv · clase 5.",
+            "_src": "Revista Cultivar"
+          },
+          {
+            "id": "af7150",
+            "name": "Axial-Flow 7150",
+            "cls": 7,
+            "hp": 378,
+            "desc": "378 cv · clase 7.",
+            "_src": "Revista Cultivar; concesionario EE. UU."
+          },
+          {
+            "id": "af8250",
+            "name": "Axial-Flow 8250",
+            "cls": 9,
+            "hp": 503,
+            "feederMm": 1372,
+            "desc": "503 cv · clase 9.",
+            "_src": "Revista Cultivar"
+          },
+          {
+            "id": "af9250",
+            "name": "Axial-Flow 9250",
+            "cls": 9,
+            "hp": 558,
+            "feederMm": 1372,
+            "desc": "558 cv · clase 9 o más.",
+            "_src": "Revista Cultivar; Infonegocios"
+          }
+        ]
+      },
+      {
+        "id": "nh",
+        "name": "New Holland",
+        "mask": "cnh",
+        "desc": "TX y CR.",
+        "default": "cr790",
+        "models": [
+          {
+            "id": "tx590",
+            "name": "TX 5.90",
+            "cls": 5,
+            "hp": 258,
+            "desc": "258 cv · clase 5.",
+            "_src": "Revista Cultivar"
+          },
+          {
+            "id": "cr680",
+            "name": "CR 6.80",
+            "cls": 6,
+            "hp": 326,
+            "desc": "326 cv · clase 6.",
+            "_src": "newholland.com AR"
+          },
+          {
+            "id": "cr790",
+            "name": "CR 7.90",
+            "cls": 7,
+            "hp": 378,
+            "desc": "378 cv · clase 7.",
+            "_src": "newholland.com AR"
+          },
+          {
+            "id": "cr890",
+            "name": "CR 8.90",
+            "cls": 9,
+            "hp": 503,
+            "desc": "503 cv · clase 9.",
+            "_src": "newholland.com AR"
+          },
+          {
+            "id": "cr1090",
+            "name": "CR 10.90",
+            "cls": 10,
+            "hp": 639,
+            "desc": "639 cv · clase 10.",
+            "_src": "newholland.com AR; Revista Cultivar"
+          }
+        ]
+      },
+      {
+        "id": "claas",
+        "name": "Claas",
+        "mask": "claas",
+        "desc": "Trion y Lexion.",
+        "default": "trion720",
+        "models": [
+          {
+            "id": "trion710",
+            "name": "Trion 710",
+            "cls": 6,
+            "hp": 326,
+            "desc": "326 CV · clase 6.",
+            "_src": "claas.com"
+          },
+          {
+            "id": "trion720",
+            "name": "Trion 720",
+            "cls": 7,
+            "hp": 367,
+            "desc": "367 CV · clase 7.",
+            "_src": "claas.com"
+          },
+          {
+            "id": "trion740",
+            "name": "Trion 740",
+            "cls": 8,
+            "hp": 435,
+            "desc": "435 CV · clase 8.",
+            "_src": "claas.com"
+          },
+          {
+            "id": "lexion8700",
+            "name": "Lexion 8700",
+            "cls": 9,
+            "hp": 626,
+            "desc": "626 CV · clase 9 o más.",
+            "_src": "folleto Claas Lexion"
+          }
+        ]
+      },
+      {
+        "id": "mf",
+        "name": "Massey Ferguson",
+        "mask": "agco",
+        "desc": "Serie 9000 e IDEAL.",
+        "default": "mf9795",
+        "models": [
+          {
+            "id": "mf9695",
+            "name": "MF 9695",
+            "cls": 6,
+            "hp": 350,
+            "desc": "350 cv · clase 6.",
+            "_src": "Agrofy; Bichos de Campo (clase publicada por la marca)"
+          },
+          {
+            "id": "mf9795",
+            "name": "MF 9795",
+            "cls": 7,
+            "hp": 410,
+            "desc": "410 cv · clase 7.",
+            "_src": "Agrofy; Bichos de Campo"
+          },
+          {
+            "id": "mf9895",
+            "name": "MF 9895",
+            "cls": 8,
+            "hp": 470,
+            "feederMm": 1408,
+            "desc": "470 cv · clase 8.",
+            "_src": "Agrofy; Bichos de Campo"
+          },
+          {
+            "id": "ideal8",
+            "name": "MF IDEAL 8",
+            "cls": 9,
+            "hp": 549,
+            "desc": "549 hp · clase 9 o más.",
+            "_src": "masseyferguson.com"
+          }
+        ]
+      },
+      {
+        "id": "vassalli",
+        "name": "Vassalli / Don Roque",
+        "mask": "nacional",
+        "desc": "Fabricación nacional.",
+        "default": "v760",
+        "models": [
+          {
+            "id": "rv125m",
+            "name": "Don Roque RV 125 M",
+            "cls": 4,
+            "hp": 185,
+            "desc": "185 hp · clase 4.",
+            "_src": "vassalli.com.ar"
+          },
+          {
+            "id": "rv150",
+            "name": "Don Roque RV 150 Electro",
+            "cls": 5,
+            "hp": 250,
+            "desc": "250 hp · clase 5.",
+            "_src": "vassalli.com.ar"
+          },
+          {
+            "id": "dr550",
+            "name": "Vassalli DR550 Ax Mix",
+            "cls": 5,
+            "hp": 260,
+            "desc": "260 hp · clase 5.",
+            "_src": "vassalli.com.ar"
+          },
+          {
+            "id": "v1550",
+            "name": "Vassalli 1550 EHD",
+            "cls": 6,
+            "hp": 284,
+            "desc": "284 hp · clase 6.",
+            "_src": "vassalli.com.ar"
+          },
+          {
+            "id": "v760",
+            "name": "Vassalli V760 2WD",
+            "cls": 8,
+            "hp": 400,
+            "desc": "400 hp · clase 8.",
+            "_src": "vassalli.com.ar"
+          },
+          {
+            "id": "v770",
+            "name": "Vassalli V770 4WD",
+            "cls": 8,
+            "hp": 440,
+            "desc": "440 hp · clase 8.",
+            "_src": "vassalli.com.ar"
+          }
+        ]
+      }
+    ]
+  },
+  "options": [
+    {
+      "id": "reel",
+      "type": "single",
+      "default": "orbital",
+      "focus": "reel",
+      "name": "Molinete",
+      "options": [
+        {
+          "id": "orbital",
+          "standard": true,
+          "name": "Orbital a leva",
+          "desc": "De serie. Ø 1,08 m en dos tramos: alimentación pareja y suave.",
+          "_src": "P"
+        },
+        {
+          "id": "cam",
+          "priceUsd": 6500,
+          "name": "Molinete a levas",
+          "desc": "Para lotes caídos o acamados.",
+          "_src": "P (opcional); precio S"
+        },
+        {
+          "id": "camSteel",
+          "priceUsd": 9800,
+          "name": "A levas con púas de acero",
+          "desc": "La configuración para arroz.",
+          "_src": "P (opcional para arroz); precio S"
+        }
+      ]
+    },
+    {
+      "id": "knifeDrive",
+      "type": "single",
+      "default": "cardan",
+      "focus": "cutter",
+      "name": "Mando de cuchillas",
+      "options": [
+        {
+          "id": "cardan",
+          "standard": true,
+          "name": "Cardánico con zafe",
+          "desc": "De serie. Sincroniza las cuchillas y las protege de sobrecargas.",
+          "_src": "P"
+        },
+        {
+          "id": "schumacher",
+          "priceUsd": 6900,
+          "name": "Sistema de corte Schumacher",
+          "desc": "Cajas de mando Schumacher.",
+          "_src": "P (opcional); precio S"
+        }
+      ]
+    },
+    {
+      "id": "dividers",
+      "type": "single",
+      "default": "standard",
+      "focus": "divider",
+      "name": "Punteras laterales",
+      "hint": "Una sola opción por lado: van en el mismo lugar.",
+      "options": [
+        {
+          "id": "standard",
+          "standard": true,
+          "name": "Puntera plástica",
+          "desc": "De serie. De baja fricción: abre el cultivo sin voltearlo.",
+          "_src": "P"
+        },
+        {
+          "id": "opener",
+          "priceUsd": 2400,
+          "name": "Puntera abridora regulable",
+          "desc": "Se regula en vertical y horizontal. Para arroz, trigo, cebada y avena.",
+          "_src": "P (opcional); precio S"
+        },
+        {
+          "id": "verticalKnife",
+          "priceUsd": 7800,
+          "name": "Cuchilla de corte vertical",
+          "desc": "Corta hasta 1,2 m de alto en los laterales. Para colza.",
+          "_src": "P (opcional); precio S; que sea excluyente con la abridora es S"
+        }
+      ]
+    },
+    {
+      "id": "crossAuger",
+      "type": "toggle",
+      "default": "off",
+      "focus": "auger",
+      "name": "Sinfín transversal",
+      "options": [
+        {
+          "id": "off",
+          "standard": true,
+          "name": "Sin sinfín transversal",
+          "desc": "Las lonas solas llevan el cultivo al centro."
+        },
+        {
+          "id": "on",
+          "priceUsd": 5900,
+          "name": "Sinfín transversal",
+          "desc": "Para legumbres o cultivos de mucho volumen y poco peso.",
+          "_src": "P (opcional); precio S"
+        }
+      ]
+    },
+    {
+      "id": "heightSensor",
+      "type": "toggle",
+      "default": "off",
+      "focus": "sensor",
+      "name": "Copiado de terreno",
+      "options": [
+        {
+          "id": "off",
+          "standard": true,
+          "name": "Copiador Wi-Fi Box",
+          "desc": "De serie. Control del cabezal con pantalla en la cabina.",
+          "_src": "P"
+        },
+        {
+          "id": "on",
+          "priceUsd": 1900,
+          "name": "Wi-Fi Box + sensor de altura",
+          "desc": "Palpadores para copiar el terreno y cortar en altura.",
+          "_src": "P (opcional); precio S"
+        }
+      ]
+    },
+    {
+      "id": "gaugeWheels",
+      "type": "toggle",
+      "default": "off",
+      "focus": "wheels",
+      "name": "Ruedas de apoyo",
+      "options": [
+        {
+          "id": "off",
+          "standard": true,
+          "name": "Sin ruedas de apoyo",
+          "desc": "El cabezal se apoya en los patines."
+        },
+        {
+          "id": "on",
+          "priceUsd": 0,
+          "priceByModel": {
+            "df2130": 4800,
+            "df2135": 4800,
+            "df2137": 4800
+          },
+          "name": "Ruedas de apoyo",
+          "desc": "Con pulmones neumáticos regulables. De serie en 40, 42 y 45 pies.",
+          "_src": "P (opcional en 30/35/37, de serie en 40/42/45); precio S"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "gaugeWheelsStd",
+      "if": {
+        "model": [
+          "df2140",
+          "df2142",
+          "df2145"
+        ]
+      },
+      "then": {
+        "group": "gaugeWheels",
+        "allowed": [
+          "on"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "model",
+      "groups": [],
+      "focus": "overview",
+      "name": "Ancho",
+      "hint": "Elegí el ancho de corte: los seis anchos del DF2100."
+    },
+    {
+      "id": "combine",
+      "groups": [
+        "combineBrand",
+        "combine_deere",
+        "combine_caseih",
+        "combine_nh",
+        "combine_claas",
+        "combine_mf",
+        "combine_vassalli"
+      ],
+      "focus": "coupling",
+      "name": "Cosechadora",
+      "hint": "Marca y modelo. El preembocador lleva la máscara de tu cosechadora."
+    },
+    {
+      "id": "cutStep",
+      "groups": [
+        "reel",
+        "knifeDrive",
+        "dividers"
+      ],
+      "focus": "reel",
+      "name": "Molinete y corte",
+      "hint": "Molinete, mando de cuchillas y punteras laterales."
+    },
+    {
+      "id": "feedStep",
+      "groups": [
+        "crossAuger",
+        "heightSensor",
+        "gaugeWheels"
+      ],
+      "focus": "belts",
+      "name": "Alimentación",
+      "hint": "Sinfín transversal, copiado de terreno y ruedas de apoyo."
+    },
+    {
+      "id": "transport",
+      "groups": [],
+      "focus": "trailer",
+      "name": "Transporte",
+      "hint": "Viaja a lo largo, sobre su propio carro. Incluido."
+    }
+  ],
+  "defaults": {
+    "model": "df2140",
+    "selections": {
+      "combineBrand": "caseih",
+      "gaugeWheels": "on"
+    }
+  },
+  "params": {
+    "speedKmh": {
+      "min": 4,
+      "max": 10,
+      "step": 0.5,
+      "default": 7
+    },
+    "efficiency": {
+      "min": 0.4,
+      "max": 0.95,
+      "step": 0.01,
+      "default": 0.7
+    },
+    "hoursPerDay": {
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 12
+    },
+    "yieldTHa": {
+      "min": 1,
+      "max": 10,
+      "step": 0.5,
+      "default": 3.5
+    }
+  },
+  "texts": {
+    "family": {
+      "name": "Draper DF2100",
+      "short": "DF2100",
+      "loading": "Preparando tu DF2100…",
+      "play": "Ver cosechando",
+      "title": "Configurador 3D Draper DF2100"
+    },
+    "combineBrand": {
+      "name": "Marca de tu cosechadora",
+      "hint": "Adaptable a todas las marcas."
+    },
+    "combineModel": {
+      "name": "Modelo",
+      "hint": ""
+    },
+    "rules": {
+      "combineMinClass": "El DF2100 es para cosechadoras clase 5 o superior. Para esta cosechadora, Piersanti tiene el DF1000.",
+      "combineClassForWidth": "Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande.",
+      "gaugeWheelsStd": "De serie en 40, 42 y 45 pies."
+    }
+  }
+}

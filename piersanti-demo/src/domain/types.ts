@@ -52,6 +52,8 @@ export interface GroupDef {
   geometric: boolean;
   focus?: string;
   visibleIf?: Condition;
+  /** si no es visible no ocupa lugar (por ejemplo, los modelos de otra marca de cosechadora) */
+  collapse?: boolean;
   /** las opciones cambian cómo va la máquina por ruta (aviso de transporte en cada tarjeta) */
   road?: boolean;
   options: OptionDef[];

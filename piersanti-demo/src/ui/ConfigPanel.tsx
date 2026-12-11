@@ -145,6 +145,7 @@ function GroupBlock({ id }: { id: string }) {
   const config = useStore((s) => s.config);
   const g = getGroup(id);
   if (!g) return null;
+  if (!isGroupVisible(id, config) && g.collapse) return null;
   if (!isGroupVisible(id, config)) {
     // se mantiene el lugar (el panel no salta) con las opciones deshabilitadas
     return (

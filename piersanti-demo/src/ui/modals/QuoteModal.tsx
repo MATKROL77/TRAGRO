@@ -1,121 +1,219 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useStore } from '../../state/store';
 import { useT } from '../../i18n/useT';
 import { Modal } from './Modal';
-import { buildSummary } from '../../services/summaryData';
-import { submitLead, type Channel, type Lead } from '../../services/lead';
-import { currentShareUrl } from '../share';
-import { IconMail, IconWhatsapp } from '../icons';
+import { buildOrder, type OrderView } from '../../services/order';
 import brand from '../../config/brand.json';
 
-type Form = Pick<Lead, 'name' | 'company' | 'country' | 'region' | 'hectares' | 'phone' | 'email' | 'message'>;
-const EMPTY: Form = { name: '', company: '', country: '', region: '', hectares: '', phone: '', email: '', message: '' };
-const COUNTRY_BY_LANG: Record<string, string> = { 'es-AR': 'Argentina', 'pt-BR': 'Brasil' };
-const HECTARES = ['<500', '500–2000', '2000+'];
+interface Form {
+  name: string;
+  company: string;
+  locality: string;
+  phone: string;
+  email: string;
+  message: string;
+  consent: boolean;
+  website: string; // honeypot
+}
+const EMPTY: Form = { name: '', company: '', locality: '', phone: '', email: '', message: '', consent: false, website: '' };
+type Errors = Partial<Record<'name' | 'phone' | 'email' | 'consent', string>>;
 
-/**
- * Por WhatsApp el teléfono llega solo: alcanza con el nombre. Por email hace falta el email.
- * Teléfono y email, si se completan, se validan.
- */
-export function validateLead(f: Form, channel: Channel = 'whatsapp'): Partial<Record<keyof Form, string>> {
-  const e: Partial<Record<keyof Form, string>> = {};
+export function validateOrder(f: Form): Errors {
+  const e: Errors = {};
   if (!f.name.trim()) e.name = 'quote.required';
-  if (f.phone.trim() && !/^\+?\d[\d\s().-]{6,}$/.test(f.phone.trim())) e.phone = 'quote.invalidPhone';
-  if (channel === 'email' && !f.email.trim()) e.email = 'quote.required';
-  else if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'quote.invalidEmail';
+  const phone = f.phone.trim();
+  const email = f.email.trim();
+  if (!phone && !email) e.phone = 'quote.contactRequired';
+  if (phone && !/^[+\d][\d\s().-]{5,39}$/.test(phone)) e.phone = 'quote.invalidPhone';
+  if (email && !/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/.test(email)) e.email = 'quote.invalidEmail';
+  if (!f.consent) e.consent = 'quote.consentRequired';
   return e;
+}
+
+/** El pedido completo (lo que le llega a la fábrica). */
+export function OrderTable({ order, compact = false }: { order: OrderView; compact?: boolean }) {
+  const t = useT();
+  return (
+    <div className={`order${compact ? ' order-compact' : ''}`}>
+      {order.sections.map((s) => (
+        <section key={s.title} className="order-sec">
+          <h3>{s.title}</h3>
+          <dl>
+            {s.rows.map((r) => (
+              <div key={r.label + r.value} className="order-row">
+                <dt>{r.label}</dt>
+                <dd>{r.value}</dd>
+                {r.price && <dd className="order-price">{r.price}</dd>}
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+      <div className="order-total">
+        <span>{t('price.total')}</span>
+        <strong>{order.totalText}</strong>
+      </div>
+      <p className="muted tiny">{t('price.legendLocal')}</p>
+    </div>
+  );
 }
 
 export default function QuoteModal() {
   const t = useT();
-  const s = useStore();
-  const [f, setF] = useState<Form>(() => ({ ...EMPTY, country: COUNTRY_BY_LANG[useStore.getState().lang] ?? '' }));
-  const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
-  const [sent, setSent] = useState<string | null>(null);
-  const summary = useMemo(() => buildSummary(s.config, s.field, s.lang, s.units, s.destination, s.transportProfile, s.hidePrices, s.machineParams[s.config.family]), [s.config, s.field, s.lang, s.units, s.destination, s.transportProfile, s.hidePrices, s.machineParams]);
+  const config = useStore((s) => s.config);
+  const openModal = useStore((s) => s.openModal);
+  const [f, setF] = useState<Form>(EMPTY);
+  const [errors, setErrors] = useState<Errors>({});
+  const [state, setState] = useState<'idle' | 'sending' | 'error' | 'rate'>('idle');
+  const [done, setDone] = useState<{ ref: string; contact: Form } | null>(null);
+  const busy = useRef(false);
+  const order = useMemo(() => buildOrder(config, t), [config, t]);
   const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
-  const send = async (channel: Channel) => {
-    const e = validateLead(f, channel);
+
+  const send = async () => {
+    if (busy.current) return;
+    const e = validateOrder(f);
     setErrors(e);
     if (Object.keys(e).length) {
       document.getElementById(`q-${Object.keys(e)[0]}`)?.focus();
       return;
     }
-    const url = currentShareUrl();
-    const L = (k: string) => t(`quote.${k}`).replace(/\s*\(.*\)\s*$/, '');
-    const text = [
-      t('quote.waGreeting'),
-      `*${summary.title}* — ${summary.number}`,
-      ...summary.lines.map((l) => `• ${l.label}: ${l.value}`),
-      `• ${summary.perfHeadline}`,
-      ...summary.warnings.map((w) => `⚠ ${w}`),
-      `• ${t('transport.title')}: ${summary.transport.map((x) => `${x.label} ${x.value}`).join(' · ')}`,
-      s.hidePrices ? '' : `• ${t('price.label')}: ${summary.totalText} (${summary.legend})`,
-      '',
-      `${L('name')}: ${f.name}`,
-      f.company && `${L('company')}: ${f.company}`,
-      (f.country || f.region) && `${L('country')}: ${[f.country, f.region].filter(Boolean).join(' / ')}`,
-      f.hectares && `${L('hectares')}: ${f.hectares} ha`,
-      f.phone && `${L('phone')}: ${f.phone}`,
-      f.email && `${L('email')}: ${f.email}`,
-      f.message && `${L('message')}: ${f.message}`,
-      '',
-      `${t('quote.waFooter')} ${url}`,
-    ]
-      .filter((x): x is string => typeof x === 'string')
-      .join('\n');
-    await submitLead(
-      { ...f, machine: summary.machine, lang: s.lang, configNumber: summary.number, configUrl: url, summaryText: text, priceUsd: s.hidePrices ? null : summary.total },
-      channel,
-      t('quote.subject', { model: summary.modelName, number: summary.number }),
-    );
-    setSent(t('quote.sent', { channel: channel === 'whatsapp' ? 'WhatsApp' : 'Email' }));
+    busy.current = true;
+    setState('sending');
+    try {
+      const r = await fetch('/api/pedido', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          config,
+          clientTotal: order.price.total,
+          consent: f.consent,
+          website: f.website,
+          contact: { name: f.name, company: f.company, locality: f.locality, phone: f.phone, email: f.email, message: f.message },
+        }),
+      });
+      if (r.status === 429) {
+        setState('rate');
+        return;
+      }
+      const j = (await r.json().catch(() => null)) as { ok?: boolean; ref?: string } | null;
+      if (r.status !== 201 || !j?.ok || !j.ref) {
+        setState('error');
+        return;
+      }
+      setDone({ ref: j.ref, contact: f });
+      setState('idle');
+    } catch {
+      setState('error');
+    } finally {
+      busy.current = false;
+    }
   };
-  const field = (k: keyof Form, opts: { type?: string; auto?: string; required?: boolean; full?: boolean; inputMode?: 'numeric' | 'tel' | 'email' } = {}) => (
-    <label className={`field${opts.full ? ' field-full' : ''}`}>
+
+  if (done) {
+    const c = done.contact;
+    return (
+      <Modal title={t('quote.successTitle')} onClose={() => openModal(null)} wide footer={<button type="button" className="btn btn-primary" onClick={() => openModal(null)}>{t('quote.newOrder')}</button>}>
+        <div className="order-ok" role="status">
+          <strong>{t('quote.successTitle')}</strong>
+          <span>{t('quote.success', { ref: done.ref })}</span>
+        </div>
+        <p className="order-next">{t('quote.successNext')}</p>
+        <div className="order-sheet">
+          <div className="order-sheet-head">
+            <img src={`${import.meta.env.BASE_URL}brand/piersanti-logo.png`} alt="Piersanti" width={119} height={24} />
+            <span>{order.title} · <strong>{done.ref}</strong></span>
+          </div>
+          <OrderTable order={order} />
+          <section className="order-sec">
+            <h3>{t('quote.contact')}</h3>
+            <dl>
+              {[
+                ['name', c.name],
+                ['company', c.company],
+                ['locality', c.locality],
+                ['phone', c.phone],
+                ['email', c.email],
+                ['message', c.message],
+              ]
+                .filter(([, v]) => v.trim())
+                .map(([k, v]) => (
+                  <div key={k} className="order-row">
+                    <dt>{t(`quote.${k}`).replace(/\s*\(.*\)\s*$/, '')}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+            </dl>
+          </section>
+        </div>
+      </Modal>
+    );
+  }
+
+  const field = (k: 'name' | 'company' | 'locality' | 'phone' | 'email', opts: { type?: string; auto?: string; required?: boolean; inputMode?: 'tel' | 'email'; max?: number } = {}) => (
+    <label className="field">
       <span className="field-label">{t(`quote.${k}`)}{opts.required ? ' *' : ''}</span>
-      <input id={`q-${k}`} className={`input${errors[k] ? ' is-invalid' : ''}`} type={opts.type ?? 'text'} autoComplete={opts.auto} inputMode={opts.inputMode} value={f[k]} onChange={set(k)} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `q-${k}-err` : undefined} required={opts.required} />
-      {errors[k] && <span className="error" id={`q-${k}-err`}>{t(errors[k]!)}</span>}
+      <input
+        id={`q-${k}`}
+        className={`input${errors[k as keyof Errors] ? ' is-invalid' : ''}`}
+        type={opts.type ?? 'text'}
+        autoComplete={opts.auto}
+        inputMode={opts.inputMode}
+        maxLength={opts.max ?? 120}
+        value={f[k]}
+        onChange={set(k)}
+        aria-invalid={!!errors[k as keyof Errors]}
+        aria-describedby={errors[k as keyof Errors] ? `q-${k}-err` : undefined}
+        required={opts.required}
+      />
+      {errors[k as keyof Errors] && <span className="error" id={`q-${k}-err`}>{t(errors[k as keyof Errors]!)}</span>}
     </label>
   );
+
   return (
     <Modal
       title={t('quote.title')}
-      onClose={() => s.openModal(null)}
+      onClose={() => openModal(null)}
+      wide
       footer={
-        <>
-          <button type="button" className="btn btn-secondary" onClick={() => send('email')}><IconMail size={16} /> {t('quote.sendEmail')}</button>
-          <button type="button" className="btn btn-whatsapp" onClick={() => send('whatsapp')}><IconWhatsapp size={16} /> {t('quote.sendWhatsapp')}</button>
-        </>
+        <button type="button" className="btn btn-accent" onClick={send} disabled={state === 'sending'} aria-busy={state === 'sending'}>
+          {state === 'sending' ? t('quote.sending') : t('quote.submit')}
+        </button>
       }
     >
       <p className="muted">{t('quote.intro')}</p>
       {brand.demo && <p className="demo-note" role="note">{t('quote.demoNote')}</p>}
-      <div className="quote-config"><strong>{summary.title}</strong> · {summary.number}{!s.hidePrices && <> · {summary.totalText}</>}</div>
-      <form className="form-grid" onSubmit={(e) => { e.preventDefault(); send('whatsapp'); }} noValidate>
-        {field('name', { auto: 'name', required: true })}
-        {field('region', { auto: 'address-level2' })}
-        {field('country', { auto: 'country-name' })}
-        {field('company', { auto: 'organization' })}
-        <fieldset className="field field-full ha-field">
-          <legend className="field-label">{t('quote.hectares')}</legend>
-          <div className="chips" role="radiogroup" aria-label={t('quote.hectares')}>
-            {HECTARES.map((h) => (
-              <button key={h} type="button" role="radio" aria-checked={f.hectares === h} className={`chip${f.hectares === h ? ' is-selected' : ''}`} onClick={() => setF({ ...f, hectares: f.hectares === h ? '' : h })}>
-                {h} ha
-              </button>
-            ))}
-          </div>
-        </fieldset>
-        {field('phone', { type: 'tel', auto: 'tel', inputMode: 'tel' })}
-        {field('email', { type: 'email', auto: 'email', inputMode: 'email' })}
-        <p className="muted tiny field-full">{t('quote.whichFields')}</p>
-        <label className="field field-full">
-          <span className="field-label">{t('quote.message')}</span>
-          <textarea className="input" rows={3} value={f.message} onChange={set('message')} />
-        </label>
-      </form>
-      {sent && <p className="success" role="status">{sent}</p>}
+      <div className="quote-layout">
+        <div className="quote-order">
+          <OrderTable order={order} compact />
+        </div>
+        <form className="form-grid quote-form" onSubmit={(e) => { e.preventDefault(); send(); }} noValidate>
+          {field('name', { auto: 'name', required: true })}
+          {field('company', { auto: 'organization', max: 160 })}
+          {field('phone', { type: 'tel', auto: 'tel', inputMode: 'tel', max: 40 })}
+          {field('email', { type: 'email', auto: 'email', inputMode: 'email', max: 160 })}
+          <p className="muted tiny field-full">{t('quote.contactHint')}</p>
+          {field('locality', { auto: 'address-level2' })}
+          <label className="field field-full">
+            <span className="field-label">{t('quote.message')}</span>
+            <textarea className="input" rows={3} maxLength={2000} value={f.message} onChange={set('message')} />
+          </label>
+          <label className="hp-field" aria-hidden="true">
+            Web
+            <input tabIndex={-1} autoComplete="off" value={f.website} onChange={set('website')} />
+          </label>
+          <label className={`check field-full${errors.consent ? ' is-invalid' : ''}`}>
+            <input id="q-consent" type="checkbox" checked={f.consent} onChange={(e) => setF({ ...f, consent: e.target.checked })} aria-invalid={!!errors.consent} aria-describedby={errors.consent ? 'q-consent-err' : undefined} />
+            <span>{t('quote.consent')}</span>
+          </label>
+          {errors.consent && <span className="error field-full" id="q-consent-err">{t(errors.consent)}</span>}
+          <button type="submit" hidden />
+        </form>
+      </div>
+      <div aria-live="assertive">
+        {state === 'error' && <p className="error" role="alert">{t('quote.error')}</p>}
+        {state === 'rate' && <p className="error" role="alert">{t('quote.rateLimited')}</p>}
+      </div>
       <p className="muted tiny">{t('quote.privacy')}</p>
     </Modal>
   );

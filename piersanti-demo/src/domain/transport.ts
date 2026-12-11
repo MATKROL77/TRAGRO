@@ -1,5 +1,4 @@
 import transportJson from '../config/transport.json';
-import { computeLayout } from '../machines/seeder/layout';
 import { machineTransport } from './machines';
 import type { Configuration } from './types';
 
@@ -40,16 +39,10 @@ export function checkTransport(cfg: Configuration, profileId?: string): Transpor
   let d: { width: number; height: number; length: number };
   let mode: string;
   let withVehicle = false;
-  if (cfg.family && cfg.family !== 'seeder') {
-    const m = machineTransport(cfg);
-    d = m.dims;
-    mode = m.mode;
-    withVehicle = m.withVehicle;
-  } else {
-    const lay = computeLayout(cfg);
-    d = lay.transportDims;
-    mode = lay.transport;
-  }
+  const m = machineTransport(cfg);
+  d = m.dims;
+  mode = m.mode;
+  withVehicle = m.withVehicle;
   const trainLength = Math.round((d.length + (withVehicle ? 0 : transportDef.tractorLengthM)) * 100) / 100;
   const width = { value: d.width, general: p.general.widthM, special: p.special.widthM, level: levelFor(d.width, p.general.widthM, p.special.widthM) };
   const height = { value: d.height, general: p.general.heightM, special: p.special.heightM, level: levelFor(d.height, p.general.heightM, p.special.heightM) };

@@ -1,0 +1,1354 @@
+{
+  "_demo": "Catálogo de la demo Piersanti DF2100. GENERADO por scripts/draper-catalog.mjs desde docs/piersanti/datos-df2100.json. Precios de REFERENCIA en USD sin IVA (ver la fuente de cada uno en ese archivo).",
+  "family": "draper",
+  "slug": "draper",
+  "dims": "none",
+  "spacingsCm": [],
+  "models": [
+    {
+      "id": "df2130",
+      "tier": "compact",
+      "rowsMin": 1,
+      "rowsMax": 1,
+      "defaultRows": 1,
+      "defaultSpacingCm": 0,
+      "maxWidthM": 9.07,
+      "baseWeightKg": 3594,
+      "weightPerRowKg": 0,
+      "leadTimeDays": 0
+    },
+    {
+      "id": "df2135",
+      "tier": "medium",
+      "rowsMin": 1,
+      "rowsMax": 1,
+      "defaultRows": 1,
+      "defaultSpacingCm": 0,
+      "maxWidthM": 10.6,
+      "baseWeightKg": 3898,
+      "weightPerRowKg": 0,
+      "leadTimeDays": 0
+    },
+    {
+      "id": "df2137",
+      "tier": "medium",
+      "rowsMin": 1,
+      "rowsMax": 1,
+      "defaultRows": 1,
+      "defaultSpacingCm": 0,
+      "maxWidthM": 11.2,
+      "baseWeightKg": 4050,
+      "weightPerRowKg": 0,
+      "leadTimeDays": 0
+    },
+    {
+      "id": "df2140",
+      "tier": "large",
+      "rowsMin": 1,
+      "rowsMax": 1,
+      "defaultRows": 1,
+      "defaultSpacingCm": 0,
+      "maxWidthM": 12.04,
+      "baseWeightKg": 4286,
+      "weightPerRowKg": 0,
+      "leadTimeDays": 0
+    },
+    {
+      "id": "df2142",
+      "tier": "xl",
+      "rowsMin": 1,
+      "rowsMax": 1,
+      "defaultRows": 1,
+      "defaultSpacingCm": 0,
+      "maxWidthM": 12.725,
+      "baseWeightKg": 4520,
+      "weightPerRowKg": 0,
+      "leadTimeDays": 0
+    },
+    {
+      "id": "df2145",
+      "tier": "xl",
+      "rowsMin": 1,
+      "rowsMax": 1,
+      "defaultRows": 1,
+      "defaultSpacingCm": 0,
+      "maxWidthM": 13.64,
+      "baseWeightKg": 5000,
+      "weightPerRowKg": 0,
+      "leadTimeDays": 0
+    }
+  ],
+  "steps": [
+    {
+      "id": "model",
+      "groups": [],
+      "focus": "overview"
+    },
+    {
+      "id": "combine",
+      "groups": [
+        "combineBrand",
+        "combine_deere",
+        "combine_caseih",
+        "combine_nh",
+        "combine_claas",
+        "combine_mf",
+        "combine_vassalli"
+      ],
+      "focus": "coupling"
+    },
+    {
+      "id": "cutStep",
+      "groups": [
+        "reel",
+        "knifeDrive",
+        "dividers"
+      ],
+      "focus": "reel"
+    },
+    {
+      "id": "feedStep",
+      "groups": [
+        "crossAuger",
+        "heightSensor",
+        "gaugeWheels"
+      ],
+      "focus": "belts"
+    },
+    {
+      "id": "transport",
+      "groups": [],
+      "focus": "trailer"
+    }
+  ],
+  "groups": [
+    {
+      "id": "combineBrand",
+      "type": "single",
+      "default": "caseih",
+      "geometric": true,
+      "focus": "coupling",
+      "options": [
+        {
+          "id": "deere",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "mask": 0
+          }
+        },
+        {
+          "id": "caseih",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "mask": 1
+          }
+        },
+        {
+          "id": "nh",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "mask": 1
+          }
+        },
+        {
+          "id": "claas",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "mask": 2
+          }
+        },
+        {
+          "id": "mf",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "mask": 3
+          }
+        },
+        {
+          "id": "vassalli",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "mask": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "combine_deere",
+      "type": "single",
+      "default": "s7600",
+      "geometric": true,
+      "focus": "coupling",
+      "visibleIf": {
+        "sel": {
+          "combineBrand": [
+            "deere"
+          ]
+        }
+      },
+      "collapse": true,
+      "options": [
+        {
+          "id": "s440",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 4,
+            "hp": 238,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "s5500",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 6,
+            "hp": 275,
+            "feederMm": 1120
+          }
+        },
+        {
+          "id": "s7600",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 7,
+            "hp": 333,
+            "feederMm": 1397
+          }
+        },
+        {
+          "id": "s7800",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 9,
+            "hp": 473,
+            "feederMm": 1397
+          }
+        },
+        {
+          "id": "x91000",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 10,
+            "hp": 630,
+            "feederMm": 1720
+          }
+        }
+      ]
+    },
+    {
+      "id": "combine_caseih",
+      "type": "single",
+      "default": "af7150",
+      "geometric": true,
+      "focus": "coupling",
+      "visibleIf": {
+        "sel": {
+          "combineBrand": [
+            "caseih"
+          ]
+        }
+      },
+      "collapse": true,
+      "options": [
+        {
+          "id": "af4150",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 5,
+            "hp": 253,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "af7150",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 7,
+            "hp": 378,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "af8250",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 9,
+            "hp": 503,
+            "feederMm": 1372
+          }
+        },
+        {
+          "id": "af9250",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 9,
+            "hp": 558,
+            "feederMm": 1372
+          }
+        }
+      ]
+    },
+    {
+      "id": "combine_nh",
+      "type": "single",
+      "default": "cr790",
+      "geometric": true,
+      "focus": "coupling",
+      "visibleIf": {
+        "sel": {
+          "combineBrand": [
+            "nh"
+          ]
+        }
+      },
+      "collapse": true,
+      "options": [
+        {
+          "id": "tx590",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 5,
+            "hp": 258,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "cr680",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 6,
+            "hp": 326,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "cr790",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 7,
+            "hp": 378,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "cr890",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 9,
+            "hp": 503,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "cr1090",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 10,
+            "hp": 639,
+            "feederMm": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "combine_claas",
+      "type": "single",
+      "default": "trion720",
+      "geometric": true,
+      "focus": "coupling",
+      "visibleIf": {
+        "sel": {
+          "combineBrand": [
+            "claas"
+          ]
+        }
+      },
+      "collapse": true,
+      "options": [
+        {
+          "id": "trion710",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 6,
+            "hp": 326,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "trion720",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 7,
+            "hp": 367,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "trion740",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 8,
+            "hp": 435,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "lexion8700",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 9,
+            "hp": 626,
+            "feederMm": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "combine_mf",
+      "type": "single",
+      "default": "mf9795",
+      "geometric": true,
+      "focus": "coupling",
+      "visibleIf": {
+        "sel": {
+          "combineBrand": [
+            "mf"
+          ]
+        }
+      },
+      "collapse": true,
+      "options": [
+        {
+          "id": "mf9695",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 6,
+            "hp": 350,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "mf9795",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 7,
+            "hp": 410,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "mf9895",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 8,
+            "hp": 470,
+            "feederMm": 1408
+          }
+        },
+        {
+          "id": "ideal8",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 9,
+            "hp": 549,
+            "feederMm": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "combine_vassalli",
+      "type": "single",
+      "default": "v760",
+      "geometric": true,
+      "focus": "coupling",
+      "visibleIf": {
+        "sel": {
+          "combineBrand": [
+            "vassalli"
+          ]
+        }
+      },
+      "collapse": true,
+      "options": [
+        {
+          "id": "rv125m",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 4,
+            "hp": 185,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "rv150",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 5,
+            "hp": 250,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "dr550",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 5,
+            "hp": 260,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "v1550",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 6,
+            "hp": 284,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "v760",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 8,
+            "hp": 400,
+            "feederMm": 0
+          }
+        },
+        {
+          "id": "v770",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "cls": 8,
+            "hp": 440,
+            "feederMm": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "reel",
+      "type": "single",
+      "default": "orbital",
+      "geometric": true,
+      "focus": "reel",
+      "options": [
+        {
+          "id": "orbital",
+          "standard": true,
+          "weightKg": 0
+        },
+        {
+          "id": "cam",
+          "standard": false,
+          "weightKg": 0
+        },
+        {
+          "id": "camSteel",
+          "standard": false,
+          "weightKg": 0
+        }
+      ]
+    },
+    {
+      "id": "knifeDrive",
+      "type": "single",
+      "default": "cardan",
+      "geometric": true,
+      "focus": "cutter",
+      "options": [
+        {
+          "id": "cardan",
+          "standard": true,
+          "weightKg": 0
+        },
+        {
+          "id": "schumacher",
+          "standard": false,
+          "weightKg": 0
+        }
+      ]
+    },
+    {
+      "id": "dividers",
+      "type": "single",
+      "default": "standard",
+      "geometric": true,
+      "focus": "divider",
+      "options": [
+        {
+          "id": "standard",
+          "standard": true,
+          "weightKg": 0
+        },
+        {
+          "id": "opener",
+          "standard": false,
+          "weightKg": 0
+        },
+        {
+          "id": "verticalKnife",
+          "standard": false,
+          "weightKg": 0
+        }
+      ]
+    },
+    {
+      "id": "crossAuger",
+      "type": "toggle",
+      "default": "off",
+      "geometric": true,
+      "focus": "auger",
+      "options": [
+        {
+          "id": "off",
+          "standard": true,
+          "weightKg": 0
+        },
+        {
+          "id": "on",
+          "standard": false,
+          "weightKg": 0
+        }
+      ]
+    },
+    {
+      "id": "heightSensor",
+      "type": "toggle",
+      "default": "off",
+      "geometric": true,
+      "focus": "sensor",
+      "options": [
+        {
+          "id": "off",
+          "standard": true,
+          "weightKg": 0
+        },
+        {
+          "id": "on",
+          "standard": false,
+          "weightKg": 0
+        }
+      ]
+    },
+    {
+      "id": "gaugeWheels",
+      "type": "toggle",
+      "default": "off",
+      "geometric": true,
+      "focus": "wheels",
+      "options": [
+        {
+          "id": "off",
+          "standard": true,
+          "weightKg": 0
+        },
+        {
+          "id": "on",
+          "standard": false,
+          "weightKg": 0
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "combineMinClass",
+      "if": {
+        "sel": {
+          "combineBrand": [
+            "deere"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_deere",
+        "allowed": [
+          "s5500",
+          "s7600",
+          "s7800",
+          "x91000"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2140"
+        ],
+        "sel": {
+          "combineBrand": [
+            "deere"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_deere",
+        "allowed": [
+          "s7600",
+          "s7800",
+          "x91000"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2142"
+        ],
+        "sel": {
+          "combineBrand": [
+            "deere"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_deere",
+        "allowed": [
+          "s7800",
+          "x91000"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2145"
+        ],
+        "sel": {
+          "combineBrand": [
+            "deere"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_deere",
+        "allowed": [
+          "s7800",
+          "x91000"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2135"
+        ],
+        "sel": {
+          "combineBrand": [
+            "caseih"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_caseih",
+        "allowed": [
+          "af7150",
+          "af8250",
+          "af9250"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2137"
+        ],
+        "sel": {
+          "combineBrand": [
+            "caseih"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_caseih",
+        "allowed": [
+          "af7150",
+          "af8250",
+          "af9250"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2140"
+        ],
+        "sel": {
+          "combineBrand": [
+            "caseih"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_caseih",
+        "allowed": [
+          "af7150",
+          "af8250",
+          "af9250"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2142"
+        ],
+        "sel": {
+          "combineBrand": [
+            "caseih"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_caseih",
+        "allowed": [
+          "af8250",
+          "af9250"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2145"
+        ],
+        "sel": {
+          "combineBrand": [
+            "caseih"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_caseih",
+        "allowed": [
+          "af8250",
+          "af9250"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2135"
+        ],
+        "sel": {
+          "combineBrand": [
+            "nh"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_nh",
+        "allowed": [
+          "cr680",
+          "cr790",
+          "cr890",
+          "cr1090"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2137"
+        ],
+        "sel": {
+          "combineBrand": [
+            "nh"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_nh",
+        "allowed": [
+          "cr680",
+          "cr790",
+          "cr890",
+          "cr1090"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2140"
+        ],
+        "sel": {
+          "combineBrand": [
+            "nh"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_nh",
+        "allowed": [
+          "cr790",
+          "cr890",
+          "cr1090"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2142"
+        ],
+        "sel": {
+          "combineBrand": [
+            "nh"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_nh",
+        "allowed": [
+          "cr890",
+          "cr1090"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2145"
+        ],
+        "sel": {
+          "combineBrand": [
+            "nh"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_nh",
+        "allowed": [
+          "cr890",
+          "cr1090"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2140"
+        ],
+        "sel": {
+          "combineBrand": [
+            "claas"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_claas",
+        "allowed": [
+          "trion720",
+          "trion740",
+          "lexion8700"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2142"
+        ],
+        "sel": {
+          "combineBrand": [
+            "claas"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_claas",
+        "allowed": [
+          "trion740",
+          "lexion8700"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2145"
+        ],
+        "sel": {
+          "combineBrand": [
+            "claas"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_claas",
+        "allowed": [
+          "trion740",
+          "lexion8700"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2140"
+        ],
+        "sel": {
+          "combineBrand": [
+            "mf"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_mf",
+        "allowed": [
+          "mf9795",
+          "mf9895",
+          "ideal8"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2142"
+        ],
+        "sel": {
+          "combineBrand": [
+            "mf"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_mf",
+        "allowed": [
+          "mf9895",
+          "ideal8"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2145"
+        ],
+        "sel": {
+          "combineBrand": [
+            "mf"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_mf",
+        "allowed": [
+          "mf9895",
+          "ideal8"
+        ]
+      }
+    },
+    {
+      "id": "combineMinClass",
+      "if": {
+        "sel": {
+          "combineBrand": [
+            "vassalli"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_vassalli",
+        "allowed": [
+          "rv150",
+          "dr550",
+          "v1550",
+          "v760",
+          "v770"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2135"
+        ],
+        "sel": {
+          "combineBrand": [
+            "vassalli"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_vassalli",
+        "allowed": [
+          "v1550",
+          "v760",
+          "v770"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2137"
+        ],
+        "sel": {
+          "combineBrand": [
+            "vassalli"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_vassalli",
+        "allowed": [
+          "v1550",
+          "v760",
+          "v770"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2140"
+        ],
+        "sel": {
+          "combineBrand": [
+            "vassalli"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_vassalli",
+        "allowed": [
+          "v760",
+          "v770"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2142"
+        ],
+        "sel": {
+          "combineBrand": [
+            "vassalli"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_vassalli",
+        "allowed": [
+          "v760",
+          "v770"
+        ]
+      }
+    },
+    {
+      "id": "combineClassForWidth",
+      "if": {
+        "model": [
+          "df2145"
+        ],
+        "sel": {
+          "combineBrand": [
+            "vassalli"
+          ]
+        }
+      },
+      "then": {
+        "group": "combine_vassalli",
+        "allowed": [
+          "v760",
+          "v770"
+        ]
+      }
+    },
+    {
+      "id": "gaugeWheelsStd",
+      "if": {
+        "model": [
+          "df2140",
+          "df2142",
+          "df2145"
+        ]
+      },
+      "then": {
+        "group": "gaugeWheels",
+        "allowed": [
+          "on"
+        ]
+      }
+    }
+  ],
+  "defaultConfig": {
+    "model": "df2140",
+    "rows": 1,
+    "spacingCm": 0,
+    "selections": {
+      "combineBrand": "caseih",
+      "gaugeWheels": "on"
+    },
+    "colors": {
+      "main": "#9A9E9F",
+      "accent": "#F2C200",
+      "mainRal": "brand",
+      "accentRal": "brand-accent"
+    },
+    "text": ""
+  },
+  "pricing": {
+    "models": {
+      "df2130": {
+        "base": 100580,
+        "perRow": 0
+      },
+      "df2135": {
+        "base": 115080,
+        "perRow": 0
+      },
+      "df2137": {
+        "base": 120880,
+        "perRow": 0
+      },
+      "df2140": {
+        "base": 129580,
+        "perRow": 0
+      },
+      "df2142": {
+        "base": 135380,
+        "perRow": 0
+      },
+      "df2145": {
+        "base": 144080,
+        "perRow": 0
+      }
+    },
+    "options": {
+      "reel.cam": {
+        "base": 6500,
+        "perRow": 0
+      },
+      "reel.camSteel": {
+        "base": 9800,
+        "perRow": 0
+      },
+      "knifeDrive.schumacher": {
+        "base": 6900,
+        "perRow": 0
+      },
+      "dividers.opener": {
+        "base": 2400,
+        "perRow": 0
+      },
+      "dividers.verticalKnife": {
+        "base": 7800,
+        "perRow": 0
+      },
+      "crossAuger.on": {
+        "base": 5900,
+        "perRow": 0
+      },
+      "heightSensor.on": {
+        "base": 1900,
+        "perRow": 0
+      },
+      "gaugeWheels.on@df2130": {
+        "base": 4800,
+        "perRow": 0,
+        "ifModel": "df2130"
+      },
+      "gaugeWheels.on@df2135": {
+        "base": 4800,
+        "perRow": 0,
+        "ifModel": "df2135"
+      },
+      "gaugeWheels.on@df2137": {
+        "base": 4800,
+        "perRow": 0,
+        "ifModel": "df2137"
+      }
+    }
+  },
+  "params": {
+    "speedKmh": {
+      "min": 4,
+      "max": 10,
+      "step": 0.5,
+      "default": 7
+    },
+    "efficiency": {
+      "min": 0.4,
+      "max": 0.95,
+      "step": 0.01,
+      "default": 0.7
+    },
+    "hoursPerDay": {
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 12
+    },
+    "yieldTHa": {
+      "min": 1,
+      "max": 10,
+      "step": 0.5,
+      "default": 3.5
+    }
+  }
+}

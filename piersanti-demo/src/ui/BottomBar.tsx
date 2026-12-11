@@ -2,19 +2,10 @@ import { useState } from 'react';
 import { useStore } from '../state/store';
 import { useT } from '../i18n/useT';
 import { useFmt } from './format';
-import { useCountUpText, useMachinePerf, usePerformance, usePrice, useTransportCheck } from './hooks';
+import { useCountUpText, useMachinePerf, usePrice } from './hooks';
 import { formatKpi } from '../services/summaryData';
-import { leadTimeDays } from '../domain/pricing';
-import { catalogOf, isBasic, isRecommended } from '../domain/catalog';
-import { IconCheck, IconChevron, IconWarn } from './icons';
-
-/** Texto corto del semáforo de ruta ("Ruta: no apta" → "No apta"); el texto completo queda en el título. */
-function roadShort(full: string, level: string): string {
-  if (level === 'green') return full;
-  const i = full.indexOf(':');
-  const s = i >= 0 ? full.slice(i + 1).trim() : full;
-  return s.charAt(0).toUpperCase() + s.slice(1);
-}
+import { catalogOf } from '../domain/catalog';
+import { IconChevron, IconList } from './icons';
 
 /** Va al paso de Transporte del configurador (desde el semáforo de la tarjeta). */
 export function goToTransport() {
@@ -28,50 +19,61 @@ export function goToTransport() {
   window.setTimeout(() => document.getElementById('transport-check')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
 }
 
-/** Tarjeta de precio y datos técnicos (arriba a la izquierda del visor). */
+/** Desglose del precio: una línea por concepto, suma exacta al total. */
+export function PriceLines() {
+  const t = useT();
+  const f = useFmt();
+  const price = usePrice();
+  const config = useStore((s) => s.config);
+  return (
+    <div className="pd-lines">
+      <ul>
+        {price.lines.map((l) => (
+          <li key={l.key}>
+            <span>{l.key === 'base' ? t(`models.${config.model}.name`) : lineName(t, l.key)}</span>
+            <strong>{f.money(l.amount)}</strong>
+          </li>
+        ))}
+        <li className="pd-included">
+          <span>{t('price.included')}</span>
+        </li>
+      </ul>
+      <div className="pd-total"><span>{t('price.total')}</span><strong>{f.money(price.total)}</strong></div>
+      <p className="pd-legend">{t('price.legendLocal')}</p>
+    </div>
+  );
+}
+
+function lineName(t: (k: string) => string, key: string): string {
+  const [g, o] = key.split('.');
+  return `${t(`groups.${g}.name`)}: ${t(`options.${g}.${o}.name`)}`;
+}
+
+/** Tarjeta de precio y datos clave (arriba a la izquierda del visor). */
 export function PriceHeader() {
   const t = useT();
   const f = useFmt();
   const price = usePrice();
-  const perf = usePerformance();
   const mperf = useMachinePerf();
   const lang = useStore((s) => s.lang);
   const units = useStore((s) => s.units);
-  const chk = useTransportCheck();
   const hide = useStore((s) => s.hidePrices);
   const amountRef = useCountUpText<HTMLSpanElement>(price.total, (v) => (hide ? t('price.hidden') : f.money(Math.round(v / 10) * 10)));
-  const destination = useStore((s) => s.destination);
   const openModal = useStore((s) => s.openModal);
-  const config = useStore((s) => s.config);
-  const applyBasic = useStore((s) => s.applyBasic);
-  const applyRecommended = useStore((s) => s.applyRecommended);
   const [open, setOpen] = useState(true);
-  const legend = `${t(destination === 'export' ? 'price.legendExport' : 'price.legendLocal')} ${t('price.leadTime', { days: leadTimeDays(config) })}.`;
-  const rec = isRecommended(config);
-  const basic = isBasic(config);
-  const trTitle = `${t('transport.title')}: ${t(`transport.${chk.level}`)}`;
+  const [details, setDetails] = useState(false);
+  const legend = t('price.legendLocal');
   return (
-    <div className={`price-head pcard${open ? '' : ' is-closed'}`}>
+    <div className={`price-head pcard${open ? '' : ' is-closed'}`} data-total={price.total}>
       <div className="pcard-head">
-        <button type="button" className={`tr-chip tr-${chk.level}`} onClick={goToTransport} title={trTitle} aria-label={trTitle}>
-          {chk.level === 'green' ? <IconCheck size={14} aria-hidden /> : <IconWarn size={14} aria-hidden />}
-          <span className="tr-chip-text">{roadShort(t(`price.road.${chk.level}`), chk.level)}</span>
-        </button>
+        <span className="pcard-label">{t('price.label')}</span>
         <button type="button" className="pcard-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-          <span className="sr-only">{t('price.label')}</span>
-          <span ref={amountRef} className="ph-amount bb-amount" aria-live="polite" aria-atomic="true" title={legend} />
+          <span ref={amountRef} className="ph-amount bb-amount" aria-live="polite" aria-atomic="true" />
           <span className={`chev${open ? ' up' : ''}`} aria-hidden><IconChevron size={14} /></span>
+          <span className="sr-only">{open ? t('price.collapse') : t('price.expand')}</span>
         </button>
       </div>
-      <span className="sr-only">{legend}</span>
-      {(rec || basic) && (
-        <div className="pcard-preset">
-          <span className="preset-tag">{t(rec ? 'price.recommended' : 'price.basic')}</span>
-          <button type="button" className="link small" onClick={rec ? applyBasic : applyRecommended}>
-            {t(rec ? 'price.toBasic' : 'price.toRecommended')}
-          </button>
-        </div>
-      )}
+      <p className="pcard-legend">{legend}</p>
       {open && mperf && (
         <div className="pcard-kpis">
           {mperf.headline.map((k) => (
@@ -79,11 +81,16 @@ export function PriceHeader() {
           ))}
         </div>
       )}
-      {open && !mperf && (
-        <div className="pcard-kpis">
-          <div><span>{t('perf.width')}</span><strong>{f.q(perf.widthM, 'length', 2)}</strong></div>
-          <div><span>{t('perf.haH')}</span><strong>{f.q(perf.haPerHour, 'areaRate', 2)}</strong></div>
-          <div><span>{t('perf.hp')}</span><strong>{perf.hp.min}–{perf.hp.max} {t('perf.hpUnit')}</strong></div>
+      {open && (
+        <div className="pcard-links">
+          <button type="button" className="link small" aria-expanded={details} onClick={() => setDetails(!details)}>
+            <IconList size={14} /> {t('price.breakdown')}
+          </button>
+        </div>
+      )}
+      {open && details && (
+        <div className="pcard-details" role="region" aria-label={t('price.breakdown')}>
+          <PriceLines />
         </div>
       )}
       <div className="ph-actions">

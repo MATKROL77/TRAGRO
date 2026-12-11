@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Deploy del build (dist/) a Cloudflare Workers + KV.
-Uso: CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... python3 deploy/deploy-worker.py
-
-Secretos del Worker (se conservan entre deploys): LEADS_TOKEN (para GET /api/leads?token=…) y,
-opcional, LEAD_WEBHOOK (aviso por cada consulta). Se cargan en Cloudflare → Workers → Settings → Variables.
+"""Deploy de la demo Piersanti: build (dist/) en KV + Worker (src/worker/index.ts, empaquetado con esbuild)
++ D1 para los pedidos + límite de frecuencia.
+Uso (desde piersanti-demo/): npm run build && python3 deploy/deploy-worker.py
+El token de Cloudflare lo inyecta el proxy del entorno: CLOUDFLARE_API_TOKEN lleva un valor de relleno.
+Solo crea o actualiza recursos con el prefijo "piersanti-configurador". No toca ningún otro Worker.
 """
 import base64, json, mimetypes, os, subprocess, sys, tempfile
 
 ACC = os.environ.get('CLOUDFLARE_ACCOUNT_ID', 'ea060ae701e304a6d55624287327abdd')
 TOKEN = os.environ.get('CLOUDFLARE_API_TOKEN', 'proxy-injected')
-NAME = os.environ.get('WORKER_NAME', 'surco-configurador')
+NAME = 'piersanti-configurador'
 API = f'https://api.cloudflare.com/client/v4/accounts/{ACC}'
 
 def curl(method, url, data=None, ctype='application/json', form=None):
@@ -40,11 +40,14 @@ ns = next((n['id'] for n in curl('GET', f'{API}/storage/kv/namespaces?per_page=1
 if not ns:
     ns = curl('POST', f'{API}/storage/kv/namespaces', json.dumps({'title': title}))['id']
 print('KV namespace:', ns)
-leads_title = f'{NAME}-leads'
-leads = next((n['id'] for n in curl('GET', f'{API}/storage/kv/namespaces?per_page=100') if n['title'] == leads_title), None)
-if not leads:
-    leads = curl('POST', f'{API}/storage/kv/namespaces', json.dumps({'title': leads_title}))['id']
-print('KV leads:', leads)
+# 1b) D1 para los pedidos + migraciones
+db_name = f'{NAME}-pedidos'
+db = next((d['uuid'] for d in curl('GET', f'{API}/d1/database?per_page=100') if d['name'] == db_name), None)
+if not db:
+    db = curl('POST', f'{API}/d1/database', json.dumps({'name': db_name}))['uuid']
+for mig in sorted(os.listdir('migrations')):
+    curl('POST', f'{API}/d1/database/{db}/query', json.dumps({'sql': open(os.path.join('migrations', mig)).read()}))
+print('D1 pedidos:', db)
 
 # 2) subir archivos de dist/
 items = []
@@ -58,10 +61,16 @@ for i in range(0, len(items), 25):
     curl('PUT', f'{API}/storage/kv/namespaces/{ns}/bulk', json.dumps(items[i:i + 25]))
 print('Archivos subidos:', len(items))
 
-# 3) script del Worker con el binding
-meta = json.dumps({'main_module': 'worker.js', 'compatibility_date': '2024-11-01', 'bindings': [{'type': 'kv_namespace', 'name': 'ASSETS', 'namespace_id': ns}, {'type': 'kv_namespace', 'name': 'LEADS', 'namespace_id': leads}], 'keep_bindings': ['secret_text', 'plain_text']})
-here = os.path.dirname(os.path.abspath(__file__))
-curl('PUT', f'{API}/workers/scripts/{NAME}', form=[f'metadata={meta};type=application/json', f'worker.js=@{here}/worker.js;type=application/javascript+module'])
+# 3) Worker empaquetado (mismo código de reglas y precio que el configurador)
+os.makedirs('deploy/.build', exist_ok=True)
+subprocess.run(['npx', 'esbuild', 'src/worker/index.ts', '--bundle', '--format=esm', '--platform=neutral', '--minify', '--outfile=deploy/.build/worker.js'], check=True)
+bindings = [
+    {'type': 'kv_namespace', 'name': 'ASSETS', 'namespace_id': ns},
+    {'type': 'd1', 'name': 'PEDIDOS', 'id': db},
+    {'type': 'ratelimit', 'name': 'LIMITER', 'namespace_id': '7310', 'simple': {'limit': 5, 'period': 60}},
+]
+meta = json.dumps({'main_module': 'worker.js', 'compatibility_date': '2024-11-01', 'bindings': bindings, 'keep_bindings': ['secret_text', 'plain_text']})
+curl('PUT', f'{API}/workers/scripts/{NAME}', form=[f'metadata={meta};type=application/json', 'worker.js=@deploy/.build/worker.js;type=application/javascript+module'])
 curl('POST', f'{API}/workers/scripts/{NAME}/subdomain', json.dumps({'enabled': True, 'previews_enabled': False}))
 sub = curl('GET', f'{API}/workers/subdomain')['subdomain']
 print(f'Listo: https://{NAME}.{sub}.workers.dev')

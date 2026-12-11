@@ -6,7 +6,6 @@ import { Header, LangUnitControls } from './Header';
 import { ConfigPanel } from './ConfigPanel';
 import { PerformancePanel } from './PerformancePanel';
 import { PriceHeader } from './BottomBar';
-import { MachineSelector } from './MachineSelector';
 import { LoadMarks } from './LoadMarks';
 import { useMediaQuery } from './hooks';
 import { IconCompare } from './icons';
@@ -84,14 +83,13 @@ export function App() {
   useShortcuts();
   useEmbedBridge();
   useEffect(() => {
-    document.title = `${family === 'seeder' ? t('app.title') : t(`families.${family}.title`)} · Umbral_exp`;
+    document.title = `${t(`families.${family}.title`)} · Piersanti`;
   }, [t, lang, family]);
   return (
-    <div className={`app${feria ? ' is-feria' : ''}${embed ? ' is-embed' : ''}${mobile || embed ? ' has-msel' : ''}`} onPointerDown={touchInteraction}>
+    <div className={`app${feria ? ' is-feria' : ''}${embed ? ' is-embed' : ''}`} onPointerDown={touchInteraction}>
       <a className="skip" href="#config-panel">{t('app.skipToPanel')}</a>
-      <h1 className="sr-only">{family === 'seeder' ? t('app.title') : t(`families.${family}.title`)} · Umbral_exp</h1>
+      <h1 className="sr-only">{t(`families.${family}.title`)} · Piersanti</h1>
       {!embed && <Header />}
-      {(mobile || embed) && <MachineSelector compact />}
       <main className="main">
         <div className="viewer" aria-label={t('a11y.viewer')} role="region">
           {webgl ? (

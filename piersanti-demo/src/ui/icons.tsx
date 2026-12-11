@@ -29,3 +29,4 @@ export const IconGlobe = ({ size }: P) => svg(<><circle cx="12" cy="12" r="9" />
 export const IconTractor = ({ size }: P) => svg(<><circle cx="7" cy="16" r="4" /><circle cx="18" cy="17" r="2.5" /><path d="M4 12V7h6l1 5h6l2 3" /></>, size);
 export const IconPin = ({ size }: P) => svg(<><circle cx="12" cy="12" r="3" /><circle cx="12" cy="12" r="8" /></>, size);
 export const IconChart = ({ size }: P) => svg(<><path d="M4 20V10" /><path d="M10 20V4" /><path d="M16 20v-7" /><path d="M22 20H2" /></>, size);
+export const IconList = ({ size }: P) => svg(<><path d="M9 6h11" /><path d="M9 12h11" /><path d="M9 18h11" /><path d="M4.5 6h.5" /><path d="M4.5 12h.5" /><path d="M4.5 18h.5" /></>, size);

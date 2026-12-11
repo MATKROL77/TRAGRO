@@ -1,51 +1,42 @@
 {
-  "_demo": "Marca FICTICIA de demostración. Reemplazar por la del fabricante.",
+  "_demo": "Demo para Piersanti (Metal Noet S.A.). Logo y nombre son de Piersanti: su uso en la demo requiere autorización de la marca.",
   "demo": true,
   "_demoLeads": "Con demo=true: WhatsApp y email se abren sin destinatario (elegís a quién mandarlo) y cada consulta queda guardada en el Worker (KV). En la versión del fabricante: demo=false y completar whatsapp/email de ventas.",
-  "name": "Umbral_exp",
-  "short": "UX",
+  "name": "Piersanti",
+  "short": "PS",
   "tagline": {
-    "es-AR": "By Matias Colimodio",
-    "en": "By Matias Colimodio",
-    "pt-BR": "By Matias Colimodio",
-    "ru": "By Matias Colimodio"
+    "es-AR": "Configurador 3D · Draper DF2100"
   },
-  "logo": "/brand/logo-umbral.svg",
+  "logo": "/brand/piersanti-logo.png",
   "colors": {
-    "primary": "#1b2747",
-    "primaryDark": "#111a33",
-    "accent": "#E8792B",
-    "ink": "#14212B",
-    "paper": "#F4F2EE"
+    "primary": "#214D80",
+    "primaryDark": "#183B63",
+    "accent": "#DE0C1A",
+    "ink": "#18222E",
+    "paper": "#EDF1F5"
   },
   "machinePalette": [
     {
       "ral": "brand",
-      "hex": "#1E4D5C",
-      "name": "Azul petróleo Umbral"
+      "hex": "#9A9E9F",
+      "name": "Gris Piersanti"
     },
     {
       "ral": "brand-accent",
-      "hex": "#E8792B",
-      "name": "Naranja Umbral"
+      "hex": "#F2C200",
+      "name": "Amarillo"
     }
   ],
   "whatsapp": "",
-  "email": "ventas@umbralexp.example",
-  "phone": "+54 342 400-0000",
-  "web": "umbralexp.example",
-  "address": "Parque Industrial (demo) · Santa Fe · Argentina",
+  "email": "",
+  "phone": "",
+  "web": "piersanti.com.ar",
+  "address": "Noetinger · Córdoba · Argentina",
   "pdfFooter": {
-    "es-AR": "Umbral_exp es una marca ficticia de demostración.",
-    "en": "Umbral_exp is a fictitious demo brand.",
-    "pt-BR": "Umbral_exp é uma marca fictícia de demonstração.",
-    "ru": "Umbral_exp — вымышленная демонстрационная марка."
+    "es-AR": "Demo de configurador para Piersanti. Precios de referencia, sin valor de oferta."
   },
   "languages": [
-    "es-AR",
-    "en",
-    "pt-BR",
-    "ru"
+    "es-AR"
   ],
   "defaultLanguage": "es-AR"
 }

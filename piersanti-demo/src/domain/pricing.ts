@@ -74,7 +74,7 @@ export function leadTimeDays(cfg: Configuration): number {
  */
 export function fromPrice(modelId: string, destination: Destination = 'export'): number {
   const m = getModel(modelId);
-  const family = familyOfModel(modelId) ?? 'seeder';
+  const family = familyOfModel(modelId) ?? 'draper';
   const spacings = usesRows(family) ? catalogOf(family).spacingsCm : [0];
   let best = Infinity;
   for (const spacingCm of spacings) {

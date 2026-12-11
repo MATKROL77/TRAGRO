@@ -1,8 +1,4 @@
-import catalogJson from '../config/catalog.json';
-import headerJson from '../config/families/header.json';
-import sprayerJson from '../config/families/sprayer.json';
-import cartJson from '../config/families/cart.json';
-import mixerJson from '../config/families/mixer.json';
+import draperJson from '../config/families/draper.json';
 import type { CatalogDef, Configuration, GroupDef, ModelDef } from './types';
 
 /**
@@ -10,19 +6,14 @@ import type { CatalogDef, Configuration, GroupDef, ModelDef } from './types';
  * orientativos y parámetros de rendimiento (ver src/config/families/*.json). La sembradora conserva sus
  * archivos de siempre (catalog.json, rules.json, pricing.json, agronomy.json).
  */
-export const catalog = catalogJson as unknown as CatalogDef;
-export const CATALOGS: Record<string, CatalogDef> = {
-  seeder: catalog,
-  header: headerJson as unknown as CatalogDef,
-  sprayer: sprayerJson as unknown as CatalogDef,
-  cart: cartJson as unknown as CatalogDef,
-  mixer: mixerJson as unknown as CatalogDef,
-};
-export type Family = 'seeder' | 'header' | 'sprayer' | 'cart' | 'mixer';
+export const catalog = draperJson as unknown as CatalogDef;
+/** La demo Piersanti tiene una sola familia: el draper DF2100. */
+export const CATALOGS: Record<string, CatalogDef> = { draper: catalog };
+export type Family = 'draper';
 export const FAMILIES = Object.keys(CATALOGS) as Family[];
 /** nombre en la URL (?maquina=) → familia */
-export const SLUGS: Record<string, Family> = { sembradora: 'seeder', cabezal: 'header', pulverizadora: 'sprayer', tolva: 'cart', mixer: 'mixer' };
-export const slugOf = (family: string) => Object.entries(SLUGS).find(([, f]) => f === family)?.[0] ?? 'sembradora';
+export const SLUGS: Record<string, Family> = { draper: 'draper' };
+export const slugOf = (_family: string) => 'draper';
 
 export function catalogOf(x: string | Pick<Configuration, 'family'> | undefined): CatalogDef {
   const f = typeof x === 'string' ? x : x?.family;
@@ -79,13 +70,13 @@ export function rowsRange(model: ModelDef, spacingCm: number): { min: number; ma
   return { min: model.rowsMin, max };
 }
 
-export function defaultSelections(family = 'seeder'): Record<string, string> {
+export function defaultSelections(family = 'draper'): Record<string, string> {
   const s: Record<string, string> = {};
   for (const g of catalogOf(family).groups) s[g.id] = g.default;
   return s;
 }
 
-export function createDefaultConfig(family = 'seeder'): Configuration {
+export function createDefaultConfig(family = 'draper'): Configuration {
   const c = catalogOf(family);
   const d = c.defaultConfig;
   return {
@@ -101,7 +92,7 @@ export function createDefaultConfig(family = 'seeder'): Configuration {
 
 /** Normaliza cualquier objeto (por ejemplo, venido de una URL) a una configuración válida estructuralmente. */
 export function sanitizeConfig(input: Partial<Configuration> | null | undefined): Configuration {
-  const family = input && typeof input === 'object' && typeof input.family === 'string' && CATALOGS[input.family] ? input.family : 'seeder';
+  const family = input && typeof input === 'object' && typeof input.family === 'string' && CATALOGS[input.family] ? input.family : 'draper';
   const cat = catalogOf(family);
   const base = createDefaultConfig(family);
   if (!input || typeof input !== 'object') return base;
@@ -137,7 +128,7 @@ export function sanitizeConfig(input: Partial<Configuration> | null | undefined)
 }
 
 /** Selecciones "estándar" (sin opcionales pagos) de cada grupo. */
-export function standardSelections(family = 'seeder'): Record<string, string> {
+export function standardSelections(family = 'draper'): Record<string, string> {
   const s: Record<string, string> = {};
   for (const g of catalogOf(family).groups) s[g.id] = g.options.find((o) => o.standard)?.id ?? g.default;
   return s;

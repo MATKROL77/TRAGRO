@@ -46,7 +46,7 @@ export function decodeConfig(code: string): Configuration | null {
     };
     if (raw.v !== 1) return null;
     const cfg = sanitizeConfig({
-      family: raw.f ?? 'seeder',
+      family: raw.f ?? 'draper',
       model: raw.m,
       rows: raw.r,
       spacingCm: raw.s,
