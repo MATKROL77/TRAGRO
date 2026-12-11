@@ -1,0 +1,35 @@
+OK  cfg vacío 
+OK  cfg basura 
+OK  base64 basura 
+OK  base64 no-JSON binario 
+OK  JSON array 
+OK  v=2 
+OK  sin v 
+OK  ancho inexistente 
+OK  ancho de otra familia 
+OK  familia ajena 
+OK  marca inexistente 
+OK  modelo inexistente 
+OK  clase 4 (S440) en 30 
+OK  clase 4 (RV125M) en 30 
+OK  clase 5 en 45 
+OK  clase 6 en 40 
+OK  clase 7 en 42 
+OK  sin ruedas en 45 
+OK  sin ruedas en 40 
+OK  opción inexistente 
+OK  punteras opener+verticalKnife (clave duplicada) 
+OK  claves extra/proto 
+OK  selección no-string 
+OK  o=null 
+OK  m numérico 
+OK  <script> en m 
+XX  <script> en texto t {"name":"<script> en texto t","q":"?cfg=eyJ2IjoxLCJmIjoiZHJhcGVyIiwibSI6ImRmMjE0MCIsInIiOjEsInMiOjAsIm8iOnsiY29tYmluZUJyYW5kIjoiY2FzZWloIiwiY29tYmluZV9jYXN","model":"df2140","sel":{"combineBrand":"caseih","combine_deere":"s7600","combine_caseih":"af7150","combine_nh":"cr790","combine_claas":"trion720","combine_mf":"mf9795","combine_vassalli":"v760","reel":"orbital","knifeDrive":"cardan","dividers"
+XX  inyección en colores {"name":"inyección en colores","q":"?cfg=eyJ2IjoxLCJmIjoiZHJhcGVyIiwibSI6ImRmMjE0MCIsInIiOjEsInMiOjAsIm8iOnsiY29tYmluZUJyYW5kIjoiY2FzZWloIiwiY29tYmluZV9jYXN","model":"df2140","sel":{"combineBrand":"caseih","combine_deere":"s7600","combine_caseih":"af7150","combine_nh":"cr790","combine_claas":"trion720","combine_mf":"mf9795","combine_vassalli":"v760","reel":"orbital","knifeDrive":"cardan","dividers
+OK  <script> en query directa 
+OK  lang/u/maquina raros 
+OK  5.000 caracteres 
+XX  5.000 caracteres JSON válido largo {"name":"5.000 caracteres JSON válido largo","q":"?cfg=eyJ2IjoxLCJmIjoiZHJhcGVyIiwibSI6ImRmMjE0MCIsInIiOjEsInMiOjAsIm8iOnsiY29tYmluZUJyYW5kIjoiY2FzZWloIiwiY29tYmluZV9jYXN","model":"df2140","sel":{"combineBrand":"caseih","combine_deere":"s7600","combine_caseih":"af7150","combine_nh":"cr790","combine_claas":"trion720","combine_mf":"mf9795","combine_vassalli":"v760","reel":"orbital","knifeDrive":"car
+OK  hash raro 
+IDA Y VUELTA {"clip":"https://piersanti-configurador.matiascolimodio.workers.dev/?cfg=eyJ2IjoxLCJmIjoiZHJhcGVyIiwibSI6ImRmMjEzNSIsInIiOjEsInMiOjAsIm8iOnsiY29tYmluZUJyYW5kIjoiY2xhYXMiLCJjb21iaW5lX2RlZXJlIjoiczc2MDAiLCJjb21i","urlNow":"https://piersanti-configurador.matiascolimodio.workers.dev/?v=f9b50f9&cfg=eyJ2IjoxLCJmIjoiZHJhcGVyIiwibSI6ImRmMjEzNSIsInIiOjEsInMiOjAsIm8iOnsiY29tYmluZUJyYW5kIjoiY2xhYXMiLCJjb21iaW5lX2RlZXJlIjoiczc2MDAiLCJjb21iaW5lX2Nhc2VpaCI6ImFmNzE1MCIsImNvbWJpbmVfbmgiOiJjcjc5MCIs
+reload same true

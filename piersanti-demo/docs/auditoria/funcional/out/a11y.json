@@ -1,0 +1,699 @@
+{
+ "axe": {
+  "paso 1": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "help": "All page content should be contained by landmarks",
+    "n": 1,
+    "ej": [
+     "h1 :: Fix any of the following: Some page content is not contained by landmarks"
+    ]
+   }
+  ],
+  "paso 2": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "help": "All page content should be contained by landmarks",
+    "n": 1,
+    "ej": [
+     "h1 :: Fix any of the following: Some page content is not contained by landmarks"
+    ]
+   }
+  ],
+  "paso 3": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "help": "All page content should be contained by landmarks",
+    "n": 1,
+    "ej": [
+     "h1 :: Fix any of the following: Some page content is not contained by landmarks"
+    ]
+   }
+  ],
+  "paso 4": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "help": "All page content should be contained by landmarks",
+    "n": 1,
+    "ej": [
+     "h1 :: Fix any of the following: Some page content is not contained by landmarks"
+    ]
+   }
+  ],
+  "paso 5": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "help": "All page content should be contained by landmarks",
+    "n": 1,
+    "ej": [
+     "h1 :: Fix any of the following: Some page content is not contained by landmarks"
+    ]
+   }
+  ],
+  "modal Resumen": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "help": "All page content should be contained by landmarks",
+    "n": 1,
+    "ej": [
+     "h1 :: Fix any of the following: Some page content is not contained by landmarks"
+    ]
+   },
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "help": "Scrollable region must have keyboard access",
+    "n": 1,
+    "ej": [
+     ".modal-body :: Fix any of the following: Element should have focusable content Element should be focusable"
+    ]
+   }
+  ],
+  "modal Comparar": [
+   {
+    "id": "empty-table-header",
+    "impact": "minor",
+    "help": "Table header text should not be empty",
+    "n": 1,
+    "ej": [
+     "thead > tr > th:nth-child(1) :: Fix any of the following: Element does not have text that is visible to screen readers"
+    ]
+   },
+   {
+    "id": "region",
+    "impact": "moderate",
+    "help": "All page content should be contained by landmarks",
+    "n": 1,
+    "ej": [
+     "h1 :: Fix any of the following: Some page content is not contained by landmarks"
+    ]
+   }
+  ],
+  "modal Enviar pedido": [
+   {
+    "id": "region",
+    "impact": "moderate",
+    "help": "All page content should be contained by landmarks",
+    "n": 1,
+    "ej": [
+     "h1 :: Fix any of the following: Some page content is not contained by landmarks"
+    ]
+   }
+  ]
+ },
+ "tab": [
+  {
+   "t": "Ir al panel de configuración",
+   "vis": true,
+   "outline": true,
+   "y": 8,
+   "x": 8
+  },
+  {
+   "t": "Piersanti",
+   "vis": true,
+   "outline": true,
+   "y": 15,
+   "x": 16
+  },
+  {
+   "t": "Comparar A/B",
+   "vis": true,
+   "outline": true,
+   "y": 7,
+   "x": 1276
+  },
+  {
+   "t": "Compartir",
+   "vis": true,
+   "outline": true,
+   "y": 7,
+   "x": 1328
+  },
+  {
+   "t": "Menú",
+   "vis": true,
+   "outline": true,
+   "y": 7,
+   "x": 1380
+  },
+  {
+   "t": "Molinete orbital a leva",
+   "vis": true,
+   "outline": true,
+   "y": 518,
+   "x": 272
+  },
+  {
+   "t": "Lonas fijas y barra flexible",
+   "vis": true,
+   "outline": true,
+   "y": 641,
+   "x": 529
+  },
+  {
+   "t": "Barra de corte flexible y flotante",
+   "vis": true,
+   "outline": true,
+   "y": 650,
+   "x": 466
+  },
+  {
+   "t": "Preembocador con máscara adaptable",
+   "vis": true,
+   "outline": true,
+   "y": 569,
+   "x": 449
+  },
+  {
+   "t": "Ruedas de apoyo",
+   "vis": true,
+   "outline": true,
+   "y": 620,
+   "x": 664
+  },
+  {
+   "t": "Cámaras",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 41
+  },
+  {
+   "t": "Estudio",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 160
+  },
+  {
+   "t": "Campo",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 234
+  },
+  {
+   "t": "Ruta",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 306
+  },
+  {
+   "t": "Ver cosechando",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 366
+  },
+  {
+   "t": "Cargar en el carro",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 539
+  },
+  {
+   "t": "Más",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 593
+  },
+  {
+   "t": "Captura PNG",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 636
+  },
+  {
+   "t": "Pantalla completa",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 679
+  },
+  {
+   "t": "USD 129.580 Plegar la tarjeta de precio",
+   "vis": true,
+   "outline": true,
+   "y": 80,
+   "x": 238
+  },
+  {
+   "t": "Detalle del precio",
+   "vis": true,
+   "outline": true,
+   "y": 210,
+   "x": 28
+  },
+  {
+   "t": "Resumen",
+   "vis": true,
+   "outline": true,
+   "y": 265,
+   "x": 28
+  },
+  {
+   "t": "Enviar pedido",
+   "vis": true,
+   "outline": true,
+   "y": 265,
+   "x": 193
+  },
+  {
+   "t": "Comparar",
+   "vis": true,
+   "outline": true,
+   "y": 840,
+   "x": 765
+  },
+  {
+   "t": "Configurar",
+   "vis": true,
+   "outline": true,
+   "y": 66,
+   "x": 937
+  },
+  {
+   "t": "Rendimiento",
+   "vis": true,
+   "outline": true,
+   "y": 66,
+   "x": 1182
+  },
+  {
+   "t": "1 Ancho",
+   "vis": true,
+   "outline": true,
+   "y": 115,
+   "x": 933
+  },
+  {
+   "t": "2 Cosechadora",
+   "vis": true,
+   "outline": true,
+   "y": 115,
+   "x": 1004
+  },
+  {
+   "t": "3 Molinete y corte",
+   "vis": true,
+   "outline": true,
+   "y": 115,
+   "x": 1075
+  },
+  {
+   "t": "4 Alimentación",
+   "vis": true,
+   "outline": true,
+   "y": 115,
+   "x": 1147
+  },
+  {
+   "t": "5 Transporte",
+   "vis": true,
+   "outline": true,
+   "y": 115,
+   "x": 1218
+  },
+  {
+   "t": "9,07 M DE CORTE DF2130 · 30 pies Largo t",
+   "vis": true,
+   "outline": true,
+   "y": 276,
+   "x": 943
+  },
+  {
+   "t": "10,60 M DE CORTE DF2135 · 35 pies Largo ",
+   "vis": true,
+   "outline": true,
+   "y": 276,
+   "x": 1186
+  },
+  {
+   "t": "11,20 M DE CORTE DF2137 · 37 pies Largo ",
+   "vis": true,
+   "outline": true,
+   "y": 451,
+   "x": 943
+  },
+  {
+   "t": "12,04 M DE CORTE DF2140 · 40 pies Largo ",
+   "vis": true,
+   "outline": true,
+   "y": 451,
+   "x": 1186
+  },
+  {
+   "t": "12,73 M DE CORTE DF2142 · 42 pies Largo ",
+   "vis": true,
+   "outline": true,
+   "y": 644,
+   "x": 943
+  },
+  {
+   "t": "13,64 M DE CORTE DF2145 · 45 pies Largo ",
+   "vis": true,
+   "outline": true,
+   "y": 644,
+   "x": 1186
+  },
+  {
+   "t": "Siguiente: Cosechadora",
+   "vis": true,
+   "outline": true,
+   "y": 846,
+   "x": 1194
+  },
+  {
+   "t": "Ir al panel de configuración Configurado",
+   "vis": true,
+   "outline": false,
+   "y": 0,
+   "x": 0
+  },
+  {
+   "t": "Ir al panel de configuración",
+   "vis": true,
+   "outline": true,
+   "y": 8,
+   "x": 8
+  },
+  {
+   "t": "Piersanti",
+   "vis": true,
+   "outline": true,
+   "y": 15,
+   "x": 16
+  },
+  {
+   "t": "Comparar A/B",
+   "vis": true,
+   "outline": true,
+   "y": 7,
+   "x": 1276
+  },
+  {
+   "t": "Compartir",
+   "vis": true,
+   "outline": true,
+   "y": 7,
+   "x": 1328
+  },
+  {
+   "t": "Menú",
+   "vis": true,
+   "outline": true,
+   "y": 7,
+   "x": 1380
+  },
+  {
+   "t": "Molinete orbital a leva",
+   "vis": true,
+   "outline": true,
+   "y": 518,
+   "x": 272
+  },
+  {
+   "t": "Lonas fijas y barra flexible",
+   "vis": true,
+   "outline": true,
+   "y": 641,
+   "x": 529
+  },
+  {
+   "t": "Barra de corte flexible y flotante",
+   "vis": true,
+   "outline": true,
+   "y": 649,
+   "x": 466
+  },
+  {
+   "t": "Preembocador con máscara adaptable",
+   "vis": true,
+   "outline": true,
+   "y": 569,
+   "x": 449
+  },
+  {
+   "t": "Ruedas de apoyo",
+   "vis": true,
+   "outline": true,
+   "y": 620,
+   "x": 664
+  },
+  {
+   "t": "Cámaras",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 41
+  },
+  {
+   "t": "Estudio",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 160
+  },
+  {
+   "t": "Campo",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 234
+  },
+  {
+   "t": "Ruta",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 306
+  },
+  {
+   "t": "Ver cosechando",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 366
+  },
+  {
+   "t": "Cargar en el carro",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 539
+  },
+  {
+   "t": "Más",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 593
+  },
+  {
+   "t": "Captura PNG",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 636
+  },
+  {
+   "t": "Pantalla completa",
+   "vis": true,
+   "outline": true,
+   "y": 841,
+   "x": 679
+  },
+  {
+   "t": "USD 129.580 Plegar la tarjeta de precio",
+   "vis": true,
+   "outline": true,
+   "y": 80,
+   "x": 238
+  },
+  {
+   "t": "Detalle del precio",
+   "vis": true,
+   "outline": true,
+   "y": 210,
+   "x": 28
+  },
+  {
+   "t": "Resumen",
+   "vis": true,
+   "outline": true,
+   "y": 265,
+   "x": 28
+  },
+  {
+   "t": "Enviar pedido",
+   "vis": true,
+   "outline": true,
+   "y": 265,
+   "x": 193
+  },
+  {
+   "t": "Comparar",
+   "vis": true,
+   "outline": true,
+   "y": 840,
+   "x": 765
+  },
+  {
+   "t": "Configurar",
+   "vis": true,
+   "outline": true,
+   "y": 66,
+   "x": 937
+  },
+  {
+   "t": "Rendimiento",
+   "vis": true,
+   "outline": true,
+   "y": 66,
+   "x": 1182
+  },
+  {
+   "t": "1 Ancho",
+   "vis": true,
+   "outline": true,
+   "y": 115,
+   "x": 933
+  },
+  {
+   "t": "2 Cosechadora",
+   "vis": true,
+   "outline": true,
+   "y": 115,
+   "x": 1004
+  },
+  {
+   "t": "3 Molinete y corte",
+   "vis": true,
+   "outline": true,
+   "y": 115,
+   "x": 1075
+  },
+  {
+   "t": "4 Alimentación",
+   "vis": true,
+   "outline": true,
+   "y": 115,
+   "x": 1147
+  },
+  {
+   "t": "5 Transporte",
+   "vis": true,
+   "outline": true,
+   "y": 115,
+   "x": 1218
+  }
+ ],
+ "tabInvisibles": [],
+ "tabSinFoco": [
+  {
+   "t": "Ir al panel de configuración Configurado",
+   "vis": true,
+   "outline": false,
+   "y": 0,
+   "x": 0
+  }
+ ],
+ "small": [
+  {
+   "t": "Ir al panel de configuración",
+   "w": 214,
+   "h": 37
+  },
+  {
+   "t": "Piersanti",
+   "w": 367,
+   "h": 28
+  },
+  {
+   "t": "Cámaras",
+   "w": 105,
+   "h": 40
+  },
+  {
+   "t": "Estudio",
+   "w": 72,
+   "h": 40
+  },
+  {
+   "t": "Campo",
+   "w": 70,
+   "h": 40
+  },
+  {
+   "t": "Ruta",
+   "w": 54,
+   "h": 40
+  },
+  {
+   "t": "Ver cosechando",
+   "w": 167,
+   "h": 40
+  },
+  {
+   "t": "Cargar en el carro",
+   "w": 41,
+   "h": 40
+  },
+  {
+   "t": "Más",
+   "w": 41,
+   "h": 40
+  },
+  {
+   "t": "Captura PNG",
+   "w": 41,
+   "h": 40
+  },
+  {
+   "t": "Pantalla completa",
+   "w": 41,
+   "h": 40
+  },
+  {
+   "t": "USD 129.580 Plegar la tarjeta ",
+   "w": 166,
+   "h": 36
+  },
+  {
+   "t": "Detalle del precio",
+   "w": 130,
+   "h": 36
+  },
+  {
+   "t": "Resumen",
+   "w": 159,
+   "h": 34
+  },
+  {
+   "t": "Enviar pedido",
+   "w": 207,
+   "h": 34
+  },
+  {
+   "t": "Configurar",
+   "w": 244,
+   "h": 40
+  },
+  {
+   "t": "Rendimiento",
+   "w": 244,
+   "h": 40
+  }
+ ]
+}

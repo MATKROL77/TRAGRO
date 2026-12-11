@@ -1,0 +1,30 @@
+[
+ {
+  "run": 1,
+  "seenAtMs": 404,
+  "viewerReadyWhenSeen": false,
+  "model": "df2142",
+  "reel": "cam",
+  "price": 141880,
+  "ls": [
+   "piersanti:family",
+   "piersanti:last",
+   "piersanti:cfg:draper",
+   "umbral:gpu"
+  ]
+ },
+ {
+  "run": 2,
+  "seenAtMs": 327,
+  "viewerReadyWhenSeen": false,
+  "model": "df2142",
+  "reel": "cam",
+  "price": 141880,
+  "ls": [
+   "piersanti:family",
+   "piersanti:last",
+   "piersanti:cfg:draper",
+   "umbral:gpu"
+  ]
+ }
+]

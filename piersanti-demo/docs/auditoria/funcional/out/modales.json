@@ -1,0 +1,58 @@
+{
+ "Resumen": {
+  "opener": "Resumen <BUTTON.btn btn-secondary btn-xs>",
+  "open": false,
+  "focusInside": false,
+  "tabEscapes": true,
+  "trail": [
+   "FUERA: Tu pedido: Draper DF2100 <DIV.modal modal-wide>",
+   "FUERA shift: Siguiente: Cosechadora <BUTTON.btn btn-next>"
+  ],
+  "escCloses": true,
+  "focusBack": "Enviar pedido <BUTTON.btn btn-accent btn-xs>",
+  "focusReturned": false
+ },
+ "Enviar pedido": {
+  "opener": "Enviar pedido <BUTTON.btn btn-accent btn-xs>",
+  "open": false,
+  "focusInside": true,
+  "tabEscapes": false,
+  "trail": [],
+  "escCloses": true,
+  "focusBack": "Enviar pedido <BUTTON.btn btn-accent btn-xs>",
+  "focusReturned": true
+ },
+ "Comparar": {
+  "opener": "Comparar <BUTTON.compare-fab>",
+  "open": true,
+  "focusInside": true,
+  "tabEscapes": false,
+  "trail": [],
+  "escCloses": true,
+  "focusBack": "Comparar <BUTTON.compare-fab>",
+  "focusReturned": true
+ },
+ "detalle": {
+  "abreEnter": true,
+  "ariaExpanded": "true",
+  "focoTrasAbrir": "Detalle del precio <BUTTON.link small>",
+  "visibleTrasEscape": true,
+  "ariaTrasEscape": "true",
+  "foco": "Detalle del precio <BUTTON.link small>"
+ },
+ "comparador": {
+  "texto": "Comparar configuraciones Opción A DF2100 · DF2140 · 40 pies · PS-26-0G3A6V7 Usar esta Opción B (actual) DF2100 · DF2145 · 45 pies · PS-26-1I4Z30Q Usar esta Precio USD 129.580 USD 150.580 Ancho de corte 12,04 m 13,64 m Capacidad 5,90 ha/h 6,68 ha/h Peso 4.286 kg 5.000 kg Cosechadora Case IH Axial-Flow 7150 Claas Lexion 8700 Opciones Ruedas de apoyo Molinete a levas · Ruedas de apoyo Guardar como A Guardar como B",
+  "muestraB": true,
+  "muestraA": true,
+  "diffs": 0,
+  "botonesUsar": 2,
+  "cargaA": {
+   "model": "df2140",
+   "brand": "caseih",
+   "price": 129580,
+   "oracle": 129580,
+   "modalOpen": false
+  }
+ },
+ "errs": []
+}

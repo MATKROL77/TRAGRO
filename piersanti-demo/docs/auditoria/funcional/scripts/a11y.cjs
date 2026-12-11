@@ -1,0 +1,13 @@
+// Accesibilidad: axe-core (cdnjs 4.10.2) en cada paso y en los modales; orden de tabulación; objetivos < 44 px
+const L=require('./lib.cjs'); const fs=require('fs');
+const AXE=process.env.AXE||'/tmp/claude-0/s/105729772561/scratchpad/axe/axe.min.js';
+(async()=>{ const b=await L.launch(); const p=await b.newPage({viewport:{width:1440,height:900}}); await p.goto(L.URL); await L.ready(p,true); const R={axe:{}};
+ const axe=async(lbl)=>{ await p.addScriptTag({content:fs.readFileSync(AXE,'utf8')}).catch(()=>{}); const r=await p.evaluate(async()=>{ const x=await axe.run(document,{resultTypes:['violations']}); return x.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,n:v.nodes.length,ej:v.nodes.slice(0,3).map(n=>n.target.join(' ')+' :: '+(n.failureSummary||'').replace(/\s+/g,' ').slice(0,160))})); }); R.axe[lbl]=r; console.log(lbl, r.map(v=>`${v.impact}:${v.id}(${v.n})`).join(' ')); };
+ for(let i=0;i<5;i++){ await p.locator('.step-tab').nth(i).click(); await p.waitForTimeout(400); await axe('paso '+(i+1)); }
+ for(const n of ['Resumen','Comparar']){ await p.locator(`button:text-is("${n}")`).first().click(); await p.waitForTimeout(800); await axe('modal '+n); await p.keyboard.press('Escape'); await p.waitForTimeout(300); }
+ await p.locator('button.btn-accent:text-is("Enviar pedido")').first().click(); await p.waitForTimeout(700); await axe('modal Enviar pedido'); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+ // orden de tabulación desde el inicio
+ await p.goto(L.URL); await L.ready(p,true); const order=[]; for(let i=0;i<70;i++){ await p.keyboard.press('Tab'); const d=await p.evaluate(()=>{const a=document.activeElement; const r=a.getBoundingClientRect(); const cs=getComputedStyle(a); return {t:(a.getAttribute('aria-label')||a.innerText||a.tagName).replace(/\s+/g,' ').slice(0,40),vis:r.width>0&&r.height>0,outline:cs.outlineStyle!=='none'||cs.boxShadow!=='none',y:Math.round(r.top),x:Math.round(r.left)};}); order.push(d); }
+ R.tab=order; R.tabInvisibles=order.filter(o=>!o.vis); R.tabSinFoco=order.filter(o=>!o.outline);
+ R.small=await p.evaluate(()=>[...document.querySelectorAll('button,a,[role=radio],input')].filter(e=>e.offsetParent).map(e=>{const rc=e.getBoundingClientRect(); return {t:(e.getAttribute('aria-label')||e.innerText||e.tagName).replace(/\s+/g,' ').slice(0,30),w:Math.round(rc.width),h:Math.round(rc.height)};}).filter(x=>x.w<44||x.h<44));
+ L.save('a11y.json',R); console.log('tab',order.map(o=>o.t).join(' | ')); console.log('sin foco visible',R.tabSinFoco.length,'chicos',R.small.length, JSON.stringify(R.small.slice(0,20))); await b.close(); })();

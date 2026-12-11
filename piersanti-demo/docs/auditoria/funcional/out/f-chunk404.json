@@ -1,0 +1,33 @@
+[
+ {
+  "lbl": "todos los chunks salvo index",
+  "body": "PIERSANTI",
+  "btns": 0,
+  "errs": [
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-1a7WECvn.js",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/r3f-BBSYtWzt.js",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/r3f-BBSYtWzt.js",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-1a7WECvn.js"
+  ]
+ },
+ {
+  "lbl": "todos los chunks salvo index (2)",
+  "body": "PIERSANTI",
+  "btns": 0,
+  "errs": [
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-1a7WECvn.js",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/r3f-BBSYtWzt.js",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/r3f-BBSYtWzt.js",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-1a7WECvn.js"
+  ]
+ },
+ {
+  "lbl": "solo three-*.js",
+  "body": "PIERSANTI",
+  "btns": 0,
+  "errs": [
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-1a7WECvn.js",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-1a7WECvn.js"
+  ]
+ }
+]

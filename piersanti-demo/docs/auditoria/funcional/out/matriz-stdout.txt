@@ -1,0 +1,4 @@
+checks 306 fails 0 disabledMismatch 0 blockedClickChanged 0
+[]
+[]
+[{"label":"df2130 con extras","lines":[100580,9800,6900,7800,5900,1900,4800],"sum":137680,"total":137680,"oracle":137680,"ok":true},{"label":"df2130 full","lines":[100580,9800,6900,7800,5900,1900,4800],"sum":137680,"total":137680,"oracle":137680,"ok":true},{"label":"df2130 std","lines":[100580],"sum":100580,"total":100580,"oracle":100580,"ok":true},{"label":"df2135 con extras","lines":[115080,9800,6900,7800,5900,1900,4800],"sum":152180,"total":152180,"oracle":152180,"ok":true}]

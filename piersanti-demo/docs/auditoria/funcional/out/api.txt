@@ -1,0 +1,24 @@
+GET (405)                                  405 {"ok":false,"error":"method"}
+origen ajeno (403)                         403 {"ok":false,"error":"origin"}
+sin content-type (415)                     415 {"ok":false,"error":"content-type"}
+JSON roto (400)                            400 {"ok":false,"error":"bad-json"}
+array (400)                                400 {"ok":false,"error":"bad-json"}
+cuerpo > 16 KB (413)                       413 {"ok":false,"error":"too-large"}
+chunked > 16 KB sin content-length (413)   413 {"ok":false,"error":"too-large"}
+sin nombre (400)                           400 {"ok":false,"error":"name-required"}
+sin contacto (400)                         400 {"ok":false,"error":"contact-required"}
+email inválido (400)                      400 {"ok":false,"error":"bad-email"}
+tel inválido (400)                        400 {"ok":false,"error":"bad-phone"}
+sin consentimiento (400)                   400 {"ok":false,"error":"consent-required"}
+consent string 'true' (400)                400 {"ok":false,"error":"consent-required"}
+familia ajena (400)                        400 {"ok":false,"error":"bad-config"}
+sin config (400)                           400 {"ok":false,"error":"bad-config"}
+modelo inexistente                         201 {"ok":true,"ref":"PS-261211-3I6L"}
+honeypot (201 sin guardar)                 201 {"ok":true,"ref":"PS-261211-3W2B"}
+honeypot solo espacios                     400 {"ok":false,"error":"consent-required"}
+sin header origin (permitido?)             400 {"ok":false,"error":"contact-required"}
+origin null                                403 {"ok":false,"error":"origin"}
+content-type text/plain;application/json   400 {"ok":false,"error":"bad-json"}
+OPTIONS                                    405 {"ok":false,"error":"method"}
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff

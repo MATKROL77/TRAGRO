@@ -1,0 +1,271 @@
+{
+ "checks": 306,
+ "fails": [],
+ "disabledMismatch": [],
+ "blockedClickChanged": [],
+ "notices": [
+  {
+   "at": "ancho df2140",
+   "notice": {
+    "id": 1,
+    "items": [
+     {
+      "ruleId": "gaugeWheelsStd",
+      "group": "gaugeWheels",
+      "from": "off",
+      "to": "on"
+     }
+    ]
+   }
+  }
+ ],
+ "detail": [
+  {
+   "label": "df2130 con extras",
+   "lines": [
+    100580,
+    9800,
+    6900,
+    7800,
+    5900,
+    1900,
+    4800
+   ],
+   "sum": 137680,
+   "total": 137680,
+   "oracle": 137680,
+   "ok": true
+  },
+  {
+   "label": "df2130 full",
+   "lines": [
+    100580,
+    9800,
+    6900,
+    7800,
+    5900,
+    1900,
+    4800
+   ],
+   "sum": 137680,
+   "total": 137680,
+   "oracle": 137680,
+   "ok": true
+  },
+  {
+   "label": "df2130 std",
+   "lines": [
+    100580
+   ],
+   "sum": 100580,
+   "total": 100580,
+   "oracle": 100580,
+   "ok": true
+  },
+  {
+   "label": "df2135 con extras",
+   "lines": [
+    115080,
+    9800,
+    6900,
+    7800,
+    5900,
+    1900,
+    4800
+   ],
+   "sum": 152180,
+   "total": 152180,
+   "oracle": 152180,
+   "ok": true
+  },
+  {
+   "label": "df2135 full",
+   "lines": [
+    115080,
+    9800,
+    6900,
+    7800,
+    5900,
+    1900,
+    4800
+   ],
+   "sum": 152180,
+   "total": 152180,
+   "oracle": 152180,
+   "ok": true
+  },
+  {
+   "label": "df2135 std",
+   "lines": [
+    115080
+   ],
+   "sum": 115080,
+   "total": 115080,
+   "oracle": 115080,
+   "ok": true
+  },
+  {
+   "label": "df2137 con extras",
+   "lines": [
+    120880,
+    9800,
+    6900,
+    7800,
+    5900,
+    1900,
+    4800
+   ],
+   "sum": 157980,
+   "total": 157980,
+   "oracle": 157980,
+   "ok": true
+  },
+  {
+   "label": "df2137 full",
+   "lines": [
+    120880,
+    9800,
+    6900,
+    7800,
+    5900,
+    1900,
+    4800
+   ],
+   "sum": 157980,
+   "total": 157980,
+   "oracle": 157980,
+   "ok": true
+  },
+  {
+   "label": "df2137 std",
+   "lines": [
+    120880
+   ],
+   "sum": 120880,
+   "total": 120880,
+   "oracle": 120880,
+   "ok": true
+  },
+  {
+   "label": "df2140 con extras",
+   "lines": [
+    129580,
+    9800,
+    6900,
+    7800,
+    5900,
+    1900
+   ],
+   "sum": 161880,
+   "total": 161880,
+   "oracle": 161880,
+   "ok": true
+  },
+  {
+   "label": "df2140 full",
+   "lines": [
+    129580,
+    9800,
+    6900,
+    7800,
+    5900,
+    1900
+   ],
+   "sum": 161880,
+   "total": 161880,
+   "oracle": 161880,
+   "ok": true
+  },
+  {
+   "label": "df2140 std",
+   "lines": [
+    129580
+   ],
+   "sum": 129580,
+   "total": 129580,
+   "oracle": 129580,
+   "ok": true
+  },
+  {
+   "label": "df2142 con extras",
+   "lines": [
+    135380,
+    9800,
+    6900,
+    7800,
+    5900,
+    1900
+   ],
+   "sum": 167680,
+   "total": 167680,
+   "oracle": 167680,
+   "ok": true
+  },
+  {
+   "label": "df2142 full",
+   "lines": [
+    135380,
+    9800,
+    6900,
+    7800,
+    5900,
+    1900
+   ],
+   "sum": 167680,
+   "total": 167680,
+   "oracle": 167680,
+   "ok": true
+  },
+  {
+   "label": "df2142 std",
+   "lines": [
+    135380
+   ],
+   "sum": 135380,
+   "total": 135380,
+   "oracle": 135380,
+   "ok": true
+  },
+  {
+   "label": "df2145 con extras",
+   "lines": [
+    144080,
+    9800,
+    6900,
+    7800,
+    5900,
+    1900
+   ],
+   "sum": 176380,
+   "total": 176380,
+   "oracle": 176380,
+   "ok": true
+  },
+  {
+   "label": "df2145 full",
+   "lines": [
+    144080,
+    9800,
+    6900,
+    7800,
+    5900,
+    1900
+   ],
+   "sum": 176380,
+   "total": 176380,
+   "oracle": 176380,
+   "ok": true
+  },
+  {
+   "label": "df2145 std",
+   "lines": [
+    144080
+   ],
+   "sum": 144080,
+   "total": 144080,
+   "oracle": 144080,
+   "ok": true
+  }
+ ],
+ "consoleLeft": []
+}

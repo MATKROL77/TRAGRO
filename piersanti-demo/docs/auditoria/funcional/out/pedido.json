@@ -1,0 +1,186 @@
+{
+ "429": {
+  "prefilled": "",
+  "posted": 1,
+  "alert": [
+   "Mandaste varios pedidos seguidos. Esperá un minuto y probá de nuevo."
+  ],
+  "btnEnabled": true,
+  "stillOpen": true
+ },
+ "500": {
+  "prefilled": "",
+  "posted": 1,
+  "alert": [
+   "No pudimos enviar el pedido. Revisá la conexión y probá de nuevo: tus datos siguen acá."
+  ],
+  "btnEnabled": true,
+  "stillOpen": true
+ },
+ "vacio": {
+  "posts": 0,
+  "errors": [
+   "Completá este dato.",
+   "Dejanos un teléfono o un email.",
+   "Necesitamos tu conformidad para enviar el pedido."
+  ],
+  "focus": "<div class=\"modal modal-wide\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Enviar"
+ },
+ "invalidos": [
+  {
+   "em": "a@b",
+   "ph": "",
+   "posted": false,
+   "errors": [
+    "Revisá el teléfono (por ejemplo +54 9 3472 55 0000).",
+    "Necesitamos tu conformidad para enviar el pedido."
+   ]
+  },
+  {
+   "em": "audit@",
+   "ph": "",
+   "posted": false,
+   "errors": [
+    "Revisá el email.",
+    "Necesitamos tu conformidad para enviar el pedido."
+   ]
+  },
+  {
+   "em": "audit@example",
+   "ph": "x",
+   "posted": false,
+   "errors": [
+    "Revisá el teléfono (por ejemplo +54 9 3472 55 0000).",
+    "Revisá el email.",
+    "Necesitamos tu conformidad para enviar el pedido."
+   ]
+  },
+  {
+   "em": "",
+   "ph": "abc",
+   "posted": false,
+   "errors": [
+    "Revisá el teléfono (por ejemplo +54 9 3472 55 0000).",
+    "Necesitamos tu conformidad para enviar el pedido."
+   ]
+  },
+  {
+   "em": "",
+   "ph": "12",
+   "posted": false,
+   "errors": [
+    "Revisá el teléfono (por ejemplo +54 9 3472 55 0000).",
+    "Necesitamos tu conformidad para enviar el pedido."
+   ]
+  },
+  {
+   "em": "@example.com",
+   "ph": "",
+   "posted": false,
+   "errors": [
+    "Revisá el email.",
+    "Necesitamos tu conformidad para enviar el pedido."
+   ]
+  },
+  {
+   "em": "audit@example.com",
+   "ph": "+54 9 (11) 1234-5678",
+   "posted": false,
+   "errors": [
+    "Necesitamos tu conformidad para enviar el pedido."
+   ]
+  },
+  {
+   "em": "a b@example.com",
+   "ph": "",
+   "posted": false,
+   "errors": [
+    "Revisá el email.",
+    "Necesitamos tu conformidad para enviar el pedido."
+   ]
+  }
+ ],
+ "sinConsent": {
+  "posted": false,
+  "errors": [
+   "Necesitamos tu conformidad para enviar el pedido."
+  ]
+ },
+ "dobleClic": {
+  "posts": 1
+ },
+ "cuerpo": {
+  "keys": [
+   "config",
+   "clientTotal",
+   "consent",
+   "website",
+   "contact"
+  ],
+  "contactLens": {
+   "name": 120,
+   "company": 45,
+   "locality": 120,
+   "phone": 0,
+   "email": 17,
+   "message": 2000
+  },
+  "configSame": true,
+  "clientTotal": 134480,
+  "oracle": 134480
+ },
+ "exito": {
+  "text": "¡Pedido enviado! ¡Pedido enviado! Gracias. Tu pedido llegó a Piersanti con todo el detalle. Referencia: PS-TEST-0001 Así le llega a la fábrica: Pedido Draper DF2100 · PS-TEST-0001 PLATAFORMA Ancho DF2137 · 37 pies · 11,20 m de corte USD 120.880 Largo total 11,74 m Peso 4.050 kg COSECHADORA Marca de tu cosechadora Massey Ferguson Cosechadora MF 9895 · 470 cv · clase 8 Acople Preembocador Piersanti con máscara para Massey Ferguson Incluido OPCIONES Molinete Orbital a leva Incluido Mando de cuchillas Sistema de corte Schumacher USD 6.900 Punteras laterales Puntera plástica Incluido Sinfín transversal Sin sinfín transversal Incluido Copiado de terreno Wi-Fi Box + sensor de altura USD 1.900 Ruedas de apoyo Ruedas de apoyo USD 4.800 Total USD 134.480 Precio de referencia en USD, sin IVA. CONTACTO Nombre y apellido AUDIT TEST <img src=x onerror=window.__xss=1>ÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑÑ Empresa o establecimiento AUDIT TEST \"'><script>window.__xss=2</script> Localidad y provincia xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx Email audit@example.com Comentarios línea1 línea2 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+  "xss": null,
+  "hasRef": true
+ },
+ "exitoContiene": {
+  "ancho": true,
+  "marca": true,
+  "modelo": true,
+  "acople": true,
+  "schumacher": true,
+  "sensor": true,
+  "total": true,
+  "nombre": true,
+  "email": true,
+  "ref": true
+ },
+ "red caída": {
+  "prefilled": "",
+  "posted": 1,
+  "alert": [
+   "No pudimos enviar el pedido. Revisá la conexión y probá de nuevo: tus datos siguen acá."
+  ],
+  "btnEnabled": true,
+  "stillOpen": true
+ },
+ "201 sin ref": {
+  "prefilled": "",
+  "posted": 1,
+  "alert": [
+   "No pudimos enviar el pedido. Revisá la conexión y probá de nuevo: tus datos siguen acá."
+  ],
+  "btnEnabled": true,
+  "stillOpen": true
+ },
+ "200 html": {
+  "prefilled": "",
+  "posted": 1,
+  "alert": [
+   "No pudimos enviar el pedido. Revisá la conexión y probá de nuevo: tus datos siguen acá."
+  ],
+  "btnEnabled": true,
+  "stillOpen": true
+ },
+ "enterEnvia": {
+  "posted": 1
+ },
+ "errs": [
+  "console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "HTTP 429 https://piersanti-configurador.matiascolimodio.workers.dev/api/pedido",
+  "console: Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+  "HTTP 500 https://piersanti-configurador.matiascolimodio.workers.dev/api/pedido",
+  "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+ ]
+}

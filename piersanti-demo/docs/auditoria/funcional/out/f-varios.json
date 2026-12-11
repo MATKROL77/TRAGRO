@@ -1,0 +1,48 @@
+[
+ {
+  "run": 1,
+  "p30": 100580,
+  "avisoTexto40": "Ajustamos tu configuración De serie en 40, 42 y 45 pies. Ruedas de apoyo: Sin ruedas de apoyo → Ruedas de apoyo PRECIO DE REFERENCIA USD 129.580 Plegar la tarjeta de precio Precio de referencia en US",
+  "wheelsBack30": "on",
+  "p30back": 105380,
+  "avisoTexto30": null,
+  "utm": {
+   "model": "df2130",
+   "wheels": "on",
+   "aviso": false
+  },
+  "base": {
+   "aviso": true
+  },
+  "empezarInfo": [],
+  "basuraLast": {
+   "errs": [],
+   "model": "df2140",
+   "aviso": false
+  }
+ },
+ {
+  "run": 2,
+  "p30": 100580,
+  "avisoTexto40": "Ajustamos tu configuración De serie en 40, 42 y 45 pies. Ruedas de apoyo: Sin ruedas de apoyo → Ruedas de apoyo PRECIO DE REFERENCIA USD 129.580 Plegar la tarjeta de precio Precio de referencia en US",
+  "wheelsBack30": "on",
+  "p30back": 105380,
+  "avisoTexto30": null,
+  "utm": {
+   "model": "df2130",
+   "wheels": "on",
+   "aviso": true
+  },
+  "base": {
+   "aviso": true
+  },
+  "empezarInfo": [
+   "BUTTON|null|<button type=\"button\" class=\"link small\">Empezar de nuevo</button>"
+  ],
+  "basuraLast": {
+   "errs": [],
+   "model": "df2140",
+   "aviso": false
+  }
+ }
+]

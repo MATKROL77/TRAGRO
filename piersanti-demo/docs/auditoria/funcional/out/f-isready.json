@@ -1,0 +1,68 @@
+[
+ {
+  "run": 1,
+  "marks": [
+   {
+    "w": "DF2145 · 45 pies",
+    "newErrs": 0
+   },
+   {
+    "w": "DF2130 · 30 pies",
+    "newErrs": 0
+   },
+   {
+    "w": "DF2142 · 42 pies",
+    "newErrs": 0
+   },
+   {
+    "w": "DF2145 · 45 pies",
+    "newErrs": 0
+   }
+  ],
+  "errs": []
+ },
+ {
+  "run": 2,
+  "marks": [
+   {
+    "w": "DF2145 · 45 pies",
+    "newErrs": 0
+   },
+   {
+    "w": "DF2130 · 30 pies",
+    "newErrs": 0
+   },
+   {
+    "w": "DF2142 · 42 pies",
+    "newErrs": 0
+   },
+   {
+    "w": "DF2145 · 45 pies",
+    "newErrs": 0
+   }
+  ],
+  "errs": []
+ },
+ {
+  "run": 3,
+  "marks": [
+   {
+    "w": "DF2145 · 45 pies",
+    "newErrs": 0
+   },
+   {
+    "w": "DF2130 · 30 pies",
+    "newErrs": 0
+   },
+   {
+    "w": "DF2142 · 42 pies",
+    "newErrs": 0
+   },
+   {
+    "w": "DF2145 · 45 pies",
+    "newErrs": 0
+   }
+  ],
+  "errs": []
+ }
+]

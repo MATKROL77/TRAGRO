@@ -1,0 +1,37 @@
+{
+ "shown": 135610,
+ "oracle": 134480,
+ "successText": "¡Pedido enviado! ¡Pedido enviado! Gracias. Tu pedido llegó a Piersanti con todo el detalle. Referencia: PS-261211-5F5E Así le llega a la fábrica: Pedido Draper DF2100 · PS-261211-5F5E PLATAFORMA Ancho DF2137 · 37 pies · 11,20 m de corte USD 120.880 Largo total 11,74 m Peso 4.050 kg COSECHADORA Marca de tu cosechadora Massey Ferguson Cosechadora MF 9895 · 470 cv · clase 8 Acople Preembocador Piersanti con máscara para Massey Ferguson Incluido OPCIONES Molinete Orbital a leva Incluido Mando de cuchillas Sistema de corte Schumacher USD 6.900 Punteras laterales Puntera plástica Incluido Sinfín transversal Sin sinfín transversal Incluido Copiado de terreno Wi-Fi Box + sensor de altura USD 1.900 Ruedas de apoyo Ruedas de apoyo USD 4.800 Total USD 135.610 Precio de referencia en USD, sin IVA. CONTACTO Nombre y apellido AUDIT TEST Empresa o establecimiento AUDIT TEST Email audit@example.com Comentarios Auditoría funcional (envío real 2/2), ignorar. Volver al configurador",
+ "requests": [
+  {
+   "clientTotal": 135610,
+   "model": "df2137",
+   "colors": {
+    "main": "#FF0000",
+    "accent": "#00FF00",
+    "mainRal": "RAL3020",
+    "accentRal": "RAL6018"
+   },
+   "text": "AUDIT"
+  }
+ ],
+ "responses": [
+  {
+   "status": 201,
+   "body": "{\"ok\":true,\"ref\":\"PS-261211-5F5E\",\"total\":135610}"
+  }
+ ],
+ "trasRecargaSinLink": {
+  "colors": {
+   "main": "#9A9E9F",
+   "accent": "#F2C200",
+   "mainRal": "brand",
+   "accentRal": "brand-accent"
+  },
+  "text": "",
+  "shown": 129580,
+  "oracle": 129580,
+  "aviso": false
+ },
+ "errs": []
+}

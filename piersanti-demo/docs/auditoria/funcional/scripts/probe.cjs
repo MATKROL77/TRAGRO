@@ -1,0 +1,21 @@
+const { chromium } = require('playwright');
+const URL='https://piersanti-configurador.matiascolimodio.workers.dev/?v=f9b50f9';
+(async()=>{
+ const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1440,height:900}});
+ const logs=[]; p.on('console',m=>logs.push(m.type()+': '+m.text())); p.on('pageerror',e=>logs.push('PAGEERR '+e.message));
+ p.on('response',r=>{ if(r.status()>=400) logs.push('HTTP '+r.status()+' '+r.url()); });
+ const t0=Date.now();
+ await p.goto(URL);
+ await p.waitForFunction(()=>window.__sp?.store.getState().viewerReady===true,null,{timeout:120000});
+ console.log('ready ms',Date.now()-t0);
+ await p.waitForTimeout(2500);
+ const scripts=await p.evaluate(()=>[...document.querySelectorAll('script[src]')].map(s=>s.src));
+ console.log(scripts);
+ const st=await p.evaluate(()=>{const s=window.__sp.store.getState(); return {keys:Object.keys(s), config:s.config, step:s.step}});
+ console.log(JSON.stringify(st));
+ console.log(await p.evaluate(()=>Object.keys(window.__sp)));
+ await p.screenshot({path:'../capturas/00-inicio.png'});
+ console.log((await p.locator('body').innerText()).slice(0,3000));
+ console.log(logs.join('\n'));
+ await b.close();
+})();
