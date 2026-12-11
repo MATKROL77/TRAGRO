@@ -119,7 +119,7 @@ export class CombineModel {
     this.body.color.set(spec.paint);
     this.body.clearcoat = 0.7;
     this.body.roughness = 0.38;
-    this.yellow = new THREE.MeshPhysicalMaterial({ color: '#f0bc00', roughness: 0.42, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.3, name: 'cardanGuard' });
+    this.yellow = new THREE.MeshPhysicalMaterial({ color: '#f0bc00', roughness: 0.42, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.3, side: THREE.DoubleSide, name: 'cardanGuard' });
     this.lens = new THREE.MeshPhysicalMaterial({ color: '#e9eef2', emissive: '#fff4dc', emissiveIntensity: 0.35, roughness: 0.05, metalness: 0.2, clearcoat: 1, name: 'lampLens' });
     this.screen = new THREE.MeshStandardMaterial({ color: '#0a141c', emissive: '#2a6b9c', emissiveIntensity: 0.55, roughness: 0.2, name: 'cabScreen' });
     this.own.push(this.body, this.yellow, this.lens, this.screen);
@@ -822,7 +822,7 @@ export class CombineModel {
     this.clearGroup(this.mask, this.maskGeos);
     const m = this.mats;
     const b = new MatBatch((g) => this.maskGeos.push(g));
-    this.maskGeom = buildMask(b, this.spec.mask, this.D.fw, this.D.fh, { frame: m.paintMain, steel: m.steel, dark: m.paintDark, bolt: m.galvanized });
+    this.maskGeom = buildMask(b, this.spec.mask, this.D.fw, this.D.fh, { frame: m.paintMain, steel: m.paintDark, dark: m.steel, bolt: m.galvanized });
     b.flush(this.mask);
     this.anchor('hs-mask', this.mask, this.maskGeom.hook.clone());
   }

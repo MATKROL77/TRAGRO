@@ -43,7 +43,7 @@ export interface MaskGeom {
 
 /** Medidas exteriores de la máscara para un embocador de ancho fw y alto de boca fh. */
 export function maskSize(id: MaskId, fw: number, fh: number): { w: number; h: number } {
-  const base = Math.max(THROAT_W, fw) + 0.22;
+  const base = Math.max(THROAT_W, fw) + 0.34;
   const h = Math.max(THROAT_H, fh) + 0.24;
   const k: Record<MaskId, number> = { deere: 0.1, cnh: 0.02, claas: 0.06, agco: 0, nacional: 0.14 };
   return { w: base + k[id], h: h + (id === 'nacional' ? 0.04 : id === 'claas' ? 0.03 : 0) };
