@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import type { Configuration } from '../domain/types';
 import type { MaterialSet } from '../three/materials';
-import { DraperStub as DraperModel } from './draper/DraperStub';
+import { DraperAssembly as DraperModel } from './draper/DraperAssembly';
 import { DDIM, draperLayout } from './draper/layout';
 
 export interface MachineModel {

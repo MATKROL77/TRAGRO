@@ -1358,7 +1358,7 @@
       "red": "Con {width} de ancho de labor, en ruta mide {w} de ancho y {h} de alto: necesita permiso especial y escolta."
     },
     "switchTo": "Cambiar a {mode}",
-    "machineLengthAny": "Largo del cabezal",
+    "machineLengthAny": "Largo con el carro",
     "optLen": {
       "yellow": "En ruta mide {w} × {h} y el conjunto con el vehículo llega a {l} de largo: circula como maquinaria especial (balizas, horarios y permisos).",
       "red": "En ruta mide {w} × {h} y el conjunto con el vehículo llega a {l} de largo: necesita permiso especial y escolta."

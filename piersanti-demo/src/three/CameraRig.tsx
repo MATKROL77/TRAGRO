@@ -167,16 +167,22 @@ export function presetShot(p: CamPreset, aspect: number, scene: string, opts: Sh
     case 'front':
       return fitPoints(pts, new THREE.Vector3(0.02, 0.2, 1), aspect, pads, 1.06, 6);
     case 'coupling': {
-      // espalda del cabezal: preembocador, máscara y embocador de la cosechadora
-      const a = anchorPos('cam-coupling') ?? new THREE.Vector3(0, 0.8, 0);
-      const box = new THREE.Box3(new THREE.Vector3(a.x - 1.9, Math.max(0, a.y - 0.8), a.z - 2.2), new THREE.Vector3(a.x + 1.9, a.y + 1.1, a.z + 1.0));
-      return fitShot(box, new THREE.Vector3(0.75, 0.42, -0.62), aspect, pads, 1.05, 3.2);
+      // con la cosechadora separada 2,6 m: de costado y desde arriba, se ven la máscara del cabezal y la boca del embocador
+      const a = anchorPos('hs-coupling') ?? new THREE.Vector3(0, 0.8, 0);
+      const target = a.clone().add(new THREE.Vector3(0, -0.1, -1.0));
+      const off = new THREE.Vector3(4.5, 2.6, -3.2);
+      return { pos: target.clone().addScaledVector(off, narrow ? 1.45 : 1), target };
     }
     case 'belts': {
-      // lonas laterales y central desde arriba y adelante
-      const a = anchorPos('cam-belts') ?? new THREE.Vector3(2, 0.3, 1);
-      const box = new THREE.Box3(new THREE.Vector3(-0.6, 0, a.z - 0.9), new THREE.Vector3(a.x + 2.2, a.y + 0.9, a.z + 1.4));
-      return fitShot(box, new THREE.Vector3(0.35, 0.9, 0.55), aspect, pads, 1.05, 3.2);
+      const o = runtime.model?.anchors['cam-belts'];
+      if (o?.userData.target) {
+        const pos = new THREE.Vector3();
+        o.getWorldPosition(pos);
+        const target = (o.userData.target as THREE.Vector3).clone().applyMatrix4(o.parent!.matrixWorld);
+        pos.lerp(target, narrow ? -2.2 : -1.5);
+        return { pos, target };
+      }
+      return fitPoints(pts, new THREE.Vector3(0.35, 0.9, 0.55), aspect, pads, 1.05, 3.2);
     }
     case 'rowUnit': {
       const t = new THREE.Vector3(midRowX, 0.48, -0.42);

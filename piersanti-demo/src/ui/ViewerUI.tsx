@@ -270,7 +270,16 @@ function MachineSimPanel() {
   const m = runtime.model;
   const live = runtime.speed * 3.6;
   const kpis: { k: string; v: string }[] = [];
-  if (config.family === 'header' || config.family === 'sprayer') {
+  if (config.family === 'draper') {
+    const speed = !sowing ? (live < 0.5 ? 0 : live) : Math.abs(live - (params.speedKmh ?? 0)) < 0.15 ? params.speedKmh : live;
+    const haH = (mp.haPerHour ?? 0) * (params.speedKmh ? speed / params.speedKmh : 0);
+    kpis.push(
+      { k: t('sim.speed'), v: f.q(speed, 'speed', 1) },
+      { k: t('sim.haH'), v: f.q(haH, 'areaRate', 1) },
+      { k: t('perf.k.harvestTH'), v: f.q(haH * (params.yieldTHa ?? 3.5), 'massRate', 1) },
+      { k: t('perf.k.cutWidth'), v: formatKpi(mp.kpis[0], lang, units) },
+    );
+  } else if (config.family === 'header' || config.family === 'sprayer') {
     const speed = !sowing ? (live < 0.5 ? 0 : live) : Math.abs(live - (params.speedKmh ?? 0)) < 0.15 ? params.speedKmh : live;
     const haH = (mp.haPerHour ?? 0) * (params.speedKmh ? speed / params.speedKmh : 0);
     kpis.push({ k: t('sim.speed'), v: f.q(speed, 'speed', 1) }, { k: t('sim.haH'), v: f.q(haH, 'areaRate', config.family === 'header' ? 2 : 1) });

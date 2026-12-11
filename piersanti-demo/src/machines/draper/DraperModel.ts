@@ -87,7 +87,7 @@ export class DraperModel extends GenericMachine {
   readonly family = 'draper';
   L: DraperLayout;
   /** cabezal completo (se mueve al carro en transporte) */
-  private hdr = new THREE.Group();
+  protected hdr = new THREE.Group();
   private trailer = new THREE.Group();
   private dm = draperMats();
   /** piezas estáticas del cabezal: una malla por material para todo el cabezal */

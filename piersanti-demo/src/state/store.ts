@@ -18,6 +18,8 @@ export type Quality = QualityLevel;
 export interface NoticeEvent { id: number; items: Notice[] }
 
 export interface AppState {
+  /** vista del acople: la cosechadora se separa del cabezal para ver la máscara y el embocador */
+  couplingOpen: boolean;
   /** se recuperó la última configuración guardada en este navegador (aviso con «Empezar de nuevo») */
   restored: boolean;
   config: Configuration;
@@ -127,6 +129,7 @@ function withNotices(set: (p: Partial<AppState>) => void, r: { config: Configura
 export const useStore = create<AppState>((set, get) => ({
   config: createDefaultConfig(),
   restored: false,
+  couplingOpen: false,
   notice: null,
   lang: brand.defaultLanguage as Lang,
   langReady: true,
@@ -249,7 +252,7 @@ export const useStore = create<AppState>((set, get) => ({
   reset: () => set({ config: createDefaultConfig(get().config.family), desiredRows: createDefaultConfig(get().config.family).rows, notice: null, step: 0, pose: 'work', sowing: false, detail: false, exploded: false, scene: 'studio' }),
   setStep: (step) => set({ step }),
   setScene: (scene) => {
-    const s: Partial<AppState> = { scene, detail: false, exploded: false };
+    const s: Partial<AppState> = { scene, detail: false, exploded: false, couplingOpen: false };
     if (scene === 'road') {
       s.pose = 'transport';
       s.sowing = true; // en ruta, "sowing" = andando
@@ -286,8 +289,9 @@ export const useStore = create<AppState>((set, get) => ({
     get().requestCam(detail ? 'rowUnit' : 'front34');
   },
   setExploded: (exploded) => set({ exploded }),
-  requestCam: (preset, instant) => set({ camRequest: { preset, n: ++camN, instant } }),
+  requestCam: (preset, instant) => set({ camRequest: { preset, n: ++camN, instant }, couplingOpen: preset === 'coupling' }),
   focus: (zone) => {
+    set({ couplingOpen: zone === 'coupling' && get().autoFocus && get().scene === 'studio' });
     if (!get().autoFocus) return;
     set({ focusRequest: { zone, n: ++camN } });
   },

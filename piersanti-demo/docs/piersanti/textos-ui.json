@@ -30,14 +30,15 @@
       "cutWidth": "Ancho de corte",
       "totalWidth": "Largo total",
       "combineHp": "Potencia de tu cosechadora",
-      "weightEmpty": "Peso"
+      "weightEmpty": "Peso",
+      "harvestTH": "Cosecha por hora"
     },
     "legend": "Cálculo orientativo: ancho de corte × velocidad × eficiencia. El rinde lo elegís vos."
   },
   "transport": {
     "length": "Largo con el carro",
     "machineLength": "Largo del cabezal",
-    "machineLengthAny": "Largo del cabezal",
+    "machineLengthAny": "Largo con el carro",
     "trailerTitle": "Carro de transporte Piersanti · incluido",
     "trailerBody": "El cabezal viaja a lo largo sobre su propio carro: estructura reforzada, avantrén, ruedas duales, ejes reforzados y paragolpes con luces reglamentarias.",
     "width": "Ancho",
@@ -123,5 +124,9 @@
   },
   "status": {
     "included": "Incluido"
+  },
+  "sim": {
+    "speed": "Velocidad",
+    "haH": "Capacidad"
   }
 }
