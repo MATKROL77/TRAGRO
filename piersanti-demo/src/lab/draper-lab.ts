@@ -78,7 +78,7 @@ build();
 
 const info = document.getElementById('info')!;
 const clock = new THREE.Clock();
-let dist = 0;
+const dist = 0;
 function frame() {
   const dt = Math.min(0.05, clock.getDelta());
   if (model) model.update(dt, poseT, dist, 1 / 3.5);

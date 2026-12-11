@@ -822,7 +822,8 @@ export class DraperModel extends GenericMachine {
       ab.add(cylinderX(0.02, (center ? 0.1 : 0.08) + 0.03, 8), m.paintAccent, V(ax, 0, 0));
       ab.add(cylinderX(0.02, (center ? 0.1 : 0.08) + 0.03, 8), m.paintAccent, V(ax, rcy + 0.06, rcz - 0.32));
       // cilindro de levante: del bastidor al brazo (se actualiza en applyPose)
-      this.liftPts.push({ base: V(ax, 0.5, WALL_Z - 0.06), armLocal: V(ax, -0.1, 0.7) });
+      // el central apoya sobre el techo del preembocador (no dentro de la boca)
+      this.liftPts.push({ base: center ? V(ax, THROAT_Y0 + DDIM.throatHeight + 0.08, WALL_Z + 0.02) : V(ax, 0.5, WALL_Z - 0.06), armLocal: V(ax, -0.1, 0.7) });
     }
     // ménsulas del pivote sobre el tubo principal (dos chapas por brazo)
     for (const ax of armXs)
