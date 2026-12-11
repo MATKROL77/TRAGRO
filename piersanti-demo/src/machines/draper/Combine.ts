@@ -12,7 +12,7 @@
  */
 import * as THREE from 'three';
 import type { MaterialSet } from '../../three/materials';
-import { cylinderX, cylinderZ, hexBolt, mergeAll, seg, setDetail, wheelSet } from '../seeder/parts';
+import { cylinderX, cylinderZ, hexBolt, mergeAll, roundedBox, seg, setDetail, wheelSet } from '../seeder/parts';
 import { MatBatch, V, bulgedRect, frontExtrude, hose, loft, louverGrille, planExtrude, rod, roundPoly, sideExtrude, type P2 } from './combine-geo';
 import { MASK_IDS, MASK_T, buildMask, type MaskGeom, type MaskId } from './combine-mask';
 
@@ -46,27 +46,29 @@ export function combineDims(spec: CombineSpec) {
   const trackR = trackF - 0.12;
   const hF = 0.8 + 0.06 * k; // alto exterior del embocador
   const fh = hF - 0.16; // alto de la boca
-  const Lf = 1.8 + 0.15 * k; // largo del embocador (pivote → cara)
-  const py = 1.58 + 0.14 * k; // altura del pivote superior
-  const zP = -Lf; // z del pivote con el embocador horizontal (se corrige con el desplazamiento de root)
+  const Lf = 2.3 + 0.15 * k; // largo del embocador (pivote → cara)
+  const py = 2.0 + 0.08 * k; // altura del pivote superior
+  // z del pivote: a la altura de acople por defecto la cara queda en z = 0 (root se corrige luego para otras alturas)
+  const aNom = Math.asin(Math.min(0.98, (py - 0.62) / Math.hypot(Lf, hF / 2))) - Math.atan2(hF / 2, Lf);
+  const zP = -(Lf * Math.cos(aNom) - (hF / 2) * Math.sin(aNom));
   const zA = zP - 0.5; // eje delantero
-  const zRA = zA - (3.6 + 0.4 * k); // eje trasero
+  const zRA = zA - (3.5 + 0.35 * k); // eje trasero
   const zE = -L + 0.05; // fin del esparcidor
   const yD = 2 * Rf + 0.1; // cubierta superior sobre las ruedas
-  const yC0 = py + 0.66; // piso de la cabina
-  const yC1 = yC0 + 1.4; // techo (abajo)
+  const yC0 = py + 0.5; // piso de la cabina
+  const yC1 = yC0 + 1.5; // techo (abajo)
   const zCabF = zP + 0.62;
   const zCabR = zCabF - 1.8;
-  const yT = 3.55 + 0.22 * k; // borde superior de la tolva
+  const yT = 3.75 + 0.2 * k; // borde superior de la tolva
   const zTankF = zCabR - 0.1;
-  const zTankR = zTankF - (2.55 + 0.35 * k);
-  const zEngR = zTankR - (1.35 + 0.15 * k);
+  const zTankR = zTankF - (2.3 + 0.3 * k);
+  const zEngR = zTankR - (1.2 + 0.15 * k);
   const yE = yT - 0.28;
   return { cls, k, fw, Rf, Wf, Rr, Wr, L, bodyHW, trackF, upperHW, trackR, hF, fh, Lf, py, zP, zA, zRA, zE, yD, yC0, yC1, zCabF, zCabR, yT, zTankF, zTankR, zEngR, yE };
 }
 export type CombineDims = ReturnType<typeof combineDims>;
 
-const DEFAULT_COUPLING_Y = 0.78;
+const DEFAULT_COUPLING_Y = 0.62;
 
 export class CombineModel {
   readonly root = new THREE.Group();
@@ -119,8 +121,10 @@ export class CombineModel {
     this.body.onBeforeCompile = tb.onBeforeCompile;
     this.body.customProgramCacheKey = tb.customProgramCacheKey;
     this.body.color.set(spec.paint);
-    this.body.clearcoat = 0.7;
-    this.body.roughness = 0.38;
+    this.body.clearcoat = 0.6;
+    this.body.clearcoatRoughness = 0.2;
+    this.body.roughness = 0.35;
+    this.body.metalness = 0.1;
     this.yellow = new THREE.MeshPhysicalMaterial({ color: '#f0bc00', roughness: 0.42, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.3, side: THREE.DoubleSide, name: 'cardanGuard' });
     this.lens = new THREE.MeshPhysicalMaterial({ color: '#e9eef2', emissive: '#fff4dc', emissiveIntensity: 0.35, roughness: 0.05, metalness: 0.2, clearcoat: 1, name: 'lampLens' });
     this.screen = new THREE.MeshStandardMaterial({ color: '#0a141c', emissive: '#2a6b9c', emissiveIntensity: 0.55, roughness: 0.2, name: 'cabScreen' });
@@ -191,7 +195,7 @@ export class CombineModel {
     );
     for (const s of [-1, 1]) {
       const x0 = s < 0 ? -bodyHW - 0.03 : bodyHW - 0.005;
-      b.add(sideExtrude(panel, x0, x0 + 0.035, 0.012), body);
+      b.add(sideExtrude(panel, x0, x0 + 0.035, 0.012), m.castIron);
       // juntas de puertas, bisagras y manijas
       const doors = 3;
       const zA0 = zA - 0.55;
@@ -274,7 +278,7 @@ export class CombineModel {
     for (const mesh of b.flush(this.root)) mesh.name = `combine-${(mesh.material as THREE.Material).name || 'mat'}`;
 
     // rejilla rotativa del radiador (gira al trabajar)
-    this.screenDisc.position.set(-(D.upperHW + 0.06), (yD + D.yE) / 2 + 0.12, D.zTankR - 0.78);
+    this.screenDisc.position.set(-(D.upperHW + 0.06), (yD + D.yE) / 2 - 0.02, D.zTankR - 0.78);
     this.root.add(this.screenDisc);
     const sd = new MatBatch(this.t);
     const r = Math.min(0.5, (D.yE - yD) / 2 - 0.08);
@@ -305,8 +309,8 @@ export class CombineModel {
     const y0 = D.yC0;
     const y1 = D.yC1;
     const nB = 12;
-    const bot = bulgedRect(hw, zR + 0.04, zF - 0.06, 0.1, 0.1, nB);
-    const top = bulgedRect(hw - 0.03, zR + 0.04, zF + 0.1, 0.16, 0.1, nB);
+    const bot = bulgedRect(hw, zR + 0.04, zF - 0.06, 0.18, 0.1, nB);
+    const top = bulgedRect(hw - 0.03, zR + 0.04, zF + 0.12, 0.26, 0.1, nB);
     // vidrios (loft con normales suaves: reflejo curvo en el frente)
     b.add(loft(bot, top, y0 + 0.05, y1 - 0.02), m.glass);
     // marco: banda inferior de goma y parantes
@@ -332,13 +336,13 @@ export class CombineModel {
       }
     }
     // techo: dos capas biseladas con alero al frente, luces de trabajo y baliza
-    const roof = bulgedRect(hw + 0.1, zR - 0.06, zF + 0.22, 0.12, 0.2, nB);
+    const roof = bulgedRect(hw + 0.12, zR - 0.06, zF + 0.36, 0.2, 0.22, nB);
     b.add(planExtrude(roof, y1 - 0.03, y1 + 0.11, 0.045), this.body);
     b.add(planExtrude(bulgedRect(hw - 0.05, zR + 0.15, zF - 0.1, 0.06, 0.2, nB), y1 + 0.1, y1 + 0.19, 0.035), this.body);
-    b.add(planExtrude(bulgedRect(hw + 0.06, zR - 0.02, zF + 0.18, 0.12, 0.18, nB), y1 - 0.06, y1 - 0.02, 0.01), dark);
+    b.add(planExtrude(bulgedRect(hw + 0.08, zR - 0.02, zF + 0.32, 0.2, 0.2, nB), y1 - 0.07, y1 - 0.02, 0.01), dark);
     for (let i = 0; i < 6; i++) {
       const x = -0.72 + (i * 1.44) / 5;
-      const zz = zF + 0.24 + 0.12 * (1 - (x / (hw + 0.1)) ** 2) - 0.02;
+      const zz = zF + 0.38 + 0.2 * (1 - (x / (hw + 0.12)) ** 2) - 0.03;
       b.box(0.17, 0.09, 0.07, dark, V(x, y1 + 0.04, zz - 0.02), undefined, 0.015);
       b.box(0.15, 0.07, 0.01, this.lens, V(x, y1 + 0.04, zz + 0.016), undefined, 0.004);
     }
@@ -353,11 +357,11 @@ export class CombineModel {
     // espejos: brazos desde los parantes A
     for (const s of [-1, 1]) {
       const a = V(s * (hw - 0.02), y1 - 0.12, zF + 0.02);
-      const c = V(s * (hw + 0.42), y1 - 0.02, zF + 0.12);
+      const c = V(s * (hw + 0.68), y1 - 0.02, zF + 0.2);
       b.rod(a, c, 0.018, dark, 8);
-      b.rod(V(s * (hw - 0.02), y0 + 0.9, zF - 0.02), V(s * (hw + 0.4), y1 - 0.25, zF + 0.1), 0.014, dark, 8);
-      b.box(0.08, 0.42, 0.22, m.plastic, V(s * (hw + 0.46), y1 - 0.2, zF + 0.1), [0, s * 0.25, 0], 0.03);
-      b.box(0.012, 0.38, 0.18, m.chrome, V(s * (hw + 0.42), y1 - 0.2, zF + 0.08), [0, s * 0.25, 0], 0.004);
+      b.rod(V(s * (hw - 0.02), y0 + 0.9, zF - 0.02), V(s * (hw + 0.66), y1 - 0.25, zF + 0.18), 0.014, dark, 8);
+      b.box(0.08, 0.44, 0.24, m.plastic, V(s * (hw + 0.72), y1 - 0.2, zF + 0.18), [0, s * 0.25, 0], 0.03);
+      b.box(0.012, 0.4, 0.2, m.chrome, V(s * (hw + 0.68), y1 - 0.2, zF + 0.16), [0, s * 0.25, 0], 0.004);
       // luz de trabajo en el brazo del espejo
       b.box(0.1, 0.07, 0.08, dark, V(s * (hw + 0.3), y1 - 0.03, zF + 0.13), undefined, 0.012);
       b.box(0.09, 0.055, 0.01, this.lens, V(s * (hw + 0.3), y1 - 0.03, zF + 0.17), undefined, 0.004);
@@ -405,78 +409,66 @@ export class CombineModel {
     const tw = D.upperHW - 0.03;
     const y0 = D.yD - 0.14;
     const yT = D.yT;
-    const prof = roundPoly(
-      [
-        [-tw, y0],
-        [tw, y0],
-        [tw, yT - 0.32],
-        [tw - 0.26, yT],
-        [-tw + 0.26, yT],
-        [-tw, yT - 0.32],
-      ],
-      [0.03, 0.03, 0.1, 0.06, 0.06, 0.1],
-      4,
-    );
-    b.add(frontExtrude(prof, D.zTankR, D.zTankF, 0.06), this.body);
-    // juntas de paneles verticales (graba) y refuerzos
+    const len = D.zTankF - D.zTankR;
+    // tolva: volumen con aristas de radio grande (sin cajas)
+    b.add(roundedBox(2 * tw, yT - y0, len, 0.28, 5), this.body, V(0, (yT + y0) / 2, (D.zTankF + D.zTankR) / 2));
+    // juntas de paneles verticales
     const nP = 4;
     for (let i = 1; i < nP; i++) {
-      const z = D.zTankR + ((D.zTankF - D.zTankR) * i) / nP;
-      for (const s of [-1, 1]) b.box(0.012, yT - y0 - 0.42, 0.014, dark, V(s * (tw + 0.002), (y0 + yT - 0.32) / 2, z), undefined, 0.003);
+      const z = D.zTankR + (len * i) / nP;
+      for (const s of [-1, 1]) b.box(0.012, yT - y0 - 0.75, 0.014, dark, V(s * (tw + 0.002), (y0 + yT) / 2 + 0.05, z), undefined, 0.003);
     }
-    // línea de diseño (banda grafito) a lo largo del cuerpo superior, tolva y motor
-    for (const sx of [-1, 1]) {
-      b.box(0.02, 0.06, D.zTankF - D.zEngR - 0.2, dark, V(sx * (tw + 0.004), yT - 0.62, (D.zTankF + D.zEngR) / 2), undefined, 0.008);
-      b.box(0.02, 0.025, D.zTankF - D.zEngR - 0.2, m.steel, V(sx * (tw + 0.008), y0 + 0.18, (D.zTankF + D.zEngR) / 2), undefined, 0.006);
-    }
+    // línea de diseño (banda grafito) a lo largo de tolva y motor
+    for (const sx of [-1, 1]) b.box(0.02, 0.06, D.zTankF - D.zEngR - 0.5, dark, V(sx * (tw + 0.004), yT - 0.62, (D.zTankF + D.zEngR) / 2), undefined, 0.008);
     // ventanillas de inspección en el frente de la tolva (se ven desde la cabina)
     for (const s of [-1, 1]) {
-      b.box(0.34, 0.24, 0.02, dark, V(s * 0.42, yT - 0.45, D.zTankF + 0.005), undefined, 0.02);
-      b.box(0.3, 0.2, 0.012, m.glass, V(s * 0.42, yT - 0.45, D.zTankF + 0.014), undefined, 0.01);
+      b.box(0.34, 0.24, 0.02, dark, V(s * 0.42, yT - 0.5, D.zTankF + 0.005), undefined, 0.02);
+      b.box(0.3, 0.2, 0.012, m.glass, V(s * 0.42, yT - 0.5, D.zTankF + 0.014), undefined, 0.01);
     }
-    // extensiones plegables (grafito) inclinadas hacia afuera y tapa interior oscura
-    const ext = 0.34;
-    const lz = D.zTankF - D.zTankR - 0.16;
+    // extensiones rebatibles (grafito) inclinadas hacia afuera, bien visibles sobre el techo; tapa interior oscura
+    const ext = 0.46;
+    const ang = 0.55;
+    const lz = len - 0.4;
     const zc = (D.zTankF + D.zTankR) / 2;
-    const xw = tw - 0.28;
-    b.box(2 * xw, 0.02, lz - 0.05, dark, V(0, yT + 0.01, zc), undefined, 0.006);
+    const xw = tw - 0.22;
+    b.box(2 * xw, 0.02, lz - 0.05, dark, V(0, yT + 0.005, zc), undefined, 0.006);
     for (const s of [-1, 1]) {
-      b.box(0.02, ext, lz, dark, V(s * (xw + Math.sin(0.4) * ext * 0.5), yT + Math.cos(0.4) * ext * 0.5, zc), [0, 0, -s * 0.4], 0.006);
-      b.box(2 * xw + 0.1, ext, 0.02, dark, V(0, yT + Math.cos(0.35) * ext * 0.5, zc + s * (lz / 2 + Math.sin(0.35) * ext * 0.5)), [s * 0.35, 0, 0], 0.006);
-      // nervios en las extensiones laterales
-      for (let i = 0; i < 4; i++) {
-        const z = D.zTankR + 0.4 + i * ((lz - 0.5) / 3);
-        b.box(0.03, ext * 0.9, 0.03, dark, V(s * (xw + Math.sin(0.4) * ext * 0.5 + 0.02), yT + Math.cos(0.4) * ext * 0.45, z), [0, 0, -s * 0.4], 0.006);
+      b.box(0.025, ext, lz, dark, V(s * (xw + Math.sin(ang) * ext * 0.5), yT + Math.cos(ang) * ext * 0.5, zc), [0, 0, -s * ang], 0.008);
+      b.box(2 * xw + 0.12, ext * 0.85, 0.025, dark, V(0, yT + Math.cos(ang) * ext * 0.42, zc + s * (lz / 2 + Math.sin(ang) * ext * 0.42)), [s * ang, 0, 0], 0.008);
+      // nervios y bisagras de las extensiones laterales
+      for (let i = 0; i < 5; i++) {
+        const z = zc - lz / 2 + 0.25 + i * ((lz - 0.5) / 4);
+        b.box(0.035, ext * 0.92, 0.035, dark, V(s * (xw + Math.sin(ang) * ext * 0.5 + 0.02), yT + Math.cos(ang) * ext * 0.46, z), [0, 0, -s * ang], 0.008);
+        b.add(cylinderZ(0.025, 0.14, seg(10, 5)), m.steel, V(s * xw, yT + 0.02, z));
       }
     }
     // escalera trasera derecha hasta la tolva
     const xl = tw + 0.08;
     for (let i = 0; i < 6; i++) b.box(0.05, 0.03, 0.4, m.galvanized, V(xl, D.yD + 0.3 + i * 0.22, D.zTankR + 0.35), undefined, 0.008);
     for (const t of [-1, 1]) b.rod(V(xl, D.yD + 0.15, D.zTankR + 0.35 + t * 0.21), V(xl, yT + 0.1, D.zTankR + 0.35 + t * 0.21), 0.018, m.galvanized, 8);
-    // ---------- sinfín de descarga plegado sobre el costado izquierdo
-    const xa = -(tw + 0.26);
-    const ya = yT - 0.22;
-    const zT = D.zTankR + 0.32;
-    const zS = D.zCabF + 0.02;
-    const zt = zT - 0.12;
-    b.add(cylinderZ(0.17, zS - zT - 0.35, seg(24, 10)), this.body, V(xa, ya, (zS + zT + 0.35) / 2 - 0.05));
-    for (const z of [zT + 0.9, zT + 2.1, zS - 0.55]) b.add(cylinderZ(0.19, 0.05, seg(24, 10)), dark, V(xa, ya, z));
-    // torreta vertical con codo curvo hacia adelante
-    b.add(new THREE.CylinderGeometry(0.19, 0.19, ya - D.yD - 0.45, seg(24, 10)), this.body, V(xa, (ya - 0.4 + D.yD + 0.05) / 2, zt));
-    const elbow = new THREE.CatmullRomCurve3([V(xa, ya - 0.42, zt), V(xa, ya - 0.18, zt + 0.02), V(xa, ya - 0.02, zt + 0.18), V(xa, ya, zt + 0.42)]);
-    b.add(new THREE.TubeGeometry(elbow, seg(14, 6), 0.18, seg(24, 10), false), this.body);
-    b.add(cylinderZ(0.2, 0.05, seg(24, 10)), dark, V(xa, ya, zt + 0.42));
-    b.add(new THREE.CylinderGeometry(0.24, 0.26, 0.22, seg(24, 10)), dark, V(xa, D.yD + 0.15, zT - 0.12));
-    // codo de la torreta: anillo de giro
-    b.add(new THREE.TorusGeometry(0.21, 0.025, seg(8, 4), seg(24, 10)).rotateX(Math.PI / 2), dark, V(xa, ya - 0.3, zT - 0.12));
-    // pico de descarga (grafito) mirando hacia abajo
-    b.add(new THREE.CylinderGeometry(0.16, 0.2, 0.35, seg(20, 8)), dark, V(xa, ya - 0.2, zS + 0.05));
-    b.add(new THREE.CylinderGeometry(0.17, 0.17, 0.05, seg(20, 8)).rotateX(Math.PI / 2), dark, V(xa, ya, zS - 0.04));
-    b.add(new THREE.SphereGeometry(0.175, seg(20, 8), seg(10, 5), 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2), dark, V(xa, ya, zS - 0.04));
-    // cuna de apoyo del sinfín (al costado de la cabina)
-    b.box(0.08, 0.5, 0.08, dark, V(xa + 0.08, ya - 0.42, D.zCabR - 0.05), undefined, 0.015);
-    b.box(0.36, 0.06, 0.16, dark, V(xa, ya - 0.2, D.zCabR - 0.05), undefined, 0.015);
-    b.rod(V(xa + 0.12, ya - 0.65, D.zCabR - 0.05), V(-tw + 0.02, D.yD + 0.4, D.zCabR - 0.05), 0.035, dark, 8);
+    // ---------- sinfín de descarga (Ø 0,35 m) plegado a lo largo del costado izquierdo, apoyado en la cola
+    const xa = -(tw + 0.24);
+    const ya = yT - 0.28;
+    const zt = D.zTankF - 0.32;
+    const zEnd = D.zEngR - 0.15;
+    const ra = 0.175;
+    b.add(new THREE.CylinderGeometry(ra + 0.01, ra + 0.01, ya - 0.42 - (D.yD - 0.2), seg(24, 10)), this.body, V(xa, (ya - 0.42 + D.yD - 0.2) / 2, zt));
+    b.add(new THREE.CylinderGeometry(ra + 0.07, ra + 0.09, 0.2, seg(24, 10)), dark, V(xa, D.yD - 0.15, zt));
+    b.add(new THREE.TorusGeometry(ra + 0.03, 0.025, seg(8, 4), seg(24, 10)).rotateX(Math.PI / 2), dark, V(xa, ya - 0.5, zt));
+    const elbow = new THREE.CatmullRomCurve3([V(xa, ya - 0.42, zt), V(xa, ya - 0.18, zt - 0.02), V(xa, ya - 0.02, zt - 0.18), V(xa, ya, zt - 0.42)]);
+    b.add(new THREE.TubeGeometry(elbow, seg(14, 6), ra, seg(24, 10), false), this.body);
+    const z0 = zt - 0.42;
+    b.add(cylinderZ(ra, z0 - zEnd, seg(24, 10)), this.body, V(xa, ya, (z0 + zEnd) / 2));
+    for (let i = 0; i < 4; i++) b.add(cylinderZ(ra + 0.02, 0.05, seg(24, 10)), dark, V(xa, ya, z0 - 0.02 - i * ((z0 - zEnd - 0.6) / 3)));
+    // pico de descarga en la punta trasera (grafito), mirando abajo
+    b.add(new THREE.SphereGeometry(ra + 0.005, seg(20, 8), seg(10, 5), 0, Math.PI * 2, 0, Math.PI / 2).rotateX(-Math.PI / 2), dark, V(xa, ya, zEnd));
+    b.add(new THREE.CylinderGeometry(ra - 0.02, ra + 0.02, 0.32, seg(20, 8)), dark, V(xa, ya - 0.2, zEnd - 0.06));
+    // cuna de apoyo en la cola y brazo intermedio
+    const zc2 = zEnd + 0.45;
+    b.box(0.42, 0.06, 0.18, dark, V(xa + 0.02, ya - ra - 0.04, zc2), undefined, 0.015);
+    for (const t of [-1, 1]) b.box(0.04, 0.2, 0.16, dark, V(xa + t * 0.2, ya - ra + 0.04, zc2), undefined, 0.01);
+    b.rod(V(xa + 0.1, ya - ra - 0.06, zc2), V(-tw + 0.05, D.yE - 0.55, zc2), 0.04, dark, 8);
+    b.rod(V(xa + 0.1, ya - ra - 0.06, zc2 + 0.05), V(-tw + 0.05, D.yE - 0.95, zc2 + 0.4), 0.03, dark, 8);
   }
 
   private buildEngine(b: MatBatch) {
@@ -486,19 +478,34 @@ export class CombineModel {
     const ew = D.upperHW - 0.03;
     const y0 = D.yD - 0.14;
     const yE = D.yE;
-    const prof = roundPoly(
+    b.add(roundedBox(2 * ew, yE - y0, D.zTankR - D.zEngR + 0.3, 0.24, 5), this.body, V(0, (yE + y0) / 2, (D.zTankR + D.zEngR - 0.3) / 2));
+    // capó trasero que cae en pendiente hacia la cola, con aristas de radio grande
+    const hood: P2[] = roundPoly(
       [
-        [-ew, y0],
-        [ew, y0],
-        [ew, yE - 0.1],
-        [ew - 0.25, yE],
-        [-ew + 0.25, yE],
-        [-ew, yE - 0.1],
+        [D.zEngR + 0.2, yE - 0.03],
+        [D.zEngR + 0.2, D.yD - 0.35],
+        [D.zE + 0.9, 1.5],
+        [D.zE + 0.62, 1.95],
       ],
-      [0.03, 0.03, 0.2, 0.08, 0.08, 0.2],
-      4,
+      [0.05, 0.12, 0.15, 0.32],
+      6,
     );
-    b.add(frontExtrude(prof, D.zEngR, D.zTankR - 0.02, 0.05), this.body);
+    b.add(sideExtrude(hood, -ew + 0.04, ew - 0.04, 0.16, [], 4), this.body);
+    // rejilla de salida de aire sobre la pendiente y luces de cola
+    const slope = Math.atan2(yE - 0.03 - 1.95, D.zEngR + 0.2 - (D.zE + 0.62));
+    const gzc = (D.zEngR + D.zE) / 2 + 0.3;
+    const gyc = 1.95 + ((gzc - (D.zE + 0.62)) / (D.zEngR + 0.2 - (D.zE + 0.62))) * (yE - 0.03 - 1.95);
+    b.box(2 * ew - 0.9, 0.025, 0.62, dark, V(0, gyc + 0.01, gzc), [-slope, 0, 0], 0.02);
+    for (let i = 0; i < 9; i++) {
+      const u = -0.27 + i * 0.0675;
+      b.box(2 * ew - 1.0, 0.03, 0.022, m.steel, V(0, gyc + 0.035 + u * Math.sin(slope), gzc + u * Math.cos(slope)), [-slope + 0.5, 0, 0], 0.004);
+    }
+    for (const s of [-1, 1]) {
+      const z = D.zE + 0.62;
+      b.box(0.24, 0.32, 0.08, dark, V(s * (ew - 0.3), 1.8, z - 0.02), undefined, 0.025);
+      b.box(0.18, 0.12, 0.012, m.lightRed, V(s * (ew - 0.3), 1.86, z - 0.065), undefined, 0.004);
+      b.box(0.18, 0.1, 0.012, m.lightAmber, V(s * (ew - 0.3), 1.72, z - 0.065), undefined, 0.004);
+    }
     // rejillas de lamas a ambos lados del compartimento del motor
     const gh = yE - y0 - 0.35;
     const gz = D.zTankR - D.zEngR - 0.5;
@@ -511,7 +518,7 @@ export class CombineModel {
     }
     // marco de la rejilla rotativa (lado izquierdo) y conducto
     const r = Math.min(0.5, (yE - D.yD) / 2 - 0.08);
-    const cy = (D.yD + yE) / 2 + 0.12;
+    const cy = (D.yD + yE) / 2 - 0.02;
     const cz = D.zTankR - 0.78;
     b.add(cylinderX(r + 0.07, 0.1, seg(40, 14)), dark, V(-(ew + 0.03), cy, cz));
     b.add(new THREE.TorusGeometry(r + 0.06, 0.025, seg(8, 4), seg(40, 14)).rotateY(Math.PI / 2), m.steel, V(-(ew + 0.08), cy, cz));
@@ -527,9 +534,6 @@ export class CombineModel {
     b.add(sideExtrude(roundPoly([[zf0, D.yD - 0.3], [zf0 - 0.9, D.yD - 0.3], [zf0 - 0.9, D.yD - 0.85], [zf0, D.yD - 0.85]], 0.05, 2), D.bodyHW, D.bodyHW + 0.32, 0.03), dark);
     for (let i = 0; i < 2; i++) b.box(0.3, 0.025, 0.22, m.galvanized, V(D.bodyHW + 0.2, 0.55 + i * 0.38, zf0 - 1.15), undefined, 0.005);
     b.rod(V(D.bodyHW + 0.34, 0.45, zf0 - 1.03), V(D.bodyHW + 0.34, D.yD - 0.3, zf0 - 1.03), 0.016, m.galvanized, 6);
-    // rejilla trasera del radiador (mira hacia atrás) y faros de trabajo traseros
-    b.box(2 * ew - 0.5, D.yE - D.yD - 0.25, 0.03, dark, V(0, (D.yE + D.yD) / 2 - 0.08, D.zEngR - 0.005), undefined, 0.02);
-    b.add(louverGrille(D.yE - D.yD - 0.35, 2 * ew - 0.6, 0.05, 0.05, 1, 0.6).rotateY(-Math.PI / 2), m.steel, V(0, (D.yE + D.yD) / 2 - 0.08, D.zEngR - 0.02));
   }
 
   private buildRear(b: MatBatch) {
@@ -537,24 +541,11 @@ export class CombineModel {
     const m = this.mats;
     const dark = m.paintDark;
     const hw = D.bodyHW + 0.16;
-    // capot trasero inclinado (separación) hasta la picadora
-    const hood: P2[] = roundPoly(
-      [
-        [D.zEngR + 0.3, D.yD - 0.2],
-        [D.zEngR + 0.3, D.yD - 0.7],
-        [D.zE + 0.9, 1.25],
-        [D.zE + 0.75, 1.95],
-        [D.zEngR - 0.25, D.yD - 0.16],
-      ],
-      [0.02, 0.05, 0.08, 0.12, 0.2],
-      5,
-    );
-    b.add(sideExtrude(hood, -hw, hw, 0.05), this.body);
     // picadora / esparcidor (grafito), con faldón y deflectores
     const ch: P2[] = roundPoly(
       [
-        [D.zE + 0.95, 2.0],
-        [D.zE + 0.2, 1.75],
+        [D.zE + 0.95, 1.6],
+        [D.zE + 0.2, 1.45],
         [D.zE + 0.05, 1.2],
         [D.zE + 0.25, 0.95],
         [D.zE + 0.95, 1.0],
@@ -568,15 +559,6 @@ export class CombineModel {
     for (let i = 0; i < 5; i++) {
       const x = -hw + 0.1 + (i * (2 * hw - 0.2)) / 4;
       b.box(0.012, 0.14, 0.45, dark, V(x, 0.8, D.zE + 0.25), [0, (i - 2) * 0.12, 0], 0.003);
-    }
-    // luces traseras (rojas y giro ámbar) y reflectores en las esquinas
-    for (const s of [-1, 1]) {
-      const z = D.zE + 0.75;
-      b.box(0.2, 0.3, 0.06, dark, V(s * (hw - 0.12), 2.15, z + 0.02), undefined, 0.02);
-      b.box(0.16, 0.12, 0.012, m.lightRed, V(s * (hw - 0.12), 2.2, z - 0.015), undefined, 0.004);
-      b.box(0.16, 0.1, 0.012, m.lightAmber, V(s * (hw - 0.12), 2.07, z - 0.015), undefined, 0.004);
-      b.box(0.14, 0.07, 0.06, dark, V(s * 0.45, D.yE - 0.05, D.zEngR - 0.02), undefined, 0.012);
-      b.box(0.12, 0.05, 0.01, this.lens, V(s * 0.45, D.yE - 0.05, D.zEngR - 0.055), undefined, 0.004);
     }
     // eje del esparcidor: dos discos con paletas (instanciado: giran)
     const disc = mergeAll([
@@ -761,8 +743,13 @@ export class CombineModel {
       const x0 = s < 0 ? -hw - 0.02 : hw - t + 0.02;
       b.add(sideExtrude(side, x0, x0 + t, 0.01), this.body);
       b.add(sideExtrude(side.map(([z, y]) => [z, y] as P2), s < 0 ? -hw + 0.01 : hw - 0.02, s < 0 ? -hw + 0.02 : hw - 0.01, 0.002), dark);
-      // nervios verticales y puerta de inspección en el costado
-      for (const zz of [0.25, Lf * 0.45, Lf * 0.75]) b.box(0.025, hF - 0.06, 0.05, this.body, V(s * (hw + 0.03), -hF / 2, zz), undefined, 0.008);
+      // chapa lateral nervada: nervios verticales, larguero y puerta de inspección
+      for (let i = 0; i < 7; i++) {
+        const zz = 0.15 + i * ((zTopF - sleeve - 0.25) / 6);
+        b.box(0.03, hF - 0.04, 0.045, this.body, V(s * (hw + 0.03), -hF / 2 - 0.02, zz), undefined, 0.008);
+      }
+      b.box(0.04, 0.07, zTopF - sleeve + 0.2, this.body, V(s * (hw + 0.035), -0.06, (zTopF - sleeve) / 2 - 0.1), undefined, 0.01);
+      b.box(0.04, 0.07, zBotF - sleeve + 0.1, this.body, V(s * (hw + 0.035), -hF + 0.04, (zBotF - sleeve) / 2 - 0.05), undefined, 0.01);
       b.box(0.02, hF * 0.55, 0.5, this.body, V(s * (hw + 0.025), -hF / 2, Lf * 0.6), undefined, 0.012);
       b.box(0.03, 0.08, 0.04, dark, V(s * (hw + 0.04), -hF / 2, Lf * 0.6 + 0.2), undefined, 0.008);
       // orejas de los cilindros de levante (abajo, al costado)
@@ -779,7 +766,17 @@ export class CombineModel {
     b.add(cylinderX(0.11, fw - 0.08, seg(22, 8)), m.steel, V(0, -hF + 0.2, zBotF - 0.22));
     // eje de pivote superior (sobresale a los costados)
     b.add(cylinderX(0.07, fw + 0.3, seg(18, 8)), m.steel, V(0, -0.08, -0.12));
-    b.flush(f);
+    // un poco más angosto adelante: ensancha hacia la trilla
+    for (const mesh of b.flush(f)) {
+      const pa = mesh.geometry.getAttribute('position');
+      for (let i = 0; i < pa.count; i++) {
+        const u = Math.min(1, Math.max(0, (zBotF - pa.getZ(i)) / Lf));
+        pa.setX(i, pa.getX(i) * (1 + 0.1 * u));
+      }
+      pa.needsUpdate = true;
+      mesh.geometry.computeBoundingBox();
+      mesh.geometry.computeBoundingSphere();
+    }
     // cadena: listones que avanzan por el piso hacia la trilla (instanciados)
     const slat = new THREE.BoxGeometry(fw - 0.12, 0.03, 0.05);
     this.t(slat);
@@ -963,7 +960,7 @@ export class CombineModel {
     if (!this.dyn.parent) this.root.add(this.dyn);
     const b = new MatBatch((g) => this.dynGeos.push(g));
     for (const s of [-1, 1]) {
-      const x = s * (D.fw / 2 + 0.07);
+      const x = s * (D.fw * 0.525 + 0.1);
       const base = V(x, D.py - D.hF - 0.32, D.zP + 0.02);
       const end = V(x, -D.hF - 0.06, D.Lf * 0.5).applyMatrix4(this.feeder.matrix);
       const dir = end.clone().sub(base);

@@ -55,7 +55,7 @@ controls.update();
 const mats = getMaterials();
 // el cabezal (y la máscara, que usa paintMain) es gris claro con cardanes amarillos
 setMachineColors('#c4c7c9', '#f0bc00');
-let spec: CombineSpec = { cls: 7, feederWidth: 1.4, mask: 'deere', paint: '#d9dbdc' };
+let spec: CombineSpec = { cls: 7, feederWidth: 1.4, mask: 'deere', paint: '#d4d7d9' };
 let model: CombineModel | null = null;
 let distance = 0;
 let working = false;

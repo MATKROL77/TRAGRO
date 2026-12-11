@@ -58,7 +58,7 @@ function ccw(pts: P2[]): P2[] {
   return a < 0 ? pts.slice().reverse() : pts;
 }
 
-function extrudeRaw(pts: P2[], depth: number, bevel: number, holes: P2[][] = []): THREE.BufferGeometry {
+function extrudeRaw(pts: P2[], depth: number, bevel: number, holes: P2[][] = [], bevelSegs = 2): THREE.BufferGeometry {
   const sh = shapeOf(ccw(pts));
   for (const h of holes) {
     const hp = ccw(h).slice().reverse();
@@ -74,7 +74,7 @@ function extrudeRaw(pts: P2[], depth: number, bevel: number, holes: P2[][] = [])
     bevelThickness: bv,
     bevelSize: bv,
     bevelOffset: -bv,
-    bevelSegments: bv > 1e-4 ? seg(2, 1) : 0,
+    bevelSegments: bv > 1e-4 ? seg(bevelSegs, 1) : 0,
     curveSegments: 1,
   });
   g.translate(0, 0, bv);
@@ -82,12 +82,13 @@ function extrudeRaw(pts: P2[], depth: number, bevel: number, holes: P2[][] = [])
 }
 
 /** Perfil lateral (z, y) extruido en X entre x0 y x1, con bisel. */
-export function sideExtrude(pts: P2[], x0: number, x1: number, bevel = 0.02, holes: P2[][] = []): THREE.BufferGeometry {
+export function sideExtrude(pts: P2[], x0: number, x1: number, bevel = 0.02, holes: P2[][] = [], bevelSegs = 2): THREE.BufferGeometry {
   const g = extrudeRaw(
     pts.map(([z, y]) => [-z, y] as P2),
     x1 - x0,
     bevel,
     holes.map((h) => h.map(([z, y]) => [-z, y] as P2)),
+    bevelSegs,
   );
   g.rotateY(Math.PI / 2);
   g.translate(x0, 0, 0);
