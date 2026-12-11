@@ -128,5 +128,27 @@
   "sim": {
     "speed": "Velocidad",
     "haH": "Capacidad"
+  },
+  "hotspots": {
+    "reel": {
+      "title": "Molinete orbital a leva",
+      "body": "Ø 1,08 m en dos tramos. Las púas entran al cultivo casi verticales y lo acompañan hasta las lonas: alimentación pareja y suave."
+    },
+    "belts": {
+      "title": "Lonas fijas y barra flexible",
+      "body": "Las lonas laterales llevan el cultivo al centro y la central lo entrega al sinfín del preembocador. Lonas fijas con barra de corte flexible y flotante: más durabilidad."
+    },
+    "cutter": {
+      "title": "Barra de corte flexible y flotante",
+      "body": "Copia el terreno para cortar bajo, con cajas de mando por cardán con zafe que sincronizan las cuchillas. Patín de ancho reducido: menos pisada."
+    },
+    "coupling": {
+      "title": "Preembocador con máscara adaptable",
+      "body": "La máscara se adapta a la cosechadora de cada marca. Transmisión principal por correa Gates Poly Chain GT Carbon y control del cabezal con el Wi-Fi Box en la cabina."
+    },
+    "wheels": {
+      "title": "Ruedas de apoyo",
+      "body": "Con pulmones neumáticos regulables. Opcionales en 30, 35 y 37 pies; de serie en 40, 42 y 45 pies."
+    }
   }
 }

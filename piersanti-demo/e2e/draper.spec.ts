@@ -65,6 +65,7 @@ test('recorrido completo: anchos, cosechadoras, opciones, precio = oráculo, ped
   // 1) anchos
   await goStep(page, 0, isMobile);
   for (const w of datos.widths) {
+    await page.locator('.model', { hasText: w.name }).evaluate((e) => e.scrollIntoView({ block: 'center' }));
     await page.locator('.model', { hasText: w.name }).click();
     await page.waitForTimeout(250);
     expect((await state(page)).config.model).toBe(w.id);
@@ -78,6 +79,7 @@ test('recorrido completo: anchos, cosechadoras, opciones, precio = oráculo, ped
     for (const m of b.models) {
       const card = optCard(page.locator(`[role=radiogroup][aria-label="Modelo ${b.name}"]`), m.name);
       const disabled = (await card.getAttribute('aria-disabled')) === 'true';
+      await card.evaluate((e) => e.scrollIntoView({ block: 'center' }));
       await card.click({ force: disabled });
       await page.waitForTimeout(150);
       const sel = (await state(page)).config.selections[`combine_${b.id}`];
@@ -105,6 +107,7 @@ test('recorrido completo: anchos, cosechadoras, opciones, precio = oráculo, ped
         for (const o of g.options) {
           const card = optCard(group, o.name);
           const disabled = (await card.getAttribute('aria-disabled')) === 'true';
+          await card.evaluate((e) => e.scrollIntoView({ block: 'center' }));
           await card.click({ force: disabled });
           await page.waitForTimeout(150);
           const sel = (await state(page)).config.selections[g.id];

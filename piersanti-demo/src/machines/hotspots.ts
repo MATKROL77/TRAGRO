@@ -3,6 +3,13 @@
  * configurador al que lleva "Configurar".
  */
 export const FAMILY_HOTSPOTS: Record<string, { id: string; step: string }[]> = {
+  draper: [
+    { id: 'reel', step: 'cutStep' },
+    { id: 'belts', step: 'feedStep' },
+    { id: 'cutter', step: 'cutStep' },
+    { id: 'coupling', step: 'combine' },
+    { id: 'wheels', step: 'feedStep' },
+  ],
   seeder: [
     { id: 'rowUnit', step: 'rowUnit' },
     { id: 'hoppers', step: 'hoppers' },
