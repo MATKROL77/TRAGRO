@@ -107,6 +107,7 @@ describe('draper DF2100 · modelo 3D', () => {
         const tb = m.box(true).expandByScalar(0.15);
         const tDrawn = visibleBox(m.root);
         expect(tb.containsBox(tDrawn), `transporte ${tDrawn.min.toArray()} ${tDrawn.max.toArray()} vs ${tb.min.toArray()} ${tb.max.toArray()}`).toBe(true);
+        expect(stats(m).calls, 'llamadas en transporte').toBeLessThanOrEqual(60);
         const hitch = m.getHitch(new THREE.Vector3());
         expect(hitch.z).toBeGreaterThan(tb.max.z - 0.5);
         m.applyPose(0, true);

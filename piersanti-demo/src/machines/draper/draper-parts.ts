@@ -170,7 +170,7 @@ export function tineGeo(len: number, r0: number, r1: number): THREE.BufferGeomet
   const g = new THREE.CylinderGeometry(r1, r0, len, seg(6, 4), 1);
   g.translate(0, -len / 2 - 0.02, 0);
   // abrazadera a la barra
-  const clamp = new THREE.CylinderGeometry(r0 * 1.9, r0 * 1.9, r0 * 3.2, seg(8, 4));
+  const clamp = new THREE.CylinderGeometry(0.033, 0.033, 0.04, seg(8, 4));
   clamp.rotateZ(Math.PI / 2);
   const m = mergeSimple([g, clamp]);
   return m;
@@ -233,18 +233,20 @@ export function mergeSimple(geos: THREE.BufferGeometry[]): THREE.BufferGeometry 
 /** Manojo de tallos cortados (3–5 tallos con espiga), apoyado acostado a lo largo de X. */
 export function cropBundleGeo(): THREE.BufferGeometry {
   const parts: THREE.BufferGeometry[] = [];
-  const n = 5;
+  const n = 7;
   for (let i = 0; i < n; i++) {
-    const len = 0.34 + (i % 3) * 0.05;
-    const st = new THREE.CylinderGeometry(0.0045, 0.0055, len, 4, 1);
-    st.rotateZ(Math.PI / 2 + (i - 2) * 0.09);
-    st.rotateY((i - 2) * 0.12);
-    st.translate(0, (i % 2) * 0.012, (i - 2) * 0.012);
+    const len = 0.36 + ((i * 7) % 5) * 0.025;
+    const oy = ((i * 3) % 4) * 0.008;
+    const oz = (i - 3) * 0.009;
+    const tilt = ((i % 3) - 1) * 0.035;
+    const st = new THREE.CylinderGeometry(0.004, 0.005, len, 4, 1);
+    st.rotateZ(Math.PI / 2 + tilt);
+    st.translate(((i * 5) % 3) * 0.02, oy, oz);
     parts.push(st);
-    const ear = new THREE.CylinderGeometry(0.012, 0.009, 0.08, 5, 1);
-    ear.rotateZ(Math.PI / 2 + (i - 2) * 0.09);
-    ear.rotateY((i - 2) * 0.12);
-    ear.translate(len / 2 + 0.03, (i % 2) * 0.012 + (i - 2) * 0.007, (i - 2) * 0.012 - (i - 2) * 0.006);
+    // espiga dorada en la punta
+    const ear = new THREE.CylinderGeometry(0.011, 0.008, 0.075, 5, 1);
+    ear.rotateZ(Math.PI / 2 + tilt);
+    ear.translate(len / 2 + 0.035 + ((i * 5) % 3) * 0.02, oy + tilt * (len / 2), oz);
     parts.push(ear);
   }
   return mergeSimple(parts);
