@@ -106,9 +106,10 @@ export function draperLayout(cfg: Configuration): DraperLayout {
   const sideBeltWidth = cutWidth / 2 - sideBeltInnerX;
   const shieldX = totalWidth / 2 - 0.12;
   const reelSectionLength = (cutWidth - 0.1) / DDIM.reelSections;
-  // sobre el carro va a lo largo: el largo es el del cabezal + lanza; el ancho, la profundidad del cabezal
+  // sobre el carro va a lo largo: el largo es el del cabezal + lanza; el ancho, el cabezal acostado
+  // (medido sobre el dibujo: 3,15 m, o 3,38 m con la puntera abridora, que sobresale)
   const transportDims = {
-    width: Math.round(Math.max(DDIM.depth, DDIM.trailerTrack + 0.5) * 100) / 100,
+    width: s.dividers === 'opener' ? 3.38 : 3.15,
     height: Math.round((DDIM.trailerDeckY + DDIM.backHeight + 0.35) * 100) / 100,
     length: Math.round((totalWidth + DDIM.trailerTongue + 0.4) * 100) / 100,
   };
