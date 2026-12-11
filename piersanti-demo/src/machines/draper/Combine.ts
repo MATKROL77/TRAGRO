@@ -70,6 +70,29 @@ export type CombineDims = ReturnType<typeof combineDims>;
 
 const DEFAULT_COUPLING_Y = 0.62;
 
+/**
+ * Suciedad y variación de tono procedurales (sin texturas): leve variación de tono por chapa, polvo y chorreaduras
+ * en lo bajo (coordenadas del objeto, para que no "resbale" cuando la cosechadora avanza). Usa spNoise del parche
+ * de pintura de materials.ts.
+ */
+const COMBINE_DIRT_GLSL = `#include <normal_fragment_maps>
+float cbGrime = 0.0;
+{
+  vec3 q = vCbObj;
+  float tone = spNoise(q * vec3(0.6, 1.4, 0.6));
+  diffuseColor.rgb *= 0.9 + 0.12 * tone;
+  // polvo que sube desde abajo y chorreaduras verticales (ruido estirado en Y)
+  float low = 1.0 - smoothstep(1.0, 3.9, q.y);
+  float streak = smoothstep(0.3, 0.8, spNoise(vec3((q.x + q.z) * 7.0, q.y * 0.45, q.z * 1.5)));
+  float blot = smoothstep(0.5, 0.95, spNoise(q * 2.2));
+  cbGrime = clamp(low * (0.3 + 0.7 * streak) + 0.3 * blot * low + 0.12 * blot, 0.0, 1.0);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.3, 0.23, 0.15), cbGrime * 0.9);
+  roughnessFactor = mix(roughnessFactor, 0.9, cbGrime * 0.8);
+}`;
+const COMBINE_DIRT_LIGHT = `#include <lights_physical_fragment>
+material.clearcoat *= 1.0 - cbGrime * 0.85;
+`;
+
 export class CombineModel {
   readonly root = new THREE.Group();
   /** máscara del preembocador: va en el mismo padre que `root`, en (0, alturaAcople, 0); la ubica `setCouplingHeight` */
@@ -121,8 +144,13 @@ export class CombineModel {
     const tb = mats.tractorBody;
     this.body = tb.clone();
     this.body.name = 'combineBody';
-    this.body.onBeforeCompile = tb.onBeforeCompile;
-    this.body.customProgramCacheKey = tb.customProgramCacheKey;
+    const base = tb.onBeforeCompile;
+    this.body.onBeforeCompile = (sh, r) => {
+      base.call(tb, sh, r);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCbObj;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCbObj = position;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCbObj;').replace('#include <normal_fragment_maps>', COMBINE_DIRT_GLSL).replace('#include <lights_physical_fragment>', COMBINE_DIRT_LIGHT);
+    };
+    this.body.customProgramCacheKey = () => 'combine-body-dirt';
     this.body.color.set(spec.paint);
     this.body.clearcoat = 0.6;
     this.body.clearcoatRoughness = 0.2;
@@ -415,14 +443,28 @@ export class CombineModel {
     const len = D.zTankF - D.zTankR;
     // tolva: volumen con aristas de radio grande (sin cajas)
     b.add(roundedBox(2 * tw, yT - y0, len, 0.28, 5), this.body, V(0, (yT + y0) / 2, (D.zTankF + D.zTankR) / 2));
-    // juntas de paneles verticales
-    const nP = 4;
-    for (let i = 1; i < nP; i++) {
-      const z = D.zTankR + (len * i) / nP;
-      for (const s of [-1, 1]) b.box(0.012, yT - y0 - 0.75, 0.014, dark, V(s * (tw + 0.002), (y0 + yT) / 2 + 0.05, z), undefined, 0.003);
+    // paneles laterales en relieve (juntas entre chapas), pliegue horizontal y bulones de las chapas
+    const nP = 3;
+    const pz0 = D.zTankR + 0.3;
+    const pz1 = D.zTankF - 0.3;
+    const pw = (pz1 - pz0 - 0.04 * (nP - 1)) / nP;
+    const py0 = y0 + 0.32;
+    const py1 = yT - 0.72;
+    for (const sx of [-1, 1]) {
+      for (let i = 0; i < nP; i++) {
+        const zc = pz0 + pw / 2 + i * (pw + 0.04);
+        b.box(0.024, py1 - py0, pw, this.body, V(sx * (tw + 0.008), (py0 + py1) / 2, zc), undefined, 0.012);
+        for (const yy of [py0 + 0.06, py1 - 0.06]) for (const zz of [zc - pw / 2 + 0.07, zc + pw / 2 - 0.07]) b.add(hexBolt(0.012, 0.012).rotateZ(Math.PI / 2), m.galvanized, V(sx * (tw + 0.024), yy, zz));
+      }
+      // pliegue: chapa doblada que corre a lo largo de tolva y motor (atrapa la luz)
+      b.box(0.05, 0.05, D.zTankF - D.zEngR - 0.55, this.body, V(sx * (tw + 0.012), yT - 0.56, (D.zTankF + D.zEngR) / 2), [0, 0, sx * 0.6], 0.012);
+      b.box(0.02, 0.035, D.zTankF - D.zEngR - 0.55, dark, V(sx * (tw + 0.006), y0 + 0.2, (D.zTankF + D.zEngR) / 2), undefined, 0.006);
     }
-    // línea de diseño (banda grafito) a lo largo de tolva y motor
-    for (const sx of [-1, 1]) b.box(0.02, 0.06, D.zTankF - D.zEngR - 0.5, dark, V(sx * (tw + 0.004), yT - 0.62, (D.zTankF + D.zEngR) / 2), undefined, 0.008);
+    // luces de trabajo en las esquinas delanteras de la tolva
+    for (const sx of [-1, 1]) {
+      b.box(0.16, 0.11, 0.09, dark, V(sx * (tw - 0.22), yT - 0.1, D.zTankF + 0.05), undefined, 0.015);
+      b.box(0.14, 0.09, 0.012, this.lens, V(sx * (tw - 0.22), yT - 0.1, D.zTankF + 0.1), undefined, 0.004);
+    }
     // ventanillas de inspección en el frente de la tolva (se ven desde la cabina)
     for (const s of [-1, 1]) {
       b.box(0.34, 0.24, 0.02, dark, V(s * 0.42, yT - 0.5, D.zTankF + 0.005), undefined, 0.02);
@@ -519,6 +561,18 @@ export class CombineModel {
       // tapa de motor: rejilla superior
       b.add(louverGrille(gz * 0.9, 0.5, 0.05, 0.06, 1, 0.5).rotateZ(Math.PI / 2), dark, V(s * 0.42, yE + 0.01, zc));
     }
+    // tapas laterales del motor: juntas, bisagras de piano arriba y cerraduras
+    for (const s of [-1, 1]) {
+      const x = s * (ew + 0.012);
+      const zA0 = D.zEngR + 0.18;
+      const zA1 = D.zTankR - 0.12;
+      b.box(0.014, 0.022, zA1 - zA0, dark, V(x, yE - 0.12, (zA0 + zA1) / 2), undefined, 0.004);
+      b.add(cylinderZ(0.016, zA1 - zA0 - 0.1, seg(8, 4)), m.steel, V(s * (ew + 0.022), yE - 0.1, (zA0 + zA1) / 2));
+      for (const z of [zA0 + 0.1, zA1 - 0.1]) b.box(0.03, 0.09, 0.05, dark, V(s * (ew + 0.02), y0 + 0.32, z), undefined, 0.008);
+      b.box(0.014, yE - y0 - 0.4, 0.022, dark, V(x, (yE + y0) / 2 + 0.02, zA0), undefined, 0.004);
+    }
+    // pasarela de chapa antideslizante sobre el motor, entre los pasamanos
+    b.add(planExtrude([[-ew + 0.25, D.zTankR - 0.2], [ew - 0.25, D.zTankR - 0.2], [ew - 0.25, D.zEngR + 0.3], [-ew + 0.25, D.zEngR + 0.3]], yE - 0.005, yE + 0.025, 0.008), m.galvanized);
     // marco de la rejilla rotativa (lado izquierdo) y conducto
     const r = Math.min(0.5, (yE - D.yD) / 2 - 0.08);
     const cy = (D.yD + yE) / 2 - 0.02;
@@ -545,18 +599,32 @@ export class CombineModel {
     const dark = m.paintDark;
     const hw = D.bodyHW + 0.16;
     // picadora / esparcidor (grafito), con faldón y deflectores
-    const ch: P2[] = roundPoly(
-      [
-        [D.zE + 0.95, 1.6],
-        [D.zE + 0.2, 1.45],
-        [D.zE + 0.05, 1.2],
-        [D.zE + 0.25, 0.95],
-        [D.zE + 0.95, 1.0],
-      ],
-      [0.05, 0.12, 0.08, 0.05, 0.03],
-      4,
-    );
-    b.add(sideExtrude(ch, -hw - 0.04, hw + 0.04, 0.04), dark);
+    // carcasa del picador: tambor horizontal con nervios, tapa de correa lateral y aletas de salida
+    const zc = D.zE + 0.55;
+    const yc = 1.3;
+    const drum = new THREE.CylinderGeometry(0.42, 0.42, 2 * hw + 0.08, seg(28, 10), 1, false);
+    drum.rotateZ(Math.PI / 2);
+    b.add(drum, dark, V(0, yc, zc));
+    b.add(sideExtrude(roundPoly([[zc + 0.45, yc + 0.42], [zc - 0.05, yc + 0.42], [zc - 0.05, yc - 0.42], [zc + 0.45, yc - 0.38]], 0.05, 2), -hw - 0.03, hw + 0.03, 0.03), dark);
+    for (const x of [-hw * 0.5, 0, hw * 0.5]) b.add(new THREE.TorusGeometry(0.43, 0.018, seg(6, 3), seg(28, 10), Math.PI * 1.2).rotateY(Math.PI / 2).rotateX(-Math.PI * 0.1), m.castIron, V(x, yc, zc));
+    for (const s of [-1, 1]) {
+      // tapa de la transmisión por correa del picador (alargada, sube hacia el capó)
+      const cov = roundPoly([[zc + 0.3, yc - 0.3], [zc - 0.25, yc - 0.3], [zc - 0.25, yc + 0.25], [zc + 0.9, yc + 0.62], [zc + 0.9, yc + 0.2]], [0.12, 0.12, 0.15, 0.12, 0.12], 4);
+      const x0 = s < 0 ? -hw - 0.11 : hw + 0.05;
+      b.add(sideExtrude(cov, x0, x0 + 0.06, 0.02), m.castIron);
+      for (const [zz, yy] of [[zc - 0.15, yc - 0.2], [zc - 0.15, yc + 0.15], [zc + 0.75, yc + 0.48], [zc + 0.75, yc + 0.28]]) b.add(hexBolt(0.012, 0.02).rotateZ(Math.PI / 2), m.galvanized, V(s * (hw + 0.115), yy, zz));
+    }
+    // boca de salida y aletas deflectoras (se ven desde atrás)
+    b.box(2 * hw - 0.1, 0.04, 0.5, dark, V(0, 0.96, D.zE + 0.2), [0.25, 0, 0], 0.01);
+    for (let i = 0; i < 7; i++) {
+      const x = -hw + 0.15 + (i * (2 * hw - 0.3)) / 6;
+      b.box(0.014, 0.2, 0.42, m.castIron, V(x, 0.86, D.zE + 0.18), [0.25, (i - 3) * 0.1, 0], 0.003);
+    }
+    // faros de trabajo traseros en la cola del capó
+    for (const s of [-1, 1]) {
+      b.box(0.16, 0.1, 0.08, dark, V(s * 0.45, 1.98, D.zE + 0.6), undefined, 0.015);
+      b.box(0.14, 0.08, 0.012, this.lens, V(s * 0.45, 1.98, D.zE + 0.555), undefined, 0.004);
+    }
     // plato del esparcidor
     b.add(planExtrude(roundPoly([[-hw - 0.05, D.zE + 0.75], [hw + 0.05, D.zE + 0.75], [hw + 0.05, D.zE], [-hw - 0.05, D.zE]], [0.03, 0.03, 0.25, 0.25], 4), 0.86, 0.9, 0.01), dark);
     for (let i = 0; i < 5; i++) {
@@ -670,7 +738,7 @@ export class CombineModel {
     const set = (R: number, W: number, x: number, grp: THREE.Group, lugH: number) => {
       const parts: Record<'tire' | 'rim' | 'dark', THREE.BufferGeometry[]> = { tire: [], rim: [], dark: [] };
       for (const s of [-1, 1]) {
-        const w = wheelSet(R, W, { outward: s, lugH, rimR: R * 0.62, segScale: this.detail < 1 ? Math.max(0.3, this.detail) : 1 });
+        const w = wheelSet(R, W, { outward: s, lugH, rimR: R * 0.62, segScale: Math.max(0.3, Math.min(0.7, this.detail)) });
         for (const g of [w.tire, w.lugs, w.rim, w.metal, w.dark]) g.translate(s * x, 0, 0);
         parts.tire.push(w.tire, w.lugs);
         parts.rim.push(w.metal);

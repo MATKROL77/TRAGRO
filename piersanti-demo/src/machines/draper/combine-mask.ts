@@ -61,17 +61,17 @@ export function buildMask(b: MatBatch, id: MaskId, fw: number, fh: number, M: Ma
   let outline: P2[];
   switch (id) {
     case 'cnh': {
-      const c = 0.12; // esquinas ochavadas
+      const c = 0.2; // esquinas ochavadas
       outline = [[-hw + c, -hh], [hw - c, -hh], [hw, -hh + c], [hw, hh - c], [hw - c, hh], [-hw + c, hh], [-hw, hh - c], [-hw, -hh + c]];
       break;
     }
     case 'claas': {
-      const tb = 0.07; // trapecio: más ancho abajo
+      const tb = 0.22; // trapecio: más ancho abajo
       outline = roundPoly([[-hw - tb / 2, -hh], [hw + tb / 2, -hh], [hw - tb / 2, hh], [-hw + tb / 2, hh]], 0.04, 3);
       break;
     }
     case 'agco':
-      outline = roundPoly([[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]], 0.14, 5);
+      outline = roundPoly([[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]], 0.24, 6);
       break;
     case 'nacional':
       outline = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]];
@@ -81,6 +81,9 @@ export function buildMask(b: MatBatch, id: MaskId, fw: number, fh: number, M: Ma
   }
   const hole = roundPoly([[-ow, -oh], [ow, -oh], [ow, oh], [-ow, oh]], 0.05, 3);
   b.add(frontExtrude(outline, 0.012, 0.03, 0.006, [hole]), M.frame);
+  // reborde oscuro del contorno (del lado del embocador): deja leer la silueta de cada marco contra el cabezal gris
+  const inset = outline.map(([x, y]) => [x * (1 - 0.05 / hw), y * (1 - 0.05 / hh)] as P2);
+  b.add(frontExtrude(outline, 0.0, 0.014, 0.003, [inset]), M.steel);
   // pestaña perimetral de la boca (tubo de chapa hacia el cabezal) y refuerzos
   const lip = roundPoly([[-ow - 0.02, -oh - 0.02], [ow + 0.02, -oh - 0.02], [ow + 0.02, oh + 0.02], [-ow - 0.02, oh + 0.02]], 0.06, 3);
   b.add(frontExtrude(lip, 0.03, T, 0.005, [hole]), M.frame);
@@ -103,7 +106,7 @@ export function buildMask(b: MatBatch, id: MaskId, fw: number, fh: number, M: Ma
       // gancho superior continuo (canal en C a todo el ancho) + dos trabas de perno vertical en las esquinas bajas
       const L = w - 0.14;
       b.box(L, 0.025, 0.2, M.steel, V(0, hh + 0.02, -0.06), undefined, 0.006);
-      b.box(L, 0.1, 0.02, M.steel, V(0, hh - 0.02, -0.15), undefined, 0.005);
+      b.box(L, 0.2, 0.025, M.steel, V(0, hh - 0.07, -0.15), undefined, 0.005);
       b.box(L, 0.08, 0.04, M.frame, V(0, hh - 0.03, 0.03), undefined, 0.006);
       for (const s of [-1, 1]) {
         const x = s * (hw - 0.13);
@@ -122,8 +125,8 @@ export function buildMask(b: MatBatch, id: MaskId, fw: number, fh: number, M: Ma
       // dos bolsillos-gancho separados arriba, trabas de gancho abajo con palanca del lado izquierdo
       for (const s of [-1, 1]) {
         const x = s * (hw - 0.27);
-        b.box(0.22, 0.03, 0.22, M.steel, V(x, hh + 0.03, -0.06), undefined, 0.006);
-        b.box(0.22, 0.14, 0.025, M.steel, V(x, hh - 0.04, -0.16), undefined, 0.006);
+        b.box(0.3, 0.035, 0.24, M.steel, V(x, hh + 0.03, -0.06), undefined, 0.006);
+        b.box(0.3, 0.22, 0.03, M.steel, V(x, hh - 0.08, -0.17), undefined, 0.006);
         for (const t of [-1, 1]) b.box(0.02, 0.2, 0.24, M.frame, V(x + t * 0.11, hh - 0.04, -0.03), undefined, 0.004);
         // traba inferior en gancho
         b.box(0.12, 0.16, 0.12, M.frame, V(s * (hw - 0.22), -hh + 0.05, -0.02), undefined, 0.01);
@@ -142,8 +145,8 @@ export function buildMask(b: MatBatch, id: MaskId, fw: number, fh: number, M: Ma
     }
     case 'claas': {
       // silla central ancha con caño redondo, cerrojos horizontales deslizantes a los costados de la base
-      b.add(cylinderX(0.045, 0.62, seg(18, 8)), M.steel, V(0, hh + 0.02, -0.07));
-      b.box(0.66, 0.02, 0.16, M.frame, V(0, hh + 0.07, -0.05), undefined, 0.005);
+      b.add(cylinderX(0.06, 0.8, seg(18, 8)), M.steel, V(0, hh + 0.04, -0.08));
+      b.box(0.86, 0.025, 0.2, M.steel, V(0, hh + 0.11, -0.06), undefined, 0.005);
       for (const t of [-1, 1]) {
         const plate: P2[] = [[0, -0.12], [0, 0.12], [-0.09, 0.12], [-0.17, 0.04], [-0.17, -0.12]];
         const g = frontExtrude(plate, -0.01, 0.01, 0.003);
@@ -168,7 +171,7 @@ export function buildMask(b: MatBatch, id: MaskId, fw: number, fh: number, M: Ma
       // dos ganchos inclinados hacia atrás a media distancia, una traba central abajo con manija
       for (const s of [-1, 1]) {
         const x = s * w * 0.22;
-        const hk: P2[] = [[0, 0], [0.02, 0.16], [-0.14, 0.2], [-0.18, 0.16], [-0.06, 0.12], [-0.05, 0]];
+        const hk: P2[] = ([[0, 0], [0.02, 0.16], [-0.14, 0.2], [-0.18, 0.16], [-0.06, 0.12], [-0.05, 0]] as P2[]).map(([a, c]) => [a * 1.5, c * 1.5] as P2);
         const g = frontExtrude(hk, -0.035, 0.035, 0.006);
         g.rotateY(-Math.PI / 2);
         b.add(g, M.steel, V(x, hh - 0.08, 0.02));
@@ -189,11 +192,11 @@ export function buildMask(b: MatBatch, id: MaskId, fw: number, fh: number, M: Ma
       // postes laterales gruesos que sobresalen arriba, caño superior a todo el ancho con dos chapas-gancho en los
       // extremos, y dos pernos grandes abajo con tuerca
       for (const s of [-1, 1]) {
-        b.box(0.1, h + 0.16, 0.08, M.frame, V(s * (hw - 0.05), 0.08, 0.04), undefined, 0.01);
+        b.box(0.1, h + 0.36, 0.08, M.steel, V(s * (hw - 0.05), 0.18, 0.04), undefined, 0.01);
         const hk: P2[] = [[0, 0], [0, 0.12], [-0.12, 0.12], [-0.16, 0.06], [-0.1, 0.05], [-0.06, 0.0]];
         const g = frontExtrude(hk, -0.012, 0.012, 0.003);
         g.rotateY(-Math.PI / 2);
-        b.add(g, M.steel, V(s * (hw - 0.05), hh + 0.04, 0.0));
+        b.add(g, M.steel, V(s * (hw - 0.05), hh + 0.24, 0.0));
         // perno inferior pasante con tuerca
         b.box(0.14, 0.12, 0.1, M.frame, V(s * (hw - 0.2), -hh + 0.02, -0.04), undefined, 0.01);
         b.add(cylinderZ(0.024, 0.26, seg(12, 6)), M.steel, V(s * (hw - 0.2), -hh + 0.02, -0.06));
@@ -203,10 +206,10 @@ export function buildMask(b: MatBatch, id: MaskId, fw: number, fh: number, M: Ma
         const holes = [-0.12, 0, 0.12].map((y) => roundPoly([[0.035, y - 0.02], [0.075, y - 0.02], [0.075, y + 0.02], [0.035, y + 0.02]], 0.019, 3).map(([x2, yy]) => [s * (hw + x2), yy] as P2));
         b.add(frontExtrude(ear.map(([x2, y]) => [s * (hw + x2), y] as P2), 0.015, 0.04, 0.004, holes), M.frame);
       }
-      b.add(cylinderX(0.05, w - 0.2, seg(18, 8)), M.frame, V(0, hh + 0.04, -0.02));
+      b.add(cylinderX(0.05, w - 0.2, seg(18, 8)), M.frame, V(0, hh + 0.24, -0.02));
       boltRow(hh - 0.07, 3, -0.45, 0.45);
       boltRow(-hh + 0.07, 3, -0.45, 0.45);
-      hook = V(hw - 0.05, hh + 0.1, -0.06);
+      hook = V(hw - 0.05, hh + 0.3, -0.06);
       break;
     }
   }
