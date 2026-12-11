@@ -21,7 +21,7 @@ import type { CartModel } from '../machines/cart/CartModel';
 import type { SprayerModel } from '../machines/sprayer/SprayerModel';
 import type { Notice } from '../domain/types';
 
-const PRESETS: CamPreset[] = ['front34', 'side', 'rear', 'top', 'rowUnit', 'hoppers', 'ground'];
+const PRESETS: CamPreset[] = ['front34', 'front', 'coupling', 'belts', 'side', 'top', 'ground'];
 
 export function ViewerToolbar() {
   const t = useT();
@@ -92,7 +92,7 @@ export function ViewerToolbar() {
         </button>
         {camOpen && (
           <div className="pop pop-up" role="menu">
-            {PRESETS.filter((p) => (p !== 'ground' || scene === 'field') && (seeder || (p !== 'rowUnit' && p !== 'hoppers'))).map((p) => (
+            {PRESETS.filter((p) => (p !== 'ground' || scene === 'field') && (scene !== 'road' || p === 'front34' || p === 'side' || p === 'top')).map((p) => (
               <button key={p} role="menuitem" type="button" onClick={() => { st().requestCam(p); setCamOpen(false); touchInteraction(); }}>
                 {t(`toolbar.cam.${p}`)}
               </button>

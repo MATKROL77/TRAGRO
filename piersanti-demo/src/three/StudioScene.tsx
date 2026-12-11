@@ -10,8 +10,8 @@ import { QUALITY_PRESETS } from '../render-kit/quality';
 import { ModelContactShadows, SharedEnvironment, useExposure } from '../render-kit/lighting';
 
 /** Colores del estudio: el piso y la niebla terminan en el mismo tono que la base del fondo. */
-const STUDIO_TOP = '#f8f3ea';
-const STUDIO_FLOOR = '#ece1d1';
+const STUDIO_TOP = '#f3f5f8';
+const STUDIO_FLOOR = '#dfe3e8';
 
 /** Luz principal con sombra ajustada al tamaño de la máquina. */
 export function KeyLight({ intensity = 2.2, position = [6, 11, 7] as [number, number, number], color = '#fff6ea' }) {
@@ -67,8 +67,8 @@ function StudioFloor() {
     c.width = c.height = 256;
     const ctx = c.getContext('2d')!;
     const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-    g.addColorStop(0, '#fbf6ee');
-    g.addColorStop(0.12, '#f4ebde');
+    g.addColorStop(0, '#f6f8fa');
+    g.addColorStop(0.12, '#eceff3');
     g.addColorStop(0.45, STUDIO_FLOOR);
     g.addColorStop(1, STUDIO_FLOOR);
     ctx.fillStyle = g;
@@ -183,7 +183,7 @@ export function StudioScene() {
       {/* luz de producto: clave cálida a ~45° (adelante a la izquierda) con sombra marcada, relleno frío débil
           del lado opuesto y contorno desde atrás. El entorno HDR baja para que se note el contraste sol/sombra. */}
       <hemisphereLight args={['#ffffff', '#b9b5ad', 0.16]} />
-      <KeyLight intensity={3.4} position={[-8.5, 12, 8.5]} color="#ffe6c4" />
+      <KeyLight intensity={3.4} position={[-8.5, 12, 8.5]} color="#fff1df" />
       <directionalLight position={[9, 4, 5]} intensity={0.32} color="#dfe8ff" />
       {/* luz de contorno: separa la silueta de la máquina del fondo */}
       <directionalLight position={[3, 7, -11]} intensity={1.15} color="#f2f6ff" />

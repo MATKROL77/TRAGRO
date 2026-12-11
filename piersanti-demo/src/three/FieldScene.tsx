@@ -176,7 +176,7 @@ function MachineSim() {
   useFrame((_, dt) => {
     const st = useStore.getState();
     const fam = st.config.family;
-    const moves = fam === 'header' || fam === 'sprayer';
+    const moves = fam === 'header' || fam === 'sprayer' || fam === 'draper';
     const p = st.machineParams[fam] ?? {};
     const kmh = moves ? (p.speedKmh ?? 6) : 0;
     const target = st.sowing && st.pose === 'work' ? kmh / 3.6 : 0;

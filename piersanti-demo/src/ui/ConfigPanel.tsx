@@ -7,8 +7,9 @@ import { catalogOf, getGroup, getModel, rowsRange, usesRows, widthM } from '../d
 import { isGroupVisible, optionStatus } from '../domain/rules';
 import { fromPrice, optionPrice, recommendedPrice } from '../domain/pricing';
 import { checkTransport } from '../domain/transport';
-import { useMachineWarnings, useTransportCheck } from './hooks';
-import { IconBack, IconChevron, IconInfo, IconWarn, IconCheck } from './icons';
+import { useMachineWarnings } from './hooks';
+import { IconBack, IconChevron, IconInfo, IconWarn, IconCheck, IconTractor } from './icons';
+import { draperLayout } from '../machines/draper/layout';
 import brand from '../config/brand.json';
 import ral from '../config/ral.json';
 import type { Lang } from '../domain/types';
@@ -66,9 +67,11 @@ function OptionCard({ group, option }: { group: string; option: string }) {
         {road}
         {def.leadTimeDays ? <span className="opt-lead">{t('status.leadTime', { days: def.leadTimeDays })}</span> : null}
       </span>
-      <span className="opt-price">
-        <PriceTag amount={price} standard={def.standard} />
-      </span>
+      {!group.startsWith('combine') && (
+        <span className="opt-price">
+          <PriceTag amount={price} standard={def.standard} />
+        </span>
+      )}
     </button>
   );
 }
@@ -97,43 +100,29 @@ function RoadWarning({ group, option }: { group: string; option: string }) {
   );
 }
 
-/** Resumen del chequeo de ruta, arriba del paso donde se decide cómo viaja (con la opción que lo mejora). */
-function TransportCheckCard({ groups }: { groups: string[] }) {
+/** Cómo viaja: a lo largo sobre su carro (de serie). Sin semáforo legal: la normativa no está verificada. */
+function TrailerCard() {
   const t = useT();
   const f = useFmt();
-  const chk = useTransportCheck();
   const config = useStore((s) => s.config);
-  const profile = useStore((s) => s.transportProfile);
-  const select = useStore((s) => s.select);
-  const order = { green: 0, yellow: 1, red: 2 };
-  // la mejor alternativa (una sola opción distinta) dentro de los grupos de ruta del paso
-  const alt = useMemo(() => {
-    let best: { group: string; option: string; level: number } | null = null;
-    for (const g of groups) {
-      const def = getGroup(g);
-      if (!def) continue;
-      for (const o of def.options) {
-        if (o.id === config.selections[g] || optionStatus(config, g, o.id).state === 'disabled') continue;
-        const lv = order[checkTransport({ ...config, selections: { ...config.selections, [g]: o.id } }, profile).level];
-        if (lv < order[chk.level] && (!best || lv < best.level)) best = { group: g, option: o.id, level: lv };
-      }
-    }
-    return best;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [config, profile, chk.level, groups.join()]);
-  const other = alt?.option ?? '';
-  const better = !!alt;
+  const d = draperLayout(config).transportDims;
+  const scene = useStore((s) => s.scene);
   return (
-    <div id="transport-check" className={`tr-card tr-${chk.level}`} role={chk.level === 'red' ? 'alert' : 'status'}>
+    <div className="tr-card trailer-card">
       <div className="tr-card-head">
-        <span className={`light light-${chk.level}`} aria-hidden />
-        <strong>{t(`price.road.${chk.level}`)}</strong>
-        <span className="tr-dims">{f.q(chk.width.value, 'length', 2)} × {f.q(chk.height.value, 'length', 2)}</span>
+        <IconTractor size={18} />
+        <strong>{t('transport.trailerTitle')}</strong>
       </div>
-      <p>{t(`transport.${chk.level}`)}</p>
-      {better && (
-        <button type="button" className="btn btn-secondary btn-xs" onClick={() => select(alt!.group, other)}>
-          {t('transport.switchTo', { mode: t(`options.${alt!.group}.${other}.name`) })}
+      <p>{t('transport.trailerBody')}</p>
+      <dl className="trailer-dims">
+        <div><dt>{t('transport.width')}</dt><dd>{f.q(d.width, 'length', 2)}</dd></div>
+        <div><dt>{t('transport.height')}</dt><dd>{f.q(d.height, 'length', 2)}</dd></div>
+        <div><dt>{t('transport.lengthTrailer')}</dt><dd>{f.q(d.length, 'length', 2)}</dd></div>
+      </dl>
+      <p className="muted tiny">{t('transport.trailerNote')}</p>
+      {scene !== 'road' && (
+        <button type="button" className="btn btn-secondary btn-xs" onClick={() => useStore.getState().setScene('road')}>
+          {t('transport.seeOnRoad')}
         </button>
       )}
     </div>
@@ -443,7 +432,6 @@ export function ConfigPanel() {
   const family = useStore((s) => s.config.family);
   const steps = catalogOf(family).steps;
   const cur = steps[Math.min(step, steps.length - 1)];
-  const roadGroups = cur.groups.filter((g) => g === 'transport' || getGroup(g)?.road);
   const go = (i: number) => {
     setStep(i);
     const f = steps[i].focus;
@@ -472,7 +460,7 @@ export function ConfigPanel() {
         <motion.div key={cur.id} initial={{ opacity: 0.35, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.14, ease: 'easeOut' }}>
           {cur.id === 'model' && <StepModel />}
           {cur.id === 'rows' && <StepRows />}
-          {(cur.id === 'transport' || roadGroups.length > 0) && <TransportCheckCard groups={roadGroups} />}
+          {cur.id === 'transport' && <TrailerCard />}
           <WarningsCard groups={cur.groups} />
           {cur.id === 'custom' && <StepCustom />}
           {cur.groups.map((g) => (

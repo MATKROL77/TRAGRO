@@ -11,7 +11,7 @@ import brand from '../config/brand.json';
 import { quickGuess, type QualityLevel } from '../render-kit/quality';
 
 export type SceneId = 'studio' | 'field' | 'road';
-export type CamPreset = 'front34' | 'side' | 'rear' | 'top' | 'rowUnit' | 'hoppers' | 'ground';
+export type CamPreset = 'front34' | 'front' | 'coupling' | 'belts' | 'side' | 'rear' | 'top' | 'rowUnit' | 'hoppers' | 'ground';
 export type ModalId = null | 'summary' | 'quote' | 'compare';
 export type Quality = QualityLevel;
 

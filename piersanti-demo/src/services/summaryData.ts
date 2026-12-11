@@ -59,16 +59,11 @@ export function buildSummary(cfg: Configuration, field: FieldParams, lang: Lang,
       lines.push({ label: t(`groups.${g.id}.name`), value: t(`options.${g.id}.${o}.name`), amount: optionPrice(cfg, g.id, o) || null });
     }
   }
-  const colorName = (code: string, hex: string) => (code.startsWith('brand') ? `${t('custom.brandColors')} (${hex})` : `${code} (${hex})`);
-  lines.push({ label: t('custom.mainColor'), value: colorName(cfg.colors.mainRal, cfg.colors.main), amount: price.lines.find((l) => l.key === 'customPaint')?.amount ?? null });
-  lines.push({ label: t('custom.accentColor'), value: colorName(cfg.colors.accentRal, cfg.colors.accent), amount: null });
-  if (cfg.text.trim()) lines.push({ label: t('custom.text'), value: cfg.text, amount: price.lines.find((l) => l.key === 'customText')?.amount ?? null });
   if (hidePrices) lines.forEach((l) => (l.amount = null));
   const tLines = [
-    { label: t('transport.width'), value: q(chk.width.value, 'length', 2), level: chk.width.level },
-    { label: t('transport.height'), value: q(chk.height.value, 'length', 2), level: chk.height.level },
-    { label: t(cfg.family === 'seeder' ? 'transport.machineLength' : 'transport.machineLengthAny'), value: q(chk.machineLength, 'length', 2), level: 'green' },
-    { label: t('transport.length'), value: q(chk.length.value, 'length', 2), level: chk.length.level },
+    { label: t('transport.width'), value: q(chk.width.value, 'length', 2), level: 'green' },
+    { label: t('transport.height'), value: q(chk.height.value, 'length', 2), level: 'green' },
+    { label: t('transport.lengthTrailer'), value: q(chk.machineLength, 'length', 2), level: 'green' },
   ];
   const common = {
     number: configNumber(cfg, brand.short),
@@ -77,8 +72,8 @@ export function buildSummary(cfg: Configuration, field: FieldParams, lang: Lang,
     machine: slugOf(cfg.family),
     lines,
     transport: tLines,
-    transportMsg: `${t(`transport.mode.${chk.mode}`)} — ${t(`transport.${chk.level}`)}`,
-    transportLevel: chk.level,
+    transportMsg: t('transport.trailerBody'),
+    transportLevel: 'green',
     total: price.total,
     totalText: hidePrices ? t('price.hidden') : formatMoney(price.total, lang),
     legend: t(destination === 'export' ? 'price.legendExport' : 'price.legendLocal'),

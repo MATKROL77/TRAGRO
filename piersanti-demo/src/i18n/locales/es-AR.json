@@ -1360,19 +1360,27 @@
     "optLen": {
       "yellow": "En ruta mide {w} × {h} y el conjunto con el vehículo llega a {l} de largo: circula como maquinaria especial (balizas, horarios y permisos).",
       "red": "En ruta mide {w} × {h} y el conjunto con el vehículo llega a {l} de largo: necesita permiso especial y escolta."
-    }
+    },
+    "trailerTitle": "Carro de transporte Piersanti · incluido",
+    "trailerBody": "El cabezal viaja a lo largo sobre su propio carro: estructura reforzada, avantrén, ruedas duales, ejes reforzados y paragolpes con luces reglamentarias.",
+    "lengthTrailer": "Largo con el carro",
+    "trailerNote": "Medidas del dibujo (aproximadas). Para circular por ruta se aplica la normativa de maquinaria agrícola vigente.",
+    "seeOnRoad": "Verlo en la ruta"
   },
   "toolbar": {
     "cameras": "Cámaras",
     "scenes": "Escenas",
     "cam": {
-      "front34": "3/4 delantero",
+      "front34": "General",
       "side": "Lateral",
       "rear": "Trasera",
       "top": "Superior",
       "rowUnit": "Cuerpo de siembra",
       "hoppers": "Tolvas",
-      "ground": "A ras del suelo"
+      "ground": "Cosechando",
+      "front": "De frente",
+      "coupling": "Detalle del acople",
+      "belts": "Detalle de las lonas"
     },
     "env": {
       "studio": "Estudio",
@@ -1381,9 +1389,9 @@
     },
     "sow": "Ver cosechando",
     "stopSow": "Detener",
-    "fold": "Plegar para transporte",
-    "unfold": "Posición de trabajo",
-    "toTransport": "Pasar a transporte",
+    "fold": "Cargar en el carro",
+    "unfold": "Bajar del carro",
+    "toTransport": "Cargar en el carro",
     "detail": "Ver cuerpo de siembra",
     "exitDetail": "Volver a la máquina",
     "explode": "Despiece",
@@ -1401,10 +1409,10 @@
     },
     "more": "Más",
     "drive": "Andar por la ruta",
-    "folding": "Plegando…",
-    "unfolding": "Desplegando…",
+    "folding": "Cargando en el carro…",
+    "unfolding": "Bajando del carro…",
     "refining": "Refinando la imagen…",
-    "dims": "Cotas de transporte"
+    "dims": "Cotas"
   },
   "hotspots": {
     "coulter": {

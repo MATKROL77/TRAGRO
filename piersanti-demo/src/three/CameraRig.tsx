@@ -164,6 +164,20 @@ export function presetShot(p: CamPreset, aspect: number, scene: string, opts: Sh
       return fitPoints(pts, new THREE.Vector3(0.22, 0.42, -0.9), aspect, pads, 1.08);
     case 'top':
       return fitPoints(pts, new THREE.Vector3(0, 1, 0.02), aspect, pads, 1.06);
+    case 'front':
+      return fitPoints(pts, new THREE.Vector3(0.02, 0.2, 1), aspect, pads, 1.06, 6);
+    case 'coupling': {
+      // espalda del cabezal: preembocador, máscara y embocador de la cosechadora
+      const a = anchorPos('cam-coupling') ?? new THREE.Vector3(0, 0.8, 0);
+      const box = new THREE.Box3(new THREE.Vector3(a.x - 1.9, Math.max(0, a.y - 0.8), a.z - 2.2), new THREE.Vector3(a.x + 1.9, a.y + 1.1, a.z + 1.0));
+      return fitShot(box, new THREE.Vector3(0.75, 0.42, -0.62), aspect, pads, 1.05, 3.2);
+    }
+    case 'belts': {
+      // lonas laterales y central desde arriba y adelante
+      const a = anchorPos('cam-belts') ?? new THREE.Vector3(2, 0.3, 1);
+      const box = new THREE.Box3(new THREE.Vector3(-0.6, 0, a.z - 0.9), new THREE.Vector3(a.x + 2.2, a.y + 0.9, a.z + 1.4));
+      return fitShot(box, new THREE.Vector3(0.35, 0.9, 0.55), aspect, pads, 1.05, 3.2);
+    }
     case 'rowUnit': {
       const t = new THREE.Vector3(midRowX, 0.48, -0.42);
       if (useStore.getState().detail) {
@@ -206,6 +220,14 @@ function zoneBox(zone: string): THREE.Box3 | null {
 }
 
 const ZONES: Record<string, string> = {
+  coupling: 'cam-coupling',
+  reel: 'cam-reel',
+  belts: 'cam-belts',
+  cutter: 'hs-cutter',
+  divider: 'hs-divider',
+  auger: 'hs-auger',
+  sensor: 'hs-cutter',
+  trailer: 'hs-wheels',
   transport: 'hs-transport',
   wheels: 'hs-transport',
   hoppers: 'hs-hoppers',
@@ -319,6 +341,13 @@ export function CameraRig() {
     if (focusRequest.zone === 'overview') {
       returnTo.current = null;
       const id = requestAnimationFrame(() => go(shot('front34'), 1.4));
+      return () => cancelAnimationFrame(id);
+    }
+    if (focusRequest.zone === 'coupling' || focusRequest.zone === 'belts') {
+      const z = focusRequest.zone;
+      const back = returnTo.current?.shot ?? current();
+      const id = requestAnimationFrame(() => go(shot(z), 1.3));
+      returnTo.current = { shot: back, at: performance.now() + 6000 };
       return () => cancelAnimationFrame(id);
     }
     const id = requestAnimationFrame(() => {

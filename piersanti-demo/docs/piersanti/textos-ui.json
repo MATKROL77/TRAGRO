@@ -34,11 +34,33 @@
   "transport": {
     "length": "Largo con el carro",
     "machineLength": "Largo del cabezal",
-    "machineLengthAny": "Largo del cabezal"
+    "machineLengthAny": "Largo del cabezal",
+    "trailerTitle": "Carro de transporte Piersanti · incluido",
+    "trailerBody": "El cabezal viaja a lo largo sobre su propio carro: estructura reforzada, avantrén, ruedas duales, ejes reforzados y paragolpes con luces reglamentarias.",
+    "width": "Ancho",
+    "height": "Alto",
+    "lengthTrailer": "Largo con el carro",
+    "trailerNote": "Medidas del dibujo (aproximadas). Para circular por ruta se aplica la normativa de maquinaria agrícola vigente.",
+    "seeOnRoad": "Verlo en la ruta"
   },
   "toolbar": {
     "sow": "Ver cosechando",
-    "tractor": "Cosechadora"
+    "tractor": "Cosechadora",
+    "cam": {
+      "front34": "General",
+      "front": "De frente",
+      "coupling": "Detalle del acople",
+      "belts": "Detalle de las lonas",
+      "side": "Lateral",
+      "top": "Superior",
+      "ground": "Cosechando"
+    },
+    "fold": "Cargar en el carro",
+    "unfold": "Bajar del carro",
+    "toTransport": "Cargar en el carro",
+    "folding": "Cargando en el carro…",
+    "unfolding": "Bajando del carro…",
+    "dims": "Cotas"
   },
   "actions": {
     "quote": "Enviar pedido"
