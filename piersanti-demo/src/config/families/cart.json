@@ -1,0 +1,451 @@
+{
+  "_demo": "Catálogo DEMO de la tolva autodescargable. Precios orientativos en USD, editables en \"pricing\".",
+  "family": "cart",
+  "slug": "tolva",
+  "dims": "none",
+  "spacingsCm": [],
+  "models": [
+    {
+      "id": "tvs",
+      "tier": "medium",
+      "rowsMin": 1,
+      "rowsMax": 1,
+      "defaultRows": 1,
+      "defaultSpacingCm": 0,
+      "maxWidthM": 0,
+      "baseWeightKg": 3900,
+      "weightPerRowKg": 0,
+      "leadTimeDays": 40
+    },
+    {
+      "id": "tvl",
+      "tier": "large",
+      "rowsMin": 1,
+      "rowsMax": 1,
+      "defaultRows": 1,
+      "defaultSpacingCm": 0,
+      "maxWidthM": 0,
+      "baseWeightKg": 5600,
+      "weightPerRowKg": 0,
+      "leadTimeDays": 55
+    }
+  ],
+  "steps": [
+    {
+      "id": "model",
+      "groups": []
+    },
+    {
+      "id": "cartCapStep",
+      "groups": [
+        "cartCapacity",
+        "cartAxle",
+        "cartTires"
+      ],
+      "focus": "overview"
+    },
+    {
+      "id": "cartAugerStep",
+      "groups": [
+        "cartAuger"
+      ],
+      "focus": "auger"
+    },
+    {
+      "id": "cartEquipStep",
+      "groups": [
+        "cartScale",
+        "cartTarp"
+      ],
+      "focus": "hopper"
+    },
+    {
+      "id": "custom",
+      "groups": [],
+      "focus": "overview"
+    }
+  ],
+  "groups": [
+    {
+      "id": "cartCapacity",
+      "type": "single",
+      "default": "c20",
+      "geometric": true,
+      "focus": "hopper",
+      "options": [
+        {
+          "id": "c14",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "t": 14
+          }
+        },
+        {
+          "id": "c16",
+          "standard": false,
+          "weightKg": 180,
+          "attrs": {
+            "t": 16
+          }
+        },
+        {
+          "id": "c18",
+          "standard": false,
+          "weightKg": 360,
+          "attrs": {
+            "t": 18
+          }
+        },
+        {
+          "id": "c20",
+          "standard": false,
+          "weightKg": 540,
+          "attrs": {
+            "t": 20
+          }
+        },
+        {
+          "id": "c22",
+          "standard": false,
+          "weightKg": 720,
+          "attrs": {
+            "t": 22
+          }
+        },
+        {
+          "id": "c24",
+          "standard": false,
+          "weightKg": 900,
+          "attrs": {
+            "t": 24
+          }
+        },
+        {
+          "id": "c28",
+          "standard": false,
+          "weightKg": 1250,
+          "attrs": {
+            "t": 28
+          }
+        },
+        {
+          "id": "c32",
+          "standard": false,
+          "weightKg": 1600,
+          "attrs": {
+            "t": 32
+          }
+        },
+        {
+          "id": "c36",
+          "standard": false,
+          "weightKg": 1950,
+          "attrs": {
+            "t": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "cartAxle",
+      "type": "single",
+      "default": "single",
+      "geometric": true,
+      "focus": "wheels",
+      "options": [
+        {
+          "id": "single",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "n": 1
+          }
+        },
+        {
+          "id": "tandem",
+          "standard": false,
+          "weightKg": 1100,
+          "leadTimeDays": 10,
+          "attrs": {
+            "n": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "cartTires",
+      "type": "single",
+      "default": "single",
+      "geometric": true,
+      "focus": "wheels",
+      "road": true,
+      "options": [
+        {
+          "id": "single",
+          "standard": true,
+          "weightKg": 0
+        },
+        {
+          "id": "dual",
+          "standard": false,
+          "weightKg": 520
+        }
+      ]
+    },
+    {
+      "id": "cartAuger",
+      "type": "single",
+      "default": "a16",
+      "geometric": true,
+      "focus": "auger",
+      "options": [
+        {
+          "id": "a14",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "in": 14,
+            "tpm": 4.0,
+            "len": 7.2,
+            "h": 4.1
+          }
+        },
+        {
+          "id": "a16",
+          "standard": false,
+          "weightKg": 140,
+          "attrs": {
+            "in": 16,
+            "tpm": 5.5,
+            "len": 8.0,
+            "h": 4.5
+          }
+        },
+        {
+          "id": "a18",
+          "standard": false,
+          "weightKg": 290,
+          "attrs": {
+            "in": 18,
+            "tpm": 7.5,
+            "len": 8.8,
+            "h": 4.9
+          }
+        }
+      ]
+    },
+    {
+      "id": "cartScale",
+      "type": "toggle",
+      "default": "on",
+      "geometric": true,
+      "focus": "hopper",
+      "options": [
+        {
+          "id": "off",
+          "standard": true,
+          "weightKg": 0
+        },
+        {
+          "id": "on",
+          "standard": false,
+          "weightKg": 25
+        }
+      ]
+    },
+    {
+      "id": "cartTarp",
+      "type": "toggle",
+      "default": "on",
+      "geometric": true,
+      "focus": "hopper",
+      "options": [
+        {
+          "id": "off",
+          "standard": true,
+          "weightKg": 0
+        },
+        {
+          "id": "on",
+          "standard": false,
+          "weightKg": 70
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "cartCapTvs",
+      "if": {
+        "model": [
+          "tvs"
+        ]
+      },
+      "then": {
+        "group": "cartCapacity",
+        "allowed": [
+          "c14",
+          "c16",
+          "c18",
+          "c20",
+          "c22",
+          "c24"
+        ]
+      }
+    },
+    {
+      "id": "cartCapTvl",
+      "if": {
+        "model": [
+          "tvl"
+        ]
+      },
+      "then": {
+        "group": "cartCapacity",
+        "allowed": [
+          "c24",
+          "c28",
+          "c32",
+          "c36"
+        ]
+      }
+    },
+    {
+      "id": "cartTandemFrom24",
+      "if": {
+        "sel": {
+          "cartCapacity": [
+            "c24",
+            "c28",
+            "c32",
+            "c36"
+          ]
+        }
+      },
+      "then": {
+        "group": "cartAxle",
+        "allowed": [
+          "tandem"
+        ]
+      }
+    }
+  ],
+  "defaultConfig": {
+    "model": "tvs",
+    "rows": 1,
+    "spacingCm": 0,
+    "selections": {},
+    "colors": {
+      "main": "#1E4D5C",
+      "accent": "#E8792B",
+      "mainRal": "brand",
+      "accentRal": "brand"
+    },
+    "text": ""
+  },
+  "pricing": {
+    "models": {
+      "tvs": {
+        "base": 25500,
+        "perRow": 0
+      },
+      "tvl": {
+        "base": 38500,
+        "perRow": 0
+      }
+    },
+    "options": {
+      "cartCapacity.c16@tvs": {
+        "base": 1700,
+        "perRow": 0,
+        "ifModel": "tvs"
+      },
+      "cartCapacity.c18@tvs": {
+        "base": 3400,
+        "perRow": 0,
+        "ifModel": "tvs"
+      },
+      "cartCapacity.c20@tvs": {
+        "base": 5200,
+        "perRow": 0,
+        "ifModel": "tvs"
+      },
+      "cartCapacity.c22@tvs": {
+        "base": 7100,
+        "perRow": 0,
+        "ifModel": "tvs"
+      },
+      "cartCapacity.c24@tvs": {
+        "base": 9000,
+        "perRow": 0,
+        "ifModel": "tvs"
+      },
+      "cartCapacity.c28@tvl": {
+        "base": 6100,
+        "perRow": 0,
+        "ifModel": "tvl"
+      },
+      "cartCapacity.c32@tvl": {
+        "base": 12400,
+        "perRow": 0,
+        "ifModel": "tvl"
+      },
+      "cartCapacity.c36@tvl": {
+        "base": 18900,
+        "perRow": 0,
+        "ifModel": "tvl"
+      },
+      "cartAxle.tandem": {
+        "base": 7800,
+        "perRow": 0
+      },
+      "cartTires.dual": {
+        "base": 4700,
+        "perRow": 0
+      },
+      "cartAuger.a16": {
+        "base": 2400,
+        "perRow": 0
+      },
+      "cartAuger.a18": {
+        "base": 5300,
+        "perRow": 0
+      },
+      "cartScale.on": {
+        "base": 3800,
+        "perRow": 0
+      },
+      "cartTarp.on": {
+        "base": 1650,
+        "perRow": 0
+      }
+    }
+  },
+  "params": {
+    "distanceKm": {
+      "min": 0.2,
+      "max": 5,
+      "step": 0.1,
+      "default": 1.2
+    },
+    "speedKmh": {
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "default": 14
+    },
+    "fillTpm": {
+      "min": 2,
+      "max": 8,
+      "step": 0.5,
+      "default": 4
+    },
+    "hoursPerDay": {
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 10
+    }
+  }
+}

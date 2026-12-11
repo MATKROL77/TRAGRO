@@ -1,0 +1,439 @@
+{
+  "_demo": "Catálogo DEMO del mixer forrajero. Precios orientativos en USD, editables en \"pricing\".",
+  "family": "mixer",
+  "slug": "mixer",
+  "dims": "none",
+  "spacingsCm": [],
+  "models": [
+    {
+      "id": "mxs",
+      "tier": "compact",
+      "rowsMin": 1,
+      "rowsMax": 1,
+      "defaultRows": 1,
+      "defaultSpacingCm": 0,
+      "maxWidthM": 0,
+      "baseWeightKg": 2600,
+      "weightPerRowKg": 0,
+      "leadTimeDays": 35
+    },
+    {
+      "id": "mxl",
+      "tier": "large",
+      "rowsMin": 1,
+      "rowsMax": 1,
+      "defaultRows": 1,
+      "defaultSpacingCm": 0,
+      "maxWidthM": 0,
+      "baseWeightKg": 4700,
+      "weightPerRowKg": 0,
+      "leadTimeDays": 50
+    }
+  ],
+  "steps": [
+    {
+      "id": "model",
+      "groups": []
+    },
+    {
+      "id": "mixVolStep",
+      "groups": [
+        "mixVolume",
+        "mixType"
+      ],
+      "focus": "tub"
+    },
+    {
+      "id": "mixEquipStep",
+      "groups": [
+        "mixDischarge",
+        "mixKnives",
+        "mixScale"
+      ],
+      "focus": "discharge"
+    },
+    {
+      "id": "custom",
+      "groups": [],
+      "focus": "overview"
+    }
+  ],
+  "groups": [
+    {
+      "id": "mixVolume",
+      "type": "single",
+      "default": "v14",
+      "geometric": true,
+      "focus": "tub",
+      "options": [
+        {
+          "id": "v6",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "m3": 6
+          }
+        },
+        {
+          "id": "v8",
+          "standard": false,
+          "weightKg": 180,
+          "attrs": {
+            "m3": 8
+          }
+        },
+        {
+          "id": "v10",
+          "standard": false,
+          "weightKg": 360,
+          "attrs": {
+            "m3": 10
+          }
+        },
+        {
+          "id": "v12",
+          "standard": false,
+          "weightKg": 540,
+          "attrs": {
+            "m3": 12
+          }
+        },
+        {
+          "id": "v14",
+          "standard": false,
+          "weightKg": 720,
+          "attrs": {
+            "m3": 14
+          }
+        },
+        {
+          "id": "v16",
+          "standard": false,
+          "weightKg": 900,
+          "attrs": {
+            "m3": 16
+          }
+        },
+        {
+          "id": "v18",
+          "standard": false,
+          "weightKg": 1080,
+          "attrs": {
+            "m3": 18
+          }
+        },
+        {
+          "id": "v20",
+          "standard": false,
+          "weightKg": 1260,
+          "attrs": {
+            "m3": 20
+          }
+        },
+        {
+          "id": "v24",
+          "standard": false,
+          "weightKg": 1620,
+          "attrs": {
+            "m3": 24
+          }
+        },
+        {
+          "id": "v27",
+          "standard": false,
+          "weightKg": 1890,
+          "attrs": {
+            "m3": 27
+          }
+        },
+        {
+          "id": "v30",
+          "standard": false,
+          "weightKg": 2160,
+          "attrs": {
+            "m3": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixType",
+      "type": "single",
+      "default": "v1",
+      "geometric": true,
+      "focus": "tub",
+      "options": [
+        {
+          "id": "v1",
+          "standard": true,
+          "weightKg": 0,
+          "attrs": {
+            "augers": 1,
+            "vertical": 1
+          }
+        },
+        {
+          "id": "v2",
+          "standard": false,
+          "weightKg": 650,
+          "attrs": {
+            "augers": 2,
+            "vertical": 1
+          }
+        },
+        {
+          "id": "v3",
+          "standard": false,
+          "weightKg": 1300,
+          "attrs": {
+            "augers": 3,
+            "vertical": 1
+          }
+        },
+        {
+          "id": "h",
+          "standard": false,
+          "weightKg": 900,
+          "attrs": {
+            "augers": 4,
+            "vertical": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixDischarge",
+      "type": "single",
+      "default": "doorSide",
+      "geometric": true,
+      "focus": "discharge",
+      "options": [
+        {
+          "id": "doorSide",
+          "standard": true,
+          "weightKg": 0
+        },
+        {
+          "id": "beltSide",
+          "standard": false,
+          "weightKg": 260
+        },
+        {
+          "id": "beltFront",
+          "standard": false,
+          "weightKg": 310,
+          "leadTimeDays": 10
+        }
+      ]
+    },
+    {
+      "id": "mixKnives",
+      "type": "single",
+      "default": "std",
+      "geometric": true,
+      "focus": "tub",
+      "options": [
+        {
+          "id": "std",
+          "standard": true,
+          "weightKg": 0
+        },
+        {
+          "id": "bale",
+          "standard": false,
+          "weightKg": 35
+        }
+      ]
+    },
+    {
+      "id": "mixScale",
+      "type": "toggle",
+      "default": "on",
+      "geometric": true,
+      "focus": "discharge",
+      "options": [
+        {
+          "id": "off",
+          "standard": true,
+          "weightKg": 0
+        },
+        {
+          "id": "on",
+          "standard": false,
+          "weightKg": 30
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "mixVolMxs",
+      "if": {
+        "model": [
+          "mxs"
+        ]
+      },
+      "then": {
+        "group": "mixVolume",
+        "allowed": [
+          "v6",
+          "v8",
+          "v10",
+          "v12",
+          "v14"
+        ]
+      }
+    },
+    {
+      "id": "mixVolMxl",
+      "if": {
+        "model": [
+          "mxl"
+        ]
+      },
+      "then": {
+        "group": "mixVolume",
+        "allowed": [
+          "v14",
+          "v16",
+          "v18",
+          "v20",
+          "v24",
+          "v27",
+          "v30"
+        ]
+      }
+    }
+  ],
+  "defaultConfig": {
+    "model": "mxs",
+    "rows": 1,
+    "spacingCm": 0,
+    "selections": {},
+    "colors": {
+      "main": "#1E4D5C",
+      "accent": "#E8792B",
+      "mainRal": "brand",
+      "accentRal": "brand"
+    },
+    "text": ""
+  },
+  "pricing": {
+    "models": {
+      "mxs": {
+        "base": 23500,
+        "perRow": 0
+      },
+      "mxl": {
+        "base": 34500,
+        "perRow": 0
+      }
+    },
+    "options": {
+      "mixVolume.v8@mxs": {
+        "base": 1900,
+        "perRow": 0,
+        "ifModel": "mxs"
+      },
+      "mixVolume.v10@mxs": {
+        "base": 3900,
+        "perRow": 0,
+        "ifModel": "mxs"
+      },
+      "mixVolume.v12@mxs": {
+        "base": 5800,
+        "perRow": 0,
+        "ifModel": "mxs"
+      },
+      "mixVolume.v14@mxs": {
+        "base": 7800,
+        "perRow": 0,
+        "ifModel": "mxs"
+      },
+      "mixVolume.v16@mxl": {
+        "base": 2000,
+        "perRow": 0,
+        "ifModel": "mxl"
+      },
+      "mixVolume.v18@mxl": {
+        "base": 4100,
+        "perRow": 0,
+        "ifModel": "mxl"
+      },
+      "mixVolume.v20@mxl": {
+        "base": 6200,
+        "perRow": 0,
+        "ifModel": "mxl"
+      },
+      "mixVolume.v24@mxl": {
+        "base": 10400,
+        "perRow": 0,
+        "ifModel": "mxl"
+      },
+      "mixVolume.v27@mxl": {
+        "base": 13600,
+        "perRow": 0,
+        "ifModel": "mxl"
+      },
+      "mixVolume.v30@mxl": {
+        "base": 16900,
+        "perRow": 0,
+        "ifModel": "mxl"
+      },
+      "mixType.v2": {
+        "base": 6400,
+        "perRow": 0
+      },
+      "mixType.v3": {
+        "base": 12800,
+        "perRow": 0
+      },
+      "mixType.h": {
+        "base": 4900,
+        "perRow": 0
+      },
+      "mixDischarge.beltSide": {
+        "base": 3500,
+        "perRow": 0
+      },
+      "mixDischarge.beltFront": {
+        "base": 4300,
+        "perRow": 0
+      },
+      "mixKnives.bale": {
+        "base": 1150,
+        "perRow": 0
+      },
+      "mixScale.on": {
+        "base": 2900,
+        "perRow": 0
+      }
+    }
+  },
+  "params": {
+    "kgPerHead": {
+      "min": 8,
+      "max": 50,
+      "step": 1,
+      "default": 28
+    },
+    "densityKgM3": {
+      "min": 200,
+      "max": 500,
+      "step": 10,
+      "default": 330
+    },
+    "heads": {
+      "min": 50,
+      "max": 5000,
+      "step": 50,
+      "default": 800
+    },
+    "loadTimeMin": {
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "default": 25
+    }
+  }
+}

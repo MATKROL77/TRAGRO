@@ -1,0 +1,51 @@
+{
+  "_demo": "Marca FICTICIA de demostración. Reemplazar por la del fabricante.",
+  "demo": true,
+  "_demoLeads": "Con demo=true: WhatsApp y email se abren sin destinatario (elegís a quién mandarlo) y cada consulta queda guardada en el Worker (KV). En la versión del fabricante: demo=false y completar whatsapp/email de ventas.",
+  "name": "Umbral_exp",
+  "short": "UX",
+  "tagline": {
+    "es-AR": "By Matias Colimodio",
+    "en": "By Matias Colimodio",
+    "pt-BR": "By Matias Colimodio",
+    "ru": "By Matias Colimodio"
+  },
+  "logo": "/brand/logo-umbral.svg",
+  "colors": {
+    "primary": "#1b2747",
+    "primaryDark": "#111a33",
+    "accent": "#E8792B",
+    "ink": "#14212B",
+    "paper": "#F4F2EE"
+  },
+  "machinePalette": [
+    {
+      "ral": "brand",
+      "hex": "#1E4D5C",
+      "name": "Azul petróleo Umbral"
+    },
+    {
+      "ral": "brand-accent",
+      "hex": "#E8792B",
+      "name": "Naranja Umbral"
+    }
+  ],
+  "whatsapp": "",
+  "email": "ventas@umbralexp.example",
+  "phone": "+54 342 400-0000",
+  "web": "umbralexp.example",
+  "address": "Parque Industrial (demo) · Santa Fe · Argentina",
+  "pdfFooter": {
+    "es-AR": "Umbral_exp es una marca ficticia de demostración.",
+    "en": "Umbral_exp is a fictitious demo brand.",
+    "pt-BR": "Umbral_exp é uma marca fictícia de demonstração.",
+    "ru": "Umbral_exp — вымышленная демонстрационная марка."
+  },
+  "languages": [
+    "es-AR",
+    "en",
+    "pt-BR",
+    "ru"
+  ],
+  "defaultLanguage": "es-AR"
+}

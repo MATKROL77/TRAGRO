@@ -1,0 +1,1393 @@
+{
+  "app": {
+    "title": "Configurador 3D de plantadeiras",
+    "loading": "Preparando sua plantadeira…",
+    "demoBadge": "Valores de demonstração",
+    "noWebglTitle": "Seu navegador não consegue exibir o 3D",
+    "noWebglBody": "Você ainda pode configurar a máquina, ver o preço, calcular o rendimento e pedir a cotação. Para ver o 3D, use Chrome, Edge, Safari ou Firefox atualizados.",
+    "contextLost": "O visualizador 3D foi reiniciado para liberar memória.",
+    "error": "Algo deu errado no visualizador. Recarregue a página para continuar.",
+    "skipToPanel": "Ir para o painel de configuração"
+  },
+  "steps": {
+    "model": {
+      "name": "Modelo",
+      "hint": "Escolha o modelo pela largura de trabalho que você precisa.",
+      "hintMachine": "Escolha o modelo pela capacidade que você precisa."
+    },
+    "rows": {
+      "name": "Linhas",
+      "hint": "Número de linhas e espaçamento entre linhas."
+    },
+    "transport": {
+      "name": "Transporte",
+      "hint": "Como ela viaja na estrada."
+    },
+    "hoppers": {
+      "name": "Reservatórios",
+      "hint": "Sementes e adubo."
+    },
+    "rowUnit": {
+      "name": "Linha de plantio",
+      "hint": "Tudo o que trabalha no sulco."
+    },
+    "tech": {
+      "name": "Tecnologia",
+      "hint": "Dosagem, monitor e agricultura de precisão."
+    },
+    "custom": {
+      "name": "Personalizar",
+      "hint": "Cores, logotipo e texto."
+    },
+    "headerCropStep": {
+      "name": "Cultura e linhas",
+      "hint": "Bicos ou bandejas, rolos e triturador."
+    },
+    "headerTechStep": {
+      "name": "Tecnologia",
+      "hint": "Controle de altura e acionamento."
+    },
+    "sprayTankStep": {
+      "name": "Tanque e barra",
+      "hint": "Capacidade, largura de trabalho e dobra."
+    },
+    "sprayNozzleStep": {
+      "name": "Bicos e seções",
+      "hint": "Espaçamento entre bicos e corte."
+    },
+    "sprayEquipStep": {
+      "name": "Acessórios",
+      "hint": "Água limpa, marcador de espuma e GPS."
+    },
+    "cartCapStep": {
+      "name": "Capacidade e rodado",
+      "hint": "Toneladas, eixos e pneus."
+    },
+    "cartAugerStep": {
+      "name": "Rosca de descarga",
+      "hint": "Diâmetro, alcance e altura de descarga."
+    },
+    "cartEquipStep": {
+      "name": "Acessórios",
+      "hint": "Balança e lona."
+    },
+    "mixVolStep": {
+      "name": "Volume e tipo",
+      "hint": "Metros cúbicos e número de roscas."
+    },
+    "mixEquipStep": {
+      "name": "Acessórios",
+      "hint": "Descarga, facas e balança."
+    }
+  },
+  "nav": {
+    "next": "Próximo",
+    "back": "Voltar",
+    "step": "Etapa {n} de {total}",
+    "configure": "Configurar"
+  },
+  "models": {
+    "sp10c": {
+      "name": "UX 10C",
+      "tier": "Compacta",
+      "desc": "Para áreas menores e prestadores de serviço que se deslocam muito."
+    },
+    "sp16m": {
+      "name": "UX 16M",
+      "tier": "Média",
+      "desc": "A mais vendida: equilíbrio entre capacidade e trator."
+    },
+    "sp24g": {
+      "name": "UX 24G",
+      "tier": "Grande",
+      "desc": "Alta capacidade para produtores de grande escala."
+    },
+    "sp36xg": {
+      "name": "UX 36XG",
+      "tier": "Grande largura",
+      "desc": "Máxima capacidade operacional por dia."
+    },
+    "rowsRange": "{min}–{max} linhas",
+    "from": "a partir de",
+    "recommended": "Recomendada",
+    "ch8c": {
+      "name": "UX CH 8",
+      "tier": "Compacta",
+      "desc": "De 4 a 8 linhas, para colheitadeiras pequenas e médias."
+    },
+    "ch16m": {
+      "name": "UX CH 16",
+      "tier": "Média",
+      "desc": "De 8 a 16 linhas; dobrável a partir de 12."
+    },
+    "ch24g": {
+      "name": "UX CH 24",
+      "tier": "Grande",
+      "desc": "De 12 a 24 linhas para colheitadeiras de alta potência."
+    },
+    "px28": {
+      "name": "UX PA 28",
+      "tier": "Médio",
+      "desc": "2.000 a 3.000 L e barra de 18 a 28 m."
+    },
+    "px36": {
+      "name": "UX PA 36",
+      "tier": "Grande",
+      "desc": "3.000 a 5.000 L e barra de 24 a 36 m."
+    },
+    "tvs": {
+      "name": "UX TA 24",
+      "tier": "Média",
+      "desc": "De 14 a 24 t, eixo simples ou tandem."
+    },
+    "tvl": {
+      "name": "UX TA 36",
+      "tier": "Grande",
+      "desc": "De 24 a 36 t, sempre com eixo tandem."
+    },
+    "mxs": {
+      "name": "UX MX 14",
+      "tier": "Compacto",
+      "desc": "De 6 a 14 m³ para rebanhos pequenos e leiterias."
+    },
+    "mxl": {
+      "name": "UX MX 30",
+      "tier": "Grande",
+      "desc": "De 14 a 30 m³ para confinamentos e leiterias grandes."
+    }
+  },
+  "rows": {
+    "count": "Número de linhas",
+    "spacing": "Espaçamento entre linhas",
+    "width": "Largura de trabalho",
+    "decrease": "Remover uma linha",
+    "increase": "Adicionar uma linha",
+    "formula": "{rows} linhas × {spacing}"
+  },
+  "groups": {
+    "transport": {
+      "name": "Sistema de transporte"
+    },
+    "transportWheels": {
+      "name": "Rodas de transporte"
+    },
+    "seedHopper": {
+      "name": "Reservatórios de sementes"
+    },
+    "seedCapacity": {
+      "name": "Capacidade de sementes"
+    },
+    "fertilizer": {
+      "name": "Adubação"
+    },
+    "fertCapacity": {
+      "name": "Capacidade de adubo",
+      "na": "Não se aplica sem fertilização."
+    },
+    "coulter": {
+      "name": "Disco de corte"
+    },
+    "closing": {
+      "name": "Rodas compactadoras"
+    },
+    "firmer": {
+      "name": "Firmador de sementes"
+    },
+    "downforce": {
+      "name": "Pressão sobre a linha"
+    },
+    "metering": {
+      "name": "Dosagem"
+    },
+    "monitor": {
+      "name": "Monitor de plantio"
+    },
+    "sectionControl": {
+      "name": "Corte linha a linha"
+    },
+    "variableRate": {
+      "name": "Taxa variável"
+    },
+    "isobus": {
+      "name": "Compatibilidade ISOBUS"
+    },
+    "autosteer": {
+      "name": "Piloto automático"
+    },
+    "headerCrop": {
+      "name": "Cultura"
+    },
+    "headerRolls": {
+      "name": "Rolos espigadores"
+    },
+    "headerChopper": {
+      "name": "Triturador sob cada linha"
+    },
+    "headerFold": {
+      "name": "Dobra"
+    },
+    "headerTrailer": {
+      "name": "Carreta da plataforma"
+    },
+    "headerHeight": {
+      "name": "Controle de altura"
+    },
+    "headerDrive": {
+      "name": "Acionamento"
+    },
+    "sprayTank": {
+      "name": "Tanque"
+    },
+    "sprayBoom": {
+      "name": "Barra"
+    },
+    "sprayFold": {
+      "name": "Dobra da barra"
+    },
+    "sprayNozzle": {
+      "name": "Espaçamento entre bicos"
+    },
+    "spraySections": {
+      "name": "Corte de seções"
+    },
+    "sprayClean": {
+      "name": "Água limpa e lava-mãos"
+    },
+    "sprayFoam": {
+      "name": "Marcador de espuma"
+    },
+    "sprayComputer": {
+      "name": "Computador na cabine"
+    },
+    "cartCapacity": {
+      "name": "Capacidade"
+    },
+    "cartAxle": {
+      "name": "Eixos"
+    },
+    "cartTires": {
+      "name": "Rodado"
+    },
+    "cartAuger": {
+      "name": "Rosca"
+    },
+    "cartScale": {
+      "name": "Balança"
+    },
+    "cartTarp": {
+      "name": "Lona"
+    },
+    "mixVolume": {
+      "name": "Volume"
+    },
+    "mixType": {
+      "name": "Tipo"
+    },
+    "mixDischarge": {
+      "name": "Descarga"
+    },
+    "mixKnives": {
+      "name": "Facas"
+    },
+    "mixScale": {
+      "name": "Balança"
+    }
+  },
+  "options": {
+    "transport": {
+      "fold": {
+        "name": "Asas dobráveis",
+        "desc": "As asas se dobram para cima com cilindros hidráulicos."
+      },
+      "longitudinal": {
+        "name": "Transporte longitudinal",
+        "desc": "A máquina gira 90° sobre o rodado e é rebocada de ponta. Estreita e segura na estrada."
+      }
+    },
+    "transportWheels": {
+      "standard": {
+        "name": "Padrão",
+        "desc": "Pneus agrícolas de garra alta."
+      },
+      "flotation": {
+        "name": "Alta flutuação",
+        "desc": "Pneus largos: menos compactação e melhor tração em solo úmido."
+      }
+    },
+    "seedHopper": {
+      "individual": {
+        "name": "Reservatórios individuais",
+        "desc": "Um reservatório por linha, simples e robusto."
+      },
+      "central": {
+        "name": "Reservatório central pneumático",
+        "desc": "Um reservatório grande com distribuição a ar para cada linha. Abastecimento mais rápido."
+      }
+    },
+    "seedCapacity": {
+      "std": {
+        "name": "Padrão",
+        "desc": "60 L por linha ou 1.800 L central."
+      },
+      "large": {
+        "name": "Grande",
+        "desc": "80 L por linha ou 2.600 L central. Mais hectares entre abastecimentos."
+      }
+    },
+    "fertilizer": {
+      "none": {
+        "name": "Sem adubação",
+        "desc": "Somente sementes."
+      },
+      "inline": {
+        "name": "Adubação na linha",
+        "desc": "O adubo cai no mesmo sulco, logo atrás do disco de corte."
+      },
+      "side": {
+        "name": "Adubação lateral",
+        "desc": "Um disco separado deposita o adubo a 5 cm da semente, sem queimá-la."
+      }
+    },
+    "fertCapacity": {
+      "std": {
+        "name": "1.800 L",
+        "desc": "Reservatório central com tampa, escada e plataforma."
+      },
+      "large": {
+        "name": "2.800 L",
+        "desc": "Menos paradas para abastecer em áreas grandes."
+      }
+    },
+    "coulter": {
+      "turbo": {
+        "name": "Turbo",
+        "desc": "Corta a palhada mexendo pouco no solo. Ideal para plantio direto."
+      },
+      "wavy": {
+        "name": "Ondulado",
+        "desc": "Prepara uma faixa mais larga. Ajuda em solos frios ou com muita palhada."
+      }
+    },
+    "closing": {
+      "rubber": {
+        "name": "De borracha",
+        "desc": "Fechamento suave, para solos leves."
+      },
+      "castiron": {
+        "name": "De ferro fundido",
+        "desc": "Mais peso para fechar bem o sulco em solos pesados."
+      },
+      "spiked": {
+        "name": "Dentadas",
+        "desc": "Desagregam a parede do sulco e eliminam bolsões de ar."
+      }
+    },
+    "firmer": {
+      "off": {
+        "name": "Sem firmador",
+        "desc": ""
+      },
+      "on": {
+        "name": "Com firmador",
+        "desc": "Assenta a semente no fundo do sulco: emergência mais uniforme."
+      }
+    },
+    "downforce": {
+      "spring": {
+        "name": "Molas",
+        "desc": "Pressão mecânica regulável por linha."
+      },
+      "pneumatic": {
+        "name": "Pneumática (bolsas de ar)",
+        "desc": "Pressão uniforme em toda a largura, regulável da cabine."
+      }
+    },
+    "metering": {
+      "chain": {
+        "name": "Mecânica por corrente",
+        "desc": "Simples, comprovada e fácil de consertar no campo."
+      },
+      "shaft": {
+        "name": "Mecânica por cardã",
+        "desc": "Sem correntes expostas, menos manutenção."
+      },
+      "pneumatic": {
+        "name": "Pneumática a vácuo",
+        "desc": "Discos a vácuo: distribuição muito precisa, semente por semente."
+      },
+      "electric": {
+        "name": "Elétrica, motor por linha",
+        "desc": "Cada linha tem seu motor: permite corte linha a linha e taxa variável."
+      }
+    },
+    "monitor": {
+      "basic": {
+        "name": "Básico",
+        "desc": "Falhas e população por linha."
+      },
+      "advanced": {
+        "name": "Avançado",
+        "desc": "Tela sensível ao toque com mapas, cortes e registro de talhões."
+      }
+    },
+    "sectionControl": {
+      "off": {
+        "name": "Não",
+        "desc": ""
+      },
+      "on": {
+        "name": "Sim",
+        "desc": "Desliga cada linha ao entrar em uma cabeceira já plantada: menos sobreposição e economia de sementes."
+      }
+    },
+    "variableRate": {
+      "off": {
+        "name": "Não",
+        "desc": ""
+      },
+      "on": {
+        "name": "Preparada",
+        "desc": "Varia a população conforme o ambiente do talhão, a partir de um mapa de prescrição."
+      }
+    },
+    "isobus": {
+      "off": {
+        "name": "Não",
+        "desc": ""
+      },
+      "on": {
+        "name": "Preparada",
+        "desc": "Operada pelo terminal compatível do trator."
+      }
+    },
+    "autosteer": {
+      "off": {
+        "name": "Não",
+        "desc": ""
+      },
+      "on": {
+        "name": "Preparada",
+        "desc": "Pronta para piloto automático: passadas paralelas e sem sobreposição."
+      }
+    },
+    "headerCrop": {
+      "maize": {
+        "name": "Milho",
+        "desc": "Bicos longos e afinados que levantam as plantas acamadas."
+      },
+      "sunflower": {
+        "name": "Girassol",
+        "desc": "Bandejas longas que recolhem os capítulos e bicos baixos."
+      }
+    },
+    "headerRolls": {
+      "knife": {
+        "name": "Rolos com facas",
+        "desc": "Cortam e esmagam o colmo: menos palha inteira."
+      },
+      "spiked": {
+        "name": "Rolos com pontas",
+        "desc": "Pontas puxam a planta com força, mesmo com colmos úmidos."
+      }
+    },
+    "headerChopper": {
+      "off": {
+        "name": "Sem triturador",
+        "desc": "A palha fica inteira."
+      },
+      "on": {
+        "name": "Com triturador",
+        "desc": "Um triturador sob cada linha deixa a palha picada e uniforme."
+      }
+    },
+    "headerFold": {
+      "rigid": {
+        "name": "Rígida",
+        "desc": "Mais simples e leve; viaja com toda a largura."
+      },
+      "fold": {
+        "name": "Dobrável",
+        "desc": "As asas dobram sobre o centro com cilindros hidráulicos."
+      }
+    },
+    "headerTrailer": {
+      "off": {
+        "name": "Sem carreta",
+        "desc": "Viaja montada na colheitadeira."
+      },
+      "on": {
+        "name": "Com carreta",
+        "desc": "Carreta de 4 rodas para levá-la no sentido longitudinal, atrás do trator ou da colheitadeira."
+      }
+    },
+    "headerHeight": {
+      "manual": {
+        "name": "Manual",
+        "desc": "O operador ajusta a altura na cabine."
+      },
+      "sensors": {
+        "name": "Com sensores",
+        "desc": "Sensores mantêm a altura de corte constante."
+      }
+    },
+    "headerDrive": {
+      "gearbox": {
+        "name": "Caixa de engrenagens",
+        "desc": "Velocidade dos rolos fixa, relação de fábrica."
+      },
+      "variable": {
+        "name": "Velocidade variável",
+        "desc": "Ajusta a velocidade dos rolos à de avanço."
+      }
+    },
+    "sprayTank": {
+      "t2000": {
+        "name": "2.000 L",
+        "desc": "Leve, para talhões pequenos."
+      },
+      "t2500": {
+        "name": "2.500 L",
+        "desc": "Boa autonomia com pouco peso."
+      },
+      "t3000": {
+        "name": "3.000 L",
+        "desc": "O mais escolhido."
+      },
+      "t3500": {
+        "name": "3.500 L",
+        "desc": "Mais hectares por carga."
+      },
+      "t4000": {
+        "name": "4.000 L",
+        "desc": "Para jornadas longas."
+      },
+      "t5000": {
+        "name": "5.000 L",
+        "desc": "Autonomia máxima."
+      }
+    },
+    "sprayBoom": {
+      "b18": {
+        "name": "18 m",
+        "desc": "Fácil de manobrar."
+      },
+      "b21": {
+        "name": "21 m",
+        "desc": "Até 21 m dobra em 3 seções."
+      },
+      "b24": {
+        "name": "24 m",
+        "desc": "Equilíbrio entre largura e estabilidade."
+      },
+      "b28": {
+        "name": "28 m",
+        "desc": "Grande capacidade de trabalho."
+      },
+      "b30": {
+        "name": "30 m",
+        "desc": "Para talhões grandes."
+      },
+      "b32": {
+        "name": "32 m",
+        "desc": "Para talhões grandes."
+      },
+      "b36": {
+        "name": "36 m",
+        "desc": "Largura de trabalho máxima."
+      }
+    },
+    "sprayFold": {
+      "f3": {
+        "name": "3 seções",
+        "desc": "Centro e duas asas que dobram para a frente (até 21 m)."
+      },
+      "f5": {
+        "name": "5 seções",
+        "desc": "As pontas dobram sobre as asas antes de ir para a frente: mais curto na estrada."
+      }
+    },
+    "sprayNozzle": {
+      "n52": {
+        "name": "A cada 52,5 cm",
+        "desc": "Padrão para culturas em linha."
+      },
+      "n35": {
+        "name": "A cada 35 cm",
+        "desc": "Mais bicos e cobertura mais uniforme em baixa altura."
+      }
+    },
+    "spraySections": {
+      "s1": {
+        "name": "1 seção",
+        "desc": "A barra inteira abre e fecha junto."
+      },
+      "s3": {
+        "name": "3 seções",
+        "desc": "Corte básico nas cabeceiras."
+      },
+      "s5": {
+        "name": "5 seções",
+        "desc": "Boa redução de sobreposição."
+      },
+      "s7": {
+        "name": "7 seções",
+        "desc": "Corte fino em talhões irregulares."
+      },
+      "s9": {
+        "name": "9 seções",
+        "desc": "Corte muito fino; precisa de GPS."
+      },
+      "nozzle": {
+        "name": "Bico a bico",
+        "desc": "Cada bico fecha sozinho: quase sem sobreposição. Precisa de GPS."
+      }
+    },
+    "sprayClean": {
+      "off": {
+        "name": "Sem tanques extras",
+        "desc": "Só o tanque principal."
+      },
+      "on": {
+        "name": "Água limpa e lava-mãos",
+        "desc": "Tanque de enxágue do circuito e lava-mãos com torneira."
+      }
+    },
+    "sprayFoam": {
+      "off": {
+        "name": "Sem marcador",
+        "desc": "Para máquinas com guia GPS."
+      },
+      "on": {
+        "name": "Marcador de espuma",
+        "desc": "Deixa bolas de espuma na ponta da barra para a passada seguinte."
+      }
+    },
+    "sprayComputer": {
+      "basic": {
+        "name": "Computador básico",
+        "desc": "Vazão, pressão e velocidade na cabine do trator."
+      },
+      "gps": {
+        "name": "Computador com GPS",
+        "desc": "Barra de luz por satélite e corte automático de seções."
+      }
+    },
+    "cartCapacity": {
+      "c14": {
+        "name": "14 t",
+        "desc": "Para colheitadeiras pequenas."
+      },
+      "c16": {
+        "name": "16 t",
+        "desc": "Leve e ágil."
+      },
+      "c18": {
+        "name": "18 t",
+        "desc": "Muito versátil."
+      },
+      "c20": {
+        "name": "20 t",
+        "desc": "A mais escolhida."
+      },
+      "c22": {
+        "name": "22 t",
+        "desc": "Mais toneladas por viagem."
+      },
+      "c24": {
+        "name": "24 t",
+        "desc": "A partir de 24 t, eixo tandem."
+      },
+      "c28": {
+        "name": "28 t",
+        "desc": "Alta capacidade."
+      },
+      "c32": {
+        "name": "32 t",
+        "desc": "Para colheitadeiras de alta potência."
+      },
+      "c36": {
+        "name": "36 t",
+        "desc": "Capacidade máxima."
+      }
+    },
+    "cartAxle": {
+      "single": {
+        "name": "Eixo simples",
+        "desc": "Até 22 t."
+      },
+      "tandem": {
+        "name": "Tandem",
+        "desc": "Dois eixos com balancim: menos compactação e mais estabilidade."
+      }
+    },
+    "cartTires": {
+      "single": {
+        "name": "Simples",
+        "desc": "Um pneu de flutuação por lado."
+      },
+      "dual": {
+        "name": "Duplo",
+        "desc": "Dois pneus por lado: distribui o peso e compacta menos."
+      }
+    },
+    "cartAuger": {
+      "a14": {
+        "name": "Rosca de 14\"",
+        "desc": "4 t/min · alcance médio."
+      },
+      "a16": {
+        "name": "Rosca de 16\"",
+        "desc": "5,5 t/min · mais alta e longa."
+      },
+      "a18": {
+        "name": "Rosca de 18\"",
+        "desc": "7,5 t/min · descarrega no ritmo da colheitadeira."
+      }
+    },
+    "cartScale": {
+      "off": {
+        "name": "Sem balança",
+        "desc": ""
+      },
+      "on": {
+        "name": "Com balança",
+        "desc": "Células de carga e indicador: quilos por viagem e por talhão."
+      }
+    },
+    "cartTarp": {
+      "off": {
+        "name": "Sem lona",
+        "desc": ""
+      },
+      "on": {
+        "name": "Lona enrolável",
+        "desc": "Cobre a carga na estrada e na chuva."
+      }
+    },
+    "mixVolume": {
+      "v6": {
+        "name": "6 m³",
+        "desc": "Para rebanhos pequenos."
+      },
+      "v8": {
+        "name": "8 m³",
+        "desc": "Para rebanhos pequenos."
+      },
+      "v10": {
+        "name": "10 m³",
+        "desc": "Leiterias médias."
+      },
+      "v12": {
+        "name": "12 m³",
+        "desc": "Leiterias médias."
+      },
+      "v14": {
+        "name": "14 m³",
+        "desc": "O mais escolhido."
+      },
+      "v16": {
+        "name": "16 m³",
+        "desc": "Mais rações por carga."
+      },
+      "v18": {
+        "name": "18 m³",
+        "desc": "Até 18 m³ basta uma rosca."
+      },
+      "v20": {
+        "name": "20 m³",
+        "desc": "Confinamentos médios."
+      },
+      "v24": {
+        "name": "24 m³",
+        "desc": "Confinamentos grandes."
+      },
+      "v27": {
+        "name": "27 m³",
+        "desc": "Confinamentos grandes."
+      },
+      "v30": {
+        "name": "30 m³",
+        "desc": "Capacidade máxima."
+      }
+    },
+    "mixType": {
+      "v1": {
+        "name": "Vertical, 1 rosca",
+        "desc": "Simples e de baixo consumo."
+      },
+      "v2": {
+        "name": "Vertical, 2 roscas",
+        "desc": "Mistura uniforme em volumes grandes."
+      },
+      "v3": {
+        "name": "Vertical, 3 roscas",
+        "desc": "Para os maiores volumes."
+      },
+      "h": {
+        "name": "Horizontal",
+        "desc": "4 roscas longitudinais; ideal para rações úmidas."
+      }
+    },
+    "mixDischarge": {
+      "doorSide": {
+        "name": "Porta lateral",
+        "desc": "Porta hidráulica com bica."
+      },
+      "beltSide": {
+        "name": "Esteira lateral",
+        "desc": "Esteira transversal: descarrega mais longe no cocho."
+      },
+      "beltFront": {
+        "name": "Esteira frontal",
+        "desc": "Descarrega na frente, à vista do tratorista."
+      }
+    },
+    "mixKnives": {
+      "std": {
+        "name": "Facas padrão",
+        "desc": "Para silagem e concentrados."
+      },
+      "bale": {
+        "name": "Para fardos",
+        "desc": "Mais facas e contrafacas: desmancha rolos e fardos."
+      }
+    },
+    "mixScale": {
+      "off": {
+        "name": "Sem balança",
+        "desc": ""
+      },
+      "on": {
+        "name": "Com balança",
+        "desc": "Indicador na frente para carregar cada ingrediente por quilo."
+      }
+    }
+  },
+  "status": {
+    "standard": "Padrão",
+    "optional": "Opcional",
+    "included": "Incluído",
+    "selected": "Selecionado",
+    "disabled": "Indisponível",
+    "adjusts": "Ao escolher, ajusta:",
+    "leadTime": "+{days} dias de entrega"
+  },
+  "rules": {
+    "compactFold": "A compacta viaja com as asas dobradas.",
+    "longitudinalAboveWidth": "Acima de 10,5 m de largura, a máquina só pode viajar em transporte longitudinal.",
+    "centralNeedsAirMeter": "O reservatório central exige dosagem pneumática ou elétrica.",
+    "sectionNeedsElectric": "O corte linha a linha exige dosagem elétrica.",
+    "sectionNeedsAdvancedMonitor": "O corte linha a linha exige o monitor avançado.",
+    "variableRateNeedsElectric": "A taxa variável exige dosagem elétrica.",
+    "isobusNeedsAdvancedMonitor": "ISOBUS exige o monitor avançado.",
+    "pneumaticDownforceTiers": "A pressão pneumática está disponível nos modelos Grande e Grande largura.",
+    "rowsRange": "O número de linhas foi ajustado à faixa do modelo.",
+    "noticeTitle": "Ajustamos sua configuração",
+    "changed": "{group}: {from} → {to}",
+    "rowsRangeWidth": "Com {spacing} cabem no máximo {max} linhas no chassi da {model} ({width}).",
+    "headerFoldMinRows": "A dobra está disponível a partir de 12 linhas.",
+    "sprayTankPx28": "O UX PA 28 leva tanques de 2.000 a 3.000 L.",
+    "sprayTankPx36": "O UX PA 36 leva tanques de 3.000 a 5.000 L.",
+    "sprayBoomPx28": "O UX PA 28 leva barras de 18 a 28 m.",
+    "sprayBoomPx36": "O UX PA 36 leva barras de 24 a 36 m.",
+    "sprayFoldLong": "Acima de 21 m, a barra dobra em 5 seções.",
+    "sprayNozzleNeedsGps": "O corte fino (9 seções ou bico a bico) precisa do computador com GPS.",
+    "cartCapTvs": "A UX TA 24 vai de 14 a 24 t.",
+    "cartCapTvl": "A UX TA 36 vai de 24 a 36 t.",
+    "cartTandemFrom24": "A partir de 24 t a graneleira usa eixo tandem: um eixo só não suporta essa carga.",
+    "mixVolMxs": "O UX MX 14 vai de 6 a 14 m³.",
+    "mixVolMxl": "O UX MX 30 vai de 14 a 30 m³."
+  },
+  "custom": {
+    "mainColor": "Cor principal",
+    "accentColor": "Cor dos detalhes",
+    "brandColors": "Cores da marca",
+    "ralSearch": "Buscar RAL (ex.: 5010 ou «azul»)",
+    "noResults": "Sem resultados",
+    "customPaintNote": "Cores fora da paleta da marca acrescentam pintura especial.",
+    "logo": "Logotipo da revenda ou marca própria",
+    "logoHint": "PNG ou SVG. Aplicado como adesivo nos reservatórios e no chassi.",
+    "uploadLogo": "Enviar logotipo",
+    "removeLogo": "Remover logotipo",
+    "logoError": "Não conseguimos ler esse arquivo. Tente um PNG ou SVG de até 2 MB.",
+    "text": "Texto na máquina (opcional)",
+    "textPlaceholder": "Ex.: Fazenda Boa Vista",
+    "logoNotShared": "O logotipo não vai no link compartilhado.",
+    "allColors": "Ver todas as cores ({n})",
+    "fewerColors": "Ver menos cores"
+  },
+  "price": {
+    "label": "Preço de referência",
+    "legendExport": "Preço de referência FOB, sem impostos. Sujeito à confirmação do fabricante.",
+    "legendLocal": "Preço de referência em USD, posto fábrica, sem IVA. Sujeito à confirmação do fabricante.",
+    "destination": "Destino",
+    "local": "Comprar na Argentina",
+    "export": "Exportação",
+    "hidden": "Preço sob consulta",
+    "breakdown": "Detalhamento do preço",
+    "base": "Modelo base",
+    "rowsLine": "{rows} linhas",
+    "customPaint": "Pintura especial",
+    "customText": "Adesivagem personalizada",
+    "leadTime": "Entrega estimada: {days} dias",
+    "road": {
+      "green": "Estrada OK",
+      "yellow": "Estrada: máquina especial",
+      "red": "Estrada: não apta"
+    },
+    "recommended": "Configuração recomendada",
+    "basic": "Configuração básica",
+    "toBasic": "Ver a básica",
+    "toRecommended": "Voltar à recomendada"
+  },
+  "perf": {
+    "title": "Rendimento",
+    "legend": "Cálculos de referência.",
+    "width": "Largura de trabalho",
+    "speed": "Velocidade",
+    "efficiency": "Eficiência de campo",
+    "hours": "Horas por dia",
+    "haH": "Capacidade",
+    "haDay": "Por dia",
+    "crop": "Cultura",
+    "seedsPerM": "Sementes por metro",
+    "seedsPerHa": "Sementes por hectare",
+    "seedKgHa": "Semente",
+    "fertDose": "Dose de adubo",
+    "seedAutonomy": "Autonomia de sementes",
+    "fertAutonomy": "Autonomia de adubo",
+    "weightEmpty": "Peso vazia",
+    "weightLoaded": "Peso carregada",
+    "hp": "Trator sugerido",
+    "hpUnit": "cv",
+    "perLoad": "por carga",
+    "expand": "Mais dados",
+    "collapse": "Menos",
+    "inputs": "Condições de trabalho",
+    "results": "Resultados",
+    "k": {
+      "width": "Largura de trabalho",
+      "haH": "Capacidade",
+      "combineHp": "Colheitadeira sugerida",
+      "haDay": "Por jornada",
+      "harvestTH": "Colheita por hora",
+      "harvestTDay": "Colheita por jornada",
+      "weightEmpty": "Peso vazio",
+      "boom": "Barra",
+      "haTank": "Hectares por tanque",
+      "tractorHp": "Trator sugerido",
+      "nozzles": "Bicos",
+      "tanksDay": "Cargas por jornada",
+      "litersDay": "Litros por jornada",
+      "weightLoaded": "Peso carregado",
+      "capacity": "Capacidade",
+      "tripsH": "Viagens por hora",
+      "tH": "Toneladas por hora",
+      "tDay": "Toneladas por jornada",
+      "cycle": "Ciclo completo",
+      "travel": "Ida e volta",
+      "unload": "Descarga",
+      "augerReach": "Alcance da rosca",
+      "augerHeight": "Altura de descarga",
+      "volume": "Volume",
+      "kgLoad": "Carga por mistura",
+      "headsLoad": "Cabeças por carga",
+      "loadsDay": "Cargas por dia",
+      "hoursDay": "Horas de trabalho por dia"
+    },
+    "u": {
+      "nozzles": "bicos",
+      "loads": "cargas",
+      "tripsH": "viagens/h",
+      "min": "min",
+      "heads": "cabeças",
+      "h": "h"
+    }
+  },
+  "crops": {
+    "maize": "Milho",
+    "soy": "Soja",
+    "sunflower": "Girassol",
+    "sorghum": "Sorgo"
+  },
+  "transport": {
+    "title": "Transporte rodoviário",
+    "width": "Largura",
+    "height": "Altura",
+    "length": "Comprimento do conjunto (com trator)",
+    "machineLength": "Comprimento da plantadeira",
+    "limit": "Limite geral {general} · especial {special}",
+    "profile": "Referência",
+    "profiles": {
+      "AR": "Argentina (referência)",
+      "INT": "Internacional (referência)"
+    },
+    "green": "Dentro dos limites gerais de circulação.",
+    "yellow": "Acima dos limites gerais: circula como máquina agrícola especial (sinalização, horários e autorizações).",
+    "red": "Acima dos limites de referência: exige autorização especial e escolta, ou outro sistema de transporte.",
+    "disclaimer": "Limites de referência para demonstração. O fabricante deve confirmá-los conforme a legislação vigente do país de destino.",
+    "mode": {
+      "fold": "Asas dobradas",
+      "longitudinal": "Longitudinal",
+      "trailer": "Na carreta da plataforma",
+      "combine": "Montada na colheitadeira",
+      "sprayerFolded": "Barra dobrada",
+      "towed": "Rebocada"
+    },
+    "optOk": "Na estrada mede {w} × {h}: dentro dos limites gerais.",
+    "opt": {
+      "yellow": "Na estrada mede {w} de largura e {h} de altura: circula como máquina especial (sinalização, horários e licenças).",
+      "red": "Com {width} de largura de trabalho, na estrada mede {w} de largura e {h} de altura: precisa de licença especial e escolta."
+    },
+    "switchTo": "Mudar para {mode}",
+    "machineLengthAny": "Comprimento da máquina",
+    "optLen": {
+      "yellow": "Na estrada mede {w} × {h} e o conjunto com o veículo chega a {l} de comprimento: circula como máquina especial (sinalização, horários e licenças).",
+      "red": "Na estrada mede {w} × {h} e o conjunto com o veículo chega a {l} de comprimento: precisa de licença especial e escolta."
+    }
+  },
+  "toolbar": {
+    "cameras": "Câmeras",
+    "scenes": "Cenários",
+    "cam": {
+      "front34": "3/4 frontal",
+      "side": "Lateral",
+      "rear": "Traseira",
+      "top": "Superior",
+      "rowUnit": "Linha de plantio",
+      "hoppers": "Reservatórios",
+      "ground": "Rente ao solo"
+    },
+    "env": {
+      "studio": "Estúdio",
+      "field": "Campo",
+      "road": "Estrada"
+    },
+    "sow": "Ver plantando",
+    "stopSow": "Parar",
+    "fold": "Dobrar para transporte",
+    "unfold": "Posição de trabalho",
+    "toTransport": "Passar para transporte",
+    "detail": "Ver linha de plantio",
+    "exitDetail": "Voltar à máquina",
+    "explode": "Vista explodida",
+    "assemble": "Montar",
+    "fullscreen": "Tela cheia",
+    "exitFullscreen": "Sair da tela cheia",
+    "screenshot": "Captura PNG",
+    "tractor": "Trator",
+    "hotspots": "Pontos técnicos",
+    "autoFocus": "Aproximar ao trocar opções",
+    "stubble": {
+      "wheat": "Palhada de trigo",
+      "soy": "Palhada de soja",
+      "maize": "Palhada de milho"
+    },
+    "more": "Mais",
+    "drive": "Andar na estrada",
+    "folding": "Dobrando…",
+    "unfolding": "Abrindo…",
+    "refining": "Refinando a imagem…",
+    "dims": "Cotas de transporte"
+  },
+  "hotspots": {
+    "coulter": {
+      "title": "Disco de corte",
+      "body": "Corta a palhada antes dos discos: o sulco fica limpo e a semente não se mistura com a palha."
+    },
+    "discs": {
+      "title": "Disco duplo defasado",
+      "body": "Abre um sulco em V uniforme, mesmo com muita palhada, e deixa a semente na profundidade certa."
+    },
+    "gauge": {
+      "title": "Rodas limitadoras",
+      "body": "Copiam o terreno dos dois lados do sulco. A profundidade é a mesma nas coxilhas e nas baixadas."
+    },
+    "meter": {
+      "title": "Dosador",
+      "body": "Coloca cada semente no espaçamento escolhido. Com acionamento elétrico permite corte linha a linha e taxa variável."
+    },
+    "closing": {
+      "title": "Rodas compactadoras",
+      "body": "Fecham o sulco e garantem o contato semente-solo para uma emergência uniforme."
+    },
+    "hoppers": {
+      "title": "Reservatórios",
+      "body": "Mais capacidade significa menos paradas para abastecer e mais hectares por dia."
+    },
+    "transport": {
+      "title": "Sistema de transporte",
+      "body": "Do trabalho para a estrada em minutos, sem ferramentas, da cabine do trator."
+    },
+    "monitor": {
+      "title": "Monitor de plantio",
+      "body": "Avisa na hora se uma linha falha ou entope. Você vê a população real em cada linha."
+    },
+    "rowUnit": {
+      "title": "Linha de plantio",
+      "body": "Disco de corte, disco duplo, rodas limitadoras, dosador e rodas compactadoras."
+    },
+    "configure": "Configurar: {step}",
+    "hdSnouts": {
+      "title": "Bicos e linhas",
+      "body": "Os bicos guiam cada linha até as correntes recolhedoras; os rolos puxam a planta para baixo e a espiga ou o capítulo fica nas chapas."
+    },
+    "hdChopper": {
+      "title": "Triturador sob a linha",
+      "body": "Uma faca gira sob cada linha e tritura a palha: ela se decompõe antes e não trava o plantio seguinte."
+    },
+    "hdFold": {
+      "title": "Dobra e transporte",
+      "body": "As asas dobram sobre o centro; na carreta viaja no sentido longitudinal, atrás do trator."
+    },
+    "spTank": {
+      "title": "Tanque de polietileno",
+      "body": "Fundo inclinado até a bomba e agitação hidráulica: a calda fica uniforme até o fim."
+    },
+    "spBoom": {
+      "title": "Barra e bicos",
+      "body": "Treliça leve com suspensão; bicos a cada 35 ou 52,5 cm conforme a cultura."
+    },
+    "spCab": {
+      "title": "Computador e GPS",
+      "body": "Controla vazão e pressão, guia as passadas e fecha seções ou bicos onde já aplicou."
+    },
+    "ctAuger": {
+      "title": "Rosca de descarga",
+      "body": "Abre para fora e descarrega na altura do caminhão sem mover a graneleira."
+    },
+    "ctScale": {
+      "title": "Balança",
+      "body": "Células de carga no chassi: o indicador mostra os quilos de cada viagem e soma por talhão."
+    },
+    "ctAxle": {
+      "title": "Rodado",
+      "body": "Eixo simples ou tandem com balancim; o rodado duplo distribui o peso e compacta menos."
+    },
+    "mxAugers": {
+      "title": "Roscas misturadoras",
+      "body": "A hélice sobe a mistura pelo centro e a deixa cair pelas laterais: ração uniforme em poucos minutos."
+    },
+    "mxDischarge": {
+      "title": "Descarga",
+      "body": "Porta hidráulica ou esteira transversal para distribuir a ração ao longo do cocho."
+    },
+    "mxScale": {
+      "title": "Balança",
+      "body": "Para carregar cada ingrediente por quilo e repetir a mesma ração todos os dias."
+    }
+  },
+  "detail": {
+    "title": "Linha de plantio",
+    "subtitle": "Da frente para trás",
+    "coulter": "Disco de corte",
+    "coulterSpring": "Mola do disco de corte",
+    "fertOpener": "Sulcador de adubo",
+    "discs": "Disco duplo defasado",
+    "gauge": "Rodas limitadoras",
+    "meter": "Dosador",
+    "seedTube": "Tubo condutor",
+    "hopper": "Reservatório",
+    "firmer": "Firmador de sementes",
+    "closing": "Rodas compactadoras",
+    "downforce": "Pressão sobre a linha",
+    "linkage": "Paralelogramo"
+  },
+  "sim": {
+    "title": "Plantando",
+    "speed": "Velocidade",
+    "haH": "Capacidade",
+    "seedsPerM": "Sementes/m",
+    "rowsActive": "Linhas ativas",
+    "headland": "Cabeceira já plantada",
+    "saving": "Economia nesta cabeceira",
+    "overlap": "Sobreposição",
+    "sectionOn": "Corte linha a linha ativo",
+    "sectionOff": "Sem corte linha a linha: há sobreposição",
+    "tryIt": "Ative o corte linha a linha para ver a economia",
+    "inCart": "Na graneleira",
+    "inTruck": "No caminhão",
+    "augerRate": "Vazão da rosca",
+    "mixing": "Misturando",
+    "on": "Sim",
+    "off": "Não"
+  },
+  "actions": {
+    "summary": "Resumo",
+    "quote": "Pedir cotação",
+    "compare": "Comparar A/B",
+    "share": "Compartilhar",
+    "copyLink": "Copiar link",
+    "copied": "Link copiado!",
+    "pdf": "Baixar PDF",
+    "pdfWorking": "Gerando PDF…",
+    "close": "Fechar",
+    "resetDemo": "Reiniciar demonstração",
+    "reset": "Voltar à configuração inicial",
+    "saveA": "Salvar como A",
+    "saveB": "Salvar como B",
+    "loadThis": "Usar esta",
+    "hidePrices": "Ocultar preços",
+    "showPrices": "Mostrar preços",
+    "menu": "Menu",
+    "language": "Idioma",
+    "units": "Unidades"
+  },
+  "units": {
+    "metric": "Métrico",
+    "imperial": "Imperial"
+  },
+  "langNames": {
+    "es-AR": "Español",
+    "en": "English",
+    "pt-BR": "Português",
+    "ru": "Русский"
+  },
+  "summary": {
+    "title": "Resumo da sua plantadeira",
+    "configNumber": "Configuração nº",
+    "choices": "Configuração",
+    "performance": "Rendimento",
+    "transport": "Transporte",
+    "renders": "Vistas",
+    "rendering": "Gerando vistas…",
+    "date": "Data",
+    "views": {
+      "front34": "3/4 frontal",
+      "top": "Superior",
+      "transport": "Transporte"
+    }
+  },
+  "compare": {
+    "title": "Comparar configurações",
+    "empty": "Salve a configuração atual como A ou B para compará-las.",
+    "slotA": "Opção A",
+    "slotB": "Opção B",
+    "current": "Atual",
+    "price": "Preço",
+    "width": "Largura de trabalho",
+    "haH": "Capacidade",
+    "weight": "Peso vazia",
+    "hp": "Trator sugerido",
+    "transport": "Transporte",
+    "better": "melhor",
+    "cta": "Comparar",
+    "hint": "Salvamos sua configuração atual como A. Mude o que quiser (modelo, linhas, opções) e salve como B para vê-las lado a lado.",
+    "hintSame": "A opção A é igual à sua configuração atual. Mude algo (modelo, linhas ou opções) e toque em «Salvar como B»."
+  },
+  "quote": {
+    "title": "Pedir cotação",
+    "intro": "Responderemos com a cotação formal e as condições de entrega para o seu país.",
+    "name": "Nome completo",
+    "company": "Empresa ou fazenda (opcional)",
+    "country": "País (opcional)",
+    "region": "Cidade (opcional)",
+    "hectares": "Hectares plantados por ano (opcional)",
+    "phone": "Telefone (opcional)",
+    "email": "Email (para resposta por email)",
+    "message": "Comentários (opcional)",
+    "sendWhatsapp": "Enviar pelo WhatsApp",
+    "sendEmail": "Enviar por e-mail",
+    "required": "Preencha este campo.",
+    "invalidEmail": "Verifique o e-mail.",
+    "invalidPhone": "Confira o telefone (com código do país, por exemplo +55 11 95555 0000).",
+    "sent": "Pronto! O {channel} foi aberto com a sua consulta.",
+    "privacy": "Usamos estes dados apenas para responder à sua consulta.",
+    "waGreeting": "Olá, quero uma cotação desta plantadeira:",
+    "waFooter": "Veja a configuração em 3D:",
+    "subject": "Cotação plantadeira {model} — {number}",
+    "demoNote": "Demo: a mensagem abre sem destinatário e a consulta fica registrada. Na sua versão, chega direto à sua equipe de vendas.",
+    "whichFields": "Pelo WhatsApp basta o seu nome. Para resposta por email, deixe seu email."
+  },
+  "pdf": {
+    "title": "Cotação de referência",
+    "subtitle": "Plantadeira de precisão para plantio direto",
+    "number": "Configuração nº",
+    "date": "Data",
+    "validity": "Validade da proposta: 15 dias",
+    "configuration": "Configuração",
+    "performance": "Rendimento estimado",
+    "transport": "Transporte",
+    "price": "Preço de referência",
+    "item": "Item",
+    "selection": "Escolha",
+    "amount": "Valor",
+    "total": "Total",
+    "contact": "Contato",
+    "conditions": "Condições",
+    "demoNote": "Documento de demonstração. Valores técnicos e preços de exemplo, sujeitos à confirmação do fabricante.",
+    "page": "Página {n} de {total}",
+    "link": "Configuração on-line"
+  },
+  "feria": {
+    "attract": "Toque na tela para montar sua plantadeira",
+    "demo": "Demonstração automática",
+    "shortcuts": "Atalhos: 1–7 câmeras · C campo · E estúdio · R estrada · T transporte · D linha · P preços · 0 reiniciar"
+  },
+  "a11y": {
+    "viewer": "Visualizador 3D da plantadeira",
+    "panel": "Painel de configuração",
+    "priceLive": "Preço atualizado",
+    "close": "Fechar",
+    "open": "Abrir"
+  },
+  "families": {
+    "label": "Máquina",
+    "seeder": {
+      "name": "Plantadeira",
+      "short": "Plantadeira",
+      "loading": "Preparando sua plantadeira…",
+      "play": "Ver plantando",
+      "title": "Configurador 3D de plantadeiras"
+    },
+    "header": {
+      "name": "Plataforma de milho / girassol",
+      "short": "Plataforma",
+      "loading": "Preparando sua plataforma…",
+      "play": "Ver colhendo",
+      "title": "Configurador 3D de plataformas de milho"
+    },
+    "sprayer": {
+      "name": "Pulverizador de arrasto",
+      "short": "Pulverizador",
+      "loading": "Preparando seu pulverizador…",
+      "play": "Ver pulverizando",
+      "title": "Configurador 3D de pulverizadores"
+    },
+    "cart": {
+      "name": "Carreta graneleira",
+      "short": "Graneleira",
+      "loading": "Preparando sua graneleira…",
+      "play": "Ver descarregando",
+      "title": "Configurador 3D de carretas graneleiras"
+    },
+    "mixer": {
+      "name": "Vagão misturador",
+      "short": "Misturador",
+      "loading": "Preparando seu misturador…",
+      "play": "Ver misturando",
+      "title": "Configurador 3D de vagões misturadores"
+    }
+  },
+  "params": {
+    "speedKmh": "Velocidade",
+    "efficiency": "Eficiência de campo",
+    "hoursPerDay": "Horas por jornada",
+    "yieldTHa": "Produtividade",
+    "rateLHa": "Vazão",
+    "distanceKm": "Distância até o caminhão",
+    "fillTpm": "Enchimento (colheitadeira)",
+    "kgPerHead": "Ração por cabeça",
+    "densityKgM3": "Densidade da mistura",
+    "heads": "Cabeças do rebanho",
+    "loadTimeMin": "Tempo por carga"
+  },
+  "warnings": {
+    "title": "Atenção",
+    "info": "Para levar em conta",
+    "sprayMax": "36 m com 5.000 L é a configuração maior: pede um trator de {hp} cv ou mais, com lastro na frente.",
+    "mixOneAugerLarge": "Uma rosca só não mistura bem acima de {max} m³: convém passar para 2 roscas.",
+    "mixTwoAugerLarge": "Acima de {max} m³ a mistura fica mais uniforme com 3 roscas.",
+    "cartDualAdvice": "Com 32 t ou mais, o rodado duplo distribui melhor o peso e compacta menos o talhão."
+  }
+}
