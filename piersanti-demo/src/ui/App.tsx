@@ -5,7 +5,7 @@ import { useT } from '../i18n/useT';
 import { Header, LangUnitControls } from './Header';
 import { ConfigPanel } from './ConfigPanel';
 import { PerformancePanel } from './PerformancePanel';
-import { PriceHeader } from './BottomBar';
+import { MobileBar, PriceHeader } from './BottomBar';
 import { LoadMarks } from './LoadMarks';
 import { useMediaQuery } from './hooks';
 import { IconCompare } from './icons';
@@ -129,7 +129,6 @@ export function App() {
           </button>
         </div>
         <aside className="side" ref={side}>
-          {mobile && <PriceHeader />}
           <div className="side-tabs seg" role="tablist" aria-label={t('a11y.panel')}>
             <button type="button" role="tab" aria-selected={tab === 'config'} className={tab === 'config' ? 'is-selected' : ''} onClick={() => setTab('config')}>{t('nav.configure')}</button>
             <button type="button" role="tab" aria-selected={tab === 'perf'} className={tab === 'perf' ? 'is-selected' : ''} onClick={() => setTab('perf')}>{t('perf.title')}</button>
@@ -137,6 +136,7 @@ export function App() {
           {tab === 'config' ? <ConfigPanel /> : <PerformancePanel collapsible={false} />}
         </aside>
       </main>
+      {mobile && !embed && <MobileBar />}
       <Suspense fallback={null}>
         <AnimatePresence>
           {modal === 'summary' && <SummaryModal key="s" />}

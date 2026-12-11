@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useStore } from '../state/store';
 import { useT } from '../i18n/useT';
 import { useFmt } from './format';
@@ -98,5 +98,69 @@ export function PriceHeader() {
         <button type="button" className="btn btn-accent btn-xs" onClick={() => openModal('quote')}>{t('actions.quote')}</button>
       </div>
     </div>
+  );
+}
+
+/** Celular: barra fija abajo con precio, la línea "sin IVA" y el botón principal (Siguiente / Enviar pedido). */
+export function MobileBar() {
+  const t = useT();
+  const f = useFmt();
+  const price = usePrice();
+  const hide = useStore((s) => s.hidePrices);
+  const step = useStore((s) => s.step);
+  const family = useStore((s) => s.config.family);
+  const steps = catalogOf(family).steps;
+  const last = step >= steps.length - 1;
+  const [sheet, setSheet] = useState(false);
+  useEffect(() => {
+    if (!sheet) return;
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && setSheet(false);
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [sheet]);
+  const amountRef = useCountUpText<HTMLSpanElement>(price.total, (v) => (hide ? t('price.hidden') : f.money(Math.round(v / 10) * 10)));
+  const next = () => {
+    const st = useStore.getState();
+    if (last) {
+      st.openModal('quote');
+      return;
+    }
+    st.setPanelTab('config');
+    st.setStep(step + 1);
+    const fz = steps[step + 1].focus;
+    if (fz) st.focus(fz);
+    document.getElementById('config-panel')?.scrollTo?.({ top: 0 });
+  };
+  return (
+    <>
+      <div className="mbar" data-total={price.total}>
+        <button type="button" className="mbar-price" aria-expanded={sheet} aria-haspopup="dialog" onClick={() => setSheet(true)}>
+          <span className="mbar-label">{t('price.label')}</span>
+          <span ref={amountRef} className="mbar-amount" aria-live="polite" aria-atomic="true" />
+          <span className="mbar-legend">{t('price.legendLocal')}</span>
+        </button>
+        <button type="button" className={`btn ${last ? 'btn-accent' : 'btn-primary'} mbar-cta`} onClick={next}>
+          {last ? t('actions.quote') : t('nav.next')}
+          <IconChevron size={16} />
+        </button>
+      </div>
+      {sheet && (
+        <div className="sheet-backdrop" onClick={(e) => e.target === e.currentTarget && setSheet(false)}>
+          <div className="sheet" role="dialog" aria-modal="true" aria-label={t('price.breakdown')}>
+            <div className="sheet-head">
+              <strong>{t('price.breakdown')}</strong>
+              <button type="button" className="btn-icon" aria-label={t('actions.close')} onClick={() => setSheet(false)} autoFocus>
+                ✕
+              </button>
+            </div>
+            <PriceLines />
+            <div className="sheet-actions">
+              <button type="button" className="btn btn-secondary" onClick={() => { setSheet(false); useStore.getState().openModal('summary'); }}>{t('actions.summary')}</button>
+              <button type="button" className="btn btn-accent" onClick={() => { setSheet(false); useStore.getState().openModal('quote'); }}>{t('actions.quote')}</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
