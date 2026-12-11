@@ -111,6 +111,8 @@ export class CombineModel {
     this.D = combineDims(spec);
     this.root.name = 'combine';
     this.mask.name = 'combine-mask';
+    this.face.name = 'feeder-face';
+    this.dyn.name = 'feeder-lift';
     const tb = mats.tractorBody;
     this.body = tb.clone();
     this.body.name = 'combineBody';
@@ -224,7 +226,7 @@ export class CombineModel {
         b.add(hexBolt(0.014, 0.02).rotateZ(Math.PI / 2), m.steel, V(s * (xo + 0.04), D.Rf + Math.cos(a) * 0.33, zA + Math.sin(a) * 0.33));
       }
       // guardabarros delantero (chapa curva sobre la cubierta, de atrás hacia arriba)
-      const fen = new THREE.CylinderGeometry(D.Rf + 0.1, D.Rf + 0.1, D.Wf + 0.12, seg(28, 10), 1, true, Math.PI * 0.95, Math.PI * 0.55);
+      const fen = new THREE.CylinderGeometry(D.Rf + 0.1, D.Rf + 0.1, D.Wf + 0.12, seg(28, 10), 1, true, Math.PI * 0.42, Math.PI * 0.42);
       fen.rotateZ(Math.PI / 2);
       b.add(fen, dark, V(s * D.trackF, D.Rf, zA));
     }
@@ -690,8 +692,13 @@ export class CombineModel {
         parts.dark.push(w.rim, w.dark);
       }
       const mats: Record<'tire' | 'rim' | 'dark', THREE.Material> = { tire: m.tire, rim: m.galvanized, dark: m.paintDark };
+      let lift = 0;
       for (const key of ['tire', 'rim', 'dark'] as const) {
         const g = mergeAll(parts[key]);
+        if (key === 'tire') {
+          g.computeBoundingBox();
+          lift = -g.boundingBox!.min.y - R - 0.012; // tacos apoyados, con un poco de aplastamiento
+        }
         parts[key].forEach((x2) => x2.dispose());
         g.computeBoundingSphere();
         this.t(g);
@@ -700,6 +707,7 @@ export class CombineModel {
         mesh.receiveShadow = true;
         grp.add(mesh);
       }
+      grp.position.y += lift;
       this.root.add(grp);
     };
     this.wheelsF.position.set(0, D.Rf, D.zA);
