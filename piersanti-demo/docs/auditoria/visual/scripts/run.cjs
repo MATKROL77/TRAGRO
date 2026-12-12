@@ -160,7 +160,7 @@ S.Z = async (b) => { const p = await L.open(b);
     await L.cam(p, [2.4, 4.4, -2.6], [0, 1.0, -0.2]); await L.shot(p, `Z1-${br}-acople-arriba`);
     await L.preset(p, 'coupling');
     await L.cam(p, [5.5, 1.3, -1.5], [0, 0.9, -1.4]); await L.shot(p, `Z1-${br}-hueco-lat`, {}, 4000);
-    await L.cam(p, [0.6, 1.2, -6.0], [0, 1.0, 0.2]); await L.shot(p, `Z1-${br}-hueco-mascara`, {}, 3000);
+    await L.cam(p, [0.4, 1.5, -1.7], [0, 1.0, 0.1]); await L.shot(p, `Z1-${br}-hueco-mascara`, {}, 3000);
     await L.preset(p, 'front34');
   }
   await L.state(p, { sel: { ...DEF, combineBrand: 'caseih' } });
