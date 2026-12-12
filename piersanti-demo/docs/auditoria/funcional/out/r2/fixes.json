@@ -1,0 +1,393 @@
+{
+ "F-001": [
+  {
+   "run": 1,
+   "colors": {
+    "main": "#9A9E9F",
+    "accent": "#F2C200",
+    "mainRal": "brand",
+    "accentRal": "brand-accent"
+   },
+   "text": "",
+   "shown": {
+    "attr": 134480,
+    "text": 134480,
+    "ok": true
+   },
+   "oracle": 134480,
+   "detalleKeys": false,
+   "detalle": "DF2137 · 37 pies USD 120.880 Mando de cuchillas: Sistema de corte Schumacher USD 6.900 Copiado de terreno: Wi-Fi Box + sensor de altura USD 1.900 Ruedas de apoyo: Ruedas de apoyo USD 4.800 Incluido: c",
+   "reqColors": {
+    "main": "#9A9E9F",
+    "accent": "#F2C200",
+    "mainRal": "brand",
+    "accentRal": "brand-accent"
+   },
+   "reqText": "",
+   "clientTotal": 134480,
+   "exitoSumaLineas": 134480,
+   "exitoTotal": 134480,
+   "xss": null,
+   "errs": []
+  },
+  {
+   "run": 2,
+   "colors": {
+    "main": "#9A9E9F",
+    "accent": "#F2C200",
+    "mainRal": "brand",
+    "accentRal": "brand-accent"
+   },
+   "text": "",
+   "shown": {
+    "attr": 134480,
+    "text": 134480,
+    "ok": true
+   },
+   "oracle": 134480,
+   "detalleKeys": false,
+   "detalle": "DF2137 · 37 pies USD 120.880 Mando de cuchillas: Sistema de corte Schumacher USD 6.900 Copiado de terreno: Wi-Fi Box + sensor de altura USD 1.900 Ruedas de apoyo: Ruedas de apoyo USD 4.800 Incluido: c",
+   "reqColors": {
+    "main": "#9A9E9F",
+    "accent": "#F2C200",
+    "mainRal": "brand",
+    "accentRal": "brand-accent"
+   },
+   "reqText": "",
+   "clientTotal": 134480,
+   "exitoSumaLineas": 134480,
+   "exitoTotal": 134480,
+   "xss": null,
+   "errs": []
+  }
+ ],
+ "F-002/F-005": [
+  {
+   "run": 1,
+   "p30": 100580,
+   "aviso40": "Ajustamos tu configuración De serie en 40, 42 y 45 pies. Ruedas de apoyo: Sin ruedas de apoyo → Ruedas de apoyo PRECIO DE REFERENCIA USD 129.580 Plegar la tarjeta de precio Precio de referencia en USD, sin IVA. ANCHO D",
+   "w40": "on",
+   "w30": "off",
+   "p30back": 100580,
+   "avisoVuelta": "Con este ancho volvemos a lo que habías elegido. Ruedas de apoyo: Ruedas de apoyo → Sin ruedas de apoyo PRECIO DE REFERENCIA USD 100.580 Plegar la tarjeta de precio Precio de referencia en USD, sin IVA. ANCHO DE CORTE ",
+   "w35trasOtraEleccion": "off",
+   "w37": "off",
+   "p37": 127380,
+   "o37": 127380,
+   "explicitoCon": "on",
+   "v35": "v1550",
+   "aviso35": "Ajustamos tu configuración Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande. Modelo Vassalli / Don Roque: Vassalli DR550 Ax Mix → Vassalli 1550 EHD PRECIO DE R",
+   "v45": "v760",
+   "v30": "dr550",
+   "avisoV30": "Con este ancho volvemos a lo que habías elegido. Modelo Vassalli / Don Roque: Vassalli V760 2WD → Vassalli DR550 Ax Mix PRECIO DE REFERENCIA USD 111.880 Plegar la tarjeta de precio Precio de referencia en USD, sin IVA. ",
+   "minimos": [
+    {
+     "br": "deere",
+     "w": "df2130",
+     "got": "s5500",
+     "exp": "s5500",
+     "ok": true
+    },
+    {
+     "br": "caseih",
+     "w": "df2130",
+     "got": "af4150",
+     "exp": "af4150",
+     "ok": true
+    },
+    {
+     "br": "caseih",
+     "w": "df2135",
+     "got": "af7150",
+     "exp": "af7150",
+     "ok": true
+    },
+    {
+     "br": "caseih",
+     "w": "df2137",
+     "got": "af7150",
+     "exp": "af7150",
+     "ok": true
+    },
+    {
+     "br": "caseih",
+     "w": "df2140",
+     "got": "af7150",
+     "exp": "af7150",
+     "ok": true
+    },
+    {
+     "br": "caseih",
+     "w": "df2142",
+     "got": "af8250",
+     "exp": "af8250",
+     "ok": true
+    },
+    {
+     "br": "caseih",
+     "w": "df2145",
+     "got": "af8250",
+     "exp": "af8250",
+     "ok": true
+    },
+    {
+     "br": "nh",
+     "w": "df2130",
+     "got": "tx590",
+     "exp": "tx590",
+     "ok": true
+    },
+    {
+     "br": "claas",
+     "w": "df2130",
+     "got": "trion710",
+     "exp": "trion710",
+     "ok": true
+    },
+    {
+     "br": "mf",
+     "w": "df2130",
+     "got": "mf9695",
+     "exp": "mf9695",
+     "ok": true
+    },
+    {
+     "br": "vassalli",
+     "w": "df2130",
+     "got": "rv150",
+     "exp": "rv150",
+     "ok": true
+    },
+    {
+     "br": "vassalli",
+     "w": "df2135",
+     "got": "v1550",
+     "exp": "v1550",
+     "ok": true
+    },
+    {
+     "br": "vassalli",
+     "w": "df2137",
+     "got": "v1550",
+     "exp": "v1550",
+     "ok": true
+    },
+    {
+     "br": "vassalli",
+     "w": "df2140",
+     "got": "v760",
+     "exp": "v760",
+     "ok": true
+    },
+    {
+     "br": "vassalli",
+     "w": "df2142",
+     "got": "v760",
+     "exp": "v760",
+     "ok": true
+    },
+    {
+     "br": "vassalli",
+     "w": "df2145",
+     "got": "v760",
+     "exp": "v760",
+     "ok": true
+    }
+   ],
+   "errs": []
+  },
+  {
+   "run": 2,
+   "p30": 100580,
+   "aviso40": "Ajustamos tu configuración De serie en 40, 42 y 45 pies. Ruedas de apoyo: Sin ruedas de apoyo → Ruedas de apoyo PRECIO DE REFERENCIA USD 129.580 Plegar la tarjeta de precio Precio de referencia en USD, sin IVA. ANCHO D",
+   "w40": "on",
+   "w30": "off",
+   "p30back": 100580,
+   "avisoVuelta": "Con este ancho volvemos a lo que habías elegido. Ruedas de apoyo: Ruedas de apoyo → Sin ruedas de apoyo PRECIO DE REFERENCIA USD 100.580 Plegar la tarjeta de precio Precio de referencia en USD, sin IVA. ANCHO DE CORTE ",
+   "w35trasOtraEleccion": "off",
+   "w37": "off",
+   "p37": 127380,
+   "o37": 127380,
+   "explicitoCon": "on",
+   "v35": "v1550",
+   "aviso35": "Ajustamos tu configuración Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande. Modelo Vassalli / Don Roque: Vassalli DR550 Ax Mix → Vassalli 1550 EHD PRECIO DE R",
+   "v45": "v760",
+   "v30": "dr550",
+   "avisoV30": "Con este ancho volvemos a lo que habías elegido. Modelo Vassalli / Don Roque: Vassalli V760 2WD → Vassalli DR550 Ax Mix PRECIO DE REFERENCIA USD 111.880 Plegar la tarjeta de precio Precio de referencia en USD, sin IVA. ",
+   "minimos": [
+    {
+     "br": "deere",
+     "w": "df2130",
+     "got": "s5500",
+     "exp": "s5500",
+     "ok": true
+    },
+    {
+     "br": "caseih",
+     "w": "df2130",
+     "got": "af4150",
+     "exp": "af4150",
+     "ok": true
+    },
+    {
+     "br": "caseih",
+     "w": "df2135",
+     "got": "af7150",
+     "exp": "af7150",
+     "ok": true
+    },
+    {
+     "br": "caseih",
+     "w": "df2137",
+     "got": "af7150",
+     "exp": "af7150",
+     "ok": true
+    },
+    {
+     "br": "caseih",
+     "w": "df2140",
+     "got": "af7150",
+     "exp": "af7150",
+     "ok": true
+    },
+    {
+     "br": "caseih",
+     "w": "df2142",
+     "got": "af8250",
+     "exp": "af8250",
+     "ok": true
+    },
+    {
+     "br": "caseih",
+     "w": "df2145",
+     "got": "af8250",
+     "exp": "af8250",
+     "ok": true
+    },
+    {
+     "br": "nh",
+     "w": "df2130",
+     "got": "tx590",
+     "exp": "tx590",
+     "ok": true
+    },
+    {
+     "br": "claas",
+     "w": "df2130",
+     "got": "trion710",
+     "exp": "trion710",
+     "ok": true
+    },
+    {
+     "br": "mf",
+     "w": "df2130",
+     "got": "mf9695",
+     "exp": "mf9695",
+     "ok": true
+    },
+    {
+     "br": "vassalli",
+     "w": "df2130",
+     "got": "rv150",
+     "exp": "rv150",
+     "ok": true
+    },
+    {
+     "br": "vassalli",
+     "w": "df2135",
+     "got": "v1550",
+     "exp": "v1550",
+     "ok": true
+    },
+    {
+     "br": "vassalli",
+     "w": "df2137",
+     "got": "v1550",
+     "exp": "v1550",
+     "ok": true
+    },
+    {
+     "br": "vassalli",
+     "w": "df2140",
+     "got": "v760",
+     "exp": "v760",
+     "ok": true
+    },
+    {
+     "br": "vassalli",
+     "w": "df2142",
+     "got": "v760",
+     "exp": "v760",
+     "ok": true
+    },
+    {
+     "br": "vassalli",
+     "w": "df2145",
+     "got": "v760",
+     "exp": "v760",
+     "ok": true
+    }
+   ],
+   "errs": []
+  }
+ ],
+ "F-004": [
+  {
+   "run": 1,
+   "lbl": "con 3D",
+   "tReadyMs": 5643,
+   "visibleAlListo": true,
+   "ultimoSegundoVisible": 7,
+   "serie": "1111111100000000000000"
+  },
+  {
+   "run": 1,
+   "lbl": "sin 3D",
+   "tReadyMs": 293,
+   "visibleAlListo": true,
+   "ultimoSegundoVisible": 44,
+   "serie": "1111111111111111111111111111111111111111111110000000"
+  },
+  {
+   "run": 2,
+   "lbl": "con 3D",
+   "tReadyMs": 5165,
+   "visibleAlListo": true,
+   "ultimoSegundoVisible": 7,
+   "serie": "1111111100000000000000"
+  },
+  {
+   "run": 2,
+   "lbl": "sin 3D",
+   "tReadyMs": 283,
+   "visibleAlListo": true,
+   "ultimoSegundoVisible": 44,
+   "serie": "1111111111111111111111111111111111111111111110000000"
+  }
+ ],
+ "F-006/F-009/PDF": [
+  {
+   "run": 1,
+   "abre": true,
+   "cierraEsc": true,
+   "aria": "false",
+   "foco": "Detalle del precio",
+   "sinRuedasCard": "Sin ruedas de apoyo El cabezal se apoya en los patines. De serie en 40, 42 y 45 pies.",
+   "estandarEnBloqueadas": [],
+   "entrega": null,
+   "pdf": {
+    "name": "PS-26-0G3A6V7.pdf",
+    "size": 136332,
+    "contiene": {
+     "total": true,
+     "ancho": true,
+     "cosechadora": true,
+     "undefined": false,
+     "entrega": false,
+     "paginas": 2
+    }
+   },
+   "errs": []
+  }
+ ]
+}

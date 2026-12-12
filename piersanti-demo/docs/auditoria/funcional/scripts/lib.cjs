@@ -1,9 +1,9 @@
 const { chromium } = require('playwright');
 const fs=require('fs'), path=require('path');
-const URL='https://piersanti-configurador.matiascolimodio.workers.dev/?v=f9b50f9';
+const URL='https://piersanti-configurador.matiascolimodio.workers.dev/?v='+(process.env.AUD_V||'56bde5a');
 const BASE='https://piersanti-configurador.matiascolimodio.workers.dev/';
 const D=JSON.parse(fs.readFileSync(path.join(__dirname,'../../../piersanti/datos-df2100.json'),'utf8'));
-const OUT=path.join(__dirname,'../out'), CAP=path.join(__dirname,'../capturas');
+const R2=process.env.RONDA?'/'+process.env.RONDA:'/r2'; const OUT=path.join(__dirname,'../out'+R2), CAP=path.join(__dirname,'../capturas'+R2); fs.mkdirSync(OUT,{recursive:true}); fs.mkdirSync(CAP,{recursive:true});
 function oracle(c){ const w=D.widths.find(x=>x.id===c.model); if(!w) return NaN; let s=w.priceUsd;
  for(const g of D.options){ const o=g.options.find(x=>x.id===c.selections[g.id]); if(!o) continue; s+= (o.priceByModel&&o.priceByModel[c.model]!=null)?o.priceByModel[c.model]:(o.priceUsd||0);} return s; }
 const ftOf=id=>D.widths.find(w=>w.id===id)?.ft;

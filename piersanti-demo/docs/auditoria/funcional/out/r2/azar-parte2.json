@@ -1,0 +1,13 @@
+{
+ "store": {
+  "n": 0,
+  "fails": [],
+  "nota": "omitido con --solo-clics"
+ },
+ "clics": {
+  "n": 149,
+  "checks": 31,
+  "fails": []
+ },
+ "errs": []
+}

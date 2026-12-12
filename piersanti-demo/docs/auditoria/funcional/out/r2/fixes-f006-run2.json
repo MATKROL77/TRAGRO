@@ -1,0 +1,27 @@
+{
+ "F-006/F-009/PDF": [
+  {
+   "run": 2,
+   "abre": true,
+   "cierraEsc": true,
+   "aria": "false",
+   "foco": "Detalle del precio",
+   "sinRuedasCard": "Sin ruedas de apoyo El cabezal se apoya en los patines. De serie en 40, 42 y 45 pies.",
+   "estandarEnBloqueadas": [],
+   "entrega": null,
+   "pdf": {
+    "name": "PS-26-0G3A6V7.pdf",
+    "size": 136312,
+    "contiene": {
+     "total": true,
+     "ancho": true,
+     "cosechadora": true,
+     "undefined": false,
+     "entrega": false,
+     "paginas": 2
+    }
+   },
+   "errs": []
+  }
+ ]
+}

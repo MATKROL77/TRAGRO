@@ -1,0 +1,132 @@
+{
+ "isReady": [
+  {
+   "run": 1,
+   "rm": "reduce",
+   "errs": [],
+   "quality": {
+    "q": "low",
+    "changes": [
+     "medium->low@6573"
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "rm": "no-preference",
+   "errs": [],
+   "quality": {
+    "q": "low",
+    "changes": [
+     "medium->low@5494"
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "rm": "reduce",
+   "errs": [],
+   "quality": {
+    "q": "low",
+    "changes": [
+     "medium->low@5721"
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "rm": "no-preference",
+   "errs": [],
+   "quality": {
+    "q": "low",
+    "changes": [
+     "medium->low@5520"
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "rm": "reduce",
+   "errs": [],
+   "quality": {
+    "q": "low",
+    "changes": [
+     "medium->low@5653"
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "rm": "no-preference",
+   "errs": [],
+   "quality": {
+    "q": "low",
+    "changes": [
+     "medium->low@5859"
+    ]
+   }
+  }
+ ],
+ "basura": [
+  {
+   "run": 1,
+   "k": "piersanti:family",
+   "errs": [],
+   "model": "df2140",
+   "rules": []
+  },
+  {
+   "run": 1,
+   "k": "piersanti:last",
+   "errs": [
+    "Failed to construct 'URL': Invalid URL"
+   ],
+   "model": "df2140",
+   "rules": []
+  },
+  {
+   "run": 1,
+   "k": "piersanti:cfg:draper",
+   "errs": [],
+   "model": "df2140",
+   "rules": []
+  },
+  {
+   "run": 1,
+   "k": "umbral:gpu",
+   "errs": [],
+   "model": "df2140",
+   "rules": []
+  },
+  {
+   "run": 2,
+   "k": "piersanti:family",
+   "errs": [],
+   "model": "df2140",
+   "rules": []
+  },
+  {
+   "run": 2,
+   "k": "piersanti:last",
+   "errs": [
+    "Failed to construct 'URL': Invalid URL"
+   ],
+   "model": "df2140",
+   "rules": []
+  },
+  {
+   "run": 2,
+   "k": "piersanti:cfg:draper",
+   "errs": [],
+   "model": "df2140",
+   "rules": []
+  },
+  {
+   "run": 2,
+   "k": "umbral:gpu",
+   "errs": [],
+   "model": "df2140",
+   "rules": []
+  }
+ ]
+}

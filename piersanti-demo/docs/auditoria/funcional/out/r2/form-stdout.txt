@@ -1,0 +1,4 @@
+[]
+Teléfono -> [ 'q-phone' ]
+Email -> [ 'q-email' ]
+[{"em":"a@b","ph":"","posted":false,"errors":["Revisá el email."]},{"em":"a@b","ph":"","posted":false,"errors":["Revisá el email."]},{"em":"audit@example","ph":"","posted":false,"errors":["Revisá el email."]},{"em":"audit@example","ph":"","posted":false,"errors":["Revisá el email."]}]

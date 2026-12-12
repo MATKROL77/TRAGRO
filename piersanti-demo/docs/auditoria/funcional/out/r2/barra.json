@@ -1,0 +1,296 @@
+{
+ "steps": [
+  {
+   "lbl": "cam General",
+   "missing": true
+  },
+  {
+   "lbl": "cam De frente",
+   "s": {
+    "scene": "studio",
+    "pose": "work",
+    "showDims": false,
+    "camRequest": {
+     "preset": "front",
+     "n": 2
+    },
+    "showTractor": true,
+    "detail": false,
+    "sowing": false
+   },
+   "errs": []
+  },
+  {
+   "lbl": "cam Detalle del acople",
+   "s": {
+    "scene": "studio",
+    "pose": "work",
+    "showDims": false,
+    "camRequest": {
+     "preset": "coupling",
+     "n": 3
+    },
+    "showTractor": true,
+    "detail": false,
+    "sowing": false
+   },
+   "errs": []
+  },
+  {
+   "lbl": "cam Detalle de las lonas",
+   "s": {
+    "scene": "studio",
+    "pose": "work",
+    "showDims": false,
+    "camRequest": {
+     "preset": "belts",
+     "n": 4
+    },
+    "showTractor": true,
+    "detail": false,
+    "sowing": false
+   },
+   "errs": []
+  },
+  {
+   "lbl": "cam Lateral",
+   "s": {
+    "scene": "studio",
+    "pose": "work",
+    "showDims": false,
+    "camRequest": {
+     "preset": "side",
+     "n": 5
+    },
+    "showTractor": true,
+    "detail": false,
+    "sowing": false
+   },
+   "errs": []
+  },
+  {
+   "lbl": "cam Superior",
+   "s": {
+    "scene": "studio",
+    "pose": "work",
+    "showDims": false,
+    "camRequest": {
+     "preset": "top",
+     "n": 6
+    },
+    "showTractor": true,
+    "detail": false,
+    "sowing": false
+   },
+   "errs": []
+  },
+  {
+   "lbl": "cam Cosechando",
+   "missing": true
+  },
+  {
+   "lbl": "escena Campo",
+   "s": {
+    "scene": "field",
+    "pose": "work",
+    "showDims": false,
+    "camRequest": {
+     "preset": "ground",
+     "n": 8
+    },
+    "showTractor": true,
+    "detail": false,
+    "sowing": true
+   },
+   "errs": []
+  },
+  {
+   "lbl": "escena Ruta",
+   "s": {
+    "scene": "road",
+    "pose": "transport",
+    "showDims": false,
+    "camRequest": {
+     "preset": "front34",
+     "n": 10
+    },
+    "showTractor": true,
+    "detail": false,
+    "sowing": true
+   },
+   "errs": []
+  },
+  {
+   "lbl": "escena Estudio",
+   "s": {
+    "scene": "studio",
+    "pose": "work",
+    "showDims": false,
+    "camRequest": {
+     "preset": "front34",
+     "n": 12
+    },
+    "showTractor": true,
+    "detail": false,
+    "sowing": false
+   },
+   "errs": []
+  },
+  {
+   "lbl": "cosechando",
+   "s": {
+    "scene": "field",
+    "pose": "work",
+    "showDims": false,
+    "camRequest": {
+     "preset": "ground",
+     "n": 13
+    },
+    "showTractor": true,
+    "detail": false,
+    "sowing": true
+   },
+   "errs": []
+  },
+  {
+   "lbl": "detener",
+   "s": {
+    "scene": "field",
+    "pose": "work",
+    "showDims": false,
+    "camRequest": {
+     "preset": "ground",
+     "n": 13
+    },
+    "showTractor": true,
+    "detail": false,
+    "sowing": false
+   },
+   "errs": []
+  },
+  {
+   "lbl": "carro",
+   "s": {
+    "scene": "studio",
+    "pose": "transport",
+    "showDims": false,
+    "camRequest": {
+     "preset": "front34",
+     "n": 15
+    },
+    "showTractor": true,
+    "detail": false,
+    "sowing": false
+   },
+   "errs": []
+  },
+  {
+   "lbl": "carro vuelta",
+   "s": {
+    "scene": "studio",
+    "pose": "work",
+    "showDims": false,
+    "camRequest": {
+     "preset": "front34",
+     "n": 16
+    },
+    "showTractor": true,
+    "detail": false,
+    "sowing": false
+   },
+   "errs": []
+  },
+  {
+   "lbl": "menu mas",
+   "s": {
+    "scene": "studio",
+    "pose": "work",
+    "showDims": false,
+    "camRequest": {
+     "preset": "front34",
+     "n": 16
+    },
+    "showTractor": true,
+    "detail": false,
+    "sowing": false
+   },
+   "errs": []
+  },
+  {
+   "lbl": "fullscreen",
+   "s": {
+    "scene": "studio",
+    "pose": "work",
+    "showDims": false,
+    "camRequest": {
+     "preset": "front34",
+     "n": 16
+    },
+    "showTractor": true,
+    "detail": false,
+    "sowing": false
+   },
+   "errs": []
+  }
+ ],
+ "botones": [
+  "Molinete orbital a leva",
+  "Lonas fijas y barra flexible",
+  "Barra de corte flexible y flotante",
+  "Preembocador con máscara adaptable",
+  "Ruedas de apoyo",
+  "Cámaras",
+  "Estudio",
+  "Campo",
+  "Ruta",
+  "Ver cosechando",
+  "Cargar en el carro",
+  "Más",
+  "Captura PNG",
+  "Pantalla completa",
+  "USD 129.580 Plegar la tarjeta de precio",
+  "Detalle del precio",
+  "Resumen",
+  "Enviar pedido",
+  "Comparar"
+ ],
+ "camaras": [
+  "General",
+  "De frente",
+  "Detalle del acople",
+  "Detalle de las lonas",
+  "Lateral",
+  "Superior"
+ ],
+ "hayDetener": 1,
+ "carroLabelDespues": "Bajar del carro",
+ "menuMas": [],
+ "png": {
+  "name": "PS-26-0G3A6V7.png",
+  "size": 1123295
+ },
+ "fullscreen": true,
+ "trasFullscreen": {
+  "fs": true,
+  "viewerRect": {
+   "x": 0,
+   "y": 0,
+   "width": 1440,
+   "height": 900,
+   "top": 0,
+   "right": 1440,
+   "bottom": 900,
+   "left": 0
+  },
+  "cls": "viewer",
+  "stepTabCovered": "DIV"
+ },
+ "cosechadoraBtns": [
+  "2\nCosechadora pressed=null"
+ ],
+ "precioFinal": {
+  "shown": 129580,
+  "oracle": 129580
+ },
+ "errsFinal": []
+}

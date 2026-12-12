@@ -1,0 +1,266 @@
+{
+ "keys": [
+  "piersanti:family",
+  "piersanti:last",
+  "piersanti:cfg:draper",
+  "umbral:gpu"
+ ],
+ "silencioso": [
+  {
+   "q": "?v=56bde5a",
+   "model": "df2135",
+   "reel": "cam",
+   "restored": true,
+   "aviso": true
+  },
+  {
+   "q": "?utm_source=whatsapp",
+   "model": "df2135",
+   "reel": "cam",
+   "restored": true,
+   "aviso": true
+  },
+  {
+   "q": "?v=56bde5a",
+   "model": "df2135",
+   "reel": "cam",
+   "restored": true,
+   "aviso": true
+  }
+ ],
+ "recupera": {
+  "same": true,
+  "aviso": true,
+  "empezar": true,
+  "restored": true
+ },
+ "empezar": {
+  "model": "df2140",
+  "brand": "caseih",
+  "reel": "orbital",
+  "avisoVisible": false,
+  "price": 129580,
+  "ls": [
+   "piersanti:family",
+   "piersanti:last",
+   "piersanti:cfg:draper",
+   "umbral:gpu"
+  ]
+ },
+ "empezarTrasRecarga": {
+  "model": "df2140",
+  "aviso": false
+ },
+ "linkManda": {
+  "model": "df2130",
+  "brand": "nh",
+  "aviso": false
+ },
+ "errs1": [],
+ "basuraJSONvalido": {
+  "keys": [
+   "piersanti:family",
+   "piersanti:last",
+   "piersanti:cfg:draper",
+   "umbral:gpu"
+  ],
+  "model": "df2140",
+  "rules": [],
+  "price": 129580,
+  "oracle": 129580
+ },
+ "basura": {
+  "model": "df2140",
+  "rules": [],
+  "errs": [
+   "pageerror: Failed to construct 'URL': Invalid URL",
+   "pageerror: Failed to construct 'URL': Invalid URL"
+  ]
+ },
+ "bloqueado": {
+  "ok": true,
+  "model": "df2130",
+  "price": 105380,
+  "oracle": 105380,
+  "errs": []
+ },
+ "avisos": [
+  {
+   "brand": "caseih",
+   "before": "af4150",
+   "toWidth": "DF2135 · 35 pies",
+   "after": "af7150",
+   "rules": [],
+   "notice": {
+    "id": 1,
+    "items": [
+     {
+      "ruleId": "combineClassForWidth",
+      "group": "combine_caseih",
+      "from": "af4150",
+      "to": "af7150"
+     }
+    ]
+   },
+   "visible": [
+    "Ajustamos tu configuración Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande. Modelo Case IH: Axial-Flow 4150 → Axial-Flow 7150",
+    "Ajustamos tu configuración Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande. Modelo Case IH: Axial-Flow 4150 → Axial-Flow 7150",
+    "Ajustamos tu configuración",
+    "Modelo Case IH: Axial-Flow 4150 → Axial-Flow 7150"
+   ]
+  },
+  {
+   "brand": "caseih",
+   "before": "af4150",
+   "toWidth": "DF2145 · 45 pies",
+   "after": "af8250",
+   "rules": [],
+   "notice": {
+    "id": 2,
+    "items": [
+     {
+      "ruleId": "combineClassForWidth",
+      "group": "combine_caseih",
+      "from": "af7150",
+      "to": "af8250"
+     }
+    ]
+   },
+   "visible": []
+  },
+  {
+   "brand": "claas",
+   "before": "trion710",
+   "toWidth": "DF2135 · 35 pies",
+   "after": "trion710",
+   "rules": [],
+   "notice": null,
+   "visible": []
+  },
+  {
+   "brand": "claas",
+   "before": "trion710",
+   "toWidth": "DF2145 · 45 pies",
+   "after": "trion740",
+   "rules": [],
+   "notice": {
+    "id": 4,
+    "items": [
+     {
+      "ruleId": "combineClassForWidth",
+      "group": "combine_claas",
+      "from": "trion710",
+      "to": "trion740"
+     }
+    ]
+   },
+   "visible": [
+    "Ajustamos tu configuración Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande. Modelo Claas: Trion 710 → Trion 740",
+    "Ajustamos tu configuración Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande. Modelo Claas: Trion 710 → Trion 740",
+    "Ajustamos tu configuración",
+    "Modelo Claas: Trion 710 → Trion 740"
+   ]
+  },
+  {
+   "brand": "nh",
+   "before": "cr790",
+   "toWidth": "DF2135 · 35 pies",
+   "after": "cr790",
+   "rules": [],
+   "notice": null,
+   "visible": []
+  },
+  {
+   "brand": "nh",
+   "before": "cr790",
+   "toWidth": "DF2145 · 45 pies",
+   "after": "cr890",
+   "rules": [],
+   "notice": {
+    "id": 6,
+    "items": [
+     {
+      "ruleId": "combineClassForWidth",
+      "group": "combine_nh",
+      "from": "cr790",
+      "to": "cr890"
+     }
+    ]
+   },
+   "visible": [
+    "Ajustamos tu configuración Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande. Modelo New Holland: CR 7.90 → CR 8.90",
+    "Ajustamos tu configuración Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande. Modelo New Holland: CR 7.90 → CR 8.90",
+    "Ajustamos tu configuración",
+    "Modelo New Holland: CR 7.90 → CR 8.90"
+   ]
+  },
+  {
+   "brand": "vassalli",
+   "before": "dr550",
+   "toWidth": "DF2135 · 35 pies",
+   "after": "v1550",
+   "rules": [],
+   "notice": {
+    "id": 8,
+    "items": [
+     {
+      "ruleId": "combineClassForWidth",
+      "group": "combine_vassalli",
+      "from": "dr550",
+      "to": "v1550"
+     }
+    ]
+   },
+   "visible": [
+    "Ajustamos tu configuración Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande. Modelo Vassalli / Don Roque: Vassalli DR550 Ax Mix → Vassalli 1550 EHD",
+    "Ajustamos tu configuración Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande. Modelo Vassalli / Don Roque: Vassalli DR550 Ax Mix → Vassalli 1550 EHD",
+    "Ajustamos tu configuración",
+    "Modelo Vassalli / Don Roque: Vassalli DR550 Ax Mix → Vassalli 1550 EHD"
+   ]
+  },
+  {
+   "brand": "vassalli",
+   "before": "dr550",
+   "toWidth": "DF2145 · 45 pies",
+   "after": "v760",
+   "rules": [],
+   "notice": {
+    "id": 9,
+    "items": [
+     {
+      "ruleId": "combineClassForWidth",
+      "group": "combine_vassalli",
+      "from": "v1550",
+      "to": "v760"
+     }
+    ]
+   },
+   "visible": [
+    "Ajustamos tu configuración Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande. Modelo Vassalli / Don Roque: Vassalli 1550 EHD → Vassalli V760 2WD",
+    "Ajustamos tu configuración Para este ancho hace falta una cosechadora de más potencia. Elegí un ancho menor o una cosechadora más grande. Modelo Vassalli / Don Roque: Vassalli 1550 EHD → Vassalli V760 2WD",
+    "Ajustamos tu configuración",
+    "Modelo Vassalli / Don Roque: Vassalli 1550 EHD → Vassalli V760 2WD"
+   ]
+  }
+ ],
+ "ruedas": {
+  "at30": "off",
+  "at40": "on",
+  "notice40": {
+   "id": 11,
+   "items": [
+    {
+     "ruleId": "gaugeWheelsStd",
+     "group": "gaugeWheels",
+     "from": "off",
+     "to": "on"
+    }
+   ]
+  },
+  "visible40": [],
+  "backTo30": "off",
+  "price30": 100580,
+  "oracle30": 100580
+ },
+ "errs4": []
+}

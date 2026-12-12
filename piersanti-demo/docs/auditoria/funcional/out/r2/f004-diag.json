@@ -1,0 +1,44 @@
+[
+ {
+  "run": 1,
+  "log": [
+   {
+    "t": 120,
+    "init": true,
+    "restored": true,
+    "ready": false
+   },
+   {
+    "t": 2866,
+    "restored": true,
+    "ready": true
+   },
+   {
+    "t": 17868,
+    "restored": false,
+    "ready": true
+   }
+  ]
+ },
+ {
+  "run": 2,
+  "log": [
+   {
+    "t": 1969,
+    "init": true,
+    "restored": true,
+    "ready": false
+   },
+   {
+    "t": 4637,
+    "restored": true,
+    "ready": true
+   },
+   {
+    "t": 19638,
+    "restored": false,
+    "ready": true
+   }
+  ]
+ }
+]
