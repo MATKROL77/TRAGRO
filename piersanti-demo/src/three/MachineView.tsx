@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { addAfterEffect, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { safeCompileAsync } from '../render-kit/compile';
 import { useStore } from '../state/store';
 import { getFamily } from '../machines/registry';
 
@@ -184,7 +185,7 @@ export function MachineView() {
         const rt = new THREE.WebGLRenderTarget(64, 64, { type: THREE.HalfFloatType, depthBuffer: true });
         const prevRT = gl.getRenderTarget();
         gl.setRenderTarget(rt);
-        const compiled = gl.compileAsync(j.model.root, camera, scene).catch(() => undefined);
+        const compiled = safeCompileAsync(gl, j.model.root, camera, scene);
         gl.setRenderTarget(prevRT);
         void compiled.then(() => {
           rt.dispose();

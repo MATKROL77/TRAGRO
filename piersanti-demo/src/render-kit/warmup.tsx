@@ -18,6 +18,7 @@
 import { createContext, Suspense, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { safeCompileAsync } from './compile';
 
 const WarmupCtx = createContext(false);
 /** true dentro del portal de precarga. */
@@ -157,10 +158,10 @@ export function SceneWarmup({ targets, extraObjects, allowed = () => true, pause
       // subirlas a la GPU ahora, no en el primer cuadro visible de la escena
       await uploadTextures(gl, portalScene);
       gl.setRenderTarget(rt);
-      await gl.compileAsync(portalScene, cam);
+      await safeCompileAsync(gl, portalScene, cam);
       for (const o of extraObjects?.() ?? []) {
         gl.setRenderTarget(rt);
-        await gl.compileAsync(o, cam, portalScene);
+        await safeCompileAsync(gl, o, cam, portalScene);
       }
       // un cuadro oculto: sube texturas/geometrías, genera el PMREM y compila los shaders de sombra.
       // Los objetos externos (la máquina) se mueven a la escena oculta sólo durante este render
