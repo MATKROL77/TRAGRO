@@ -78,16 +78,14 @@ const DEFAULT_COUPLING_Y = 0.62;
 const COMBINE_DIRT_GLSL = `#include <normal_fragment_maps>
 float cbGrime = 0.0;
 {
+  // sólo polvo suave abajo (degradé por altura, con apenas variación de baja frecuencia):
+  // nada de bandas ni manchas que parezcan camuflaje (auditoría V-013)
   vec3 q = vCbObj;
-  float tone = spNoise(q * vec3(0.6, 1.4, 0.6));
-  diffuseColor.rgb *= 0.9 + 0.12 * tone;
-  // polvo que sube desde abajo y chorreaduras verticales (ruido estirado en Y)
-  float low = 1.0 - smoothstep(1.0, 3.9, q.y);
-  float streak = smoothstep(0.3, 0.8, spNoise(vec3((q.x + q.z) * 7.0, q.y * 0.45, q.z * 1.5)));
-  float blot = smoothstep(0.5, 0.95, spNoise(q * 2.2));
-  cbGrime = clamp(low * (0.3 + 0.7 * streak) + 0.3 * blot * low + 0.12 * blot, 0.0, 1.0);
-  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.3, 0.23, 0.15), cbGrime * 0.9);
-  roughnessFactor = mix(roughnessFactor, 0.9, cbGrime * 0.8);
+  float low = 1.0 - smoothstep(0.35, 1.9, q.y);
+  float vary = 0.85 + 0.15 * spNoise(q * vec3(0.35, 0.8, 0.35));
+  cbGrime = clamp(low * vary, 0.0, 1.0);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.52, 0.46, 0.38), cbGrime * 0.45);
+  roughnessFactor = mix(roughnessFactor, 0.85, cbGrime * 0.6);
 }`;
 const COMBINE_DIRT_LIGHT = `#include <lights_physical_fragment>
 material.clearcoat *= 1.0 - cbGrime * 0.85;
