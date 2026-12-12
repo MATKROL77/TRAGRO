@@ -10,9 +10,9 @@
  *    ella como las mete el molinete. 1 llamada de dibujo.
  *  - dosel: "caja" bajo las espigas (techo con el cultivo visto desde arriba + paredes de tallos en los bordes)
  *    que tapa el suelo entre matas y sigue hasta el horizonte subiendo a la altura del cultivo. 1 llamada.
- *  - suelo cosechado: paja y granza desparramadas, huellas de las ruedas y las hileras de pasadas
- *    anteriores (transparente, sobre el suelo de la escena). 1 llamada.
- *  - hilera de paja detrás de la cosechadora (z < −6). 1 llamada.
+ *  - suelo cosechado: paja y granza desparramadas, huellas de las ruedas y, detrás del esparcidor, paja picada en
+ *    todo el ancho de corte (más gastada en las pasadas anteriores). Transparente, sobre el suelo de la
+ *    escena. 1 llamada.
  */
 import * as THREE from 'three';
 import { ATLAS_VARIANTS, canopyTop, cardAtlas, strawTex, type CropType } from './wheat-textures';
@@ -29,6 +29,8 @@ export interface WheatParams {
   /** 0..1 según calidad */
   density: number;
   crop: CropType;
+  /** z de la salida del esparcidor de la cosechadora (detrás: paja picada en todo el ancho); por defecto −9,5 */
+  spreadZ?: number;
 }
 
 /** período de `distance` (múltiplo de los anillos, mosaicos y frecuencias de ruido): sin saltos al envolver */
@@ -36,8 +38,7 @@ const PERIOD = 4800;
 const CARD_W = 0.4;
 const Z_BACK = -24;
 const Z_FAR = 330;
-const WINDROW_Z0 = -6;
-const WINDROW_Z1 = -70;
+const SPREAD_Z = -9.5;
 
 const CROP: Record<CropType, { h: number; stub: number; far: THREE.Color; track: number }> = {
   wheat: { h: 0.94, stub: 0.17, far: new THREE.Color('#b9a47a'), track: 1.55 },
@@ -71,6 +72,7 @@ uniform float uCardW;
 uniform vec3 uFar;
 uniform vec2 uTrack;
 uniform float uStubX0;
+uniform float uSpreadZ;
 float wfHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float wfNoise(vec2 p) {
   vec2 i = floor(p);
@@ -213,6 +215,7 @@ export class WheatField {
     uFar: { value: CROP.wheat.far.clone().convertSRGBToLinear() },
     uTrack: { value: new THREE.Vector2(CROP.wheat.track, 0.36) },
     uStubX0: { value: -10 },
+    uSpreadZ: { value: SPREAD_Z },
     uTex: { value: null },
     uTexSize: { value: new THREE.Vector2(1, 1) },
     uTop: { value: null },
@@ -221,7 +224,6 @@ export class WheatField {
   private cards: THREE.Mesh;
   private canopy: THREE.Mesh;
   private ground: THREE.Mesh;
-  private windrow: THREE.Mesh;
   private texCache = new Map<string, { atlas: THREE.Texture; top: THREE.Texture; straw: THREE.Texture }>();
   private p: WheatParams | null = null;
   private keyTufts = '';
@@ -374,7 +376,7 @@ export class WheatField {
 
     const groundMat = new THREE.MeshStandardMaterial({ roughness: 0.92, metalness: 0, transparent: true, depthWrite: false });
     groundMat.name = 'wheat-stubble-ground';
-    groundMat.customProgramCacheKey = () => 'wheat-ground-2';
+    groundMat.customProgramCacheKey = () => 'wheat-ground-4';
     groundMat.onBeforeCompile = (sh) => {
       patchCommon(sh, u, `varying vec3 vObj;`, `uniform sampler2D uStraw; varying vec3 vObj;
         vec4 wfOver(vec4 a, vec4 b) {
@@ -389,10 +391,7 @@ export class WheatField {
          vec2 wfF = vec2(wfP.x, wfP.y + uDist);
          vec2 wfQ = wfPass(wfP);
          float wfCur = 1.0 - step(0.5, wfQ.y);
-         // hilera: la de esta pasada sale detrás de la cosechadora; las viejas quedaron aplastadas y más claras
-         float wfWr = (1.0 - smoothstep(0.5, 0.95, abs(wfQ.x) + (wfNoise(wfF * 1.5) - 0.5) * 0.3));
-         wfWr *= wfCur > 0.5 ? 1.0 - smoothstep(${(WINDROW_Z0 - 2).toFixed(1)}, ${WINDROW_Z0.toFixed(1)}, wfP.y) : 0.75;
-         float wfCover = 0.35 + 0.3 * wfNoise(wfF * 0.3) + 0.6 * wfWr;
+         float wfCover = 0.35 + 0.3 * wfNoise(wfF * 0.3);
          float wfTr = wfTrack(wfP);
          vec4 s1 = texture2D(uStraw, wfF * 0.5);
          vec4 s2 = texture2D(uStraw, mat2(0.8, -0.6, 0.6, 0.8) * wfF * 0.375 + 0.5);
@@ -401,6 +400,19 @@ export class WheatField {
          wfS = wfOver(vec4(s2.rgb, s2.a * smoothstep(0.35, 0.75, wfCover)), wfS);
          wfS = wfOver(vec4(s3.rgb * 1.06, s3.a * smoothstep(0.7, 1.0, wfCover)), wfS);
          wfS.a *= 1.0 - 0.55 * wfTr;
+         // paja picada del picador/esparcidor: tapiz fino y dorado en todo el ancho de corte, detrás de la
+         // cosechadora (encima de las huellas); en las pasadas anteriores, más gastada y gris
+         float wfSpN = (wfNoise(vec2(wfF.x * 0.8, wfF.y * 0.35)) - 0.5) * 1.2;
+         float wfSpEdge = 1.0 - smoothstep(uHalfW - 1.4, uHalfW + 0.1, abs(wfQ.x) + wfSpN);
+         float wfSpNew = wfCur * (1.0 - smoothstep(uSpreadZ - 3.0, uSpreadZ, wfP.y));
+         float wfChop = wfSpEdge * (wfSpNew + (1.0 - wfCur) * 0.55) * (0.7 + 0.45 * wfNoise(wfF * 0.7 + 3.1));
+         vec3 wfChopTint = mix(vec3(0.92, 0.86, 0.74), vec3(1.12, 0.92, 0.56), wfCur);
+         vec4 c1 = texture2D(uStraw, wfF * 1.25 + 0.13);
+         vec4 c2 = texture2D(uStraw, mat2(0.8, 0.6, -0.6, 0.8) * wfF * 1.75 + 0.71);
+         // granza y polvo de paja debajo (aclara el suelo), y los trozos cortos arriba
+         wfS = wfOver(wfS, vec4(vec3(0.62, 0.48, 0.26), 0.18 * wfChop));
+         wfS = wfOver(vec4(c1.rgb * wfChopTint, c1.a * min(1.0, wfChop * 1.1)), wfS);
+         wfS = wfOver(vec4(c2.rgb * wfChopTint, c2.a * wfChop * 0.85), wfS);
          // huella: tierra compactada con el dibujo de la cubierta
          float wfTread = step(0.45, fract(wfF.y * 2.6 + abs(abs(wfQ.x) - uTrack.x) * 2.2));
          vec4 wfT = vec4(vec3(0.24, 0.19, 0.14), wfTr * (0.5 + 0.2 * wfTread));
@@ -417,62 +429,7 @@ export class WheatField {
     this.ground.frustumCulled = false;
     this.ground.renderOrder = 1;
 
-    const wrMat = new THREE.MeshStandardMaterial({ roughness: 0.9, metalness: 0 });
-    wrMat.name = 'wheat-windrow';
-    wrMat.customProgramCacheKey = () => 'wheat-windrow-2';
-    wrMat.onBeforeCompile = (sh) => {
-      patchCommon(
-        sh,
-        u,
-        `varying vec3 vObj; varying float vEdge;
-         float wrH(vec2 p) {
-           vec2 f = vec2(p.x, p.y + uDist);
-           float w = 0.9 + (wfNoise(f * vec2(0.5, 0.25)) - 0.5) * 0.35;
-           float t = clamp(1.0 - abs(p.x) / w, 0.0, 1.0);
-           float ramp = 1.0 - smoothstep(${(WINDROW_Z0 - 3).toFixed(1)}, ${WINDROW_Z0.toFixed(1)}, p.y);
-           return 0.2 * pow(t, 0.7) * ramp * (0.7 + 0.6 * wfNoise(f * vec2(1.5, 0.75)));
-         }`,
-        `uniform sampler2D uStraw; varying vec3 vObj; varying float vEdge;
-         vec4 wfOver(vec4 a, vec4 b) {
-           float o = a.a + b.a * (1.0 - a.a);
-           return vec4((a.rgb * a.a + b.rgb * b.a * (1.0 - a.a)) / max(o, 1e-4), o);
-         }`,
-      );
-      sh.vertexShader = sh.vertexShader
-        .replace(
-          '#include <beginnormal_vertex>',
-          `float wrE = 0.05;
-           float wrHx = wrH(position.xz + vec2(wrE, 0.0)) - wrH(position.xz - vec2(wrE, 0.0));
-           float wrHz = wrH(position.xz + vec2(0.0, wrE)) - wrH(position.xz - vec2(0.0, wrE));
-           vec3 objectNormal = normalize(vec3(-wrHx / (2.0 * wrE), 1.0, -wrHz / (2.0 * wrE)));`,
-        )
-        .replace(
-          '#include <begin_vertex>',
-          `float wrY = wrH(position.xz);
-           vec3 transformed = vec3(position.x, wrY + 0.005, position.z);
-           vObj = transformed;
-           vEdge = wrY;`,
-        );
-      sh.fragmentShader = sh.fragmentShader.replace(
-        '#include <map_fragment>',
-        `vec2 wfF = vec2(vObj.x, vObj.z + uDist);
-         vec4 s1 = texture2D(uStraw, wfF * 0.5);
-         vec4 s2 = texture2D(uStraw, mat2(0.8, -0.6, 0.6, 0.8) * wfF * 0.375 + 0.5);
-         vec4 s3 = texture2D(uStraw, mat2(0.6, 0.8, -0.8, 0.6) * wfF * 0.625 + 0.21);
-         vec4 s4 = texture2D(uStraw, wfF * 1.1 + 0.63);
-         // capas de paja sobre huecos en sombra (la hilera es un colchón suelto, no una superficie lisa)
-         vec4 wfS = wfOver(s4, wfOver(s3, wfOver(s2, wfOver(s1, vec4(vec3(0.16, 0.12, 0.07), 1.0)))));
-         if (vEdge < 0.012 && max(max(s1.a, s2.a), s3.a) < 0.5) discard;
-         float wfLump = 0.82 + 0.3 * wfNoise(wfF * vec2(3.0, 1.5));
-         diffuseColor.rgb *= wfS.rgb * wfLump * 0.88;`,
-      );
-    };
-    this.windrow = new THREE.Mesh(new THREE.BufferGeometry(), wrMat);
-    this.windrow.name = 'wheat-windrow';
-    this.windrow.receiveShadow = true;
-    this.windrow.frustumCulled = false;
-
-    this.group.add(this.ground, this.windrow, this.canopy, this.cards);
+    this.group.add(this.ground, this.canopy, this.cards);
     this.setParams({ cutWidth: 9.07, cutZ: 2.6, extraLeft: 8, extraRight: 10, density: 1, crop: 'wheat', ...params });
   }
 
@@ -490,6 +447,7 @@ export class WheatField {
     u.uLeftX.value = -H - extraLeft;
     u.uRightX.value = H + extraRight;
     u.uStubX0.value = -H - Math.min(extraLeft, 5);
+    u.uSpreadZ.value = p.spreadZ ?? SPREAD_Z;
     u.uCropH.value = c.h;
     u.uStubH.value = c.stub;
     (u.uFar.value as THREE.Color).copy(c.far).convertSRGBToLinear();
@@ -541,7 +499,7 @@ export class WheatField {
   }
 
   dispose() {
-    for (const m of [this.cards, this.canopy, this.ground, this.windrow]) {
+    for (const m of [this.cards, this.canopy, this.ground]) {
       m.geometry.dispose();
       (m.material as THREE.Material).dispose();
     }
@@ -664,26 +622,8 @@ export class WheatField {
     this.ground.geometry = gb.build();
     oldG.dispose();
 
-    // hilera: perfil transversal (la altura la da el shader) a lo largo de z
-    const wb = new QuadBuilder();
-    const xs = 14;
-    const zl: number[] = [];
-    for (let z = WINDROW_Z0; z > WINDROW_Z1; z -= z > -30 ? 0.4 : 1.2) zl.push(z);
-    zl.push(WINDROW_Z1);
-    zl.reverse(); // z creciente: caras hacia arriba
-    for (let j = 0; j < zl.length - 1; j++)
-      for (let i = 0; i < xs; i++) {
-        const x0 = -1.1 + (2.2 * i) / xs;
-        const x1 = -1.1 + (2.2 * (i + 1)) / xs;
-        wb.quad([[x0, 0, zl[j]], [x1, 0, zl[j]], [x0, 0, zl[j + 1]], [x1, 0, zl[j + 1]]], [0, 1, 0], 0);
-      }
-    const oldW = this.windrow.geometry;
-    this.windrow.geometry = wb.build();
-    this.windrow.geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, -38), 40);
-    oldW.dispose();
-
     const triOf = (g: THREE.BufferGeometry) => (g.index ? g.index.count / 3 : 0);
-    this.staticTris = triOf(this.canopy.geometry) + triOf(this.ground.geometry) + triOf(this.windrow.geometry);
+    this.staticTris = triOf(this.canopy.geometry) + triOf(this.ground.geometry);
     // los triángulos de las matas se recalculan al reconstruirlas (si sólo cambió lo estático, se corrige aquí)
     const cg = this.cards.geometry as THREE.InstancedBufferGeometry;
     const per = cg.index ? cg.index.count / 3 : 0;
