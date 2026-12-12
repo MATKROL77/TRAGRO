@@ -40,3 +40,9 @@ Decisiones, supuestos y desvíos. Fuentes y datos: `docs/piersanti/` (FICHA.md, 
 - V-003, V-005, V-008, V-011, V-007: sesión del modelo (tanda 3). V-004, V-009: sesión de la cosechadora (tanda 3). V-010 y línea de corte: sesión del campo (tanda 2).
 - No se cambia: V-012 (el rótulo DF21xx está en la foto real del DF2145), pulmón de las ruedas de apoyo (está en el render oficial y en el folleto), máscaras Case IH = New Holland (interfaz CNH compartida). Formas reales de cada máscara: falta dato (pedir a Adrián).
 - Pruebas e2e: tiempo máximo 10 min, porque el render por software tarda ~0,5 s por cuadro con la cosechadora detallada (en una GPU real la cosechadora pesa la mitad que antes: 22 mil triángulos en calidad baja).
+
+## Cierre de auditorías (12-dic)
+- Funcional: ronda 3 con 0 hallazgos abiertos (rama claude/demo-piersanti-auditoria-funcional, RONDA-3.md).
+- Visual: ronda 3 sin bloqueantes ni regresiones; único abierto V-009 (BAJA, máscaras por marca): depende de fotos/planos de Piersanti (SUPUESTOS 16c).
+- Versión publicada y auditada: c7b2a75 (chunk index-BSoDsecu.js).
+- Desvío conocido del manual: JS inicial por encima de 60 KB gzip (base del configurador de sembradoras, elegida por la usuaria).
