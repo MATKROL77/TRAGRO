@@ -62,7 +62,7 @@ describe('cosechadora genérica', () => {
         const s = c.stats();
         expect(s.triangles).toBeGreaterThan(20000);
         expect(s.triangles).toBeLessThanOrEqual(70000);
-        expect(s.drawCalls).toBeLessThanOrEqual(40);
+        expect(s.drawCalls).toBeLessThanOrEqual(45);
         const b = c.box();
         for (const v of [...b.min.toArray(), ...b.max.toArray()]) expect(Number.isFinite(v)).toBe(true);
         // la cosechadora ocupa z < 0; la máscara llega un poco a z > 0
@@ -120,7 +120,7 @@ describe('cosechadora genérica', () => {
       c.setMask(id);
       expect(c.spec.mask).toBe(id);
       expect(c.mask.children.length).toBeGreaterThan(0);
-      expect(c.stats().drawCalls).toBeLessThanOrEqual(40);
+      expect(c.stats().drawCalls).toBeLessThanOrEqual(45);
     }
     expect(before).toBeGreaterThan(0);
     expect(c.anchors['cam-cab']).toBeDefined();
@@ -144,14 +144,14 @@ describe('cosechadora genérica', () => {
 
 describe('cosechadora en calidad baja', () => {
   for (const cls of [5, 10]) {
-    it(`clase ${cls} con detalle 0,4: ≤ 25 mil triángulos y ≤ 40 llamadas`, () => {
+    it(`clase ${cls} con detalle 0,4: ≤ 26 mil triángulos y ≤ 45 llamadas`, () => {
       for (const mask of MASK_IDS) {
         const c = new CombineModel(spec(cls, mask), mats, 0.4);
         const s = c.stats();
-        expect(s.triangles).toBeLessThanOrEqual(25000);
-        expect(s.drawCalls).toBeLessThanOrEqual(40);
+        expect(s.triangles).toBeLessThanOrEqual(26000);
+        expect(s.drawCalls).toBeLessThanOrEqual(45);
         c.setMask(mask === 'deere' ? 'nacional' : 'deere');
-        expect(c.stats().triangles).toBeLessThanOrEqual(25000);
+        expect(c.stats().triangles).toBeLessThanOrEqual(26000);
         c.dispose();
       }
     });

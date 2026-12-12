@@ -70,6 +70,26 @@ export type CombineDims = ReturnType<typeof combineDims>;
 
 const DEFAULT_COUPLING_Y = 0.62;
 
+/** Máscara de agujeros redondos (chapa perforada) generada en memoria: sin canvas ni texturas externas. */
+let perfTex: THREE.DataTexture | null = null;
+function perforatedMap(): THREE.DataTexture {
+  if (perfTex) return perfTex;
+  const n = 16;
+  const data = new Uint8Array(n * n * 4);
+  for (let j = 0; j < n; j++)
+    for (let i = 0; i < n; i++) {
+      const d = Math.hypot(i + 0.5 - n / 2, j + 0.5 - n / 2);
+      const v = d < n * 0.3 ? 0 : 255;
+      data.set([v, v, v, 255], (j * n + i) * 4);
+    }
+  perfTex = new THREE.DataTexture(data, n, n);
+  perfTex.wrapS = perfTex.wrapT = THREE.RepeatWrapping;
+  perfTex.repeat.set(8, 3);
+  perfTex.magFilter = THREE.LinearFilter;
+  perfTex.needsUpdate = true;
+  return perfTex;
+}
+
 /**
  * Suciedad y variación de tono procedurales (sin texturas): leve variación de tono por chapa, polvo y chorreaduras
  * en lo bajo (coordenadas del objeto, para que no "resbale" cuando la cosechadora avanza). Usa spNoise del parche
@@ -105,6 +125,12 @@ export class CombineModel {
   private yellow: THREE.MeshPhysicalMaterial;
   private lens: THREE.MeshPhysicalMaterial;
   private screen: THREE.MeshStandardMaterial;
+  /** blanco cálido (algunas chapas), gris medio (zócalos y chasis), calcos amarillos, chapa perforada, tapa de urea */
+  private warm: THREE.MeshStandardMaterial;
+  private chassis: THREE.MeshStandardMaterial;
+  private decal: THREE.MeshStandardMaterial;
+  private perf: THREE.MeshStandardMaterial;
+  private urea: THREE.MeshStandardMaterial;
   private geos: THREE.BufferGeometry[] = [];
   private faceGeos: THREE.BufferGeometry[] = [];
   private maskGeos: THREE.BufferGeometry[] = [];
@@ -157,7 +183,13 @@ export class CombineModel {
     this.yellow = new THREE.MeshPhysicalMaterial({ color: '#f0bc00', roughness: 0.42, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.3, side: THREE.DoubleSide, name: 'cardanGuard' });
     this.lens = new THREE.MeshPhysicalMaterial({ color: '#e9eef2', emissive: '#fff4dc', emissiveIntensity: 0.35, roughness: 0.05, metalness: 0.2, clearcoat: 1, name: 'lampLens' });
     this.screen = new THREE.MeshStandardMaterial({ color: '#0a141c', emissive: '#2a6b9c', emissiveIntensity: 0.55, roughness: 0.2, name: 'cabScreen' });
-    this.own.push(this.body, this.yellow, this.lens, this.screen);
+    const warmCol = new THREE.Color(spec.paint).lerp(new THREE.Color('#f1ebe0'), 0.55);
+    this.warm = new THREE.MeshStandardMaterial({ color: warmCol, roughness: 0.42, metalness: 0.08, name: 'combineWarm' });
+    this.chassis = new THREE.MeshStandardMaterial({ color: '#8b9095', roughness: 0.55, metalness: 0.25, name: 'combineChassis' });
+    this.decal = new THREE.MeshStandardMaterial({ color: '#f3c41c', roughness: 0.4, metalness: 0, name: 'safetyDecal' });
+    this.perf = new THREE.MeshStandardMaterial({ color: '#b9bec3', roughness: 0.45, metalness: 0.8, alphaMap: perforatedMap(), alphaTest: 0.5, side: THREE.DoubleSide, name: 'perforated' });
+    this.urea = new THREE.MeshStandardMaterial({ color: '#1f5fae', roughness: 0.35, metalness: 0, name: 'ureaCap' });
+    this.own.push(this.body, this.yellow, this.lens, this.screen, this.warm, this.chassis, this.decal, this.perf, this.urea);
     setDetail(detail);
     try {
       this.build();
@@ -188,7 +220,6 @@ export class CombineModel {
   private build() {
     const D = this.D;
     const m = this.mats;
-    const body = this.body;
     const dark = m.paintDark;
     const b = new MatBatch(this.t, this.plain);
     const { bodyHW, upperHW, yD, zP, zA, zRA, zE, py, hF } = D;
@@ -224,7 +255,7 @@ export class CombineModel {
     );
     for (const s of [-1, 1]) {
       const x0 = s < 0 ? -bodyHW - 0.03 : bodyHW - 0.005;
-      b.add(sideExtrude(panel, x0, x0 + 0.035, 0.012), m.castIron);
+      b.add(sideExtrude(panel, x0, x0 + 0.035, 0.012), this.chassis);
       // juntas de puertas, bisagras y manijas
       const doors = 3;
       const zA0 = zA - 0.55;
@@ -253,15 +284,23 @@ export class CombineModel {
       b.add(cylinderX(0.17, xo - xi + 0.05, seg(20, 8)), dark, V(s * (xi + xo) / 2, D.Rf, zA));
       const fd = new THREE.CylinderGeometry(0.36, 0.4, 0.2, seg(28, 10));
       fd.rotateZ(Math.PI / 2);
-      b.add(fd, dark, V(s * (xo - 0.06), D.Rf, zA));
+      b.add(fd, this.chassis, V(s * (xo - 0.06), D.Rf, zA));
       for (let i = 0; i < 10; i++) {
         const a = (i / 10) * Math.PI * 2;
         b.add(hexBolt(0.014, 0.02).rotateZ(Math.PI / 2), m.steel, V(s * (xo + 0.04), D.Rf + Math.cos(a) * 0.33, zA + Math.sin(a) * 0.33));
       }
       // guardabarros delantero (chapa curva sobre la cubierta, de atrás hacia arriba)
-      const fen = new THREE.CylinderGeometry(D.Rf + 0.1, D.Rf + 0.1, D.Wf + 0.12, seg(28, 10), 1, true, Math.PI * 0.42, Math.PI * 0.42);
+      const fen = new THREE.CylinderGeometry(D.Rf + 0.09, D.Rf + 0.09, D.Wf + 0.16, seg(28, 10), 1, true, Math.PI * 0.18, Math.PI * 0.62);
+      for (const e of [-1, 1]) {
+        const lip = new THREE.TorusGeometry(D.Rf + 0.09, 0.02, seg(6, 3), seg(28, 10), Math.PI * 0.62);
+        lip.rotateZ(Math.PI * 0.2); // arco de 0,2π a 0,82π en el plano YZ tras girar en Y: mismo tramo que la chapa
+        lip.rotateY(Math.PI / 2);
+        b.add(lip, this.chassis, V(s * D.trackF + e * (D.Wf / 2 + 0.08), D.Rf, zA));
+      }
+      // soporte del guardabarros al chasis
+      b.box(0.06, 0.5, 0.08, this.chassis, V(s * (D.trackF - D.Wf / 2 - 0.02), D.Rf + D.Rf * 0.75, zA - D.Rf * 0.55), [0.6, 0, 0], 0.01);
       fen.rotateZ(Math.PI / 2);
-      b.add(fen, dark, V(s * D.trackF, D.Rf, zA));
+      b.add(fen, this.chassis, V(s * D.trackF, D.Rf, zA));
     }
 
     // ---------- cubierta superior ensanchada sobre las ruedas (bajo tolva y motor) con borde biselado
@@ -290,7 +329,7 @@ export class CombineModel {
       [0.04, 0.04, 0.02, 0.05],
       3,
     );
-    b.add(sideExtrude(cabBase, -0.96, 0.96, 0.03), body);
+    b.add(sideExtrude(cabBase, -0.96, 0.96, 0.03), this.warm);
     // parrilla frontal bajo la cabina (rejilla de admisión del aire acondicionado) y faros de ruta
     b.add(louverGrille(0.3, 1.0, 0.05, 0.05, 1, 0.9).rotateY(Math.PI / 2), dark, V(0, D.yC0 - 0.22, zP + 0.1));
     for (const s of [-1, 1]) {
@@ -367,7 +406,17 @@ export class CombineModel {
     // techo: dos capas biseladas con alero al frente, luces de trabajo y baliza
     const roof = bulgedRect(hw + 0.12, zR - 0.06, zF + 0.36, 0.2, 0.22, nB);
     b.add(planExtrude(roof, y1 - 0.03, y1 + 0.11, 0.045), this.body);
-    b.add(planExtrude(bulgedRect(hw - 0.05, zR + 0.15, zF - 0.1, 0.06, 0.2, nB), y1 + 0.1, y1 + 0.19, 0.035), this.body);
+    b.add(planExtrude(bulgedRect(hw - 0.05, zR + 0.15, zF - 0.1, 0.06, 0.2, nB), y1 + 0.1, y1 + 0.19, 0.035), this.warm);
+    // faros redondos sobre el techo (esquinas delanteras y traseras) y antena GPS de cúpula chata
+    for (const sx of [-1, 1])
+      for (const [zz, dir] of [[zF + 0.05, 1], [zR + 0.12, -1]] as const) {
+        const px = sx * (hw - 0.12);
+        b.add(new THREE.CylinderGeometry(0.02, 0.025, 0.08, seg(8, 4)), dark, V(px, y1 + 0.23, zz));
+        b.add(cylinderZ(0.075, 0.1, seg(16, 6)), dark, V(px, y1 + 0.31, zz));
+        b.add(cylinderZ(0.065, 0.012, seg(16, 6)), this.lens, V(px, y1 + 0.31, zz + dir * 0.055));
+      }
+    b.add(new THREE.CylinderGeometry(0.13, 0.14, 0.03, seg(20, 8)), m.plastic, V(0.15, y1 + 0.205, (zF + zR) / 2 - 0.1));
+    b.add(new THREE.SphereGeometry(0.13, seg(20, 8), seg(6, 3), 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.35, 1), m.plastic, V(0.15, y1 + 0.22, (zF + zR) / 2 - 0.1));
     b.add(planExtrude(bulgedRect(hw + 0.08, zR - 0.02, zF + 0.32, 0.2, 0.2, nB), y1 - 0.07, y1 - 0.02, 0.01), dark);
     for (let i = 0; i < 6; i++) {
       const x = -0.72 + (i * 1.44) / 5;
@@ -383,6 +432,13 @@ export class CombineModel {
     b.add(new THREE.CylinderGeometry(0.075, 0.085, 0.05, seg(18, 8)), dark, V(-0.55, y1 + 0.215, zR + 0.25));
     b.add(new THREE.CylinderGeometry(0.06, 0.07, 0.14, seg(18, 8)), m.lightAmber, V(-0.55, y1 + 0.31, zR + 0.25));
     b.add(new THREE.SphereGeometry(0.06, seg(18, 8), seg(8, 4), 0, Math.PI * 2, 0, Math.PI / 2), m.lightAmber, V(-0.55, y1 + 0.38, zR + 0.25));
+    // espejos: rótulas en los brazos y espejo gran angular debajo del principal
+    for (const s of [-1, 1]) {
+      b.add(new THREE.SphereGeometry(0.03, seg(10, 5), seg(6, 3)), dark, V(s * (hw + 0.68), y1 - 0.02, zF + 0.2));
+      b.box(0.07, 0.2, 0.2, m.plastic, V(s * (hw + 0.74), y1 - 0.55, zF + 0.2), [0, s * 0.35, 0], 0.03);
+      b.box(0.012, 0.17, 0.17, m.chrome, V(s * (hw + 0.705), y1 - 0.55, zF + 0.19), [0, s * 0.35, 0], 0.004);
+      b.rod(V(s * (hw + 0.72), y1 - 0.42, zF + 0.2), V(s * (hw + 0.72), y1 - 0.45, zF + 0.2), 0.012, dark, 6);
+    }
     // espejos: brazos desde los parantes A
     for (const s of [-1, 1]) {
       const a = V(s * (hw - 0.02), y1 - 0.12, zF + 0.02);
@@ -451,8 +507,23 @@ export class CombineModel {
     for (const sx of [-1, 1]) {
       for (let i = 0; i < nP; i++) {
         const zc = pz0 + pw / 2 + i * (pw + 0.04);
-        b.box(0.024, py1 - py0, pw, this.body, V(sx * (tw + 0.008), (py0 + py1) / 2, zc), undefined, 0.012);
+        b.box(0.024, py1 - py0, pw, i === 1 ? this.warm : this.body, V(sx * (tw + 0.008), (py0 + py1) / 2, zc), undefined, 0.012);
+        // junta entre chapas: bisel oscuro
+        if (i < nP - 1) b.box(0.018, py1 - py0 + 0.04, 0.03, dark, V(sx * (tw + 0.004), (py0 + py1) / 2, zc + pw / 2 + 0.02), undefined, 0.004);
         for (const yy of [py0 + 0.06, py1 - 0.06]) for (const zz of [zc - pw / 2 + 0.07, zc + pw / 2 - 0.07]) b.add(hexBolt(0.012, 0.012).rotateZ(Math.PI / 2), m.galvanized, V(sx * (tw + 0.024), yy, zz));
+        // manija de la tapa
+        if (i === 0) {
+          const hx = sx * (tw + 0.05);
+          b.rod(V(hx, py0 + 0.55, zc + pw / 2 - 0.12), V(hx, py0 + 0.55, zc + pw / 2 - 0.3), 0.012, m.chrome, 6);
+          for (const zz of [zc + pw / 2 - 0.12, zc + pw / 2 - 0.3]) b.rod(V(sx * (tw + 0.02), py0 + 0.55, zz), V(hx, py0 + 0.55, zz), 0.01, m.chrome, 6);
+        }
+      }
+      // juntas horizontales arriba y abajo de los paneles
+      for (const yy of [py0 - 0.02, py1 + 0.02]) b.box(0.018, 0.025, pz1 - pz0 + 0.02, dark, V(sx * (tw + 0.004), yy, (pz0 + pz1) / 2), undefined, 0.004);
+      // calcos de seguridad genéricos (amarillo, sin texto) con franja superior oscura
+      for (const [zz, yy, w2, h2] of [[pz1 - 0.35, py1 - 0.25, 0.22, 0.3], [pz0 + 0.3, py0 + 0.35, 0.18, 0.24]] as const) {
+        b.box(0.004, h2, w2, this.decal, V(sx * (tw + 0.022), yy, zz), undefined, 0.001);
+        b.box(0.005, h2 * 0.18, w2, dark, V(sx * (tw + 0.023), yy + h2 * 0.41, zz), undefined, 0.001);
       }
       // pliegue: chapa doblada que corre a lo largo de tolva y motor (atrapa la luz)
       b.box(0.05, 0.05, D.zTankF - D.zEngR - 0.55, this.body, V(sx * (tw + 0.012), yT - 0.56, (D.zTankF + D.zEngR) / 2), [0, 0, sx * 0.6], 0.012);
@@ -476,8 +547,11 @@ export class CombineModel {
     const xw = tw - 0.22;
     b.box(2 * xw, 0.02, lz - 0.05, dark, V(0, yT + 0.005, zc), undefined, 0.006);
     for (const s of [-1, 1]) {
-      b.box(0.025, ext, lz, dark, V(s * (xw + Math.sin(ang) * ext * 0.5), yT + Math.cos(ang) * ext * 0.5, zc), [0, 0, -s * ang], 0.008);
-      b.box(2 * xw + 0.12, ext * 0.85, 0.025, dark, V(0, yT + Math.cos(ang) * ext * 0.42, zc + s * (lz / 2 + Math.sin(ang) * ext * 0.42)), [s * ang, 0, 0], 0.008);
+      b.box(0.025, ext, lz, this.chassis, V(s * (xw + Math.sin(ang) * ext * 0.5), yT + Math.cos(ang) * ext * 0.5, zc), [0, 0, -s * ang], 0.008);
+      // borde rebatible: caño a lo largo del canto superior
+      b.add(cylinderZ(0.03, lz + 0.04, seg(10, 5)), m.steel, V(s * (xw + Math.sin(ang) * ext), yT + Math.cos(ang) * ext, zc));
+      b.box(2 * xw + 0.12, ext * 0.85, 0.025, this.chassis, V(0, yT + Math.cos(ang) * ext * 0.42, zc + s * (lz / 2 + Math.sin(ang) * ext * 0.42)), [s * ang, 0, 0], 0.008);
+      b.add(cylinderX(0.03, 2 * xw + 0.16, seg(10, 5)), m.steel, V(0, yT + Math.cos(ang) * ext * 0.85, zc + s * (lz / 2 + Math.sin(ang) * ext * 0.85)));
       // nervios y bisagras de las extensiones laterales
       for (let i = 0; i < 5; i++) {
         const z = zc - lz / 2 + 0.25 + i * ((lz - 0.5) / 4);
@@ -569,6 +643,15 @@ export class CombineModel {
       for (const z of [zA0 + 0.1, zA1 - 0.1]) b.box(0.03, 0.09, 0.05, dark, V(s * (ew + 0.02), y0 + 0.32, z), undefined, 0.008);
       b.box(0.014, yE - y0 - 0.4, 0.022, dark, V(x, (yE + y0) / 2 + 0.02, zA0), undefined, 0.004);
     }
+    // manijas de las tapas del motor y calco de advertencia (partes calientes / en movimiento)
+    for (const s of [-1, 1]) {
+      const zh = D.zEngR + 0.32;
+      const hx = s * (ew + 0.06);
+      b.rod(V(hx, y0 + 0.75, zh), V(hx, y0 + 0.95, zh), 0.012, m.chrome, 6);
+      for (const yy of [y0 + 0.75, y0 + 0.95]) b.rod(V(s * (ew + 0.015), yy, zh), V(hx, yy, zh), 0.01, m.chrome, 6);
+      b.box(0.004, 0.2, 0.16, this.decal, V(s * (ew + 0.02), yE - 0.32, D.zEngR + 0.32), undefined, 0.001);
+      b.box(0.005, 0.035, 0.16, dark, V(s * (ew + 0.021), yE - 0.24, D.zEngR + 0.32), undefined, 0.001);
+    }
     // pasarela de chapa antideslizante sobre el motor, entre los pasamanos
     b.add(planExtrude([[-ew + 0.25, D.zTankR - 0.2], [ew - 0.25, D.zTankR - 0.2], [ew - 0.25, D.zEngR + 0.3], [-ew + 0.25, D.zEngR + 0.3]], yE - 0.005, yE + 0.025, 0.008), m.galvanized);
     // marco de la rejilla rotativa (lado izquierdo) y conducto
@@ -588,6 +671,14 @@ export class CombineModel {
     const zf0 = D.zA - D.Rf - 0.25;
     b.add(sideExtrude(roundPoly([[zf0, D.yD - 0.3], [zf0 - 0.9, D.yD - 0.3], [zf0 - 0.9, D.yD - 0.85], [zf0, D.yD - 0.85]], 0.05, 2), D.bodyHW, D.bodyHW + 0.32, 0.03), dark);
     for (let i = 0; i < 2; i++) b.box(0.3, 0.025, 0.22, m.galvanized, V(D.bodyHW + 0.2, 0.55 + i * 0.38, zf0 - 1.15), undefined, 0.005);
+    // bocas de carga: combustible (tapa oscura con aro de acero) y urea (tapa azul), en un nicho de la caja
+    const xc = D.bodyHW + 0.32;
+    b.box(0.02, 0.24, 0.5, this.chassis, V(xc + 0.01, D.yD - 0.5, zf0 - 0.45), undefined, 0.01);
+    for (const [zz, mat] of [[zf0 - 0.3, dark], [zf0 - 0.6, this.urea]] as const) {
+      b.add(cylinderX(0.065, 0.03, seg(16, 6)), m.steel, V(xc + 0.035, D.yD - 0.5, zz));
+      b.add(cylinderX(0.055, 0.05, seg(16, 6)), mat, V(xc + 0.06, D.yD - 0.5, zz));
+      b.add(cylinderX(0.012, 0.03, seg(6, 3)).rotateY(0), mat, V(xc + 0.095, D.yD - 0.5, zz));
+    }
     b.rod(V(D.bodyHW + 0.34, 0.45, zf0 - 1.03), V(D.bodyHW + 0.34, D.yD - 0.3, zf0 - 1.03), 0.016, m.galvanized, 6);
   }
 
@@ -668,7 +759,9 @@ export class CombineModel {
     const zF = D.zCabF + 0.12;
     const zR = D.zCabR + 0.15;
     // plataforma de chapa a la izquierda de la cabina, con zócalo
-    b.add(planExtrude([[x1, zF], [x0, zF], [x0, zR], [x1, zR]], yP - 0.05, yP, 0.01), m.galvanized);
+    b.add(new THREE.BoxGeometry(x0 - x1, 0.03, zF - zR), this.perf, V((x0 + x1) / 2, yP - 0.02, (zF + zR) / 2));
+    b.box(x0 - x1, 0.04, 0.04, m.galvanized, V((x0 + x1) / 2, yP - 0.03, zF), undefined, 0.006);
+    b.box(x0 - x1, 0.04, 0.04, m.galvanized, V((x0 + x1) / 2, yP - 0.03, zR), undefined, 0.006);
     b.box(0.03, 0.1, zF - zR, m.paintDark, V(x1 + 0.015, yP - 0.06, (zF + zR) / 2), undefined, 0.008);
     // pasamanos
     const hy = yP + 1.0;
@@ -685,13 +778,19 @@ export class CombineModel {
     const n = 7;
     for (let i = 0; i <= n; i++) {
       const p = bot.clone().lerp(top, i / n);
-      if (i < n) b.box(0.5, 0.03, 0.17, m.galvanized, V(p.x, p.y, p.z), undefined, 0.006);
+      if (i < n) {
+        b.add(new THREE.BoxGeometry(0.5, 0.02, 0.17), this.perf, V(p.x, p.y, p.z));
+        b.box(0.5, 0.04, 0.02, m.galvanized, V(p.x, p.y - 0.01, p.z + 0.085), undefined, 0.004);
+      }
     }
     for (const s of [-1, 1]) {
       b.rod(V(xl + s * 0.27, bot.y - 0.05, bot.z + 0.02), V(xl + s * 0.27, top.y, top.z), 0.022, m.paintDark, 8);
       b.rod(V(xl + s * 0.28, bot.y + 0.85, bot.z + 0.0), V(xl + s * 0.28, top.y + 1.0, top.z - 0.02), 0.018, m.galvanized, 8);
       b.rod(V(xl + s * 0.28, bot.y + 0.1, bot.z + 0.02), V(xl + s * 0.28, bot.y + 0.85, bot.z + 0.0), 0.018, m.galvanized, 8);
     }
+    // calcos de seguridad junto a la escalera (sin texto)
+    b.box(0.004, 0.24, 0.18, this.decal, V(-0.965, D.yC0 - 0.3, D.zCabF - 0.35), undefined, 0.001);
+    b.box(0.005, 0.045, 0.18, m.paintDark, V(-0.966, D.yC0 - 0.2, D.zCabF - 0.35), undefined, 0.001);
     // luz de escalón
     b.box(0.1, 0.05, 0.04, this.lens, V(xl, yP - 0.08, zF + 0.0), undefined, 0.01);
     // faros de trabajo en el pasamanos delantero

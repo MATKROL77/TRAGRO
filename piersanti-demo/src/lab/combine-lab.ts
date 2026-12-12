@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 import { getMaterials, setMachineColors } from '../three/materials';
 import { CombineModel, type CombineSpec, type MaskId } from '../machines/draper/Combine';
 
@@ -14,34 +15,49 @@ type XYZ = [number, number, number];
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.92;
+// misma luz que el Estudio del configurador (StudioScene.tsx): AgX, HDR studio.hdr ×0,6 girado 60°, clave cálida,
+// relleno frío y contorno desde atrás
+renderer.toneMapping = THREE.AgXToneMapping;
+renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#c9ccd0');
+scene.background = new THREE.Color('#f7f6f5');
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.9;
+scene.environmentIntensity = 0.6;
+scene.environmentRotation.set(0, Math.PI / 3, 0);
+new RGBELoader().load('/hdri/studio.hdr', (t) => {
+  t.mapping = THREE.EquirectangularReflectionMapping;
+  scene.environment = pmrem.fromEquirectangular(t).texture;
+  t.dispose();
+  envReady = true;
+});
+let envReady = false;
 
-const sun = new THREE.DirectionalLight('#fff6ea', 2.4);
-sun.position.set(-9, 14, 8);
+const sun = new THREE.DirectionalLight('#fff7ee', 3.4);
+sun.position.set(-8.5, 12, 8.5);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.camera.left = -9;
-sun.shadow.camera.right = 9;
-sun.shadow.camera.top = 9;
-sun.shadow.camera.bottom = -9;
-sun.shadow.camera.far = 40;
+sun.shadow.camera.left = -11;
+sun.shadow.camera.right = 11;
+sun.shadow.camera.top = 11;
+sun.shadow.camera.bottom = -11;
+sun.shadow.camera.far = 50;
 sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.02;
 sun.target.position.set(0, 0, -4);
 scene.add(sun, sun.target);
-scene.add(new THREE.HemisphereLight('#eef2f6', '#6b665e', 0.25));
+scene.add(new THREE.HemisphereLight('#ffffff', '#b9b5ad', 0.16));
+const fill = new THREE.DirectionalLight('#dfe8ff', 0.32);
+fill.position.set(9, 4, 5);
+const rim = new THREE.DirectionalLight('#f2f6ff', 1.15);
+rim.position.set(3, 7, -11);
+scene.add(fill, rim);
 
-const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshStandardMaterial({ color: '#8d8f91', roughness: 0.95 }));
+const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshStandardMaterial({ color: '#e9e7e4', roughness: 0.95 }));
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
@@ -134,6 +150,7 @@ const lab = {
     return b ? { min: b.min.toArray(), max: b.max.toArray() } : null;
   },
   frames: 0,
+  envReady: () => envReady,
 };
 (window as unknown as { lab: typeof lab }).lab = lab;
 rebuild();
