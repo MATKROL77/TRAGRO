@@ -1,0 +1,64 @@
+[
+ {
+  "run": 1,
+  "mode": "persistente",
+  "navs": 2,
+  "fails": 4,
+  "body": "PIERSANTI No se pudo cargar el configurador. Revisá la conexión y volvé a intentar. Reintentar",
+  "reintentar": 1,
+  "viewerReady": null,
+  "trasReintentar": "cargó",
+  "segundaVisitaNavs": 1,
+  "segundaVisitaBody": "PIERSANTI No se pudo cargar el configurador. Revisá la conexión y volvé a intentar. Reintentar",
+  "errs": [
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-CAqilKo1.js",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-CAqilKo1.js",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-CAqilKo1.js",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-CAqilKo1.js",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-CAqilKo1.js"
+  ]
+ },
+ {
+  "run": 1,
+  "mode": "transitoria",
+  "navs": 2,
+  "fails": 3,
+  "body": "Ir al panel de configuración Configurador 3D · Draper DF2100 Configurador 3D Draper DF2100 · Piersanti Cámaras Estudio Campo Ruta Ver cosechando PRECIO DE REFERENCIA USD 129.580 Plegar la tarjeta de precio Precio de referencia en USD, sin IVA. ANCHO DE CORTE 12,04 m CAPACIDAD 5,9 ha/h PESO 4.286 kg ",
+  "reintentar": 0,
+  "viewerReady": true,
+  "errs": [
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-CAqilKo1.js"
+  ]
+ },
+ {
+  "run": 2,
+  "mode": "persistente",
+  "navs": 2,
+  "fails": 3,
+  "body": "PIERSANTI No se pudo cargar el configurador. Revisá la conexión y volvé a intentar. Reintentar",
+  "reintentar": 1,
+  "viewerReady": null,
+  "trasReintentar": "cargó",
+  "segundaVisitaNavs": 1,
+  "segundaVisitaBody": "PIERSANTI No se pudo cargar el configurador. Revisá la conexión y volvé a intentar. Reintentar",
+  "errs": [
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-CAqilKo1.js",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-CAqilKo1.js",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-CAqilKo1.js",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-CAqilKo1.js",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-CAqilKo1.js"
+  ]
+ },
+ {
+  "run": 2,
+  "mode": "transitoria",
+  "navs": 2,
+  "fails": 2,
+  "body": "Ir al panel de configuración Configurador 3D · Draper DF2100 Configurador 3D Draper DF2100 · Piersanti Cámaras Estudio Campo Ruta Ver cosechando PRECIO DE REFERENCIA USD 129.580 Plegar la tarjeta de precio Precio de referencia en USD, sin IVA. ANCHO DE CORTE 12,04 m CAPACIDAD 5,9 ha/h PESO 4.286 kg ",
+  "reintentar": 0,
+  "viewerReady": true,
+  "errs": [
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-CAqilKo1.js"
+  ]
+ }
+]

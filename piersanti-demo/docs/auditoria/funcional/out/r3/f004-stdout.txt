@@ -1,0 +1,2 @@
+{"run":1,"log":[{"t":94,"init":true,"restored":true,"ready":false},{"t":2276,"restored":true,"ready":true},{"t":17278,"restored":false,"ready":true}]}
+{"run":2,"log":[{"t":1071,"init":true,"restored":true,"ready":false},{"t":3604,"restored":true,"ready":true},{"t":18606,"restored":false,"ready":true}]}

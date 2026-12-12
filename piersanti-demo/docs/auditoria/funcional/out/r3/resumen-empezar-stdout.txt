@@ -1,0 +1,64 @@
+[
+ {
+  "run": 1,
+  "dialogs": 1,
+  "focusAfterOpen": {
+   "t": "Tu pedido: Draper DF2100",
+   "inDlg": true,
+   "tag": "DIV"
+  },
+  "tabTrail": "in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in",
+  "afterShift": {
+   "t": "Comparar A/B",
+   "inDlg": true,
+   "tag": "BUTTON"
+  },
+  "dialogsAfterEsc": 0,
+  "focusBack": {
+   "t": "Resumen",
+   "inDlg": false,
+   "tag": "BUTTON"
+  },
+  "toastVisibleAtReady": true,
+  "trasEmpezar": {
+   "model": "df2140",
+   "reel": "orbital",
+   "price": 129580
+  },
+  "trasRecarga": {
+   "model": "df2140",
+   "reel": "orbital"
+  }
+ },
+ {
+  "run": 2,
+  "dialogs": 1,
+  "focusAfterOpen": {
+   "t": "Tu pedido: Draper DF2100",
+   "inDlg": true,
+   "tag": "DIV"
+  },
+  "tabTrail": "in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in,in",
+  "afterShift": {
+   "t": "Comparar A/B",
+   "inDlg": true,
+   "tag": "BUTTON"
+  },
+  "dialogsAfterEsc": 0,
+  "focusBack": {
+   "t": "Resumen",
+   "inDlg": false,
+   "tag": "BUTTON"
+  },
+  "toastVisibleAtReady": true,
+  "trasEmpezar": {
+   "model": "df2140",
+   "reel": "orbital",
+   "price": 129580
+  },
+  "trasRecarga": {
+   "model": "df2140",
+   "reel": "orbital"
+  }
+ }
+]

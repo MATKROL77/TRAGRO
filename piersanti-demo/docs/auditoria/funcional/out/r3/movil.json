@@ -1,0 +1,1513 @@
+[
+ {
+  "name": "iPhone 13",
+  "issues": [],
+  "inicio": {
+   "ov": 0,
+   "ti": [],
+   "bar": {
+    "top": 589.921875,
+    "bottom": 664,
+    "h": 74.078125,
+    "vh": 664,
+    "pos": "fixed",
+    "txt": "PRECIO DE REFERENCIA USD 129.580 Precio de referencia en USD, sin IVA. Siguiente"
+   },
+   "cover": [
+    {
+     "t": "PRECIO DE REFERENCIA USD 129.5",
+     "w": 229,
+     "h": 57,
+     "covered": false,
+     "by": null
+    },
+    {
+     "t": "Siguiente",
+     "w": 127,
+     "h": 48,
+     "covered": false,
+     "by": null
+    }
+   ],
+   "smallTargets": 6,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "t": "Piersanti",
+     "w": 109,
+     "h": 22
+    },
+    {
+     "t": "Cámaras",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Ver cosechando",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Cargar en el carro",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Más",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "nextExists": 1,
+  "nextLabels": [
+   "Siguiente",
+   "Siguiente",
+   "Siguiente",
+   "Siguiente",
+   "Enviar pedido"
+  ],
+  "ultimo paso": {
+   "ov": 0,
+   "ti": [],
+   "bar": {
+    "top": 589.921875,
+    "bottom": 664,
+    "h": 74.078125,
+    "vh": 664,
+    "pos": "fixed",
+    "txt": "PRECIO DE REFERENCIA USD 129.580 Precio de referencia en USD, sin IVA. Enviar pedido"
+   },
+   "cover": [
+    {
+     "t": "PRECIO DE REFERENCIA USD 129.5",
+     "w": 198,
+     "h": 57,
+     "covered": false,
+     "by": null
+    },
+    {
+     "t": "Enviar pedido",
+     "w": 158,
+     "h": 48,
+     "covered": false,
+     "by": null
+    }
+   ],
+   "smallTargets": 7,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "t": "Piersanti",
+     "w": 109,
+     "h": 22
+    },
+    {
+     "t": "Cámaras",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Ver cosechando",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Cargar en el carro",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Más",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Verlo en la ruta",
+     "w": 126,
+     "h": 34
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "stepTabVisible": true,
+  "paso2": {
+   "ov": 0,
+   "ti": [],
+   "bar": {
+    "top": 589.921875,
+    "bottom": 664,
+    "h": 74.078125,
+    "vh": 664,
+    "pos": "fixed",
+    "txt": "PRECIO DE REFERENCIA USD 129.580 Precio de referencia en USD, sin IVA. Siguiente"
+   },
+   "cover": [
+    {
+     "t": "PRECIO DE REFERENCIA USD 129.5",
+     "w": 229,
+     "h": 57,
+     "covered": false,
+     "by": null
+    },
+    {
+     "t": "Siguiente",
+     "w": 127,
+     "h": 48,
+     "covered": false,
+     "by": null
+    }
+   ],
+   "smallTargets": 6,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "t": "Piersanti",
+     "w": 109,
+     "h": 22
+    },
+    {
+     "t": "Cámaras",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Ver cosechando",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Cargar en el carro",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Más",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "detalleBtn": 0,
+  "hoja": [
+   {
+    "cls": "sheet-backdrop",
+    "txt": "Detalle del precio ✕ DF2140 · 40 pies USD 129.580 Incluido: carro de transporte, preembocador con máscara para tu cosechadora, copiador Wi-Fi Box, correa Gates Poly Chain y cobertores rotomoldeados. Total USD 129.580 Precio de referencia en USD, sin IVA. Resumen Enviar pedido",
+    "r": {
+     "x": 0,
+     "y": 0,
+     "width": 390,
+     "height": 664,
+     "top": 0,
+     "right": 390,
+     "bottom": 664,
+     "left": 0
+    }
+   },
+   {
+    "cls": "sheet",
+    "txt": "Detalle del precio ✕ DF2140 · 40 pies USD 129.580 Incluido: carro de transporte, preembocador con máscara para tu cosechadora, copiador Wi-Fi Box, correa Gates Poly Chain y cobertores rotomoldeados. Total USD 129.580 Precio de referencia en USD, sin IVA. Resumen Enviar pedido",
+    "r": {
+     "x": 0,
+     "y": 393.734375,
+     "width": 390,
+     "height": 270.265625,
+     "top": 393.734375,
+     "right": 390,
+     "bottom": 664,
+     "left": 0
+    }
+   },
+   {
+    "cls": "sheet-head",
+    "txt": "Detalle del precio ✕",
+    "r": {
+     "x": 16,
+     "y": 405.734375,
+     "width": 358,
+     "height": 44,
+     "top": 405.734375,
+     "right": 374,
+     "bottom": 449.734375,
+     "left": 16
+    }
+   },
+   {
+    "cls": "sheet-actions",
+    "txt": "Resumen Enviar pedido",
+    "r": {
+     "x": 16,
+     "y": 606,
+     "width": 358,
+     "height": 44,
+     "top": 606,
+     "right": 374,
+     "bottom": 650,
+     "left": 16
+    }
+   }
+  ],
+  "modalPedido": {
+   "visible": true,
+   "ov": 0,
+   "box": {
+    "x": 0,
+    "y": 53.125,
+    "width": 390,
+    "height": 610.875
+   },
+   "sendVisible": true
+  },
+  "errs": []
+ },
+ {
+  "name": "320",
+  "issues": [],
+  "inicio": {
+   "ov": 0,
+   "ti": [],
+   "bar": {
+    "top": 565.921875,
+    "bottom": 640,
+    "h": 74.078125,
+    "vh": 640,
+    "pos": "fixed",
+    "txt": "PRECIO DE REFERENCIA USD 129.580 Precio de referencia en USD, sin IVA. Siguiente"
+   },
+   "cover": [
+    {
+     "t": "PRECIO DE REFERENCIA USD 129.5",
+     "w": 159,
+     "h": 57,
+     "covered": false,
+     "by": null
+    },
+    {
+     "t": "Siguiente",
+     "w": 127,
+     "h": 48,
+     "covered": false,
+     "by": null
+    }
+   ],
+   "smallTargets": 7,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "t": "Piersanti",
+     "w": 109,
+     "h": 22
+    },
+    {
+     "t": "Cámaras",
+     "w": 36,
+     "h": 44
+    },
+    {
+     "t": "Ruta",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Ver cosechando",
+     "w": 36,
+     "h": 44
+    },
+    {
+     "t": "Cargar en el carro",
+     "w": 36,
+     "h": 44
+    },
+    {
+     "t": "Más",
+     "w": 36,
+     "h": 44
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "nextExists": 1,
+  "nextLabels": [
+   "Siguiente",
+   "Siguiente",
+   "Siguiente",
+   "Siguiente",
+   "Enviar pedido"
+  ],
+  "ultimo paso": {
+   "ov": 0,
+   "ti": [],
+   "bar": {
+    "top": 551.234375,
+    "bottom": 640,
+    "h": 88.765625,
+    "vh": 640,
+    "pos": "fixed",
+    "txt": "PRECIO DE REFERENCIA USD 129.580 Precio de referencia en USD, sin IVA. Enviar pedido"
+   },
+   "cover": [
+    {
+     "t": "PRECIO DE REFERENCIA USD 129.5",
+     "w": 128,
+     "h": 72,
+     "covered": false,
+     "by": null
+    },
+    {
+     "t": "Enviar pedido",
+     "w": 158,
+     "h": 48,
+     "covered": false,
+     "by": null
+    }
+   ],
+   "smallTargets": 8,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "t": "Piersanti",
+     "w": 109,
+     "h": 22
+    },
+    {
+     "t": "Cámaras",
+     "w": 36,
+     "h": 44
+    },
+    {
+     "t": "Ruta",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Ver cosechando",
+     "w": 36,
+     "h": 44
+    },
+    {
+     "t": "Cargar en el carro",
+     "w": 36,
+     "h": 44
+    },
+    {
+     "t": "Más",
+     "w": 36,
+     "h": 44
+    },
+    {
+     "t": "Verlo en la ruta",
+     "w": 126,
+     "h": 34
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "stepTabVisible": true,
+  "paso2": {
+   "ov": 0,
+   "ti": [],
+   "bar": {
+    "top": 565.921875,
+    "bottom": 640,
+    "h": 74.078125,
+    "vh": 640,
+    "pos": "fixed",
+    "txt": "PRECIO DE REFERENCIA USD 129.580 Precio de referencia en USD, sin IVA. Siguiente"
+   },
+   "cover": [
+    {
+     "t": "PRECIO DE REFERENCIA USD 129.5",
+     "w": 159,
+     "h": 57,
+     "covered": false,
+     "by": null
+    },
+    {
+     "t": "Siguiente",
+     "w": 127,
+     "h": 48,
+     "covered": false,
+     "by": null
+    }
+   ],
+   "smallTargets": 7,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "t": "Piersanti",
+     "w": 109,
+     "h": 22
+    },
+    {
+     "t": "Cámaras",
+     "w": 36,
+     "h": 44
+    },
+    {
+     "t": "Ruta",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Ver cosechando",
+     "w": 36,
+     "h": 44
+    },
+    {
+     "t": "Cargar en el carro",
+     "w": 36,
+     "h": 44
+    },
+    {
+     "t": "Más",
+     "w": 36,
+     "h": 44
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "detalleBtn": 0,
+  "hoja": [
+   {
+    "cls": "sheet-backdrop",
+    "txt": "Detalle del precio ✕ DF2140 · 40 pies USD 129.580 Incluido: carro de transporte, preembocador con máscara para tu cosechadora, copiador Wi-Fi Box, correa Gates Poly Chain y cobertores rotomoldeados. Total USD 129.580 Precio de referencia en USD, sin IVA. Resumen Enviar pedido",
+    "r": {
+     "x": 0,
+     "y": 0,
+     "width": 320,
+     "height": 640,
+     "top": 0,
+     "right": 320,
+     "bottom": 640,
+     "left": 0
+    }
+   },
+   {
+    "cls": "sheet",
+    "txt": "Detalle del precio ✕ DF2140 · 40 pies USD 129.580 Incluido: carro de transporte, preembocador con máscara para tu cosechadora, copiador Wi-Fi Box, correa Gates Poly Chain y cobertores rotomoldeados. Total USD 129.580 Precio de referencia en USD, sin IVA. Resumen Enviar pedido",
+    "r": {
+     "x": 0,
+     "y": 352.9375,
+     "width": 320,
+     "height": 287.0625,
+     "top": 352.9375,
+     "right": 320,
+     "bottom": 640,
+     "left": 0
+    }
+   },
+   {
+    "cls": "sheet-head",
+    "txt": "Detalle del precio ✕",
+    "r": {
+     "x": 16,
+     "y": 364.9375,
+     "width": 288,
+     "height": 44,
+     "top": 364.9375,
+     "right": 304,
+     "bottom": 408.9375,
+     "left": 16
+    }
+   },
+   {
+    "cls": "sheet-actions",
+    "txt": "Resumen Enviar pedido",
+    "r": {
+     "x": 16,
+     "y": 582,
+     "width": 288,
+     "height": 44,
+     "top": 582,
+     "right": 304,
+     "bottom": 626,
+     "left": 16
+    }
+   }
+  ],
+  "modalPedido": {
+   "visible": true,
+   "ov": 0,
+   "box": {
+    "x": 0,
+    "y": 51.203125,
+    "width": 320,
+    "height": 588.796875
+   },
+   "sendVisible": true
+  },
+  "errs": []
+ },
+ {
+  "name": "360",
+  "issues": [],
+  "inicio": {
+   "ov": 0,
+   "ti": [],
+   "bar": {
+    "top": 665.921875,
+    "bottom": 740,
+    "h": 74.078125,
+    "vh": 740,
+    "pos": "fixed",
+    "txt": "PRECIO DE REFERENCIA USD 129.580 Precio de referencia en USD, sin IVA. Siguiente"
+   },
+   "cover": [
+    {
+     "t": "PRECIO DE REFERENCIA USD 129.5",
+     "w": 199,
+     "h": 57,
+     "covered": false,
+     "by": null
+    },
+    {
+     "t": "Siguiente",
+     "w": 127,
+     "h": 48,
+     "covered": false,
+     "by": null
+    }
+   ],
+   "smallTargets": 6,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "t": "Piersanti",
+     "w": 109,
+     "h": 22
+    },
+    {
+     "t": "Cámaras",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Ver cosechando",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Cargar en el carro",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Más",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "nextExists": 1,
+  "nextLabels": [
+   "Siguiente",
+   "Siguiente",
+   "Siguiente",
+   "Siguiente",
+   "Enviar pedido"
+  ],
+  "ultimo paso": {
+   "ov": 0,
+   "ti": [],
+   "bar": {
+    "top": 665.921875,
+    "bottom": 740,
+    "h": 74.078125,
+    "vh": 740,
+    "pos": "fixed",
+    "txt": "PRECIO DE REFERENCIA USD 129.580 Precio de referencia en USD, sin IVA. Enviar pedido"
+   },
+   "cover": [
+    {
+     "t": "PRECIO DE REFERENCIA USD 129.5",
+     "w": 168,
+     "h": 57,
+     "covered": false,
+     "by": null
+    },
+    {
+     "t": "Enviar pedido",
+     "w": 158,
+     "h": 48,
+     "covered": false,
+     "by": null
+    }
+   ],
+   "smallTargets": 7,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "t": "Piersanti",
+     "w": 109,
+     "h": 22
+    },
+    {
+     "t": "Cámaras",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Ver cosechando",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Cargar en el carro",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Más",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Verlo en la ruta",
+     "w": 126,
+     "h": 34
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "stepTabVisible": true,
+  "paso2": {
+   "ov": 0,
+   "ti": [],
+   "bar": {
+    "top": 665.921875,
+    "bottom": 740,
+    "h": 74.078125,
+    "vh": 740,
+    "pos": "fixed",
+    "txt": "PRECIO DE REFERENCIA USD 129.580 Precio de referencia en USD, sin IVA. Siguiente"
+   },
+   "cover": [
+    {
+     "t": "PRECIO DE REFERENCIA USD 129.5",
+     "w": 199,
+     "h": 57,
+     "covered": false,
+     "by": null
+    },
+    {
+     "t": "Siguiente",
+     "w": 127,
+     "h": 48,
+     "covered": false,
+     "by": null
+    }
+   ],
+   "smallTargets": 6,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "t": "Piersanti",
+     "w": 109,
+     "h": 22
+    },
+    {
+     "t": "Cámaras",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Ver cosechando",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Cargar en el carro",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Más",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "detalleBtn": 0,
+  "hoja": [
+   {
+    "cls": "sheet-backdrop",
+    "txt": "Detalle del precio ✕ DF2140 · 40 pies USD 129.580 Incluido: carro de transporte, preembocador con máscara para tu cosechadora, copiador Wi-Fi Box, correa Gates Poly Chain y cobertores rotomoldeados. Total USD 129.580 Precio de referencia en USD, sin IVA. Resumen Enviar pedido",
+    "r": {
+     "x": 0,
+     "y": 0,
+     "width": 360,
+     "height": 740,
+     "top": 0,
+     "right": 360,
+     "bottom": 740,
+     "left": 0
+    }
+   },
+   {
+    "cls": "sheet",
+    "txt": "Detalle del precio ✕ DF2140 · 40 pies USD 129.580 Incluido: carro de transporte, preembocador con máscara para tu cosechadora, copiador Wi-Fi Box, correa Gates Poly Chain y cobertores rotomoldeados. Total USD 129.580 Precio de referencia en USD, sin IVA. Resumen Enviar pedido",
+    "r": {
+     "x": 0,
+     "y": 469.734375,
+     "width": 360,
+     "height": 270.265625,
+     "top": 469.734375,
+     "right": 360,
+     "bottom": 740,
+     "left": 0
+    }
+   },
+   {
+    "cls": "sheet-head",
+    "txt": "Detalle del precio ✕",
+    "r": {
+     "x": 16,
+     "y": 481.734375,
+     "width": 328,
+     "height": 44,
+     "top": 481.734375,
+     "right": 344,
+     "bottom": 525.734375,
+     "left": 16
+    }
+   },
+   {
+    "cls": "sheet-actions",
+    "txt": "Resumen Enviar pedido",
+    "r": {
+     "x": 16,
+     "y": 682,
+     "width": 328,
+     "height": 44,
+     "top": 682,
+     "right": 344,
+     "bottom": 726,
+     "left": 16
+    }
+   }
+  ],
+  "modalPedido": {
+   "visible": true,
+   "ov": 0,
+   "box": {
+    "x": 0,
+    "y": 59.203125,
+    "width": 360,
+    "height": 680.796875
+   },
+   "sendVisible": true
+  },
+  "errs": []
+ },
+ {
+  "name": "390",
+  "issues": [],
+  "inicio": {
+   "ov": 0,
+   "ti": [],
+   "bar": {
+    "top": 769.921875,
+    "bottom": 844,
+    "h": 74.078125,
+    "vh": 844,
+    "pos": "fixed",
+    "txt": "PRECIO DE REFERENCIA USD 129.580 Precio de referencia en USD, sin IVA. Siguiente"
+   },
+   "cover": [
+    {
+     "t": "PRECIO DE REFERENCIA USD 129.5",
+     "w": 229,
+     "h": 57,
+     "covered": false,
+     "by": null
+    },
+    {
+     "t": "Siguiente",
+     "w": 127,
+     "h": 48,
+     "covered": false,
+     "by": null
+    }
+   ],
+   "smallTargets": 6,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "t": "Piersanti",
+     "w": 109,
+     "h": 22
+    },
+    {
+     "t": "Cámaras",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Ver cosechando",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Cargar en el carro",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Más",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "nextExists": 1,
+  "nextLabels": [
+   "Siguiente",
+   "Siguiente",
+   "Siguiente",
+   "Siguiente",
+   "Enviar pedido"
+  ],
+  "ultimo paso": {
+   "ov": 0,
+   "ti": [],
+   "bar": {
+    "top": 769.921875,
+    "bottom": 844,
+    "h": 74.078125,
+    "vh": 844,
+    "pos": "fixed",
+    "txt": "PRECIO DE REFERENCIA USD 129.580 Precio de referencia en USD, sin IVA. Enviar pedido"
+   },
+   "cover": [
+    {
+     "t": "PRECIO DE REFERENCIA USD 129.5",
+     "w": 198,
+     "h": 57,
+     "covered": false,
+     "by": null
+    },
+    {
+     "t": "Enviar pedido",
+     "w": 158,
+     "h": 48,
+     "covered": false,
+     "by": null
+    }
+   ],
+   "smallTargets": 7,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "t": "Piersanti",
+     "w": 109,
+     "h": 22
+    },
+    {
+     "t": "Cámaras",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Ver cosechando",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Cargar en el carro",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Más",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Verlo en la ruta",
+     "w": 126,
+     "h": 34
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "stepTabVisible": true,
+  "paso2": {
+   "ov": 0,
+   "ti": [],
+   "bar": {
+    "top": 769.921875,
+    "bottom": 844,
+    "h": 74.078125,
+    "vh": 844,
+    "pos": "fixed",
+    "txt": "PRECIO DE REFERENCIA USD 129.580 Precio de referencia en USD, sin IVA. Siguiente"
+   },
+   "cover": [
+    {
+     "t": "PRECIO DE REFERENCIA USD 129.5",
+     "w": 229,
+     "h": 57,
+     "covered": false,
+     "by": null
+    },
+    {
+     "t": "Siguiente",
+     "w": 127,
+     "h": 48,
+     "covered": false,
+     "by": null
+    }
+   ],
+   "smallTargets": 6,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "t": "Piersanti",
+     "w": 109,
+     "h": 22
+    },
+    {
+     "t": "Cámaras",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Ver cosechando",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Cargar en el carro",
+     "w": 40,
+     "h": 44
+    },
+    {
+     "t": "Más",
+     "w": 40,
+     "h": 44
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "detalleBtn": 0,
+  "hoja": [
+   {
+    "cls": "sheet-backdrop",
+    "txt": "Detalle del precio ✕ DF2140 · 40 pies USD 129.580 Incluido: carro de transporte, preembocador con máscara para tu cosechadora, copiador Wi-Fi Box, correa Gates Poly Chain y cobertores rotomoldeados. Total USD 129.580 Precio de referencia en USD, sin IVA. Resumen Enviar pedido",
+    "r": {
+     "x": 0,
+     "y": 0,
+     "width": 390,
+     "height": 844,
+     "top": 0,
+     "right": 390,
+     "bottom": 844,
+     "left": 0
+    }
+   },
+   {
+    "cls": "sheet",
+    "txt": "Detalle del precio ✕ DF2140 · 40 pies USD 129.580 Incluido: carro de transporte, preembocador con máscara para tu cosechadora, copiador Wi-Fi Box, correa Gates Poly Chain y cobertores rotomoldeados. Total USD 129.580 Precio de referencia en USD, sin IVA. Resumen Enviar pedido",
+    "r": {
+     "x": 0,
+     "y": 573.734375,
+     "width": 390,
+     "height": 270.265625,
+     "top": 573.734375,
+     "right": 390,
+     "bottom": 844,
+     "left": 0
+    }
+   },
+   {
+    "cls": "sheet-head",
+    "txt": "Detalle del precio ✕",
+    "r": {
+     "x": 16,
+     "y": 585.734375,
+     "width": 358,
+     "height": 44,
+     "top": 585.734375,
+     "right": 374,
+     "bottom": 629.734375,
+     "left": 16
+    }
+   },
+   {
+    "cls": "sheet-actions",
+    "txt": "Resumen Enviar pedido",
+    "r": {
+     "x": 16,
+     "y": 786,
+     "width": 358,
+     "height": 44,
+     "top": 786,
+     "right": 374,
+     "bottom": 830,
+     "left": 16
+    }
+   }
+  ],
+  "modalPedido": {
+   "visible": true,
+   "ov": 0,
+   "box": {
+    "x": 0,
+    "y": 67.53125,
+    "width": 390,
+    "height": 776.46875
+   },
+   "sendVisible": true
+  },
+  "errs": []
+ },
+ {
+  "name": "412",
+  "issues": [],
+  "inicio": {
+   "ov": 0,
+   "ti": [],
+   "bar": {
+    "top": 840.921875,
+    "bottom": 915,
+    "h": 74.078125,
+    "vh": 915,
+    "pos": "fixed",
+    "txt": "PRECIO DE REFERENCIA USD 129.580 Precio de referencia en USD, sin IVA. Siguiente"
+   },
+   "cover": [
+    {
+     "t": "PRECIO DE REFERENCIA USD 129.5",
+     "w": 251,
+     "h": 57,
+     "covered": false,
+     "by": null
+    },
+    {
+     "t": "Siguiente",
+     "w": 127,
+     "h": 48,
+     "covered": false,
+     "by": null
+    }
+   ],
+   "smallTargets": 2,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "t": "Piersanti",
+     "w": 109,
+     "h": 22
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "nextExists": 1,
+  "nextLabels": [
+   "Siguiente",
+   "Siguiente",
+   "Siguiente",
+   "Siguiente",
+   "Enviar pedido"
+  ],
+  "ultimo paso": {
+   "ov": 0,
+   "ti": [],
+   "bar": {
+    "top": 840.921875,
+    "bottom": 915,
+    "h": 74.078125,
+    "vh": 915,
+    "pos": "fixed",
+    "txt": "PRECIO DE REFERENCIA USD 129.580 Precio de referencia en USD, sin IVA. Enviar pedido"
+   },
+   "cover": [
+    {
+     "t": "PRECIO DE REFERENCIA USD 129.5",
+     "w": 220,
+     "h": 57,
+     "covered": false,
+     "by": null
+    },
+    {
+     "t": "Enviar pedido",
+     "w": 158,
+     "h": 48,
+     "covered": false,
+     "by": null
+    }
+   ],
+   "smallTargets": 3,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "t": "Piersanti",
+     "w": 109,
+     "h": 22
+    },
+    {
+     "t": "Verlo en la ruta",
+     "w": 126,
+     "h": 34
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "stepTabVisible": true,
+  "paso2": {
+   "ov": 0,
+   "ti": [],
+   "bar": {
+    "top": 840.921875,
+    "bottom": 915,
+    "h": 74.078125,
+    "vh": 915,
+    "pos": "fixed",
+    "txt": "PRECIO DE REFERENCIA USD 129.580 Precio de referencia en USD, sin IVA. Siguiente"
+   },
+   "cover": [
+    {
+     "t": "PRECIO DE REFERENCIA USD 129.5",
+     "w": 251,
+     "h": 57,
+     "covered": false,
+     "by": null
+    },
+    {
+     "t": "Siguiente",
+     "w": 127,
+     "h": 48,
+     "covered": false,
+     "by": null
+    }
+   ],
+   "smallTargets": 2,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 207,
+     "h": 36
+    },
+    {
+     "t": "Piersanti",
+     "w": 109,
+     "h": 22
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "detalleBtn": 0,
+  "hoja": [
+   {
+    "cls": "sheet-backdrop",
+    "txt": "Detalle del precio ✕ DF2140 · 40 pies USD 129.580 Incluido: carro de transporte, preembocador con máscara para tu cosechadora, copiador Wi-Fi Box, correa Gates Poly Chain y cobertores rotomoldeados. Total USD 129.580 Precio de referencia en USD, sin IVA. Resumen Enviar pedido",
+    "r": {
+     "x": 0,
+     "y": 0,
+     "width": 412,
+     "height": 915,
+     "top": 0,
+     "right": 412,
+     "bottom": 915,
+     "left": 0
+    }
+   },
+   {
+    "cls": "sheet",
+    "txt": "Detalle del precio ✕ DF2140 · 40 pies USD 129.580 Incluido: carro de transporte, preembocador con máscara para tu cosechadora, copiador Wi-Fi Box, correa Gates Poly Chain y cobertores rotomoldeados. Total USD 129.580 Precio de referencia en USD, sin IVA. Resumen Enviar pedido",
+    "r": {
+     "x": 0,
+     "y": 644.734375,
+     "width": 412,
+     "height": 270.265625,
+     "top": 644.734375,
+     "right": 412,
+     "bottom": 915,
+     "left": 0
+    }
+   },
+   {
+    "cls": "sheet-head",
+    "txt": "Detalle del precio ✕",
+    "r": {
+     "x": 16,
+     "y": 656.734375,
+     "width": 380,
+     "height": 44,
+     "top": 656.734375,
+     "right": 396,
+     "bottom": 700.734375,
+     "left": 16
+    }
+   },
+   {
+    "cls": "sheet-actions",
+    "txt": "Resumen Enviar pedido",
+    "r": {
+     "x": 16,
+     "y": 857,
+     "width": 380,
+     "height": 44,
+     "top": 857,
+     "right": 396,
+     "bottom": 901,
+     "left": 16
+    }
+   }
+  ],
+  "modalPedido": {
+   "visible": true,
+   "ov": 0,
+   "box": {
+    "x": 0,
+    "y": 73.203125,
+    "width": 412,
+    "height": 841.796875
+   },
+   "sendVisible": true
+  },
+  "errs": []
+ },
+ {
+  "name": "zoom150 911x512",
+  "issues": [],
+  "inicio": {
+   "ov": 0,
+   "ti": [],
+   "bar": null,
+   "cover": [],
+   "smallTargets": 6,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 214,
+     "h": 37
+    },
+    {
+     "t": "Piersanti",
+     "w": 367,
+     "h": 28
+    },
+    {
+     "t": "USD 129.580 Plegar la tar",
+     "w": 130,
+     "h": 36
+    },
+    {
+     "t": "Detalle del precio",
+     "w": 130,
+     "h": 36
+    },
+    {
+     "t": "Resumen",
+     "w": 117,
+     "h": 34
+    },
+    {
+     "t": "Enviar pedido",
+     "w": 153,
+     "h": 34
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "nextExists": 0,
+  "nextLabels": [],
+  "ultimo paso": {
+   "ov": 0,
+   "ti": [],
+   "bar": null,
+   "cover": [],
+   "smallTargets": 6,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 214,
+     "h": 37
+    },
+    {
+     "t": "Piersanti",
+     "w": 367,
+     "h": 28
+    },
+    {
+     "t": "USD 129.580 Plegar la tar",
+     "w": 130,
+     "h": 36
+    },
+    {
+     "t": "Detalle del precio",
+     "w": 130,
+     "h": 36
+    },
+    {
+     "t": "Resumen",
+     "w": 117,
+     "h": 34
+    },
+    {
+     "t": "Enviar pedido",
+     "w": 153,
+     "h": 34
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "stepTabVisible": true,
+  "paso2": {
+   "ov": 0,
+   "ti": [],
+   "bar": null,
+   "cover": [],
+   "smallTargets": 6,
+   "smallEx": [
+    {
+     "t": "Ir al panel de configurac",
+     "w": 214,
+     "h": 37
+    },
+    {
+     "t": "Piersanti",
+     "w": 367,
+     "h": 28
+    },
+    {
+     "t": "USD 129.580 Plegar la tar",
+     "w": 130,
+     "h": 36
+    },
+    {
+     "t": "Detalle del precio",
+     "w": 130,
+     "h": 36
+    },
+    {
+     "t": "Resumen",
+     "w": 117,
+     "h": 34
+    },
+    {
+     "t": "Enviar pedido",
+     "w": 153,
+     "h": 34
+    }
+   ],
+   "price": 129580,
+   "ok": true,
+   "oracle": 129580
+  },
+  "detalleBtn": 1,
+  "hoja": [
+   {
+    "cls": "pcard-details",
+    "txt": "DF2140 · 40 pies USD 129.580 Incluido: carro de transporte, preembocador con máscara para tu cosechadora, copiador Wi-Fi Box, correa Gates Poly Chain y cobertores rotomoldeados. Total USD 129.580 Precio de referencia en USD, sin IVA.",
+    "r": {
+     "x": 14,
+     "y": 268.96875,
+     "width": 304,
+     "height": 165.0625,
+     "top": 268.96875,
+     "right": 318,
+     "bottom": 434.03125,
+     "left": 14
+    }
+   }
+  ],
+  "errs": []
+ }
+]

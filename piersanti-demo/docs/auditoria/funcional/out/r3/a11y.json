@@ -1,0 +1,546 @@
+{
+ "axe": {
+  "paso 1": [],
+  "paso 2": [],
+  "paso 3": [],
+  "paso 4": [],
+  "paso 5": [],
+  "modal Resumen": [],
+  "modal Comparar": [],
+  "modal Enviar pedido": []
+ },
+ "tab": [
+  {
+   "t": "Ir al panel de configuración",
+   "vis": true,
+   "outline": true,
+   "y": 8,
+   "x": 8
+  },
+  {
+   "t": "Piersanti",
+   "vis": true,
+   "outline": true,
+   "y": 15,
+   "x": 16
+  },
+  {
+   "t": "Comparar A/B",
+   "vis": true,
+   "outline": true,
+   "y": 7,
+   "x": 1276
+  },
+  {
+   "t": "Compartir",
+   "vis": true,
+   "outline": true,
+   "y": 7,
+   "x": 1328
+  },
+  {
+   "t": "Menú",
+   "vis": true,
+   "outline": true,
+   "y": 7,
+   "x": 1380
+  },
+  {
+   "t": "Molinete orbital a leva",
+   "vis": true,
+   "outline": true,
+   "y": 518,
+   "x": 271
+  },
+  {
+   "t": "Lonas fijas y barra flexible",
+   "vis": true,
+   "outline": true,
+   "y": 641,
+   "x": 527
+  },
+  {
+   "t": "Barra de corte flexible y flotante",
+   "vis": true,
+   "outline": true,
+   "y": 649,
+   "x": 465
+  },
+  {
+   "t": "Preembocador con máscara adaptable",
+   "vis": true,
+   "outline": true,
+   "y": 568,
+   "x": 448
+  },
+  {
+   "t": "Ruedas de apoyo",
+   "vis": true,
+   "outline": true,
+   "y": 635,
+   "x": 714
+  },
+  {
+   "t": "Cámaras",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 35
+  },
+  {
+   "t": "Estudio",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 154
+  },
+  {
+   "t": "Campo",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 228
+  },
+  {
+   "t": "Ruta",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 300
+  },
+  {
+   "t": "Ver cosechando",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 360
+  },
+  {
+   "t": "Cargar en el carro",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 533
+  },
+  {
+   "t": "Más",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 590
+  },
+  {
+   "t": "Captura PNG",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 636
+  },
+  {
+   "t": "Pantalla completa",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 682
+  },
+  {
+   "t": "USD 129.580 Plegar la tarjeta de precio",
+   "vis": true,
+   "outline": true,
+   "y": 80,
+   "x": 238
+  },
+  {
+   "t": "Detalle del precio",
+   "vis": true,
+   "outline": true,
+   "y": 210,
+   "x": 28
+  },
+  {
+   "t": "Resumen",
+   "vis": true,
+   "outline": true,
+   "y": 265,
+   "x": 28
+  },
+  {
+   "t": "Enviar pedido",
+   "vis": true,
+   "outline": true,
+   "y": 265,
+   "x": 193
+  },
+  {
+   "t": "Comparar",
+   "vis": true,
+   "outline": true,
+   "y": 842,
+   "x": 765
+  },
+  {
+   "t": "Configurar",
+   "vis": true,
+   "outline": true,
+   "y": 66,
+   "x": 937
+  },
+  {
+   "t": "Rendimiento",
+   "vis": true,
+   "outline": true,
+   "y": 66,
+   "x": 1182
+  },
+  {
+   "t": "1 Ancho",
+   "vis": true,
+   "outline": true,
+   "y": 119,
+   "x": 933
+  },
+  {
+   "t": "2 Cosechadora",
+   "vis": true,
+   "outline": true,
+   "y": 119,
+   "x": 1004
+  },
+  {
+   "t": "3 Molinete y corte",
+   "vis": true,
+   "outline": true,
+   "y": 119,
+   "x": 1075
+  },
+  {
+   "t": "4 Alimentación",
+   "vis": true,
+   "outline": true,
+   "y": 119,
+   "x": 1147
+  },
+  {
+   "t": "5 Transporte",
+   "vis": true,
+   "outline": true,
+   "y": 119,
+   "x": 1218
+  },
+  {
+   "t": "9,07 M DE CORTE DF2130 · 30 pies Largo t",
+   "vis": true,
+   "outline": true,
+   "y": 280,
+   "x": 943
+  },
+  {
+   "t": "10,60 M DE CORTE DF2135 · 35 pies Largo ",
+   "vis": true,
+   "outline": true,
+   "y": 280,
+   "x": 1186
+  },
+  {
+   "t": "11,20 M DE CORTE DF2137 · 37 pies Largo ",
+   "vis": true,
+   "outline": true,
+   "y": 455,
+   "x": 943
+  },
+  {
+   "t": "12,04 M DE CORTE DF2140 · 40 pies Largo ",
+   "vis": true,
+   "outline": true,
+   "y": 455,
+   "x": 1186
+  },
+  {
+   "t": "12,73 M DE CORTE DF2142 · 42 pies Largo ",
+   "vis": true,
+   "outline": true,
+   "y": 648,
+   "x": 943
+  },
+  {
+   "t": "13,64 M DE CORTE DF2145 · 45 pies Largo ",
+   "vis": true,
+   "outline": true,
+   "y": 648,
+   "x": 1186
+  },
+  {
+   "t": "Siguiente: Cosechadora",
+   "vis": true,
+   "outline": true,
+   "y": 846,
+   "x": 1194
+  },
+  {
+   "t": "Ir al panel de configuración Configurado",
+   "vis": true,
+   "outline": false,
+   "y": 0,
+   "x": 0
+  },
+  {
+   "t": "Ir al panel de configuración",
+   "vis": true,
+   "outline": true,
+   "y": 8,
+   "x": 8
+  },
+  {
+   "t": "Piersanti",
+   "vis": true,
+   "outline": true,
+   "y": 15,
+   "x": 16
+  },
+  {
+   "t": "Comparar A/B",
+   "vis": true,
+   "outline": true,
+   "y": 7,
+   "x": 1276
+  },
+  {
+   "t": "Compartir",
+   "vis": true,
+   "outline": true,
+   "y": 7,
+   "x": 1328
+  },
+  {
+   "t": "Menú",
+   "vis": true,
+   "outline": true,
+   "y": 7,
+   "x": 1380
+  },
+  {
+   "t": "Molinete orbital a leva",
+   "vis": true,
+   "outline": true,
+   "y": 518,
+   "x": 271
+  },
+  {
+   "t": "Lonas fijas y barra flexible",
+   "vis": true,
+   "outline": true,
+   "y": 641,
+   "x": 527
+  },
+  {
+   "t": "Barra de corte flexible y flotante",
+   "vis": true,
+   "outline": true,
+   "y": 649,
+   "x": 464
+  },
+  {
+   "t": "Preembocador con máscara adaptable",
+   "vis": true,
+   "outline": true,
+   "y": 568,
+   "x": 448
+  },
+  {
+   "t": "Ruedas de apoyo",
+   "vis": true,
+   "outline": true,
+   "y": 635,
+   "x": 714
+  },
+  {
+   "t": "Cámaras",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 35
+  },
+  {
+   "t": "Estudio",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 154
+  },
+  {
+   "t": "Campo",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 228
+  },
+  {
+   "t": "Ruta",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 300
+  },
+  {
+   "t": "Ver cosechando",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 360
+  },
+  {
+   "t": "Cargar en el carro",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 533
+  },
+  {
+   "t": "Más",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 590
+  },
+  {
+   "t": "Captura PNG",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 636
+  },
+  {
+   "t": "Pantalla completa",
+   "vis": true,
+   "outline": true,
+   "y": 837,
+   "x": 682
+  },
+  {
+   "t": "USD 129.580 Plegar la tarjeta de precio",
+   "vis": true,
+   "outline": true,
+   "y": 80,
+   "x": 238
+  },
+  {
+   "t": "Detalle del precio",
+   "vis": true,
+   "outline": true,
+   "y": 210,
+   "x": 28
+  },
+  {
+   "t": "Resumen",
+   "vis": true,
+   "outline": true,
+   "y": 265,
+   "x": 28
+  },
+  {
+   "t": "Enviar pedido",
+   "vis": true,
+   "outline": true,
+   "y": 265,
+   "x": 193
+  },
+  {
+   "t": "Comparar",
+   "vis": true,
+   "outline": true,
+   "y": 842,
+   "x": 765
+  },
+  {
+   "t": "Configurar",
+   "vis": true,
+   "outline": true,
+   "y": 66,
+   "x": 937
+  },
+  {
+   "t": "Rendimiento",
+   "vis": true,
+   "outline": true,
+   "y": 66,
+   "x": 1182
+  },
+  {
+   "t": "1 Ancho",
+   "vis": true,
+   "outline": true,
+   "y": 119,
+   "x": 933
+  },
+  {
+   "t": "2 Cosechadora",
+   "vis": true,
+   "outline": true,
+   "y": 119,
+   "x": 1004
+  },
+  {
+   "t": "3 Molinete y corte",
+   "vis": true,
+   "outline": true,
+   "y": 119,
+   "x": 1075
+  },
+  {
+   "t": "4 Alimentación",
+   "vis": true,
+   "outline": true,
+   "y": 119,
+   "x": 1147
+  },
+  {
+   "t": "5 Transporte",
+   "vis": true,
+   "outline": true,
+   "y": 119,
+   "x": 1218
+  }
+ ],
+ "tabInvisibles": [],
+ "tabSinFoco": [
+  {
+   "t": "Ir al panel de configuración Configurado",
+   "vis": true,
+   "outline": false,
+   "y": 0,
+   "x": 0
+  }
+ ],
+ "small": [
+  {
+   "t": "Ir al panel de configuración",
+   "w": 214,
+   "h": 37
+  },
+  {
+   "t": "Piersanti",
+   "w": 367,
+   "h": 28
+  },
+  {
+   "t": "USD 129.580 Plegar la tarjeta ",
+   "w": 166,
+   "h": 36
+  },
+  {
+   "t": "Detalle del precio",
+   "w": 130,
+   "h": 36
+  },
+  {
+   "t": "Resumen",
+   "w": 159,
+   "h": 34
+  },
+  {
+   "t": "Enviar pedido",
+   "w": 207,
+   "h": 34
+  }
+ ]
+}

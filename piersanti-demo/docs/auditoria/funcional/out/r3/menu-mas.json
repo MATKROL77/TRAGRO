@@ -1,0 +1,141 @@
+{
+ "R": [
+  {
+   "it": "Cosechadora",
+   "k": 0,
+   "before": {
+    "showTractor": true,
+    "showHotspots": true,
+    "showDims": false,
+    "autoFocus": true
+   },
+   "after": {
+    "showTractor": false,
+    "showHotspots": true,
+    "showDims": false,
+    "autoFocus": true
+   },
+   "html": "<div class=\"pop pop-up pop-right\" role=\"menu\"><label class=\"pop-check\"><input type=\"checkbox\" checked=\"\"> Cosechadora</label><label class=\"pop-check\"><input typ"
+  },
+  {
+   "it": "Cosechadora",
+   "k": 1,
+   "before": {
+    "showTractor": false,
+    "showHotspots": true,
+    "showDims": false,
+    "autoFocus": true
+   },
+   "after": {
+    "showTractor": true,
+    "showHotspots": true,
+    "showDims": false,
+    "autoFocus": true
+   },
+   "html": "<div class=\"pop pop-up pop-right\" role=\"menu\"><label class=\"pop-check\"><input type=\"checkbox\" checked=\"\" style=\"\"> Cosechadora</label><label class=\"pop-check\"><"
+  },
+  {
+   "it": "Puntos técnicos",
+   "k": 0,
+   "before": {
+    "showTractor": true,
+    "showHotspots": true,
+    "showDims": false,
+    "autoFocus": true
+   },
+   "after": {
+    "showTractor": true,
+    "showHotspots": false,
+    "showDims": false,
+    "autoFocus": true
+   },
+   "html": "<div class=\"pop pop-up pop-right\" role=\"menu\"><label class=\"pop-check\"><input type=\"checkbox\" checked=\"\" style=\"\"> Cosechadora</label><label class=\"pop-check\"><"
+  },
+  {
+   "it": "Puntos técnicos",
+   "k": 1,
+   "before": {
+    "showTractor": true,
+    "showHotspots": false,
+    "showDims": false,
+    "autoFocus": true
+   },
+   "after": {
+    "showTractor": true,
+    "showHotspots": true,
+    "showDims": false,
+    "autoFocus": true
+   },
+   "html": "<div class=\"pop pop-up pop-right\" role=\"menu\"><label class=\"pop-check\"><input type=\"checkbox\" checked=\"\" style=\"\"> Cosechadora</label><label class=\"pop-check\"><"
+  },
+  {
+   "it": "Cotas",
+   "k": 0,
+   "before": {
+    "showTractor": true,
+    "showHotspots": true,
+    "showDims": false,
+    "autoFocus": true
+   },
+   "after": {
+    "showTractor": true,
+    "showHotspots": true,
+    "showDims": true,
+    "autoFocus": true
+   },
+   "html": "<div class=\"pop pop-up pop-right\" role=\"menu\"><label class=\"pop-check\"><input type=\"checkbox\" checked=\"\" style=\"\"> Cosechadora</label><label class=\"pop-check\"><"
+  },
+  {
+   "it": "Cotas",
+   "k": 1,
+   "before": {
+    "showTractor": true,
+    "showHotspots": true,
+    "showDims": true,
+    "autoFocus": true
+   },
+   "after": {
+    "showTractor": true,
+    "showHotspots": true,
+    "showDims": false,
+    "autoFocus": true
+   },
+   "html": "<div class=\"pop pop-up pop-right\" role=\"menu\"><label class=\"pop-check\"><input type=\"checkbox\" checked=\"\" style=\"\"> Cosechadora</label><label class=\"pop-check\"><"
+  },
+  {
+   "it": "Acercar al cambiar opciones",
+   "k": 0,
+   "before": {
+    "showTractor": true,
+    "showHotspots": true,
+    "showDims": false,
+    "autoFocus": true
+   },
+   "after": {
+    "showTractor": true,
+    "showHotspots": true,
+    "showDims": false,
+    "autoFocus": false
+   },
+   "html": "<div class=\"pop pop-up pop-right\" role=\"menu\"><label class=\"pop-check\"><input type=\"checkbox\" checked=\"\" style=\"\"> Cosechadora</label><label class=\"pop-check\"><"
+  },
+  {
+   "it": "Acercar al cambiar opciones",
+   "k": 1,
+   "before": {
+    "showTractor": true,
+    "showHotspots": true,
+    "showDims": false,
+    "autoFocus": false
+   },
+   "after": {
+    "showTractor": true,
+    "showHotspots": true,
+    "showDims": false,
+    "autoFocus": true
+   },
+   "html": "<div class=\"pop pop-up pop-right\" role=\"menu\"><label class=\"pop-check\"><input type=\"checkbox\" checked=\"\" style=\"\"> Cosechadora</label><label class=\"pop-check\"><"
+  }
+ ],
+ "errs": []
+}

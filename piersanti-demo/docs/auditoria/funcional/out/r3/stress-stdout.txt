@@ -1,0 +1,7 @@
+{"run":1,"rm":"no-preference","clicks":41,"errs":[],"model":"df2145","rules":[],"price":163180,"priceOk":true}
+{"run":1,"rm":"reduce","clicks":41,"errs":[],"model":"df2145","rules":[],"price":163180,"priceOk":true}
+{"run":2,"rm":"no-preference","clicks":41,"errs":[],"model":"df2145","rules":[],"price":163180,"priceOk":true}
+{"run":2,"rm":"reduce","clicks":41,"errs":[],"model":"df2145","rules":[],"price":163180,"priceOk":true}
+{"run":3,"rm":"no-preference","clicks":41,"errs":[],"model":"df2145","rules":[],"price":163180,"priceOk":true}
+{"run":3,"rm":"reduce","clicks":41,"errs":[],"model":"df2145","rules":[],"price":163180,"priceOk":true}
+{"csp":{"contenidoEnIframe":null,"consola":["Framing 'https://piersanti-configurador.matiascolimodio.workers.dev/' violates the following Content Security Policy directive: \"frame-ancestors 'self' https://piersanti.com.ar https://*.piersanti.com.ar\". The request has been blocked.\n"]}}

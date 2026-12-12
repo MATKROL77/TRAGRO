@@ -1,0 +1,109 @@
+{
+ "chunk 404": {
+  "ready": false,
+  "body": "PIERSANTI No se pudo cargar el configurador. Revisá la conexión y volvé a intentar. Reintentar",
+  "hasPanel": 0,
+  "errs": [
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-CAqilKo1.js",
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/r3f-YtJngZx_.js",
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/three-CAqilKo1.js",
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/assets/r3f-YtJngZx_.js",
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ "glb 404": {
+  "ready": 5468,
+  "body": "Ir al panel de configuración Configurador 3D · Draper DF2100 Configurador 3D Draper DF2100 · Piersanti Cámaras Estudio Campo Ruta Ver cosechando PRECIO DE REFERENCIA USD 129.580 Plegar la tarjeta de precio Precio de referencia en USD, sin IVA. ANCHO DE CORTE 12,04 m CAPACIDAD 5,9 ha/h PESO 4.286 kg Detalle del precio Resumen Enviar pedido Comparar Configurar Rendimiento 1 Ancho 2 Cosechadora 3 Mol",
+  "hasPanel": 5,
+  "webgl": true,
+  "model": "df2130",
+  "price": 105380,
+  "oracle": 105380,
+  "errs": [
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/textures/plate_color.ktx2",
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/textures/plate_normal.ktx2",
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/textures/plate_rough.ktx2",
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "HTTP 404 https://piersanti-configurador.matiascolimodio.workers.dev/textures/soil_color.ktx2",
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ "sin WebGL (--disable-webgl)": {
+  "ready": false,
+  "body": "Ir al panel de configuración Configurador 3D · Draper DF2100 Configurador 3D Draper DF2100 · Piersanti Tu navegador no puede mostrar el 3D Igual podés armar tu plataforma, ver el precio y enviar el pedido. Para ver el 3D, probá con Chrome, Edge, Safari o Firefox actualizados. Cámaras Estudio Campo Ruta Ver cosechando PRECIO DE REFERENCIA USD 129.580 Plegar la tarjeta de precio Precio de referencia",
+  "hasPanel": 5,
+  "webgl": false,
+  "model": "df2130",
+  "price": 105380,
+  "oracle": 105380,
+  "errs": []
+ },
+ "getContext falla": {
+  "ready": false,
+  "body": "Ir al panel de configuración Configurador 3D · Draper DF2100 Configurador 3D Draper DF2100 · Piersanti Tu navegador no puede mostrar el 3D Igual podés armar tu plataforma, ver el precio y enviar el pedido. Para ver el 3D, probá con Chrome, Edge, Safari o Firefox actualizados. Cámaras Estudio Campo Ruta Ver cosechando PRECIO DE REFERENCIA USD 129.580 Plegar la tarjeta de precio Precio de referencia",
+  "hasPanel": 5,
+  "webgl": false,
+  "model": "df2130",
+  "price": 105380,
+  "oracle": 105380,
+  "errs": []
+ },
+ "prefers-reduced-motion": {
+  "ready": 4647,
+  "body": "Ir al panel de configuración Configurador 3D · Draper DF2100 Configurador 3D Draper DF2100 · Piersanti Cámaras Estudio Campo Ruta Ver cosechando PRECIO DE REFERENCIA USD 129.580 Plegar la tarjeta de precio Precio de referencia en USD, sin IVA. ANCHO DE CORTE 12,04 m CAPACIDAD 5,9 ha/h PESO 4.286 kg Detalle del precio Resumen Enviar pedido Comparar Configurar Rendimiento 1 Ancho 2 Cosechadora 3 Mol",
+  "hasPanel": 5,
+  "webgl": true,
+  "clickErr": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.model').filter({ has",
+  "model": "df2130",
+  "price": 105380,
+  "oracle": 105380,
+  "textNow": "USD 105.380",
+  "errs": []
+ },
+ "red lenta (3G simulada)": {
+  "ready": 11776,
+  "body": "Ir al panel de configuración Configurador 3D · Draper DF2100 Configurador 3D Draper DF2100 · Piersanti Cámaras Estudio Campo Ruta Ver cosechando PRECIO DE REFERENCIA USD 129.580 Plegar la tarjeta de precio Precio de referencia en USD, sin IVA. ANCHO DE CORTE 12,04 m CAPACIDAD 5,9 ha/h PESO 4.286 kg Detalle del precio Resumen Enviar pedido Comparar Configurar Rendimiento 1 Ancho 2 Cosechadora 3 Mol",
+  "hasPanel": 5,
+  "webgl": true,
+  "model": "df2130",
+  "price": 105380,
+  "oracle": 105380,
+  "errs": []
+ },
+ "offline 2ª visita": {
+  "ready": 4190,
+  "body": "Ir al panel de configuración Configurador 3D · Draper DF2100 Configurador 3D Draper DF2100 · Piersanti Cámaras Estudio Campo Ruta Ver cosechando PRECIO DE REFERENCIA USD 129.580 Plegar la tarjeta de precio Precio de referencia en USD, sin IVA. ANCHO DE CORTE 12,04 m CAPACIDAD 5,9 ha/h PESO 4.286 kg Detalle del precio Resumen Enviar pedido Comparar Configurar Rendimiento 1 Ancho 2 Cosechadora 3 Mol",
+  "hasPanel": 5,
+  "webgl": true,
+  "clickErr": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.model').filter({ has",
+  "model": "df2140",
+  "price": 129580,
+  "oracle": 129580,
+  "sw": "sin sw",
+  "offlineReload": "page.reload: net::ERR_INTERNET_DISCONNECTED\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[2",
+  "offlineBody": "",
+  "errs": []
+ },
+ "pérdida de contexto WebGL": {
+  "ready": 3915,
+  "body": "Ir al panel de configuración Configurador 3D · Draper DF2100 Configurador 3D Draper DF2100 · Piersanti Cámaras Estudio Campo Ruta Ver cosechando PRECIO DE REFERENCIA USD 129.580 Plegar la tarjeta de precio Precio de referencia en USD, sin IVA. ANCHO DE CORTE 12,04 m CAPACIDAD 5,9 ha/h PESO 4.286 kg Detalle del precio Resumen Enviar pedido Comparar Configurar Rendimiento 1 Ancho 2 Cosechadora 3 Mol",
+  "hasPanel": 5,
+  "webgl": true,
+  "clickErr": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.model').filter({ has",
+  "model": "df2130",
+  "price": 105380,
+  "oracle": 105380,
+  "lose": "perdido",
+  "bodyLost": "Ir al panel de configuración Configurador 3D · Draper DF2100 Configurador 3D Draper DF2100 · Piersanti Cámaras Estudio Campo Ruta Ver cosechando PRECIO DE REFERENCIA USD 105.380 Plegar la tarjeta de precio Precio de referencia en USD, sin IVA. ANCHO DE CORTE 9,07 m CAPACIDAD 4,4 ha/h PESO 3.594 kg D",
+  "priceLost": 144080,
+  "oracleLost": 144080,
+  "restore": "ok",
+  "bodyRestored": "Ir al panel de configuración Configurador 3D · Draper DF2100 Configurador 3D Draper DF2100 · Piersanti Cámaras Estudio Campo Ruta Ver cosechando Ajustamos tu configuración Para este ancho hace falta u",
+  "errs": []
+ }
+}

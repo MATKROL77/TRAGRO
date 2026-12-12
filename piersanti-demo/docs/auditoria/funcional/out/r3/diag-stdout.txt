@@ -1,0 +1,14 @@
+{"run":1,"rm":"reduce","errs":[],"quality":{"q":"low","changes":["medium->low@5573"]}}
+{"run":1,"rm":"no-preference","errs":[],"quality":{"q":"low","changes":["medium->low@4631"]}}
+{"run":2,"rm":"reduce","errs":[],"quality":{"q":"low","changes":["medium->low@4498"]}}
+{"run":2,"rm":"no-preference","errs":[],"quality":{"q":"low","changes":["medium->low@4681"]}}
+{"run":3,"rm":"reduce","errs":[],"quality":{"q":"low","changes":["medium->low@4756"]}}
+{"run":3,"rm":"no-preference","errs":[],"quality":{"q":"low","changes":["medium->low@4354"]}}
+{"run":1,"k":"piersanti:family","errs":[],"model":"df2140","rules":[]}
+{"run":1,"k":"piersanti:last","errs":[],"model":"df2140","rules":[]}
+{"run":1,"k":"piersanti:cfg:draper","errs":[],"model":"df2140","rules":[]}
+{"run":1,"k":"umbral:gpu","errs":[],"model":"df2140","rules":[]}
+{"run":2,"k":"piersanti:family","errs":[],"model":"df2140","rules":[]}
+{"run":2,"k":"piersanti:last","errs":[],"model":"df2140","rules":[]}
+{"run":2,"k":"piersanti:cfg:draper","errs":[],"model":"df2140","rules":[]}
+{"run":2,"k":"umbral:gpu","errs":[],"model":"df2140","rules":[]}

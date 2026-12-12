@@ -1,0 +1,10 @@
+paso 1 
+paso 2 
+paso 3 
+paso 4 
+paso 5 
+modal Resumen 
+modal Comparar 
+modal Enviar pedido 
+tab Ir al panel de configuración | Piersanti | Comparar A/B | Compartir | Menú | Molinete orbital a leva | Lonas fijas y barra flexible | Barra de corte flexible y flotante | Preembocador con máscara adaptable | Ruedas de apoyo | Cámaras | Estudio | Campo | Ruta | Ver cosechando | Cargar en el carro | Más | Captura PNG | Pantalla completa | USD 129.580 Plegar la tarjeta de precio | Detalle del precio | Resumen | Enviar pedido | Comparar | Configurar | Rendimiento | 1 Ancho | 2 Cosechadora | 3 Molinete y corte | 4 Alimentación | 5 Transporte | 9,07 M DE CORTE DF2130 · 30 pies Largo t | 10,60 M DE CORTE DF2135 · 35 pies Largo  | 11,20 M DE CORTE DF2137 · 37 pies Largo  | 12,04 M DE CORTE DF2140 · 40 pies Largo  | 12,73 M DE CORTE DF2142 · 42 pies Largo  | 13,64 M DE CORTE DF2145 · 45 pies Largo  | Siguiente: Cosechadora | Ir al panel de configuración Configurado | Ir al panel de configuración | Piersanti | Comparar A/B | Compartir | Menú | Molinete orbital a leva | Lonas fijas y barra flexible | Barra de corte flexible y flotante | Preembocador con máscara adaptable | Ruedas de apoyo | Cámaras | Estudio | Campo | Ruta | Ver cosechando | Cargar en el carro | Más | Captura PNG | Pantalla completa | USD 129.580 Plegar la tarjeta de precio | Detalle del precio | Resumen | Enviar pedido | Comparar | Configurar | Rendimiento | 1 Ancho | 2 Cosechadora | 3 Molinete y corte | 4 Alimentación | 5 Transporte
+sin foco visible 1 chicos 6 [{"t":"Ir al panel de configuración","w":214,"h":37},{"t":"Piersanti","w":367,"h":28},{"t":"USD 129.580 Plegar la tarjeta ","w":166,"h":36},{"t":"Detalle del precio","w":130,"h":36},{"t":"Resumen","w":159,"h":34},{"t":"Enviar pedido","w":207,"h":34}]

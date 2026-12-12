@@ -1,0 +1,2 @@
+store 0 fails 0 []
+clics 238 recorridos 50 fails 0 [] errs 0

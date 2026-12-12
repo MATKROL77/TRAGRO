@@ -1,0 +1,13 @@
+[
+  'q-name:text::Nombre y apellido *',
+  'q-company:text::Empresa o establecimiento (opcional)',
+  'q-phone:tel::Teléfono',
+  'q-email:email::Email',
+  'q-locality:text::Localidad y provincia (opcional)',
+  ':textarea::Comentarios (opcional)',
+  ':text::Web',
+  'q-consent:checkbox::Acepto que Piersanti use estos datos para gestionar este pedido.'
+]
+Teléfono -> [ 'q-phone' ]
+Email -> [ 'q-email' ]
+[{"em":"a@b","ph":"","posted":false,"errors":["Revisá el email."]},{"em":"a@b","ph":"","posted":false,"errors":["Revisá el email."]},{"em":"audit@example","ph":"","posted":false,"errors":["Revisá el email."]},{"em":"audit@example","ph":"","posted":false,"errors":["Revisá el email."]}]
