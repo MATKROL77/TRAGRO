@@ -1,9 +1,11 @@
 // Librería de capturas de la auditoría visual (caja negra sobre la URL pública).
 const { chromium } = require('playwright');
 const fs = require('fs'); const path = require('path');
-const BASE = 'https://piersanti-configurador.matiascolimodio.workers.dev/?v=cf3f2b4';
-const OUT = path.join(__dirname, '..', 'capturas');
-const LOG = path.join(__dirname, '..', 'capturas.jsonl');
+const BASE = 'https://piersanti-configurador.matiascolimodio.workers.dev/?v=' + (process.env.V || 'cf3f2b4');
+const ROOT = process.env.RONDA ? path.join(__dirname, '..', process.env.RONDA) : path.join(__dirname, '..');
+const OUT = path.join(ROOT, 'capturas');
+const LOG = path.join(ROOT, 'capturas.jsonl');
+fs.mkdirSync(OUT, { recursive: true });
 const HIDE = '.price-float,.topbar,.compare-fab,.restored,.hotspot{display:none!important}';
 
 async function open(b, { w = 1920, h = 1080, q = 'high', hideUi = true, hidePanel = true, extra = '' } = {}) {

@@ -151,6 +151,37 @@ S.Y = async (b) => { const p = await L.open(b);
     await L.state(p, { model: 'df2140', sel: { ...DEF, [g]: v }, tractor: false });
     for (const [n, pos, t] of V) { await L.cam(p, pos, t); await L.shot(p, `Y-${g}-${v}-${n}`); } }
 };
+
+// Z — (ronda 2) cámaras de acople por fuera de la cosechadora + cenitales de Campo
+S.Z = async (b) => { const p = await L.open(b);
+  for (const br of ['caseih', 'deere', 'claas', 'mf', 'vassalli']) {
+    await L.state(p, { model: 'df2140', sel: { ...DEF, combineBrand: br }, tractor: true });
+    await L.cam(p, [6.0, 1.6, -0.9], [0, 1.0, -0.4]); await L.shot(p, `Z1-${br}-acople-lat-fuera`);
+    await L.cam(p, [2.4, 4.4, -2.6], [0, 1.0, -0.2]); await L.shot(p, `Z1-${br}-acople-arriba`);
+    await L.preset(p, 'coupling');
+    await L.cam(p, [5.5, 1.3, -1.5], [0, 0.9, -1.4]); await L.shot(p, `Z1-${br}-hueco-lat`, {}, 4000);
+    await L.cam(p, [0.6, 1.2, -6.0], [0, 1.0, 0.2]); await L.shot(p, `Z1-${br}-hueco-mascara`, {}, 3000);
+    await L.preset(p, 'front34');
+  }
+  await L.state(p, { sel: { ...DEF, combineBrand: 'caseih' } });
+  await L.cam(p, [3.0, 2.6, -1.2], [0.4, 1.1, -0.3]); await L.shot(p, 'Z2-multiacople');
+  await L.cam(p, [-5.5, 1.4, -1.0], [-0.9, 0.9, -0.3]); await L.shot(p, 'Z2-cardan-lateral-izq');
+  await L.cam(p, [5.5, 1.4, -1.0], [0.9, 0.9, -0.3]); await L.shot(p, 'Z2-cardan-lateral-der');
+  await L.state(p, { scene: 'field', wait: 6000 });
+  await L.cam(p, [0.01, 13, 3], [0, 0, 0.6]); await L.shot(p, 'Z3-campo-cenital-0', {}, 3000); await L.shot(p, 'Z3-campo-cenital-1', {}, 1500);
+  await L.cam(p, [-3.5, 5, 2.8], [-3.5, 0.2, 1.2]); await L.shot(p, 'Z3-campo-lonas-cenital-0', {}, 3000); await L.shot(p, 'Z3-campo-lonas-cenital-1', {}, 1500);
+  await L.cam(p, [4, 6, -12], [0, 0.3, -7]); await L.shot(p, 'Z3-campo-hilera-paja');
+};
+
+S.Z3 = async (b) => { const p = await L.open(b);
+  await L.state(p, { model: 'df2140', sel: DEF, tractor: true });
+  await L.cam(p, [-5.5, 1.4, -1.0], [-0.9, 0.9, -0.3]); await L.shot(p, 'Z2-cardan-lateral-izq');
+  await L.cam(p, [5.5, 1.4, -1.0], [0.9, 0.9, -0.3]); await L.shot(p, 'Z2-cardan-lateral-der');
+  await L.state(p, { scene: 'field', wait: 6000 });
+  await L.cam(p, [0.01, 13, 3], [0, 0, 0.6]); await L.shot(p, 'Z3-campo-cenital-0', {}, 3000); await L.shot(p, 'Z3-campo-cenital-1', {}, 1500);
+  await L.cam(p, [-3.5, 5, 2.8], [-3.5, 0.2, 1.2]); await L.shot(p, 'Z3-campo-lonas-cenital-0', {}, 3000); await L.shot(p, 'Z3-campo-lonas-cenital-1', {}, 1500);
+  await L.cam(p, [4, 6, -12], [0, 0.3, -7]); await L.shot(p, 'Z3-campo-hilera-paja');
+};
 (async () => { const b = await L.chromium.launch();
   for (const s of secs) { const t = Date.now(); console.log('== sección', s); try { await S[s](b); } catch (e) { console.log('ERROR', s, e.message); } for (const c of b.contexts()) await c.close().catch(() => {}); console.log('== fin', s, Math.round((Date.now() - t) / 1000) + ' s'); }
   await b.close(); })();

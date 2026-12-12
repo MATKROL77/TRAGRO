@@ -1,0 +1,9 @@
+== sección Z3
+Z2-cardan-lateral-izq.jpg [-5.5,1.4,-1] [-0.9,0.9,-0.3]
+Z2-cardan-lateral-der.jpg [5.5,1.4,-1] [0.9,0.9,-0.3]
+Z3-campo-cenital-0.jpg [0.01,13,3] [0,0,0.6]
+Z3-campo-cenital-1.jpg [0.01,13,3] [0,0,0.6]
+Z3-campo-lonas-cenital-0.jpg [-3.5,5,2.8] [-3.5,0.2,1.2]
+Z3-campo-lonas-cenital-1.jpg [-3.5,5,2.8] [-3.5,0.2,1.2]
+Z3-campo-hilera-paja.jpg [4,6,-12] [0,0.3,-7]
+== fin Z3 287 s
