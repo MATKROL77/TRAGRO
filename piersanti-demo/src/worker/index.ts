@@ -159,6 +159,8 @@ export default {
       'X-Robots-Tag': NOINDEX,
       'Cache-Control': path.startsWith('assets/') ? 'public, max-age=31536000, immutable' : path === 'index.html' || path === 'sw.js' ? 'no-cache' : 'public, max-age=3600',
     });
+    // sólo se puede insertar en un iframe desde la propia demo o desde la web de Piersanti (modo ?embed)
+    if (ext === 'html') headers.set('Content-Security-Policy', "frame-ancestors 'self' https://piersanti.com.ar https://*.piersanti.com.ar");
     if (['hdr', 'json', 'svg', 'js', 'css', 'html', 'wasm', 'txt'].includes(ext) && /\bgzip\b/.test(request.headers.get('accept-encoding') ?? '')) headers.set('Content-Encoding', 'gzip');
     return new Response(body, { headers });
   },

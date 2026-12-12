@@ -121,8 +121,16 @@ function readFamily(): string | null {
 
 function readLast(): string | null {
   try {
-    return localStorage.getItem(LAST_KEY);
+    const v = localStorage.getItem(LAST_KEY);
+    if (!v) return null;
+    new URL(v); // basura guardada (F-010): se descarta sin errores
+    return v;
   } catch {
+    try {
+      localStorage.removeItem(LAST_KEY);
+    } catch {
+      /* sin almacenamiento */
+    }
     return null;
   }
 }

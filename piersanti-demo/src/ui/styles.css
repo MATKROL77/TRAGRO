@@ -944,3 +944,6 @@ body.labels-off .hotspot, body.labels-off .dim-label, body.labels-off .part-labe
 @media (max-width: 340px) {
   .topbar .tb-btn, .topbar .tb-scenes .tb-btn { min-width: 36px; padding: 0 6px; font-size: 12.5px; }
 }
+/* objetivos táctiles de 44 px: botón Comparar y pestañas del panel */
+.compare-fab { min-height: 44px; }
+.side-tabs button { min-height: 44px; }
