@@ -85,7 +85,13 @@ describe('plan del remolque', () => {
     for (const m of cfg.models) {
       const auger = computePlan(cfg, sel({ model: m.id, rear_unit: 'reloading_auger' })).rear;
       const [base, tip] = auger.path;
-      expect(Math.hypot(tip.x - base.x, tip.y - base.y)).toBeLessThanOrEqual(S.auger.length + 1e-6);
+      expect(Math.hypot(tip.x - base.x, tip.y - base.y, tip.z - base.z)).toBeLessThanOrEqual(S.auger.length + 1e-6);
+      // descarga al costado: la boca queda a más de 1 m del flanco, y el cordón de grano no toca las ruedas
+      const pa = computePlan(cfg, sel({ model: m.id, rear_unit: 'reloading_auger' }));
+      expect(Math.abs(auger.outlet.z) - pa.dims.width / 2).toBeGreaterThan(1);
+      expect(Math.abs(auger.pile.z) - auger.pile.rz).toBeGreaterThan(pa.dims.width / 2);
+      expect(Math.sign(auger.pile.z)).toBe(Math.sign(auger.outlet.z));
+      expect(pileVolume(auger.pile)).toBeCloseTo(pa.volume, 3);
       expect(auger.outlet.y).toBeLessThanOrEqual(S.auger.unloading_height + 1e-6);
       expect(auger.outlet.y).toBeGreaterThan(S.auger.unloading_height - 1.2);
       const clamp = computePlan(cfg, sel({ model: m.id, rear_unit: 'beet_clamp' })).rear;

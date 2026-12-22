@@ -110,6 +110,7 @@ export function validateConfig(json: Json): string[] {
   for (const r of cfg.rules) {
     for (const k of [...Object.keys(r.when), ...Object.keys(r.set)]) if (!optionIds.has(k)) errors.push(`rules.${r.id}: ${k} no es una opción`);
     str(`messages.${r.message}`, ui);
+    if (r.release_message) str(`messages.${r.release_message}`, ui);
   }
 
   // Pasos y cámaras

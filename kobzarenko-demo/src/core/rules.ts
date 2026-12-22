@@ -90,7 +90,18 @@ export function normalize(cfg: KzConfig, input: Partial<Selection>, prev?: Selec
 
   // Reglas: una opción fija otra. Avisa cuando el cambio lo provoca la regla y no el usuario.
   for (const r of cfg.rules) {
-    if (!Object.entries(r.when).every(([k, vals]) => vals.includes(String(sel[k])))) continue;
+    const applies = (x: Selection) => Object.entries(r.when).every(([k, vals]) => vals.includes(String(x[k])));
+    if (!applies(sel)) {
+      // La regla dejó de aplicar con este cambio: lo que había fijado vuelve al estándar, con aviso (nunca queda cobrado en silencio).
+      if (prev && r.release_message && applies(prev)) {
+        for (const [id, value] of Object.entries(r.set)) {
+          if (sel[id] !== value || value === cfg.defaults[id]) continue;
+          sel[id] = cfg.defaults[id];
+          notices.push({ optionId: id, message: t(cfg, `messages.${r.release_message}`) });
+        }
+      }
+      continue;
+    }
     for (const [id, value] of Object.entries(r.set)) {
       const was = prev ? prev[id] : value;
       const asked = sel[id];

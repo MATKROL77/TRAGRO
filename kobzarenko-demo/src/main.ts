@@ -190,7 +190,8 @@ document.addEventListener('kz:close-popovers', hideHelp);
 setTimeout(hideHelp, 6000);
 
 // Encuadre sobre el rectángulo libre: cada elemento flotante recorta el lado que menos área quita.
-function freeInsets() {
+/** Rectángulo libre del visor. `cardSide` fuerza de qué lado se esquiva la tarjeta de precio (arriba o a la izquierda). */
+function freeInsets(cardSide?: 'top' | 'left') {
   const v = viewer.getBoundingClientRect();
   let x0 = 0, y0 = 0, x1 = v.width, y1 = v.height;
   const pad = 8;
@@ -205,16 +206,19 @@ function freeInsets() {
       { k: 'left', area: (x1 - Math.max(x0, a.r)) * (y1 - y0) },
       { k: 'right', area: (Math.min(x1, a.l) - x0) * (y1 - y0) },
     ].sort((p, q) => q.area - p.area);
-    const k = cands[0].k;
+    const forced = el.id === 'pricebox' && cardSide ? cands.find((c) => c.k === cardSide && c.area > 0) : undefined;
+    const k = (forced ?? cands[0]).k;
     if (k === 'top') y0 = Math.max(y0, a.b); else if (k === 'bottom') y1 = Math.min(y1, a.t);
     else if (k === 'left') x0 = Math.max(x0, a.r); else x1 = Math.min(x1, a.l);
   }
   return { top: y0, left: x0, right: v.width - x1, bottom: v.height - y1 };
 }
+/** Dos maneras de esquivar la tarjeta de precio: la escena elige, para cada vista, la que deja la máquina más grande. */
+const insetOptions = () => [freeInsets('left'), freeInsets('top')];
 let insetRaf = 0;
 const syncInsets = () => {
   cancelAnimationFrame(insetRaf);
-  insetRaf = requestAnimationFrame(() => scene?.setInsets(freeInsets()));
+  insetRaf = requestAnimationFrame(() => scene?.setInsets(insetOptions()));
 };
 const insetRo = new ResizeObserver(syncInsets);
 insetRo.observe(viewer);
@@ -392,7 +396,7 @@ function load3d() {
     .then((s) => {
       if (!s) { fallback(); return; }
       scene = s;
-      scene.setInsets(freeInsets());
+      scene.setInsets(insetOptions());
       for (const el of [$('view-tools'), document.getElementById('pricebox')]) if (el) insetRo.observe(el);
       scene.update(sel, view);
       document.documentElement.dataset.sceneApi = 'ready';

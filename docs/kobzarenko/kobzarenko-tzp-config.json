@@ -856,6 +856,7 @@
         "shaft_set": true
       },
       "message": "shaft_set_added",
+      "release_message": "shaft_set_removed",
       "status": "supuesto",
       "note": "Publicado: sinfín y esparcidor van con la toma de fuerza a 540 rpm. Que el juego de cardanes sea obligatorio es supuesto nuestro. Ver SUPUESTOS.md 2.3."
     }

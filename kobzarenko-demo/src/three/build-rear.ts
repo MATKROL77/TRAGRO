@@ -95,17 +95,18 @@ export function buildRear(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSe
     kit.slab('frame', [b.x0, yb], [b.x0 - hd, yb], 0.04, 2 * b.halfIn + 0.08);
     // sinfín transversal del fondo y caño inclinado
     kit.cyl('steel', D * 0.36, D * 0.36, 2 * b.halfIn, base.x, base.y - 0.02, 0, 'z');
-    const at = (k: number): Vec => [base.x + (tip.x - base.x) * k, base.y + (tip.y - base.y) * k, 0];
+    const sd = tip.z < base.z ? -1 : 1;
+    const at = (k: number): Vec => [base.x + (tip.x - base.x) * k, base.y + (tip.y - base.y) * k, base.z + (tip.z - base.z) * k];
     kit.tube('body', at(-0.03), at(1), D / 2, kit.segs);
     for (const k of [0.16, 0.5, 0.84]) kit.tube('frame', at(k - 0.012), at(k + 0.012), D / 2 + 0.018, kit.segs);
-    kit.add(new SphereGeometry(D / 2, kit.segs, 10), 'body', mat4(tip.x, tip.y, 0));
-    kit.tube('steel', [tip.x - D * 0.25, tip.y - 0.05, 0], [r.outlet.x, r.outlet.y, 0], D * 0.42, kit.segs);
-    kit.cyl('frame', 0.09, 0.09, 0.26, tip.x + 0.12, tip.y + D * 0.5, 0, 'x');
-    // tirantes y cilindro de plegado
-    const m = at(0.45), q = at(0.3);
-    for (const s of [-1, 1]) kit.bar('frame', [b.x0 - hd, b.floorY + 0.7, s * 0.55], [m[0], m[1], s * D * 0.5], 0.05);
-    kit.tube('frame', [b.x0 - hd - 0.02, b.floorY + 0.25, 0], [q[0] + 0.25, q[1] - 0.33, 0], 0.045);
-    kit.tube('chrome', [q[0] + 0.25, q[1] - 0.33, 0], [q[0] + 0.1, q[1] - 0.2, 0], 0.022);
+    kit.add(new SphereGeometry(D / 2, kit.segs, 10), 'body', mat4(tip.x, tip.y, tip.z));
+    kit.tube('steel', [tip.x, tip.y - 0.05, tip.z + sd * D * 0.25], [r.outlet.x, r.outlet.y, r.outlet.z], D * 0.42, kit.segs);
+    kit.cyl('frame', 0.09, 0.09, 0.26, tip.x, tip.y + D * 0.5, tip.z - sd * 0.12, 'z');
+    // apoyo sobre el costado de la tolva y cilindro de plegado
+    const m = at(0.5), q = at(0.3), zs = sd * (b.halfIn + 0.02);
+    for (const dx of [-0.2, 0.2]) kit.bar('frame', [base.x + dx, b.floorY + 0.7, zs], [m[0] + dx * 0.4, m[1] - D * 0.4, m[2]], 0.05);
+    kit.tube('frame', [base.x, b.floorY + 0.2, sd * 0.25], [q[0], q[1] - 0.36, q[2] - sd * 0.22], 0.045);
+    kit.tube('chrome', [q[0], q[1] - 0.36, q[2] - sd * 0.22], [q[0], q[1] - 0.2, q[2] - sd * 0.06], 0.022);
   }
 
   if (r.drop === 'fan') {

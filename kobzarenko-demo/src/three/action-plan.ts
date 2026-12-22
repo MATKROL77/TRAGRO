@@ -89,8 +89,10 @@ export function particleAt(cfg: KzConfig, p: Plan, i: number, tau: number, k: nu
     start = { x: r.outlet.x, y: r.outlet.y + 0.1 + c * 0.1, z: (a - 0.5) * cfg.shared.beet_conveyor.belt_width * 0.7 };
     v = { x: -1.5 - d * 0.5, y: 0.2, z: (a - 0.5) * 0.4 };
   } else if (r.unit === 'reloading_auger') {
-    start = { x: r.outlet.x, y: r.outlet.y, z: (a - 0.5) * 0.2 };
-    v = { x: -0.5 - d * 0.6, y: -1.2, z: (c - 0.5) * 0.5 };
+    // chorro de la boca: sale hacia afuera y cae sobre el cordón de grano del costado
+    start = { x: r.outlet.x + (a - 0.5) * 0.2, y: r.outlet.y, z: r.outlet.z + (c - 0.5) * 0.2 };
+    const vy = -1.2, fall = (vy + Math.sqrt(vy * vy + 2 * G * start.y)) / G;
+    v = { x: (r.pile.x - r.outlet.x) / fall + (d - 0.5) * 0.5, y: vy, z: ((r.pile.z - r.outlet.z) / fall) * (0.75 + 0.3 * d) };
   } else {
     start = { x: r.outlet.x - 0.02, y: b.floorY + c * (b.rimY - b.floorY) * 0.55, z: (a - 0.5) * 2 * b.halfIn * 0.92 };
     v = { x: -0.7 - d * 0.9, y: 0, z: (a - 0.5) * 0.3 };

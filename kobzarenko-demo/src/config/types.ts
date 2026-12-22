@@ -71,7 +71,7 @@ export interface Rule {
   when: Record<string, string[]>;
   set: Record<string, OptionValue>;
   /** Clave en ui.messages. */
-  message: string;
+  message: string; release_message?: string;
   status: Status;
 }
 

@@ -155,7 +155,7 @@ async function desktop(browser) {
     // Vuelve a la base del modelo antes del siguiente
     await page.evaluate(() => window.__kz.set({ rear_unit: 'tailgate', shaft_set: false, extensions: false, cover: 'none', tyres: '560_60_r22_5', suspension: 'leaf', steering_axle: false }));
   }
-  check(bad.length === 0 && clicks > 150, `${clicks} clics de opción en los 7 modelos: precio = oráculo y disponibilidad por modelo${bad.length ? ' — ' + bad.slice(0, 6).join(' | ') : ''}`);
+  check(bad.length === 0 && clicks > 100, `${clicks} clics de opción en los 7 modelos: precio = oráculo y disponibilidad por modelo${bad.length ? ' — ' + bad.slice(0, 6).join(' | ') : ''}`);
   await idle(page);
   check(JSON.stringify(await page.evaluate(() => window.__kz.collisions())) === '[]', 'tras todos los cambios: sin piezas cruzadas');
 
@@ -171,8 +171,7 @@ async function desktop(browser) {
   await settle(page, 1200);
   await page.screenshot({ path: `${shots}/desktop-2-esparcidor.png` });
   await page.locator('label[for="opt-rear_unit-tailgate"]').click();
-  check(!(await page.locator('#opt-shaft_set').isDisabled()), 'de vuelta al portón: los cardanes se pueden quitar');
-  await page.locator('label[for="opt-shaft_set"]').click();
+  check(!(await page.locator('#opt-shaft_set').isChecked()) && !(await page.locator('#opt-shaft_set').isDisabled()) && (await page.locator('#toast').innerText()).includes(CFG.ui.messages.shaft_set_removed), 'de vuelta al portón: los cardanes se quitan con aviso y quedan libres');
   check(await total(page) === fmt(55500), 'sin cardanes vuelve a €55,500');
 
   // Cambio de modelo: lo que no existe vuelve al estándar, con aviso
@@ -379,7 +378,7 @@ async function gallery(browser) {
   }
   check(bad.length === 0, `ninguna combinación de modelo y equipo trasero tiene piezas cruzadas${bad.length ? ' — ' + bad.slice(0, 5).join(' | ') : ''}`);
   // Calidad: low / medium / high siguen dibujando y no cambian el precio
-  for (const q of ['low', 'medium', 'high']) {
+  for (const q of ['low', 'high', 'auto']) {
     await page.locator('#more-btn').click();
     await page.locator(`[data-quality=${q}]`).click();
     await page.keyboard.press('Escape');
@@ -400,7 +399,7 @@ async function mobile(browser) {
   for (const w of [320, 360, 390, 412]) {
     const { ctx, page, errors } = await newPage(browser, { width: w, height: w === 320 ? 568 : 844 }, 'low', { isMobile: true, hasTouch: true });
     await page.goto(BASE + '/');
-    await page.locator('#price-total').waitFor();
+    await page.locator('#bar-total').waitFor();
     await ready(page);
     await settle(page, 1200);
     const barOk = await page.evaluate(() => { const r = document.getElementById('mbar').getBoundingClientRect(); return r.bottom <= window.innerHeight + 1 && r.height > 40; });

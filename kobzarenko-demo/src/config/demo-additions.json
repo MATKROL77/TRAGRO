@@ -109,6 +109,7 @@
     },
     "messages": {
       "shaft_set_added": "Shaft set added: this rear unit is driven by the tractor PTO.",
+      "shaft_set_removed": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
       "option_unavailable_for_model": "{option} is not available for the {model} and was removed.",
       "value_unavailable_for_model": "{option}: {value} is not available for the {model}. Changed to {fallback}."
     },

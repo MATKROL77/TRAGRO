@@ -857,6 +857,7 @@
         "shaft_set": true
       },
       "message": "shaft_set_added",
+      "release_message": "shaft_set_removed",
       "status": "supuesto",
       "note": "Publicado: sinfín y esparcidor van con la toma de fuerza a 540 rpm. Que el juego de cardanes sea obligatorio es supuesto nuestro. Ver SUPUESTOS.md 2.3."
     }
@@ -1223,6 +1224,7 @@
     },
     "messages": {
       "shaft_set_added": "Shaft set added: this rear unit is driven by the tractor PTO.",
+      "shaft_set_removed": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
       "option_unavailable_for_model": "{option} is not available for the {model} and was removed.",
       "value_unavailable_for_model": "{option}: {value} is not available for the {model}. Changed to {fallback}."
     },
@@ -1761,6 +1763,11 @@
     },
     "rear": {
       "auger_incline_deg": 50,
+      "auger_side": -1,
+      "auger_base_offset": 0.45,
+      "auger_pile_aspect": 3,
+      "auger_pile_gap": 0.35,
+      "auger_pile_back": 0.6,
       "auger_drop": 0.35,
       "hopper_depth": 0.8,
       "spout_len": 0.55,

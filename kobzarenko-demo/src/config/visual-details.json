@@ -172,6 +172,11 @@
  },
  "rear": {
   "auger_incline_deg": 50,
+  "auger_side": -1,
+  "auger_base_offset": 0.45,
+  "auger_pile_aspect": 3,
+  "auger_pile_gap": 0.35,
+  "auger_pile_back": 0.6,
   "auger_drop": 0.35,
   "hopper_depth": 0.8,
   "spout_len": 0.55,

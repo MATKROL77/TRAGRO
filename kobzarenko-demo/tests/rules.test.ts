@@ -46,12 +46,17 @@ describe('reglas', () => {
     }
   });
 
-  it('al volver al portón los cardanes quedan y se pueden quitar', () => {
+  it('al volver a un equipo sin toma de fuerza los cardanes se quitan con aviso y se pueden volver a agregar', () => {
     const prev = normalize(cfg, { rear_unit: 'reloading_auger' }).selection;
     const back = normalize(cfg, { ...prev, rear_unit: 'tailgate' }, prev);
-    expect(back.selection.shaft_set).toBe(true);
-    expect(back.notices).toHaveLength(0);
-    expect(normalize(cfg, { ...back.selection, shaft_set: false }, back.selection).selection.shaft_set).toBe(false);
+    expect(back.selection.shaft_set).toBe(false);
+    expect(back.notices.map((n) => n.optionId)).toEqual(['shaft_set']);
+    expect(back.notices[0].message).toContain('Shaft set removed');
+    const again = normalize(cfg, { ...back.selection, shaft_set: true }, back.selection);
+    expect(again.selection.shaft_set).toBe(true);
+    expect(again.notices).toHaveLength(0);
+    // Entre dos unidades a toma de fuerza no cambia nada ni avisa.
+    expect(normalize(cfg, { ...prev, rear_unit: 'manure_spreader' }, prev).notices).toHaveLength(0);
   });
 
   it('cada modelo ofrece solo sus equipos traseros y ruedas', () => {

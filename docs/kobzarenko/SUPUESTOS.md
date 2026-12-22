@@ -141,7 +141,7 @@ No publicadas: se dibujaron mirando las fotos de la ficha (no se guardan en el r
 **Equipos traseros** (la web tiene texto pero casi no tiene fotos; son esquemas reconocibles, no planos)
 
 - **Todos menos el portón** llevan una compuerta de guillotina que sube 1,05 m con dos cilindros.
-- **Sinfín de recarga.** Tolva trasera de 0,8 m y caño de Ø 0,5 m inclinado 50°, orientado hacia atrás (en la máquina real puede girar al costado), con boca a 4,5 m.
+- **Sinfín de recarga.** Tolva trasera de 0,8 m y caño de Ø 0,5 m inclinado 50°, que sube en diagonal hacia el costado izquierdo, con la boca a 4,5 m y a más de 1 m del flanco (para un camión parado al lado). El lado, el ángulo y la posición de la base son supuestos: la web no los publica (`rear.auger_side`, `rear.auger_incline_deg`, `rear.auger_base_offset`). La ficha del sinfín dice Ø 520 mm y la del TZP-27 dice Ø 500 mm; se usa 500. En la secuencia, como no se dibuja camión, el grano cae en un cordón alargado al costado, separado de las ruedas.
 - **Esparcidor.** Dos batidores horizontales de Ø 0,56 m con dientes y capota. Con discos: capota cerrada y dos discos de Ø 1,05 m debajo.
 - **Cinta remolachera.** Recta, inclinada 27°, hasta 3 m. **Cargador de remolacha:** tramo a 40° y nariz de 1,5 m hasta 4,5 m.
 

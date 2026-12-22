@@ -76,6 +76,9 @@ const GPU_CAP_KEY = 'kobzarenko-tzp:gpu-cap';
 const GPU_RELEASE_MS = 25000;
 interface CameraTween { from: Vector3; to: Vector3; fromT: Vector3; toT: Vector3; start: number; dur: number }
 
+type Insets = { top: number; right: number; bottom: number; left: number };
+const sameInsets = (a: Insets, b: Insets) => (['top', 'right', 'bottom', 'left'] as const).every((k) => Math.abs(a[k] - b[k]) < 2);
+
 export class KzScene {
   private renderer!: WebGLRenderer;
   private readonly scene = new Scene();
@@ -189,10 +192,14 @@ export class KzScene {
   /** Puntos del sujeto del último preset (para la prueba de encuadre). */
   private framePts: Vector3[] = [];
 
-  setInsets(ins: { top: number; right: number; bottom: number; left: number }): void {
-    const same = (['top', 'right', 'bottom', 'left'] as const).every((k) => Math.abs(this.insets[k] - ins[k]) < 2);
-    if (same) return;
-    this.insets = { ...ins };
+  /** Alternativas de rectángulo libre (la interfaz se puede esquivar de más de una manera): cada vista usa la que deja el sujeto más grande. */
+  private insetOptions: Insets[] = [{ top: 0, right: 0, bottom: 0, left: 0 }];
+
+  setInsets(ins: Insets | Insets[]): void {
+    const list = (Array.isArray(ins) ? ins : [ins]).filter((o, n, all) => all.findIndex((q) => sameInsets(q, o)) === n);
+    if (list.length === this.insetOptions.length && list.every((o, n) => sameInsets(o, this.insetOptions[n]))) return;
+    this.insetOptions = list.map((o) => ({ ...o }));
+    if (!list.some((o) => sameInsets(o, this.insets))) this.insets = { ...list[0] };
     this.resize();
     if (this.ready && this.activePreset && !this.interacting) this.setCameraPreset(this.activePreset, true);
   }
@@ -612,9 +619,10 @@ export class KzScene {
     if (!this.plan) return;
     const p = this.plan, pile = p.rear.pile, show = !!this.view?.show_vehicle, hasPile = p.rear.drop === 'pile';
     const xMin = Math.min(p.rearMost, hasPile ? pile.x - pile.rx : p.rearMost) - 1, xMax = (show ? p.tractor.frontX : p.drawbar.eyeX) + 1.5;
-    const hz = Math.max(p.dims.width / 2, show ? p.tractor.halfW : 0, hasPile ? pile.rz : 0) + 1;
-    const zMin = -hz, zMax = hz;
-    const cx = (xMin + xMax) / 2, cz = 0;
+    const hw = Math.max(p.dims.width / 2, show ? p.tractor.halfW : 0);
+    // la pila y el equipo trasero pueden salirse de un costado (sinfín de recarga)
+    const zMin = Math.min(-hw, hasPile ? pile.z - pile.rz : 0, p.rear.outlet.z - 0.5) - 1, zMax = Math.max(hw, hasPile ? pile.z + pile.rz : 0, p.rear.outlet.z + 0.5) + 1;
+    const cx = (xMin + xMax) / 2, cz = (zMin + zMax) / 2;
     // el portón abierto sube por encima de la caja
     const top = Math.max(p.maxHeight, show ? p.tractor.height : 0) + 1.2;
     this.sun.target.position.set(cx, 0, cz);
@@ -670,10 +678,19 @@ export class KzScene {
     return out;
   }
 
+  /** Lo que el equipo trasero sobresale de la caja hacia un costado (el caño del sinfín): entra en el encuadre. */
+  private rearReach(): Vector3[] {
+    const r = this.plan.rear, hw = this.plan.dims.width / 2;
+    if (Math.abs(r.outlet.z) <= hw) return [];
+    const z = r.outlet.z + Math.sign(r.outlet.z) * 0.4;
+    return [new Vector3(r.outlet.x, r.topY, z), new Vector3(r.outlet.x, r.outlet.y - 0.3, z)];
+  }
+
   /** Puntos del remolque (con su equipo trasero) y, si se muestra, del tractor. */
   private subjectPts(withTractor: boolean): Vector3[] {
     const p = this.plan, TR = this.cfg.visual_details.tractor;
     const pts = this.boxPts(p.rearMost, p.trailerBox.xMax, p.maxHeight, p.dims.width / 2);
+    pts.push(...this.rearReach());
     if (withTractor) pts.push(...this.boxPts(p.tractor.x - TR.rear_tyre_d / 2, p.tractor.frontX, p.tractor.height, p.tractor.halfW));
     if (this.view.show_dimensions) {
       // las cotas van por fuera de la máquina: entran en el encuadre
@@ -695,6 +712,7 @@ export class KzScene {
         // zona trasera: portón o equipo, luces y último eje
         const x1 = Math.min(b.x0 + 2.6, b.midX);
         pts = this.boxPts(p.rearMost, x1, Math.max(b.topY, p.rear.topY), p.dims.width / 2);
+        pts.push(...this.rearReach());
         break;
       }
       case 'axles': {
@@ -715,12 +733,29 @@ export class KzScene {
     return this.framed(pts, center, dir, c.fill);
   }
 
+  /** Elige el rectángulo libre que deja este sujeto más grande (el actual gana si la diferencia es chica, para no saltar). */
+  private pickInsets(pts: Vector3[], target: Vector3, dir: Vector3): void {
+    if (this.insetOptions.length < 2) return;
+    const cur = this.insets;
+    let best = cur, bd = this.fitDistance(pts, target, dir) * 0.93;
+    for (const o of this.insetOptions) {
+      if (sameInsets(o, cur)) continue;
+      this.insets = o;
+      const d = this.fitDistance(pts, target, dir);
+      if (d < bd) { bd = d; best = o; }
+    }
+    this.insets = cur;
+    if (best !== cur) { this.insets = { ...best }; this.resize(); }
+  }
+
   /** Encuadra la caja: proyecta sus esquinas con el aspect real, recentra el target y ajusta la distancia. */
   private framed(bx: { min: Vector3; max: Vector3 } | Vector3[], target: Vector3, dir: Vector3, fill: number): { pos: Vector3; target: Vector3 } {
-    const cam = this.camera.clone();
     const corner = new Vector3();
     const pts = Array.isArray(bx) ? bx : boxPoints(bx);
     this.framePts = pts.map((p) => p.clone());
+    // antes de copiar la cámara: elegir el rectángulo libre cambia su proyección (punto principal)
+    this.pickInsets(pts, target, dir);
+    const cam = this.camera.clone();
     const fr = this.freeNdc();
     let dist = this.fitDistance(pts, target, dir) / fill;
     for (let pass = 0; pass < 3; pass++) {

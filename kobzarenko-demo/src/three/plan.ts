@@ -136,7 +136,7 @@ export function computePlan(cfg: KzConfig, sel: Selection): Plan {
   const toolbox: Box3 = { name: 'toolbox', xMin: tbX, xMax: tbX + T.toolbox_l, yMin: chassis.bottom - T.toolbox_h + 0.12, yMax: chassis.bottom + 0.12, zMin: -halfOut + 0.03, zMax: -halfOut + 0.03 + T.toolbox_d };
 
   const volume = ext ? model.volume_ext_m3 : model.volume_m3;
-  const rear = rearPlan(cfg, unit, { x0, floorY, rimY, topY, halfIn, volume });
+  const rear = rearPlan(cfg, unit, { x0, floorY, rimY, topY, halfIn, halfOut, volume });
 
   const tractorX = eyeX + TR.hitch_back;
   const tractor = { x: tractorX, frontX: tractorX + TR.wheelbase + TR.front_tyre_d / 2 + TR.weight_len + 0.35, halfW: TR.rear_track_z + TR.rear_tyre_w / 2, height: TR.roof_y };
@@ -152,7 +152,7 @@ export function computePlan(cfg: KzConfig, sel: Selection): Plan {
   };
 }
 
-interface RearCtx { x0: number; floorY: number; rimY: number; topY: number; halfIn: number; volume: number }
+interface RearCtx { x0: number; floorY: number; rimY: number; topY: number; halfIn: number; halfOut: number; volume: number }
 
 function rearPlan(cfg: KzConfig, unit: RearUnit, b: RearCtx): RearPlan {
   const V = cfg.visual_details, T = V.trailer, R = V.rear, A = V.action, S = cfg.shared;
@@ -165,13 +165,18 @@ function rearPlan(cfg: KzConfig, unit: RearUnit, b: RearCtx): RearPlan {
   switch (unit) {
     case 'reloading_auger': {
       const a = rad(R.auger_incline_deg);
-      const base: P3 = { x: b.x0 - R.hopper_depth * 0.55, y: b.floorY - R.auger_drop + S.auger.diameter / 2, z: 0 };
+      // El caño sube en diagonal hacia un costado (sd: −1 izquierda), para descargar a un camión parado al lado.
+      const sd = R.auger_side < 0 ? -1 : 1, D = S.auger.diameter;
+      const base: P3 = { x: b.x0 - R.hopper_depth * 0.62, y: b.floorY - R.auger_drop + D / 2, z: -sd * R.auger_base_offset };
       // el caño llega a la altura de descarga publicada (boca incluida)
       const tipY = S.auger.unloading_height + R.spout_len * 0.5;
       const length = Math.min(S.auger.length, (tipY - base.y) / Math.sin(a));
-      const tip: P3 = { x: base.x - Math.cos(a) * length, y: base.y + Math.sin(a) * length, z: 0 };
-      const outlet: P3 = { x: tip.x - S.auger.diameter * 0.55, y: tip.y - R.spout_len, z: 0 };
-      return { unit, rearX: outlet.x - S.auger.diameter * 0.6, topY: tip.y + S.auger.diameter * 0.6, outlet, path: [base, tip], drop: 'pile', pile: pileAt(outlet, Math.min(A.pile_max_h * 1.3, outlet.y - 0.9), 0.3), fan: none, load: 'grain' };
+      const tip: P3 = { x: base.x, y: base.y + Math.sin(a) * length, z: base.z + sd * Math.cos(a) * length };
+      const outlet: P3 = { x: tip.x, y: tip.y - R.spout_len, z: tip.z + sd * D * 0.55 };
+      // sin camión, el grano forma un cordón al costado, separado de las ruedas
+      const s = solvePile(b.volume, A.pile_slope, R.auger_pile_aspect, Math.min(A.pile_max_h, outlet.y - 0.9));
+      const pile: PileShape = { ...s, x: outlet.x - R.auger_pile_back, z: sd * (b.halfOut + R.auger_pile_gap + s.rz) };
+      return { unit, rearX: b.x0 - R.hopper_depth - 0.03, topY: tip.y + D * 0.6, outlet, path: [base, tip], drop: 'pile', pile, fan: none, load: 'grain' };
     }
     case 'manure_spreader':
     case 'manure_spreader_discs': {

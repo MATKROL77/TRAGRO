@@ -197,9 +197,11 @@ export class ActionSequence implements ActionApi {
     const half = r.drop === 'fan' ? Math.min(4.5, r.fan.halfWidth * 0.5) : Math.max(b.halfOut, r.pile.rz * 0.8);
     const front = portrait ? b.midX : b.x1;
     const pts: Vector3[] = [];
-    for (const x of [back, front]) for (const z of [-half, half]) pts.push(new Vector3(x, 0, z));
+    // la pila puede quedar al costado (sinfín): el encuadre cubre la máquina y la pila
+    const zc = r.drop === 'fan' ? 0 : r.pile.z;
+    for (const x of [back, front]) for (const z of [Math.min(-b.halfOut, zc - half), Math.max(b.halfOut, zc + half)]) pts.push(new Vector3(x, 0, z));
     for (const x of [b.x0, front]) for (const z of [-b.halfOut, b.halfOut]) pts.push(new Vector3(x, b.topY, z));
-    pts.push(new Vector3(r.outlet.x, r.topY, 0));
+    pts.push(new Vector3(r.outlet.x, r.topY, r.outlet.z));
     return this.host.frame(pts, portrait ? C.az_portrait : C.az, portrait ? C.el_portrait : C.el, C.fill);
   }
 
