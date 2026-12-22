@@ -798,7 +798,7 @@ try {
   // E2E_ONLY=noSideScroll,noPageJump,mobile: corre solo esas partes (publicaciones de solo CSS)
   const only = (process.env.E2E_ONLY ?? '').split(',').filter(Boolean);
   if (only.length) {
-    const parts = { noSideScroll, noPageJump, mobile, compareFlow, desktop, resilience, gpuRecovery, lastConfig };
+    const parts = { noSideScroll, noPageJump, mobile, compareFlow, desktop, resilience, gpuRecovery, lastConfig, actionSuite: (b) => actionSuite(b, { BASE, shots, check, watch, ready, settle }) };
     for (const k of only) await parts[k](browser);
   } else {
   await noSideScroll(browser);
