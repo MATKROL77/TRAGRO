@@ -1276,7 +1276,7 @@
     "hintSame": "La opción A es igual a tu configuración actual. Cambiá algo (modelo, surcos u opciones) y tocá «Guardar como B»."
   },
   "quote": {
-    "title": "Pedir cotización",
+    "title": "Enviar pedido",
     "intro": "Te respondemos con la cotización formal y las condiciones de entrega a tu país.",
     "name": "Nombre y apellido",
     "company": "Empresa o establecimiento (opcional)",
