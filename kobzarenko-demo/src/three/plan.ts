@@ -3,6 +3,7 @@
 // El origen está en el piso, bajo el centro de la caja. Medidas publicadas: cfg.models / cfg.shared;
 // las no publicadas: cfg.visual_details (supuestos, ver docs/kobzarenko/SUPUESTOS.md §3).
 import type { KzConfig, Model, Selection } from '../config/types';
+import { receiverPlan, type ReceiverPlan } from './receiver-plan';
 
 export interface Box2 { xMin: number; xMax: number; zMin: number; zMax: number }
 export interface Box3 { name: string; xMin: number; xMax: number; yMin: number; yMax: number; zMin: number; zMax: number }
@@ -52,11 +53,16 @@ export interface Plan {
   dims: { length: number; width: number; height: number; bodyLength: number };
   rearMost: number;
   maxHeight: number;
-  tractor: { x: number; frontX: number; halfW: number; height: number };
+  /** `scale`: porte del tractor según la potencia recomendada del modelo (1 = 250–300 hp). */
+  tractor: { x: number; frontX: number; halfW: number; height: number; scale: number };
+  /** Kit de dirección forzada: la opción «steering axle» en un modelo que ya trae ejes direccionales (supuesto). */
+  forcedSteer: boolean;
   /** Volumen de carga (m³): con o sin suplementos. */
   volume: number;
   trailerBox: Box2;
   fullBox: Box2;
+  /** Vehículo receptor de la secuencia (sinfín y cinta recargadora); null en los demás equipos. */
+  receiver: ReceiverPlan | null;
 }
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
@@ -80,6 +86,12 @@ export function modelOf(cfg: KzConfig, sel: Selection): Model {
 }
 
 /** Ejes direccionales: los que publica el modelo (1.º y 3.º en TZP-39) o, con la opción, el último (supuesto). */
+/** Porte del tractor de escena: 0,86 hasta 200 hp, 0,93 hasta 250, 1 hasta 300 y 1,07 por encima (potencia publicada). */
+export function tractorScale(model: Model): number {
+  const hp = Math.max(...(model.tractor_hp ?? [300]));
+  return hp <= 200 ? 0.86 : hp <= 250 ? 0.93 : hp <= 300 ? 1 : 1.07;
+}
+
 function steeredAxles(model: Model, sel: Selection): boolean[] {
   const out = Array.from({ length: model.axles }, () => false);
   if (model.steering_std || sel.steering_axle === true) out[model.axles - 1] = true;
@@ -114,10 +126,12 @@ export function computePlan(cfg: KzConfig, sel: Selection): Plan {
   const centre = -len * T.bogie_offset_ratio;
   const sp = model.axle_spacing_m.value;
   const steered = steeredAxles(model, sel);
+  const forcedSteer = !!model.steering_std && sel.steering_axle === true;
   const axles = Array.from({ length: model.axles }, (_, i) => {
     const x = centre + ((model.axles - 1) / 2 - i) * sp;
     // 1.º y último giran en sentidos opuestos (el remolque sigue la curva)
-    const steer = steered[i] ? rad(V.running.steer_deg) * (i === 0 && model.axles > 2 ? 1 : -1) : 0;
+    // (con dirección forzada el ángulo cambia una milésima: así la escena, que arma su clave con estos ángulos, redibuja)
+    const steer = steered[i] ? rad(V.running.steer_deg) * (i === 0 && model.axles > 2 ? 1 : -1) * (forcedSteer ? 1.001 : 1) : 0;
     return { x, steer };
   });
 
@@ -138,8 +152,9 @@ export function computePlan(cfg: KzConfig, sel: Selection): Plan {
   const volume = ext ? model.volume_ext_m3 : model.volume_m3;
   const rear = rearPlan(cfg, unit, { x0, floorY, rimY, topY, halfIn, halfOut, volume });
 
-  const tractorX = eyeX + TR.hitch_back;
-  const tractor = { x: tractorX, frontX: tractorX + TR.wheelbase + TR.front_tyre_d / 2 + TR.weight_len + 0.35, halfW: TR.rear_track_z + TR.rear_tyre_w / 2, height: TR.roof_y };
+  const ts = tractorScale(model);
+  const tractorX = eyeX + TR.hitch_back * ts;
+  const tractor = { x: tractorX, frontX: tractorX + (TR.wheelbase + TR.front_tyre_d / 2 + TR.weight_len + 0.35) * ts, halfW: (TR.rear_track_z + TR.rear_tyre_w / 2) * ts, height: TR.roof_y * ts, scale: ts };
   const width = Math.max(2 * halfOut, 2 * wheelZ + tyre.w);
   const dims = { length: model.length_m, width, height: model.height_m + lift + extH, bodyLength: len };
   const half = width / 2;
@@ -148,7 +163,8 @@ export function computePlan(cfg: KzConfig, sel: Selection): Plan {
   return {
     model, unit, ext, cover, shaft: sel.shaft_set === true, hydraulic: sel.suspension === 'hydraulic', tyre, lift, wheelZ, axles,
     body: { x0, x1, halfIn, halfOut, floorY, rimY, topY, wallX, travel, midX: (x0 + x1) / 2 },
-    chassis, drawbar, fender, lightBarY, toolbox, rear, dims, rearMost: rear.rearX, maxHeight: Math.max(dims.height, rear.topY), tractor, volume, trailerBox, fullBox,
+    chassis, drawbar, fender, lightBarY, toolbox, rear, dims, rearMost: rear.rearX, maxHeight: Math.max(dims.height, rear.topY), tractor, forcedSteer, volume, trailerBox, fullBox,
+    receiver: receiverPlan(cfg, unit, rear.outlet, half),
   };
 }
 
@@ -159,7 +175,7 @@ function rearPlan(cfg: KzConfig, unit: RearUnit, b: RearCtx): RearPlan {
   /** Pila con la cima `back` m detrás de la salida; con `edge`, con el borde delantero a esa distancia. */
   const pileAt = (outlet: P3, maxH: number, back: number, edge = false): PileShape => {
     const s = solvePile(b.volume, A.pile_slope, A.pile_aspect, maxH);
-    return { ...s, x: outlet.x - back - (edge ? s.rx * 0.9 : 0), z: outlet.z };
+    return { ...s, x: outlet.x - back - (edge ? s.rx : 0), z: outlet.z };
   };
   const none = { length: 0, halfWidth: 0 };
   switch (unit) {
@@ -204,7 +220,7 @@ function rearPlan(cfg: KzConfig, unit: RearUnit, b: RearCtx): RearPlan {
     default: {
       const outlet: P3 = { x: b.x0 - 0.05, y: b.floorY, z: 0 };
       const rearX = b.x0 - T.rear_overhang;
-      return { unit: 'tailgate', rearX, topY: b.topY, outlet, path: [], drop: 'pile', pile: pileAt({ ...outlet, x: rearX }, A.pile_max_h, -0.4, true), fan: none, load: 'silage' };
+      return { unit: 'tailgate', rearX, topY: b.topY, outlet, path: [], drop: 'pile', pile: pileAt({ ...outlet, x: rearX }, A.pile_max_h, 0.05, true), fan: none, load: 'silage' };
     }
   }
 }
@@ -234,15 +250,17 @@ export function collisionBoxes(cfg: KzConfig, plan: Plan, withTractor = true): B
   else if (r.unit === 'reloading_auger') box('rear:hopper', b.x0 - V.rear.hopper_depth, b.x0 - 0.005, b.floorY - V.rear.auger_drop, b.topY, -b.halfOut, b.halfOut);
   else if (r.drop === 'fan') box('rear:spreader', r.rearX, b.x0 - 0.005, r.unit === 'manure_spreader_discs' ? r.outlet.y - 0.1 : b.floorY - 0.15, b.topY, -b.halfOut, b.halfOut);
   else box('rear:chute', b.x0 - V.rear.chute_depth, b.x0 - 0.005, r.path[0].y - 0.2, b.rimY, -b.halfOut, b.halfOut);
-  if (r.drop === 'pile') box('pile', r.pile.x - r.pile.rx * 0.6, r.pile.x + r.pile.rx * 0.6, 0, r.pile.h * 0.45, r.pile.z - r.pile.rz * 0.6, r.pile.z + r.pile.rz * 0.6);
+  // con vehículo receptor la carga cae en su caja: no hay pila en el piso
+  if (p.receiver) out.push(...p.receiver.boxes);
+  else if (r.drop === 'pile') box('pile', r.pile.x - r.pile.rx * 0.6, r.pile.x + r.pile.rx * 0.6, 0, r.pile.h * 0.45, r.pile.z - r.pile.rz * 0.6, r.pile.z + r.pile.rz * 0.6);
   if (withTractor) {
-    const t = p.tractor;
+    const t = p.tractor, k = t.scale;
     for (const s of [-1, 1]) {
-      box(`tractor:rear:${s}`, t.x - TR.rear_tyre_d / 2, t.x + TR.rear_tyre_d / 2, 0, TR.rear_tyre_d, s * TR.rear_track_z - TR.rear_tyre_w / 2, s * TR.rear_track_z + TR.rear_tyre_w / 2);
-      box(`tractor:front:${s}`, t.x + TR.wheelbase - TR.front_tyre_d / 2, t.x + TR.wheelbase + TR.front_tyre_d / 2, 0, TR.front_tyre_d, s * TR.front_track_z - TR.front_tyre_w / 2, s * TR.front_track_z + TR.front_tyre_w / 2);
+      box(`tractor:rear:${s}`, t.x - k * TR.rear_tyre_d / 2, t.x + k * TR.rear_tyre_d / 2, 0, k * TR.rear_tyre_d, k * (s * TR.rear_track_z - TR.rear_tyre_w / 2), k * (s * TR.rear_track_z + TR.rear_tyre_w / 2));
+      box(`tractor:front:${s}`, t.x + k * (TR.wheelbase - TR.front_tyre_d / 2), t.x + k * (TR.wheelbase + TR.front_tyre_d / 2), 0, k * TR.front_tyre_d, k * (s * TR.front_track_z - TR.front_tyre_w / 2), k * (s * TR.front_track_z + TR.front_tyre_w / 2));
     }
-    box('tractor:cab', t.x + TR.cab_x - TR.cab_len / 2, t.x + TR.cab_x + TR.cab_len / 2, TR.rear_tyre_d + 0.06, TR.roof_y, -TR.cab_w / 2, TR.cab_w / 2);
-    box('tractor:chassis', t.x - 0.5, t.x + TR.wheelbase + 0.4, TR.chassis_y, TR.chassis_y + TR.chassis_h, -TR.chassis_w / 2, TR.chassis_w / 2);
+    box('tractor:cab', t.x + k * (TR.cab_x - TR.cab_len / 2), t.x + k * (TR.cab_x + TR.cab_len / 2), k * (TR.rear_tyre_d + 0.06), k * TR.roof_y, -k * TR.cab_w / 2, k * TR.cab_w / 2);
+    box('tractor:chassis', t.x - k * 0.5, t.x + k * (TR.wheelbase + 0.4), k * TR.chassis_y, k * (TR.chassis_y + TR.chassis_h), -k * TR.chassis_w / 2, k * TR.chassis_w / 2);
   }
   if (p.cover === 'platform') box('platform', b.x1 + 0.005, b.x1 + T.platform_depth, b.rimY - T.platform_drop - 0.05, b.rimY - T.platform_drop + T.platform_rail, -b.halfIn, b.halfIn);
   return out;

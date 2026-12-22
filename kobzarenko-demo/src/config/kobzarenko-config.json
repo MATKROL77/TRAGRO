@@ -1107,7 +1107,7 @@
       "shaft_set": {
         "label": "Shaft set",
         "description": "PTO shafts between tractor and rear unit.",
-        "forced": "Included with this rear unit: it is driven by the tractor PTO."
+        "forced": "Added automatically: this rear unit is driven by the tractor PTO."
       },
       "extensions": {
         "label": "380 mm side extensions",
@@ -1207,7 +1207,25 @@
       "concept": "Concept demo",
       "restored": "Your last configuration was restored.",
       "restore_start_new": "Start new",
-      "restore_dismiss": "Dismiss"
+      "restore_dismiss": "Dismiss",
+      "menu": "More options",
+      "restart": "Restart configuration",
+      "restart_done": "Configuration restarted: back to the base {model}.",
+      "restart_nothing": "You are already on the base {model}.",
+      "undo": "Undo",
+      "restart_undone": "Your previous configuration is back.",
+      "hide_prices": "Hide prices",
+      "show_prices": "Show prices",
+      "prices_hidden_on": "Prices hidden on this device. Shared links still show them.",
+      "prices_hidden_off": "Prices are visible again.",
+      "shortcuts": "Keyboard shortcuts",
+      "privacy": "Privacy",
+      "notice_dismiss": "Dismiss notice",
+      "notices_label": "Notices",
+      "loading_engine": "Loading the 3D engine…",
+      "loading_model": "Building your {model}…",
+      "loading_ready": "Ready",
+      "loading_percent": "{pct}%"
     },
     "groups": {
       "model": "Model",
@@ -1223,10 +1241,11 @@
       "required": "Required"
     },
     "messages": {
-      "shaft_set_added": "Shaft set added: this rear unit is driven by the tractor PTO.",
+      "shaft_set_added": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
       "shaft_set_removed": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
-      "option_unavailable_for_model": "{option} is not available for the {model} and was removed.",
-      "value_unavailable_for_model": "{option}: {value} is not available for the {model}. Changed to {fallback}."
+      "option_unavailable_for_model": "{option} is not available for the {model} and was removed from your configuration.",
+      "select_unavailable_for_model": "{value} is not available for the {model}. Switched to the standard {option_lower} of this model.",
+      "value_unavailable_for_model": "{option}: {value} is not available for the {model}. Switched to {fallback}."
     },
     "price": {
       "heading": "Price",
@@ -1251,7 +1270,9 @@
       "collapse": "Collapse price card",
       "expand": "Expand price card",
       "total_label": "Indicative total",
-      "per_wheel": "per wheel"
+      "per_wheel": "per wheel",
+      "on_request": "Price on request",
+      "hidden_note": "Prices are hidden on this device."
     },
     "summary": {
       "heading": "Configuration summary",
@@ -1279,7 +1300,28 @@
       "extras_one": "1 extra",
       "extras_many": "{count} extras",
       "no_extras": "No extras",
-      "options_subtotal": "Options subtotal"
+      "options_subtotal": "Options subtotal",
+      "number": "Configuration no.",
+      "date": "Date",
+      "views": "Your configuration in three views",
+      "views_loading": "Rendering the views…",
+      "views_unavailable": "The 3D views are not available on this device.",
+      "view_alt": "{view} view of the configured {model}",
+      "view_rear": "Rear",
+      "key_data": "Key data",
+      "download_pdf": "Download PDF",
+      "pdf_preparing": "Preparing PDF…",
+      "pdf_ready": "PDF saved: {file}",
+      "pdf_error": "The PDF could not be created. Please try again.",
+      "pdf": {
+        "title": "Configuration summary",
+        "kicker": "Sliding semi-trailer · concept demo",
+        "views": "Views",
+        "link_label": "Open this configuration online",
+        "prices_hidden": "Prices on request.",
+        "page": "Page {n} of {total}",
+        "footer": "Kobzarenko {model} · configuration {number}"
+      }
     },
     "quote": {
       "button": "Order",
@@ -1299,6 +1341,25 @@
       "sending": "Sending…",
       "success": "Thank you, your order has been sent. Kobzarenko will contact you shortly. Reference: {id}",
       "error": "Sorry, something went wrong. Please try again later.",
+      "errors": {
+        "rate_limited": "Too many orders were sent from this connection. Please wait a minute and send it again. Your details are still in the form.",
+        "server": "Our server could not save your order. Please try again in a few minutes. Your details are still in the form.",
+        "offline": "There is no connection. Check your network and send the order again. Your details are still in the form.",
+        "invalid": "Some details were not accepted. Please check the marked fields and send again.",
+        "field": "Please check this field.",
+        "config": "This configuration could not be read by the server. Close this form, review the options and try again."
+      },
+      "number": "Configuration no.",
+      "done_title": "Thank you, your order has been sent",
+      "done_lead": "Kobzarenko will contact you shortly.",
+      "reference": "Order reference",
+      "copy_reference": "Copy reference",
+      "reference_copied": "Reference copied",
+      "next_title": "What happens next",
+      "next_1": "Kobzarenko receives this configuration with its indicative price.",
+      "next_2": "A sales representative checks it and contacts you at {email} with a confirmed offer.",
+      "next_3": "Keep the reference and the PDF: quote them if you contact Kobzarenko about this order.",
+      "email_config_number": "Configuration no.",
       "validation": {
         "required": "This field is required.",
         "email": "Enter a valid email address.",
@@ -1371,7 +1432,9 @@
       "side": "Side",
       "rear": "Rear unit",
       "axles": "Axles",
-      "hitch": "Drawbar"
+      "hitch": "Drawbar",
+      "top": "Top",
+      "inside": "Inside"
     },
     "footer": {
       "sources": "Sources: Kobzarenko public website.",
@@ -1498,7 +1561,13 @@
       "copy": "Copy link",
       "copied": "Link copied",
       "close": "Close",
-      "link_label": "Configuration link"
+      "link_label": "Configuration link",
+      "number": "Configuration no.",
+      "email": "Send by email",
+      "native": "Share…",
+      "email_subject": "Kobzarenko {model}: configuration {number}",
+      "email_body": "Kobzarenko {model}, configuration {number}.\nOpen it in the ATLANT TZP configurator:\n{url}",
+      "native_text": "Kobzarenko {model}, configuration {number}"
     },
     "tech": {
       "heading": "Technical data",
@@ -1567,12 +1636,12 @@
       "stop": "Stop",
       "replay": "Play again",
       "illustrative": "Illustrative sequence",
-      "phase_opening": "Opening the tailgate",
-      "phase_stage1": "Stage 1: floor and front wall",
-      "phase_stage2": "Stage 2: front wall",
-      "phase_returning": "Returning",
-      "phase_done": "Unloaded",
-      "load": "{volume} m³ load",
+      "phase_opening": "Opening the rear gate",
+      "phase_stage1": "Stage 1: front wall and floor push the load",
+      "phase_stage2": "Stage 2: front wall pushes to the rear",
+      "phase_returning": "Front wall and floor return",
+      "phase_done": "Unloading complete",
+      "load": "{volume} m³",
       "live_start": "Unloading sequence started: the trailer pushes out {volume} m³ in two stages.",
       "live_done": "Sequence finished: the body is empty.",
       "live_stopped": "Sequence stopped.",
@@ -1582,6 +1651,50 @@
       "2": "Two axles",
       "3": "Three axles",
       "4": "Four axles"
+    },
+    "shortcuts": {
+      "title": "Keyboard shortcuts",
+      "intro": "They work when the focus is not in a text field.",
+      "close": "Close",
+      "col_key": "Key",
+      "col_action": "Action",
+      "items": {
+        "cameras": "Camera views, in the order of the Cameras menu",
+        "steps": "Previous / next step",
+        "action": "Play or stop “See it in action”",
+        "dimensions": "Show or hide dimensions",
+        "tractor": "Show or hide the tractor",
+        "scene": "Switch scene: field / studio",
+        "fullscreen": "Full screen",
+        "prices": "Hide or show prices",
+        "restart": "Restart configuration",
+        "help": "This list",
+        "close": "Close a dialog or menu"
+      },
+      "keys": {
+        "cameras": "1 – {count}",
+        "steps": "← / →",
+        "action": "A / Space",
+        "dimensions": "D",
+        "tractor": "T",
+        "scene": "E",
+        "fullscreen": "F",
+        "prices": "P",
+        "restart": "R",
+        "help": "?",
+        "close": "Esc"
+      }
+    },
+    "privacy": {
+      "title": "Privacy",
+      "intro": "This concept demo keeps things simple.",
+      "close": "Close",
+      "items": {
+        "local": "Your last configuration, the configurations you save to compare and your view preferences (graphics quality, hidden prices) are stored only in this browser.",
+        "order": "The details you type in the order form are sent only when you press “Send order”, together with the configuration, and are used only to process that order.",
+        "tracking": "No cookies, no analytics and no third-party trackers. Fonts and 3D media are served from this site.",
+        "clear": "To erase what is stored here, clear this site's data in your browser. “Restart configuration” resets the trailer but keeps your saved comparisons."
+      }
     },
     "kpi_values": {
       "payload": "{value} t",
@@ -1595,14 +1708,22 @@
     "camera": {
       "fov": 36,
       "min_distance": 3.5,
-      "max_distance": 110,
-      "azimuth_deg": -58,
-      "elevation_deg": 11,
+      "max_distance": 96,
+      "zoom_out_factor": 1.55,
       "fit_margin": 1.08,
-      "portrait_extra_elevation_deg": 5,
       "min_polar_margin_deg": 3,
+      "max_elevation_deg": 64,
       "min_height": 0.45,
-      "target_margin": 6,
+      "target_margin": 2.5,
+      "body_clearance": 0.35,
+      "inside": {
+        "rear_inset": 0.55,
+        "eye_height": 1.5,
+        "side_offset": 0.45,
+        "look_height": 0.75,
+        "fov": 60,
+        "max_reach": 6.5
+      },
       "presets": {
         "overview": {
           "az": -58,
@@ -1639,6 +1760,13 @@
           "el_portrait": 30,
           "fill": 1
         },
+        "top": {
+          "az": -118,
+          "el": 52,
+          "az_portrait": -150,
+          "el_portrait": 56,
+          "fill": 0.97
+        },
         "action": {
           "az": -143,
           "el": 25,
@@ -1651,7 +1779,8 @@
     "dimensions": {
       "offset": 0.9,
       "tick": 0.35,
-      "label_lift": 0.25
+      "label_lift": 0.25,
+      "second_offset": 0.75
     },
     "colors": {
       "background": "#F3F5F4",
@@ -1670,7 +1799,7 @@
       "reflector_white": "#f2f2ee",
       "scale_white": "#e9e9e4",
       "mesh": "#3d4347",
-      "tarp": "#56604c",
+      "tarp": "#868b88",
       "belt": "#1f1f1f",
       "tractor_body": "#dfe1e2",
       "tractor_dark": "#2b2e31",
@@ -1824,7 +1953,54 @@
       "tree_max": 720,
       "tree_count": 220,
       "contact_opacity": 0.45,
-      "studio_radius": 60
+      "studio_radius": 60,
+      "track_z": 21,
+      "track_half": 2.2,
+      "fence_z": 25.4,
+      "post_pitch": 6,
+      "gate_x": 9,
+      "gate_w": 7,
+      "keep_out": 44,
+      "bale_count": 40,
+      "bale_clear": 30,
+      "shed_x": -74,
+      "shed_z": 112,
+      "blob_opacity": 0.42
+    },
+    "studio": {
+      "floor": "#e3e6e4",
+      "top": "#f4f6f5",
+      "bottom": "#d3d7d5"
+    },
+    "shadow": {
+      "contact_height": 1.5,
+      "contact_opacity": 0.62,
+      "contact_blur": 0.22,
+      "cast_opacity": 0.5,
+      "cast_blur": 0.1,
+      "margin": 1.6,
+      "px_per_m_low": 22,
+      "px_per_m": 36
+    },
+    "receiver": {
+      "cab_color": "#e7e8e6",
+      "body_color": "#8b9296",
+      "dark_color": "#2e3134",
+      "width": 2.5,
+      "cab_len": 2.1,
+      "cab_gap": 0.25,
+      "cab_h": 2.95,
+      "chassis_y": 1,
+      "body_len": 6.1,
+      "body_floor_y": 1.4,
+      "body_top_y": 3.3,
+      "wall": 0.06,
+      "tyre_d": 1.04,
+      "tyre_w": 0.3,
+      "side_gap": 0.5,
+      "reloader_back": 1.2,
+      "drive_in": 9,
+      "fill": 0.82
     },
     "action": {
       "opening": 2.4,
@@ -1832,7 +2008,52 @@
       "stage2": 6.5,
       "hold": 0.7,
       "returning": 5.2,
-      "camera_fly": 0.9,
+      "camera_fly": 1.1,
+      "shots": {
+        "open": {
+          "az": -150,
+          "el": 10,
+          "az_portrait": -158,
+          "el_portrait": 12,
+          "fill": 0.92
+        },
+        "open_receiver": {
+          "az": -127,
+          "el": 17,
+          "az_portrait": -140,
+          "el_portrait": 20,
+          "fill": 0.95
+        },
+        "push": {
+          "az": -32,
+          "el": 50,
+          "az_portrait": -20,
+          "el_portrait": 54,
+          "fill": 0.95
+        },
+        "drop_pile": {
+          "az": -120,
+          "el": 14,
+          "az_portrait": -135,
+          "el_portrait": 17,
+          "fill": 0.92
+        },
+        "drop_receiver": {
+          "az": -146,
+          "el": 34,
+          "az_portrait": -155,
+          "el_portrait": 38,
+          "fill": 0.92
+        },
+        "drop_fan": {
+          "az": -152,
+          "el": 24,
+          "az_portrait": -168,
+          "el_portrait": 30,
+          "fill": 0.95
+        }
+      },
+      "dolly": 0.07,
       "pile_slope": 0.62,
       "pile_max_h": 2.4,
       "pile_aspect": 1.25,
@@ -1888,7 +2109,9 @@
     "side",
     "rear",
     "axles",
-    "hitch"
+    "hitch",
+    "top",
+    "inside"
   ],
   "theme": {
     "primary": "#262626",

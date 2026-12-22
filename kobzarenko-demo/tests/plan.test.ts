@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import raw from '../src/config/kobzarenko-config.json';
 import type { KzConfig, Selection } from '../src/config/types';
 import { pileHeightAt } from '../src/three/action-plan';
-import { computePlan, pileVolume, solvePile } from '../src/three/plan';
+import { computePlan, pileVolume, solvePile, tractorScale } from '../src/three/plan';
 
 const cfg = raw as unknown as KzConfig;
 const sel = (o: Selection = {}): Selection => ({ ...cfg.defaults, ...o });
@@ -130,10 +130,42 @@ describe('plan del remolque', () => {
     const TR = cfg.visual_details.tractor;
     for (const m of cfg.models) {
       const p = computePlan(cfg, sel({ model: m.id }));
-      expect(p.tractor.x - TR.hitch_back).toBeCloseTo(p.drawbar.eyeX, 6);
-      // la rueda trasera del tractor no toca el frente de la caja
-      expect(p.tractor.x - TR.rear_tyre_d / 2).toBeGreaterThan(p.body.x1 + 0.4);
+      const k = p.tractor.scale;
+      expect(p.tractor.x - TR.hitch_back * k).toBeCloseTo(p.drawbar.eyeX, 6);
+      // la rueda trasera del tractor no toca el frente de la caja, ni los cilindros ni la plataforma con su escalera
+      expect(p.tractor.x - (TR.rear_tyre_d / 2) * k).toBeGreaterThan(p.body.x1 + cfg.visual_details.trailer.platform_depth + 0.4);
       expect(p.fullBox.xMax).toBeGreaterThan(p.trailerBox.xMax);
     }
+  });
+
+  it('el porte del tractor sigue la potencia recomendada de cada modelo', () => {
+    const scale = (id: string) => computePlan(cfg, sel({ model: id })).tractor.scale;
+    expect(scale('TZP-22')).toBeLessThan(scale('TZP-27'));
+    expect(scale('TZP-27')).toBe(scale('TZP-35-3'));
+    expect(scale('TZP-35')).toBeLessThan(scale('TZP-39'));
+    expect(scale('TZP-39')).toBe(1);
+    expect(scale('TZP-46')).toBeGreaterThan(1);
+    for (const m of cfg.models) {
+      const p = computePlan(cfg, sel({ model: m.id }));
+      expect(p.tractor.height).toBeCloseTo(cfg.visual_details.tractor.roof_y * p.tractor.scale, 6);
+      expect(tractorScale(m)).toBe(p.tractor.scale);
+    }
+    // la escena reutiliza el tractor por su posición: dos portes distintos no pueden caer en la misma
+    const seen = new Map<string, number>();
+    for (const m of cfg.models) for (const tyres of Object.keys(cfg.shared.tyres)) {
+      const p = computePlan(cfg, sel({ model: m.id, tyres })), key = p.tractor.x.toFixed(2);
+      if (seen.has(key)) expect(seen.get(key), `${m.id} ${key}`).toBe(p.tractor.scale);
+      seen.set(key, p.tractor.scale);
+    }
+  });
+
+  it('dirección forzada: solo con la opción en un modelo que ya trae ejes direccionales', () => {
+    expect(computePlan(cfg, sel({ model: 'TZP-39' })).forcedSteer).toBe(false);
+    const on = computePlan(cfg, sel({ model: 'TZP-39', steering_axle: true }));
+    expect(on.forcedSteer).toBe(true);
+    expect(on.axles.map((a) => a.steer !== 0)).toEqual([true, false, true]);
+    // el ángulo cambia apenas para que la escena redibuje el remolque al marcar la opción
+    expect(on.axles[0].steer).not.toBe(computePlan(cfg, sel({ model: 'TZP-39' })).axles[0].steer);
+    expect(computePlan(cfg, sel({ model: 'TZP-35-3', steering_axle: true })).forcedSteer).toBe(false);
   });
 });

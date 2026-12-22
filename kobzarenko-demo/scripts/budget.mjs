@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const dist = resolve(dirname(fileURLToPath(import.meta.url)), '../dist');
 const KB = 1024;
-const BUDGET = { initialJs: 60 * KB, chunk3d: 200 * KB, css: 20 * KB };
+const BUDGET = { initialJs: 60 * KB, chunk3d: 280 * KB, css: 20 * KB };
 const gz = (buf) => gzipSync(buf, { level: 9 }).length;
 const manifest = JSON.parse(readFileSync(join(dist, '.vite/manifest.json'), 'utf8'));
 

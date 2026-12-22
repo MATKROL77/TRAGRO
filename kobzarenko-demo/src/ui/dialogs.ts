@@ -2,10 +2,12 @@
 import type { KzConfig, Model, Selection, Status } from '../config/types';
 import { fromPrice, type PriceResult } from '../core/price';
 import { buildSummary, summaryText } from '../core/summary';
-import { len, money, num, t } from '../core/text';
+import { len, num, t } from '../core/text';
 import { h } from './dom';
-import { groupedPriceLines } from './grouped-lines';
+import { icon } from './icons';
 import { createModal, copyText, type Modal } from './modal';
+import { pricesHidden, shownMoney } from './prices';
+import { breakdown, keyData, summaryMeta, viewsBlock } from './summary-parts';
 
 type State = () => { sel: Selection; price: PriceResult };
 
@@ -26,8 +28,8 @@ export function modelsTable(cfg: KzConfig, state: State, onSelect: (model: strin
     ['volume_ext', (mo) => ({ text: S('m3_format', { value: num(cfg, mo.volume_ext_m3) }), status: mo.status })],
     ['dims', (mo) => ({ text: S('dimensions_format', { l: len(cfg, mo.length_m), w: len(cfg, mo.width_m), h: len(cfg, mo.height_m) }), status: mo.status })],
     ['tractor', (mo) => ({ text: S('hp_format', { min: mo.tractor_hp[0], max: mo.tractor_hp[1] }), status: mo.status })],
-    ['price', (mo) => ({ text: C('from', { price: money(cfg, fromPrice(cfg, mo.id).total) }), status: cfg.pricing.models[mo.id].status })],
   ];
+  if (!pricesHidden()) rows.push(['price', (mo) => ({ text: C('from', { price: shownMoney(cfg, fromPrice(cfg, mo.id).total) }), status: cfg.pricing.models[mo.id].status })]);
   // Modelo actual como primera columna de datos.
   const models = [...cfg.models].sort((a, b) => Number(b.id === current) - Number(a.id === current));
   const cur = models.find((x) => x.id === current)!;
@@ -68,48 +70,65 @@ export function modelsTable(cfg: KzConfig, state: State, onSelect: (model: strin
   requestAnimationFrame(edge);
   return [wrap,
     h('p', { class: 'cmp-legend' }, h('span', { class: 'est-dot', 'aria-hidden': 'true' }), ` ${C('legend')}`),
-    h('p', { class: 'cmp-legend', text: t(cfg, 'price.disclaimer') })];
+    h('p', { class: 'cmp-legend', text: t(cfg, pricesHidden() ? 'price.hidden_note' : 'price.disclaimer') })];
 }
 
 // ---------- Resumen ----------
 
+export interface SummaryActions {
+  onQuote(o: HTMLElement): void;
+  onShare(o: HTMLElement): void;
+  onPdf(): void | Promise<void>;
+  /** Tres vistas del armado (data URLs) o [] sin 3D. */
+  views(): Promise<string[]>;
+  number(): string;
+  date(): string;
+}
+
 let summary: Modal | null = null;
-export function openSummary(cfg: KzConfig, state: State, actions: { onQuote(o: HTMLElement): void; onShare(o: HTMLElement): void }, opener: HTMLElement, toast: (msg: string) => void) {
+let summaryRun = 0;
+export function openSummary(cfg: KzConfig, state: State, actions: SummaryActions, opener: HTMLElement, toast: (msg: string) => void) {
   if (!summary) {
-    summary = createModal({ id: 'summary-modal', title: t(cfg, 'summary.heading'), closeLabel: t(cfg, 'summary.close'), cls: 'wide-sm' });
+    summary = createModal({ id: 'summary-modal', title: t(cfg, 'summary.heading'), closeLabel: t(cfg, 'summary.close'), cls: 'wide-sm summary-modal' });
     const copy = h('button', { type: 'button', class: 'btn btn-ghost', id: 'summary-copy', text: t(cfg, 'summary.copy') }) as HTMLButtonElement;
     const share = h('button', { type: 'button', class: 'btn btn-ghost', id: 'summary-share', text: t(cfg, 'summary.share') }) as HTMLButtonElement;
+    const pdf = h('button', { type: 'button', class: 'btn btn-ghost', id: 'summary-pdf' }) as HTMLButtonElement;
+    pdf.innerHTML = `${icon('download', 18)}<span>${t(cfg, 'summary.download_pdf')}</span>`;
     const quote = h('button', { type: 'button', class: 'btn btn-primary', id: 'summary-quote', text: t(cfg, 'quote.button') }) as HTMLButtonElement;
     copy.addEventListener('click', async () => {
       const { sel, price } = state();
-      await copyText(summaryText(cfg, buildSummary(cfg, sel, price), price));
+      await copyText(summaryText(cfg, buildSummary(cfg, sel, price), price, { number: actions.number(), date: actions.date(), hidePrices: pricesHidden() }));
       toast(t(cfg, 'summary.copied'));
     });
     share.addEventListener('click', () => { summary!.close(); actions.onShare(opener); });
+    pdf.addEventListener('click', () => void actions.onPdf());
     quote.addEventListener('click', () => { summary!.close(); actions.onQuote(opener); });
-    summary.foot.append(copy, share, quote);
+    summary.foot.append(copy, share, pdf, quote);
   }
   const { sel, price } = state();
-  const items = buildSummary(cfg, sel, price);
-  const dl = h('dl', { class: 'sum-dl' });
-  // Las opciones van agrupadas por paso en el desglose (groupedPriceLines), no como fila del resumen.
-  for (const i of items.filter((x) => x.key !== 'total' && x.key !== 'options')) dl.append(h('dt', { text: i.label }), h('dd', { text: i.value, 'data-key': i.key }));
-  const ul = groupedPriceLines(cfg, price);
+  const views = viewsBlock(cfg);
+  views.setModel(t(cfg, `models.${String(sel.model)}.label`));
+  views.set(null);
+  const run = ++summaryRun;
+  void actions.views().then((urls) => { if (run === summaryRun) views.set(urls); });
+  // Izquierda: número, fecha y vistas. Derecha: datos clave y desglose agrupado (con "Included: …" por grupo).
   summary.body.replaceChildren(
     h('div', { class: 'sum-grid' },
-      h('div', {}, dl),
-      h('div', { class: 'sum-price' },
-        h('h3', { text: t(cfg, 'summary.breakdown') }), ul,
-        h('div', { class: 'price-total-row' }, h('span', { text: t(cfg, 'price.total_label') }), h('b', { class: 'amt', text: money(cfg, price.total) })),
-        h('p', { class: 'disclaimer', text: t(cfg, 'price.disclaimer') }),
-        h('p', { class: 'terms', text: t(cfg, 'price.terms') }))));
+      h('div', { class: 'sum-left' }, summaryMeta(cfg, actions.number(), actions.date()), views.el,
+        h('p', { class: 'terms', text: t(cfg, 'app.demo_note') })),
+      h('div', { class: 'sum-right' },
+        h('h3', { class: 'sum-sub', text: t(cfg, 'summary.key_data') }), keyData(cfg, sel, price),
+        breakdown(cfg, price, sel),
+        h('p', { class: 'terms', text: t(cfg, 'price.base_includes') }))));
   summary.open(opener);
 }
 
 // ---------- Compartir ----------
 
 let share: Modal | null = null;
-export function openShare(cfg: KzConfig, url: string, opener: HTMLElement, toast: (msg: string) => void) {
+let shareData = { url: '', number: '', model: '' };
+export function openShare(cfg: KzConfig, data: { url: string; number: string; model: string }, opener: HTMLElement, toast: (msg: string) => void) {
+  shareData = data;
   if (!share) {
     share = createModal({ id: 'share-modal', title: t(cfg, 'share.title'), intro: t(cfg, 'share.intro'), closeLabel: t(cfg, 'share.close') });
     const input = h('input', { type: 'text', id: 'share-url', readonly: true, 'aria-label': t(cfg, 'share.link_label') }) as HTMLInputElement;
@@ -119,10 +138,62 @@ export function openShare(cfg: KzConfig, url: string, opener: HTMLElement, toast
       toast(t(cfg, 'share.copied'));
     });
     input.addEventListener('focus', () => input.select());
-    share.body.append(h('div', { class: 'share-row' }, input, copy));
+    // "Send by email": mailto con asunto y cuerpo (link + número). Es un enlace: lo abre el programa de correo del usuario.
+    const mail = h('a', { class: 'btn btn-ghost', id: 'share-email', href: 'mailto:' }) as HTMLAnchorElement;
+    mail.innerHTML = `${icon('mail', 18)}<span>${t(cfg, 'share.email')}</span>`;
+    const more = h('div', { class: 'share-more' }, mail);
+    // "Share…": hoja nativa del sistema, solo donde existe.
+    if (typeof navigator.share === 'function') {
+      const native = h('button', { type: 'button', class: 'btn btn-ghost', id: 'share-native' }) as HTMLButtonElement;
+      native.innerHTML = `${icon('share', 18)}<span>${t(cfg, 'share.native')}</span>`;
+      native.addEventListener('click', () => {
+        const v = { model: shareData.model, number: shareData.number, url: shareData.url };
+        void navigator.share({ title: t(cfg, 'share.email_subject', v), text: t(cfg, 'share.native_text', v), url: shareData.url }).catch(() => undefined);
+      });
+      more.append(native);
+    }
+    share.body.append(
+      h('p', { class: 'share-number' }, h('span', { text: `${t(cfg, 'share.number')} ` }), h('b', { id: 'share-number' })),
+      h('div', { class: 'share-row' }, input, copy), more);
   }
-  share.body.querySelector<HTMLInputElement>('#share-url')!.value = url;
+  const v = { model: data.model, number: data.number, url: data.url };
+  share.body.querySelector<HTMLInputElement>('#share-url')!.value = data.url;
+  share.body.querySelector<HTMLElement>('#share-number')!.textContent = data.number;
+  share.body.querySelector<HTMLAnchorElement>('#share-email')!.href =
+    `mailto:?subject=${encodeURIComponent(t(cfg, 'share.email_subject', v))}&body=${encodeURIComponent(t(cfg, 'share.email_body', v))}`;
   share.open(opener);
+}
+
+// ---------- Atajos de teclado ----------
+
+let shortcuts: Modal | null = null;
+export function openShortcuts(cfg: KzConfig, opener: HTMLElement) {
+  if (!shortcuts) {
+    shortcuts = createModal({ id: 'shortcuts-modal', title: t(cfg, 'shortcuts.title'), intro: t(cfg, 'shortcuts.intro'), closeLabel: t(cfg, 'shortcuts.close') });
+    const dl = h('dl', { class: 'keys-list' });
+    const count = Math.min(9, cfg.cameras.length);
+    for (const k of Object.keys((cfg.ui.shortcuts as Record<string, Record<string, string>>).items)) {
+      const dt = h('dt');
+      // "A / Space" → dos teclas; "1 – 5" → rango
+      for (const part of t(cfg, `shortcuts.keys.${k}`, { count }).split(/( \/ | – )/)) dt.append(/^ . $/.test(part) ? h('span', { class: 'keys-sep', text: part.trim() }) : h('kbd', { text: part }));
+      dl.append(h('div', {}, dt, h('dd', { text: t(cfg, `shortcuts.items.${k}`) })));
+    }
+    shortcuts.body.append(dl);
+  }
+  shortcuts.open(opener);
+}
+
+// ---------- Privacidad ----------
+
+let privacy: Modal | null = null;
+export function openPrivacy(cfg: KzConfig, opener: HTMLElement) {
+  if (!privacy) {
+    privacy = createModal({ id: 'privacy-modal', title: t(cfg, 'privacy.title'), intro: t(cfg, 'privacy.intro'), closeLabel: t(cfg, 'privacy.close') });
+    const ul = h('ul', { class: 'credits-list' });
+    for (const k of Object.keys((cfg.ui.privacy as Record<string, Record<string, string>>).items)) ul.append(h('li', { text: t(cfg, `privacy.items.${k}`) }));
+    privacy.body.append(ul);
+  }
+  privacy.open(opener);
 }
 
 // ---------- Créditos ----------

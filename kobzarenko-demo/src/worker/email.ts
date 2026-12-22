@@ -18,6 +18,8 @@ export interface QuoteEmailInput {
   price: PriceResult;
   contact: QuoteContact;
   clientTotal: number | null;
+  /** Número de configuración (KZ-…), el mismo que ve el cliente en el resumen y el PDF. */
+  configNumber?: string;
 }
 
 export interface QuoteEmail { subject: string; text: string; html: string }
@@ -57,6 +59,7 @@ interface View {
   total: string;
   date: string;
   link: string;
+  number: string;
   contact: QuoteContact;
   facts: { label: string; value: string }[];
   groups: OptionGroup[];
@@ -78,6 +81,7 @@ function view(cfg: KzConfig, input: QuoteEmailInput): View {
     total,
     date: quoteDate(input.date),
     link: shareLink(cfg, input.selection),
+    number: input.configNumber ?? '',
     contact,
     facts: plantFacts(cfg, input.selection),
     groups,
@@ -112,6 +116,7 @@ function renderText(cfg: KzConfig, v: View, id: string): string {
     ...kv(Q('email_total'), v.total),
     ...kv(Q('email_date'), v.date),
     ...kv(Q('email_request_id'), id),
+    ...(v.number ? kv(Q('email_config_number'), v.number) : []),
     '',
     `${Q('email_open')}:`,
     // La URL va entera en su línea: cortarla rompería el enlace.
@@ -222,7 +227,7 @@ function renderHtml(cfg: KzConfig, v: View, id: string): string {
     + `<td valign="bottom" style="font:13px/18px ${FONT};color:${C.headSub};">${e(Q('email_model'))}<br><span style="font:700 26px/32px ${FONT};color:#ffffff;">${e(v.modelLabel)}</span></td>`
     + `<td valign="bottom" align="right" style="font:13px/18px ${FONT};color:${C.headSub};">${e(Q('email_total'))}<br><span style="font:700 26px/32px ${FONT};color:#ffffff;${NUM}">${e(v.total)}</span></td>`
     + `</tr></table>`
-    + `<div style="margin-top:12px;font:13px/20px ${FONT};color:${C.headSub};">${e(Q('email_date'))}: <span style="color:#ffffff;">${e(v.date)}</span><br>${e(Q('email_request_id'))}: <span style="color:#ffffff;font-family:Consolas,Menlo,monospace;font-size:12px;">${e(id)}</span></div>`
+    + `<div style="margin-top:12px;font:13px/20px ${FONT};color:${C.headSub};">${e(Q('email_date'))}: <span style="color:#ffffff;">${e(v.date)}</span><br>${e(Q('email_request_id'))}: <span style="color:#ffffff;font-family:Consolas,Menlo,monospace;font-size:12px;">${e(id)}</span>${v.number ? `<br>${e(Q('email_config_number'))}: <span style="color:#ffffff;font-family:Consolas,Menlo,monospace;font-size:12px;">${e(v.number)}</span>` : ''}</div>`
     + `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:18px;"><tr><td bgcolor="${C.accent}" style="background:${C.accent};border-radius:6px;">`
     + `<a href="${link}" target="_blank" style="display:inline-block;padding:11px 20px;font:700 14px/20px ${FONT};color:${C.accentText};text-decoration:none;border-radius:6px;">${e(Q('email_open'))} &rarr;</a>`
     + `</td></tr></table></td></tr>`;

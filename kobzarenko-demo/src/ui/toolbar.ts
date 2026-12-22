@@ -21,7 +21,8 @@ export interface ToolbarHandlers {
 
 
 
-function popover(trigger: HTMLButtonElement, panel: HTMLElement) {
+/** Popover anclado a un botón: abre/cierra, Esc devuelve el foco, se cierra al hacer clic afuera o abrir otro. */
+export function popover(trigger: HTMLButtonElement, panel: HTMLElement) {
   const close = () => { panel.hidden = true; trigger.setAttribute('aria-expanded', 'false'); };
   trigger.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -105,7 +106,7 @@ export function mountToolbar(root: HTMLElement, cfg: KzConfig, view: ViewState, 
   }
   const qLabelId = 'quality-label';
   const qSeg = h('div', { class: 'pop-seg', role: 'radiogroup', 'aria-labelledby': qLabelId });
-  const qButtons = (['auto', 'low', 'high'] as const).map((q) => {
+  const qButtons = (['auto', 'low', 'medium', 'high'] as const).map((q) => {
     const b = h('button', { type: 'button', class: 'seg-btn', role: 'radio', 'data-quality': q, 'aria-checked': String(view.quality === q), text: t(cfg, `view.quality_${q}`) }) as HTMLButtonElement;
     b.addEventListener('click', () => {
       for (const x of qButtons) x.setAttribute('aria-checked', String(x === b));

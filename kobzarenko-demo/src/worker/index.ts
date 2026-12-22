@@ -2,6 +2,7 @@
 import raw from '../config/kobzarenko-config.json';
 import { assertConfig } from '../config/validate';
 import type { KzConfig, Selection } from '../config/types';
+import { CONFIG_NUMBER_RE, configNumber } from '../core/config-id';
 import { computePrice, type PriceResult } from '../core/price';
 import { normalize } from '../core/rules';
 import { hasEmbeddedAssets, serveEmbedded } from './assets';
@@ -72,7 +73,7 @@ function str(v: unknown, max: number): string | null {
 }
 
 /** Valida el cuerpo. Devuelve los campos con error o los datos limpios. */
-export function parseBody(body: unknown): { errors: string[]; data?: { config: Partial<Selection>; contact: Contact; clientTotal: number | null; locale: string; userAgent: string } } {
+export function parseBody(body: unknown): { errors: string[]; data?: { config: Partial<Selection>; contact: Contact; clientTotal: number | null; locale: string; userAgent: string; configNumber: string | null } } {
   const errors: string[] = [];
   if (!body || typeof body !== 'object' || Array.isArray(body)) return { errors: ['body'] };
   const b = body as Record<string, unknown>;
@@ -111,11 +112,17 @@ export function parseBody(body: unknown): { errors: string[]; data?: { config: P
   const clientTotal = typeof b.clientTotal === 'number' && Number.isFinite(b.clientTotal) ? Math.round(b.clientTotal) : null;
   const locale = (str(b.locale, 35) ?? '').slice(0, 35);
   const userAgent = typeof b.userAgent === 'string' ? b.userAgent.slice(0, 200) : '';
-  return errors.length ? { errors: [...new Set(errors)] } : { errors, data: { config, contact, clientTotal, locale, userAgent } };
+  // Número de configuración que vio el cliente: opcional (clientes viejos no lo mandan); si viene, tiene que tener el formato.
+  let clientNumber: string | null = null;
+  if (b.configNumber !== undefined && b.configNumber !== null) {
+    if (typeof b.configNumber === 'string' && CONFIG_NUMBER_RE.test(b.configNumber)) clientNumber = b.configNumber;
+    else errors.push('configNumber');
+  }
+  return errors.length ? { errors: [...new Set(errors)] } : { errors, data: { config, contact, clientTotal, locale, userAgent, configNumber: clientNumber } };
 }
 
 /** Email del pedido (multipart/alternative, ver ./email.ts). Reply-To: el cliente. */
-export function buildEmail(cfg: KzConfig, opts: { id: string; from: string; to: string; date: Date; selection: Selection; price: PriceResult; contact: Contact; clientTotal: number | null }): { subject: string; raw: string; text: string; html: string } {
+export function buildEmail(cfg: KzConfig, opts: { id: string; from: string; to: string; date: Date; selection: Selection; price: PriceResult; contact: Contact; clientTotal: number | null; configNumber?: string }): { subject: string; raw: string; text: string; html: string } {
   const mail = renderQuoteEmail(cfg, opts);
   const raw = buildMime({ id: opts.id, from: opts.from, to: opts.to, date: opts.date, replyTo: { name: opts.contact.name, email: opts.contact.email }, mail });
   return { ...mail, raw };
@@ -156,6 +163,8 @@ export async function handleQuote(request: Request, env: Env, deps: Deps = defau
   const selection = normalize(cfg, config).selection;
   const price = computePrice(selection, cfg);
   const differ = clientTotal !== null && clientTotal !== price.total;
+  // El número se recalcula acá sobre la selección normalizada (el del cliente solo se guarda si difiere).
+  const number = configNumber(cfg, selection);
   const id = deps.uuid();
   const now = deps.now();
 
@@ -163,7 +172,7 @@ export async function handleQuote(request: Request, env: Env, deps: Deps = defau
     `INSERT INTO quotes (id, created_at, config_json, price_json, client_total, server_total, totals_differ, name, company, email, phone, country, message, consent, locale, user_agent, status)
      VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, 'new')`,
   ).bind(
-    id, now.toISOString(), JSON.stringify(selection), JSON.stringify({ lines: price.lines, total: price.total }),
+    id, now.toISOString(), JSON.stringify(selection), JSON.stringify({ lines: price.lines, total: price.total, configNumber: number, ...(parsed.data.configNumber && parsed.data.configNumber !== number ? { clientConfigNumber: parsed.data.configNumber } : {}) }),
     clientTotal, price.total, differ ? 1 : 0,
     contact.name, contact.company, contact.email, contact.phone || null, contact.country, contact.message || null,
     1, locale || null, userAgent || null,
@@ -173,7 +182,7 @@ export async function handleQuote(request: Request, env: Env, deps: Deps = defau
   const from = env.QUOTE_EMAIL_FROM?.trim();
   if (env.SEND_EMAIL && to && from) {
     try {
-      const mail = buildEmail(cfg, { id, from, to, date: now, selection, price, contact, clientTotal });
+      const mail = buildEmail(cfg, { id, from, to, date: now, selection, price, contact, clientTotal, configNumber: number });
       await env.SEND_EMAIL.send(await deps.createEmail(from, to, mail.raw));
     } catch (e) {
       console.warn('quote email failed', { id, error: (e as Error).name });
@@ -181,7 +190,7 @@ export async function handleQuote(request: Request, env: Env, deps: Deps = defau
   } else {
     console.warn('quote email not configured; quote stored', { id });
   }
-  return json(201, { id });
+  return json(201, { id, configNumber: number });
 }
 
 export default {

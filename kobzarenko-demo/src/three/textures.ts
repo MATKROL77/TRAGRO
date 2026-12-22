@@ -212,3 +212,67 @@ export function fanTexture(size: number): Texture {
   }
   return finish(c, false, false);
 }
+
+/**
+ * Cubierta: flanco con aros, estrías y la medida moldeada (una vez por vuelta de textura; la geometría da dos vueltas), y una franja lisa
+ * abajo para la banda y los tacos (que son geometría). v 0.27–1: flanco, del talón al hombro; v < 0.2: goma lisa.
+ * Gris claro para multiplicar el color del material; sirve también de relieve. Sin marca de fabricante.
+ */
+export function tyreTexture(size: number, label: string): Texture {
+  const w = size, h = size / 4;
+  const [c, ctx] = canvas(w, h);
+  const r = rng(label.length * 31 + 5);
+  ctx.fillStyle = 'rgb(196,196,196)';
+  ctx.fillRect(0, 0, w, h);
+  const side = h * 0.73;
+  // motas de goma
+  for (let i = 0; i < 1400 * (size / 1024) ** 2; i++) {
+    const v = 180 + r() * 40;
+    ctx.fillStyle = `rgba(${v},${v},${v},0.5)`;
+    ctx.fillRect(r() * w, r() * h, 2, 2);
+  }
+  // aros del flanco y estrías junto al hombro y al talón
+  ctx.fillStyle = 'rgba(120,120,120,0.9)';
+  for (const v of [0.07, 0.3, 0.72, 0.93]) ctx.fillRect(0, side * v, w, Math.max(1.5, h * 0.012));
+  ctx.fillStyle = 'rgba(245,245,245,0.75)';
+  for (const v of [0.085, 0.315, 0.735]) ctx.fillRect(0, side * v, w, Math.max(1, h * 0.008));
+  ctx.fillStyle = 'rgba(110,110,110,0.8)';
+  for (let x = 0; x < w; x += w / 96) { ctx.fillRect(x, side * 0.005, w / 300, side * 0.055); ctx.fillRect(x, side * 0.945, w / 300, side * 0.05); }
+  if (label) {
+    ctx.fillStyle = 'rgb(252,252,252)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `800 ${side * 0.3}px Montserrat, "Arial Black", Arial, sans-serif`;
+    ctx.fillText(label, 0.3 * w, side * 0.52);
+    ctx.font = `700 ${side * 0.13}px Montserrat, Arial, sans-serif`;
+    ctx.fillStyle = 'rgb(236,236,236)';
+    ctx.fillText('TUBELESS  ·  RADIAL', 0.8 * w, side * 0.52);
+  }
+  const tex = finish(c, true);
+  tex.anisotropy = 8;
+  return tex;
+}
+
+/** Piso de la caja: chapa con rayas a lo largo (la pared empuja la carga) y manchas. u a lo largo (metros). */
+export function bedTexture(size: number): Texture {
+  const [c, ctx] = canvas(size);
+  const r = rng(77);
+  ctx.fillStyle = 'rgb(206,206,206)';
+  ctx.fillRect(0, 0, size, size);
+  for (let i = 0; i < 18; i++) {
+    const x = r() * size, y = r() * size, rad = size * (0.1 + r() * 0.2), v = 170 + r() * 70;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+    g.addColorStop(0, `rgba(${v},${v},${v},0.45)`); g.addColorStop(1, `rgba(${v},${v},${v},0)`);
+    ctx.fillStyle = g;
+    for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size]) ctx.fillRect(x - rad + dx, y - rad + dy, rad * 2, rad * 2);
+  }
+  for (let i = 0; i < 520 * (size / 512); i++) {
+    const v = r() > 0.5 ? 245 : 140, y = r() * size, x = r() * size, len = size * (0.08 + r() * 0.5);
+    ctx.fillStyle = `rgba(${v},${v},${v},${0.12 + r() * 0.3})`;
+    ctx.fillRect(x, y, len, 1);
+    if (x + len > size) ctx.fillRect(0, y, x + len - size, 1);
+  }
+  const tex = finish(c, true);
+  tex.anisotropy = 8;
+  return tex;
+}

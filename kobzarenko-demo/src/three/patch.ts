@@ -51,9 +51,11 @@ export function addDirt(mat: MeshStandardMaterial, o: { top: number; bottom: num
       .replace('#include <map_fragment>', `#include <map_fragment>
       {
         float h = smoothstep(${o.top.toFixed(3)}, ${o.bottom.toFixed(3)}, vRkWorld.y);
-        float n = rkFbm(vRkWorld * vec3(3.1, 5.3, 3.1));
-        float speck = smoothstep(0.62, 0.8, rkNoise(vRkWorld * 23.0));
-        rkDirt = clamp(h * (0.55 + 0.6 * n) + speck * h * 0.5, 0.0, 1.0) * ${o.amount.toFixed(3)};
+        // polvo parejo que crece hacia abajo, con variación suave y salpicado fino (sin manchones)
+        float n = rkFbm(vRkWorld * vec3(2.3, 3.7, 2.3));
+        float fine = rkFbm(vRkWorld * 31.0);
+        float speck = smoothstep(0.6, 0.9, rkNoise(vRkWorld * 95.0)) * smoothstep(0.35, 0.65, fine);
+        rkDirt = clamp(h * (0.62 + 0.32 * n + 0.16 * fine) + speck * h * h * 0.35, 0.0, 1.0) * ${o.amount.toFixed(3)};
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${c.map((v) => v.toFixed(3)).join(', ')}), rkDirt);
       }`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.95, rkDirt);');

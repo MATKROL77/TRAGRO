@@ -2,21 +2,26 @@
 // el resto: visual_details.colors (colores de escena, supuestos).
 import { Color, DoubleSide, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector4, MeshBasicMaterial, MeshStandardMaterial, type Material, type Texture } from 'three';
 import type { KzConfig } from '../config/types';
+import { DecalAtlas } from './decals';
 import { addAntiTile, addDirt, addEdgeWear, addMacroVariation, addRadialFade, patchMaterial } from './patch';
 import type { LoadKind } from './plan';
 import type { TierSettings } from './quality';
-import { beltTexture, fanTexture, gridAlpha, noiseTexture, plateTexture, radialFade, radialShadow, scaleTexture, treadTexture } from './textures';
+import { beltTexture, fanTexture, gridAlpha, noiseTexture, bedTexture, plateTexture, radialFade, radialShadow, scaleTexture, tyreTexture } from './textures';
 
 export type MatKey =
   | 'body' | 'frame' | 'bedSteel' | 'steel' | 'chrome' | 'rubber' | 'tyre' | 'tyreAg' | 'rim' | 'rimTractor' | 'scale' | 'red' | 'amber' | 'lens'
   | 'plate' | 'mesh' | 'grating' | 'tarp' | 'belt' | 'tractorBody' | 'tractorDark' | 'glass' | 'ptoGuard' | 'beacon' | 'load' | 'ground' | 'field'
-  | 'shadow' | 'dimLine' | 'tree' | 'fan';
+  | 'shadow' | 'dimLine' | 'tree' | 'fan' | 'decal' | 'sign' | 'seat';
 
 export class MaterialLib {
   readonly m: Record<MatKey, Material>;
   /** Campo: se funde con el horizonte de la foto lejos (centro xz, r0, r1). */
   readonly fieldFade = { value: new Vector4(0, 0, 1300, 2550) };
   private textures: Texture[] = [];
+  /** Atlas de rotulado y señalización (materiales `decal` y `sign`). */
+  readonly decals: DecalAtlas;
+  private tyreMaps = new Map<string, Texture>();
+  private readonly tyreSize: number;
 
   constructor(private readonly cfg: KzConfig, tier: TierSettings, private readonly onTextureUpdate: () => void) {
     const V = cfg.visual_details.colors, P = cfg.shared.paint, F = cfg.visual_details.field;
@@ -34,10 +39,13 @@ export class MaterialLib {
     loadMap.repeat.set(0.9, 0.9);
     const belt = tex(beltTexture(Math.min(s, 512)));
     belt.repeat.set(1 / 1.2, 1);
-    const block = tex(treadTexture(Math.min(s, 256), 'block'));
-    block.repeat.set(cfg.visual_details.running.tread_repeat, 1);
-    const ag = tex(treadTexture(Math.min(s, 256), 'ag'));
-    ag.repeat.set(cfg.visual_details.tractor.lug_count / 2, 1);
+    this.tyreSize = Math.max(512, Math.min(1024, s * 2));
+    const block = this.tyreMap(cfg.shared.tyres[String(cfg.defaults.tyres)]?.label ?? '');
+    const ag = this.tyreMap('');
+    const bed = tex(bedTexture(Math.min(s, 512)));
+    bed.repeat.set(1 / 2.4, 1 / 2.4);
+    this.decals = new DecalAtlas(cfg.brand.name, () => this.onTextureUpdate());
+    const atlas = this.decals.texture;
     const meshAlpha = tex(gridAlpha(Math.min(s, 512), 14, 0.2));
     meshAlpha.repeat.set(3, 1);
     const gratingAlpha = tex(gridAlpha(128, 8, 0.3));
@@ -47,26 +55,29 @@ export class MaterialLib {
       // pintura del remolque: semibrillante, con suciedad por altura y desgaste de cantos
       body: std(P.body.screen, 0.46, 0.15),
       frame: std(P.frame_tailgate.screen, 0.5, 0.2),
-      bedSteel: std(V.bed_steel, 0.42, 0.8),
+      bedSteel: std(V.bed_steel, 0.46, 0.75, { map: bed }),
       steel: std(V.steel, 0.45, 0.7),
       chrome: std(V.chrome, 0.12, 1),
       rubber: std(V.rubber, 0.85, 0),
-      tyre: std(V.tyre, 0.88, 0, { map: block, bumpMap: block, bumpScale: 2.2 }),
-      tyreAg: std(V.tyre, 0.9, 0, { map: ag }),
-      rim: std(V.rim, 0.4, 0.75, { side: DoubleSide }),
-      rimTractor: std(V.tractor_rim, 0.45, 0.5, { side: DoubleSide }),
+      tyre: std(V.tyre, 0.9, 0, { map: block, bumpMap: block, bumpScale: 1.6 }),
+      tyreAg: std(V.tyre, 0.92, 0, { map: ag, bumpMap: ag, bumpScale: 1.6 }),
+      // llantas: el color de vértice separa disco, tapa de maza, bulones y campana de freno
+      rim: std(V.rim, 0.42, 0.7, { side: DoubleSide, vertexColors: true }),
+      rimTractor: std(V.tractor_rim, 0.45, 0.45, { side: DoubleSide, vertexColors: true }),
       scale: std('#ffffff', 0.6, 0, { map: tex(scaleTexture(256)) }),
       red: std(V.light_red, 0.25, 0.1, { emissive: new Color('#3a0705') }),
       amber: std(V.light_amber, 0.25, 0.1, { emissive: new Color('#402304') }),
       lens: std(V.light_white, 0.2, 0.2),
       plate: std('#ffffff', 0.45, 0, { map: tex(plateTexture(256)) }),
-      mesh: std(V.mesh, 0.55, 0.5, { alphaMap: meshAlpha, alphaTest: 0.5, side: DoubleSide }),
-      grating: std(V.steel, 0.5, 0.65, { alphaMap: gratingAlpha, alphaTest: 0.5, side: DoubleSide }),
+      // mallas: mezcla con el alfa promediado por los mipmaps (con corte por alfa hacían muaré de lejos)
+      mesh: std(V.mesh, 0.55, 0.5, { alphaMap: meshAlpha, transparent: true, alphaTest: 0.04, depthWrite: false, side: DoubleSide }),
+      grating: std(V.steel, 0.5, 0.65, { alphaMap: gratingAlpha, transparent: true, alphaTest: 0.04, depthWrite: false, side: DoubleSide }),
       tarp: std(V.tarp, 0.8, 0, { side: DoubleSide }),
       belt: std(V.belt, 0.92, 0, { map: belt }),
       tractorBody: std(V.tractor_body, 0.38, 0.2),
       tractorDark: std(V.tractor_dark, 0.55, 0.35),
-      glass: std(V.glass, 0.06, 0.7, { envMapIntensity: 1.3 }),
+      // vidrio: deja ver el interior y refleja el cielo
+      glass: std(V.glass, 0.04, 0.55, { envMapIntensity: 2.2, transparent: true, opacity: 0.44, depthWrite: false }),
       ptoGuard: std(V.pto_guard, 0.6, 0),
       beacon: std(V.beacon, 0.3, 0, { emissive: new Color('#5a2a02') }),
       load: std(V.load_silage, 1, 0, { map: loadMap, side: DoubleSide }),
@@ -76,6 +87,9 @@ export class MaterialLib {
       shadow: new MeshBasicMaterial({ color: 0x000000, alphaMap: tex(radialShadow(Math.min(s, 256))), transparent: true, opacity: F.contact_opacity, depthWrite: false }),
       dimLine: new MeshBasicMaterial({ color: new Color(V.dimension_line), depthTest: false, transparent: true }),
       tree: std('#ffffff', 0.95, 0, { side: DoubleSide, alphaTest: 0.36, visible: false, vertexColors: true }),
+      decal: std('#ffffff', 0.55, 0, { map: atlas, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+      sign: std('#ffffff', 0.34, 0.05, { map: atlas, emissiveMap: atlas, emissive: new Color('#ffffff'), emissiveIntensity: 0.14 }),
+      seat: std('#3c4044', 0.9, 0),
       fan: std(V.load_manure, 1, 0, { alphaMap: tex(fanTexture(Math.min(512, s * 2))), transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }),
     };
     this.m.body.userData.paint = true;
@@ -106,6 +120,20 @@ export class MaterialLib {
     const V = this.cfg.visual_details.colors;
     (this.m.load as MeshStandardMaterial).color.set(V[`load_${kind}`]);
     (this.m.fan as MeshStandardMaterial).color.set(V.load_manure);
+  }
+
+  private tyreMap(label: string): Texture {
+    let t = this.tyreMaps.get(label);
+    if (!t) { t = tyreTexture(this.tyreSize, label); this.tyreMaps.set(label, t); this.textures.push(t); }
+    return t;
+  }
+
+  /** Medida moldeada en el flanco de las cubiertas del remolque (la textura queda en caché por medida). */
+  setTyreLabel(label: string): void {
+    const m = this.m.tyre as MeshStandardMaterial, t = this.tyreMap(label);
+    if (m.map === t) return;
+    m.map = t; m.bumpMap = t;
+    m.needsUpdate = true;
   }
 
   get beltMap(): Texture | null { return (this.m.belt as MeshStandardMaterial).map; }
@@ -139,6 +167,7 @@ export class MaterialLib {
 
   dispose(): void {
     for (const t of this.textures) t.dispose();
+    this.decals.dispose();
     for (const m of this.all()) m.dispose();
   }
 }

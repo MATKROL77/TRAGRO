@@ -52,6 +52,8 @@ export function forcedBy(cfg: KzConfig, optionId: string, sel: Selection): Rule 
 export interface Notice {
   optionId: string;
   message: string;
+  /** Opción cuyo cambio provocó el ajuste (el modelo o la que dispara una regla): la nota de la fila vale mientras no cambie. */
+  cause: string;
 }
 
 function coerce(opt: OptionDef, raw: OptionValue | undefined, fallback: OptionValue): OptionValue {
@@ -77,14 +79,20 @@ export function normalize(cfg: KzConfig, input: Partial<Selection>, prev?: Selec
     const def = cfg.defaults[opt.id];
     const label = t(cfg, `options.${opt.id}.label`);
     if (!availability(cfg, opt, sel).available) {
-      if (prev && sel[opt.id] !== def) notices.push({ optionId: opt.id, message: t(cfg, 'messages.option_unavailable_for_model', { option: label, model: modelLabel }) });
+      if (prev && sel[opt.id] !== def) {
+        // Dice qué se quitó y qué quedó: el valor elegido (no "la suspensión") y la vuelta al estándar del modelo.
+        const message = opt.type === 'select'
+          ? t(cfg, 'messages.select_unavailable_for_model', { option: label, option_lower: label.toLowerCase(), value: t(cfg, `options.${opt.id}.values.${String(sel[opt.id])}`), model: modelLabel })
+          : t(cfg, 'messages.option_unavailable_for_model', { option: label, model: modelLabel });
+        notices.push({ optionId: opt.id, message, cause: 'model' });
+      }
       sel[opt.id] = def;
       continue;
     }
     if (opt.type === 'select' && !valueAllowed(cfg, opt, sel[opt.id], sel)) {
       const before = t(cfg, `options.${opt.id}.values.${String(sel[opt.id])}`);
       sel[opt.id] = def;
-      if (prev) notices.push({ optionId: opt.id, message: t(cfg, 'messages.value_unavailable_for_model', { option: label, value: before, model: modelLabel, fallback: t(cfg, `options.${opt.id}.values.${String(def)}`) }) });
+      if (prev) notices.push({ optionId: opt.id, cause: 'model', message: t(cfg, 'messages.value_unavailable_for_model', { option: label, value: before, model: modelLabel, fallback: t(cfg, `options.${opt.id}.values.${String(def)}`) }) });
     }
   }
 
@@ -97,7 +105,7 @@ export function normalize(cfg: KzConfig, input: Partial<Selection>, prev?: Selec
         for (const [id, value] of Object.entries(r.set)) {
           if (sel[id] !== value || value === cfg.defaults[id]) continue;
           sel[id] = cfg.defaults[id];
-          notices.push({ optionId: id, message: t(cfg, `messages.${r.release_message}`) });
+          notices.push({ optionId: id, cause: Object.keys(r.when)[0], message: t(cfg, `messages.${r.release_message}`) });
         }
       }
       continue;
@@ -106,7 +114,7 @@ export function normalize(cfg: KzConfig, input: Partial<Selection>, prev?: Selec
       const was = prev ? prev[id] : value;
       const asked = sel[id];
       sel[id] = value;
-      if (prev && (was !== value || asked !== value)) notices.push({ optionId: id, message: t(cfg, `messages.${r.message}`) });
+      if (prev && (was !== value || asked !== value)) notices.push({ optionId: id, cause: Object.keys(r.when)[0], message: t(cfg, `messages.${r.message}`) });
     }
   }
   return { selection: sel, notices };

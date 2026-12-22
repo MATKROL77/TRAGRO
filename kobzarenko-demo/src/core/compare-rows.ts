@@ -40,7 +40,7 @@ export function specSection(cfg: KzConfig, cols: CmpColumn[]): CmpSection {
 }
 
 /** Una fila por opción elegida en al menos una columna (precio o "Included"); "—" donde no está. */
-export function optionSections(cfg: KzConfig, cols: CmpColumn[]): CmpSection[] {
+export function optionSections(cfg: KzConfig, cols: CmpColumn[], hidePrices = false): CmpSection[] {
   const out: CmpSection[] = [];
   for (const stepId of OPTION_STEPS) {
     const step = cfg.steps.find((s) => s.id === stepId);
@@ -51,7 +51,7 @@ export function optionSections(cfg: KzConfig, cols: CmpColumn[]): CmpSection[] {
       const lines = cols.map((c) => c.price.lines.find((l) => l.id === id && (l.kind === 'option' || l.kind === 'included')) ?? null);
       if (!lines.some(Boolean)) continue;
       const first = lines.find(Boolean)!;
-      const cells = lines.map((l) => (!l ? '—' : l.kind === 'included' ? t(cfg, 'compare.mine.included') : `✓ ${money(cfg, l.amount)}${l.qty && l.qty > 1 ? ` (× ${l.qty})` : ''}`));
+      const cells = lines.map((l) => (!l ? '—' : l.kind === 'included' ? t(cfg, 'compare.mine.included') : hidePrices ? '✓' : `✓ ${money(cfg, l.amount)}${l.qty && l.qty > 1 ? ` (× ${l.qty})` : ''}`));
       rows.push(row(id, t(cfg, `options.${id}.label`) || first.label, cells, { included: lines.map((l) => l?.kind === 'included') }));
     }
     if (!rows.length) continue;
@@ -60,6 +60,7 @@ export function optionSections(cfg: KzConfig, cols: CmpColumn[]): CmpSection[] {
   return out;
 }
 
-export function compareSections(cfg: KzConfig, cols: CmpColumn[]): CmpSection[] {
-  return [priceSection(cfg, cols), specSection(cfg, cols), ...optionSections(cfg, cols)];
+/** hidePrices (modo vendedor): sin la sección de precio ni importes en las opciones. */
+export function compareSections(cfg: KzConfig, cols: CmpColumn[], hidePrices = false): CmpSection[] {
+  return [...(hidePrices ? [] : [priceSection(cfg, cols)]), specSection(cfg, cols), ...optionSections(cfg, cols, hidePrices)];
 }

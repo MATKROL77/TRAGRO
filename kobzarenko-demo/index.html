@@ -24,14 +24,21 @@
       </div>
       <span class="concept-tag" title="%ui.app.demo_note%">%ui.app.concept%</span>
       <button type="button" class="btn btn-ghost btn-sm share-btn" id="share-button" aria-haspopup="dialog">%ui.share.button%</button>
+      <div class="menu-anchor">
+        <button type="button" class="icon-btn menu-btn" id="menu-button" aria-label="%ui.app.menu%" title="%ui.app.menu%" aria-haspopup="true" aria-expanded="false" aria-controls="menu-pop"></button>
+      </div>
     </header>
     <main class="layout">
       <section class="viewer" id="viewer" aria-label="%ui.view.canvas_label%">
         <div class="stage" id="stage">
           <div class="placeholder" id="placeholder">
             <span class="load-logo" aria-hidden="true">%logo-svg%</span>
+            <span class="load-art" id="load-art" aria-hidden="true"></span>
             <p class="placeholder-text">%ui.app.loading%</p>
-            <div class="load-bar" id="load-bar" role="progressbar" aria-label="%ui.app.loading_progress%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+            <div class="load-row">
+              <div class="load-bar" id="load-bar" role="progressbar" aria-label="%ui.app.loading_progress%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+              <span class="load-pct" id="load-pct" aria-hidden="true"></span>
+            </div>
           </div>
         </div>
         <div class="overlay" id="overlay"></div>
@@ -42,7 +49,7 @@
       <aside class="panel" id="panel" aria-label="%ui.tabs.configure%"></aside>
     </main>
     <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-label="%ui.app.notices_label%"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

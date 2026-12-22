@@ -7,6 +7,7 @@ import { money, num, t } from '../core/text';
 import { h } from './dom';
 import { icon } from './icons';
 import { createModal } from './modal';
+import { pricesHidden, shownMoney, totalText } from './prices';
 
 export interface PriceCardHandlers {
   onSummary(opener: HTMLElement): void;
@@ -21,8 +22,11 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 function animated(el: HTMLElement, cfg: KzConfig) {
   let shown = 0, raf = 0, first = true;
   return (value: number) => {
-    el.dataset.total = money(cfg, value);
     cancelAnimationFrame(raf);
+    // Precios ocultos: "Price on request" en lugar del importe (tampoco queda en data-total).
+    el.classList.toggle('is-request', pricesHidden());
+    if (pricesHidden()) { first = true; el.dataset.total = el.textContent = totalText(cfg, value); return; }
+    el.dataset.total = money(cfg, value);
     if (first || reduced.matches) { first = false; shown = value; el.textContent = money(cfg, value); return; }
     const from = shown, start = performance.now();
     const step = (now: number) => {
@@ -52,23 +56,32 @@ export function mountPriceCard(host: HTMLElement, cfg: KzConfig, live: HTMLEleme
   saveCmp.addEventListener('click', () => handlers.onSaveCompare(saveCmp));
   const summaryBtn = h('button', { type: 'button', class: 'btn btn-ghost', id: 'summary-button', 'aria-haspopup': 'dialog', text: t(cfg, 'price.summary') }) as HTMLButtonElement;
   const quoteButton = h('button', { type: 'button', class: 'btn btn-primary', id: 'quote-button', 'aria-haspopup': 'dialog', text: t(cfg, 'quote.button') }) as HTMLButtonElement;
+  // Arriba va el modelo elegido; "Indicative price, excl. VAT" queda una sola vez, debajo del importe.
+  const heading = h('h2', { class: 'pcard-label', id: 'price-heading' });
+  const disclaimer = h('p', { class: 'disclaimer', id: 'price-disclaimer', text: t(cfg, 'price.disclaimer') });
   const card = h('section', { class: 'pcard', id: 'pricebox', 'aria-labelledby': 'price-heading' },
     h('div', { class: 'pcard-top' },
-      h('div', {}, h('h2', { class: 'pcard-label', id: 'price-heading', text: t(cfg, 'price.indicative') }), amount),
+      h('div', {}, heading, amount),
       collapse),
-    h('p', { class: 'disclaimer', id: 'price-disclaimer', text: t(cfg, 'price.disclaimer') }),
+    disclaimer,
     h('div', { class: 'pcard-more', id: 'pcard-more' },
       h('div', { class: 'pcard-kpis' }, kPayload.el, kVolume.el, kTractor.el),
       h('div', { class: 'pcard-links' }, detailsBtn, saveCmp),
       h('div', { class: 'pcard-actions' }, summaryBtn, quoteButton)));
   host.append(card);
-  collapse.addEventListener('click', () => {
-    const open = collapse.getAttribute('aria-expanded') !== 'true';
+  const setOpen = (open: boolean) => {
     collapse.setAttribute('aria-expanded', String(open));
     collapse.setAttribute('aria-label', t(cfg, open ? 'price.collapse' : 'price.expand'));
     collapse.innerHTML = icon(open ? 'chevronUp' : 'chevronDown', 18);
     card.classList.toggle('is-collapsed', !open);
-  });
+  };
+  // Ventanas chicas o bajas: la tarjeta arranca compacta (importe y botones) y deja el visor a la máquina.
+  // Sigue al tamaño de la ventana hasta que la persona la pliega o despliega a mano.
+  const small = matchMedia('(max-width: 1180px), (max-height: 760px)');
+  let manual = false;
+  if (small.matches) setOpen(false);
+  small.addEventListener('change', () => { if (!manual) setOpen(!small.matches); });
+  collapse.addEventListener('click', () => { manual = true; setOpen(collapse.getAttribute('aria-expanded') !== 'true'); });
   summaryBtn.addEventListener('click', () => handlers.onSummary(summaryBtn));
   quoteButton.addEventListener('click', () => handlers.onQuote(quoteButton));
 
@@ -76,9 +89,9 @@ export function mountPriceCard(host: HTMLElement, cfg: KzConfig, live: HTMLEleme
   const details = createModal({ id: 'price-details', title: t(cfg, 'price.details'), closeLabel: t(cfg, 'price.close_details'), cls: 'sheet details' });
   const lines = h('ul', { class: 'price-lines', id: 'price-lines' });
   const totalRow = h('div', { class: 'price-total-row' }, h('span', { text: t(cfg, 'price.total_label') }), h('b', { class: 'amt' }));
-  details.body.append(lines, totalRow,
-    h('p', { class: 'disclaimer', text: t(cfg, 'price.disclaimer') }),
-    h('p', { class: 'terms', text: t(cfg, 'price.terms') }),
+  const dDisc = h('p', { class: 'disclaimer', text: t(cfg, 'price.disclaimer') });
+  const dTerms = h('p', { class: 'terms', text: t(cfg, 'price.terms') });
+  details.body.append(lines, totalRow, dDisc, dTerms,
     h('p', { class: 'terms', text: t(cfg, 'price.base_includes') }));
   const dSummary = h('button', { type: 'button', class: 'btn btn-ghost', id: 'details-summary', text: t(cfg, 'price.summary') }) as HTMLButtonElement;
   const dQuote = h('button', { type: 'button', class: 'btn btn-primary', id: 'details-quote', text: t(cfg, 'quote.button') }) as HTMLButtonElement;
@@ -94,9 +107,10 @@ export function mountPriceCard(host: HTMLElement, cfg: KzConfig, live: HTMLEleme
 
   // ---- Barra inferior (celular) ----
   const barAmount = h('span', { class: 'bar-amount', id: 'bar-total' });
+  const barLabel = h('span', { class: 'bar-label' });
+  const barDisc = h('span', { class: 'bar-disc', id: 'bar-disclaimer', text: t(cfg, 'price.disclaimer') });
   const barPrice = h('button', { type: 'button', class: 'bar-price', 'aria-haspopup': 'dialog', 'aria-label': t(cfg, 'price.details') },
-    h('span', { class: 'bar-label', text: t(cfg, 'price.indicative') }), barAmount,
-    h('span', { class: 'bar-disc', id: 'bar-disclaimer', text: t(cfg, 'price.disclaimer') })) as HTMLButtonElement;
+    barLabel, barAmount, barDisc) as HTMLButtonElement;
   const barPrimary = h('button', { type: 'button', class: 'btn btn-primary', id: 'bar-primary' }) as HTMLButtonElement;
   const bar = h('div', { class: 'mbar', id: 'mbar' }, barPrice, barPrimary);
   document.body.append(bar);
@@ -111,8 +125,8 @@ export function mountPriceCard(host: HTMLElement, cfg: KzConfig, live: HTMLEleme
   let lastTotal: number | null = null;
 
   const lineEl = (l: PriceLine) => {
-    const li = h('li', { class: l.kind, 'data-line': l.id }, h('span', { text: l.label }), h('span', { class: 'amt', text: money(cfg, l.amount) }));
-    if (l.detail) li.append(h('span', { class: 'detail', text: l.detail }));
+    const li = h('li', { class: l.kind, 'data-line': l.id }, h('span', { text: l.label }), h('span', { class: 'amt', text: shownMoney(cfg, l.amount) }));
+    if (l.detail && !pricesHidden()) li.append(h('span', { class: 'detail', text: l.detail }));
     return li;
   };
 
@@ -123,9 +137,15 @@ export function mountPriceCard(host: HTMLElement, cfg: KzConfig, live: HTMLEleme
     setBarPrimary(label: string) { barPrimary.textContent = label; },
     /** notice: aviso de ajuste de reglas; el anuncio del total lo conserva delante (no lo pisa). */
     update(price: PriceResult, sel: Selection, notice = '') {
+      const hide = pricesHidden();
+      const model = t(cfg, `models.${String(sel.model)}.label`);
+      heading.textContent = model;
+      barLabel.textContent = model;
       setAmount(price.total);
       setBar(price.total);
-      totalRow.lastElementChild!.textContent = money(cfg, price.total);
+      totalRow.lastElementChild!.textContent = totalText(cfg, price.total);
+      for (const el of [disclaimer, barDisc, dDisc, dTerms]) el.hidden = hide;
+      card.classList.toggle('is-noprice', hide);
       const frag = document.createDocumentFragment();
       for (const l of price.lines.filter((x) => x.kind !== 'included')) frag.append(lineEl(l));
       const included = price.lines.filter((l) => l.kind === 'included').map((l) => l.label);
@@ -135,7 +155,7 @@ export function mountPriceCard(host: HTMLElement, cfg: KzConfig, live: HTMLEleme
       kPayload.v.textContent = t(cfg, 'kpi_values.payload', { value: num(cfg, m.payload_kg / 1000, 1) });
       kVolume.v.textContent = t(cfg, 'kpi_values.volume', { value: num(cfg, volumeOf(cfg, sel)) });
       kTractor.v.textContent = t(cfg, 'kpi_values.tractor', { min: m.tractor_hp[0], max: m.tractor_hp[1] });
-      if (lastTotal !== null && lastTotal !== price.total) {
+      if (lastTotal !== null && lastTotal !== price.total && !hide) {
         clearTimeout(liveTimer);
         const text = money(cfg, price.total);
         liveTimer = window.setTimeout(() => { live.textContent = `${notice ? `${notice} ` : ''}${t(cfg, 'price.live_region_update', { total: text })}`; }, 500);

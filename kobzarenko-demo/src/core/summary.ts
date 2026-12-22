@@ -1,9 +1,9 @@
 // Resumen textual de la configuración (alternativa al 3D, email y "Copy summary").
 import type { KzConfig, Selection } from '../config/types';
 import type { PriceResult } from './price';
-import { valueLabel } from './price';
+import { unitPriceOf, valueLabel } from './price';
 import { availability, modelOf, optionById, volumeOf } from './rules';
-import { len, money, num, t } from './text';
+import { fill, len, money, num, t } from './text';
 
 export interface SummaryItem { key: string; label: string; value: string }
 
@@ -61,7 +61,7 @@ export interface OptionGroup { id: string; label: string; lines: GroupLine[]; in
  * Agrupa las líneas de opción de price.lines según cfg.steps (option.group → paso).
  * Devuelve todos los pasos con opciones salvo "model", en orden. Las opciones no elegidas no generan línea.
  */
-export function groupOptions(cfg: KzConfig, price: PriceResult): OptionGroup[] {
+export function groupOptions(cfg: KzConfig, price: PriceResult, sel?: Selection): OptionGroup[] {
   const stepOfGroup = new Map<string, string>();
   for (const st of cfg.steps) for (const g of st.groups) stepOfGroup.set(g, st.id);
   const groups = cfg.steps.filter((st) => st.id !== 'model' && st.groups.length).map((st): OptionGroup => ({
@@ -77,6 +77,18 @@ export function groupOptions(cfg: KzConfig, price: PriceResult): OptionGroup[] {
     else {
       g.lines.push({ id: l.id, label: l.label, amount: l.amount, ...(l.detail ? { detail: l.detail } : {}) });
       g.subtotal += l.amount;
+    }
+  }
+  // Con la selección a mano (resumen y PDF): lo elegido de serie, que no suma precio, va como "Included: …" del grupo.
+  if (sel) {
+    for (const opt of cfg.options) {
+      const value = sel[opt.id];
+      const pr = cfg.pricing.options[opt.id];
+      // 'none' es "sin esto": no es algo incluido
+      if (opt.id === 'model' || opt.type !== 'select' || !pr || value === undefined || String(value) === 'none') continue;
+      if (!availability(cfg, opt, sel).available || unitPriceOf(pr, String(sel.model), value) !== 0) continue;
+      const g = byId.get(stepOfGroup.get(opt.group) ?? '') ?? fallback;
+      g.included.push(fill(t(cfg, 'price.option_value'), { label: t(cfg, `options.${opt.id}.label`), value: valueLabel(cfg, opt, value) }));
     }
   }
   return groups;
@@ -151,14 +163,26 @@ export function optionsText(cfg: KzConfig, groups: OptionGroup[], width = TEXT_W
   return out;
 }
 
-/** Texto plano para "Copy summary": datos del remolque, opciones agrupadas y precio. */
-export function summaryText(cfg: KzConfig, items: SummaryItem[], price: PriceResult): string {
+/** Texto plano para "Copy summary": número y fecha, datos del remolque, opciones agrupadas y precio (sin importes si están ocultos). */
+export function summaryText(cfg: KzConfig, items: SummaryItem[], price: PriceResult, opts: { number?: string; date?: string; hidePrices?: boolean } = {}): string {
   const rows = items.filter((i) => i.key !== 'options' && i.key !== 'total').map((i) => `${i.label}: ${i.value}`);
   const groups = groupOptions(cfg, price);
   const head = price.lines.filter((l) => l.kind === 'base');
   const optSum = groups.reduce((s, g) => s + g.subtotal, 0);
+  const meta = [opts.number ? `${t(cfg, 'summary.number')}: ${opts.number}` : '', opts.date ? `${t(cfg, 'summary.date')}: ${opts.date}` : ''].filter(Boolean);
+  if (opts.hidePrices) {
+    const lines: string[] = [];
+    for (const g of groups) {
+      lines.push(`${g.label} · ${extrasLabel(cfg, extrasCount(g))}`);
+      for (const l of g.lines) lines.push(`  ${l.label}`);
+      const inc = includedLine(cfg, g);
+      if (inc) lines.push(...wrapText(`  ${inc}`, TEXT_WIDTH, '    '));
+    }
+    return [t(cfg, 'app.title'), ...meta, '', ...rows, '', `${t(cfg, 'quote.email_options_heading')}:`, ...lines, '', t(cfg, 'price.on_request'), t(cfg, 'app.demo_note')].join('\n');
+  }
   return [
     t(cfg, 'app.title'),
+    ...meta,
     '',
     ...rows,
     '',

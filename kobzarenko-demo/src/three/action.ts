@@ -1,16 +1,25 @@
-// "See it in action": la descarga por empuje en dos etapas. Abre el portón (o la compuerta), la pared delantera
-// y la mitad delantera del piso empujan la carga hasta la mitad, la pared sola la lleva hasta el fondo, y todo
-// vuelve. La carga sale por atrás y forma una pila (o sale por el sinfín, los batidores o la cinta).
-// La matemática está en action-plan.ts; acá están las mallas y el manejo de la cámara.
+// "See it in action": la descarga por empuje en dos etapas, contada por planos. Abre el portón (o la compuerta),
+// la pared delantera y la mitad delantera del piso empujan la carga hasta la mitad, la pared sola la lleva hasta
+// el fondo, y todo vuelve. La carga sale por atrás y forma una pila, cae en la caja de un camión (sinfín y cinta
+// recargadora) o queda esparcida en una franja (esparcidores).
+// La matemática está en action-plan.ts; acá están las mallas y la cámara.
 import { BoxGeometry, BufferGeometry, Float32BufferAttribute, Group, IcosahedronGeometry, InstancedMesh, Matrix4, Mesh, Vector3, type MeshStandardMaterial, type Object3D, type Scene } from 'three';
 import type { KzConfig } from '../config/types';
-import { buildTimeline, hash, particleAt, pileScale, poseAt, smooth, type ActionPose, type Timeline } from './action-plan';
+import type { CameraPreset } from '../config/visual';
+import { buildTimeline, hash, particleAt, pileCentreX, pileScale, poseAt, receiverFill, receiverX, shotAt, smooth, type ActionPose, type Shot, type Timeline } from './action-plan';
 import type { ActionApi, ActionEvent, ActionPhase, ActionState } from './action-types';
 import { GROUND_Y } from './build-field';
+import { buildReceiver, type ReceiverRig } from './build-receiver';
 import type { TrailerRig } from './build-trailer';
+import { EQUIP_LAYER, type ShadowRegion } from './contact-shadow';
+import type { EnvLib } from './env-materials';
 import type { MaterialLib } from './materials';
 import { pileProfile, type Plan } from './plan';
 import type { TierSettings } from './quality';
+
+type Insets = { top: number; right: number; bottom: number; left: number };
+export interface CamState { pos: Vector3; target: Vector3; preset: string | null; insets?: Insets; subject?: Vector3[] }
+interface Pose { pos: Vector3; target: Vector3 }
 
 export interface ActionHost {
   cfg: KzConfig;
@@ -18,21 +27,34 @@ export interface ActionHost {
   plan(): Plan;
   rig(): TrailerRig | null;
   lib(): MaterialLib;
+  env(): EnvLib;
   tier(): TierSettings;
   reduced(): boolean;
   portrait(): boolean;
   requestRender(): void;
   shadowsDirty(): void;
+  /** Cambió lo que la secuencia agrega al piso (apareció o se fue el vehículo receptor o la pila). */
+  extentChanged(): void;
   compile(o: Object3D): Promise<void>;
-  getCamera(): { pos: Vector3; target: Vector3; preset: string | null };
-  /** Vuela a una pose; `preset` es el nombre de la vista que queda activa (null: ninguna). */
-  flyTo(pos: Vector3, target: Vector3, preset: string | null): void;
-  /** Pose de cámara que encuadra esos puntos desde un azimut y una elevación. */
-  frame(pts: Vector3[], azDeg: number, elDeg: number, fill: number): { pos: Vector3; target: Vector3 };
+  getCamera(): CamState;
+  /** Vuela a una pose; `preset` es el nombre de la vista que queda activa (null: ninguna). `insets`: rectángulo libre con el que se guardó la pose (solo al volver). */
+  flyTo(pos: Vector3, target: Vector3, preset: string | null, insets?: Insets): void;
+  /** Pose de cámara que encuadra esos puntos desde un azimut y una elevación, dentro del rectángulo libre actual. */
+  frame(pts: Vector3[], azDeg: number, elDeg: number, fill: number): Pose;
+  /** Pone la cámara en una pose exacta (plano de la secuencia). */
+  setCamera(pos: Vector3, target: Vector3): void;
+  /** Sujeto del plano actual (para la prueba de encuadre). */
+  subject(pts: Vector3[]): void;
   emit(e: ActionEvent): void;
 }
 
-interface Parts { root: Group; load: Mesh; pile: Mesh | null; fan: Mesh | null; lumps: InstancedMesh; count: number }
+interface Parts {
+  root: Group; load: Mesh; pile: Mesh | null; fan: Mesh | null; lumps: InstancedMesh; count: number;
+  receiver: ReceiverRig | null; fill: Mesh | null;
+}
+
+/** Tamaño de los terrones respecto de `action.lump` y cuántos hay respecto de `action.particles`, según la carga. */
+const LUMPS = { silage: { size: 0.42, count: 2 }, grain: { size: 0.24, count: 2.5 }, manure: { size: 0.4, count: 3 }, beet: { size: 0.68, count: 1 } };
 
 export class ActionSequence implements ActionApi {
   state: ActionState = 'idle';
@@ -46,8 +68,9 @@ export class ActionSequence implements ActionApi {
   private volume = 0;
   /** La secuencia maneja la cámara (hasta que el usuario la mueva o elija otra vista). */
   private camOwned = false;
-  private ret: { pos: Vector3; target: Vector3; preset: string | null } | null = null;
+  private ret: CamState | null = null;
   private readonly m4 = new Matrix4();
+  private readonly v = new Vector3();
 
   constructor(private readonly host: ActionHost) { this.tl = buildTimeline(host.cfg); }
 
@@ -56,6 +79,18 @@ export class ActionSequence implements ActionApi {
   get duration(): number { return this.tl.end; }
   /** Para pruebas: alto actual de la pila (m). */
   get pileHeight(): number { return this.parts?.pile ? this.parts.pile.scale.y : 0; }
+  /** La secuencia está llevando la cámara. */
+  get ownsCamera(): boolean { return this.camOwned && this.state === 'playing'; }
+
+  /** Lo que la secuencia agrega sobre el piso (pila, vehículo receptor), para las sombras y los límites de cámara. */
+  extent(): ShadowRegion | null {
+    if (this.state === 'idle' || !this.parts) return null;
+    const p = this.plan;
+    if (p.receiver) return p.receiver.reach;
+    const s = p.rear.pile;
+    if (p.rear.drop !== 'pile') return null;
+    return { xMin: s.x - s.rx, xMax: s.x + s.rx, zMin: s.z - s.rz, zMax: s.z + s.rz, top: s.h };
+  }
 
   toggle(): void { if (this.playing) this.stop(); else this.play(); }
 
@@ -74,7 +109,7 @@ export class ActionSequence implements ActionApi {
     this.paused = false;
     this.state = 'playing';
     if (h.reduced()) {
-      // movimiento reducido: estado final directo, sin animación ni vuelo de cámara
+      // movimiento reducido: estado final directo, sin animación ni movimiento de cámara
       this.t = this.tl.end;
       this.state = 'done';
       this.phase = 'done';
@@ -84,10 +119,9 @@ export class ActionSequence implements ActionApi {
       h.requestRender();
       return;
     }
+    // ninguna vista queda activa mientras la secuencia lleva la cámara
+    h.flyTo(this.ret.pos, this.ret.target, null);
     this.camOwned = true;
-    const pose = this.cameraPose();
-    h.flyTo(pose.pos, pose.target, null);
-    this.camOwned = true; // flyTo no suelta la cámara
     this.phase = 'opening';
     this.apply();
     this.emit();
@@ -100,9 +134,10 @@ export class ActionSequence implements ActionApi {
     if (this.state === 'idle') return;
     const h = this.host;
     const back = this.camOwned && reason !== 'camera' ? this.ret : null;
+    this.camOwned = false;
     this.clear();
     this.emit();
-    if (back) h.flyTo(back.pos, back.target, back.preset);
+    if (back) this.goHome(back);
     h.requestRender();
   }
 
@@ -151,9 +186,10 @@ export class ActionSequence implements ActionApi {
       this.state = 'done';
       this.apply();
       this.host.shadowsDirty();
+      // la cámara ya volvió a la vista de partida: queda activa con su rectángulo libre
       const back = this.camOwned ? this.ret : null;
-      if (back) this.host.flyTo(back.pos, back.target, back.preset);
       this.camOwned = false;
+      if (back) this.goHome(back);
       this.emit();
       return false;
     }
@@ -172,13 +208,20 @@ export class ActionSequence implements ActionApi {
 
   private emit(reduced = false): void { this.host.emit({ state: this.state, phase: this.phase, volumeM3: this.volume, reduced }); }
 
+  private goHome(back: CamState): void {
+    if (back.subject) this.host.subject(back.subject);
+    this.host.flyTo(back.pos, back.target, back.preset, back.insets);
+  }
+
   private clear(): void {
+    const had = !!this.parts;
     this.removeParts();
     this.host.rig()?.setPose(0, 0, 0);
     this.state = 'idle';
     this.phase = 'idle';
     this.t = 0;
     this.host.shadowsDirty();
+    if (had) this.host.extentChanged();
   }
 
   private removeParts(): void {
@@ -189,24 +232,79 @@ export class ActionSequence implements ActionApi {
     this.parts = null;
   }
 
-  /** Vista de la secuencia: de atrás y de arriba, con la caja y la zona de descarga. */
-  private cameraPose(): { pos: Vector3; target: Vector3 } {
-    const p = this.plan, b = p.body, r = p.rear, C = this.host.cfg.visual_details.camera.presets.action;
-    const portrait = this.host.portrait();
-    const back = r.drop === 'fan' ? r.outlet.x - Math.min(7, r.fan.length * 0.5) : Math.min(r.rearX, r.pile.x - r.pile.rx * 0.75);
-    const half = r.drop === 'fan' ? Math.min(4.5, r.fan.halfWidth * 0.5) : Math.max(b.halfOut, r.pile.rz * 0.8);
-    const front = portrait ? b.midX : b.x1;
-    const pts: Vector3[] = [];
-    // la pila puede quedar al costado (sinfín): el encuadre cubre la máquina y la pila
-    const zc = r.drop === 'fan' ? 0 : r.pile.z;
-    for (const x of [back, front]) for (const z of [Math.min(-b.halfOut, zc - half), Math.max(b.halfOut, zc + half)]) pts.push(new Vector3(x, 0, z));
-    for (const x of [b.x0, front]) for (const z of [-b.halfOut, b.halfOut]) pts.push(new Vector3(x, b.topY, z));
-    pts.push(new Vector3(r.outlet.x, r.topY, r.outlet.z));
-    return this.host.frame(pts, portrait ? C.az_portrait : C.az, portrait ? C.el_portrait : C.el, C.fill);
+  // ---------- cámara: un plano por etapa ----------
+
+  private box(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Vector3[] {
+    const out: Vector3[] = [];
+    for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) out.push(new Vector3(x, y, z));
+    return out;
   }
 
+  /** Sujeto y dirección de cada plano. */
+  private shot(name: Exclude<Shot, 'home'>): { pts: Vector3[]; c: CameraPreset } {
+    const p = this.plan, b = p.body, r = p.rear, rc = p.receiver, S = this.host.cfg.visual_details.action.shots;
+    const top = Math.max(b.topY, r.topY);
+    if (name === 'push') {
+      // la caja entera vista desde arriba: la pared y el piso empujando
+      return { pts: this.box(b.x0, b.x1, b.floorY, b.topY, -b.halfOut, b.halfOut), c: S.push };
+    }
+    if (name === 'open') {
+      // la cola de cerca: portón o compuerta; con vehículo receptor, también el lugar donde estaciona
+      const pts = this.box(r.rearX - 0.4, b.x0 + 1.5, 0.2, top + (r.unit === 'tailgate' ? 0.9 : 0.2), -b.halfOut, b.halfOut);
+      if (rc) pts.push(...this.box(rc.reach.xMin + rc.inner.hx * 1.2, rc.reach.xMax, 0, rc.inner.topY, rc.reach.zMin, rc.reach.zMax));
+      else if (Math.abs(r.outlet.z) > b.halfOut) pts.push(new Vector3(r.outlet.x, r.topY, r.outlet.z));
+      return { pts, c: rc ? S.open_receiver : S.open };
+    }
+    // descarga en primer plano
+    if (rc) {
+      const pts = this.box(rc.x - rc.inner.hx, rc.x + rc.inner.hx, rc.inner.floorY - 0.4, rc.inner.topY + 0.3, rc.z - rc.inner.hz, rc.z + rc.inner.hz);
+      pts.push(new Vector3(r.outlet.x, r.outlet.y + 0.5, r.outlet.z), new Vector3(b.x0, b.floorY, 0));
+      return { pts, c: S.drop_receiver };
+    }
+    if (r.drop === 'fan') {
+      const L = r.fan.length * 0.8, hw = Math.min(r.fan.halfWidth * 0.75, 8);
+      const pts = this.box(r.outlet.x - L, b.x0 + 0.8, 0, b.topY, -b.halfOut, b.halfOut);
+      pts.push(new Vector3(r.outlet.x - L, 0, -hw), new Vector3(r.outlet.x - L, 0, hw));
+      return { pts, c: S.drop_fan };
+    }
+    const s = r.pile;
+    const pts = this.box(s.x - s.rx * 0.95, s.x + s.rx * 0.95, 0, s.h, s.z - s.rz * 0.9, s.z + s.rz * 0.9);
+    pts.push(...this.box(Math.min(r.outlet.x, b.x0) - 0.2, b.x0 + 1.2, b.floorY - 0.3, top, -b.halfOut, b.halfOut));
+    return { pts, c: S.drop_pile };
+  }
+
+  private shotPose(name: Shot, u: number): { pose: Pose; pts: Vector3[] | undefined } {
+    const ret = this.ret!;
+    if (name === 'home') return { pose: { pos: ret.pos.clone(), target: ret.target.clone() }, pts: ret.subject };
+    const { pts, c } = this.shot(name), portrait = this.host.portrait(), A = this.host.cfg.visual_details.action;
+    const pose = this.host.frame(pts, portrait ? c.az_portrait : c.az, portrait ? c.el_portrait : c.el, c.fill);
+    // travelling lento hacia el sujeto
+    pose.pos.sub(pose.target).multiplyScalar(1 + A.dolly * (1 - u)).add(pose.target);
+    return { pose, pts };
+  }
+
+  private applyCamera(): void {
+    if (!this.camOwned || !this.ret) return;
+    const sm = shotAt(this.tl, this.t, this.host.cfg.visual_details.action.camera_fly);
+    const a = this.shotPose(sm.from, sm.uFrom);
+    let pos = a.pose.pos, target = a.pose.target, pts = a.pts;
+    if (sm.mix > 0) {
+      const b = this.shotPose(sm.to, sm.uTo);
+      // entre planos sube un poco: no roza la máquina
+      const lift = Math.sin(Math.PI * sm.mix) * 0.12 * pos.distanceTo(b.pose.pos);
+      pos = pos.lerp(b.pose.pos, sm.mix);
+      pos.y += lift;
+      target = target.lerp(b.pose.target, sm.mix);
+      if (sm.mix > 0.5) pts = b.pts;
+    }
+    this.host.setCamera(pos, target);
+    if (pts) this.host.subject(pts);
+  }
+
+  // ---------- mallas ----------
+
   private build(): void {
-    const h = this.host, p = this.plan, b = p.body, r = p.rear, lib = h.lib(), tier = h.tier();
+    const h = this.host, p = this.plan, b = p.body, r = p.rear, lib = h.lib(), env = h.env(), tier = h.tier();
     const V = h.cfg.visual_details, A = V.action, T = V.trailer;
     lib.setLoad(r.load);
     const root = new Group();
@@ -233,8 +331,30 @@ export class ActionSequence implements ActionApi {
     load.position.y = b.floorY + 0.03;
     root.add(load);
 
-    let pile: Mesh | null = null, fan: Mesh | null = null;
-    if (r.drop === 'pile') {
+    let pile: Mesh | null = null, fan: Mesh | null = null, receiver: ReceiverRig | null = null, fillMesh: Mesh | null = null;
+    const rc = p.receiver;
+    if (rc) {
+      // camión receptor y la carga que se junta en su caja
+      receiver = buildReceiver(h.cfg, env, tier);
+      receiver.root.position.set(rc.fromX, 0, rc.z);
+      receiver.root.rotation.y = rc.facing < 0 ? Math.PI : 0;
+      receiver.root.traverse((o) => o.layers.enable(EQUIP_LAYER));
+      root.add(receiver.root);
+      const fx = 14, fz = 6, fg = new BoxGeometry(2 * rc.inner.hx, 1, 2 * rc.inner.hz, fx, 1, fz).translate(0, 0.5, 0);
+      const fp = fg.attributes.position;
+      for (let i = 0; i < fp.count; i++) {
+        if (fp.getY(i) < 0.5) continue;
+        const u = fp.getX(i) / rc.inner.hx, z = fp.getZ(i) / rc.inner.hz;
+        // lomo en el medio, más bajo contra las paredes
+        fp.setY(i, 0.72 + 0.28 * (1 - u * u) * (1 - z * z) + (hash(i, 7) - 0.5) * 0.05);
+      }
+      fg.computeVertexNormals();
+      fillMesh = new Mesh(fg, lib.m.load);
+      fillMesh.castShadow = sh; fillMesh.receiveShadow = sh;
+      fillMesh.name = 'action:fill';
+      fillMesh.position.set(rc.fromX, rc.inner.floorY + 0.01, rc.z);
+      root.add(fillMesh);
+    } else if (r.drop === 'pile') {
       // pila: domo unitario (radio 1, alto 1) que se escala a la forma final
       const rings = 10, sect = tier.tier === 'low' ? 24 : 48, pp: number[] = [0, 1, 0], uv: number[] = [0.5, 0.5], idx: number[] = [];
       for (let i = 1; i <= rings; i++) for (let k = 0; k < sect; k++) {
@@ -257,22 +377,24 @@ export class ActionSequence implements ActionApi {
       pile.castShadow = sh; pile.receiveShadow = sh;
       pile.name = 'action:pile';
       pile.position.set(r.pile.x, GROUND_Y, r.pile.z);
+      pile.layers.enable(EQUIP_LAYER);
       root.add(pile);
     } else {
-      // abanico esparcido: sector plano detrás del equipo
-      const nu = 12, nv = 10, fp: number[] = [], fuv: number[] = [], fi: number[] = [];
+      // franja esparcida: sector que se abre detrás del equipo hasta el ancho de trabajo
+      const nu = 16, nv = 12, fp: number[] = [], fuv: number[] = [], fi: number[] = [];
       for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
         const u = (i / nu) * 2 - 1, v = j / nv;
-        fp.push(r.outlet.x - 0.6 - v * r.fan.length, GROUND_Y + 0.012, u * (1.2 + (r.fan.halfWidth - 1.2) * Math.sqrt(v)));
+        fp.push(r.outlet.x - 0.3 - v * r.fan.length, GROUND_Y + 0.014, u * (b.halfIn * 0.9 + (r.fan.halfWidth - b.halfIn * 0.9) * Math.sqrt(v)));
         fuv.push(i / nu, v);
       }
-      for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i; fi.push(a, a + 1, a + nu + 1, a + 1, a + nu + 2, a + nu + 1); }
+      for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i; fi.push(a, a + nu + 1, a + 1, a + 1, a + nu + 1, a + nu + 2); }
       const fg = new BufferGeometry();
       fg.setAttribute('position', new Float32BufferAttribute(fp, 3));
       fg.setAttribute('uv', new Float32BufferAttribute(fuv, 2));
       fg.setIndex(fi);
       fg.computeVertexNormals();
-      fan = new Mesh(fg, lib.m.fan);
+      (env.m.spread as MeshStandardMaterial).color.set(V.colors.load_manure);
+      fan = new Mesh(fg, env.m.spread);
       fan.receiveShadow = sh;
       fan.renderOrder = -3;
       fan.userData.noAO = true;
@@ -280,16 +402,19 @@ export class ActionSequence implements ActionApi {
       root.add(fan);
     }
 
-    const count = Math.round(A.particles * (tier.tier === 'low' ? 0.5 : 1));
-    const size = A.lump * (r.load === 'beet' ? 1.2 : r.load === 'grain' ? 0.45 : 0.6);
-    const lumps = new InstancedMesh(new IcosahedronGeometry(size, 0), lib.m.load, count);
+    // material en el aire: terrones chicos y achatados (más cantidad cuanto más fino)
+    const L = LUMPS[r.load];
+    const count = Math.round(A.particles * L.count * (tier.tier === 'low' ? 0.5 : 1));
+    const lg = new IcosahedronGeometry(A.lump * L.size, r.load === 'beet' && tier.tier !== 'low' ? 1 : 0);
+    const lumps = new InstancedMesh(lg, lib.m.load, count);
     lumps.castShadow = false;
     lumps.frustumCulled = false;
     lumps.name = 'action:lumps';
     root.add(lumps);
 
     h.scene.add(root);
-    this.parts = { root, load, pile, fan, lumps, count };
+    this.parts = { root, load, pile, fan, lumps, count, receiver, fill: fillMesh };
+    h.extentChanged();
   }
 
   private apply(): void {
@@ -311,20 +436,32 @@ export class ActionSequence implements ActionApi {
     if (parts.pile) {
       const s = p.rear.pile;
       parts.pile.visible = k > 0.02;
+      parts.pile.position.x = pileCentreX(p, k);
       parts.pile.scale.set(s.rx * k, Math.max(0.001, s.h * k), s.rz * k);
     }
-    if (parts.fan) (parts.fan.material as MeshStandardMaterial).opacity = 0.9 * smooth(pose.unloaded * 1.4);
+    // la franja se va cargando a medida que sale el material
+    if (parts.fan) (parts.fan.material as MeshStandardMaterial).opacity = 0.96 * smooth(pose.unloaded * 1.6);
+    const rc = p.receiver;
+    if (rc && parts.receiver && parts.fill) {
+      const x = receiverX(this.tl, p, this.t);
+      parts.receiver.root.position.x = x;
+      parts.receiver.roll((x - rc.fromX) * rc.facing);
+      parts.fill.position.x = x;
+      parts.fill.visible = pose.unloaded > 0.004;
+      parts.fill.scale.y = Math.max(0.01, receiverFill(p, pose.unloaded) - rc.inner.floorY);
+    }
 
     // material en el aire
-    const cfg = this.host.cfg, m = this.m4;
+    const cfg = this.host.cfg, m = this.m4, sc = this.v;
     for (let i = 0; i < parts.count; i++) {
       const cycle = 0.9 + hash(i, 5) * 0.9, tau = ((this.t / cycle + hash(i, 4)) % 1);
       const on = pose.flow > hash(i, 6) * 0.98;
-      const q = on ? particleAt(cfg, p, i, tau, k) : null;
+      const q = on ? particleAt(cfg, p, i, tau, k, pose.unloaded) : null;
       if (!q) { m.makeScale(0, 0, 0); m.setPosition(0, -5, 0); }
-      else { const s = 0.6 + hash(i, 9) * 0.8; m.makeRotationX(i).scale(new Vector3(s, s * 0.8, s)); m.setPosition(q.x, q.y, q.z); }
+      else { const s = 0.55 + hash(i, 9) * 0.9; m.makeRotationX(i + tau * 5).scale(sc.set(s * 1.25, s * 0.6, s)); m.setPosition(q.x, q.y, q.z); }
       parts.lumps.setMatrixAt(i, m);
     }
     parts.lumps.instanceMatrix.needsUpdate = true;
+    this.applyCamera();
   }
 }

@@ -3,40 +3,41 @@
 import './styles.css';
 import { CONFIG } from './config';
 import type { OptionValue, Selection } from './config/types';
+import { configNumber } from './core/config-id';
 import { computePrice, type PriceResult } from './core/price';
-import { normalize } from './core/rules';
+import { normalize, type Notice } from './core/rules';
 import { setStrictText, t } from './core/text';
 import { h } from './ui/dom';
 import { mountActionHud } from './ui/action-hud';
+import { mountAppMenu } from './ui/app-menu';
 import { icon } from './ui/icons';
+import { mountNotices } from './ui/notices';
+import { pricesHidden, setPricesHidden } from './ui/prices';
 import { mountPriceCard } from './ui/price-card';
 import { mountSteps } from './ui/steps-panel';
+import { longDate } from './ui/summary-parts';
 import { mountSummary } from './ui/summary-view';
 import { mountToolbar } from './ui/toolbar';
 import { decodeSelection, encodeSelection } from './ui/url-state';
 import { browserStorage, createCompareStore } from './core/compare-store';
 import { clearLast, loadLast, saveLast, urlHasConfig } from './core/last-config';
 import type { ActionApi, ActionEvent } from './three/action-types';
+import MEDIA_TIERS from './three/media-tiers.json';
 import type { KzScene, ViewState } from './three/scene-entry';
 
 if (import.meta.env.PROD) setStrictText(false);
 
 const $ = (id: string) => document.getElementById(id)!;
 const live = $('live');
-const toastEl = $('toast');
-let toastTimer = 0;
-function toast(msg: string) {
-  toastEl.textContent = msg;
-  toastEl.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => { toastEl.hidden = true; }, 3200);
-}
+// Avisos apilados (#toast): los que cambian el pedido duran ≥ 6 s; las confirmaciones cortas, menos.
+const notices = mountNotices($('toast'), live, t(CONFIG, 'app.notice_dismiss'));
+const toast = (msg: string) => { notices.show(msg, { brief: true }); };
 
 const QUALITY_KEY = 'kobzarenko-tzp-quality';
 function storedQuality(): ViewState['quality'] {
   try {
     const q = localStorage.getItem(QUALITY_KEY);
-    return q === 'low' || q === 'high' || q === 'auto' ? q : 'auto';
+    return q === 'low' || q === 'medium' || q === 'high' || q === 'auto' ? q : 'auto';
   } catch { return 'auto'; }
 }
 
@@ -52,15 +53,57 @@ const action = (): ActionApi | undefined => scene?.action;
 const state = () => ({ sel, price });
 
 // ---------- Acciones compartidas ----------
+/** Número de configuración (estable: sale de la selección) y fecha de hoy en formato largo. */
+const number = () => configNumber(CONFIG, sel);
+const modelLabel = () => t(CONFIG, `models.${String(sel.model)}.label`);
 function openQuote(opener: HTMLElement) {
-  void import('./ui/quote').then(({ openQuote: open }) => open(CONFIG, state, opener)).catch(lazyFail);
+  void import('./ui/quote').then(({ openQuote: open }) => open(CONFIG, state, opener, { number: number(), onPdf: downloadPdf })).catch(lazyFail);
 }
 function shareUrl() { return `${location.origin}${location.pathname}${encodeSelection(CONFIG, sel)}`; }
 function openShare(opener: HTMLElement) {
-  void import('./ui/dialogs').then((d) => d.openShare(CONFIG, shareUrl(), opener, toast)).catch(lazyFail);
+  void import('./ui/dialogs').then((d) => d.openShare(CONFIG, { url: shareUrl(), number: number(), model: modelLabel() }, opener, toast)).catch(lazyFail);
 }
 function openSummary(opener: HTMLElement) {
-  void import('./ui/dialogs').then((d) => d.openSummary(CONFIG, state, { onQuote: openQuote, onShare: openShare }, opener, toast)).catch(lazyFail);
+  void import('./ui/dialogs').then((d) => d.openSummary(CONFIG, state, { onQuote: openQuote, onShare: openShare, onPdf: downloadPdf, views: configViews, number, date: () => longDate(CONFIG) }, opener, toast)).catch(lazyFail);
+}
+
+// Tres vistas del armado (3/4, lateral, trasera) para el resumen y el PDF. Se guardan mientras no cambie el armado ni la escena.
+const VIEW_PRESETS = ['overview', 'side', 'rear'].filter((c) => CONFIG.cameras.includes(c));
+let viewsKey = '';
+let viewsJob: Promise<string[]> | null = null;
+function configViews(): Promise<string[]> {
+  const key = `${encodeSelection(CONFIG, sel)}|${view.environment}|${String(view.show_vehicle)}`;
+  if (viewsJob && key === viewsKey) return viewsJob;
+  viewsKey = key;
+  const job = (async () => {
+    if (!scene) return [];
+    // un cambio de modelo reconstruye el 3D en segundo plano: se espera a que termine
+    for (let i = 0; i < 80 && scene.rebuilding; i++) await new Promise((r) => setTimeout(r, 100));
+    try { return await scene.captureViews(VIEW_PRESETS, 880, 550); } catch { return []; }
+  })();
+  viewsJob = job;
+  // sin imágenes (3D todavía cargando o sin WebGL) no se guarda: la próxima vez se intenta de nuevo
+  void job.then((v) => { if (!v.length && viewsJob === job) viewsJob = null; });
+  return job;
+}
+
+/** "Download PDF": A4 con logo, número, fecha, vistas, datos, desglose y link. jsPDF se carga recién acá. */
+let pdfBusy = false;
+const logoSvg = () => document.querySelector('.brand-logo svg')?.outerHTML ?? '';
+async function downloadPdf() {
+  if (pdfBusy) return;
+  pdfBusy = true;
+  const wait = notices.show(t(CONFIG, 'summary.pdf_preparing'), { brief: true, id: 'pdf-notice', duration: 30000 });
+  try {
+    const [views, mod] = await Promise.all([configViews(), import('./ui/pdf')]);
+    const file = await mod.savePdf(CONFIG, { sel, price, number: number(), date: longDate(CONFIG), views, url: shareUrl(), hidePrices: pricesHidden(), logoSvg: logoSvg() });
+    wait.close();
+    notices.show(t(CONFIG, 'summary.pdf_ready', { file }), { brief: true, id: 'pdf-notice' });
+  } catch (err) {
+    wait.close();
+    if (CHUNK_ERR.test(String((err as Error)?.message ?? err))) showUpdate();
+    else { console.error(err); notices.show(t(CONFIG, 'summary.pdf_error'), { id: 'pdf-notice' }); }
+  } finally { pdfBusy = false; }
 }
 
 // ---------- Versión nueva publicada mientras la pestaña estaba abierta ----------
@@ -87,7 +130,7 @@ const compareDeps = {
   state,
   store: compareStore,
   capture: () => { try { return scene?.capture() ?? null; } catch { return null; } },
-  onLoad(next: Selection) { sel = normalize(CONFIG, next).selection; refresh(); },
+  onLoad(next: Selection) { sel = normalize(CONFIG, next).selection; rowNotes.clear(); refresh(); },
   onSelectModel(id: string) { setOption('model', id); },
   onStoreChange: () => updateCompareCount(),
   toast,
@@ -112,7 +155,15 @@ const steps = mountSteps($('panel'), CONFIG, {
   },
   onQuote: openQuote,
 });
-const summaryView = mountSummary(steps.summaryRoot, CONFIG, toast);
+const summaryView = mountSummary(steps.summaryRoot, CONFIG, toast, { onPdf: () => void downloadPdf() });
+/** En el último paso el resumen muestra las tres vistas: se piden al entrar y cuando cambia el armado estando ahí. */
+function syncSummaryViews() {
+  if (steps.current !== steps.count - 1) return;
+  const key = encodeSelection(CONFIG, sel);
+  summaryView.setViews(null);
+  void configViews().then((v) => { if (key === encodeSelection(CONFIG, sel)) summaryView.setViews(v); });
+}
+steps.onStepChange(syncSummaryViews);
 
 // ---------- Precio ----------
 const viewer = $('viewer');
@@ -144,17 +195,26 @@ const toolbar = mountToolbar($('view-tools'), CONFIG, view, {
   },
   onCapture() {
     if (!scene) return;
-    const a = h('a', { href: scene.capture(), download: `kobzarenko-tzp-${String(sel.model)}.png` });
-    document.body.append(a);
-    a.click();
-    a.remove();
+    // PNG del visor sin la interfaz + franja inferior con el logo, el modelo y "Concept demo" (sin precio)
+    const raw = scene.capture(), model = String(sel.model);
+    const save = (href: string) => {
+      const a = h('a', { href, download: `kobzarenko-tzp-${model}.png` });
+      document.body.append(a);
+      a.click();
+      a.remove();
+    };
+    import('./ui/brand-image')
+      .then((m) => m.brandedCapture(raw, logoSvg(), `${t(CONFIG, `models.${model}.label`)} · ${t(CONFIG, 'app.concept')}`))
+      .then(save, () => save(raw));
   },
-  onCredits(opener) { void import('./ui/dialogs').then((d) => d.openCredits(CONFIG, opener)).catch(lazyFail); },
-  onFullscreen() {
-    if (document.fullscreenElement) void document.exitFullscreen();
-    else void viewer.requestFullscreen?.().catch(() => undefined);
-  },
+  onCredits: openCredits,
+  onFullscreen: toggleFullscreen,
 });
+function openCredits(opener: HTMLElement) { void import('./ui/dialogs').then((d) => d.openCredits(CONFIG, opener)).catch(lazyFail); }
+function toggleFullscreen() {
+  if (document.fullscreenElement) void document.exitFullscreen();
+  else void viewer.requestFullscreen?.().catch(() => undefined);
+}
 document.addEventListener('fullscreenchange', () => toolbar.setFullscreen(document.fullscreenElement === viewer));
 
 // See it in action: aviso del visor + región viva propia. Escape corta la secuencia si no hay un diálogo o popover que lo use.
@@ -176,6 +236,59 @@ compareBtn.addEventListener('click', () => openCompare(compareBtn));
 const shareBtn = $('share-button') as HTMLButtonElement;
 shareBtn.innerHTML = `${icon('share', 18)}<span>${t(CONFIG, 'share.button')}</span>`;
 shareBtn.addEventListener('click', () => openShare(shareBtn));
+
+// Menú general de la cabecera ("More options")
+const menuBtn = $('menu-button') as HTMLButtonElement;
+const openShortcuts = (opener: HTMLElement) => { void import('./ui/dialogs').then((d) => d.openShortcuts(CONFIG, opener)).catch(lazyFail); };
+const appMenu = mountAppMenu(menuBtn, CONFIG, pricesHidden(), {
+  onRestart: () => restart(),
+  onTogglePrices: () => togglePrices(),
+  onShortcuts: openShortcuts,
+  onCredits: openCredits,
+  onPrivacy(opener) { void import('./ui/dialogs').then((d) => d.openPrivacy(CONFIG, opener)).catch(lazyFail); },
+});
+
+// ---------- Atajos de teclado ----------
+// Solo con el foco fuera de un campo de texto, sin Ctrl/Alt/Meta (no pisan los del navegador) y sin diálogos abiertos.
+const TEXT_FIELD = 'input:not([type=radio]):not([type=checkbox]):not([type=range]), textarea, select, [contenteditable=""], [contenteditable="true"]';
+const OWN_ARROWS = 'input, [role=tab], [role=radio], [role=slider], canvas';
+const OWN_SPACE = 'button, a[href], input, select, textarea, summary, [role=tab], [role=switch], [role=radio]';
+const clickIn = (selector: string) => {
+  const b = document.querySelector<HTMLButtonElement>(`#view-tools:not([hidden]) ${selector}`);
+  if (b && !b.disabled) b.click();
+};
+document.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
+  const el = e.target instanceof Element ? e.target : document.body;
+  if (el.closest(TEXT_FIELD) || document.querySelector('dialog[open]')) return;
+  const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  let done = true;
+  if (key === 'Escape') {
+    // Esc cierra el menú o popover abierto (los diálogos ya lo hacen solos)
+    if (document.querySelector('.popover:not([hidden])')) document.dispatchEvent(new CustomEvent('kz:close-popovers'));
+    return;
+  }
+  if (key === '?') openShortcuts(menuBtn);
+  else if (e.shiftKey) done = false;
+  else if (key >= '1' && key <= '9') {
+    const name = CONFIG.cameras[Number(key) - 1];
+    if (name && scene) { view.camera = name; scene.setCameraPreset(name); toolbar.setCamera(name); } else done = false;
+  } else if (key === 'ArrowLeft' || key === 'ArrowRight') {
+    if (el.closest(OWN_ARROWS)) return;
+    const to = steps.current + (key === 'ArrowRight' ? 1 : -1);
+    if (to >= 0 && to < steps.count) steps.go(to); else done = false;
+  } else if (key === 'a' || key === ' ') {
+    if (key === ' ' && el.closest(OWN_SPACE)) return;
+    clickIn('#action-btn');
+  } else if (key === 'd') clickIn('[data-view=show_dimensions]');
+  else if (key === 't') clickIn('[data-view=show_vehicle]');
+  else if (key === 'e') clickIn('[data-env][aria-pressed=false]');
+  else if (key === 'f') { if (document.fullscreenEnabled) toggleFullscreen(); else done = false; }
+  else if (key === 'p') togglePrices();
+  else if (key === 'r') restart();
+  else done = false;
+  if (done) e.preventDefault();
+});
 
 // Ayuda de gestos: hasta la primera interacción con el visor o 6 s; no vuelve en la sesión.
 const help = $('help-pill');
@@ -240,9 +353,11 @@ function watchRebuild() {
 }
 function refresh(notice = '') {
   price = computePrice(sel, CONFIG);
+  pruneRowNotes();
   priceCard.update(price, sel, notice);
-  summaryView.update(sel, price);
-  steps.update(sel);
+  summaryView.update(sel, price, number(), longDate(CONFIG));
+  steps.update(sel, rowNoteText);
+  syncSummaryViews();
   scene?.update(sel, view);
   watchRebuild();
   clearTimeout(urlTimer);
@@ -261,33 +376,75 @@ function rememberLast() {
   }, 300);
 }
 function restoreNote() {
-  let timer = 0;
-  const close = () => { clearTimeout(timer); note.remove(); };
-  const startNew = h('button', { type: 'button', class: 'btn btn-ghost', id: 'restore-start-new', text: t(CONFIG, 'app.restore_start_new') });
-  const x = h('button', { type: 'button', class: 'restore-x', 'aria-label': t(CONFIG, 'app.restore_dismiss'), text: '✕' });
-  const note = h('div', { class: 'restore-note', id: 'restore-note', role: 'status' }, h('span', { text: t(CONFIG, 'app.restored') }), startNew, x);
-  startNew.addEventListener('click', () => {
-    sel = normalize(CONFIG, {}).selection;
-    clearLast(lastStorage);
-    steps.go(0);
-    refresh();
-    close();
+  notices.show(t(CONFIG, 'app.restored'), {
+    cls: 'restore-note', id: 'restore-note', duration: 12000,
+    action: { label: t(CONFIG, 'app.restore_start_new'), id: 'restore-start-new', run() { resetToBase(); clearLast(lastStorage); } },
   });
-  x.addEventListener('click', close);
-  document.body.append(note);
-  timer = window.setTimeout(close, 12000);
+}
+
+// Nota fija en la fila de la opción que cambió sola (regla o cambio de modelo): queda hasta que el usuario
+// toque esa opción o vuelva a cambiar la que lo provocó.
+const rowNotes = new Map<string, { message: string; cause: string; causeValue: string }>();
+const rowNoteText = (id: string): string => rowNotes.get(id)?.message ?? '';
+function pruneRowNotes() {
+  for (const [id, n] of rowNotes) if (String(sel[n.cause]) !== n.causeValue) rowNotes.delete(id);
+}
+function noteRows(list: Notice[]) {
+  for (const n of list) rowNotes.set(n.optionId, { message: n.message, cause: n.cause, causeValue: String(sel[n.cause]) });
 }
 
 function setOption(id: string, value: OptionValue) {
   const r = normalize(CONFIG, { ...sel, [id]: value }, sel);
   sel = r.selection;
+  rowNotes.delete(id);
+  pruneRowNotes();
+  noteRows(r.notices);
   let msg = '';
   if (r.notices.length) {
     msg = r.notices.map((n) => n.message).join(' ');
-    live.textContent = msg;
-    toast(msg);
+    notices.show(r.notices.map((n) => n.message), { id: 'rule-notice' });
   }
   refresh(msg);
+}
+
+/** Vuelve a la unidad base (modelo y opciones por defecto, paso 1). */
+function resetToBase() {
+  sel = normalize(CONFIG, {}).selection;
+  rowNotes.clear();
+  steps.go(0);
+  refresh();
+}
+/** "Restart configuration": sin diálogo; el aviso trae "Undo" para volver a lo que había. */
+function restart() {
+  const base = normalize(CONFIG, {}).selection;
+  const model = t(CONFIG, `models.${String(base.model)}.label`);
+  if (encodeSelection(CONFIG, sel) === '' && steps.current === 0) {
+    notices.show(t(CONFIG, 'app.restart_nothing', { model }), { brief: true, id: 'restart-notice' });
+    return;
+  }
+  const before = { sel, step: steps.current, notes: new Map(rowNotes) };
+  resetToBase();
+  notices.show(t(CONFIG, 'app.restart_done', { model }), {
+    id: 'restart-notice', duration: 10000,
+    action: {
+      label: t(CONFIG, 'app.undo'), id: 'restart-undo',
+      run() {
+        sel = before.sel;
+        for (const [k, v] of before.notes) rowNotes.set(k, v);
+        steps.go(before.step);
+        refresh();
+        notices.show(t(CONFIG, 'app.restart_undone'), { brief: true, id: 'restart-notice' });
+      },
+    },
+  });
+}
+
+/** "Hide prices" (modo vendedor): se recuerda en este navegador, no viaja en el link. */
+function togglePrices() {
+  setPricesHidden(!pricesHidden());
+  appMenu.setPricesHidden(pricesHidden());
+  refresh();
+  notices.show(t(CONFIG, pricesHidden() ? 'app.prices_hidden_on' : 'app.prices_hidden_off'), { brief: true, id: 'prices-notice' });
 }
 
 if (restored && lastSaved!.step > 0) steps.go(lastSaved!.step);
@@ -321,6 +478,10 @@ if (restored) restoreNote();
     get time() { return action()?.time ?? 0; },
     get duration() { return action()?.duration ?? 0; },
   },
+  number() { return number(); },
+  views() { return configViews(); },
+  rowNotes() { return Object.fromEntries([...rowNotes].map(([k, v]) => [k, v.message])); },
+  get pricesHidden() { return pricesHidden(); },
   get selection() { return sel; },
   get total() { return price.total; },
 };
@@ -329,9 +490,25 @@ if (restored) restoreNote();
 const stage = $('stage');
 const placeholder = $('placeholder');
 const bar = $('load-bar');
-const progress = (pct: number) => {
+const loadText = placeholder.querySelector<HTMLElement>('.placeholder-text')!;
+const loadPct = $('load-pct');
+// Dibujo lineal de la familia del modelo elegido (2, 3 o 4 ejes), grande.
+$('load-art').innerHTML = icon(`axles${CONFIG.models.find((m) => m.id === sel.model)?.axles ?? 3}`, 46);
+let shownPct = 0, goalPct = 0, pctTimer = 0;
+const paintPct = (pct: number) => {
+  shownPct = pct;
   bar.style.setProperty('--p', String(pct / 100));
   bar.setAttribute('aria-valuenow', String(Math.round(pct)));
+  loadPct.textContent = t(CONFIG, 'app.loading_percent', { pct: Math.round(pct) });
+};
+/** Etapa real del cargador: el porcentaje salta a `pct` y avanza de a poco hacia `next` mientras dura la etapa. */
+const progress = (pct: number, text: string, next = pct) => {
+  clearInterval(pctTimer);
+  loadText.textContent = text;
+  bar.setAttribute('aria-valuetext', `${text} ${Math.round(pct)}%`);
+  paintPct(pct);
+  goalPct = next;
+  if (next > pct) pctTimer = window.setInterval(() => { paintPct(shownPct + (goalPct - shownPct) * 0.06); }, 180);
 };
 // ---------- Pérdida del contexto WebGL: nunca un rectángulo en blanco ----------
 const posterImg = h('img', { class: 'gpu-poster', alt: '', hidden: true }) as HTMLImageElement;
@@ -366,24 +543,27 @@ function gpuFatal() {
 }
 
 function fallback() {
+  clearInterval(pctTimer);
   placeholder.classList.add('is-fallback');
-  placeholder.querySelector('.placeholder-text')!.textContent = t(CONFIG, 'app.webgl_fallback');
+  loadText.textContent = t(CONFIG, 'app.webgl_fallback');
   bar.hidden = true;
+  loadPct.hidden = true;
   toolbar.hide();
   help.hidden = true;
   document.documentElement.dataset.scene = 'fallback';
 }
 function load3d() {
-  progress(12);
+  progress(8, t(CONFIG, 'app.loading_engine'), 42);
   import('./three/scene-entry')
     .then(({ mountScene }) => {
-      progress(45);
+      progress(45, t(CONFIG, 'app.loading_model', { model: modelLabel() }), 94);
       return mountScene(stage, CONFIG, sel, view, {
         onFirstFrame() {
-          progress(100);
+          progress(100, t(CONFIG, 'app.loading_ready'));
           placeholder.classList.add('is-hidden');
           document.documentElement.dataset.scene = 'ready';
         },
+        onTierChange(tier) { precacheMedia(tier); },
         onCameraChange(name) { toolbar.setCamera(name); },
         onGpuLost(kind, poster) { gpuLost(kind, poster); },
         onGpuRestored() { gpuRestored(); },
@@ -400,6 +580,9 @@ function load3d() {
       for (const el of [$('view-tools'), document.getElementById('pricebox')]) if (el) insetRo.observe(el);
       scene.update(sel, view);
       document.documentElement.dataset.sceneApi = 'ready';
+      precacheMedia(scene.tier);
+      // resumen abierto antes de que el 3D estuviera listo (paso 5 recuperado): ahora sí hay vistas
+      setTimeout(syncSummaryViews, 1200);
     })
     .catch((e: unknown) => {
       console.warn('3D view unavailable', e);
@@ -413,4 +596,15 @@ requestAnimationFrame(() => setTimeout(load3d, 0));
 // Service worker: precache del shell, chunks, fuente y logo. La segunda visita abre sin red.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => undefined); }, { once: true });
+}
+/** Cielo y texturas del tier activo: el service worker los guarda después del primer render (sin frenar la carga). */
+function precacheMedia(tier: string) {
+  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+  const list = (MEDIA_TIERS as unknown as Record<string, unknown>)[tier];
+  const urls = Array.isArray(list) ? list.filter((u): u is string => typeof u === 'string') : [];
+  if (!urls.length) return;
+  void navigator.serviceWorker.ready.then((reg) => {
+    const send = () => reg.active?.postMessage({ type: 'precache-media', urls });
+    if ('requestIdleCallback' in window) requestIdleCallback(send, { timeout: 4000 }); else setTimeout(send, 1500);
+  }).catch(() => undefined);
 }

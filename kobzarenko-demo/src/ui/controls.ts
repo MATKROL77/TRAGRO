@@ -3,9 +3,10 @@
 import type { KzConfig, OptionDef, OptionValue, Selection } from '../config/types';
 import { fromPrice, valueAmount, valueLabel } from '../core/price';
 import { availability, forcedBy, modelOf, valueAllowed, wheelCount } from '../core/rules';
-import { fill, has, money, moneyDelta, num, t } from '../core/text';
+import { fill, has, num, t } from '../core/text';
 import { h } from './dom';
 import { CHECK_SVG, icon } from './icons';
+import { shownDelta, shownMoney } from './prices';
 
 export interface ControlHandlers {
   onChange(id: string, value: OptionValue): void;
@@ -14,7 +15,8 @@ export interface ControlHandlers {
 export interface Binding {
   opt: OptionDef;
   row: HTMLElement;
-  sync(sel: Selection): void;
+  /** note: aviso fijo de la fila (la opción cambió sola por una regla o por el modelo). */
+  sync(sel: Selection, note?: string): void;
 }
 
 /** Opciones que solo se muestran en los modelos que las tienen (suspensión: solo TZP-39). */
@@ -24,16 +26,26 @@ const chip = (text: string, cls = '') => h('span', { class: `chip-price ${cls}`.
 
 /** Estado de disponibilidad explicado dentro de la tarjeta (sin badges sueltos). */
 function makeState(cfg: KzConfig, opt: OptionDef, row: HTMLElement, note: HTMLElement) {
-  return (sel: Selection, controls: (HTMLInputElement | HTMLButtonElement)[]) => {
+  return (sel: Selection, controls: (HTMLInputElement | HTMLButtonElement)[], auto = '') => {
     const av = availability(cfg, opt, sel);
-    row.hidden = HIDE_WHEN_NA.has(opt.id) && !av.available;
+    // La fila que solo existe en algunos modelos se deja a la vista mientras explica qué cambió sola.
+    row.hidden = HIDE_WHEN_NA.has(opt.id) && !av.available && !auto;
     row.classList.toggle('is-disabled', !av.available);
+    row.classList.toggle('has-auto-note', !!auto);
     for (const c of controls) c.disabled = !av.available;
-    note.hidden = av.available;
-    note.replaceChildren(...(av.available ? [] : [h('span', { class: 'note-ico', 'aria-hidden': 'true' }), av.message ?? '']));
-    if (!av.available) note.firstElementChild!.innerHTML = icon('lock', 14);
+    setNote(note, auto ? 'info' : av.available ? '' : 'lock', auto || (av.available ? '' : av.message ?? ''));
     return av.available;
   };
+}
+
+/** Nota de la fila con su ícono: candado (no disponible o fijada) o info (cambió sola). */
+function setNote(note: HTMLElement, ico: string, text: string) {
+  note.hidden = !text;
+  note.classList.toggle('is-auto', ico === 'info');
+  if (!text) { note.replaceChildren(); return; }
+  const i = h('span', { class: 'note-ico', 'aria-hidden': 'true' });
+  i.innerHTML = icon(ico, 14);
+  note.replaceChildren(i, h('span', { text }));
 }
 
 export function buildControl(cfg: KzConfig, opt: OptionDef, handlers: ControlHandlers): Binding {
@@ -78,7 +90,7 @@ function modelCards(cfg: KzConfig, opt: OptionDef, handlers: ControlHandlers): B
           h('b', { text: t(cfg, `models.${v}.label`) }),
           h('span', { class: 'radio-dot', 'aria-hidden': 'true' })),
         h('small', { text: t(cfg, `models.${v}.description`) }),
-        h('span', { class: 'from', text: t(cfg, 'compare.from', { price: money(cfg, fromPrice(cfg, v).total) }) }))));
+        h('span', { class: 'from', 'data-from': v }))));
   }
   // Última tarjeta de un grupo con cantidad impar: ocupa las dos columnas.
   let run: HTMLElement[] = [];
@@ -88,7 +100,19 @@ function modelCards(cfg: KzConfig, opt: OptionDef, handlers: ControlHandlers): B
   }
   flush();
   const row = h('div', { class: 'opt', id: `row-model` }, h('span', { class: 'sr-only', id: `${id}-label`, text: t(cfg, 'groups.model') }), grid);
-  return { opt, row, sync(sel) { for (const r of radios) r.checked = r.value === String(sel.model); } };
+  const froms = Array.from(grid.querySelectorAll<HTMLElement>('[data-from]'));
+  return {
+    opt, row,
+    sync(sel) {
+      for (const r of radios) r.checked = r.value === String(sel.model);
+      // "from €…" (se oculta con los precios ocultos)
+      for (const f of froms) {
+        const amount = shownMoney(cfg, fromPrice(cfg, f.dataset.from!).total);
+        f.textContent = amount ? t(cfg, 'compare.from', { price: amount }) : '';
+        f.hidden = !amount;
+      }
+    },
+  };
 }
 
 // ---------- Select → tarjetas de opción ----------
@@ -101,9 +125,11 @@ function optionCards(cfg: KzConfig, opt: OptionDef, handlers: ControlHandlers, c
     r.addEventListener('change', () => r.checked && handlers.onChange(opt.id, v));
     const price = chip('');
     const dk = `options.${opt.id}.value_descriptions.${v}`;
+    const lock = h('span', { class: 'card-lock', 'aria-hidden': 'true' });
+    lock.innerHTML = icon('lock', 16);
     const label = h('label', { class: 'opt-card', for: rid }, r,
       h('span', { class: 'card-body' },
-        h('span', { class: 'card-top' }, h('b', { text: valueLabel(cfg, opt, v) }), h('span', { class: 'radio-dot', 'aria-hidden': 'true' })),
+        h('span', { class: 'card-top' }, h('b', { text: valueLabel(cfg, opt, v) }), h('span', { class: 'radio-dot', 'aria-hidden': 'true' }), lock),
         has(cfg, dk) ? h('small', { text: t(cfg, dk) }) : null, price));
     return { v, r, label, price };
   });
@@ -115,8 +141,8 @@ function optionCards(cfg: KzConfig, opt: OptionDef, handlers: ControlHandlers, c
   const perWheel = cfg.pricing.options[opt.id]?.unit === 'per_wheel';
   return {
     opt, row,
-    sync(sel) {
-      const ok = state(sel, []);
+    sync(sel, note = '') {
+      const ok = state(sel, [], note);
       for (const it of items) {
         const allowed = ok && valueAllowed(cfg, opt, it.v, sel);
         it.r.disabled = !allowed;
@@ -124,9 +150,9 @@ function optionCards(cfg: KzConfig, opt: OptionDef, handlers: ControlHandlers, c
         it.r.checked = String(sel[opt.id]) === it.v;
         const d = valueAmount(cfg, opt, it.v, sel);
         it.price.textContent = !allowed ? t(cfg, 'badges.not_available')
-          : d ? `${moneyDelta(cfg, d)}${perWheel ? ` · ${t(cfg, 'controls.wheels', { count: wheelCount(cfg, sel) })}` : ''}`
+          : d && shownDelta(cfg, d) ? `${shownDelta(cfg, d)}${perWheel ? ` · ${t(cfg, 'controls.wheels', { count: wheelCount(cfg, sel) })}` : ''}`
             : it.v === cfg.defaults[opt.id] ? t(cfg, 'controls.standard') : '';
-        it.price.classList.toggle('muted', !d || !allowed);
+        it.price.classList.toggle('muted', !d || !allowed || !shownDelta(cfg, d));
       }
     },
   };
@@ -151,24 +177,20 @@ function checkRow(cfg: KzConfig, opt: OptionDef, handlers: ControlHandlers, c: C
   const state = makeState(cfg, opt, row, c.note);
   return {
     opt, row,
-    sync(sel) {
-      const ok = state(sel, [input]);
+    sync(sel, note = '') {
+      const ok = state(sel, [input], note);
       // Una regla la deja fijada (p. ej. cardanes con el sinfín): tildada, bloqueada y con el motivo a la vista.
       const forced = ok && !!forcedBy(cfg, opt.id, sel);
       input.checked = ok && sel[opt.id] === true;
       input.disabled = !ok || forced;
       row.classList.toggle('is-forced', forced);
-      if (forced) {
-        c.note.hidden = false;
-        c.note.replaceChildren(h('span', { class: 'note-ico', 'aria-hidden': 'true' }), t(cfg, `options.${opt.id}.forced`));
-        c.note.firstElementChild!.innerHTML = icon('lock', 14);
-      }
+      if (forced) setNote(c.note, 'lock', t(cfg, `options.${opt.id}.forced`));
       if (descEl && c.desc.includes('{')) {
         const m = modelOf(cfg, sel);
         descEl.textContent = fill(c.desc, { from: num(cfg, m.volume_m3), to: num(cfg, m.volume_ext_m3) });
       }
       const amount = valueAmount(cfg, opt, true, sel);
-      price.textContent = ok && amount ? moneyDelta(cfg, amount) : '';
+      price.textContent = ok && amount ? shownDelta(cfg, amount) : '';
       price.hidden = !price.textContent;
     },
   };

@@ -1,9 +1,10 @@
 // Kit de construcción procedural: junta piezas estáticas por material (mergeGeometries)
 // y piezas repetidas en InstancedMesh.
 import {
-  BoxGeometry, BufferGeometry, CylinderGeometry, Euler, ExtrudeGeometry, Group, InstancedMesh, LatheGeometry, Matrix4, Mesh, Quaternion, Shape, Vector2, Vector3,
+  BoxGeometry, BufferGeometry, CatmullRomCurve3, CylinderGeometry, Euler, ExtrudeGeometry, Float32BufferAttribute, Group, InstancedMesh, LatheGeometry, Matrix4, Mesh,
+  PlaneGeometry, Quaternion, Shape, TubeGeometry, Vector2, Vector3,
 } from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import type { Cell } from './decals';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { MatKey, MaterialLib } from './materials';
 import type { TierSettings } from './quality';
@@ -53,8 +54,8 @@ export class Kit {
   get segs(): number { return this.tier.segments; }
 
   rboxGeom(w: number, h: number, d: number, r = 0): BufferGeometry {
-    const rr = Math.min(r, Math.min(w, h, d) / 2 - 1e-3);
-    if (rr > 0.004 && this.tier.roundSegments > 0) return new RoundedBoxGeometry(w, h, d, this.tier.roundSegments, rr);
+    const rr = Math.min(r, Math.min(w, h, d) * 0.45);
+    if (rr > 0.003) return chamferBox(w, h, d, rr);
     return new BoxGeometry(w, h, d);
   }
 
@@ -111,6 +112,59 @@ export class Kit {
 
   mesh(m: Mesh): void { this.extra.push(m); }
 
+  /** Piezas repetidas unidas a la malla del material (sin draw call propio): bulones, costillas, peldaños. */
+  scatter(geom: BufferGeometry, mat: MatKey, matrices: Matrix4[], opts?: PartOpts): void {
+    for (const m of matrices) this.add(geom.clone(), mat, m, opts);
+    geom.dispose();
+  }
+
+  /** Barras repetidas unidas a la malla del material (como `bars`, sin draw call propio). */
+  struts(mat: MatKey, segments: [Vec, Vec][], s: number, round = false, opts?: PartOpts): void {
+    for (const [a, b] of segments) { if (round) this.tube(mat, a, b, s / 2, undefined, opts); else this.bar(mat, a, b, s, opts); }
+  }
+
+  /** Manguera o cable: tubo que pasa por los puntos (curva suave). */
+  hose(mat: MatKey, pts: Vec[], r: number, opts?: PartOpts, radial = 6): void {
+    this.add(hoseGeometry(pts, r, this.tier.tier === 'low', radial), mat, undefined, opts);
+  }
+
+  /** Viga de sección rectangular entre dos puntos, con alto distinto en cada extremo (lanza, brazos); el ancho es horizontal. */
+  beam(mat: MatKey, a: Vec, b: Vec, w: number, h0: number, h1 = h0, c = 0.012, opts?: PartOpts): void {
+    const X = new Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    const L = X.length(), hm = (h0 + h1) / 2;
+    X.normalize();
+    const g = c > 0.002 ? chamferBox(L, hm, w, Math.min(c, Math.min(w, h0, h1) * 0.4)) : new BoxGeometry(L, hm, w);
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) { const t = pos.getX(i) / L + 0.5; pos.setY(i, (pos.getY(i) * (h0 + (h1 - h0) * t)) / hm); }
+    const Z = new Vector3(-X.z, 0, X.x);
+    if (Z.lengthSq() < 1e-8) Z.set(0, 0, 1);
+    Z.normalize();
+    const Y = new Vector3().crossVectors(Z, X);
+    this.add(g, mat, new Matrix4().makeBasis(X, Y, Z).setPosition((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2), opts);
+  }
+
+  /** Bulones de cabeza hexagonal: `axis` es hacia dónde mira la cabeza. */
+  bolts(mat: MatKey, at: Vec[], r: number, h: number, axis: 'x' | 'y' | 'z' = 'z', opts?: PartOpts): void {
+    const rot: Vec = axis === 'x' ? [0, 0, Math.PI / 2] : axis === 'z' ? [Math.PI / 2, 0, 0] : [0, 0, 0];
+    for (const q of at) this.add(new CylinderGeometry(r, r, h, 6, 1), mat, mat4(q[0], q[1], q[2], rot[0], rot[1], rot[2]), opts);
+  }
+
+  /** Calco plano (rotulado, cinta, placas con recorte): celda del atlas sobre un rectángulo w × h. `face`: hacia dónde mira. */
+  decal(cell: Cell, w: number, h: number, x: number, y: number, z: number, face: Facing = 'L', roll = 0, mat: MatKey = 'decal'): void {
+    const g = new PlaneGeometry(w, h);
+    cellUV(g, cell);
+    if (roll) g.rotateZ(roll);
+    const ry = face === 'L' ? Math.PI : face === 'R' ? 0 : face === 'rear' ? -Math.PI / 2 : face === 'front' ? Math.PI / 2 : 0;
+    const rx = face === 'up' ? -Math.PI / 2 : 0;
+    this.add(g, mat, mat4(x, y, z, rx, ry, 0), { cast: false, receive: mat !== 'decal' });
+  }
+
+  /** Pieza con volumen pintada con una celda del atlas (ópticas, catadióptricos, tableros): material opaco `sign`. */
+  sign(geom: BufferGeometry, cell: Cell, m?: Matrix4, opts: PartOpts = { cast: false }): void {
+    cellUV(geom, cell);
+    this.add(geom, 'sign', m, opts);
+  }
+
   /** Chapa entre dos puntos del plano XY (vista lateral): espesor `t`, ancho `depth` en Z, centrada en `z`. */
   slab(mat: MatKey, a: [number, number], b: [number, number], t: number, depth: number, z = 0, opts?: PartOpts): void {
     const dx = b[0] - a[0], dy = b[1] - a[1];
@@ -153,6 +207,8 @@ export class Kit {
       mesh.receiveShadow = p.receive && this.tier.shadows;
       mesh.matrixAutoUpdate = false;
       mesh.name = `${name}:${p.mat}`;
+      // calcos y vidrios: fuera del pase de normales de la oclusión ambiental
+      if (p.mat === 'decal' || p.mat === 'glass' || p.mat === 'mesh' || p.mat === 'grating') mesh.userData.noAO = true;
       group.add(mesh);
     }
     for (const it of this.instanced) {
@@ -175,6 +231,83 @@ export class Kit {
 }
 
 
+
+/** Tubo que pasa por los puntos (curva suave): mangueras, cables, caños. */
+export function hoseGeometry(pts: Vec[], r: number, low = false, radial = 6): BufferGeometry {
+  const curve = new CatmullRomCurve3(pts.map((q) => new Vector3(q[0], q[1], q[2])), false, 'centripetal');
+  const n = Math.max(6, Math.round(curve.getLength() / (low ? 0.16 : 0.07)));
+  return new TubeGeometry(curve, n, r, low ? 4 : radial);
+}
+
+export type Facing = 'L' | 'R' | 'rear' | 'front' | 'up';
+
+/** Lleva las UV (0–1) de una geometría al rectángulo de una celda del atlas. */
+export function cellUV<T extends BufferGeometry>(g: T, c: Cell): T {
+  const uv = g.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, c.u0 + Math.min(1, Math.max(0, uv.getX(i))) * (c.u1 - c.u0), c.v0 + Math.min(1, Math.max(0, uv.getY(i))) * (c.v1 - c.v0));
+  return g;
+}
+
+/**
+ * Caja con las 12 aristas achaflanadas (44 triángulos). Cada vértice lleva la normal de su cara: el chaflán
+ * interpola entre las dos caras y se ve como un canto redondeado, sin subdividir.
+ */
+export function chamferBox(w: number, h: number, d: number, c: number): BufferGeometry {
+  const half = [w / 2, h / 2, d / 2];
+  const pos: number[] = [], nor: number[] = [], uv: number[] = [], idx: number[] = [];
+  const id = (a: number, s: number, su: number, sv: number) => a * 8 + (s > 0 ? 4 : 0) + (su > 0 ? 2 : 0) + (sv > 0 ? 1 : 0);
+  for (let a = 0; a < 3; a++) for (const s of [-1, 1]) for (const su of [-1, 1]) for (const sv of [-1, 1]) {
+    const b = (a + 1) % 3, e = (a + 2) % 3, p = [0, 0, 0], n = [0, 0, 0];
+    p[a] = s * half[a]; p[b] = su * (half[b] - c); p[e] = sv * (half[e] - c);
+    n[a] = s;
+    pos.push(p[0], p[1], p[2]); nor.push(n[0], n[1], n[2]);
+    uv.push(su > 0 ? 1 : 0, sv > 0 ? 1 : 0);
+  }
+  const quad = (q: number[], flip: boolean) => { if (flip) idx.push(q[0], q[3], q[2], q[0], q[2], q[1]); else idx.push(q[0], q[1], q[2], q[0], q[2], q[3]); };
+  for (let a = 0; a < 3; a++) for (const s of [-1, 1]) quad([id(a, s, -1, -1), id(a, s, 1, -1), id(a, s, 1, 1), id(a, s, -1, 1)], s < 0);
+  for (let e = 0; e < 3; e++) {
+    const p = (e + 1) % 3, q = (e + 2) % 3;
+    for (const s1 of [-1, 1]) for (const s2 of [-1, 1]) quad([id(p, s1, s2, -1), id(p, s1, s2, 1), id(q, s2, 1, s1), id(q, s2, -1, s1)], s1 * s2 > 0);
+  }
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+    const t = [id(0, sx, sy, sz), id(1, sy, sz, sx), id(2, sz, sx, sy)];
+    if (sx * sy * sz > 0) idx.push(t[0], t[1], t[2]); else idx.push(t[0], t[2], t[1]);
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new Float32BufferAttribute(nor, 3));
+  g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  return g;
+}
+
+/**
+ * Superficie por secciones (capó, guardabarros, techo): cada sección es una poligonal con la misma cantidad de
+ * puntos. Normales suaves; `caps` cierra los extremos con un abanico. `flip` invierte las caras.
+ */
+export function loft(sections: Vec[][], opts: { flip?: boolean; capStart?: boolean; capEnd?: boolean } = {}): BufferGeometry {
+  const n = sections[0].length, pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  sections.forEach((sec, i) => sec.forEach((q, k) => { pos.push(q[0], q[1], q[2]); uv.push(i / (sections.length - 1), k / (n - 1)); }));
+  const tri = (a: number, b: number, c: number) => { if (opts.flip) idx.push(a, c, b); else idx.push(a, b, c); };
+  for (let i = 0; i + 1 < sections.length; i++) for (let k = 0; k + 1 < n; k++) {
+    const a = i * n + k, b = a + 1, c = a + n, d = c + 1;
+    tri(a, c, b); tri(b, c, d);
+  }
+  const cap = (sec: Vec[], inv: boolean) => {
+    const base = pos.length / 3, cx = sec.reduce((s, q) => s + q[0], 0) / n, cy = sec.reduce((s, q) => s + q[1], 0) / n, cz = sec.reduce((s, q) => s + q[2], 0) / n;
+    pos.push(cx, cy, cz); uv.push(0.5, 0.5);
+    for (const q of sec) { pos.push(q[0], q[1], q[2]); uv.push(0.5, 0.5); }
+    for (let k = 0; k + 1 < n; k++) { if (inv) tri(base, base + 2 + k, base + 1 + k); else tri(base, base + 1 + k, base + 2 + k); }
+  };
+  if (opts.capStart) cap(sections[0], false);
+  if (opts.capEnd) cap(sections[sections.length - 1], true);
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
 
 /** Cuerpo de revolución alrededor del eje Z (ruedas): perfil [radio, posición axial]. */
 export function latheZ(profile: [number, number][], segs: number): BufferGeometry {

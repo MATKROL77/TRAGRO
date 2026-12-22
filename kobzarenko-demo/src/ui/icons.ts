@@ -25,6 +25,13 @@ const P: Record<string, string> = {
   check: '<path d="M5 12.5l4.2 4.2L19 7"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  tag: '<path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a1 1 0 0 1 .7.3l7 7a1 1 0 0 1 0 1.4l-8.1 8.1a1 1 0 0 1-1.4 0l-7-7a1 1 0 0 1-.3-.7z"/><circle cx="8" cy="8" r="1.3"/>',
+  tagOff: '<path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a1 1 0 0 1 .7.3l7 7a1 1 0 0 1 0 1.4l-8.1 8.1a1 1 0 0 1-1.4 0l-7-7a1 1 0 0 1-.3-.7z"/><path d="M3 21L21 3"/>',
+  keyboard: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6 14h.01M18 14h.01M9 14h6"/>',
+  shield: '<path d="M12 3l7.5 2.8v5.4c0 4.6-3 8.1-7.5 9.8-4.5-1.7-7.5-5.2-7.5-9.8V5.8z"/><path d="M9 12l2.2 2.2L15.2 10"/>',
+  mail: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+  download: '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',
+  undo: '<path d="M9 7L4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 0 1 0 10h-2"/>',
   // Modelos por cantidad de ejes (silueta lineal del semirremolque)
   axles2: '<path d="M14 3.5h45v6.5H14z"/><path d="M14 10H4.5"/><path d="M4.5 10v3"/><circle cx="42" cy="12" r="2.6"/><circle cx="49" cy="12" r="2.6"/>',
   axles3: '<path d="M14 3.5h45v6.5H14z"/><path d="M14 10H4.5"/><path d="M4.5 10v3"/><circle cx="38" cy="12" r="2.6"/><circle cx="45" cy="12" r="2.6"/><circle cx="52" cy="12" r="2.6"/>',

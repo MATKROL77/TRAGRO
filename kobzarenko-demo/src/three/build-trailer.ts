@@ -1,11 +1,12 @@
-// Semirremolque ATLANT TZP paramétrico: chasis, lanza, caja con costillas, frente con los cilindros de empuje,
-// pared corrediza y piso en dos partes (móviles), guardabarros, escalera, luces, suplementos y lona.
+// Semirremolque ATLANT TZP paramétrico: chasis, lanza con ojal, pie de apoyo y mangueras, caja con costillas,
+// rotulado, cinta reflectiva y luces, frente con los cilindros de empuje, malla y visera, pared corrediza y piso en
+// dos partes (móviles), guardabarros, escalera, caja de herramientas, calzas, suplementos y lona.
 // Las partes que se mueven en "See it in action" quedan en grupos propios y se manejan con el rig.
-import { BoxGeometry, BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, Group, Mesh, TorusGeometry, TubeGeometry, Vector3, type Matrix4 } from 'three';
+import { BufferGeometry, Float32BufferAttribute, Group, Mesh, SphereGeometry, TorusGeometry, type Matrix4 } from 'three';
 import type { KzConfig } from '../config/types';
 import { buildRear, type RearRig } from './build-rear';
 import { buildRunning } from './build-running';
-import { aim, Kit, mat4, strut, type Vec } from './kit';
+import { aim, chamferBox, hoseGeometry, Kit, mat4, strut, type Vec } from './kit';
 import type { MaterialLib } from './materials';
 import type { Plan } from './plan';
 import type { TierSettings } from './quality';
@@ -21,160 +22,292 @@ export interface TrailerRig {
   rear: RearRig;
 }
 
+/** Soporte de mangueras sobre la lanza: distancia detrás del ojal, altura y costado (lo usa también el tractor). */
+export const HOSE_POST = { back: 0.7, y: 1.25, z: 0.2 };
+
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
 export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSettings): TrailerRig {
   const V = cfg.visual_details, T = V.trailer;
   const root = new Group();
   root.name = 'trailer';
-  const kit = new Kit(lib, tier);
+  const kit = new Kit(lib, tier), C = lib.decals.cells, low = tier.tier === 'low';
+  lib.decals.setModel(p.model.name.toUpperCase());
   const b = p.body, c = p.chassis, len = b.x1 - b.x0;
   const side = b.halfOut - b.halfIn, zs = (b.halfIn + b.halfOut) / 2;
   const first = p.axles[0].x, last = p.axles[p.axles.length - 1].x;
   const bogie0 = last - p.tyre.r - 0.25, bogie1 = first + p.tyre.r + 0.25;
+  const L = (s: number) => (s < 0 ? 'L' : 'R') as 'L' | 'R';
 
-  // ---------- Chasis ----------
-  for (const s of [-1, 1]) kit.box('frame', c.x1 - c.x0, T.rail_h, T.rail_w, (c.x0 + c.x1) / 2, (c.top + c.bottom) / 2, s * T.rail_z, 0.012);
+  // ---------- Chasis: largueros doble T, travesaños, tirantes del piso y cierre trasero ----------
+  const cm = (c.x0 + c.x1) / 2, cl = c.x1 - c.x0;
+  for (const s of [-1, 1]) {
+    kit.box('frame', cl, T.rail_h, T.rail_w * 0.45, cm, (c.top + c.bottom) / 2, s * T.rail_z);
+    for (const y of [c.top - 0.013, c.bottom + 0.013]) kit.box('frame', cl, 0.026, T.rail_w, cm, y, s * T.rail_z, 0.008);
+  }
   const cross: Matrix4[] = [], joists: Matrix4[] = [], outr: Matrix4[] = [];
   for (let x = c.x0 + 0.2; x < c.x1 - 0.1; x += T.cross_pitch) cross.push(mat4(x, (c.top + c.bottom) / 2, 0));
-  kit.inst(new BoxGeometry(0.1, T.rail_h * 0.7, 2 * T.rail_z - T.rail_w), 'frame', cross, { name: 'chassis:cross' });
+  kit.scatter(chamferBox(0.1, T.rail_h * 0.7, 2 * T.rail_z - T.rail_w * 0.4, 0.012), 'frame', cross);
   const jy = b.floorY - T.floor_t - T.underframe / 2, ow = b.halfOut - T.rail_z - T.rail_w / 2 - 0.02;
   for (let x = b.x0 + 0.3; x < b.x1 - 0.2; x += T.cross_pitch / 2) {
     joists.push(mat4(x, jy, 0));
     if (x < bogie0 || x > bogie1) for (const s of [-1, 1]) outr.push(mat4(x, jy, s * (T.rail_z + T.rail_w / 2 + ow / 2)));
   }
-  kit.inst(new BoxGeometry(0.08, T.underframe, 2 * T.rail_z + T.rail_w), 'frame', joists, { name: 'chassis:joists' });
-  kit.inst(new BoxGeometry(0.07, T.underframe, ow), 'frame', outr, { name: 'chassis:outriggers' });
+  kit.scatter(chamferBox(0.08, T.underframe, 2 * T.rail_z + T.rail_w, 0.008), 'frame', joists);
+  kit.scatter(chamferBox(0.07, T.underframe, ow, 0.008), 'frame', outr);
+  kit.box('frame', 0.05, T.rail_h, 2 * T.rail_z + T.rail_w, c.x0 + 0.025, (c.top + c.bottom) / 2, 0, 0.008);
 
-  // ---------- Lanza con ojal, mangueras y accionamiento de los cilindros ----------
+  // ---------- Lanza: vigas que se afinan hacia el ojal, cabezal, cilindros, pie con manivela y soporte de mangueras ----------
   const d = p.drawbar, rootY = c.bottom + T.drawbar_beam / 2 - T.drawbar_root_drop;
-  const tipX = d.eyeX - 0.3, tipY = d.eyeY + 0.09, tipZ = 0.08;
+  const tipX = d.eyeX - 0.3, tipY = d.eyeY + 0.09, tipZ = 0.08, dbx0 = d.rootX - 0.5;
   const beamAt = (x: number): [number, number] => {
-    const k = Math.min(1, Math.max(0, (x - (d.rootX - 0.5)) / (tipX - (d.rootX - 0.5))));
+    const k = Math.min(1, Math.max(0, (x - dbx0) / (tipX - dbx0)));
     return [lerp(rootY, tipY, k), lerp(T.rail_z, tipZ, k)];
   };
-  for (const s of [-1, 1]) kit.bar('frame', [d.rootX - 0.5, rootY, s * T.rail_z], [tipX, tipY, s * tipZ], T.drawbar_beam);
-  kit.box('frame', 0.44, T.drawbar_beam * 0.9, 0.34, tipX + 0.06, tipY, 0, 0.02);
-  kit.box('steel', 0.2, 0.07, 0.12, d.eyeX - 0.14, d.eyeY, 0);
-  kit.add(new TorusGeometry(T.eye_r, T.eye_tube, 10, 22).rotateX(Math.PI / 2), 'steel', mat4(d.eyeX, d.eyeY, 0));
+  const dbH = (x: number) => lerp(T.drawbar_beam * 1.5, T.drawbar_beam, Math.min(1, Math.max(0, (x - dbx0) / (tipX - dbx0))));
+  const slope = Math.atan2(tipY - rootY, tipX - dbx0);
+  for (const s of [-1, 1]) kit.beam('frame', [dbx0, rootY, s * T.rail_z], [tipX, tipY, s * tipZ], 0.11, T.drawbar_beam * 1.5, T.drawbar_beam, 0.014);
+  // chapas de cierre arriba y abajo cerca del cabezal, travesaño y cartelas de la raíz
+  const [py0] = beamAt(tipX - 0.3);
+  for (const dy of [1, -1]) kit.box('frame', 0.62, 0.016, 0.42, tipX - 0.3, py0 + dy * (dbH(tipX - 0.3) / 2 + 0.006), 0, 0, [0, 0, slope]);
+  kit.box('frame', 0.44, T.drawbar_beam * 0.9, 0.34, tipX + 0.06, tipY, 0, 0.025);
+  kit.box('steel', 0.2, 0.07, 0.12, d.eyeX - 0.14, d.eyeY, 0, 0.012);
+  kit.box('steel', 0.03, 0.2, 0.26, tipX + 0.29, d.eyeY + 0.02, 0, 0.006);
+  kit.bolts('steel', [-1, 1].flatMap((sz) => [-1, 1].map((sy) => [tipX + 0.31, d.eyeY + 0.02 + sy * 0.07, sz * 0.1] as Vec)), 0.016, 0.02, 'x');
+  kit.add(new TorusGeometry(T.eye_r, T.eye_tube, low ? 8 : 12, low ? 16 : 26).rotateX(Math.PI / 2), 'steel', mat4(d.eyeX, d.eyeY, 0));
   const [my, mz] = beamAt(d.rootX + 0.35);
-  kit.box('frame', 0.12, T.drawbar_beam * 0.8, 2 * mz, d.rootX + 0.35, my, 0);
-  // cilindros de la lanza hidráulica (uno por viga)
+  kit.box('frame', 0.12, T.drawbar_beam * 0.8, 2 * mz, d.rootX + 0.35, my, 0, 0.012);
   for (const s of [-1, 1]) {
-    const [y1, z1] = beamAt(d.rootX + 0.55);
-    kit.tube('frame', [d.rootX - 0.02, b.floorY - 0.02, s * z1], [d.rootX + 0.3, lerp(b.floorY, y1, 0.55), s * z1], 0.05);
-    kit.tube('chrome', [d.rootX + 0.3, lerp(b.floorY, y1, 0.55), s * z1], [d.rootX + 0.55, y1 + 0.1, s * z1], 0.026);
+    // cartela de la raíz y cilindro de la lanza hidráulica (uno por viga)
+    kit.prism('frame', [[d.rootX - 0.02, c.bottom], [d.rootX + 0.42, beamAt(d.rootX + 0.42)[0] + 0.1], [d.rootX - 0.02, b.floorY - T.floor_t - 0.02]], 0.02, s * (beamAt(d.rootX + 0.2)[1]));
+    const [y1, z1] = beamAt(d.rootX + 0.55), ym = lerp(b.floorY, y1, 0.55);
+    kit.tube('frame', [d.rootX - 0.02, b.floorY - 0.02, s * z1], [d.rootX + 0.3, ym, s * z1], 0.05);
+    kit.tube('chrome', [d.rootX + 0.3, ym, s * z1], [d.rootX + 0.55, y1 + 0.1, s * z1], 0.026);
+    kit.box('frame', 0.1, 0.08, 0.09, d.rootX + 0.56, y1 + 0.12, s * z1, 0.01);
   }
-  // mangueras hidráulicas y de freno: bajan del frente, corren sobre la lanza y terminan en el soporte de acoples
-  if (tier.tier !== 'low') {
-    for (let i = 0; i < 4; i++) {
-      const z = (i - 1.5) * 0.045;
-      const pts = [new Vector3(d.rootX + 0.02, b.floorY + 0.12, z), new Vector3(d.rootX + 0.3, lerp(b.floorY, tipY, 0.5) + 0.1, z), new Vector3(lerp(d.rootX, tipX, 0.6), tipY + 0.2, z), new Vector3(tipX - 0.16, tipY + 0.2, z)];
-      kit.add(new TubeGeometry(new CatmullRomCurve3(pts), 14, 0.014, 5), 'rubber', undefined, { cast: false });
+  // pie de apoyo: caño exterior con caja reductora y manivela (el caño interior y el patín son móviles)
+  const [sy, szb] = beamAt(d.standX);
+  const standZ = -(szb + T.drawbar_beam / 2 + T.stand_tube / 2 + 0.01);
+  kit.cyl('frame', T.stand_tube * 0.62, T.stand_tube * 0.62, 0.6, d.standX, sy + 0.1, standZ);
+  kit.box('frame', 0.14, 0.1, 0.1, d.standX, sy, standZ + T.stand_tube * 0.7, 0.01);
+  kit.box('frame', 0.13, 0.11, 0.13, d.standX, sy + 0.43, standZ, 0.015);
+  kit.hose('steel', [[d.standX, sy + 0.43, standZ - 0.06], [d.standX, sy + 0.43, standZ - 0.2], [d.standX + 0.02, sy + 0.37, standZ - 0.25], [d.standX + 0.13, sy + 0.31, standZ - 0.25], [d.standX + 0.13, sy + 0.31, standZ - 0.34]], 0.011, { cast: false });
+  // soporte de mangueras: poste sobre la viga derecha con peine arriba
+  const px = d.eyeX - HOSE_POST.back, [pby] = beamAt(px), pz = HOSE_POST.z;
+  kit.tube('frame', [px, pby, pz - 0.02], [px, HOSE_POST.y, pz], 0.022);
+  kit.box('frame', 0.05, 0.05, 0.3, px, HOSE_POST.y, pz, 0.008);
+  kit.box('frame', 0.12, 0.012, 0.12, px, pby + dbH(px) / 2 + 0.006, pz - 0.02);
+  // bloque de válvulas del frente y mangueras: bajan del frente, corren sobre la lanza y suben al peine
+  kit.box('frame', 0.16, 0.2, 0.42, d.rootX + 0.07, b.floorY + 0.1, 0.02, 0.012);
+  const hoseTop = (i: number): Vec => [px, HOSE_POST.y + 0.02, pz + (i - 3) * 0.028];
+  for (let i = 0; i < 7; i++) {
+    const z = 0.02 + (i - 3) * 0.05, zp = pz + (i - 3) * 0.028, xm = lerp(d.rootX, px, 0.5), [ymid, zmid] = beamAt(xm);
+    const pts: Vec[] = [
+      [d.rootX + 0.1, b.floorY + 0.04, z], [d.rootX + 0.3, lerp(b.floorY, ymid, 0.6), lerp(z, zmid * 0.6, 0.5)],
+      [xm, ymid + dbH(xm) / 2 + 0.05 + (i % 2) * 0.02, zmid * 0.55 + (i - 3) * 0.02], [px - 0.16, pby + dbH(px) / 2 + 0.07, zp - 0.03], [px - 0.05, lerp(pby, HOSE_POST.y, 0.6), zp], hoseTop(i),
+    ];
+    if (i === 5) kit.sign(hoseGeometry(pts, 0.011, low), C.lampRed);
+    else if (i === 6) kit.sign(hoseGeometry(pts, 0.011, low), C.yellow);
+    else kit.hose('rubber', pts, i === 0 ? 0.016 : 0.012, { cast: false });
+  }
+  if (p.forcedSteer) {
+    // dirección forzada (supuesto): barra de la bola K50 del tractor al cilindro maestro, que manda a los ejes
+    const K = p.tractor.scale, ball: Vec = [d.eyeX + 0.06 * K, d.eyeY + 0.08 * K, -0.25];
+    const mx1 = d.eyeX - 0.55, [fy, fz] = beamAt(mx1), mz = -(fz + 0.17), myc = fy + 0.02;
+    kit.box('steel', 0.1, 0.06, 0.08, ball[0] - 0.02, ball[1] + 0.01, ball[2], 0.012);
+    kit.tube('steel', [ball[0] - 0.05, ball[1], ball[2]], [mx1 + 0.02, myc, mz], 0.016);
+    kit.tube('chrome', [mx1 + 0.02, myc, mz], [mx1 - 0.22, myc, mz], 0.02);
+    kit.tube('frame', [mx1 - 0.2, myc, mz], [mx1 - 0.72, myc, mz], 0.045);
+    kit.tube('steel', [mx1 - 0.2, myc, mz], [mx1 - 0.24, myc, mz], 0.055);
+    for (const x of [mx1 - 0.3, mx1 - 0.68]) kit.box('frame', 0.07, 0.1, 0.2, x, myc, mz + 0.09, 0.01);
+    const ax = d.rootX + 0.75, [ay, az] = beamAt(ax);
+    for (const dx of [0, 0.2]) {
+      kit.add(new SphereGeometry(0.075, low ? 10 : 14, low ? 8 : 10), 'steel', mat4(ax + dx, ay + dbH(ax) / 2 + 0.11, -az));
+      kit.cyl('frame', 0.03, 0.03, 0.06, ax + dx, ay + dbH(ax) / 2 + 0.02, -az);
     }
+    kit.box('frame', 0.34, 0.03, 0.14, ax + 0.1, ay + dbH(ax) / 2 + 0.005, -az);
+    kit.hose('rubber', [[mx1 - 0.7, myc + 0.04, mz], [mx1 - 0.9, myc + 0.14, mz + 0.1], [ax + 0.3, ay + dbH(ax) / 2 + 0.05, -az], [ax + 0.1, ay + dbH(ax) / 2 + 0.03, -az + 0.04], [d.rootX + 0.1, c.bottom + 0.1, -az - 0.02]], 0.011, { cast: false });
   }
-  kit.box('frame', 0.06, 0.14, 0.24, tipX - 0.14, tipY + 0.17, 0, 0.01);
-  kit.box('frame', 0.16, 0.2, 0.36, d.rootX + 0.07, b.floorY + 0.1, 0, 0.01);
+  // cadena de seguridad y catadióptricos blancos del frente de la lanza
+  kit.hose('steel', [[tipX - 0.1, tipY - 0.08, -0.2], [tipX + 0.1, tipY - 0.26, -0.16], [d.eyeX - 0.02, d.eyeY - 0.12, -0.05]], 0.012, { cast: false });
 
-  // ---------- Caja ----------
-  kit.box('bedSteel', len, T.floor_t, 2 * b.halfIn, 0, b.floorY - T.floor_t / 2, 0);
+  // ---------- Caja: piso, laterales, bordes, postes, costillas y puntos de amarre ----------
+  kit.boxM('bedSteel', len, T.floor_t, 2 * b.halfIn, 0, b.floorY - T.floor_t / 2, 0);
   const ribH = b.rimY - T.top_rail - b.floorY - 0.08;
-  const ribs: Matrix4[] = [], stakes: Matrix4[] = [];
+  const ribs: Matrix4[] = [], stakes: Matrix4[] = [], lash: Matrix4[] = [];
   const span0 = b.x0 + T.rear_post_w, span1 = b.x1 - T.front_frame;
   const n = Math.max(2, Math.round((span1 - span0) / T.rib_pitch));
+  const ribX = (i: number) => span0 + ((i + 0.5) / n) * (span1 - span0);
   const stripX = b.x1 - T.scale_strip_x;
-  const extH = b.topY - b.rimY;
+  const extH = b.topY - b.rimY, postH = b.topY - b.floorY + T.bottom_rail_drop, postY = (b.topY + b.floorY - T.bottom_rail_drop) / 2;
+  const railY = b.floorY - T.bottom_rail_drop + T.bottom_rail_h / 2, zo = b.halfOut + 0.004;
+  const wm = Math.min(0.15, T.bottom_rail_h - 0.03), wmW = wm * C.wordmark.aspect, wmX = b.x1 - T.front_frame - 0.08 - wmW / 2;
   for (const s of [-1, 1]) {
     kit.box('body', len, b.rimY - b.floorY, T.wall, 0, (b.floorY + b.rimY) / 2, s * (b.halfIn + T.wall / 2));
-    kit.box('body', len, T.top_rail, side, 0, b.rimY - T.top_rail / 2, s * zs, 0.012);
-    kit.box('body', len, T.bottom_rail_h, T.bottom_rail_d, 0, b.floorY - T.bottom_rail_drop + T.bottom_rail_h / 2, s * (b.halfOut - T.bottom_rail_d / 2), 0.01);
-    kit.box('body', T.rear_post_w, b.topY - b.floorY + T.bottom_rail_drop, side, b.x0 + T.rear_post_w / 2, (b.topY + b.floorY - T.bottom_rail_drop) / 2, s * zs, 0.012);
-    kit.box('frame', T.front_frame, b.topY - b.floorY + T.bottom_rail_drop, side, b.x1 - T.front_frame / 2, (b.topY + b.floorY - T.bottom_rail_drop) / 2, s * zs, 0.012);
+    kit.box('body', len, T.top_rail, side, 0, b.rimY - T.top_rail / 2, s * zs, 0.016);
+    kit.box('body', len, T.bottom_rail_h, T.bottom_rail_d, 0, railY, s * (b.halfOut - T.bottom_rail_d / 2), 0.014);
+    kit.box('body', len, 0.03, side, 0, b.floorY - T.bottom_rail_drop + 0.015, s * zs);
+    kit.box('body', T.rear_post_w, postH, side, b.x0 + T.rear_post_w / 2, postY, s * zs, 0.016);
+    kit.box('body', T.front_frame, postH, side, b.x1 - T.front_frame / 2, postY, s * zs, 0.016);
     for (let i = 0; i < n; i++) {
-      const x = span0 + ((i + 0.5) / n) * (span1 - span0);
-      if (Math.abs(x - stripX) > (T.scale_strip_w + T.rib_w) / 2 + 0.02) ribs.push(mat4(x, b.floorY + 0.08 + ribH / 2, s * (b.halfIn + T.wall + T.rib_d / 2)));
+      const x = ribX(i);
+      if (Math.abs(x - stripX) > (T.scale_strip_w + T.rib_w) / 2 + 0.02) {
+        ribs.push(mat4(x, b.floorY + 0.08 + ribH / 2, s * (b.halfIn + T.wall + T.rib_d / 2)));
+        // punto de amarre con su calco, cada tres costillas
+        if (i % 3 === 1 && i < n - 2) {
+          lash.push(mat4(x, b.rimY - T.top_rail - 0.2, s * (b.halfIn + T.wall + T.rib_d + 0.008)));
+          kit.decal(C.hook, 0.075, 0.075, x - T.rib_w / 2 - 0.07, b.rimY - T.top_rail - 0.2, s * (b.halfIn + T.wall + 0.003), L(s), 0, 'sign');
+        }
+      }
       if (extH > 0 && i % 2 === 0) stakes.push(mat4(x, b.rimY + extH / 2, s * (b.halfIn + T.wall + 0.025)));
     }
-    // franja blanca con escala de nivel
-    kit.box('scale', T.scale_strip_w, ribH - 0.2, 0.012, stripX, b.floorY + 0.18 + (ribH - 0.2) / 2, s * (b.halfIn + T.wall + 0.006), 0, [0, 0, 0], { cast: false });
+    // regla de nivel pintada adelante, emblema, marca en el riel inferior y modelo en el borde superior
+    kit.decal(C.scale, T.scale_strip_w, ribH - 0.2, stripX, b.floorY + 0.18 + (ribH - 0.2) / 2, s * (b.halfIn + T.wall + 0.003), L(s), 0, 'sign');
+    const ex = (ribX(n - 3) + ribX(n - 2)) / 2, es = Math.min(0.46, T.rib_pitch - T.rib_w - 0.06);
+    kit.decal(C.emblem, es, es, ex, b.floorY + (b.rimY - b.floorY) * 0.52, s * (b.halfIn + T.wall + 0.003), L(s));
+    kit.decal(C.wordmark, wmW, wm, wmX, railY, s * zo, L(s));
+    const mh = wm * 0.82, mw = mh * C.model.aspect, mx = b.x0 + T.rear_post_w + 0.1 + mw / 2;
+    kit.decal(C.model, mw, mh, mx, railY, s * zo, L(s));
+    // cinta reflectiva amarilla y luces de posición laterales
+    const t0 = mx + mw / 2 + 0.12, t1 = wmX - wmW / 2 - 0.12, nt = Math.max(1, Math.round((t1 - t0) / 0.8)), tl = (t1 - t0) / nt;
+    for (let k = 0; k < nt; k++) kit.decal(C.tapeYellow, tl - 0.005, 0.05, t0 + (k + 0.5) * tl, railY, s * zo, L(s), 0, 'sign');
+    for (const f of [0.06, 0.5, 0.94]) kit.sign(chamferBox(0.1, 0.04, 0.022, 0.008), C.lampAmber, mat4(b.x0 + len * f, railY - T.bottom_rail_h / 2 + 0.035, s * (b.halfOut + 0.01)));
+    kit.decal(C.reflWhite, 0.07, 0.07, b.x1 + 0.003, b.floorY + 0.25, s * zs, 'front', 0, 'sign');
     if (extH > 0) {
-      // suplementos: chapa sobre el borde original (que queda a la vista como junta) y borde nuevo
+      // suplementos: chapa sobre el borde original (que queda a la vista como junta), borde nuevo y bisagras
       kit.box('body', len - T.rear_post_w - T.front_frame, extH, T.wall, (span0 + span1) / 2, b.rimY + extH / 2, s * (b.halfIn + T.wall / 2));
-      kit.box('body', len, 0.08, side * 0.75, 0, b.topY - 0.04, s * (b.halfIn + side * 0.375), 0.01);
+      kit.box('body', len, 0.08, side * 0.75, 0, b.topY - 0.04, s * (b.halfIn + side * 0.375), 0.014);
     }
+    // tablero de franjas del frente, colgado del poste
+    kit.box('frame', 0.014, 0.44, 0.2, b.x1 + 0.03, b.floorY - T.bottom_rail_drop - 0.2, s * (b.halfOut - 0.1), 0.004);
+    kit.decal(s < 0 ? C.chevron : lib.decals.mirrored('chevron'), 0.19, 0.43, b.x1 + 0.039, b.floorY - T.bottom_rail_drop - 0.2, s * (b.halfOut - 0.1), 'front', 0, 'sign');
   }
-  kit.inst(new BoxGeometry(T.rib_w, ribH, T.rib_d), 'body', ribs, { name: 'body:ribs' });
-  if (extH > 0) kit.inst(new BoxGeometry(0.07, extH, 0.05), 'body', stakes, { name: 'body:stakes' });
+  kit.scatter(chamferBox(T.rib_w, ribH, T.rib_d, 0.014), 'body', ribs);
+  kit.scatter(chamferBox(0.11, 0.17, 0.016, 0.005), 'body', lash);
+  if (extH > 0) kit.scatter(chamferBox(0.07, extH, 0.05, 0.01), 'body', stakes);
 
-  // ---------- Frente fijo: bastidor, cilindros de empuje, visera de malla ----------
-  const fx = b.x1 - T.front_frame / 2;
-  for (const y of [b.floorY + T.front_frame / 2 - T.bottom_rail_drop, (b.floorY + b.rimY) / 2, b.topY - T.front_frame / 2]) kit.box('frame', T.front_frame, T.front_frame, 2 * b.halfIn, fx, y, 0, 0.01);
-  const ramY = [b.floorY + 0.27, b.floorY + 0.62];
+  // ---------- Frente fijo: bastidor, malla alta, cilindros de empuje con su cuna, visera ----------
+  const ff = T.front_frame, fx = b.x1 - ff / 2, midY = b.floorY + 1.0;
+  for (const y of [b.floorY + ff / 2 - T.bottom_rail_drop, midY, b.topY - ff / 2]) kit.box('frame', ff, ff, 2 * b.halfIn, fx, y, 0, 0.012);
+  for (const z of [-b.halfIn / 3, b.halfIn / 3]) kit.box('frame', ff * 0.7, b.topY - midY, 0.06, fx, (b.topY + midY) / 2, z, 0.008);
+  kit.slab('mesh', [b.x1 - 0.03, midY + ff / 2], [b.x1 - 0.03, b.topY - ff], 0.004, 2 * b.halfIn, 0, { cast: false });
+  const ramY = [b.floorY + 0.27, b.floorY + 0.62], rx1 = b.x1 + T.ram_len;
   for (const y of ramY) {
     kit.cyl('frame', T.ram_d / 2, T.ram_d / 2, T.ram_len + 0.12, b.x1 + T.ram_len / 2 - 0.06, y, 0, 'x');
-    kit.cyl('steel', T.ram_d * 0.62, T.ram_d * 0.62, 0.05, b.x1 + T.ram_len - 0.1, y, 0, 'x');
+    for (const x of [b.x1 + 0.16, rx1 - 0.3]) kit.cyl('frame', T.ram_d / 2 + 0.014, T.ram_d / 2 + 0.014, 0.05, x, y, 0, 'x');
+    kit.cyl('steel', T.ram_d * 0.62, T.ram_d * 0.62, 0.05, rx1 - 0.1, y, 0, 'x');
+    kit.bolts('steel', Array.from({ length: 6 }, (_, k) => [rx1 - 0.07, y + Math.sin(k * Math.PI / 3) * T.ram_d * 0.5, Math.cos(k * Math.PI / 3) * T.ram_d * 0.5] as Vec), 0.014, 0.02, 'x');
+    kit.tube('steel', [rx1 - 0.3, y + T.ram_d / 2, 0.05], [b.x1 + 0.2, y + T.ram_d / 2 + 0.03, 0.05], 0.012, 5, { cast: false });
   }
-  const [by, bz] = beamAt(b.x1 + T.ram_len - 0.1);
-  for (const s of [-1, 1]) kit.bar('frame', [b.x1 + T.ram_len - 0.1, by, s * bz], [b.x1 + T.ram_len - 0.1, ramY[1], s * 0.04], 0.07);
+  // cuna: columna entre los dos cilindros y patas hasta las vigas de la lanza
+  const [by, bz] = beamAt(rx1 - 0.1), sadY = ramY[0] - T.ram_d / 2 - 0.03;
+  kit.box('frame', 0.1, ramY[1] - ramY[0] + T.ram_d, 0.06, rx1 - 0.1, (ramY[0] + ramY[1]) / 2, T.ram_d / 2 + 0.03, 0.01);
+  kit.box('frame', 0.1, ramY[1] - ramY[0] + T.ram_d, 0.06, rx1 - 0.1, (ramY[0] + ramY[1]) / 2, -T.ram_d / 2 - 0.03, 0.01);
+  kit.box('frame', 0.12, 0.06, 0.5, rx1 - 0.1, sadY, 0, 0.012);
+  for (const s of [-1, 1]) {
+    kit.bar('frame', [rx1 - 0.1, by, s * bz], [rx1 - 0.1, sadY, s * 0.2], 0.07);
+    kit.bar('frame', [b.x1 + 0.02, b.floorY - 0.2, s * 0.3], [rx1 - 0.14, sadY, s * 0.2], 0.05);
+  }
   const vz = b.halfIn, v0: [number, number] = [b.x1 - 0.04, b.topY + 0.02], v1: [number, number] = [b.x1 + T.visor_depth, b.topY + T.top_extra - 0.02];
   kit.slab('mesh', v0, v1, 0.004, 2 * vz, 0, { cast: false });
-  for (const s of [-1, 0, 1]) kit.bar('frame', [v0[0], v0[1], s * vz], [v1[0], v1[1], s * vz], 0.035);
+  for (const s of [-1, -1 / 3, 1 / 3, 1]) kit.bar('frame', [v0[0], v0[1], s * vz], [v1[0], v1[1], s * vz], 0.035);
   for (const q of [v0, v1]) kit.bar('frame', [q[0], q[1], -vz], [q[0], q[1], vz], 0.035);
+  for (const s of [-1, 1]) kit.bar('frame', [b.x1 + 0.02, b.topY - 0.3, s * (vz - 0.05)], [v1[0] - 0.03, v1[1] - 0.02, s * (vz - 0.05)], 0.025);
 
-  // ---------- Escalera (adelante a la izquierda) y plataforma ----------
-  const deckY = b.topY - T.platform_drop, platform = p.cover === 'platform';
-  const lz = -T.ladder_z, lx = b.x1 + 0.07, ly0 = T.ladder_foot_y + p.lift, ly1 = platform ? deckY + 0.95 : b.topY - 0.12;
-  for (const s of [-1, 1]) kit.tube('steel', [lx, ly0, lz + s * T.ladder_w / 2], [lx, ly1, lz + s * T.ladder_w / 2], 0.018);
-  const rungs: [Vec, Vec][] = [];
-  for (let y = ly0 + 0.08; y < (platform ? deckY - 0.1 : ly1 - 0.05); y += T.rung_pitch) rungs.push([[lx, y, lz - T.ladder_w / 2], [lx, y, lz + T.ladder_w / 2]]);
-  kit.bars('steel', rungs, 0.026, true);
-  for (const y of [b.floorY + 0.1, platform ? deckY - 0.2 : b.topY - 0.3]) kit.bar('steel', [b.x1, y, lz], [lx, y, lz], 0.03);
+  // ---------- Escalera (adelante a la izquierda), agarradera y plataforma ----------
+  // Sin plataforma sube pegada al frente hasta el borde de la caja; con plataforma va por delante de ella, llega
+  // al piso de rejilla por un vano de la baranda y los largueros siguen como pasamanos.
+  const deckY = b.rimY - T.platform_drop, platform = p.cover === 'platform';
+  const pdx = b.x1 + T.platform_depth, lz = -T.ladder_z, lw = T.ladder_w;
+  const lx = platform ? pdx + 0.05 : b.x1 + 0.09, ly0 = T.ladder_foot_y + p.lift, ly1 = platform ? deckY + T.platform_rail : b.topY - 0.12;
+  for (const s of [-1, 1]) kit.box('steel', 0.045, ly1 - ly0, 0.022, lx, (ly0 + ly1) / 2, lz + s * lw / 2, 0.006);
+  const rungs: Matrix4[] = [];
+  for (let y = ly0 + 0.08; y < (platform ? deckY - 0.12 : ly1 - 0.05); y += T.rung_pitch) rungs.push(mat4(lx, y, lz));
+  // peldaños planos (antideslizantes)
+  kit.scatter(chamferBox(0.06, 0.022, lw, 0.006), 'steel', rungs);
   if (platform) {
-    const x0 = b.x1 + 0.01, x1 = b.x1 + T.platform_depth, z = b.halfIn;
+    // la escalera cuelga del borde de la plataforma y se apoya en dos brazos que salen del frente de la caja
+    for (const s of [-1, 1]) {
+      kit.bar('steel', [pdx - 0.02, deckY - 0.02, lz + s * lw / 2], [lx, deckY - 0.02, lz + s * lw / 2], 0.03);
+      kit.bar('steel', [b.x1, b.floorY + 0.1, lz + s * lw / 2], [lx, b.floorY + 0.1, lz + s * lw / 2], 0.03);
+    }
+  } else {
+    for (const y of [b.floorY + 0.1, b.topY - 0.3]) for (const s of [-1, 1]) kit.bar('steel', [b.x1, y, lz + s * lw / 2], [lx, y, lz + s * lw / 2], 0.025);
+    kit.hose('steel', [[b.x1 + 0.01, b.topY - 0.75, -b.halfIn - side / 2], [b.x1 + 0.07, b.topY - 0.7, -b.halfIn - side / 2], [b.x1 + 0.07, b.topY - 0.3, -b.halfIn - side / 2], [b.x1 + 0.01, b.topY - 0.25, -b.halfIn - side / 2]], 0.013, { cast: false });
+  }
+  if (platform) {
+    const x0 = b.x1 + 0.01, x1 = pdx, z = b.halfIn, pr = T.platform_rail;
     kit.box('grating', x1 - x0, 0.03, 2 * z, (x0 + x1) / 2, deckY, 0, 0, [0, 0, 0], { cast: false });
     for (const s of [-1, 1]) {
       kit.bar('frame', [x0, deckY - 0.04, s * z], [x1, deckY - 0.04, s * z], 0.05);
       kit.bar('frame', [x1 - 0.05, deckY - 0.04, s * (z - 0.1)], [b.x1, deckY - 0.55, s * (z - 0.1)], 0.04);
-      for (const y of [0.55, T.platform_rail]) kit.tube('steel', [x0, deckY + y, s * z], [x1, deckY + y, s * z], 0.018);
-      kit.tube('steel', [x1, deckY, s * z], [x1, deckY + T.platform_rail, s * z], 0.02);
+      for (const y of [0.55, pr]) kit.tube('steel', [x0, deckY + y, s * z], [x1, deckY + y, s * z], 0.018);
+      kit.tube('steel', [x1, deckY, s * z], [x1, deckY + pr, s * z], 0.02);
+      kit.box('steel', x1 - x0, 0.1, 0.012, (x0 + x1) / 2, deckY + 0.06, s * z);
     }
     kit.bar('frame', [x1, deckY - 0.04, -z], [x1, deckY - 0.04, z], 0.05);
-    kit.tube('steel', [x1, deckY, 0], [x1, deckY + T.platform_rail, 0], 0.02);
-    for (const y of [0.55, T.platform_rail]) kit.tube('steel', [x1, deckY + y, -z], [x1, deckY + y, z], 0.018);
+    // baranda del frente con el vano de la escalera (lo cierra una cadena)
+    const g0 = lz - lw / 2, g1 = lz + lw / 2;
+    for (const [za, zb] of [[-z, g0], [g1, z]] as [number, number][]) {
+      for (const y of [0.55, pr]) kit.tube('steel', [x1, deckY + y, za], [x1, deckY + y, zb], 0.018);
+      kit.box('steel', 0.012, 0.1, zb - za, x1, deckY + 0.06, (za + zb) / 2);
+    }
+    for (const zz of [g1 + (z - g1) / 2]) kit.tube('steel', [x1, deckY, zz], [x1, deckY + pr, zz], 0.018);
+    kit.hose('steel', [[x1 + 0.03, deckY + pr - 0.12, g0 + 0.02], [x1 + 0.03, deckY + pr - 0.2, lz], [x1 + 0.03, deckY + pr - 0.12, g1 - 0.02]], 0.007, { cast: false });
   }
 
-  // ---------- Guardabarros, faldón lateral y barreros ----------
+  // ---------- Guardabarros: estante sobre las ruedas, arcos con pestaña, faldón y barreros ----------
   const fr0 = p.tyre.r + p.fender.gap, fr1 = fr0 + T.fender_t, fa = (T.fender_arc_deg * Math.PI) / 180;
   for (const s of [-1, 1]) {
-    const z = s * p.wheelZ, fw = p.tyre.w + 0.04;
+    const z = s * p.wheelZ, fw = p.tyre.w + 0.04, zl = s * (p.wheelZ + fw / 2 + 0.01);
     kit.box('frame', first - last, T.fender_t, fw, (first + last) / 2, p.fender.top - T.fender_t / 2, z);
     kit.arc('frame', first, p.tyre.r, fr0, fr1, Math.PI / 2 - fa, Math.PI / 2, fw, z);
     kit.arc('frame', last, p.tyre.r, fr0, fr1, Math.PI / 2, Math.PI / 2 + fa, fw, z);
-    kit.box('frame', first - last + 0.3, T.skirt_h, 0.02, (first + last) / 2, p.fender.top - T.skirt_h / 2, s * (p.wheelZ + fw / 2 + 0.01));
+    // pestaña exterior de los arcos y faldón
+    kit.arc('frame', first, p.tyre.r, fr0 - 0.045, fr1, Math.PI / 2 - fa, Math.PI / 2, 0.02, zl);
+    kit.arc('frame', last, p.tyre.r, fr0 - 0.045, fr1, Math.PI / 2, Math.PI / 2 + fa, 0.02, zl);
+    kit.box('frame', first - last, T.skirt_h, 0.02, (first + last) / 2, p.fender.top - T.skirt_h / 2, zl, 0.006);
     kit.box('rubber', 0.015, 0.38, p.tyre.w * 0.94, last - fr1 - 0.02, p.tyre.r - 0.16, z, 0, [0, 0, 0.08]);
+    kit.box('steel', 0.02, 0.03, p.tyre.w * 0.94, last - fr1 - 0.035, p.tyre.r + 0.03, z);
     // soportes al chasis
     for (const x of [first, last]) kit.bar('frame', [x, p.fender.top - 0.01, s * (p.wheelZ - fw / 2)], [x, c.bottom + 0.06, s * (T.rail_z + T.rail_w / 2)], 0.04);
   }
 
-  // ---------- Caja de herramientas ----------
-  const tb = p.toolbox;
-  kit.box('frame', tb.xMax - tb.xMin, tb.yMax - tb.yMin, tb.zMax - tb.zMin, (tb.xMin + tb.xMax) / 2, (tb.yMin + tb.yMax) / 2, (tb.zMin + tb.zMax) / 2, 0.02);
-  kit.box('steel', 0.14, 0.03, 0.02, (tb.xMin + tb.xMax) / 2, tb.yMax - 0.08, tb.zMin - 0.008);
+  // ---------- Caja de herramientas (izquierda) y calzas en su soporte (derecha) ----------
+  const tb = p.toolbox, tbx = (tb.xMin + tb.xMax) / 2, tby = (tb.yMin + tb.yMax) / 2;
+  kit.box('frame', tb.xMax - tb.xMin, tb.yMax - tb.yMin, tb.zMax - tb.zMin, tbx, tby, (tb.zMin + tb.zMax) / 2, 0.025);
+  kit.box('frame', tb.xMax - tb.xMin - 0.08, tb.yMax - tb.yMin - 0.08, 0.012, tbx, tby, tb.zMin - 0.004, 0.005);
+  for (const dx of [-0.2, 0.2]) kit.box('steel', 0.035, 0.07, 0.016, tbx + dx, tb.yMax - 0.07, tb.zMin - 0.014, 0.004);
+  kit.box('steel', 0.12, 0.022, 0.03, tbx, tby, tb.zMin - 0.022, 0.006);
   for (const x of [tb.xMin + 0.12, tb.xMax - 0.12]) kit.bar('frame', [x, tb.yMax, tb.zMax - 0.06], [x, c.bottom + 0.1, -T.rail_z], 0.04);
+  const ckx = bogie1 + 0.5, ckz = T.rail_z + T.rail_w / 2 + 0.2, cky = c.bottom - 0.2;
+  kit.box('steel', 0.52, 0.012, 0.26, ckx, cky - 0.006, ckz);
+  for (const x of [ckx - 0.2, ckx + 0.2]) kit.bar('steel', [x, cky, ckz - 0.12], [x, c.bottom + 0.04, T.rail_z + T.rail_w / 2 - 0.02], 0.025);
+  for (const dx of [-0.13, 0.13]) kit.prism('rubber', [[ckx + dx - 0.11, cky], [ckx + dx + 0.11, cky], [ckx + dx + 0.11, cky + 0.05], [ckx + dx - 0.04, cky + 0.17], [ckx + dx - 0.11, cky + 0.17]], 0.2, ckz);
 
-  // ---------- Luces, placas y paragolpes ----------
+  // ---------- Luces, catadióptricos, portapatente, disco de velocidad y paragolpes ----------
+  // Con el esparcidor de discos los discos taparían la barra: las luces pasan a la capota trasera del equipo.
   const lbx = b.x0 + 0.09, lby = p.lightBarY, lh = T.light_bar_h;
-  kit.box('frame', 0.1, lh, 2 * b.halfOut - 0.04, lbx, lby, 0, 0.01);
+  const onHood = p.unit === 'manure_spreader_discs';
+  const lrx = onHood ? b.x0 - V.rear.spreader_depth - 0.124 : lbx - 0.054, lry = onHood ? b.floorY + 0.55 : lby;
+  const zCl = b.halfOut - (onHood ? 0.3 : 0.22), zTr = b.halfOut - (onHood ? 0.64 : 0.52);
+  kit.box('frame', 0.1, lh, 2 * b.halfOut - 0.04, lbx, lby, 0, 0.014);
   for (const s of [-1, 1]) {
     kit.bar('frame', [lbx + 0.02, lby, s * T.rail_z], [c.x0 + 0.1, c.bottom + 0.05, s * T.rail_z], 0.05);
-    ([['red', 0.1], ['amber', 0.23], ['lens', 0.36]] as const).forEach(([m, off]) => kit.cyl(m, 0.052, 0.052, 0.03, lbx - 0.055, lby, s * (b.halfOut - off), 'x', 14, false, { cast: false }));
-    kit.box('plate', 0.012, lh * 0.82, 0.5, lbx - 0.054, lby, s * (b.halfOut - 0.72), 0, [0, 0, 0], { cast: false });
-    kit.cyl('red', 0.085, 0.085, 0.012, lbx - 0.054, lby, s * (b.halfOut - 1.1), 'x', 3, false, { cast: false });
+    kit.box('rubber', 0.05, lh * 0.9, 0.38, lrx - 0.006, lry, s * zCl, 0.012);
+    kit.decal(s < 0 ? C.cluster : lib.decals.mirrored('cluster'), 0.35, lh * 0.74, lrx - 0.033, lry, s * zCl, 'rear', 0, 'sign');
+    kit.decal(C.triangle, lh * 0.98, lh * 0.98, lrx, lry, s * zTr, 'rear');
     kit.bar('frame', [b.x0 + 0.05, T.bumper_y, s * 0.6], [c.x0 + 0.25, c.bottom + 0.04, s * T.rail_z], 0.06);
+    kit.decal(C.reflRed, 0.09, 0.09, b.x0 - 0.012, T.bumper_y, s * (b.halfOut - 0.2), 'rear', 0, 'sign');
   }
-  kit.box('frame', 0.1, T.bumper_h, 2 * b.halfOut - 0.24, b.x0 + 0.04, T.bumper_y, 0, 0.02);
+  const zPl = onHood ? 0 : -0.28;
+  kit.decal(C.plate, 0.5, 0.125, lrx, lry, zPl, 'rear', 0, 'sign');
+  kit.box('rubber', 0.03, 0.02, 0.2, lrx - 0.01, lry + lh / 2 - 0.01, zPl);
+  kit.decal(C.speed, lh * 0.98, lh * 0.98, lrx, onHood ? lry + 0.24 : lby, onHood ? 0 : 0.26, 'rear');
+  kit.box('frame', 0.1, T.bumper_h, 2 * b.halfOut - 0.24, b.x0 + 0.04, T.bumper_y, 0, 0.025);
+  for (const s of [-1, 1]) kit.decal(C.tapeRed, 0.7, 0.045, b.x0 - 0.012, T.bumper_y, s * 0.42, 'rear', 0, 'sign');
 
-  // ---------- Lona con guías y arcos ----------
+  // ---------- Lona con guías, arcos, cinchas y tensores ----------
   let tarp: Group | null = null;
   if (p.cover !== 'none') {
     const half = b.halfOut - 0.05, rise = T.top_extra - 0.03, a0 = b.x0 + 0.25, a1 = b.x1 - 0.3;
@@ -185,18 +318,28 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
       const x = lerp(a0, a1, i / na);
       for (let k = 0; k < 6; k++) { const z0 = lerp(-half, half, k / 6), z1 = lerp(-half, half, (k + 1) / 6); segs.push([[x, arcY(z0), z0], [x, arcY(z1), z1]]); }
     }
-    kit.bars('steel', segs, 0.03, true, { cast: false });
-    for (const s of [-1, 1]) kit.tube('steel', [a0 - 0.1, b.topY + 0.016, s * half], [a1 + 0.1, b.topY + 0.016, s * half], 0.016);
-    // lona: superficie sobre los arcos, anclada adelante (se recoge hacia el frente en la secuencia)
-    const nx = na * 2, nz = 10, pos: number[] = [], idx: number[] = [], L = a1 - a0;
+    kit.struts('steel', segs, 0.03, true, { cast: false });
+    for (const s of [-1, 1]) {
+      kit.tube('steel', [a0 - 0.1, b.topY + 0.016, s * half], [a1 + 0.1, b.topY + 0.016, s * half], 0.016);
+      // tensores de crique sobre el borde, uno por arco
+      for (let i = 0; i <= na; i++) kit.box('steel', 0.07, 0.05, 0.03, lerp(a0, a1, i / na), b.topY - 0.09, s * (b.halfOut + 0.018), 0.008);
+    }
+    // lona: superficie sobre los arcos con pliegues entre arco y arco, faldón lateral y cinchas; anclada adelante
+    // (se recoge hacia el frente en la secuencia)
+    const sub = low ? 2 : 4, nx = na * sub, nz = low ? 10 : 14, pos: number[] = [], uvs: number[] = [], idx: number[] = [], Lt = a1 - a0;
+    const zOf = (k: number) => (k === 0 ? -1 : k === nz ? 1 : (k - 1) / (nz - 2) * 2 - 1);
     for (let i = 0; i <= nx; i++) for (let k = 0; k <= nz; k++) {
-      const z = lerp(-half - 0.02, half + 0.02, k / nz);
-      const sag = i % 2 === 1 ? 0.012 : 0;
-      pos.push(-L * (1 - i / nx), Math.max(b.topY + 0.03, arcY(z) + 0.022 - sag), z);
+      const flap = k === 0 || k === nz, zn = zOf(k), z = zn * (half + 0.035);
+      const ph = (i % sub) / sub, sag = 0.02 * Math.sin(ph * Math.PI) * (0.6 + 0.4 * Math.cos(zn * 2.4 + i));
+      const wr = flap ? 0 : 0.006 * Math.sin(i * 1.9 + k * 2.3);
+      const y = flap ? b.topY - 0.075 - 0.012 * Math.sin(ph * Math.PI) : Math.max(b.topY + 0.03, arcY(Math.min(half, Math.abs(z)) * Math.sign(z)) + 0.024 - sag + wr);
+      pos.push(-Lt * (1 - i / nx), y, flap ? zn * (b.halfOut + 0.012) : z);
+      uvs.push(i / nx, k / nz);
     }
     for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) { const q = i * (nz + 1) + k; idx.push(q, q + 1, q + nz + 1, q + 1, q + nz + 2, q + nz + 1); }
     const g = new BufferGeometry();
     g.setAttribute('position', new Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new Float32BufferAttribute(uvs, 2));
     g.setIndex(idx);
     g.computeVertexNormals();
     const m = new Mesh(g, lib.m.tarp);
@@ -206,12 +349,17 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
     tarp.name = 'cover';
     tarp.position.x = a1;
     tarp.add(m);
+    // cinchas sobre cada arco (van con la lona)
+    const tk = new Kit(lib, tier), straps: [Vec, Vec][] = [];
+    for (let i = 0; i <= na; i++) {
+      const x = -Lt * (1 - i / na);
+      for (let k = 0; k < 8; k++) { const z0 = lerp(-half, half, k / 8), z1 = lerp(-half, half, (k + 1) / 8); straps.push([[x, arcY(z0) + 0.03, z0], [x, arcY(z1) + 0.03, z1]]); }
+      for (const s of [-1, 1]) straps.push([[x, arcY(s * half) + 0.03, s * half], [x, b.topY - 0.085, s * (b.halfOut + 0.016)]]);
+    }
+    for (const [u, v] of straps) tk.beam('rubber', u, v, 0.05, 0.008, 0.008, 0, { cast: false });
+    tarp.add(tk.build('cover:straps'));
   }
 
-  const [sy, szb] = beamAt(d.standX);
-  const standZ = -(szb + T.drawbar_beam / 2 + T.stand_tube / 2 + 0.01);
-  kit.cyl('frame', T.stand_tube * 0.62, T.stand_tube * 0.62, 0.6, d.standX, sy + 0.1, standZ);
-  kit.box('frame', 0.14, 0.1, 0.1, d.standX, sy, standZ + T.stand_tube * 0.7);
   buildRunning(kit, cfg, p);
   const rear = buildRear(cfg, p, lib, tier, kit);
   const stat = kit.build('trailer:static');
@@ -219,28 +367,50 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   if (tarp) root.add(tarp);
   root.add(rear.root);
 
-  // ---------- Partes móviles: pared corrediza, mitad delantera del piso, vástagos y pie de apoyo ----------
+  // ---------- Partes móviles: pared corrediza, mitad delantera del piso, vástagos, pie de apoyo y mangueras sueltas ----------
   const wk = new Kit(lib, tier);
-  const wy0 = b.floorY + 0.035, wy1 = b.topY - 0.03, wx = b.wallX - T.wall_t / 2, wzh = b.halfIn - 0.012;
-  wk.box('body', 0.03, wy1 - wy0, 2 * wzh, b.wallX - T.wall_t + 0.015, (wy0 + wy1) / 2, 0);
-  for (const y of [wy0 + 0.06, lerp(wy0, wy1, 0.36), lerp(wy0, wy1, 0.7), wy1 - 0.05]) wk.box('frame', T.wall_t - 0.03, 0.1, 2 * wzh, wx + 0.015, y, 0, 0.01);
-  for (const z of [-wzh + 0.05, -wzh * 0.34, wzh * 0.34, wzh - 0.05]) wk.box('frame', T.wall_t - 0.03, wy1 - wy0, 0.09, wx + 0.015, (wy0 + wy1) / 2, z, 0.01);
+  const wy0 = b.floorY + 0.035, wy1 = b.topY - 0.03, wx = b.wallX - T.wall_t / 2, wzh = b.halfIn - 0.012, wxr = b.wallX - T.wall_t + 0.015;
+  // chapa de empuje abajo, ventanas de malla arriba, burletes amarillos a los lados y rascador
+  const winY = lerp(wy0, wy1, 0.68);
+  wk.box('frame', 0.03, winY - wy0, 2 * wzh, wxr, (wy0 + winY) / 2, 0);
+  wk.box('frame', 0.03, wy1 - winY, 0.5, wxr, (winY + wy1) / 2, 0);
+  for (const s of [-1, 1]) {
+    wk.box('frame', 0.03, wy1 - winY, 0.16, wxr, (winY + wy1) / 2, s * (wzh - 0.08));
+    wk.slab('mesh', [wxr, winY], [wxr, wy1 - 0.08], 0.004, wzh - 0.16 - 0.25, s * (0.25 + (wzh - 0.16 - 0.25) / 2), { cast: false });
+    wk.sign(chamferBox(0.035, wy1 - wy0 - 0.06, 0.03, 0.006), C.yellow, mat4(wxr - 0.004, (wy0 + wy1) / 2, s * (wzh - 0.004)));
+  }
+  wk.box('frame', 0.03, 0.08, 2 * wzh, wxr, wy1 - 0.04, 0);
+  wk.box('rubber', 0.05, 0.05, 2 * wzh, wxr - 0.02, wy0 + 0.005, 0);
+  for (const y of [wy0 + 0.06, lerp(wy0, wy1, 0.36), winY, wy1 - 0.05]) wk.box('frame', T.wall_t - 0.03, 0.1, 2 * wzh, wx + 0.015, y, 0, 0.012);
+  for (const z of [-wzh + 0.05, -wzh * 0.34, wzh * 0.34, wzh - 0.05]) wk.box('frame', T.wall_t - 0.03, wy1 - wy0, 0.09, wx + 0.015, (wy0 + wy1) / 2, z, 0.012);
   // patines que corren sobre el borde superior (guías)
   for (const s of [-1, 1]) {
     wk.box('steel', 0.3, 0.05, side * 0.7, wx, b.topY + 0.027, s * zs, 0.01);
-    wk.box('frame', 0.12, 0.09, 0.1, wx, b.topY - 0.02, s * (b.halfIn - 0.05));
+    wk.box('frame', 0.12, 0.09, 0.1, wx, b.topY - 0.02, s * (b.halfIn - 0.05), 0.01);
+    for (const dx of [-0.1, 0.1]) wk.cyl('steel', 0.03, 0.03, 0.03, wx + dx, b.topY + 0.0, s * (b.halfIn + 0.02), 'z');
   }
   const wall = wk.build('wall');
   const fk = new Kit(lib, tier);
-  fk.box('bedSteel', b.wallX - b.midX, 0.03, 2 * b.halfIn - 0.02, (b.wallX + b.midX) / 2, b.floorY + 0.015, 0);
-  fk.box('frame', 0.12, 0.2, 0.5, b.wallX + 0.02, b.floorY + 0.16, 0, 0.01);
+  fk.boxM('bedSteel', b.wallX - b.midX, 0.03, 2 * b.halfIn - 0.02, (b.wallX + b.midX) / 2, b.floorY + 0.015, 0);
+  fk.box('frame', 0.12, 0.2, 0.5, b.wallX + 0.02, b.floorY + 0.16, 0, 0.012);
   const floorFront = fk.build('floor-front');
   const rod1 = strut(lib, tier, 'chrome', T.ram_d * 0.3), rod2 = strut(lib, tier, 'chrome', T.ram_d * 0.24);
   const sk = new Kit(lib, tier);
   sk.cyl('steel', T.stand_tube * 0.45, T.stand_tube * 0.45, sy + 0.1, d.standX, (sy + 0.1) / 2 + 0.02, standZ);
-  sk.box('steel', T.stand_foot, 0.025, T.stand_foot * 0.8, d.standX, 0.0125, standZ, 0.005);
+  sk.box('steel', T.stand_foot, 0.025, T.stand_foot * 0.8, d.standX, 0.0125, standZ, 0.008);
   const stand = sk.build('stand');
-  root.add(wall, floorFront, rod1, rod2, stand);
+  // sin tractor: las puntas de las mangueras cuelgan del peine con sus acoples
+  const hk = new Kit(lib, tier);
+  for (let i = 0; i < 7; i++) {
+    const t = hoseTop(i), zz = t[2], drop = 0.3 + (i % 3) * 0.05;
+    const pts: Vec[] = [t, [t[0] + 0.07, t[1] + 0.02, zz], [t[0] + 0.13, t[1] - 0.1, zz], [t[0] + 0.14, t[1] - drop, zz]];
+    if (i === 5) hk.sign(hoseGeometry(pts, 0.011, low), C.lampRed);
+    else if (i === 6) hk.sign(hoseGeometry(pts, 0.011, low), C.yellow);
+    else hk.hose('rubber', pts, i === 0 ? 0.016 : 0.012, { cast: false });
+    hk.cyl('steel', 0.017, 0.017, 0.06, t[0] + 0.14, t[1] - drop - 0.03, zz, 'y', 6, false, { cast: false });
+  }
+  const parked = hk.build('hoses:parked');
+  root.add(wall, floorFront, rod1, rod2, stand, parked);
 
   const half = b.travel / 2;
   const rig: TrailerRig = {
@@ -256,7 +426,7 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
       rear.setOpen(open);
       if (tarp) tarp.scale.x = 1 - 0.86 * open;
     },
-    setHitched(h) { stand.position.y = h ? T.stand_raise : 0; },
+    setHitched(h) { stand.position.y = h ? T.stand_raise : 0; parked.visible = !h; },
     run(dt, speed) { rear.run(dt, speed); },
   };
   rig.setPose(0, 0, 0);

@@ -104,3 +104,33 @@ describe('reglas', () => {
     }
   });
 });
+
+describe('avisos de cambios automáticos', () => {
+  it('cada aviso dice qué lo causó, para dejar la nota en la fila hasta que cambie', () => {
+    const prev = base();
+    const a = normalize(cfg, { ...prev, rear_unit: 'reloading_auger' }, prev);
+    expect(a.notices).toHaveLength(1);
+    expect(a.notices[0]).toMatchObject({ optionId: 'shaft_set', cause: 'rear_unit' });
+    const full = normalize(cfg, { model: 'TZP-39', suspension: 'hydraulic', tyres: '650_55_r26_5' }).selection;
+    const b = normalize(cfg, { ...full, model: 'TZP-46' }, full);
+    expect(b.notices.length).toBeGreaterThan(0);
+    for (const n of b.notices) expect(n.cause).toBe('model');
+  });
+
+  it('el aviso de recorte dice qué quedó, con los textos del JSON', () => {
+    const full = normalize(cfg, { model: 'TZP-39', suspension: 'hydraulic', tyres: '650_55_r26_5', steering_axle: true }).selection;
+    const r = normalize(cfg, { ...full, model: 'TZP-46' }, full);
+    const by = (id: string) => r.notices.find((n) => n.optionId === id)!.message;
+    const o = cfg.ui.options as Record<string, { label: string; values?: Record<string, { label: string } | string> }>;
+    const label = (id: string, v: string) => { const x = o[id].values![v]; return typeof x === 'string' ? x : x.label; };
+    // valor que no existe en el modelo nuevo: nombra el que se quitó y el que quedó
+    expect(by('tyres')).toContain(label('tyres', '650_55_r26_5'));
+    expect(by('tyres')).toContain(label('tyres', '560_60_r22_5'));
+    // opción entera que no aplica al modelo nuevo: nombra lo que se quitó y el modelo
+    expect(by('suspension')).toContain(label('suspension', 'hydraulic'));
+    expect(by('suspension')).toContain('ATLANT TZP-46');
+    expect(by('steering_axle')).toContain(o.steering_axle.label);
+    for (const n of r.notices) expect(n.message).not.toMatch(/[{}]/);
+  });
+});
+

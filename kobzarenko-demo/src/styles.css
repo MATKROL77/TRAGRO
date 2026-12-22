@@ -139,7 +139,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .seg-btn { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--c-primary); font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color var(--t), box-shadow var(--t); }
 .seg-btn[aria-pressed='true'], .seg-btn[aria-checked='true'] { background: var(--c-white); box-shadow: var(--shadow-sm), 0 0 0 1px rgb(38 40 28 / 0.12); }
 .popover { position: absolute; bottom: calc(100% + 12px); left: 0; min-width: 200px; display: grid; gap: 2px; padding: 6px; background: var(--c-white); border: var(--line); border-radius: var(--r); box-shadow: var(--shadow-lg); animation: pop-in 160ms var(--ease); }
-.popover.pop-right { left: auto; right: 0; min-width: 240px; }
+.popover.pop-right { left: auto; right: 0; min-width: 272px; }
 @keyframes pop-in { from { opacity: 0; transform: translateY(6px); } }
 .pop-item { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: transparent; text-align: left; font-size: 14px; font-weight: 600; color: var(--c-text); cursor: pointer; }
 .pop-item:hover { background: var(--soft-2); }
@@ -151,8 +151,8 @@ button { -webkit-tap-highlight-color: transparent; }
 .pop-switch[aria-checked='true'] .switch { background: var(--c-accent); }
 .pop-switch[aria-checked='true'] .switch::after { transform: translateX(14px); }
 .pop-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px 4px; font-size: 14px; font-weight: 600; border-top: var(--line); margin-top: 4px; }
-.pop-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; margin: 4px 6px 6px; background: var(--soft-2); border-radius: 10px; }
-.pop-seg .seg-btn { min-height: 44px; }
+.pop-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 3px; margin: 4px 6px 6px; background: var(--soft-2); border-radius: 10px; }
+.pop-seg .seg-btn { min-height: 44px; padding: 0 4px; }
 
 /* Compactación por niveles según el ancho del visor */
 @container (max-width: 760px) {
@@ -369,7 +369,7 @@ dialog.details::backdrop { background: rgb(10 25 22 / 0.12); backdrop-filter: no
 .price-total-row .amt { font-variant-numeric: tabular-nums; }
 .terms { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
 .sum-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: start; }
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 520.02px) {
   /* al desplazar el desglose, los datos de la planta quedan a la vista y el total siempre al pie */
   .sum-grid > :first-child { position: sticky; top: 0; }
   .sum-price .price-total-row { position: sticky; bottom: -1px; z-index: 1; padding-top: 10px; padding-bottom: 6px; background: var(--c-white); box-shadow: 0 -8px 12px -8px rgb(30 32 22 / 0.12); }
@@ -436,7 +436,7 @@ dialog.modal.wide { width: min(1260px, calc(100% - 32px)); }
 .cmpx-table .cmp-actions td { display: table-cell; }
 .cmpx-table .cmp-actions .btn { display: flex; width: 100%; margin-bottom: 6px; white-space: normal; }
 .cmpx-links { display: flex; flex-wrap: wrap; gap: 0 12px; }
-@media (max-width: 899.98px) {
+@media (max-width: 899.98px), (max-height: 520px) {
   .cmpx { --cmp-first: 116px; }
   .cmpx-table th, .cmpx-table td { width: 168px; }
 }
@@ -456,8 +456,6 @@ input[type='text']:focus, input[type='email']:focus, input[type='tel']:focus, te
 /* ---------- Barra móvil ---------- */
 .mbar { display: none; }
 
-/* Toast */
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 70; max-width: min(520px, calc(100% - 32px)); background: var(--c-primary); color: var(--c-white); padding: 12px 16px; border-radius: var(--r); box-shadow: var(--shadow-lg); font-size: 14px; }
 /* Diálogo de cotización */
 dialog.quote {
   width: min(560px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 16px; box-shadow: var(--shadow-lg); color: var(--c-text);
@@ -480,7 +478,7 @@ textarea { min-height: 88px; resize: vertical; }
 .quote-status.ok { color: var(--c-green-dark); }
 .quote-status.err { color: #a4161a; }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 520.02px) {
   /* Escritorio: el documento nunca se desplaza (el panel tiene su propio scroll); ningún foco mueve el encabezado. */
   html { height: 100%; overflow: hidden; overflow: clip; }
   body { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
@@ -488,7 +486,7 @@ textarea { min-height: 88px; resize: vertical; }
   .viewer, .panel { min-height: 0; }
 }
 
-@media (max-width: 899.98px) {
+@media (max-width: 899.98px), (max-height: 520px) {
   :root { --header-h: 54px; }
   .topbar { padding: 6px 12px; gap: 10px; }
   .brand-name, .concept-tag, .titles p { display: none; }
@@ -499,7 +497,7 @@ textarea { min-height: 88px; resize: vertical; }
   .share-btn { padding: 0; width: 44px; }
   .share-btn .ico { margin: 0; }
   .layout { grid-template-columns: minmax(0, 1fr); }
-  .viewer { height: 56vh; height: 56svh; }
+  .viewer { height: max(36vh, 232px); height: max(36svh, 232px); }
   .overlay { display: none; }
   .view-tools { bottom: 10px; max-width: calc(100% - 16px); }
   .help-pill { bottom: 70px; font-size: 12px; }
@@ -520,7 +518,6 @@ textarea { min-height: 88px; resize: vertical; }
   .bar-amount { font-size: 21px; font-weight: 700; line-height: 1.15; color: var(--c-primary); font-variant-numeric: tabular-nums; }
   .bar-disc { font-size: 11px; color: var(--c-text); font-weight: 600; line-height: 1.25; }
   .mbar .btn { min-height: 48px; }
-  .toast { bottom: calc(var(--mbar-h, 84px) + 12px); }
   dialog.modal.sheet, dialog.details { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 18px 18px 0 0; max-height: 85dvh; }
   dialog.modal.sheet[open] { animation: sheet-in 220ms var(--ease); }
   @keyframes sheet-in { from { transform: translateY(40px); opacity: 0; } }
@@ -569,7 +566,7 @@ textarea { min-height: 88px; resize: vertical; }
   .tb-action + .tb-sep { display: none; }
   .help-pill { bottom: 124px; }
 }
-@media (max-width: 899.98px) {
+@media (max-width: 899.98px), (max-height: 520px) {
   .action-hud { top: 10px; left: 10px; right: 10px; justify-content: flex-start; }
   .ah-chip { justify-items: start; max-width: calc(100% - 128px); padding: 6px 10px; text-align: left; }
   .ah-main { font-size: 12px; }
@@ -586,7 +583,7 @@ textarea { min-height: 88px; resize: vertical; }
 .cmpx-table thead th.is-current { background: #eef5f3; }
 .cmpx-table thead th.sticky { z-index: 4; }
 .cmpx-table tbody .sticky { z-index: 2; }
-@media (max-width: 899.98px) {
+@media (max-width: 899.98px), (max-height: 520px) {
   .cmpx .cmp-scroll { max-height: 62vh; }
   .cmpx-table thead .cmpx-thumb, .cmpx-table thead .cmpx-empty-note { display: none; }
   .cmpx-table .cmpx-total { font-size: 16px; }
@@ -611,7 +608,7 @@ textarea { min-height: 88px; resize: vertical; }
 .gpu-panel .spinner { width: 28px; height: 28px; border: 3px solid rgb(38 40 28 / 0.2); border-top-color: var(--c-primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
 
 /* F-006: en teléfonos (320–412 px) la fila de pasos y la barra del visor entran en el ancho, sin scroll lateral */
-@media (max-width: 899.98px) {
+@media (max-width: 899.98px), (max-height: 520px) {
   .layout > *, .panel { min-width: 0; }
   .steps-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); overflow-x: visible; max-width: 100%; }
   .step-btn { padding: 4px 0; min-width: 0; }
@@ -623,22 +620,198 @@ textarea { min-height: 88px; resize: vertical; }
   .tb-btn.tb-icon { width: 38px; }
   .view-tools { max-width: calc(100% - 12px); }
 }
-@media (max-width: 899.98px) {
+@media (max-width: 899.98px), (max-height: 520px) {
   .mbar { grid-template-columns: minmax(0, 1fr) minmax(0, max-content); max-width: 100vw; }
   .mbar > *, .steps-foot > * { min-width: 0; }
   .mbar .btn-primary, .steps-foot .btn-primary { max-width: 100%; white-space: normal; line-height: 1.15; text-align: center; }
 }
-@media (max-width: 899.98px) {
+@media (max-width: 899.98px), (max-height: 520px) {
   .opt-cards > *, .opt-card, .card-top { min-width: 0; }
   .opt-cards .chip-price { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 }
 
-/* Aviso "Your last configuration was restored": arriba al centro en escritorio; en celular sobre la barra inferior (sin tapar Order) */
-.restore-note { position: fixed; left: 50%; top: 76px; transform: translateX(-50%); z-index: 65; display: flex; align-items: center; gap: 8px; max-width: min(520px, calc(100% - 24px)); padding: 6px 6px 6px 14px; border-radius: 14px; background: var(--c-primary); color: #fff; font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow-lg, 0 12px 32px rgb(30 32 22 / 0.25)); }
-.restore-note > span { min-width: 0; }
-.restore-note .btn { flex: none; min-height: 36px; padding: 0 12px; background: #fff; color: var(--c-primary); border-color: #fff; }
-.restore-x { flex: none; width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: #fff; font-size: 16px; cursor: pointer; }
-.restore-x:hover { background: rgb(255 255 255 / 0.12); }
-@media (max-width: 899.98px) {
-  .restore-note { top: auto; bottom: calc(var(--mbar-h, 84px) + 12px); font-size: 13px; }
+/* ---------- Avisos apilados (#toast es la pila; cada aviso es .toast-item) ---------- */
+/* Escritorio: arriba, a la derecha de la tarjeta de precio (no tapa la barra del visor ni el botón principal). */
+.toast { position: fixed; z-index: 70; top: calc(var(--header-h) + 14px); left: calc(28px + clamp(300px, (100vw - var(--panel-w)) * 0.4, 360px)); right: calc(var(--panel-w) + 14px); display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.toast:empty { display: none; }
+.toast-item { pointer-events: auto; display: flex; align-items: flex-start; gap: 4px; max-width: min(540px, 100%); padding: 4px 4px 4px 14px; border-radius: 14px; background: var(--c-primary); color: #fff; font-size: 13.5px; font-weight: 600; line-height: 1.4; box-shadow: var(--shadow-lg); animation: pop-in 180ms var(--ease); }
+.toast-text { display: grid; gap: 4px; min-width: 0; padding: 8px 6px 8px 0; align-self: center; }
+.toast-text p { margin: 0; overflow-wrap: anywhere; }
+.toast-action { flex: none; align-self: center; min-height: 44px; padding: 0 14px; background: #fff; color: var(--c-primary); border-color: #fff; }
+.toast-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #fff; cursor: pointer; }
+.toast-x:hover { background: rgb(255 255 255 / 0.14); }
+.toast-x:focus-visible, .toast-action:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.toast-action:focus-visible { outline-color: var(--c-accent); }
+dialog > .toast { top: 12px; left: 50%; right: auto; bottom: auto; transform: translateX(-50%); width: min(540px, calc(100vw - 24px)); }
+.viewer > .toast { position: absolute; top: 14px; left: 14px; right: 14px; bottom: auto; }
+@media (min-width: 900px) and (min-height: 520.02px) {
+  /* con "See it in action" o la pastilla de actualización a la vista, la pila baja un renglón */
+  html:has(#action-hud:not([hidden])) body > .toast, html:has(.rebuild-pill:not([hidden])) body > .toast { top: calc(var(--header-h) + 88px); }
 }
+@media (min-width: 900px) and (max-width: 1099.98px) and (min-height: 520.02px) {
+  /* visor angosto: no hay lugar al lado de la tarjeta; la pila va sobre la barra del visor y el botón Compare */
+  body > .toast, html:has(#action-hud:not([hidden])) body > .toast, html:has(.rebuild-pill:not([hidden])) body > .toast { top: auto; bottom: 144px; left: 14px; }
+}
+@media (max-width: 899.98px), (max-height: 520px) {
+  body > .toast { top: auto; left: 10px; right: 10px; bottom: calc(var(--mbar-h, 84px) + 10px); }
+}
+
+/* ---------- Menú general de la cabecera ---------- */
+.menu-anchor { position: relative; flex: none; }
+.menu-btn[aria-expanded='true'] { background: var(--soft); }
+.popover.pop-down { top: calc(100% + 8px); bottom: auto; left: auto; right: 0; min-width: 272px; z-index: 40; }
+.pop-label { flex: 1; min-width: 0; }
+.pop-kbd, .keys-list kbd { display: inline-block; min-width: 26px; padding: 4px 7px; border: 1px solid #cdd1c6; border-bottom-width: 2px; border-radius: 6px; background: var(--soft-2); color: var(--c-text); font: 600 12px/1.1 var(--font); text-align: center; white-space: nowrap; }
+@media (hover: none) { .pop-kbd { display: none; } }
+.keys-list { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); font-size: 14px; }
+.keys-list dt, .keys-list dd { margin: 0; padding: 9px 0; border-bottom: var(--line); display: flex; align-items: center; min-height: 44px; }
+.keys-list dt { padding-right: 20px; white-space: nowrap; }
+.keys-sep { margin: 0 5px; color: var(--muted); font-size: 12px; }
+
+/* ---------- Opciones: candado en las bloqueadas y nota fija de un cambio automático ---------- */
+.card-lock { display: none; flex: none; color: var(--muted); }
+.opt-card.is-off .card-lock { display: block; }
+.opt-card.is-off .radio-dot { display: none; }
+.opt-note.is-auto { align-items: flex-start; padding: 8px 10px; border-radius: var(--r-sm); background: #fdf3dc; color: #5a4608; line-height: 1.4; }
+.opt-note { align-items: flex-start; }
+.opt-note .ico { flex: none; margin-top: 2px; }
+
+/* ---------- Precios ocultos ---------- */
+.pcard-amount.is-request { font-size: 22px; line-height: 1.5; letter-spacing: -0.01em; }
+.cmpx-total.is-request { font-size: 15px; }
+
+/* ---------- Tarjeta de precio compacta (plegada): quedan el importe y los botones; se van los datos y los links ---------- */
+.pcard.is-collapsed .pcard-more { display: grid; margin-top: 10px; }
+.pcard.is-collapsed .pcard-kpis, .pcard.is-collapsed .pcard-links { display: none; }
+@media (min-width: 900px) and (max-width: 1279.98px) {
+  /* ventanas chicas: el panel cede ancho al visor */
+  :root { --panel-w: clamp(340px, 34vw, 420px); }
+}
+
+/* ---------- Pantalla de carga ---------- */
+.load-art { display: block; width: clamp(150px, 36%, 250px); color: var(--c-primary); opacity: 0.82; }
+.load-art .ico { width: 100%; height: auto; }
+.load-row { display: flex; align-items: center; gap: 10px; }
+.load-pct { min-width: 4ch; font-size: 13px; font-weight: 700; color: var(--c-primary); font-variant-numeric: tabular-nums; }
+.load-pct:empty, .placeholder.is-fallback .load-row, .placeholder.is-fallback .load-art { display: none; }
+
+/* ---------- Resumen para llevar (modal y paso 5) ---------- */
+.sum-meta { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0 0 12px; }
+.summary .sum-meta, .sum-meta { grid-template-columns: none; }
+.sum-meta > div { display: grid; gap: 1px; }
+.sum-meta dt { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.sum-meta dd { margin: 0; font-size: 14px; font-weight: 700; color: var(--c-primary); }
+.sum-meta .sum-number { font-size: 17px; letter-spacing: 0.05em; font-variant-numeric: tabular-nums; }
+.sum-views { margin: 0 0 12px; }
+.sum-views-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sum-views-grid:empty, .sum-views-status:empty { display: none; }
+.sum-view { position: relative; overflow: hidden; border-radius: 10px; background: var(--c-scene-bg); aspect-ratio: 16 / 10; }
+.sum-view:first-child { grid-column: 1 / -1; }
+.sum-view img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sum-view-tag { position: absolute; left: 6px; bottom: 6px; padding: 3px 8px; border-radius: var(--r-pill); background: rgb(18 18 18 / 0.66); color: #fff; font-size: 11px; font-weight: 600; }
+.sum-views-status { margin: 0; padding: 14px; border: 1px dashed #cdd1c6; border-radius: 10px; font-size: 12.5px; color: var(--muted); text-align: center; }
+.sum-sub { margin: 14px 0 6px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.sum-right > .sum-sub:first-child { margin-top: 0; }
+.summary .sum-price, .sum-right .sum-price { margin-top: 16px; }
+.sum-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.summary .sum-actions .btn { margin-top: 0; }
+.summary-modal .sum-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.sum-left .terms { margin-top: 0; }
+.btn .ico { flex: none; }
+
+/* ---------- Compartir ---------- */
+.share-number { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+.share-number b { color: var(--c-primary); letter-spacing: 0.04em; }
+.share-more { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* ---------- Pedido: tilde propio del consentimiento, errores y panel de confirmación ---------- */
+.field .check.consent { position: relative; display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 10px 0; font-size: 13.5px; font-weight: 400; line-height: 1.4; cursor: pointer; }
+.check.consent .check-box { flex: none; margin-top: 0; }
+.check.consent:hover .check-box { border-color: var(--c-accent); }
+.check.consent input:focus-visible + .check-box { outline: var(--focus); outline-offset: 2px; }
+.check.consent input[aria-invalid='true'] + .check-box { border-color: #a4161a; }
+.quote-status:empty { display: none; }
+.quote-status.err { padding: 10px 12px; border-radius: var(--r-sm); background: #fdecec; }
+.quote-done { justify-items: start; }
+.quote-done h2 { outline: none; }
+.quote-done-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #e3f4ec; color: var(--c-green-dark); }
+.quote-status.quote-ref { display: grid; gap: 2px; width: 100%; padding: 12px 14px; border: 1px solid var(--c-accent); border-radius: var(--r); background: var(--soft); color: var(--c-text); font-weight: 400; }
+.quote-ref-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.quote-ref-id { font: 700 15px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--c-primary); overflow-wrap: anywhere; user-select: all; }
+.quote-ref-number { font-size: 13px; font-weight: 600; color: var(--muted); }
+.quote-next-title { margin: 0; font-size: 14px; color: var(--c-primary); }
+.quote-next { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; }
+.quote-done .quote-actions { width: 100%; }
+
+/* ---------- Celular: visor corto y panel compacto (dos tarjetas de opción a la vista sin desplazar) ---------- */
+@media (max-width: 899.98px), (max-height: 520px) {
+  .tabs { padding: 0 12px; }
+  .steps-nav { display: flex; gap: 2px; padding: 6px 10px; }
+  .steps-nav li { flex: none; min-width: 0; }
+  .steps-nav li:has([aria-current='step']) { flex: 1; }
+  .step-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 9px; }
+  .step-btn[aria-current='step'] { justify-content: flex-start; background: var(--soft); }
+  .step-btn .step-num { flex: none; }
+  .step-btn .step-label { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+  .step-btn:not([aria-current='step']) .step-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .step-head { padding: 10px 0 2px; }
+  .step-kicker { display: none; }
+  .step-title { font-size: 18px; }
+  .step-sub { margin-top: 2px; font-size: 13px; }
+  .step-sec { padding-top: 8px; gap: 14px; }
+  .model-card .card-body { min-height: 0; }
+  .bar-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-amount.is-request { font-size: 16px; line-height: 1.5; }
+  .load-logo { width: 158px; height: 30px; }
+  .load-art { width: clamp(120px, 34%, 180px); }
+  .placeholder { gap: 10px; }
+  .summary-modal .sum-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Pantallas bajas y anchas (celular horizontal): visor a la izquierda, panel a la derecha, barra de precio al pie del panel ---------- */
+@media (max-height: 520px) and (min-width: 560px) and (orientation: landscape) {
+  :root { --header-h: 46px; --panel-w: clamp(280px, 42vw, 400px); }
+  html { height: 100%; overflow: hidden; overflow: clip; }
+  body { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+  .topbar { min-height: var(--header-h); padding: 1px 10px; }
+  .layout { grid-template-columns: minmax(0, 1fr) var(--panel-w); min-height: 0; }
+  .viewer { height: auto; min-height: 0; }
+  .panel { min-height: 0; border-left: var(--line); }
+  .tabs { position: static; }
+  .steps-nav { padding: 2px 8px; }
+  .pane-scroll, .pane-tech { overflow-y: auto; }
+  .mbar { left: auto; width: var(--panel-w); padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); border-left: var(--line); box-shadow: none; }
+  .mbar .bar-price { min-height: 44px; }
+  .mbar .btn { min-height: 44px; }
+  .bar-amount { font-size: 18px; }
+  /* barra del visor en una sola fila, solo íconos */
+  .view-tools { bottom: 6px; }
+  .tb { padding: 3px; }
+  .tb .tb-action { position: static; padding: 0; justify-content: center; box-shadow: none; }
+  .tb .tb-action .tb-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tb-action + .tb-sep { display: block; }
+  .tb .popover { max-height: calc(100dvh - var(--header-h) - 76px); overflow-y: auto; }
+  /* la ayuda de gestos va arriba, fuera de la máquina */
+  .help-pill { top: 10px; bottom: auto; left: 10px; transform: none; max-width: calc(100% - 150px); white-space: normal; line-height: 1.3; }
+  .compare-fab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .compare-fab { width: 44px; padding: 0; justify-content: center; }
+  body > .toast { top: calc(var(--header-h) + 10px); bottom: auto; left: 10px; right: calc(var(--panel-w) + 10px); }
+  dialog.modal.sheet, dialog.details { max-height: 96dvh; }
+}
+
+/* Visor angosto (celular vertical): "See it in action" sube a la fila de arriba, junto a Compare, y la barra queda
+   sola abajo: el rectángulo libre para la máquina crece un tercio. */
+@container (max-width: 540px) {
+  .view-tools { inset: 0; transform: none; max-width: none; display: flex; align-items: flex-end; justify-content: center; padding: 0 8px 10px; pointer-events: none; }
+  /* sin desenfoque de fondo: crearía un bloque contenedor y el botón no podría salir de la barra */
+  .tb { position: static; max-width: 100%; pointer-events: auto; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgb(255 255 255 / 0.95); }
+  .tb .tb-action { top: 10px; left: 10px; bottom: auto; pointer-events: auto; }
+  .help-pill { bottom: 72px; }
+  .action-hud { top: 62px; }
+  .ah-chip { max-width: 100%; }
+}
+@media (max-width: 899.98px) and (max-height: 800px), (max-height: 520px) {
+  /* pantallas bajas: el subtítulo del paso cede su lugar a las opciones */
+  .step-sub { display: none; }
+}
+.field-row > .field { align-content: start; }

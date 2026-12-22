@@ -126,8 +126,9 @@ export function mountSteps(root: HTMLElement, cfg: KzConfig, handlers: StepsHand
   go(0, false);
 
   return {
-    update(sel: Selection) {
-      for (const b of bindings) b.sync(sel);
+    /** noteOf: nota fija de la fila de una opción que cambió sola ('' si no hay). */
+    update(sel: Selection, noteOf: (id: string) => string = () => '') {
+      for (const b of bindings) b.sync(sel, noteOf(b.opt.id));
       tech.update(sel);
     },
     summaryRoot: finishExtra,

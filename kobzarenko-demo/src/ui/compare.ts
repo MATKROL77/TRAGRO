@@ -3,10 +3,11 @@
 import type { KzConfig, Selection } from '../config/types';
 import { column, compareSections, type CmpColumn } from '../core/compare-rows';
 import { SLOTS, type CompareStore, type Slot } from '../core/compare-store';
-import { moneyDelta, money, t } from '../core/text';
+import { moneyDelta, t } from '../core/text';
 import { h } from './dom';
 import { modelsTable } from './dialogs';
 import { copyText, createModal, type Modal } from './modal';
+import { pricesHidden, totalText } from './prices';
 import { encodeSelection } from './url-state';
 import type { PriceResult } from '../core/price';
 
@@ -86,6 +87,7 @@ function render(cfg: KzConfig, deps: CompareDeps, replace = false) {
   }
 
   const store = deps.store;
+  const hide = pricesHidden();
   const saved = store.list();
   const cur = deps.state();
   const panel = h('div', { role: 'tabpanel', id: 'cmpx-panel-mine', 'aria-labelledby': 'cmpx-tab-mine', class: 'cmpx' });
@@ -147,7 +149,7 @@ function render(cfg: KzConfig, deps: CompareDeps, replace = false) {
       thead.append(h('th', { scope: 'col', class: 'is-current', 'data-col': 'current' },
         live,
         h('span', { class: 'cmpx-name', text: c.label }),
-        h('span', { class: 'cmpx-total', 'data-total': money(cfg, c.price.total), text: money(cfg, c.price.total) })));
+        h('span', { class: 'cmpx-total', 'data-total': totalText(cfg, c.price.total), text: totalText(cfg, c.price.total) })));
       const td = h('td', { class: 'is-current' });
       for (const s of SLOTS) {
         const b = h('button', { type: 'button', class: 'btn btn-ghost btn-sm', 'data-save-slot': s, text: M('save_as', { slot: s }) }) as HTMLButtonElement;
@@ -177,8 +179,8 @@ function render(cfg: KzConfig, deps: CompareDeps, replace = false) {
       thumb,
       h('span', { class: 'cmpx-slot', text: slot }),
       name,
-      h('span', { class: 'cmpx-total', 'data-total': money(cfg, col.price.total), text: money(cfg, col.price.total) }),
-      h('span', { class: `cmpx-delta${delta > 0 ? ' up' : delta < 0 ? ' down' : ''}`, 'data-delta': String(delta), text: delta ? M('vs_current', { delta: moneyDelta(cfg, delta) }) : M('same_as_current') })));
+      h('span', { class: 'cmpx-total', 'data-total': totalText(cfg, col.price.total), text: totalText(cfg, col.price.total) }),
+      hide ? null : h('span', { class: `cmpx-delta${delta > 0 ? ' up' : delta < 0 ? ' down' : ''}`, 'data-delta': String(delta), text: delta ? M('vs_current', { delta: moneyDelta(cfg, delta) }) : M('same_as_current') })));
     const td = h('td', { 'data-col': slot });
     const load = h('button', { type: 'button', class: 'btn btn-primary btn-sm', 'data-load': slot, text: M('load') }) as HTMLButtonElement;
     load.addEventListener('click', () => {
@@ -219,7 +221,7 @@ function render(cfg: KzConfig, deps: CompareDeps, replace = false) {
 
   const tbody = h('tbody');
   const n = cols.length;
-  for (const sec of compareSections(cfg, cols)) {
+  for (const sec of compareSections(cfg, cols, hide)) {
     const visible = sec.rows.filter((r) => !diffOnly || (n > 1 && r.differs));
     if (!visible.length) continue;
     tbody.append(h('tr', { class: 'cmpx-sec' }, h('th', { scope: 'rowgroup', colspan: order.length + 1 }, h('span', { class: 'cmpx-sec-label', text: sec.title }))));
@@ -237,6 +239,6 @@ function render(cfg: KzConfig, deps: CompareDeps, replace = false) {
   tbody.append(actions);
   const scroller = h('div', { class: 'cmp-scroll', tabindex: 0, role: 'region', 'aria-label': M('title') },
     h('table', { class: 'cmp cmpx-table' }, h('thead', {}, thead), tbody));
-  panel.append(h('div', { class: 'cmp-wrap' }, scroller), h('p', { class: 'cmp-legend', text: t(cfg, 'price.disclaimer') }));
+  panel.append(h('div', { class: 'cmp-wrap' }, scroller), h('p', { class: 'cmp-legend', text: t(cfg, hide ? 'price.hidden_note' : 'price.disclaimer') }));
   m.body.replaceChildren(tabs, panel);
 }

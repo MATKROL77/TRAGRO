@@ -1,4 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
+import { CONFIG } from '../src/config';
+import { CONFIG_NUMBER_RE, configNumber } from '../src/core/config-id';
 import worker, { handleQuote, type Deps, type Env } from '../src/worker/index';
 
 const ORIGIN = 'https://kobzarenko-tzp-demo.example.workers.dev';
@@ -49,17 +51,53 @@ describe('POST /api/quote', () => {
     const { env, rows } = fakeEnv();
     const res = await handleQuote(req(validBody()), env, deps);
     expect(res.status).toBe(201);
-    expect(await res.json()).toEqual({ id: '00000000-0000-4000-8000-000000000001' });
+    const body = await res.json() as { id: string; configNumber: string };
+    expect(body.id).toBe('00000000-0000-4000-8000-000000000001');
+    expect(body.configNumber).toBe(configNumber(CONFIG, { model: 'TZP-27', extensions: true }));
     expect(rows).toHaveLength(1);
     const [sql, id, , configJson, priceJson, clientTotal, serverTotal, differ, name] = rows[0] as [string, string, string, string, string, number, number, number, string];
     expect(sql).toMatch(/INSERT INTO quotes/);
     expect(id).toBe('00000000-0000-4000-8000-000000000001');
     expect(JSON.parse(configJson).model).toBe('TZP-27');
     expect(JSON.parse(priceJson).total).toBe(40600);
+    expect(JSON.parse(priceJson).configNumber).toBe(body.configNumber);
     expect(clientTotal).toBe(40600);
     expect(serverTotal).toBe(40600);
     expect(differ).toBe(0);
     expect(name).toBe('Test Person');
+  });
+
+  it('número de configuración: opcional, lo recalcula el servidor y uno mal formado da 400 en ese campo', async () => {
+    const mine = configNumber(CONFIG, { model: 'TZP-27', extensions: true });
+    expect(mine).toMatch(CONFIG_NUMBER_RE);
+    // el del cliente coincide: no se guarda aparte
+    const a = fakeEnv();
+    const ra = await handleQuote(req(validBody({ configNumber: mine })), a.env, deps);
+    expect(ra.status).toBe(201);
+    expect(await ra.json()).toMatchObject({ configNumber: mine });
+    expect(JSON.parse((a.rows[0] as string[])[4])).not.toHaveProperty('clientConfigNumber');
+    // el del cliente es de otra configuración: vale el del servidor y queda registrado el recibido
+    const other = configNumber(CONFIG, { model: 'TZP-46' });
+    const b = fakeEnv();
+    const rb = await handleQuote(req(validBody({ configNumber: other })), b.env, deps);
+    expect(await rb.json()).toMatchObject({ configNumber: mine });
+    expect(JSON.parse((b.rows[0] as string[])[4])).toMatchObject({ configNumber: mine, clientConfigNumber: other });
+    // mal formado: 400 con el campo
+    for (const bad of ['KZ-123', 'kz-fzcxtrz', 42, 'KZ-OOOOOOO']) {
+      const c = fakeEnv();
+      const rc = await handleQuote(req(validBody({ configNumber: bad })), c.env, deps);
+      expect(rc.status).toBe(400);
+      expect(await rc.json()).toMatchObject({ error: 'invalid', fields: ['configNumber'] });
+      expect(c.rows).toHaveLength(0);
+    }
+  });
+
+  it('el email lleva el número de configuración', async () => {
+    const { env, sent } = fakeEnv({ email: true });
+    await handleQuote(req(validBody()), env, deps);
+    const raw = (sent[0] as { raw: string }).raw;
+    const text = Buffer.from(raw.split('\r\n\r\n')[2].replace(/\r\n/g, ''), 'base64').toString('utf8');
+    expect(text).toContain(configNumber(CONFIG, { model: 'TZP-27', extensions: true }));
   });
 
   it('marca si los totales difieren', async () => {

@@ -15,6 +15,7 @@
     "sync-config": "node scripts/sync-config.mjs"
   },
   "dependencies": {
+    "jspdf": "4.2.1",
     "three": "0.170.0"
   },
   "devDependencies": {
