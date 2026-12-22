@@ -62,7 +62,7 @@ export function mountPriceCard(host: HTMLElement, cfg: FiboConfig, live: HTMLEle
   const quoteButton = h('button', { type: 'button', class: 'btn btn-primary', id: 'quote-button', 'aria-haspopup': 'dialog', text: t(cfg, 'quote.button') }) as HTMLButtonElement;
   const card = h('section', { class: 'pcard', id: 'pricebox', 'aria-labelledby': 'price-heading' },
     h('div', { class: 'pcard-top' },
-      h('div', {}, h('h2', { class: 'pcard-label', id: 'price-heading', text: t(cfg, 'price.indicative') }), amount),
+      h('div', {}, h('h2', { class: 'sr-only', id: 'price-heading', text: t(cfg, 'price.indicative') }), amount),
       collapse),
     h('p', { class: 'disclaimer', id: 'price-disclaimer', text: t(cfg, 'price.disclaimer') }),
     h('div', { class: 'pcard-more', id: 'pcard-more' },
@@ -103,7 +103,7 @@ export function mountPriceCard(host: HTMLElement, cfg: FiboConfig, live: HTMLEle
   // ---- Barra inferior (celular) ----
   const barAmount = h('span', { class: 'bar-amount', id: 'bar-total' });
   const barPrice = h('button', { type: 'button', class: 'bar-price', 'aria-haspopup': 'dialog', 'aria-label': t(cfg, 'price.details') },
-    h('span', { class: 'bar-label', text: t(cfg, 'price.indicative') }), barAmount,
+    barAmount,
     h('span', { class: 'bar-disc', id: 'bar-disclaimer', text: t(cfg, 'price.disclaimer') })) as HTMLButtonElement;
   const barPrimary = h('button', { type: 'button', class: 'btn btn-primary', id: 'bar-primary' }) as HTMLButtonElement;
   const bar = h('div', { class: 'mbar', id: 'mbar' }, barPrice, barPrimary);
