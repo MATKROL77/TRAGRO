@@ -310,6 +310,16 @@ Se hace con auditoras independientes que no ven el razonamiento de quien constru
 - **El precio animado tarda ~1 s en converger**: las pruebas esperan a que se estabilice antes de comparar.
 - **En este contenedor el render es por software**: los tiempos sirven para comparar, no como valor absoluto. El primer toque automatizado después de cargar puede fallar por la estabilidad de la herramienta, no de la app.
 - **Los mensajes entre sesiones pueden llegar con 20 minutos o más de demora**, y el límite de uso puede cortar sesiones hijas. Si algo urgente no se confirmó, reenviarlo con prioridad `now`. Si una sesión hija se cortó, reactivarla.
+- **Lecciones del proyecto Kobzarenko TZP** (rama `claude/demo-kobzarenko`):
+  - **Al copiar la base, no copiar `docs/`, `auditoria/` ni `public/models|basis`**: son capturas y medios de otro proyecto (más de 130 MB) y después no se pueden borrar sin permiso.
+  - **Cada proyecto con sus propios recursos**: D1, KV y también el `namespace_id` del limitador de pedidos. Copiar el de la base hace que dos demos compartan el contador.
+  - **Verificar las claves de texto**: después de adaptar la interfaz, un script que recorra cada `t(cfg, 'clave')` y confirme que existe evita textos crudos en pantalla.
+  - **Una regla que agrega una opción paga tiene que soltarla**: si el cliente vuelve a la opción que no la necesita, el extra se quita con aviso; si no, queda cobrado sin que lo haya pedido.
+  - **El e2e corre contra `dist/`**: después de tocar código hay que rearmar (`npm run verificar`), no solo `npm run e2e`, o se prueba la versión vieja.
+  - **Capturas del e2e en JPG**, no en PNG: 60 capturas en PNG pesan más de 50 MB por corrida.
+  - **Encuadre con tarjeta flotante**: una máquina larga (tractor más remolque) queda chica si la tarjeta de precio se esquiva siempre por el costado. Cada vista tiene que elegir cómo esquivarla (por arriba o por el costado) según qué deja el sujeto más grande, como en el configurador de semirremolques.
+  - **Mirar cómo trabaja la máquina real antes de dibujar un accesorio**: el sinfín de recarga descarga al costado, no hacia atrás. Lo que no esté publicado se anota como supuesto.
+  - **Justo después de publicar, los medios en KV pueden dar 404 unos segundos**: verificar la red otra vez antes de reportarlo como defecto.
 - **Lo que pidió el usuario en fibo** (se aplica a todos):
   - precio flotante, no abajo del panel;
   - barra de controles flotante sobre el visor;

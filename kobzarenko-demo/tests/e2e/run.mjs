@@ -102,7 +102,7 @@ async function desktop(browser) {
   await ready(page);
   check(true, `escena 3D lista en ${Date.now() - t0} ms`);
   await settle(page, 1500);
-  await page.screenshot({ path: `${shots}/desktop-1-inicio.png` });
+  await page.screenshot({ path: `${shots}/desktop-1-inicio.jpg`, quality: 82 });
   check(JSON.stringify(await page.evaluate(() => window.__kz.collisions())) === '[]', 'TZP-39 por defecto: ninguna pieza atraviesa otra');
 
   // KPIs y pasos
@@ -169,7 +169,7 @@ async function desktop(browser) {
   check((await page.locator('#toast').innerText()).includes(msg) && (await page.locator('#live').innerText()).includes(msg), 'la regla avisa (aviso visible y región viva)');
   check(await total(page) === fmt(70700), 'TZP-39 + esparcidor + cardanes = €70,700');
   await settle(page, 1200);
-  await page.screenshot({ path: `${shots}/desktop-2-esparcidor.png` });
+  await page.screenshot({ path: `${shots}/desktop-2-esparcidor.jpg`, quality: 82 });
   await page.locator('label[for="opt-rear_unit-tailgate"]').click();
   check(!(await page.locator('#opt-shaft_set').isChecked()) && !(await page.locator('#opt-shaft_set').isDisabled()) && (await page.locator('#toast').innerText()).includes(CFG.ui.messages.shaft_set_removed), 'de vuelta al portón: los cardanes se quitan con aviso y quedan libres');
   check(await total(page) === fmt(55500), 'sin cardanes vuelve a €55,500');
@@ -184,7 +184,7 @@ async function desktop(browser) {
   await step(page, 'running_gear');
   check(!(await page.locator('#row-suspension').isVisible()) || await page.locator('#opt-suspension-hydraulic').isDisabled(), 'TZP-46: suspensión hidráulica no disponible');
   await settle(page, 1200);
-  await page.screenshot({ path: `${shots}/desktop-3-tzp46-tren.png` });
+  await page.screenshot({ path: `${shots}/desktop-3-tzp46-tren.jpg`, quality: 82 });
 
   // Capturas por paso con un modelo cargado
   await page.evaluate(() => window.__kz.set({ model: 'TZP-27', rear_unit: 'reloading_auger', extensions: true, cover: 'guides', tyres: '710_50_r26_5' }));
@@ -194,7 +194,7 @@ async function desktop(browser) {
     await settle(page, 1300);
     const f = await page.evaluate(() => window.__kz.frame?.());
     check(!f || f.ok !== false, `paso ${st.id}: el remolque queda encuadrado en la zona libre del visor`);
-    await page.screenshot({ path: `${shots}/desktop-4-paso-${i + 1}-${st.id}.png` });
+    await page.screenshot({ path: `${shots}/desktop-4-paso-${i + 1}-${st.id}.jpg`, quality: 82 });
   }
 
   // Pedido: validación, envío y registro en D1
@@ -213,7 +213,7 @@ async function desktop(browser) {
   await page.fill('#q-country', 'Ukraine');
   await page.fill('#q-message', 'Automated test');
   check(await page.locator('dialog.quote .field-error:visible').count() === 0, 'pedido: formulario completo sin errores');
-  await page.screenshot({ path: `${shots}/desktop-5-pedido.png` });
+  await page.screenshot({ path: `${shots}/desktop-5-pedido.jpg`, quality: 82 });
   await page.locator('dialog.quote button[type=submit]').click();
   await page.locator('.quote-status.ok').waitFor({ timeout: 15000 });
   const id = ((await page.locator('.quote-status.ok').innerText()).match(/[0-9a-f-]{36}/) ?? [])[0];
@@ -235,7 +235,7 @@ async function desktop(browser) {
   const lines = await page.locator('#price-details [data-line]').allInnerTexts();
   check(lines.some((l) => l.includes('€39,000')) && lines.some((l) => l.includes('€9,500')) && lines.some((l) => l.includes('€1,200')), 'detalle de precio: base, sinfín y cardanes');
   await settle(page, 300);
-  await page.screenshot({ path: `${shots}/desktop-6-detalle-precio.png` });
+  await page.screenshot({ path: `${shots}/desktop-6-detalle-precio.jpg`, quality: 82 });
   await page.keyboard.press('Escape');
 
   // Comparador: guardar A y B, modelos y "Select this model"
@@ -250,10 +250,10 @@ async function desktop(browser) {
   const cols = await page.locator('#compare .cmpx-total').evaluateAll((els) => els.map((e) => e.dataset.total));
   check(cols.length === 3 && cols[0] === fmt(32000) && cols[1] === fmt(49700) && cols[2] === fmt(66000 + 16000 + 2500), `comparador: actual, A y B con sus totales (${cols.join(' · ')})`);
   await settle(page, 300);
-  await page.screenshot({ path: `${shots}/desktop-7-comparador.png` });
+  await page.screenshot({ path: `${shots}/desktop-7-comparador.jpg`, quality: 82 });
   await page.locator('#cmpx-tab-models').click();
   check(await page.locator('[data-select-model]').count() === 7, 'comparador: tabla con los siete modelos');
-  await page.screenshot({ path: `${shots}/desktop-8-modelos.png` });
+  await page.screenshot({ path: `${shots}/desktop-8-modelos.jpg`, quality: 82 });
   await page.locator('[data-select-model=TZP-35-3]').click();
   check((await sel(page)).model === 'TZP-35-3' && await total(page) === fmt(52500), 'comparador: "Select this model" cambia el modelo');
 
@@ -263,7 +263,7 @@ async function desktop(browser) {
   await page.locator('#summary-modal').waitFor();
   check((await page.locator('#summary-modal dd[data-key=model]').innerText()).includes('TZP-35-3'), 'resumen con el modelo elegido');
   await settle(page, 300);
-  await page.screenshot({ path: `${shots}/desktop-9-resumen.png` });
+  await page.screenshot({ path: `${shots}/desktop-9-resumen.jpg`, quality: 82 });
   await page.locator('#summary-share').click();
   const shared = await page.locator('#share-url').inputValue();
   check(shared.includes('model=TZP-35-3') && shared.includes('rear_unit=manure_spreader_discs') && !/[?&](name|email)=/.test(shared), `enlace con la configuración (${shared.slice(shared.indexOf('?'))})`);
@@ -280,7 +280,7 @@ async function desktop(browser) {
   await page.locator('#tab-technical').click();
   const tech = await page.locator('#pane-technical [data-row]').count();
   check(tech >= 15 && (await page.locator('#pane-technical [data-row=payload] td').first().innerText()).includes('29,200'), `datos técnicos: ${tech} filas con el estado de cada dato`);
-  await page.screenshot({ path: `${shots}/desktop-10-datos-tecnicos.png` });
+  await page.screenshot({ path: `${shots}/desktop-10-datos-tecnicos.jpg`, quality: 82 });
   await page.locator('#tab-configure').click();
 
   // Última configuración: al volver sin parámetros se restaura
@@ -298,23 +298,23 @@ async function desktop(browser) {
     await page.locator('#cam-btn').click();
     await page.locator(`[data-camera=${cam}]`).click();
     await settle(page, 1300);
-    await page.screenshot({ path: `${shots}/desktop-11-camara-${cam}.png` });
+    await page.screenshot({ path: `${shots}/desktop-11-camara-${cam}.jpg`, quality: 82 });
   }
   await page.evaluate(() => window.__kz.camera('overview'));
   await page.locator('[data-view=show_dimensions]').click();
   await settle(page, 1000);
   const labels = await page.locator('.dim-label').allInnerTexts();
   check(labels.some((l) => l.includes('11.6') || l.includes('11,6') || l.includes('11600')), `cotas visibles (${labels.join(' · ')})`);
-  await page.screenshot({ path: `${shots}/desktop-12-cotas.png` });
+  await page.screenshot({ path: `${shots}/desktop-12-cotas.jpg`, quality: 82 });
   await page.locator('[data-view=show_dimensions]').click();
   await page.locator('[data-view=show_vehicle]').click();
   await settle(page, 900);
-  await page.screenshot({ path: `${shots}/desktop-13-sin-tractor.png` });
+  await page.screenshot({ path: `${shots}/desktop-13-sin-tractor.jpg`, quality: 82 });
   await page.locator('[data-view=show_vehicle]').click();
   await page.locator('[data-env=studio]').click();
   await idle(page);
   await settle(page, 1500);
-  await page.screenshot({ path: `${shots}/desktop-14-studio.png` });
+  await page.screenshot({ path: `${shots}/desktop-14-studio.jpg`, quality: 82 });
   await page.locator('[data-env=site]').click();
   await idle(page);
   await settle(page, 1500);
@@ -329,7 +329,7 @@ async function desktop(browser) {
   await page.locator('#action-btn').click();
   await settle(page, 1500);
   const mid = await page.evaluate(() => ({ pressed: document.getElementById('action-btn').getAttribute('aria-pressed'), state: window.__kz.action.state, hud: !document.getElementById('action-hud').hidden }));
-  await page.screenshot({ path: `${shots}/desktop-15-accion.png` });
+  await page.screenshot({ path: `${shots}/desktop-15-accion.jpg`, quality: 82 });
   await page.waitForFunction(() => window.__kz.action.state !== 'playing', null, { timeout: 60000 });
   const end = await page.evaluate(() => ({ state: window.__kz.action.state, live: document.getElementById('action-live').textContent }));
   check(mid.pressed === 'true' && mid.state === 'playing' && mid.hud && end.state === 'done' && end.live === CFG.ui.action.live_done, `See it in action: corre, muestra el aviso y termina (${end.state})`);
@@ -337,7 +337,7 @@ async function desktop(browser) {
   for (const [k, name] of [[0.12, 'apertura'], [0.4, 'etapa1'], [0.7, 'etapa2'], [0.93, 'retorno']]) {
     await page.evaluate((s) => { window.__kz.action.play(); window.__kz.action.seek(s); }, dur * k);
     await settle(page, 700);
-    await page.screenshot({ path: `${shots}/desktop-16-accion-${name}.png` });
+    await page.screenshot({ path: `${shots}/desktop-16-accion-${name}.jpg`, quality: 82 });
   }
   await page.evaluate(() => window.__kz.action.stop());
   await page.locator('#action-btn').click();
@@ -372,7 +372,7 @@ async function gallery(browser) {
       if (v.id === 'tailgate' || m.id === 'TZP-39' || m.id === 'TZP-27') {
         await page.evaluate((cam) => window.__kz.camera(cam), v.id === 'tailgate' ? 'overview' : 'rear');
         await settle(page, 1200);
-        await page.screenshot({ path: `${shots}/galeria-${m.id}-${v.id}.png` });
+        await page.screenshot({ path: `${shots}/galeria-${m.id}-${v.id}.jpg`, quality: 82 });
       }
     }
   }
@@ -404,7 +404,7 @@ async function mobile(browser) {
     await settle(page, 1200);
     const barOk = await page.evaluate(() => { const r = document.getElementById('mbar').getBoundingClientRect(); return r.bottom <= window.innerHeight + 1 && r.height > 40; });
     check(await noOverflow(page) && barOk, `${w} px: sin desborde horizontal y barra inferior visible`);
-    if (w === 390) await page.screenshot({ path: `${shots}/celular-1-inicio.png` });
+    if (w === 390) await page.screenshot({ path: `${shots}/celular-1-inicio.jpg`, quality: 82 });
     const over = [];
     for (const st of CFG.steps) {
       await page.evaluate((i) => window.__kz.step(i), CFG.steps.indexOf(st));
@@ -412,35 +412,35 @@ async function mobile(browser) {
       if (!(await noOverflow(page))) over.push(st.id);
       const cut = await page.evaluate(() => [...document.querySelectorAll('#options .card-body, #options .check-card')].filter((e) => e.offsetParent && (e.getBoundingClientRect().right > window.innerWidth + 1 || e.scrollWidth > e.clientWidth + 1)).length);
       if (cut) over.push(`${st.id}: ${cut} tarjetas cortadas`);
-      if (w === 390 || w === 320) await page.screenshot({ path: `${shots}/celular-${w}-paso-${st.id}.png` });
+      if (w === 390 || w === 320) await page.screenshot({ path: `${shots}/celular-${w}-paso-${st.id}.jpg`, quality: 82 });
     }
     check(over.length === 0, `${w} px: ningún paso desborda${over.length ? ' — ' + over.join(' | ') : ''}`);
     if (w === 390) {
       await page.evaluate(() => { window.__kz.step(0); window.__kz.set({ model: 'TZP-46', rear_unit: 'manure_spreader' }); });
       await idle(page);
       await settle(page, 1200);
-      await page.screenshot({ path: `${shots}/celular-2-tzp46-esparcidor.png` });
+      await page.screenshot({ path: `${shots}/celular-2-tzp46-esparcidor.jpg`, quality: 82 });
       check(await page.locator('#bar-total').getAttribute('data-total') === fmt(66000 + 14000 + 1200), 'celular: la barra muestra el total');
       await page.locator('.bar-price').click();
       await page.locator('#price-details').waitFor();
       await settle(page, 400);
-      await page.screenshot({ path: `${shots}/celular-3-detalle.png` });
+      await page.screenshot({ path: `${shots}/celular-3-detalle.jpg`, quality: 82 });
       await page.keyboard.press('Escape');
       await page.evaluate(() => window.__kz.step(4));
       await page.locator('#bar-primary').click();
       await page.locator('dialog.quote').waitFor();
       await settle(page, 400);
       check(await noOverflow(page), 'celular: el pedido no desborda');
-      await page.screenshot({ path: `${shots}/celular-4-pedido.png` });
+      await page.screenshot({ path: `${shots}/celular-4-pedido.jpg`, quality: 82 });
       await page.keyboard.press('Escape');
       await page.locator('#compare-fab').click();
       await page.locator('#compare').waitFor();
       await settle(page, 400);
-      await page.screenshot({ path: `${shots}/celular-5-comparador.png` });
+      await page.screenshot({ path: `${shots}/celular-5-comparador.jpg`, quality: 82 });
       await page.keyboard.press('Escape');
       await page.locator('#action-btn').click();
       await settle(page, 2500);
-      await page.screenshot({ path: `${shots}/celular-6-accion.png` });
+      await page.screenshot({ path: `${shots}/celular-6-accion.jpg`, quality: 82 });
       await page.evaluate(() => window.__kz.action.stop());
     }
     check(errors.length === 0, `${w} px: cero errores de consola${errors.length ? ' — ' + errors.slice(0, 3).join(' | ') : ''}`);
@@ -458,7 +458,7 @@ async function resilience() {
   check((await page.locator('.placeholder-text').innerText()) === CFG.ui.app.webgl_fallback, 'sin WebGL: mensaje claro');
   await page.locator('label[for="opt-model-TZP-27"]').click();
   check(await total(page) === fmt(39000), 'sin WebGL: el configurador sigue funcionando');
-  await page.screenshot({ path: `${shots}/sin-webgl.png` });
+  await page.screenshot({ path: `${shots}/sin-webgl.jpg`, quality: 82 });
   check(errors.filter((e) => !/WebGL/i.test(e)).length === 0, 'sin WebGL: cero errores de consola');
   await ctx.close();
   await nogl.close();

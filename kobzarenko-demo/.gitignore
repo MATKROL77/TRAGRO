@@ -9,3 +9,5 @@ src/worker/assets.generated.ts
 .cache/
 # Capturas y reportes viejos copiados de la base (no son de este proyecto)
 docs/
+# Capturas de las auditoras (pesadas); los informes y scripts sí se versionan
+auditoria/*/capturas/
