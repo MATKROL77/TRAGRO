@@ -7,7 +7,7 @@ import { AnimatedNumber, StatusDot } from './primitives';
 
 /**
  * Barra fija inferior del celular: precio y semáforo (abre Datos técnicos) a la izquierda,
- * "Siguiente" a la derecha. En el último paso, "Pedir cotización".
+ * "Siguiente" a la derecha. En el último paso, "Enviar pedido".
  */
 export function MobileBar() {
   const { t, tx, money } = useI18n();
