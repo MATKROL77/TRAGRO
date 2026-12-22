@@ -1,0 +1,104 @@
+{
+ "dir": "03-options/shaft",
+ "items": [
+  {
+   "name": "shaft-39-tractor",
+   "sheet": "shaft-a",
+   "cfg": {
+    "model": "TZP-39",
+    "shaft_set": true
+   },
+   "view": {
+    "show_vehicle": true
+   },
+   "looks": [
+    "couplingL",
+    "couplingR",
+    "couplingTop",
+    "hitchLow"
+   ]
+  },
+  {
+   "name": "noshaft-39-tractor",
+   "sheet": "shaft-a",
+   "cfg": {
+    "model": "TZP-39"
+   },
+   "view": {
+    "show_vehicle": true
+   },
+   "looks": [
+    "couplingL",
+    "couplingR",
+    "couplingTop",
+    "hitchLow"
+   ]
+  },
+  {
+   "name": "shaft-39-notractor",
+   "sheet": "shaft-b",
+   "cfg": {
+    "model": "TZP-39",
+    "shaft_set": true
+   },
+   "looks": [
+    "hitchL",
+    "hitchR",
+    "hitchTop",
+    "hitchLow"
+   ]
+  },
+  {
+   "name": "shaft-22-tractor",
+   "sheet": "shaft-b",
+   "cfg": {
+    "model": "TZP-22",
+    "shaft_set": true
+   },
+   "view": {
+    "show_vehicle": true
+   },
+   "looks": [
+    "couplingL",
+    "couplingR",
+    "couplingTop",
+    "hitchLow"
+   ]
+  },
+  {
+   "name": "shaft-46-auger-tractor",
+   "sheet": "shaft-c",
+   "cfg": {
+    "model": "TZP-46",
+    "rear_unit": "reloading_auger",
+    "shaft_set": true
+   },
+   "view": {
+    "show_vehicle": true
+   },
+   "looks": [
+    "couplingL",
+    "couplingR",
+    "couplingTop",
+    "hitchLow"
+   ]
+  },
+  {
+   "name": "shaft-39-tractor-wide",
+   "sheet": "shaft-c",
+   "cfg": {
+    "model": "TZP-39",
+    "shaft_set": true
+   },
+   "view": {
+    "show_vehicle": true
+   },
+   "looks": [
+    "tSideL",
+    "tQ3frontL",
+    "tractorRearR",
+    "tTop"
+   ]
+  }
+ ]
+}

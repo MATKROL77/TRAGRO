@@ -1,0 +1,201 @@
+{
+ "heads": [
+  {
+   "model": "ATLANT TZP-39",
+   "current": true
+  },
+  {
+   "model": "ATLANT TZP-22",
+   "current": false
+  },
+  {
+   "model": "ATLANT TZP-27",
+   "current": false
+  },
+  {
+   "model": "ATLANT TZP-27-3",
+   "current": false
+  },
+  {
+   "model": "ATLANT TZP-35",
+   "current": false
+  },
+  {
+   "model": "ATLANT TZP-35-3",
+   "current": false
+  },
+  {
+   "model": "ATLANT TZP-46",
+   "current": false
+  }
+ ],
+ "rows": [
+  {
+   "label": "Axles",
+   "cells": [
+    "3",
+    "2",
+    "2",
+    "3",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "label": "Payload",
+   "cells": [
+    "30,000 kg",
+    "16,500 kg",
+    "18,800 kg",
+    "29,500 kg",
+    "18,400 kg",
+    "29,200 kg",
+    "37,000 kg"
+   ]
+  },
+  {
+   "label": "Gross weight",
+   "cells": [
+    "39,830 kg",
+    "27,000 kg",
+    "27,000 kg",
+    "39,000 kg",
+    "27,000 kg",
+    "39,000 kg",
+    "49,000 kg"
+   ]
+  },
+  {
+   "label": "Own weight",
+   "cells": [
+    "9,830 kg",
+    "6,000 kg",
+    "8,200 kg",
+    "9,500 kg",
+    "8,600 kg",
+    "9,800 kg",
+    "12,000 kg"
+   ]
+  },
+  {
+   "label": "Body volume",
+   "cells": [
+    "40 m³",
+    "22 m³",
+    "30 m³",
+    "30 m³",
+    "35 m³",
+    "35 m³",
+    "46 m³"
+   ]
+  },
+  {
+   "label": "With extensions",
+   "cells": [
+    "47 m³",
+    "26 m³",
+    "36 m³",
+    "36 m³",
+    "41 m³",
+    "41 m³",
+    "55 m³"
+   ]
+  },
+  {
+   "label": "L × W × H",
+   "cells": [
+    "11.6 × 2.7 × 3.57 m",
+    "7.63 × 2.7 × 3.49 m",
+    "9.1 × 2.7 × 3.49 m",
+    "9.1 × 2.7 × 3.57 m",
+    "10.08 × 2.7 × 3.57 m",
+    "10.08 × 2.7 × 3.57 m",
+    "12.87 × 2.7 × 3.57 m"
+   ]
+  },
+  {
+   "label": "Tractor power",
+   "cells": [
+    "250–300 hp",
+    "150–200 hp",
+    "220–250 hp",
+    "220–250 hp",
+    "220–250 hp",
+    "220–250 hp",
+    "300–350 hp"
+   ]
+  },
+  {
+   "label": "Base price",
+   "cells": [
+    "from €55,500",
+    "from €32,000",
+    "from €39,000",
+    "from €47,000",
+    "from €46,000",
+    "from €52,500",
+    "from €66,000"
+   ]
+  },
+  {
+   "label": "Select this model",
+   "cells": [
+    "Current",
+    "Select this model",
+    "Select this model",
+    "Select this model",
+    "Select this model",
+    "Select this model",
+    "Select this model"
+   ]
+  }
+ ],
+ "btns": [
+  {
+   "m": "TZP-39",
+   "dis": true,
+   "text": "Current",
+   "aria": "Select this model: ATLANT TZP-39"
+  },
+  {
+   "m": "TZP-22",
+   "dis": false,
+   "text": "Select this model",
+   "aria": "Select this model: ATLANT TZP-22"
+  },
+  {
+   "m": "TZP-27",
+   "dis": false,
+   "text": "Select this model",
+   "aria": "Select this model: ATLANT TZP-27"
+  },
+  {
+   "m": "TZP-27-3",
+   "dis": false,
+   "text": "Select this model",
+   "aria": "Select this model: ATLANT TZP-27-3"
+  },
+  {
+   "m": "TZP-35",
+   "dis": false,
+   "text": "Select this model",
+   "aria": "Select this model: ATLANT TZP-35"
+  },
+  {
+   "m": "TZP-35-3",
+   "dis": false,
+   "text": "Select this model",
+   "aria": "Select this model: ATLANT TZP-35-3"
+  },
+  {
+   "m": "TZP-46",
+   "dis": false,
+   "text": "Select this model",
+   "aria": "Select this model: ATLANT TZP-46"
+  }
+ ],
+ "text": "All ATLANT TZP models side by side. Prices are indicative base prices.\n\nSpecification\t\nATLANT TZP-39\nCurrent\t\nATLANT TZP-22\n\t\nATLANT TZP-27\n\t\nATLANT TZP-27-3\n\t\nATLANT TZP-35\n\t\nATLANT TZP-35-3\n\t\nATLANT TZP-46\n\nAxles\t3\t2\t2\t3\t2\t3\t4\nPayload\t30,000 kg\t16,500 kg\t18,800 kg\t29,500 kg\t18,400 kg\t29,200 kg\t37,000 kg\nGross weight\t39,830 kg\t27,000 kg\t27,000 kg\t39,000 kg\t27,000 kg\t39,000 kg\t49,000 kg\nOwn weight\t9,830 kg\t6,000 kg\t8,200 kg\t9,500 kg\t8,600 kg\t9,800 kg\t12,000 kg\nBody volume\t40 m³\t22 m³\t30 m³\t30 m³\t35 m³\t35 m³\t46 m³\nWith extensions\t47 m³\t26 m³\t36 m³\t36 m³\t41 m³\t41 m³\t55 m³\nL × W × H\t11.6 × 2.7 × 3.57 m\t7.63 × 2.7 × 3.49 m\t9.1 × 2.7 × 3.49 m\t9.1 × 2.7 × 3.57 m\t10.08 × 2.7 × 3.57 m\t10.08 × 2.7 × 3.57 m\t12.87 × 2.7 × 3.57 m\nTractor power\t250–300 hp\t150–200 hp\t220–250 hp\t220–250 hp\t220–250 hp\t220–250 hp\t300–350 hp\nBase price\tfrom €55,500\tfrom €32,000\tfrom €39,000\tfrom €47,000\tfrom €46,000\tfrom €52,500\tfrom €66,000\n\nSelect this model\n\tCurrent\tSelect this model\tSelect this model\tSelect this model\tSelect this model\tSelect this model\tSelect this model\n\n Estimated · no mark = published by Kobzarenko\n\nIndicative price, excl. VAT",
+ "docOverflow": 0,
+ "est": 8
+}

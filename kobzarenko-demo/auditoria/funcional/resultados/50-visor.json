@@ -1,0 +1,347 @@
+{
+  "name": "50-visor",
+  "checks": 238,
+  "failed": 4,
+  "seconds": 299,
+  "fails": [
+    {
+      "label": "Save image: sin fondo transparente",
+      "detail": {
+        "colors": 176,
+        "darkPct": 0.00065,
+        "transparentPct": 0.0132,
+        "bboxTransparente": [
+          "0%",
+          "30%",
+          "71%",
+          "34%"
+        ],
+        "alfaMinimo": 221
+      }
+    },
+    {
+      "label": "Save image: confirma al usuario que guardó la imagen (aviso o región viva)",
+      "detail": {
+        "toast": null,
+        "live": "Total updated: €82,000"
+      }
+    },
+    {
+      "label": "zoom al mínimo: el alejamiento tiene tope",
+      "detail": {
+        "d4": 110.00006272725484
+      }
+    },
+    {
+      "label": "teclado: las flechas giran la vista con el visor enfocado",
+      "detail": {
+        "k0": [
+          57.7,
+          96.22,
+          10.15,
+          3.74,
+          0.96,
+          -0.5
+        ],
+        "k1": [
+          57.7,
+          96.22,
+          10.15,
+          3.74,
+          0.96,
+          -0.5
+        ]
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "frame() ejemplo",
+      "data": {
+        "free": [
+          0,
+          290,
+          946,
+          599
+        ],
+        "subject": [
+          44,
+          315,
+          902,
+          574
+        ],
+        "preset": "side"
+      }
+    },
+    {
+      "text": "debug ground/horizon en studio vs field",
+      "data": {
+        "studio": [
+          [
+            "ground:studio:v"
+          ],
+          [
+            "horizon:trees:v"
+          ]
+        ],
+        "field": [
+          [
+            "ground:field:v"
+          ],
+          [
+            "horizon:trees:v"
+          ]
+        ]
+      }
+    },
+    {
+      "text": "Tractor off: __kz.debug().tractor (las marcas :v/:h del gancho no reflejan el grupo oculto; se verifica por imagen en 55-visor-extra)",
+      "data": [
+        "tractor:tractorDark:v",
+        "tractor:tractorBody:v",
+        "tractor:lens:v"
+      ]
+    },
+    {
+      "text": "sin tractor, con equipo a toma de fuerza: __kz.debug().shaft (se verifica por imagen en 55-visor-extra)",
+      "data": [
+        "shaft:steel:v",
+        "shaft:ptoGuard:v",
+        "shaft:frame:v",
+        "shaft:rubber:v"
+      ]
+    },
+    {
+      "text": "calidad high: tier",
+      "data": [
+        "high",
+        "shadows:true",
+        "sunCast:true",
+        "map:2048",
+        "aa:true",
+        "pr:1"
+      ]
+    },
+    {
+      "text": "calidad auto: tier",
+      "data": [
+        "low",
+        "shadows:false",
+        "sunCast:false",
+        "map:null",
+        "aa:true",
+        "pr:1"
+      ]
+    },
+    {
+      "text": "calidad low: tier",
+      "data": [
+        "low",
+        "shadows:false",
+        "sunCast:false",
+        "map:null",
+        "aa:true",
+        "pr:1"
+      ]
+    },
+    {
+      "text": "Save image",
+      "data": {
+        "name": "kobzarenko-tzp-TZP-46.png",
+        "bytes": 1242788,
+        "w": 946,
+        "h": 739,
+        "stats": {
+          "colors": 176,
+          "darkPct": 0.00065,
+          "transparentPct": 0.0132,
+          "bboxTransparente": [
+            "0%",
+            "30%",
+            "71%",
+            "34%"
+          ],
+          "alfaMinimo": 221
+        }
+      }
+    },
+    {
+      "text": "Full screen: qué se ve",
+      "data": {
+        "price": true,
+        "tools": true,
+        "action": true,
+        "w": 1366,
+        "h": 800,
+        "cw": 1366
+      }
+    },
+    {
+      "text": "Full screen + Escape (en headless Escape no siempre llega al navegador)",
+      "data": {
+        "el": true,
+        "pressed": "true"
+      }
+    },
+    {
+      "text": "arrastre vertical hacia abajo: pose",
+      "data": [
+        57.7,
+        96.22,
+        10.15,
+        3.74,
+        0.96,
+        -0.5
+      ]
+    },
+    {
+      "text": "teclado: + / = sobre el visor",
+      "data": {
+        "moved": false
+      }
+    },
+    {
+      "text": "doble clic sobre el visor: pose",
+      "data": [
+        57.7,
+        96.22,
+        10.15,
+        3.74,
+        0.96,
+        -0.5
+      ]
+    },
+    {
+      "text": "See it in action: fases, carteles y anuncios",
+      "data": {
+        "phases": [
+          "opening",
+          "stage1",
+          "stage2",
+          "returning",
+          "done"
+        ],
+        "huds": [
+          "Opening the tailgate · 40 m³ load",
+          "Stage 1: floor and front wall · 40 m³ load",
+          "Stage 2: front wall · 40 m³ load",
+          "Returning · 40 m³ load",
+          "Unloaded · 40 m³ load"
+        ],
+        "lives": [
+          "Unloading sequence started: the trailer pushes out 40 m³ in two stages.",
+          "Sequence finished: the body is empty."
+        ],
+        "wall": 21.29,
+        "pile": [
+          -8.543274366626605,
+          0,
+          4.214749296251785,
+          3.371799437001428,
+          2.0905156509408855
+        ]
+      }
+    },
+    {
+      "text": "en marcha: controles deshabilitados",
+      "data": {
+        "dis": [],
+        "tractor": "false"
+      }
+    },
+    {
+      "text": "cambiar de equipo a mitad: la secuencia queda",
+      "data": {
+        "state": "idle",
+        "phase": "idle",
+        "time": 0,
+        "btn": "See it in action",
+        "hud": null
+      }
+    },
+    {
+      "text": "secuencia por equipo trasero",
+      "data": {
+        "tailgate": {
+          "dur": 21.3,
+          "seen": [
+            "opening: Opening the tailgate · 40 m³ load",
+            "stage1: Stage 1: floor and front wall · 40 m³ load",
+            "stage1: Stage 1: floor and front wall · 40 m³ load",
+            "stage2: Stage 2: front wall · 40 m³ load",
+            "stage2: Stage 2: front wall · 40 m³ load",
+            "stage2: Stage 2: front wall · 40 m³ load",
+            "returning: Returning · 40 m³ load"
+          ]
+        },
+        "reloading_auger": {
+          "dur": 21.3,
+          "seen": [
+            "opening: Opening the tailgate · 40 m³ load",
+            "stage1: Stage 1: floor and front wall · 40 m³ load",
+            "stage1: Stage 1: floor and front wall · 40 m³ load",
+            "stage2: Stage 2: front wall · 40 m³ load",
+            "stage2: Stage 2: front wall · 40 m³ load",
+            "stage2: Stage 2: front wall · 40 m³ load",
+            "returning: Returning · 40 m³ load"
+          ]
+        },
+        "manure_spreader": {
+          "dur": 21.3,
+          "seen": [
+            "opening: Opening the tailgate · 40 m³ load",
+            "stage1: Stage 1: floor and front wall · 40 m³ load",
+            "stage1: Stage 1: floor and front wall · 40 m³ load",
+            "stage2: Stage 2: front wall · 40 m³ load",
+            "stage2: Stage 2: front wall · 40 m³ load",
+            "stage2: Stage 2: front wall · 40 m³ load",
+            "returning: Returning · 40 m³ load"
+          ]
+        },
+        "manure_spreader_discs": {
+          "dur": 21.3,
+          "seen": [
+            "opening: Opening the tailgate · 40 m³ load",
+            "stage1: Stage 1: floor and front wall · 40 m³ load",
+            "stage1: Stage 1: floor and front wall · 40 m³ load",
+            "stage2: Stage 2: front wall · 40 m³ load",
+            "stage2: Stage 2: front wall · 40 m³ load",
+            "stage2: Stage 2: front wall · 40 m³ load",
+            "returning: Returning · 40 m³ load"
+          ]
+        },
+        "beet_clamp": {
+          "dur": 21.3,
+          "seen": [
+            "opening: Opening the tailgate · 47 m³ load",
+            "stage1: Stage 1: floor and front wall · 47 m³ load",
+            "stage1: Stage 1: floor and front wall · 47 m³ load",
+            "stage2: Stage 2: front wall · 47 m³ load",
+            "stage2: Stage 2: front wall · 47 m³ load",
+            "stage2: Stage 2: front wall · 47 m³ load",
+            "returning: Returning · 47 m³ load"
+          ]
+        },
+        "beet_reloader": {
+          "dur": 21.3,
+          "seen": [
+            "opening: Opening the tailgate · 40 m³ load",
+            "stage1: Stage 1: floor and front wall · 40 m³ load",
+            "stage1: Stage 1: floor and front wall · 40 m³ load",
+            "stage2: Stage 2: front wall · 40 m³ load",
+            "stage2: Stage 2: front wall · 40 m³ load",
+            "stage2: Stage 2: front wall · 40 m³ load",
+            "returning: Returning · 40 m³ load"
+          ]
+        }
+      }
+    },
+    {
+      "text": "abrir Summary con la secuencia en marcha",
+      "data": {
+        "state": "playing",
+        "phase": "stage1"
+      }
+    }
+  ]
+}

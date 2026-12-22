@@ -1,0 +1,1088 @@
+{
+ "dir": "05-action/39-wide",
+ "sheetTile": "5x3",
+ "tileW": 390,
+ "tileH": 321,
+ "items": [
+  {
+   "name": "tailgate-t0000",
+   "sheet": "tailgate",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate"
+   },
+   "action": 0,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-t01.5",
+   "sheet": "tailgate",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate"
+   },
+   "action": 1.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-t0003",
+   "sheet": "tailgate",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate"
+   },
+   "action": 3,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-t04.5",
+   "sheet": "tailgate",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate"
+   },
+   "action": 4.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-t0006",
+   "sheet": "tailgate",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate"
+   },
+   "action": 6,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-t07.5",
+   "sheet": "tailgate",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate"
+   },
+   "action": 7.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-t0009",
+   "sheet": "tailgate",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate"
+   },
+   "action": 9,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-t10.5",
+   "sheet": "tailgate",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate"
+   },
+   "action": 10.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-t0012",
+   "sheet": "tailgate",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate"
+   },
+   "action": 12,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-t13.5",
+   "sheet": "tailgate",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate"
+   },
+   "action": 13.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-t0015",
+   "sheet": "tailgate",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate"
+   },
+   "action": 15,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-t16.5",
+   "sheet": "tailgate",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate"
+   },
+   "action": 16.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-t0018",
+   "sheet": "tailgate",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate"
+   },
+   "action": 18,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-t19.5",
+   "sheet": "tailgate",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate"
+   },
+   "action": 19.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-t0021",
+   "sheet": "tailgate",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate"
+   },
+   "action": 21,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "reloading_auger-t0000",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 0,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "reloading_auger-t01.5",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 1.5,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "reloading_auger-t0003",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 3,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "reloading_auger-t04.5",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 4.5,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "reloading_auger-t0006",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 6,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "reloading_auger-t07.5",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 7.5,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "reloading_auger-t0009",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 9,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "reloading_auger-t10.5",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 10.5,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "reloading_auger-t0012",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 12,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "reloading_auger-t13.5",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 13.5,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "reloading_auger-t0015",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 15,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "reloading_auger-t16.5",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 16.5,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "reloading_auger-t0018",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 18,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "reloading_auger-t19.5",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 19.5,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "reloading_auger-t0021",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 21,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "manure_spreader-t0000",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "action": 0,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader-t01.5",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "action": 1.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader-t0003",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "action": 3,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader-t04.5",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "action": 4.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader-t0006",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "action": 6,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader-t07.5",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "action": 7.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader-t0009",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "action": 9,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader-t10.5",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "action": 10.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader-t0012",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "action": 12,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader-t13.5",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "action": 13.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader-t0015",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "action": 15,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader-t16.5",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "action": 16.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader-t0018",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "action": 18,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader-t19.5",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "action": 19.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader-t0021",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "action": 21,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs-t0000",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "action": 0,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs-t01.5",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "action": 1.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs-t0003",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "action": 3,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs-t04.5",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "action": 4.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs-t0006",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "action": 6,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs-t07.5",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "action": 7.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs-t0009",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "action": 9,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs-t10.5",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "action": 10.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs-t0012",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "action": 12,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs-t13.5",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "action": 13.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs-t0015",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "action": 15,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs-t16.5",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "action": 16.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs-t0018",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "action": 18,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs-t19.5",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "action": 19.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs-t0021",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "action": 21,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "beet_clamp-t0000",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "action": 0,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_clamp-t01.5",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "action": 1.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_clamp-t0003",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "action": 3,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_clamp-t04.5",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "action": 4.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_clamp-t0006",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "action": 6,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_clamp-t07.5",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "action": 7.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_clamp-t0009",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "action": 9,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_clamp-t10.5",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "action": 10.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_clamp-t0012",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "action": 12,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_clamp-t13.5",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "action": 13.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_clamp-t0015",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "action": 15,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_clamp-t16.5",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "action": 16.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_clamp-t0018",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "action": 18,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_clamp-t19.5",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "action": 19.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_clamp-t0021",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "action": 21,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_reloader-t0000",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "action": 0,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_reloader-t01.5",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "action": 1.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_reloader-t0003",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "action": 3,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_reloader-t04.5",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "action": 4.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_reloader-t0006",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "action": 6,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_reloader-t07.5",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "action": 7.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_reloader-t0009",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "action": 9,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_reloader-t10.5",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "action": 10.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_reloader-t0012",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "action": 12,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_reloader-t13.5",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "action": 13.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_reloader-t0015",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "action": 15,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_reloader-t16.5",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "action": 16.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_reloader-t0018",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "action": 18,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_reloader-t19.5",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "action": 19.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "beet_reloader-t0021",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "action": 21,
+   "looks": [
+    "actWide"
+   ]
+  }
+ ]
+}

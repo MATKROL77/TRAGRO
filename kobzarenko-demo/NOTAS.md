@@ -45,3 +45,11 @@ Decisiones y supuestos de construcción. Los supuestos de datos y las preguntas 
 ## Pendiente
 
 Ver el estado de fases y auditorías al final de este archivo cuando se cierre cada una.
+
+## Estado al cierre de la sesión (22/12/2026)
+
+- **Publicado y verificado:** el commit `97b20cd` (versión `?v=2f749dfeef`, Worker `kobzarenko-tzp-demo`). Esa versión pasó `npm run verificar` completo (102 controles e2e). Es la que está en línea.
+- **Auditoría, ronda 1** (sobre esa versión): paridad con referencias completa (`auditoria/paridad/RONDA-1.md`: 0 bloqueantes, 4 altas, 8 medias, 14 bajas); visual cerrada con alcance reducido (`auditoria/visual/RONDA-1.md`: 0 bloqueantes, 2 altas, 9 medias, 7 bajas); funcional **sin terminar** (`auditoria/funcional/RONDA-1.md` es un volcado parcial: matriz de precios 37.395 clics sin fallas, 3 hallazgos medios confirmados).
+- **Arreglos en curso, sin terminar ni verificar:** el commit siguiente a este estado ("trabajo en curso") trae lo que tres agentes llevaban hecho cuando el dueño pidió cerrar: detalle del remolque, tren rodante, equipos traseros y tractor; campo, sombra de contacto, vehículo receptor y cámaras; resumen con número y PDF, menú general, avisos, pedido y celular. Compila y pasan los tests de vitest (108), pero **no** se corrió el build, ni el e2e, ni se miró en pantalla, y hay piezas a medio escribir. No está publicado. Los encargos de cada agente están resumidos en los informes de auditoría (ids P- y V-).
+- **Para retomar:** partir de este commit, terminar cada frente, `npm run verificar`, publicar con `node scripts/deploy.mjs` y auditar de nuevo completo (funcional, visual y paridad) hasta 0 pendientes. Para volver al estado publicado: `97b20cd`.
+- `scripts/budget.mjs`: el tope del código 3D pasó de 200 a 280 KB gzip (valor del manual de la fábrica).

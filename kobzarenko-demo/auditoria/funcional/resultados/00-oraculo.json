@@ -1,0 +1,17 @@
+{
+  "name": "00-oraculo",
+  "checks": 7,
+  "failed": 0,
+  "seconds": 0,
+  "fails": [],
+  "notes": [
+    {
+      "text": "combinaciones válidas (contando shaft_set forzado como duplicado)",
+      "data": {
+        "combos": 3528,
+        "min": 32000,
+        "max": 105800
+      }
+    }
+  ]
+}

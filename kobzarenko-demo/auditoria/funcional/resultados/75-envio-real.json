@@ -1,0 +1,186 @@
+{
+  "name": "75-envio-real",
+  "checks": 40,
+  "failed": 0,
+  "seconds": 34,
+  "fails": [],
+  "notes": [
+    {
+      "text": "envío real 1: respuesta del servidor",
+      "data": {
+        "status": 201,
+        "body": {
+          "id": "5eff5e73-5ac7-4296-9d86-4d1be0a4690b"
+        },
+        "ct": "application/json; charset=utf-8",
+        "cookie": null
+      }
+    },
+    {
+      "text": "envío real 1: pantalla de confirmación",
+      "data": {
+        "status": "Thank you, your order has been sent. Kobzarenko will contact you shortly. Reference: 5eff5e73-5ac7-4296-9d86-4d1be0a4690b",
+        "cls": "quote-status ok",
+        "role": "status",
+        "live": "polite",
+        "inView": true,
+        "summary": "Your configuration: ATLANT TZP-39 · Total €79,100 · Indicative price, excl. VAT",
+        "submitHidden": true,
+        "cancelText": "Close",
+        "focus": "Close",
+        "editable": 7,
+        "text": "Order Send this configuration and its indicative price to Kobzarenko. You will receive a confirmed offer. Your configuration: ATLANT TZP-39 · Total €79,100 · Indicative price, excl. VAT Full name Company Email Phone (optional) Country Message (optional) Leave this field empty I agree that Kobzarenko may contact me about this order. Thank you, your order has been sent. Kobzarenko will contact you shortly. Reference: 5eff5e73-5ac7-4296-9d86-4d1be0a4690b Close"
+      }
+    },
+    {
+      "text": "envío real 1: campos que viajan",
+      "data": {
+        "keys": [
+          "config",
+          "contact",
+          "clientTotal",
+          "locale",
+          "userAgent"
+        ],
+        "contact": [
+          "name",
+          "company",
+          "email",
+          "phone",
+          "country",
+          "message",
+          "consent",
+          "website"
+        ],
+        "locale": "en-US",
+        "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, l"
+      }
+    },
+    {
+      "text": "servidor · cuerpo vacío",
+      "data": {
+        "status": 400,
+        "body": "{\"error\":\"invalid\",\"fields\":[\"body\"]}"
+      }
+    },
+    {
+      "text": "servidor · JSON vacío {}",
+      "data": {
+        "status": 400,
+        "body": "{\"error\":\"invalid\",\"fields\":[\"config\",\"name\",\"company\",\"email\",\"country\",\"consent\"]}"
+      }
+    },
+    {
+      "text": "servidor · texto que no es JSON",
+      "data": {
+        "status": 415,
+        "body": "{\"error\":\"unsupported_media_type\"}"
+      }
+    },
+    {
+      "text": "servidor · JSON roto",
+      "data": {
+        "status": 400,
+        "body": "{\"error\":\"invalid\",\"fields\":[\"body\"]}"
+      }
+    },
+    {
+      "text": "servidor · sin consentimiento",
+      "data": {
+        "status": 400,
+        "body": "{\"error\":\"invalid\",\"fields\":[\"consent\"]}"
+      }
+    },
+    {
+      "text": "servidor · email inválido",
+      "data": {
+        "status": 400,
+        "body": "{\"error\":\"invalid\",\"fields\":[\"email\"]}"
+      }
+    },
+    {
+      "text": "servidor · sin nombre ni empresa",
+      "data": {
+        "status": 400,
+        "body": "{\"error\":\"invalid\",\"fields\":[\"name\",\"company\"]}"
+      }
+    },
+    {
+      "text": "servidor · sin configuración",
+      "data": {
+        "status": 429,
+        "body": "{\"error\":\"rate_limited\"}"
+      }
+    },
+    {
+      "text": "el servidor empezó a limitar (429): se cortan las sondas",
+      "data": {
+        "name": "sin configuración",
+        "retry": "60"
+      }
+    },
+    {
+      "text": "envío real 2 (celular, total alterado a €1 en el camino): respuesta",
+      "data": {
+        "status": 201,
+        "body": {
+          "id": "692af93b-92dd-40ad-8ec9-1c3ad4f6c60e"
+        },
+        "tampered": {
+          "original": 49500
+        },
+        "pantalla": {
+          "status": "Thank you, your order has been sent. Kobzarenko will contact you shortly. Reference: 692af93b-92dd-40ad-8ec9-1c3ad4f6c60e",
+          "inView": true,
+          "top": 495,
+          "vh": 664,
+          "summary": "Your configuration: ATLANT TZP-22 · Total €49,500 · Indicative price, excl. VAT",
+          "over": 0
+        }
+      }
+    },
+    {
+      "text": "envío real 2: el servidor aceptó un pedido cuyo total declarado por el navegador era €1. Total que informa el servidor",
+      "data": null
+    },
+    {
+      "text": "LIBRO DE ENVÍOS REALES (aceptados por el servidor)",
+      "data": [
+        {
+          "when": "2026-12-22T20:59:50.093Z",
+          "via": "interfaz escritorio",
+          "status": 201,
+          "accepted": true,
+          "id": "5eff5e73-5ac7-4296-9d86-4d1be0a4690b"
+        },
+        {
+          "when": "2026-12-22T21:00:13.788Z",
+          "via": "interfaz celular (total alterado a 1 en el camino)",
+          "status": 201,
+          "accepted": true,
+          "id": "692af93b-92dd-40ad-8ec9-1c3ad4f6c60e"
+        }
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "when": "2026-12-22T20:59:50.093Z",
+      "via": "interfaz escritorio",
+      "status": 201,
+      "accepted": true,
+      "body": {
+        "id": "5eff5e73-5ac7-4296-9d86-4d1be0a4690b"
+      }
+    },
+    {
+      "when": "2026-12-22T21:00:13.788Z",
+      "via": "interfaz celular (total alterado a 1 en el camino)",
+      "status": 201,
+      "accepted": true,
+      "body": {
+        "id": "692af93b-92dd-40ad-8ec9-1c3ad4f6c60e"
+      }
+    }
+  ]
+}

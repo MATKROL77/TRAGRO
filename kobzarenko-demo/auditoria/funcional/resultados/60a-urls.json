@@ -1,0 +1,959 @@
+{
+  "name": "60a-urls",
+  "checks": 736,
+  "failed": 2,
+  "seconds": 307,
+  "fails": [
+    {
+      "label": "[URL 7: TZP-22 + esparcidor con discos (+cardanes)] queda en la configuración esperada",
+      "detail": {
+        "got": {
+          "model": "TZP-22",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-22",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "[URL 7: TZP-22 + esparcidor con discos (+cardanes)] total esperado 32000",
+      "detail": 33200
+    }
+  ],
+  "notes": [
+    {
+      "text": "GET /no-existe",
+      "data": {
+        "status": 200,
+        "ct": "text/html; charset=utf-8",
+        "robots": "noindex, nofollow",
+        "body": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <meta name=\"robots\" cont"
+      }
+    },
+    {
+      "text": "GET /assets/no-existe.js",
+      "data": {
+        "status": 404,
+        "ct": "text/plain; charset=utf-8",
+        "robots": "noindex, nofollow",
+        "body": "Not found"
+      }
+    },
+    {
+      "text": "GET /api/quote",
+      "data": {
+        "status": 405,
+        "ct": "application/json; charset=utf-8",
+        "robots": "noindex, nofollow",
+        "body": "{\"error\":\"method_not_allowed\"}"
+      }
+    },
+    {
+      "text": "GET /api/",
+      "data": {
+        "status": 404,
+        "ct": "application/json; charset=utf-8",
+        "robots": "noindex, nofollow",
+        "body": "{\"error\":\"not_found\"}"
+      }
+    },
+    {
+      "text": "GET /.env",
+      "data": {
+        "status": 404,
+        "ct": "text/plain; charset=utf-8",
+        "robots": "noindex, nofollow",
+        "body": "Not found"
+      }
+    },
+    {
+      "text": "GET /admin",
+      "data": {
+        "status": 200,
+        "ct": "text/html; charset=utf-8",
+        "robots": "noindex, nofollow",
+        "body": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <meta name=\"robots\" cont"
+      }
+    },
+    {
+      "text": "GET /index.html",
+      "data": {
+        "status": 200,
+        "ct": "text/html; charset=utf-8",
+        "robots": "noindex, nofollow",
+        "body": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> <meta name=\"robots\" cont"
+      }
+    },
+    {
+      "text": "GET /robots.txt",
+      "data": {
+        "status": 200,
+        "ct": "text/plain; charset=utf-8",
+        "robots": "noindex, nofollow",
+        "body": "User-agent: * Disallow: / "
+      }
+    },
+    {
+      "text": "GET /favicon.ico",
+      "data": {
+        "status": 404,
+        "ct": "text/plain; charset=utf-8",
+        "robots": "noindex, nofollow",
+        "body": "Not found"
+      }
+    },
+    {
+      "text": "GET /sitemap.xml",
+      "data": {
+        "status": 404,
+        "ct": "text/plain; charset=utf-8",
+        "robots": "noindex, nofollow",
+        "body": "Not found"
+      }
+    }
+  ],
+  "outcome": [
+    {
+      "name": "modelo inexistente",
+      "q": "model=TZP-99",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "modelo en minúsculas",
+      "q": "model=tzp-39",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "modelo vacío",
+      "q": "model=",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "modelo con espacio final",
+      "q": "model=TZP-22%20",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "TZP-22 + cinta remolachera (check del JSON: 32.000)",
+      "q": "model=TZP-22&rear_unit=beet_clamp",
+      "sel": {
+        "model": "TZP-22",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 32000,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-22"
+    },
+    {
+      "name": "TZP-22 + cargador de remolacha",
+      "q": "model=TZP-22&rear_unit=beet_reloader",
+      "sel": {
+        "model": "TZP-22",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 32000,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-22"
+    },
+    {
+      "name": "TZP-22 + esparcidor con discos (+cardanes)",
+      "q": "model=TZP-22&rear_unit=manure_spreader_discs&shaft_set=1",
+      "sel": {
+        "model": "TZP-22",
+        "rear_unit": "tailgate",
+        "shaft_set": true,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 33200,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-22&shaft_set=1"
+    },
+    {
+      "name": "TZP-46 + cargador de remolacha",
+      "q": "model=TZP-46&rear_unit=beet_reloader",
+      "sel": {
+        "model": "TZP-46",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 66000,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-46"
+    },
+    {
+      "name": "TZP-35 + cargador de remolacha",
+      "q": "model=TZP-35&rear_unit=beet_reloader",
+      "sel": {
+        "model": "TZP-35",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 46000,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-35"
+    },
+    {
+      "name": "TZP-46 + discos Grazioli",
+      "q": "model=TZP-46&rear_unit=manure_spreader_discs",
+      "sel": {
+        "model": "TZP-46",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 66000,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-46"
+    },
+    {
+      "name": "TZP-22 + 650/50",
+      "q": "model=TZP-22&tyres=650_50_r22_5",
+      "sel": {
+        "model": "TZP-22",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 32000,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-22"
+    },
+    {
+      "name": "TZP-46 + 850/40",
+      "q": "model=TZP-46&tyres=850_40_r26_5",
+      "sel": {
+        "model": "TZP-46",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 66000,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-46"
+    },
+    {
+      "name": "TZP-39 + 710/50",
+      "q": "model=TZP-39&tyres=710_50_r26_5",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "TZP-27-3 + 850/40",
+      "q": "model=TZP-27-3&tyres=850_40_r26_5",
+      "sel": {
+        "model": "TZP-27-3",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 47000,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-27-3"
+    },
+    {
+      "name": "TZP-22 + suspensión hidráulica",
+      "q": "model=TZP-22&suspension=hydraulic",
+      "sel": {
+        "model": "TZP-22",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 32000,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-22"
+    },
+    {
+      "name": "TZP-46 + eje direccional",
+      "q": "model=TZP-46&steering_axle=1",
+      "sel": {
+        "model": "TZP-46",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 66000,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-46"
+    },
+    {
+      "name": "TZP-22 + todo lo que no admite",
+      "q": "model=TZP-22&steering_axle=1&suspension=hydraulic&tyres=710_50_r26_5&rear_unit=beet_clamp&extensions=1",
+      "sel": {
+        "model": "TZP-22",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": true,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 33300,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-22&extensions=1"
+    },
+    {
+      "name": "esparcidor con shaft_set=0 (la regla lo fuerza: 70.700)",
+      "q": "rear_unit=manure_spreader&shaft_set=0",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "manure_spreader",
+        "shaft_set": true,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 70700,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=manure_spreader&shaft_set=1"
+    },
+    {
+      "name": "sinfín sin shaft_set",
+      "q": "rear_unit=reloading_auger",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "reloading_auger",
+        "shaft_set": true,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 66200,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=reloading_auger&shaft_set=1"
+    },
+    {
+      "name": "equipo inexistente",
+      "q": "rear_unit=crane",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "booleano yes",
+      "q": "extensions=yes",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "booleano TRUE",
+      "q": "extensions=TRUE",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "booleano true",
+      "q": "extensions=true",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": true,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 57700,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?extensions=1"
+    },
+    {
+      "name": "booleano 2",
+      "q": "extensions=2",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "booleano -1",
+      "q": "extensions=-1",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "booleano vacío",
+      "q": "extensions=",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "booleano 0",
+      "q": "extensions=0&steering_axle=false",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "<script> en cover",
+      "q": "cover=%3Cscript%3Ealert(1)%3C%2Fscript%3E",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "<img onerror> en model",
+      "q": "model=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "\"> <script> en rear_unit",
+      "q": "rear_unit=%22%3E%3Cscript%3Ealert(1)%3C%2Fscript%3E",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "javascript: en tyres",
+      "q": "tyres=javascript:alert(1)",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "5.000 caracteres en cover",
+      "q": "cover=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "5.000 caracteres en parámetro desconocido",
+      "q": "foo=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "5.000 caracteres en model",
+      "q": "model=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "model repetido",
+      "q": "model=TZP-22&model=TZP-46",
+      "sel": {
+        "model": "TZP-22",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 32000,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-22"
+    },
+    {
+      "name": "tyres repetido",
+      "q": "tyres=650_50_r22_5&tyres=650_55_r26_5",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "650_50_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 58500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?tyres=650_50_r22_5"
+    },
+    {
+      "name": "extensions repetido 1 y 0",
+      "q": "extensions=1&extensions=0",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": true,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 57700,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?extensions=1"
+    },
+    {
+      "name": "etiqueta en vez de id",
+      "q": "tyres=560%2F60%20R22.5&cover=Awning",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "byte nulo",
+      "q": "cover=platform%00",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "model[]",
+      "q": "model%5B%5D=TZP-22",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "__proto__ y constructor",
+      "q": "__proto__=x&constructor=y&toString=z&model=TZP-27",
+      "sel": {
+        "model": "TZP-27",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 39000,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-27"
+    },
+    {
+      "name": "porcentaje mal formado",
+      "q": "model=%E0%A4%A&cover=%",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "unicode y emoji",
+      "q": "model=TZP-39&cover=%F0%9F%9A%9C&rear_unit=%D0%BF%D1%80%D0%B8%D1%87%D1%96%D0%BF",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "válida completa con mayúsculas en clave",
+      "q": "MODEL=TZP-22&Extensions=1",
+      "sel": {
+        "model": "TZP-39",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 55500,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/"
+    },
+    {
+      "name": "hash con script",
+      "q": "model=TZP-27#%3Cscript%3Ealert(1)%3C/script%3E",
+      "sel": {
+        "model": "TZP-27",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 39000,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-27"
+    },
+    {
+      "name": "step fuera de rango",
+      "q": "step=99&model=TZP-35",
+      "sel": {
+        "model": "TZP-35",
+        "rear_unit": "tailgate",
+        "shaft_set": false,
+        "extensions": false,
+        "cover": "none",
+        "tyres": "560_60_r22_5",
+        "suspension": "leaf",
+        "steering_axle": false
+      },
+      "total": 46000,
+      "toast": null,
+      "live": "",
+      "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-35"
+    }
+  ]
+}

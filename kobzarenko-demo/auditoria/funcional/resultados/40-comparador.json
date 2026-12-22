@@ -1,0 +1,199 @@
+{
+  "name": "40-comparador",
+  "checks": 285,
+  "failed": 2,
+  "seconds": 80,
+  "fails": [
+    {
+      "label": "«Load this configuration» (B) carga esa configuración y precio",
+      "detail": {
+        "sel": {
+          "model": "TZP-22",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "platform",
+          "tyres": "850_40_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 41600,
+        "open": true,
+        "price": "€41,600"
+      }
+    },
+    {
+      "label": "Remove B: desaparece la columna B",
+      "detail": [
+        "current",
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "text": "fila Length × width × height del comparador",
+      "data": [
+        "9.1 × 2.7 × 3.49 m",
+        "11.6 × 2.7 × 3.57 m",
+        "12.87 × 2.7 × 3.95 m (est.)"
+      ]
+    },
+    {
+      "text": "filas visibles antes/después de «differences only»",
+      "data": {
+        "before": 19,
+        "after": 19
+      }
+    },
+    {
+      "text": "aviso tras reemplazar",
+      "data": "Saved as Configuration A."
+    },
+    {
+      "text": "renombrar A (HTML): mecanismo",
+      "data": {
+        "how": {
+          "tag": "INPUT",
+          "type": "text",
+          "inDialog": true,
+          "val": "Configuration A",
+          "max": 40,
+          "label": "Name of configuration A"
+        },
+        "prompts": []
+      }
+    },
+    {
+      "text": "renombrar B (emoji): mecanismo",
+      "data": {
+        "how": {
+          "tag": "INPUT",
+          "type": "text",
+          "inDialog": true,
+          "val": "Configuration B",
+          "max": 40,
+          "label": "Name of configuration B"
+        },
+        "prompts": []
+      }
+    },
+    {
+      "text": "renombrar A (300 caracteres): mecanismo",
+      "data": {
+        "how": {
+          "tag": "INPUT",
+          "type": "text",
+          "inDialog": true,
+          "val": "<img src=x onerror=alert(1)>",
+          "max": 40,
+          "label": "Name of configuration A"
+        },
+        "prompts": []
+      }
+    },
+    {
+      "text": "nombre de 300 caracteres: largo guardado",
+      "data": {
+        "shown": 40,
+        "stored": 40,
+        "colWidth": 315
+      }
+    },
+    {
+      "text": "renombrar A (solo espacios): mecanismo",
+      "data": {
+        "how": {
+          "tag": "INPUT",
+          "type": "text",
+          "inDialog": true,
+          "val": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+          "max": 40,
+          "label": "Name of configuration A"
+        },
+        "prompts": []
+      }
+    },
+    {
+      "text": "nombre con solo espacios → queda",
+      "data": "Configuration A"
+    },
+    {
+      "text": "tras Load: el comparador queda",
+      "data": "abierto"
+    },
+    {
+      "text": "aviso tras Load",
+      "data": "Link copied."
+    },
+    {
+      "text": "localStorage tras borrar todo",
+      "data": {}
+    },
+    {
+      "text": "guardar dos veces la misma configuración",
+      "data": {
+        "t1": "Saved as Configuration A.",
+        "t2": "Saved as Configuration B.",
+        "count": 2
+      }
+    },
+    {
+      "text": "Select this model → TZP-46",
+      "data": {
+        "open": false,
+        "toast": "Rear unit: Beet reloader is not available for the ATLANT TZP-46. Changed to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-46. Changed to 560/60 R22.5. Suspension is not available for the ATLANT TZP-46 and was removed. Steering axle is not available for the ATLANT TZP-46 and was removed.",
+        "focus": "compare-fab"
+      }
+    },
+    {
+      "text": "Select this model → TZP-22",
+      "data": {
+        "open": false,
+        "toast": null,
+        "focus": "compare-fab"
+      }
+    },
+    {
+      "text": "Select this model → TZP-27",
+      "data": {
+        "open": false,
+        "toast": null,
+        "focus": "compare-fab"
+      }
+    },
+    {
+      "text": "Select this model → TZP-27-3",
+      "data": {
+        "open": false,
+        "toast": null,
+        "focus": "compare-fab"
+      }
+    },
+    {
+      "text": "Select this model → TZP-35",
+      "data": {
+        "open": false,
+        "toast": null,
+        "focus": "compare-fab"
+      }
+    },
+    {
+      "text": "Select this model → TZP-35-3",
+      "data": {
+        "open": false,
+        "toast": null,
+        "focus": "compare-fab"
+      }
+    },
+    {
+      "text": "Select this model → TZP-39",
+      "data": {
+        "open": false,
+        "toast": null,
+        "focus": "compare-fab"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2447 @@
+{
+  "name": "80-movil",
+  "checks": 7887,
+  "failed": 201,
+  "seconds": 308,
+  "fails": [
+    {
+      "label": "[iPhone 13] pedido: campos con letra ≥ 16 px (iOS no hace zoom al enfocar)",
+      "detail": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ]
+    },
+    {
+      "label": "[iPhone 13] comparador: objetivos táctiles ≥ 44 px (11 controles)",
+      "detail": [
+        {
+          "nm": "#cmpx-tab-mine My configurations",
+          "w": 157,
+          "h": 40,
+          "tag": "button"
+        },
+        {
+          "nm": "#cmpx-tab-models Pre-built models",
+          "w": 148,
+          "h": 40,
+          "tag": "button"
+        },
+        {
+          "nm": "Show differences only",
+          "w": 181,
+          "h": 40,
+          "tag": "label"
+        }
+      ]
+    },
+    {
+      "label": "[iPhone 13] comparador · modelos: objetivos táctiles ≥ 44 px (10 controles)",
+      "detail": [
+        {
+          "nm": "#cmpx-tab-mine My configurations",
+          "w": 157,
+          "h": 40,
+          "tag": "button"
+        },
+        {
+          "nm": "#cmpx-tab-models Pre-built models",
+          "w": 148,
+          "h": 40,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[iPhone 13] Share: objetivos táctiles ≥ 44 px (3 controles)",
+      "detail": [
+        {
+          "nm": "Close",
+          "w": 37,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[320×568] inicio: objetivos táctiles ≥ 44 px (28 controles)",
+      "detail": [
+        {
+          "nm": "#cam-btn Cameras",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Dimensions",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Tractor",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#more-btn More",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#fullscreen-btn Full screen",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[320×568] paso Rear unit: objetivos táctiles ≥ 44 px (28 controles)",
+      "detail": [
+        {
+          "nm": "#cam-btn Cameras",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Dimensions",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Tractor",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#more-btn More",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#fullscreen-btn Full screen",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[320×568] paso Body: objetivos táctiles ≥ 44 px (25 controles)",
+      "detail": [
+        {
+          "nm": "#cam-btn Cameras",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Dimensions",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Tractor",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#more-btn More",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#fullscreen-btn Full screen",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[320×568] paso Running gear: objetivos táctiles ≥ 44 px (27 controles)",
+      "detail": [
+        {
+          "nm": "#cam-btn Cameras",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Dimensions",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Tractor",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#more-btn More",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#fullscreen-btn Full screen",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[320×568] paso Summary: objetivos táctiles ≥ 44 px (22 controles)",
+      "detail": [
+        {
+          "nm": "#cam-btn Cameras",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Dimensions",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Tractor",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#more-btn More",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#fullscreen-btn Full screen",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[320×568] pedido: campos con letra ≥ 16 px (iOS no hace zoom al enfocar)",
+      "detail": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ]
+    },
+    {
+      "label": "[320×568] Technical data: objetivos táctiles ≥ 44 px (14 controles)",
+      "detail": [
+        {
+          "nm": "#cam-btn Cameras",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Dimensions",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Tractor",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#more-btn More",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#fullscreen-btn Full screen",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[320×568] comparador: objetivos táctiles ≥ 44 px (11 controles)",
+      "detail": [
+        {
+          "nm": "Close",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#cmpx-tab-mine My configurations",
+          "w": 133,
+          "h": 40,
+          "tag": "button"
+        },
+        {
+          "nm": "#cmpx-tab-models Pre-built models",
+          "w": 117,
+          "h": 40,
+          "tag": "button"
+        },
+        {
+          "nm": "Show differences only",
+          "w": 181,
+          "h": 40,
+          "tag": "label"
+        }
+      ]
+    },
+    {
+      "label": "[320×568] comparador · modelos: objetivos táctiles ≥ 44 px (10 controles)",
+      "detail": [
+        {
+          "nm": "Close",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#cmpx-tab-mine My configurations",
+          "w": 133,
+          "h": 40,
+          "tag": "button"
+        },
+        {
+          "nm": "#cmpx-tab-models Pre-built models",
+          "w": 117,
+          "h": 40,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[320×568] secuencia en marcha: objetivos táctiles ≥ 44 px (22 controles)",
+      "detail": [
+        {
+          "nm": "#cam-btn Cameras",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Dimensions",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Tractor",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#more-btn More",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#fullscreen-btn Full screen",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[320×568] Share: objetivos táctiles ≥ 44 px (3 controles)",
+      "detail": [
+        {
+          "nm": "Close",
+          "w": 32,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[360×740] inicio: objetivos táctiles ≥ 44 px (28 controles)",
+      "detail": [
+        {
+          "nm": "#cam-btn Cameras",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Dimensions",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Tractor",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#more-btn More",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#fullscreen-btn Full screen",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[360×740] paso Rear unit: objetivos táctiles ≥ 44 px (28 controles)",
+      "detail": [
+        {
+          "nm": "#cam-btn Cameras",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Dimensions",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Tractor",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#more-btn More",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#fullscreen-btn Full screen",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · selección rear_unit",
+      "detail": {
+        "got": "beet_reloader",
+        "expected": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · selección shaft_set",
+      "detail": {
+        "got": false,
+        "expected": true
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · precio visible = oráculo",
+      "detail": {
+        "got": "€60,000",
+        "expected": 49700
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · formato del precio (en-IE, EUR)",
+      "detail": {
+        "got": "€60,000",
+        "expected": "€49,700"
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · __kz.total = oráculo",
+      "detail": {
+        "got": 60000,
+        "expected": 49700
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · barra móvil (#bar-total) = oráculo",
+      "detail": {
+        "got": "€60,000",
+        "data": "€60,000",
+        "expected": 49700
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · suma de líneas del desglose = total",
+      "detail": {
+        "sum": 60000,
+        "expected": 49700,
+        "lines": [
+          {
+            "k": "base",
+            "label": "ATLANT TZP-27, standard specification",
+            "amt": "€39,000",
+            "cls": "base"
+          },
+          {
+            "k": "rear_unit",
+            "label": "Rear unit: Beet reloader",
+            "amt": "€21,000",
+            "cls": "option"
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · total del desglose = oráculo",
+      "detail": {
+        "got": "€60,000",
+        "expected": 49700
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · líneas del desglose = oráculo (clave e importe)",
+      "detail": {
+        "got": "base:39000,rear_unit:21000",
+        "expected": "base:39000,rear_unit:9500,shaft_set:1200"
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · texto de línea rear_unit nombra «Reloading auger»",
+      "detail": {
+        "got": "Rear unit: Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · radio rear_unit=reloading_auger marcado",
+      "detail": {
+        "checked": false,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · radio rear_unit=beet_reloader marcado",
+      "detail": {
+        "checked": true,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · casilla shaft_set marcada=true",
+      "detail": {
+        "checked": false
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · casilla shaft_set deshabilitada=true",
+      "detail": {
+        "disabled": false
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · shaft_set forzado: explica por qué",
+      "detail": {}
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · resumen: equipo trasero",
+      "detail": {
+        "got": "Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · resumen: total",
+      "detail": {
+        "got": "€60,000"
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · resumen: opciones nombra «Shaft set»",
+      "detail": {
+        "got": "None"
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · URL refleja la selección",
+      "detail": {
+        "query": "?model=TZP-27&rear_unit=beet_reloader",
+        "expected": {
+          "model": "TZP-27",
+          "rear_unit": "reloading_auger",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "[360×740] toque rear_unit=reloading_auger · __kz.state().total",
+      "detail": {
+        "got": 60000
+      }
+    },
+    {
+      "label": "[360×740] paso Body: objetivos táctiles ≥ 44 px (25 controles)",
+      "detail": [
+        {
+          "nm": "#cam-btn Cameras",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Dimensions",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Tractor",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#more-btn More",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#fullscreen-btn Full screen",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[360×740] toque extensions · selección rear_unit",
+      "detail": {
+        "got": "beet_reloader",
+        "expected": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · selección shaft_set",
+      "detail": {
+        "got": false,
+        "expected": true
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · precio visible = oráculo",
+      "detail": {
+        "got": "€61,600",
+        "expected": 51300
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · formato del precio (en-IE, EUR)",
+      "detail": {
+        "got": "€61,600",
+        "expected": "€51,300"
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · __kz.total = oráculo",
+      "detail": {
+        "got": 61600,
+        "expected": 51300
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · barra móvil (#bar-total) = oráculo",
+      "detail": {
+        "got": "€61,600",
+        "data": "€61,600",
+        "expected": 51300
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · suma de líneas del desglose = total",
+      "detail": {
+        "sum": 61600,
+        "expected": 51300,
+        "lines": [
+          {
+            "k": "base",
+            "label": "ATLANT TZP-27, standard specification",
+            "amt": "€39,000",
+            "cls": "base"
+          },
+          {
+            "k": "rear_unit",
+            "label": "Rear unit: Beet reloader",
+            "amt": "€21,000",
+            "cls": "option"
+          },
+          {
+            "k": "extensions",
+            "label": "380 mm side extensions",
+            "amt": "€1,600",
+            "cls": "option"
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · total del desglose = oráculo",
+      "detail": {
+        "got": "€61,600",
+        "expected": 51300
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · líneas del desglose = oráculo (clave e importe)",
+      "detail": {
+        "got": "base:39000,extensions:1600,rear_unit:21000",
+        "expected": "base:39000,extensions:1600,rear_unit:9500,shaft_set:1200"
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · texto de línea rear_unit nombra «Reloading auger»",
+      "detail": {
+        "got": "Rear unit: Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · radio rear_unit=reloading_auger marcado",
+      "detail": {
+        "checked": false,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · radio rear_unit=beet_reloader marcado",
+      "detail": {
+        "checked": true,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · casilla shaft_set marcada=true",
+      "detail": {
+        "checked": false
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · casilla shaft_set deshabilitada=true",
+      "detail": {
+        "disabled": false
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · shaft_set forzado: explica por qué",
+      "detail": {}
+    },
+    {
+      "label": "[360×740] toque extensions · resumen: equipo trasero",
+      "detail": {
+        "got": "Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · resumen: total",
+      "detail": {
+        "got": "€61,600"
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · resumen: opciones nombra «Shaft set»",
+      "detail": {
+        "got": "380 mm side extensions"
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · URL refleja la selección",
+      "detail": {
+        "query": "?model=TZP-27&rear_unit=beet_reloader&extensions=1",
+        "expected": {
+          "model": "TZP-27",
+          "rear_unit": "reloading_auger",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "[360×740] toque extensions · __kz.state().total",
+      "detail": {
+        "got": 61600
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · selección rear_unit",
+      "detail": {
+        "got": "beet_reloader",
+        "expected": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · selección shaft_set",
+      "detail": {
+        "got": false,
+        "expected": true
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · precio visible = oráculo",
+      "detail": {
+        "got": "€64,900",
+        "expected": 54600
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · formato del precio (en-IE, EUR)",
+      "detail": {
+        "got": "€64,900",
+        "expected": "€54,600"
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · __kz.total = oráculo",
+      "detail": {
+        "got": 64900,
+        "expected": 54600
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · barra móvil (#bar-total) = oráculo",
+      "detail": {
+        "got": "€64,900",
+        "data": "€64,900",
+        "expected": 54600
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · suma de líneas del desglose = total",
+      "detail": {
+        "sum": 64900,
+        "expected": 54600,
+        "lines": [
+          {
+            "k": "base",
+            "label": "ATLANT TZP-27, standard specification",
+            "amt": "€39,000",
+            "cls": "base"
+          },
+          {
+            "k": "rear_unit",
+            "label": "Rear unit: Beet reloader",
+            "amt": "€21,000",
+            "cls": "option"
+          },
+          {
+            "k": "extensions",
+            "label": "380 mm side extensions",
+            "amt": "€1,600",
+            "cls": "option"
+          },
+          {
+            "k": "cover",
+            "label": "Cover system: Awning system with observation deck",
+            "amt": "€3,300",
+            "cls": "option"
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · total del desglose = oráculo",
+      "detail": {
+        "got": "€64,900",
+        "expected": 54600
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · líneas del desglose = oráculo (clave e importe)",
+      "detail": {
+        "got": "base:39000,cover:3300,extensions:1600,rear_unit:21000",
+        "expected": "base:39000,cover:3300,extensions:1600,rear_unit:9500,shaft_set:1200"
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · texto de línea rear_unit nombra «Reloading auger»",
+      "detail": {
+        "got": "Rear unit: Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · radio rear_unit=reloading_auger marcado",
+      "detail": {
+        "checked": false,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · radio rear_unit=beet_reloader marcado",
+      "detail": {
+        "checked": true,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · casilla shaft_set marcada=true",
+      "detail": {
+        "checked": false
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · casilla shaft_set deshabilitada=true",
+      "detail": {
+        "disabled": false
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · shaft_set forzado: explica por qué",
+      "detail": {}
+    },
+    {
+      "label": "[360×740] toque cover=platform · resumen: equipo trasero",
+      "detail": {
+        "got": "Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · resumen: total",
+      "detail": {
+        "got": "€64,900"
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · resumen: opciones nombra «Shaft set»",
+      "detail": {
+        "got": "380 mm side extensions, Cover system: Awning system with observation deck"
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · URL refleja la selección",
+      "detail": {
+        "query": "?model=TZP-27&rear_unit=beet_reloader&extensions=1&cover=platform",
+        "expected": {
+          "model": "TZP-27",
+          "rear_unit": "reloading_auger",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "[360×740] toque cover=platform · __kz.state().total",
+      "detail": {
+        "got": 64900
+      }
+    },
+    {
+      "label": "[360×740] paso Running gear: objetivos táctiles ≥ 44 px (27 controles)",
+      "detail": [
+        {
+          "nm": "#cam-btn Cameras",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Dimensions",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Tractor",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#more-btn More",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#fullscreen-btn Full screen",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · selección rear_unit",
+      "detail": {
+        "got": "beet_reloader",
+        "expected": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · selección shaft_set",
+      "detail": {
+        "got": false,
+        "expected": true
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · precio visible = oráculo",
+      "detail": {
+        "got": "€66,900",
+        "expected": 56600
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · formato del precio (en-IE, EUR)",
+      "detail": {
+        "got": "€66,900",
+        "expected": "€56,600"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · __kz.total = oráculo",
+      "detail": {
+        "got": 66900,
+        "expected": 56600
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · barra móvil (#bar-total) = oráculo",
+      "detail": {
+        "got": "€66,900",
+        "data": "€66,900",
+        "expected": 56600
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · suma de líneas del desglose = total",
+      "detail": {
+        "sum": 66900,
+        "expected": 56600,
+        "lines": [
+          {
+            "k": "base",
+            "label": "ATLANT TZP-27, standard specification",
+            "amt": "€39,000",
+            "cls": "base"
+          },
+          {
+            "k": "rear_unit",
+            "label": "Rear unit: Beet reloader",
+            "amt": "€21,000",
+            "cls": "option"
+          },
+          {
+            "k": "extensions",
+            "label": "380 mm side extensions",
+            "amt": "€1,600",
+            "cls": "option"
+          },
+          {
+            "k": "cover",
+            "label": "Cover system: Awning system with observation deck",
+            "amt": "€3,300",
+            "cls": "option"
+          },
+          {
+            "k": "tyres",
+            "label": "Tyres: 650/50 R22.5",
+            "amt": "€2,000",
+            "cls": "option"
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · total del desglose = oráculo",
+      "detail": {
+        "got": "€66,900",
+        "expected": 56600
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · líneas del desglose = oráculo (clave e importe)",
+      "detail": {
+        "got": "base:39000,cover:3300,extensions:1600,rear_unit:21000,tyres:2000",
+        "expected": "base:39000,cover:3300,extensions:1600,rear_unit:9500,shaft_set:1200,tyres:2000"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · texto de línea rear_unit nombra «Reloading auger»",
+      "detail": {
+        "got": "Rear unit: Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · radio rear_unit=reloading_auger marcado",
+      "detail": {
+        "checked": false,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · radio rear_unit=beet_reloader marcado",
+      "detail": {
+        "checked": true,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · casilla shaft_set marcada=true",
+      "detail": {
+        "checked": false
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · casilla shaft_set deshabilitada=true",
+      "detail": {
+        "disabled": false
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · shaft_set forzado: explica por qué",
+      "detail": {}
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · resumen: equipo trasero",
+      "detail": {
+        "got": "Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · resumen: total",
+      "detail": {
+        "got": "€66,900"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · resumen: opciones nombra «Shaft set»",
+      "detail": {
+        "got": "380 mm side extensions, Cover system: Awning system with observation deck"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · URL refleja la selección",
+      "detail": {
+        "query": "?model=TZP-27&rear_unit=beet_reloader&extensions=1&cover=platform&tyres=650_50_r22_5",
+        "expected": {
+          "model": "TZP-27",
+          "rear_unit": "reloading_auger",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "650_50_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=650_50_r22_5 · __kz.state().total",
+      "detail": {
+        "got": 66900
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · selección rear_unit",
+      "detail": {
+        "got": "beet_reloader",
+        "expected": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · selección shaft_set",
+      "detail": {
+        "got": false,
+        "expected": true
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · precio visible = oráculo",
+      "detail": {
+        "got": "€71,700",
+        "expected": 61400
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · formato del precio (en-IE, EUR)",
+      "detail": {
+        "got": "€71,700",
+        "expected": "€61,400"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · __kz.total = oráculo",
+      "detail": {
+        "got": 71700,
+        "expected": 61400
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · barra móvil (#bar-total) = oráculo",
+      "detail": {
+        "got": "€71,700",
+        "data": "€71,700",
+        "expected": 61400
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · suma de líneas del desglose = total",
+      "detail": {
+        "sum": 71700,
+        "expected": 61400,
+        "lines": [
+          {
+            "k": "base",
+            "label": "ATLANT TZP-27, standard specification",
+            "amt": "€39,000",
+            "cls": "base"
+          },
+          {
+            "k": "rear_unit",
+            "label": "Rear unit: Beet reloader",
+            "amt": "€21,000",
+            "cls": "option"
+          },
+          {
+            "k": "extensions",
+            "label": "380 mm side extensions",
+            "amt": "€1,600",
+            "cls": "option"
+          },
+          {
+            "k": "cover",
+            "label": "Cover system: Awning system with observation deck",
+            "amt": "€3,300",
+            "cls": "option"
+          },
+          {
+            "k": "tyres",
+            "label": "Tyres: 850/40 R26.5",
+            "amt": "€6,800",
+            "cls": "option"
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · total del desglose = oráculo",
+      "detail": {
+        "got": "€71,700",
+        "expected": 61400
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · líneas del desglose = oráculo (clave e importe)",
+      "detail": {
+        "got": "base:39000,cover:3300,extensions:1600,rear_unit:21000,tyres:6800",
+        "expected": "base:39000,cover:3300,extensions:1600,rear_unit:9500,shaft_set:1200,tyres:6800"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · texto de línea rear_unit nombra «Reloading auger»",
+      "detail": {
+        "got": "Rear unit: Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · radio rear_unit=reloading_auger marcado",
+      "detail": {
+        "checked": false,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · radio rear_unit=beet_reloader marcado",
+      "detail": {
+        "checked": true,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · casilla shaft_set marcada=true",
+      "detail": {
+        "checked": false
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · casilla shaft_set deshabilitada=true",
+      "detail": {
+        "disabled": false
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · shaft_set forzado: explica por qué",
+      "detail": {}
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · resumen: equipo trasero",
+      "detail": {
+        "got": "Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · resumen: total",
+      "detail": {
+        "got": "€71,700"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · resumen: opciones nombra «Shaft set»",
+      "detail": {
+        "got": "380 mm side extensions, Cover system: Awning system with observation deck"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · URL refleja la selección",
+      "detail": {
+        "query": "?model=TZP-27&rear_unit=beet_reloader&extensions=1&cover=platform&tyres=850_40_r26_5",
+        "expected": {
+          "model": "TZP-27",
+          "rear_unit": "reloading_auger",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "850_40_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=850_40_r26_5 · __kz.state().total",
+      "detail": {
+        "got": 71700
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · selección rear_unit",
+      "detail": {
+        "got": "beet_reloader",
+        "expected": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · selección shaft_set",
+      "detail": {
+        "got": false,
+        "expected": true
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · precio visible = oráculo",
+      "detail": {
+        "got": "€70,700",
+        "expected": 60400
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · formato del precio (en-IE, EUR)",
+      "detail": {
+        "got": "€70,700",
+        "expected": "€60,400"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · __kz.total = oráculo",
+      "detail": {
+        "got": 70700,
+        "expected": 60400
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · barra móvil (#bar-total) = oráculo",
+      "detail": {
+        "got": "€70,700",
+        "data": "€70,700",
+        "expected": 60400
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · suma de líneas del desglose = total",
+      "detail": {
+        "sum": 70700,
+        "expected": 60400,
+        "lines": [
+          {
+            "k": "base",
+            "label": "ATLANT TZP-27, standard specification",
+            "amt": "€39,000",
+            "cls": "base"
+          },
+          {
+            "k": "rear_unit",
+            "label": "Rear unit: Beet reloader",
+            "amt": "€21,000",
+            "cls": "option"
+          },
+          {
+            "k": "extensions",
+            "label": "380 mm side extensions",
+            "amt": "€1,600",
+            "cls": "option"
+          },
+          {
+            "k": "cover",
+            "label": "Cover system: Awning system with observation deck",
+            "amt": "€3,300",
+            "cls": "option"
+          },
+          {
+            "k": "tyres",
+            "label": "Tyres: 710/50 R26.5",
+            "amt": "€5,800",
+            "cls": "option"
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · total del desglose = oráculo",
+      "detail": {
+        "got": "€70,700",
+        "expected": 60400
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · líneas del desglose = oráculo (clave e importe)",
+      "detail": {
+        "got": "base:39000,cover:3300,extensions:1600,rear_unit:21000,tyres:5800",
+        "expected": "base:39000,cover:3300,extensions:1600,rear_unit:9500,shaft_set:1200,tyres:5800"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · texto de línea rear_unit nombra «Reloading auger»",
+      "detail": {
+        "got": "Rear unit: Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · radio rear_unit=reloading_auger marcado",
+      "detail": {
+        "checked": false,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · radio rear_unit=beet_reloader marcado",
+      "detail": {
+        "checked": true,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · casilla shaft_set marcada=true",
+      "detail": {
+        "checked": false
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · casilla shaft_set deshabilitada=true",
+      "detail": {
+        "disabled": false
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · shaft_set forzado: explica por qué",
+      "detail": {}
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · resumen: equipo trasero",
+      "detail": {
+        "got": "Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · resumen: total",
+      "detail": {
+        "got": "€70,700"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · resumen: opciones nombra «Shaft set»",
+      "detail": {
+        "got": "380 mm side extensions, Cover system: Awning system with observation deck"
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · URL refleja la selección",
+      "detail": {
+        "query": "?model=TZP-27&rear_unit=beet_reloader&extensions=1&cover=platform&tyres=710_50_r26_5",
+        "expected": {
+          "model": "TZP-27",
+          "rear_unit": "reloading_auger",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "[360×740] toque tyres=710_50_r26_5 · __kz.state().total",
+      "detail": {
+        "got": 70700
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · selección rear_unit",
+      "detail": {
+        "got": "beet_reloader",
+        "expected": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · selección shaft_set",
+      "detail": {
+        "got": false,
+        "expected": true
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · precio visible = oráculo",
+      "detail": {
+        "got": "€77,200",
+        "expected": 66900
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · formato del precio (en-IE, EUR)",
+      "detail": {
+        "got": "€77,200",
+        "expected": "€66,900"
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · __kz.total = oráculo",
+      "detail": {
+        "got": 77200,
+        "expected": 66900
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · barra móvil (#bar-total) = oráculo",
+      "detail": {
+        "got": "€77,200",
+        "data": "€77,200",
+        "expected": 66900
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · suma de líneas del desglose = total",
+      "detail": {
+        "sum": 77200,
+        "expected": 66900,
+        "lines": [
+          {
+            "k": "base",
+            "label": "ATLANT TZP-27, standard specification",
+            "amt": "€39,000",
+            "cls": "base"
+          },
+          {
+            "k": "rear_unit",
+            "label": "Rear unit: Beet reloader",
+            "amt": "€21,000",
+            "cls": "option"
+          },
+          {
+            "k": "extensions",
+            "label": "380 mm side extensions",
+            "amt": "€1,600",
+            "cls": "option"
+          },
+          {
+            "k": "cover",
+            "label": "Cover system: Awning system with observation deck",
+            "amt": "€3,300",
+            "cls": "option"
+          },
+          {
+            "k": "tyres",
+            "label": "Tyres: 710/50 R26.5",
+            "amt": "€5,800",
+            "cls": "option"
+          },
+          {
+            "k": "steering_axle",
+            "label": "Steering axle",
+            "amt": "€6,500",
+            "cls": "option"
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · total del desglose = oráculo",
+      "detail": {
+        "got": "€77,200",
+        "expected": 66900
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · líneas del desglose = oráculo (clave e importe)",
+      "detail": {
+        "got": "base:39000,cover:3300,extensions:1600,rear_unit:21000,steering_axle:6500,tyres:5800",
+        "expected": "base:39000,cover:3300,extensions:1600,rear_unit:9500,shaft_set:1200,steering_axle:6500,tyres:5800"
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · texto de línea rear_unit nombra «Reloading auger»",
+      "detail": {
+        "got": "Rear unit: Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · radio rear_unit=reloading_auger marcado",
+      "detail": {
+        "checked": false,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · radio rear_unit=beet_reloader marcado",
+      "detail": {
+        "checked": true,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · casilla shaft_set marcada=true",
+      "detail": {
+        "checked": false
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · casilla shaft_set deshabilitada=true",
+      "detail": {
+        "disabled": false
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · shaft_set forzado: explica por qué",
+      "detail": {}
+    },
+    {
+      "label": "[360×740] toque steering_axle · resumen: equipo trasero",
+      "detail": {
+        "got": "Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · resumen: total",
+      "detail": {
+        "got": "€77,200"
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · resumen: opciones nombra «Shaft set»",
+      "detail": {
+        "got": "380 mm side extensions, Cover system: Awning system with observation deck, Steering axle"
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · URL refleja la selección",
+      "detail": {
+        "query": "?model=TZP-27&rear_unit=beet_reloader&extensions=1&cover=platform&tyres=710_50_r26_5&steering_axle=1",
+        "expected": {
+          "model": "TZP-27",
+          "rear_unit": "reloading_auger",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        }
+      }
+    },
+    {
+      "label": "[360×740] toque steering_axle · __kz.state().total",
+      "detail": {
+        "got": 77200
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · selección rear_unit",
+      "detail": {
+        "got": "beet_reloader",
+        "expected": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · selección shaft_set",
+      "detail": {
+        "got": false,
+        "expected": true
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · precio visible = oráculo",
+      "detail": {
+        "got": "€77,200",
+        "expected": 66900
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · formato del precio (en-IE, EUR)",
+      "detail": {
+        "got": "€77,200",
+        "expected": "€66,900"
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · __kz.total = oráculo",
+      "detail": {
+        "got": 77200,
+        "expected": 66900
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · barra móvil (#bar-total) = oráculo",
+      "detail": {
+        "got": "€77,200",
+        "data": "€77,200",
+        "expected": 66900
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · suma de líneas del desglose = total",
+      "detail": {
+        "sum": 77200,
+        "expected": 66900,
+        "lines": [
+          {
+            "k": "base",
+            "label": "ATLANT TZP-27, standard specification",
+            "amt": "€39,000",
+            "cls": "base"
+          },
+          {
+            "k": "rear_unit",
+            "label": "Rear unit: Beet reloader",
+            "amt": "€21,000",
+            "cls": "option"
+          },
+          {
+            "k": "extensions",
+            "label": "380 mm side extensions",
+            "amt": "€1,600",
+            "cls": "option"
+          },
+          {
+            "k": "cover",
+            "label": "Cover system: Awning system with observation deck",
+            "amt": "€3,300",
+            "cls": "option"
+          },
+          {
+            "k": "tyres",
+            "label": "Tyres: 710/50 R26.5",
+            "amt": "€5,800",
+            "cls": "option"
+          },
+          {
+            "k": "steering_axle",
+            "label": "Steering axle",
+            "amt": "€6,500",
+            "cls": "option"
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · total del desglose = oráculo",
+      "detail": {
+        "got": "€77,200",
+        "expected": 66900
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · líneas del desglose = oráculo (clave e importe)",
+      "detail": {
+        "got": "base:39000,cover:3300,extensions:1600,rear_unit:21000,steering_axle:6500,tyres:5800",
+        "expected": "base:39000,cover:3300,extensions:1600,rear_unit:9500,shaft_set:1200,steering_axle:6500,tyres:5800"
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · texto de línea rear_unit nombra «Reloading auger»",
+      "detail": {
+        "got": "Rear unit: Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · radio rear_unit=reloading_auger marcado",
+      "detail": {
+        "checked": false,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · radio rear_unit=beet_reloader marcado",
+      "detail": {
+        "checked": true,
+        "exp": "reloading_auger"
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · casilla shaft_set marcada=true",
+      "detail": {
+        "checked": false
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · casilla shaft_set deshabilitada=true",
+      "detail": {
+        "disabled": false
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · shaft_set forzado: explica por qué",
+      "detail": {}
+    },
+    {
+      "label": "[360×740] paso Summary · resumen: equipo trasero",
+      "detail": {
+        "got": "Beet reloader"
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · resumen: total",
+      "detail": {
+        "got": "€77,200"
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · resumen: opciones nombra «Shaft set»",
+      "detail": {
+        "got": "380 mm side extensions, Cover system: Awning system with observation deck, Steering axle"
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · URL refleja la selección",
+      "detail": {
+        "query": "?model=TZP-27&rear_unit=beet_reloader&extensions=1&cover=platform&tyres=710_50_r26_5&steering_axle=1",
+        "expected": {
+          "model": "TZP-27",
+          "rear_unit": "reloading_auger",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        }
+      }
+    },
+    {
+      "label": "[360×740] paso Summary · __kz.state().total",
+      "detail": {
+        "got": 77200
+      }
+    },
+    {
+      "label": "[360×740] paso Summary: objetivos táctiles ≥ 44 px (22 controles)",
+      "detail": [
+        {
+          "nm": "#cam-btn Cameras",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Dimensions",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Tractor",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#more-btn More",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#fullscreen-btn Full screen",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[360×740] desglose: suma = total = oráculo (66900)",
+      "detail": {
+        "open": true,
+        "l": 0,
+        "r": 360,
+        "top": 111,
+        "bottom": 740,
+        "vw": 360,
+        "vh": 740,
+        "footBottom": 740,
+        "amts": [
+          "€39,000",
+          "€21,000",
+          "€1,600",
+          "€3,300",
+          "€5,800",
+          "€6,500"
+        ],
+        "total": "€77,200",
+        "bodyScroll": true
+      }
+    },
+    {
+      "label": "[360×740] pedido: campos con letra ≥ 16 px (iOS no hace zoom al enfocar)",
+      "detail": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ]
+    },
+    {
+      "label": "[360×740] pedido: muestra el total de la configuración (€66,900)",
+      "detail": "Your configuration: ATLANT TZP-27 · Total €77,200 · Indicative price, excl. VAT"
+    },
+    {
+      "label": "[360×740] pedido: viaja la configuración y el total correctos",
+      "detail": {
+        "total": 77200,
+        "exp": 66900
+      }
+    },
+    {
+      "label": "[360×740] Technical data: objetivos táctiles ≥ 44 px (14 controles)",
+      "detail": [
+        {
+          "nm": "#cam-btn Cameras",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Dimensions",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Tractor",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#more-btn More",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#fullscreen-btn Full screen",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[360×740] comparador: totales correctos",
+      "detail": [
+        "€96,500",
+        "€77,200"
+      ]
+    },
+    {
+      "label": "[360×740] comparador: objetivos táctiles ≥ 44 px (11 controles)",
+      "detail": [
+        {
+          "nm": "Close",
+          "w": 42,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#cmpx-tab-mine My configurations",
+          "w": 149,
+          "h": 40,
+          "tag": "button"
+        },
+        {
+          "nm": "#cmpx-tab-models Pre-built models",
+          "w": 141,
+          "h": 40,
+          "tag": "button"
+        },
+        {
+          "nm": "Show differences only",
+          "w": 181,
+          "h": 40,
+          "tag": "label"
+        }
+      ]
+    },
+    {
+      "label": "[360×740] comparador · modelos: objetivos táctiles ≥ 44 px (10 controles)",
+      "detail": [
+        {
+          "nm": "Close",
+          "w": 42,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#cmpx-tab-mine My configurations",
+          "w": 149,
+          "h": 40,
+          "tag": "button"
+        },
+        {
+          "nm": "#cmpx-tab-models Pre-built models",
+          "w": 141,
+          "h": 40,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[360×740] Dimensions: las cotas se ven dentro del visor",
+      "detail": [
+        {
+          "t": "L 9.1 m",
+          "in": false,
+          "r": [
+            -39,
+            252,
+            16,
+            274
+          ]
+        },
+        {
+          "t": "W 2.78 m (est.)",
+          "in": true,
+          "r": [
+            237,
+            351,
+            342,
+            373
+          ]
+        },
+        {
+          "t": "H 3.63 m (est.)",
+          "in": true,
+          "r": [
+            112,
+            259,
+            212,
+            281
+          ]
+        },
+        {
+          "t": "Body 7.1 m",
+          "in": false,
+          "r": [
+            -15,
+            106,
+            64,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "label": "[360×740] secuencia en marcha: objetivos táctiles ≥ 44 px (22 controles)",
+      "detail": [
+        {
+          "nm": "#cam-btn Cameras",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Dimensions",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "Tractor",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#more-btn More",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "nm": "#fullscreen-btn Full screen",
+          "w": 38,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[360×740] Share: objetivos táctiles ≥ 44 px (3 controles)",
+      "detail": [
+        {
+          "nm": "Close",
+          "w": 35,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[390×844] pedido: campos con letra ≥ 16 px (iOS no hace zoom al enfocar)",
+      "detail": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ]
+    },
+    {
+      "label": "[390×844] comparador: objetivos táctiles ≥ 44 px (11 controles)",
+      "detail": [
+        {
+          "nm": "#cmpx-tab-mine My configurations",
+          "w": 157,
+          "h": 40,
+          "tag": "button"
+        },
+        {
+          "nm": "#cmpx-tab-models Pre-built models",
+          "w": 148,
+          "h": 40,
+          "tag": "button"
+        },
+        {
+          "nm": "Show differences only",
+          "w": 181,
+          "h": 40,
+          "tag": "label"
+        }
+      ]
+    },
+    {
+      "label": "[390×844] comparador · modelos: objetivos táctiles ≥ 44 px (10 controles)",
+      "detail": [
+        {
+          "nm": "#cmpx-tab-mine My configurations",
+          "w": 157,
+          "h": 40,
+          "tag": "button"
+        },
+        {
+          "nm": "#cmpx-tab-models Pre-built models",
+          "w": 148,
+          "h": 40,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[390×844] Dimensions: las cotas se ven dentro del visor",
+      "detail": [
+        {
+          "t": "L 9.1 m",
+          "in": false,
+          "r": [
+            -54,
+            283,
+            1,
+            305
+          ]
+        },
+        {
+          "t": "W 2.78 m (est.)",
+          "in": true,
+          "r": [
+            270,
+            397,
+            375,
+            419
+          ]
+        },
+        {
+          "t": "H 3.63 m (est.)",
+          "in": true,
+          "r": [
+            123,
+            289,
+            224,
+            311
+          ]
+        },
+        {
+          "t": "Body 7.1 m",
+          "in": false,
+          "r": [
+            -25,
+            114,
+            55,
+            136
+          ]
+        }
+      ]
+    },
+    {
+      "label": "[390×844] Share: objetivos táctiles ≥ 44 px (3 controles)",
+      "detail": [
+        {
+          "nm": "Close",
+          "w": 37,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[412×915] pedido: campos con letra ≥ 16 px (iOS no hace zoom al enfocar)",
+      "detail": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ]
+    },
+    {
+      "label": "[412×915] comparador: objetivos táctiles ≥ 44 px (11 controles)",
+      "detail": [
+        {
+          "nm": "#cmpx-tab-mine My configurations",
+          "w": 157,
+          "h": 40,
+          "tag": "button"
+        },
+        {
+          "nm": "#cmpx-tab-models Pre-built models",
+          "w": 148,
+          "h": 40,
+          "tag": "button"
+        },
+        {
+          "nm": "Show differences only",
+          "w": 181,
+          "h": 40,
+          "tag": "label"
+        }
+      ]
+    },
+    {
+      "label": "[412×915] comparador · modelos: objetivos táctiles ≥ 44 px (10 controles)",
+      "detail": [
+        {
+          "nm": "#cmpx-tab-mine My configurations",
+          "w": 157,
+          "h": 40,
+          "tag": "button"
+        },
+        {
+          "nm": "#cmpx-tab-models Pre-built models",
+          "w": 148,
+          "h": 40,
+          "tag": "button"
+        }
+      ]
+    },
+    {
+      "label": "[412×915] Dimensions: las cotas se ven dentro del visor",
+      "detail": [
+        {
+          "t": "L 9.1 m",
+          "in": false,
+          "r": [
+            -56,
+            303,
+            -1,
+            325
+          ]
+        },
+        {
+          "t": "W 2.78 m (est.)",
+          "in": true,
+          "r": [
+            288,
+            423,
+            394,
+            445
+          ]
+        },
+        {
+          "t": "H 3.63 m (est.)",
+          "in": true,
+          "r": [
+            135,
+            310,
+            235,
+            332
+          ]
+        },
+        {
+          "t": "Body 7.1 m",
+          "in": false,
+          "r": [
+            -24,
+            124,
+            55,
+            146
+          ]
+        }
+      ]
+    },
+    {
+      "label": "[412×915] Share: objetivos táctiles ≥ 44 px (3 controles)",
+      "detail": [
+        {
+          "nm": "Close",
+          "w": 39,
+          "h": 44,
+          "tag": "button"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "text": "[iPhone 13] menú ··· en móvil: ítems",
+      "data": [
+        "Rotate automatically",
+        "Auto",
+        "Low",
+        "High",
+        "Credits"
+      ]
+    },
+    {
+      "text": "[iPhone 13] deslizar hacia arriba empezando sobre el visor",
+      "data": {
+        "paginaSeMovio": false,
+        "proporcionDePantallaQueOcupaElVisor": 0.56
+      }
+    },
+    {
+      "text": "[320×568] menú ··· en móvil: ítems",
+      "data": [
+        "Rotate automatically",
+        "Auto",
+        "Low",
+        "High",
+        "Credits"
+      ]
+    },
+    {
+      "text": "[320×568] deslizar hacia arriba empezando sobre el visor",
+      "data": {
+        "paginaSeMovio": false,
+        "proporcionDePantallaQueOcupaElVisor": 0.56
+      }
+    },
+    {
+      "text": "[360×740] menú ··· en móvil: ítems",
+      "data": [
+        "Rotate automatically",
+        "Auto",
+        "Low",
+        "High",
+        "Credits"
+      ]
+    },
+    {
+      "text": "[360×740] deslizar hacia arriba empezando sobre el visor",
+      "data": {
+        "paginaSeMovio": false,
+        "proporcionDePantallaQueOcupaElVisor": 0.56
+      }
+    },
+    {
+      "text": "[390×844] menú ··· en móvil: ítems",
+      "data": [
+        "Rotate automatically",
+        "Auto",
+        "Low",
+        "High",
+        "Credits"
+      ]
+    },
+    {
+      "text": "[390×844] deslizar hacia arriba empezando sobre el visor",
+      "data": {
+        "paginaSeMovio": false,
+        "proporcionDePantallaQueOcupaElVisor": 0.56
+      }
+    },
+    {
+      "text": "[412×915] menú ··· en móvil: ítems",
+      "data": [
+        "Rotate automatically",
+        "Auto",
+        "Low",
+        "High",
+        "Credits"
+      ]
+    },
+    {
+      "text": "[412×915] deslizar hacia arriba empezando sobre el visor",
+      "data": {
+        "paginaSeMovio": false,
+        "proporcionDePantallaQueOcupaElVisor": 0.56
+      }
+    }
+  ]
+}

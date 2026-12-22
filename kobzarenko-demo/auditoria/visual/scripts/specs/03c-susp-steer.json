@@ -1,0 +1,123 @@
+{
+ "dir": "03-options/gear",
+ "items": [
+  {
+   "name": "susp-leaf",
+   "sheet": "susp-leaf",
+   "cfg": {
+    "model": "TZP-39"
+   },
+   "looks": [
+    "axlesL",
+    "axlesLow",
+    "axlesLowRear",
+    "underL",
+    "underFromFront",
+    "axlesTop",
+    "axlesBack",
+    "axlesR"
+   ]
+  },
+  {
+   "name": "susp-hyd",
+   "sheet": "susp-hyd",
+   "cfg": {
+    "model": "TZP-39",
+    "suspension": "hydraulic"
+   },
+   "looks": [
+    "axlesL",
+    "axlesLow",
+    "axlesLowRear",
+    "underL",
+    "underFromFront",
+    "axlesTop",
+    "axlesBack",
+    "axlesR"
+   ]
+  },
+  {
+   "name": "steer-39-on",
+   "sheet": "steer-a",
+   "cfg": {
+    "model": "TZP-39",
+    "steering_axle": true
+   },
+   "looks": [
+    "axlesTop",
+    "axlesL",
+    "axlesLowRear",
+    "axlesBack"
+   ]
+  },
+  {
+   "name": "steer-27-on",
+   "sheet": "steer-a",
+   "cfg": {
+    "model": "TZP-27",
+    "steering_axle": true
+   },
+   "looks": [
+    "axlesTop",
+    "axlesL",
+    "axlesLowRear",
+    "axlesBack"
+   ]
+  },
+  {
+   "name": "steer-27-3-on",
+   "sheet": "steer-b",
+   "cfg": {
+    "model": "TZP-27-3",
+    "steering_axle": true
+   },
+   "looks": [
+    "axlesTop",
+    "axlesL",
+    "axlesLowRear",
+    "axlesBack"
+   ]
+  },
+  {
+   "name": "steer-35-3-on",
+   "sheet": "steer-b",
+   "cfg": {
+    "model": "TZP-35-3",
+    "steering_axle": true
+   },
+   "looks": [
+    "axlesTop",
+    "axlesL",
+    "axlesLowRear",
+    "axlesBack"
+   ]
+  },
+  {
+   "name": "steer-35-on",
+   "sheet": "steer-c",
+   "cfg": {
+    "model": "TZP-35",
+    "steering_axle": true
+   },
+   "looks": [
+    "axlesTop",
+    "axlesL",
+    "axlesLowRear",
+    "axlesBack"
+   ]
+  },
+  {
+   "name": "steer-27-off",
+   "sheet": "steer-c",
+   "cfg": {
+    "model": "TZP-27"
+   },
+   "looks": [
+    "axlesTop",
+    "axlesL",
+    "axlesLowRear",
+    "axlesBack"
+   ]
+  }
+ ]
+}

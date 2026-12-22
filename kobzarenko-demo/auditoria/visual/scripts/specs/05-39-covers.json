@@ -1,0 +1,536 @@
+{
+ "dir": "05-action/39-covers",
+ "sheetTile": "4x2",
+ "tileW": 510,
+ "tileH": 420,
+ "items": [
+  {
+   "name": "tailgate-ext-guides-t0000",
+   "sheet": "tailgate-ext-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 0,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-ext-guides-t01.5",
+   "sheet": "tailgate-ext-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 1.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-ext-guides-t04.5",
+   "sheet": "tailgate-ext-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 4.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-ext-guides-t07.5",
+   "sheet": "tailgate-ext-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 7.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-ext-guides-t10.5",
+   "sheet": "tailgate-ext-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 10.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-ext-guides-t13.5",
+   "sheet": "tailgate-ext-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 13.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-ext-guides-t16.5",
+   "sheet": "tailgate-ext-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 16.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-ext-guides-t20.5",
+   "sheet": "tailgate-ext-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 20.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "auger-ext-platform-t0000",
+   "sheet": "auger-ext-platform",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger",
+    "extensions": true,
+    "cover": "platform"
+   },
+   "action": 0,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "auger-ext-platform-t01.5",
+   "sheet": "auger-ext-platform",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger",
+    "extensions": true,
+    "cover": "platform"
+   },
+   "action": 1.5,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "auger-ext-platform-t04.5",
+   "sheet": "auger-ext-platform",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger",
+    "extensions": true,
+    "cover": "platform"
+   },
+   "action": 4.5,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "auger-ext-platform-t07.5",
+   "sheet": "auger-ext-platform",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger",
+    "extensions": true,
+    "cover": "platform"
+   },
+   "action": 7.5,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "auger-ext-platform-t10.5",
+   "sheet": "auger-ext-platform",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger",
+    "extensions": true,
+    "cover": "platform"
+   },
+   "action": 10.5,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "auger-ext-platform-t13.5",
+   "sheet": "auger-ext-platform",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger",
+    "extensions": true,
+    "cover": "platform"
+   },
+   "action": 13.5,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "auger-ext-platform-t16.5",
+   "sheet": "auger-ext-platform",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger",
+    "extensions": true,
+    "cover": "platform"
+   },
+   "action": 16.5,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "auger-ext-platform-t20.5",
+   "sheet": "auger-ext-platform",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger",
+    "extensions": true,
+    "cover": "platform"
+   },
+   "action": 20.5,
+   "looks": [
+    "actAuger"
+   ]
+  },
+  {
+   "name": "spreader-guides-t0000",
+   "sheet": "spreader-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader",
+    "cover": "guides"
+   },
+   "action": 0,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "spreader-guides-t01.5",
+   "sheet": "spreader-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader",
+    "cover": "guides"
+   },
+   "action": 1.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "spreader-guides-t04.5",
+   "sheet": "spreader-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader",
+    "cover": "guides"
+   },
+   "action": 4.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "spreader-guides-t07.5",
+   "sheet": "spreader-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader",
+    "cover": "guides"
+   },
+   "action": 7.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "spreader-guides-t10.5",
+   "sheet": "spreader-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader",
+    "cover": "guides"
+   },
+   "action": 10.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "spreader-guides-t13.5",
+   "sheet": "spreader-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader",
+    "cover": "guides"
+   },
+   "action": 13.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "spreader-guides-t16.5",
+   "sheet": "spreader-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader",
+    "cover": "guides"
+   },
+   "action": 16.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "spreader-guides-t20.5",
+   "sheet": "spreader-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader",
+    "cover": "guides"
+   },
+   "action": 20.5,
+   "looks": [
+    "actFan"
+   ]
+  },
+  {
+   "name": "clamp-ext-t0000",
+   "sheet": "clamp-ext",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp",
+    "extensions": true
+   },
+   "action": 0,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "clamp-ext-t01.5",
+   "sheet": "clamp-ext",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp",
+    "extensions": true
+   },
+   "action": 1.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "clamp-ext-t04.5",
+   "sheet": "clamp-ext",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp",
+    "extensions": true
+   },
+   "action": 4.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "clamp-ext-t07.5",
+   "sheet": "clamp-ext",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp",
+    "extensions": true
+   },
+   "action": 7.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "clamp-ext-t10.5",
+   "sheet": "clamp-ext",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp",
+    "extensions": true
+   },
+   "action": 10.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "clamp-ext-t13.5",
+   "sheet": "clamp-ext",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp",
+    "extensions": true
+   },
+   "action": 13.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "clamp-ext-t16.5",
+   "sheet": "clamp-ext",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp",
+    "extensions": true
+   },
+   "action": 16.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "clamp-ext-t20.5",
+   "sheet": "clamp-ext",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp",
+    "extensions": true
+   },
+   "action": 20.5,
+   "looks": [
+    "actWide"
+   ]
+  },
+  {
+   "name": "tailgate-ext-guides-in-t0000",
+   "sheet": "tailgate-ext-guides-in",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 0,
+   "looks": [
+    "actInsideFront"
+   ]
+  },
+  {
+   "name": "tailgate-ext-guides-in-t01.5",
+   "sheet": "tailgate-ext-guides-in",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 1.5,
+   "looks": [
+    "actInsideFront"
+   ]
+  },
+  {
+   "name": "tailgate-ext-guides-in-t04.5",
+   "sheet": "tailgate-ext-guides-in",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 4.5,
+   "looks": [
+    "actInsideFront"
+   ]
+  },
+  {
+   "name": "tailgate-ext-guides-in-t07.5",
+   "sheet": "tailgate-ext-guides-in",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 7.5,
+   "looks": [
+    "actInsideFront"
+   ]
+  },
+  {
+   "name": "tailgate-ext-guides-in-t10.5",
+   "sheet": "tailgate-ext-guides-in",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 10.5,
+   "looks": [
+    "actInsideFront"
+   ]
+  },
+  {
+   "name": "tailgate-ext-guides-in-t13.5",
+   "sheet": "tailgate-ext-guides-in",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 13.5,
+   "looks": [
+    "actInsideFront"
+   ]
+  },
+  {
+   "name": "tailgate-ext-guides-in-t16.5",
+   "sheet": "tailgate-ext-guides-in",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 16.5,
+   "looks": [
+    "actInsideFront"
+   ]
+  },
+  {
+   "name": "tailgate-ext-guides-in-t20.5",
+   "sheet": "tailgate-ext-guides-in",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "action": 20.5,
+   "looks": [
+    "actInsideFront"
+   ]
+  }
+ ]
+}

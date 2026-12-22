@@ -1,0 +1,85 @@
+{
+  "name": "46-comparador-carga",
+  "checks": 26,
+  "failed": 2,
+  "seconds": 122,
+  "fails": [
+    {
+      "label": "[pasada 1] la configuración A que el cliente había guardado (55500) no se pierde sin avisar: el botón «Save current as A, then load» la reemplaza",
+      "detail": {
+        "antes": 55500,
+        "ahora": 82000,
+        "texto": "Your current configuration is not saved. Save it before loading Configuration B?"
+      }
+    },
+    {
+      "label": "[pasada 2] EXCEPCIÓN",
+      "detail": "page.click: Target page, context or browser has been closed\n    at setup (/home/user/tragro/kobzarenko-demo/auditoria/funcional/scripts/46-comparador-carga.mjs:21:16)\n    at async file:///home/user/tragro/kobzarenko-demo/auditoria/funcional/scripts/46-comparador-carga.mjs:63:5"
+    }
+  ],
+  "notes": [
+    {
+      "text": "[pasada 1] Escape con el aviso abierto",
+      "data": {
+        "dialogoAbierto": false,
+        "avisoAbierto": false,
+        "kz": 82000
+      }
+    },
+    {
+      "text": "[pasada 1] tras «Load without saving»",
+      "data": {
+        "dialogoAbierto": false,
+        "toast": null,
+        "focus": "compare-fab"
+      }
+    },
+    {
+      "text": "[pasada 1] «Save current as A, then load» con A (55500) y B (55800) ocupadas y actual 82000",
+      "data": {
+        "heads": [
+          {
+            "col": "current",
+            "total": 55800
+          },
+          {
+            "col": "A",
+            "total": 82000
+          },
+          {
+            "col": "B",
+            "total": 55800
+          }
+        ],
+        "kz": 55800,
+        "toast": null,
+        "prompt": []
+      }
+    },
+    {
+      "text": "[pasada 1] «Remove»: pide confirmación / ofrece deshacer",
+      "data": {
+        "confirmacion": false,
+        "deshacer": 0,
+        "toast": null,
+        "focus": "Skip to options\n    Skip to summary\n    "
+      }
+    },
+    {
+      "text": "[pasada 2] Escape con el aviso abierto",
+      "data": {
+        "dialogoAbierto": false,
+        "avisoAbierto": false,
+        "kz": 82000
+      }
+    },
+    {
+      "text": "[pasada 2] tras «Load without saving»",
+      "data": {
+        "dialogoAbierto": false,
+        "toast": null,
+        "focus": "compare-fab"
+      }
+    }
+  ]
+}

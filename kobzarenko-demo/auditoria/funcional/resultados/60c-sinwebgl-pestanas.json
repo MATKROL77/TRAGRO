@@ -1,0 +1,146 @@
+{
+  "name": "60c-sinwebgl-pestanas",
+  "checks": 89,
+  "failed": 3,
+  "seconds": 153,
+  "fails": [
+    {
+      "label": "[sin WebGL] escritorio: el cartel se anuncia a lectores de pantalla (role alert/status o región viva)",
+      "detail": "progressbar"
+    },
+    {
+      "label": "[sin WebGL] celular 390×844: el cartel se anuncia a lectores de pantalla (role alert/status o región viva)",
+      "detail": "progressbar"
+    },
+    {
+      "label": "[8 pestañas] guardar desde la pestaña 3 no pisa la configuración A guardada en la pestaña 1",
+      "detail": {
+        "keys": [
+          "A"
+        ],
+        "A": "?model=TZP-27-3",
+        "toast": "Saved as Configuration A."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "[sin WebGL] escritorio: estado",
+      "data": {
+        "scene": "fallback",
+        "panel": "Your browser cannot display the 3D view. You can still configure the trailer and order it.",
+        "panelRole": "progressbar",
+        "panelBox": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "placeholder": "Your browser cannot display the 3D view. You can still configure the trailer and order it.",
+        "poster": {
+          "vis": false,
+          "src": "",
+          "alt": "",
+          "natural": 0
+        },
+        "kz": true,
+        "price": "€55,500",
+        "tools": [],
+        "over": 0,
+        "vw": 1366
+      }
+    },
+    {
+      "text": "[sin WebGL] escritorio: botones del visor que quedan activos sin 3D",
+      "data": []
+    },
+    {
+      "text": "[sin WebGL] escritorio: precio leído 1,1 s después del último clic / 3,6 s después",
+      "data": {
+        "a1s": "€84,000",
+        "a3s": "€84,000"
+      }
+    },
+    {
+      "text": "[sin WebGL] escritorio: Save to compare sin 3D",
+      "data": {
+        "toast": "Saved as Configuration A.",
+        "n": 1,
+        "ls": 211
+      }
+    },
+    {
+      "text": "[sin WebGL] escritorio: advertencias de consola",
+      "data": []
+    },
+    {
+      "text": "[sin WebGL] celular 390×844: estado",
+      "data": {
+        "scene": "fallback",
+        "panel": "Your browser cannot display the 3D view. You can still configure the trailer and order it.",
+        "panelRole": "progressbar",
+        "panelBox": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "placeholder": "Your browser cannot display the 3D view. You can still configure the trailer and order it.",
+        "poster": {
+          "vis": false,
+          "src": "",
+          "alt": "",
+          "natural": 0
+        },
+        "kz": true,
+        "price": "€55,500",
+        "tools": [],
+        "over": 0,
+        "vw": 390
+      }
+    },
+    {
+      "text": "[sin WebGL] celular 390×844: botones del visor que quedan activos sin 3D",
+      "data": []
+    },
+    {
+      "text": "[sin WebGL] celular 390×844: precio leído 1,1 s después del último clic / 3,6 s después",
+      "data": {
+        "a1s": "€84,000",
+        "a3s": "€84,000"
+      }
+    },
+    {
+      "text": "[sin WebGL] celular 390×844: Save to compare sin 3D",
+      "data": {
+        "toast": null,
+        "n": 0
+      }
+    },
+    {
+      "text": "[sin WebGL] celular 390×844: advertencias de consola",
+      "data": []
+    },
+    {
+      "text": "[8 pestañas] tiempo hasta tener las 8 listas (s)",
+      "data": 56
+    },
+    {
+      "text": "[8 pestañas] guardar A en la pestaña 1 → la pestaña 3 (ya abierta) ve",
+      "data": {
+        "n": 0,
+        "fab": "Compare"
+      }
+    },
+    {
+      "text": "[8 pestañas] tras guardar en pestañas 1 y 3",
+      "data": {
+        "keys": [
+          "A"
+        ],
+        "A": "?model=TZP-27-3",
+        "toast": "Saved as Configuration A."
+      }
+    }
+  ]
+}

@@ -1,0 +1,2084 @@
+{
+  "name": "100-aleatorio",
+  "checks": 6151,
+  "failed": 297,
+  "seconds": 395,
+  "fails": [
+    {
+      "label": "[A1 {model:TZP-22,rear_unit:tailgate,shaft_set:false,extensions:false,cover:guides,tyres:710_50_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€36,039",
+        "bar": "€36,039"
+      }
+    },
+    {
+      "label": "[A2 {model:TZP-39,rear_unit:manure_spreader_discs,shaft_set:false,extensions:false,cover:none,tyres:710_50_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€80,695",
+        "bar": "€80,695"
+      }
+    },
+    {
+      "label": "[A4 {model:TZP-35-3,rear_unit:manure_spreader_discs,shaft_set:true,extensions:false,cover:none,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€74,196",
+        "bar": "€74,196"
+      }
+    },
+    {
+      "label": "[A5 {model:TZP-27,rear_unit:manure_spreader_discs,shaft_set:false,extensions:false,cover:platform,tyres:560_60_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€67,504",
+        "bar": "€67,504"
+      }
+    },
+    {
+      "label": "[A7 {model:TZP-22,rear_unit:tailgate,shaft_set:true,extensions:true,cover:none,tyres:560_60_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€34,520",
+        "bar": "€34,520"
+      }
+    },
+    {
+      "label": "[A8 {model:TZP-27,rear_unit:reloading_auger,shaft_set:true,extensions:true,cover:guides,tyres:650_55_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€65,317",
+        "bar": "€65,317"
+      }
+    },
+    {
+      "label": "[A9 {model:TZP-22,rear_unit:tailgate,shaft_set:false,extensions:true,cover:guides,tyres:650_55_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€35,207",
+        "bar": "€35,207"
+      }
+    },
+    {
+      "label": "[A13 {model:TZP-35-3,rear_unit:beet_clamp,shaft_set:true,extensions:true,cover:guides,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€80,902",
+        "bar": "€80,902"
+      }
+    },
+    {
+      "label": "[A14 {model:TZP-35,rear_unit:beet_reloader,shaft_set:false,extensions:false,cover:guides,tyres:850_40_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€62,006",
+        "bar": "€62,006"
+      }
+    },
+    {
+      "label": "[A15 {model:TZP-35-3,rear_unit:beet_clamp,shaft_set:false,extensions:false,cover:none,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€82,776",
+        "bar": "€82,776"
+      }
+    },
+    {
+      "label": "[A20 {model:TZP-22,rear_unit:manure_spreader,shaft_set:true,extensions:false,cover:platform,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€57,795",
+        "bar": "€57,795"
+      }
+    },
+    {
+      "label": "[A21 {model:TZP-35-3,rear_unit:beet_clamp,shaft_set:false,extensions:false,cover:platform,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€80,794",
+        "bar": "€80,794"
+      }
+    },
+    {
+      "label": "[A24 {model:TZP-27-3,rear_unit:beet_reloader,shaft_set:false,extensions:false,cover:none,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€77,489",
+        "bar": "€77,489"
+      }
+    },
+    {
+      "label": "[A27 {model:TZP-22,rear_unit:manure_spreader,shaft_set:true,extensions:false,cover:none,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€47,207",
+        "bar": "€47,207"
+      }
+    },
+    {
+      "label": "[A29 {model:TZP-22,rear_unit:beet_reloader,shaft_set:true,extensions:false,cover:guides,tyres:710_50_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€35,102",
+        "bar": "€35,102"
+      }
+    },
+    {
+      "label": "[A30 {model:TZP-27-3,rear_unit:beet_reloader,shaft_set:false,extensions:false,cover:platform,tyres:710_50_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€79,907",
+        "bar": "€79,907"
+      }
+    },
+    {
+      "label": "[A30 {model:TZP-27-3,rear_unit:beet_reloader,shaft_set:false,extensions:false,cover:platform,tyres:710_50_r26_5,suspension:leaf,steering_axle:false}] (chequeo completo) · precio visible = oráculo",
+      "detail": {
+        "got": "€79,907",
+        "expected": 80000
+      }
+    },
+    {
+      "label": "[A30 {model:TZP-27-3,rear_unit:beet_reloader,shaft_set:false,extensions:false,cover:platform,tyres:710_50_r26_5,suspension:leaf,steering_axle:false}] (chequeo completo) · formato del precio (en-IE, EUR)",
+      "detail": {
+        "got": "€79,907",
+        "expected": "€80,000"
+      }
+    },
+    {
+      "label": "[A30 {model:TZP-27-3,rear_unit:beet_reloader,shaft_set:false,extensions:false,cover:platform,tyres:710_50_r26_5,suspension:leaf,steering_axle:false}] (chequeo completo) · data-total = precio visible",
+      "detail": {
+        "dataTotal": "€80,000",
+        "price": "€79,907"
+      }
+    },
+    {
+      "label": "[A30 {model:TZP-27-3,rear_unit:beet_reloader,shaft_set:false,extensions:false,cover:platform,tyres:710_50_r26_5,suspension:leaf,steering_axle:false}] (chequeo completo) · barra móvil (#bar-total) = oráculo",
+      "detail": {
+        "got": "€79,907",
+        "data": "€80,000",
+        "expected": 80000
+      }
+    },
+    {
+      "label": "[A31 {model:TZP-35,rear_unit:manure_spreader,shaft_set:false,extensions:true,cover:none,tyres:560_60_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€69,607",
+        "bar": "€69,607"
+      }
+    },
+    {
+      "label": "[A32 {model:TZP-22,rear_unit:reloading_auger,shaft_set:false,extensions:true,cover:none,tyres:650_50_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€44,032",
+        "bar": "€44,032"
+      }
+    },
+    {
+      "label": "[A34 {model:TZP-22,rear_unit:manure_spreader,shaft_set:true,extensions:false,cover:platform,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€50,006",
+        "bar": "€50,006"
+      }
+    },
+    {
+      "label": "[A35 {model:TZP-27-3,rear_unit:beet_reloader,shaft_set:true,extensions:false,cover:platform,tyres:710_50_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€86,399",
+        "bar": "€86,399"
+      }
+    },
+    {
+      "label": "[A37 {model:TZP-35-3,rear_unit:tailgate,shaft_set:false,extensions:true,cover:platform,tyres:650_50_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€67,501",
+        "bar": "€67,501"
+      }
+    },
+    {
+      "label": "[A39 {model:TZP-22,rear_unit:manure_spreader,shaft_set:true,extensions:true,cover:guides,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€50,407",
+        "bar": "€50,407"
+      }
+    },
+    {
+      "label": "[A40 {model:TZP-46,rear_unit:reloading_auger,shaft_set:true,extensions:false,cover:guides,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€80,282",
+        "bar": "€80,282"
+      }
+    },
+    {
+      "label": "[A41 {model:TZP-39,rear_unit:manure_spreader,shaft_set:false,extensions:false,cover:platform,tyres:650_50_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€84,297",
+        "bar": "€84,297"
+      }
+    },
+    {
+      "label": "[A42 {model:TZP-35-3,rear_unit:manure_spreader_discs,shaft_set:false,extensions:true,cover:platform,tyres:850_40_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€86,898",
+        "bar": "€86,898"
+      }
+    },
+    {
+      "label": "[A43 {model:TZP-35,rear_unit:manure_spreader_discs,shaft_set:true,extensions:true,cover:none,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€73,113",
+        "bar": "€73,113"
+      }
+    },
+    {
+      "label": "[A44 {model:TZP-27-3,rear_unit:beet_clamp,shaft_set:false,extensions:false,cover:none,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€69,621",
+        "bar": "€69,621"
+      }
+    },
+    {
+      "label": "[A47 {model:TZP-35-3,rear_unit:manure_spreader,shaft_set:false,extensions:false,cover:guides,tyres:650_55_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€78,197",
+        "bar": "€78,197"
+      }
+    },
+    {
+      "label": "[A51 {model:TZP-35,rear_unit:beet_reloader,shaft_set:true,extensions:false,cover:guides,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€49,919",
+        "bar": "€49,919"
+      }
+    },
+    {
+      "label": "[A54 {model:TZP-46,rear_unit:manure_spreader_discs,shaft_set:false,extensions:true,cover:platform,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€73,025",
+        "bar": "€73,025"
+      }
+    },
+    {
+      "label": "[A57 {model:TZP-46,rear_unit:tailgate,shaft_set:true,extensions:true,cover:none,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€68,495",
+        "bar": "€68,495"
+      }
+    },
+    {
+      "label": "[A58 {model:TZP-27,rear_unit:tailgate,shaft_set:false,extensions:false,cover:none,tyres:710_50_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€51,312",
+        "bar": "€51,312"
+      }
+    },
+    {
+      "label": "[A60 {model:TZP-46,rear_unit:beet_reloader,shaft_set:false,extensions:true,cover:none,tyres:560_60_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€68,476",
+        "bar": "€68,476"
+      }
+    },
+    {
+      "label": "[A61 {model:TZP-27-3,rear_unit:beet_clamp,shaft_set:false,extensions:true,cover:guides,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€73,499",
+        "bar": "€73,499"
+      }
+    },
+    {
+      "label": "[A62 {model:TZP-35-3,rear_unit:beet_reloader,shaft_set:true,extensions:true,cover:none,tyres:650_50_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€65,106",
+        "bar": "€65,106"
+      }
+    },
+    {
+      "label": "[A64 {model:TZP-27-3,rear_unit:beet_reloader,shaft_set:true,extensions:false,cover:none,tyres:560_60_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€69,263",
+        "bar": "€69,263"
+      }
+    },
+    {
+      "label": "[A65 {model:TZP-35,rear_unit:reloading_auger,shaft_set:false,extensions:true,cover:none,tyres:850_40_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€71,894",
+        "bar": "€71,894"
+      }
+    },
+    {
+      "label": "[A67 {model:TZP-35,rear_unit:manure_spreader,shaft_set:false,extensions:true,cover:platform,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€68,657",
+        "bar": "€68,657"
+      }
+    },
+    {
+      "label": "[A77 {model:TZP-39,rear_unit:tailgate,shaft_set:true,extensions:true,cover:none,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€66,427",
+        "bar": "€66,427"
+      }
+    },
+    {
+      "label": "[A78 {model:TZP-27,rear_unit:tailgate,shaft_set:false,extensions:false,cover:guides,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€46,612",
+        "bar": "€46,612"
+      }
+    },
+    {
+      "label": "[A79 {model:TZP-46,rear_unit:tailgate,shaft_set:false,extensions:false,cover:none,tyres:650_55_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€65,977",
+        "bar": "€65,977"
+      }
+    },
+    {
+      "label": "[A80 {model:TZP-22,rear_unit:reloading_auger,shaft_set:true,extensions:false,cover:platform,tyres:650_50_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€45,516",
+        "bar": "€45,516"
+      }
+    },
+    {
+      "label": "[A81 {model:TZP-39,rear_unit:reloading_auger,shaft_set:false,extensions:false,cover:guides,tyres:650_50_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€72,301",
+        "bar": "€72,301"
+      }
+    },
+    {
+      "label": "[A82 {model:TZP-27,rear_unit:beet_reloader,shaft_set:false,extensions:false,cover:platform,tyres:850_40_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€70,105",
+        "bar": "€70,105"
+      }
+    },
+    {
+      "label": "[A84 {model:TZP-35-3,rear_unit:beet_reloader,shaft_set:false,extensions:false,cover:none,tyres:560_60_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€52,528",
+        "bar": "€52,528"
+      }
+    },
+    {
+      "label": "[A85 {model:TZP-22,rear_unit:manure_spreader,shaft_set:true,extensions:true,cover:none,tyres:560_60_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€48,506",
+        "bar": "€48,506"
+      }
+    },
+    {
+      "label": "[A86 {model:TZP-39,rear_unit:manure_spreader,shaft_set:false,extensions:true,cover:guides,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€83,572",
+        "bar": "€83,572"
+      }
+    },
+    {
+      "label": "[A88 {model:TZP-27-3,rear_unit:beet_reloader,shaft_set:false,extensions:false,cover:guides,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€79,096",
+        "bar": "€79,096"
+      }
+    },
+    {
+      "label": "[A89 {model:TZP-27,rear_unit:tailgate,shaft_set:false,extensions:true,cover:platform,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€56,201",
+        "bar": "€56,201"
+      }
+    },
+    {
+      "label": "[A91 {model:TZP-39,rear_unit:tailgate,shaft_set:false,extensions:true,cover:platform,tyres:650_55_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€76,079",
+        "bar": "€76,079"
+      }
+    },
+    {
+      "label": "[A92 {model:TZP-35-3,rear_unit:manure_spreader_discs,shaft_set:true,extensions:true,cover:platform,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€84,440",
+        "bar": "€84,440"
+      }
+    },
+    {
+      "label": "[A93 {model:TZP-39,rear_unit:beet_clamp,shaft_set:false,extensions:false,cover:none,tyres:650_50_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€74,510",
+        "bar": "€74,510"
+      }
+    },
+    {
+      "label": "[A94 {model:TZP-35-3,rear_unit:reloading_auger,shaft_set:true,extensions:true,cover:platform,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€82,993",
+        "bar": "€82,993"
+      }
+    },
+    {
+      "label": "[A96 {model:TZP-22,rear_unit:beet_reloader,shaft_set:true,extensions:false,cover:none,tyres:710_50_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€32,010",
+        "bar": "€32,010"
+      }
+    },
+    {
+      "label": "[A97 {model:TZP-27-3,rear_unit:beet_clamp,shaft_set:true,extensions:true,cover:platform,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€77,784",
+        "bar": "€77,784"
+      }
+    },
+    {
+      "label": "[A98 {model:TZP-22,rear_unit:manure_spreader,shaft_set:true,extensions:true,cover:guides,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€50,549",
+        "bar": "€50,549"
+      }
+    },
+    {
+      "label": "[A99 {model:TZP-39,rear_unit:beet_reloader,shaft_set:false,extensions:true,cover:platform,tyres:650_50_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€92,251",
+        "bar": "€92,251"
+      }
+    },
+    {
+      "label": "[A102 {model:TZP-27,rear_unit:manure_spreader_discs,shaft_set:true,extensions:false,cover:platform,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€67,797",
+        "bar": "€67,797"
+      }
+    },
+    {
+      "label": "[A105 {model:TZP-27,rear_unit:beet_reloader,shaft_set:true,extensions:false,cover:platform,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€76,794",
+        "bar": "€76,794"
+      }
+    },
+    {
+      "label": "[A106 {model:TZP-27-3,rear_unit:beet_clamp,shaft_set:false,extensions:true,cover:guides,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€67,005",
+        "bar": "€67,005"
+      }
+    },
+    {
+      "label": "[A108 {model:TZP-35,rear_unit:manure_spreader,shaft_set:false,extensions:true,cover:guides,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€74,278",
+        "bar": "€74,278"
+      }
+    },
+    {
+      "label": "[A109 {model:TZP-27-3,rear_unit:manure_spreader,shaft_set:true,extensions:true,cover:platform,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€67,102",
+        "bar": "€67,102"
+      }
+    },
+    {
+      "label": "[A111 {model:TZP-39,rear_unit:manure_spreader,shaft_set:false,extensions:true,cover:guides,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€86,592",
+        "bar": "€86,592"
+      }
+    },
+    {
+      "label": "[A112 {model:TZP-35,rear_unit:manure_spreader,shaft_set:true,extensions:false,cover:guides,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€77,213",
+        "bar": "€77,213"
+      }
+    },
+    {
+      "label": "[A114 {model:TZP-27,rear_unit:manure_spreader,shaft_set:false,extensions:true,cover:none,tyres:710_50_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€68,045",
+        "bar": "€68,045"
+      }
+    },
+    {
+      "label": "[A115 {model:TZP-22,rear_unit:beet_reloader,shaft_set:false,extensions:true,cover:none,tyres:560_60_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€33,338",
+        "bar": "€33,338"
+      }
+    },
+    {
+      "label": "[A116 {model:TZP-27,rear_unit:manure_spreader,shaft_set:false,extensions:false,cover:none,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€60,956",
+        "bar": "€60,956"
+      }
+    },
+    {
+      "label": "[A117 {model:TZP-46,rear_unit:beet_clamp,shaft_set:true,extensions:false,cover:platform,tyres:650_50_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€90,475",
+        "bar": "€90,475"
+      }
+    },
+    {
+      "label": "[A118 {model:TZP-27-3,rear_unit:manure_spreader_discs,shaft_set:true,extensions:true,cover:platform,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€84,903",
+        "bar": "€84,903"
+      }
+    },
+    {
+      "label": "[A119 {model:TZP-35,rear_unit:beet_clamp,shaft_set:false,extensions:true,cover:guides,tyres:650_50_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€68,664",
+        "bar": "€68,664"
+      }
+    },
+    {
+      "label": "[A121 {model:TZP-22,rear_unit:beet_clamp,shaft_set:false,extensions:false,cover:none,tyres:650_50_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€33,345",
+        "bar": "€33,347"
+      }
+    },
+    {
+      "label": "[A122 {model:TZP-35-3,rear_unit:manure_spreader_discs,shaft_set:true,extensions:false,cover:guides,tyres:650_55_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€88,194",
+        "bar": "€88,194"
+      }
+    },
+    {
+      "label": "[A123 {model:TZP-27-3,rear_unit:beet_reloader,shaft_set:false,extensions:true,cover:none,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€77,401",
+        "bar": "€77,401"
+      }
+    },
+    {
+      "label": "[A125 {model:TZP-39,rear_unit:beet_clamp,shaft_set:true,extensions:false,cover:guides,tyres:710_50_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€82,397",
+        "bar": "€82,397"
+      }
+    },
+    {
+      "label": "[A127 {model:TZP-39,rear_unit:tailgate,shaft_set:false,extensions:true,cover:guides,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€68,399",
+        "bar": "€68,399"
+      }
+    },
+    {
+      "label": "[A128 {model:TZP-46,rear_unit:manure_spreader,shaft_set:false,extensions:true,cover:none,tyres:560_60_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€83,692",
+        "bar": "€83,692"
+      }
+    },
+    {
+      "label": "[A132 {model:TZP-35-3,rear_unit:manure_spreader,shaft_set:true,extensions:false,cover:platform,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€74,313",
+        "bar": "€74,313"
+      }
+    },
+    {
+      "label": "[A136 {model:TZP-39,rear_unit:beet_reloader,shaft_set:false,extensions:true,cover:guides,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€89,395",
+        "bar": "€89,395"
+      }
+    },
+    {
+      "label": "[A137 {model:TZP-27-3,rear_unit:manure_spreader_discs,shaft_set:false,extensions:true,cover:none,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€75,103",
+        "bar": "€75,103"
+      }
+    },
+    {
+      "label": "[A138 {model:TZP-27,rear_unit:reloading_auger,shaft_set:true,extensions:false,cover:none,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€51,732",
+        "bar": "€51,732"
+      }
+    },
+    {
+      "label": "[A139 {model:TZP-39,rear_unit:beet_reloader,shaft_set:false,extensions:true,cover:none,tyres:650_50_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€88,145",
+        "bar": "€88,145"
+      }
+    },
+    {
+      "label": "[A141 {model:TZP-35,rear_unit:tailgate,shaft_set:true,extensions:true,cover:none,tyres:560_60_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€54,430",
+        "bar": "€54,430"
+      }
+    },
+    {
+      "label": "[A142 {model:TZP-39,rear_unit:manure_spreader,shaft_set:true,extensions:false,cover:guides,tyres:710_50_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€73,869",
+        "bar": "€73,868"
+      }
+    },
+    {
+      "label": "[A143 {model:TZP-27-3,rear_unit:beet_clamp,shaft_set:true,extensions:true,cover:platform,tyres:560_60_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€67,905",
+        "bar": "€67,905"
+      }
+    },
+    {
+      "label": "[A145 {model:TZP-46,rear_unit:tailgate,shaft_set:false,extensions:false,cover:platform,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€70,502",
+        "bar": "€70,502"
+      }
+    },
+    {
+      "label": "[A146 {model:TZP-22,rear_unit:manure_spreader_discs,shaft_set:false,extensions:false,cover:guides,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€33,912",
+        "bar": "€33,912"
+      }
+    },
+    {
+      "label": "[A149 {model:TZP-27-3,rear_unit:tailgate,shaft_set:false,extensions:true,cover:guides,tyres:650_50_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€60,510",
+        "bar": "€60,510"
+      }
+    },
+    {
+      "label": "[A151 {model:TZP-27,rear_unit:beet_clamp,shaft_set:false,extensions:false,cover:platform,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€66,530",
+        "bar": "€66,530"
+      }
+    },
+    {
+      "label": "[A153 {model:TZP-27-3,rear_unit:beet_reloader,shaft_set:false,extensions:true,cover:guides,tyres:650_55_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€86,294",
+        "bar": "€86,294"
+      }
+    },
+    {
+      "label": "[A156 {model:TZP-22,rear_unit:manure_spreader,shaft_set:true,extensions:true,cover:none,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€55,289",
+        "bar": "€55,289"
+      }
+    },
+    {
+      "label": "[A157 {model:TZP-27-3,rear_unit:beet_clamp,shaft_set:true,extensions:false,cover:platform,tyres:710_50_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€74,972",
+        "bar": "€74,972"
+      }
+    },
+    {
+      "label": "[A159 {model:TZP-22,rear_unit:manure_spreader_discs,shaft_set:false,extensions:false,cover:platform,tyres:650_50_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€34,833",
+        "bar": "€34,833"
+      }
+    },
+    {
+      "label": "[A161 {model:TZP-35,rear_unit:manure_spreader_discs,shaft_set:true,extensions:true,cover:guides,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€69,321",
+        "bar": "€69,322"
+      }
+    },
+    {
+      "label": "[A162 {model:TZP-27,rear_unit:beet_clamp,shaft_set:true,extensions:false,cover:platform,tyres:650_55_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€63,501",
+        "bar": "€63,501"
+      }
+    },
+    {
+      "label": "[A163 {model:TZP-22,rear_unit:manure_spreader,shaft_set:false,extensions:false,cover:none,tyres:710_50_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€47,287",
+        "bar": "€47,287"
+      }
+    },
+    {
+      "label": "[A164 {model:TZP-35-3,rear_unit:beet_reloader,shaft_set:true,extensions:true,cover:guides,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€71,386",
+        "bar": "€71,386"
+      }
+    },
+    {
+      "label": "[A165 {model:TZP-39,rear_unit:beet_clamp,shaft_set:true,extensions:true,cover:guides,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€99,858",
+        "bar": "€99,858"
+      }
+    },
+    {
+      "label": "[A166 {model:TZP-46,rear_unit:beet_clamp,shaft_set:true,extensions:false,cover:guides,tyres:650_55_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€86,818",
+        "bar": "€86,818"
+      }
+    },
+    {
+      "label": "[A167 {model:TZP-22,rear_unit:manure_spreader,shaft_set:false,extensions:true,cover:platform,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€51,336",
+        "bar": "€51,336"
+      }
+    },
+    {
+      "label": "[A168 {model:TZP-27,rear_unit:manure_spreader,shaft_set:false,extensions:false,cover:guides,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€69,871",
+        "bar": "€69,871"
+      }
+    },
+    {
+      "label": "[A170 {model:TZP-27,rear_unit:beet_reloader,shaft_set:true,extensions:true,cover:none,tyres:560_60_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€62,810",
+        "bar": "€62,810"
+      }
+    },
+    {
+      "label": "[A171 {model:TZP-35-3,rear_unit:manure_spreader_discs,shaft_set:true,extensions:false,cover:guides,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€90,586",
+        "bar": "€90,586"
+      }
+    },
+    {
+      "label": "[A173 {model:TZP-46,rear_unit:manure_spreader,shaft_set:false,extensions:false,cover:platform,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€89,691",
+        "bar": "€89,691"
+      }
+    },
+    {
+      "label": "[A175 {model:TZP-39,rear_unit:manure_spreader_discs,shaft_set:false,extensions:false,cover:none,tyres:560_60_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€74,204",
+        "bar": "€74,204"
+      }
+    },
+    {
+      "label": "[A179 {model:TZP-22,rear_unit:reloading_auger,shaft_set:true,extensions:true,cover:guides,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€45,919",
+        "bar": "€45,919"
+      }
+    },
+    {
+      "label": "[A181 {model:TZP-22,rear_unit:manure_spreader,shaft_set:true,extensions:false,cover:platform,tyres:850_40_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€56,801",
+        "bar": "€56,801"
+      }
+    },
+    {
+      "label": "[A182 {model:TZP-35,rear_unit:tailgate,shaft_set:false,extensions:false,cover:none,tyres:850_40_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€52,803",
+        "bar": "€52,803"
+      }
+    },
+    {
+      "label": "[A183 {model:TZP-39,rear_unit:manure_spreader_discs,shaft_set:true,extensions:false,cover:guides,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€84,858",
+        "bar": "€84,858"
+      }
+    },
+    {
+      "label": "[A184 {model:TZP-46,rear_unit:reloading_auger,shaft_set:false,extensions:true,cover:platform,tyres:650_50_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€87,687",
+        "bar": "€87,687"
+      }
+    },
+    {
+      "label": "[A186 {model:TZP-27,rear_unit:beet_clamp,shaft_set:false,extensions:false,cover:platform,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€69,992",
+        "bar": "€69,992"
+      }
+    },
+    {
+      "label": "[A187 {model:TZP-22,rear_unit:beet_clamp,shaft_set:false,extensions:true,cover:none,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€33,350",
+        "bar": "€33,350"
+      }
+    },
+    {
+      "label": "[A188 {model:TZP-35-3,rear_unit:manure_spreader,shaft_set:true,extensions:false,cover:none,tyres:650_55_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€81,892",
+        "bar": "€81,892"
+      }
+    },
+    {
+      "label": "[A189 {model:TZP-35,rear_unit:reloading_auger,shaft_set:true,extensions:false,cover:guides,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€59,417",
+        "bar": "€59,417"
+      }
+    },
+    {
+      "label": "[A190 {model:TZP-35-3,rear_unit:beet_clamp,shaft_set:true,extensions:true,cover:none,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€73,397",
+        "bar": "€73,397"
+      }
+    },
+    {
+      "label": "[A192 {model:TZP-27,rear_unit:manure_spreader_discs,shaft_set:true,extensions:true,cover:platform,tyres:650_50_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€64,604",
+        "bar": "€64,604"
+      }
+    },
+    {
+      "label": "[A194 {model:TZP-22,rear_unit:reloading_auger,shaft_set:true,extensions:false,cover:guides,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€44,614",
+        "bar": "€44,614"
+      }
+    },
+    {
+      "label": "[A195 {model:TZP-39,rear_unit:manure_spreader,shaft_set:true,extensions:false,cover:none,tyres:650_55_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€84,730",
+        "bar": "€84,729"
+      }
+    },
+    {
+      "label": "[A196 {model:TZP-22,rear_unit:beet_reloader,shaft_set:false,extensions:true,cover:platform,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€36,142",
+        "bar": "€36,142"
+      }
+    },
+    {
+      "label": "[A198 {model:TZP-39,rear_unit:manure_spreader_discs,shaft_set:false,extensions:true,cover:none,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€83,888",
+        "bar": "€83,887"
+      }
+    },
+    {
+      "label": "[A200 {model:TZP-35-3,rear_unit:tailgate,shaft_set:false,extensions:true,cover:platform,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€74,701",
+        "bar": "€74,701"
+      }
+    },
+    {
+      "label": "[A202 {model:TZP-27-3,rear_unit:manure_spreader_discs,shaft_set:true,extensions:false,cover:guides,tyres:850_40_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€74,629",
+        "bar": "€74,629"
+      }
+    },
+    {
+      "label": "[A205 {model:TZP-35-3,rear_unit:beet_reloader,shaft_set:false,extensions:false,cover:platform,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€71,260",
+        "bar": "€71,260"
+      }
+    },
+    {
+      "label": "[A206 {model:TZP-39,rear_unit:manure_spreader,shaft_set:true,extensions:true,cover:platform,tyres:850_40_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€76,996",
+        "bar": "€76,996"
+      }
+    },
+    {
+      "label": "[A210 {model:TZP-46,rear_unit:tailgate,shaft_set:true,extensions:false,cover:platform,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€70,479",
+        "bar": "€70,479"
+      }
+    },
+    {
+      "label": "[A213 {model:TZP-27,rear_unit:reloading_auger,shaft_set:true,extensions:false,cover:none,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€58,198",
+        "bar": "€58,198"
+      }
+    },
+    {
+      "label": "[A214 {model:TZP-46,rear_unit:reloading_auger,shaft_set:false,extensions:false,cover:none,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€76,652",
+        "bar": "€76,652"
+      }
+    },
+    {
+      "label": "[A215 {model:TZP-22,rear_unit:manure_spreader_discs,shaft_set:true,extensions:false,cover:platform,tyres:710_50_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€34,832",
+        "bar": "€34,832"
+      }
+    },
+    {
+      "label": "[A216 {model:TZP-46,rear_unit:manure_spreader_discs,shaft_set:true,extensions:true,cover:guides,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€72,492",
+        "bar": "€72,492"
+      }
+    },
+    {
+      "label": "[A218 {model:TZP-27-3,rear_unit:beet_reloader,shaft_set:false,extensions:true,cover:platform,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€72,894",
+        "bar": "€72,894"
+      }
+    },
+    {
+      "label": "[A221 {model:TZP-39,rear_unit:beet_clamp,shaft_set:true,extensions:false,cover:none,tyres:560_60_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€79,181",
+        "bar": "€79,181"
+      }
+    },
+    {
+      "label": "[A222 {model:TZP-27-3,rear_unit:beet_clamp,shaft_set:false,extensions:false,cover:none,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€63,025",
+        "bar": "€63,025"
+      }
+    },
+    {
+      "label": "[A223 {model:TZP-22,rear_unit:beet_reloader,shaft_set:true,extensions:false,cover:none,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€33,262",
+        "bar": "€33,262"
+      }
+    },
+    {
+      "label": "[A224 {model:TZP-35,rear_unit:beet_reloader,shaft_set:false,extensions:false,cover:none,tyres:850_40_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€59,288",
+        "bar": "€59,288"
+      }
+    },
+    {
+      "label": "[A225 {model:TZP-39,rear_unit:reloading_auger,shaft_set:false,extensions:false,cover:guides,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€79,882",
+        "bar": "€79,882"
+      }
+    },
+    {
+      "label": "[A226 {model:TZP-35,rear_unit:beet_clamp,shaft_set:true,extensions:true,cover:guides,tyres:560_60_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€73,106",
+        "bar": "€73,106"
+      }
+    },
+    {
+      "label": "[A227 {model:TZP-22,rear_unit:beet_clamp,shaft_set:false,extensions:false,cover:none,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€32,016",
+        "bar": "€32,016"
+      }
+    },
+    {
+      "label": "[A228 {model:TZP-35,rear_unit:manure_spreader_discs,shaft_set:false,extensions:true,cover:none,tyres:850_40_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€79,861",
+        "bar": "€79,861"
+      }
+    },
+    {
+      "label": "[A229 {model:TZP-46,rear_unit:manure_spreader_discs,shaft_set:false,extensions:false,cover:none,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€66,048",
+        "bar": "€66,048"
+      }
+    },
+    {
+      "label": "[A232 {model:TZP-35,rear_unit:beet_clamp,shaft_set:false,extensions:true,cover:guides,tyres:650_55_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€71,815",
+        "bar": "€71,815"
+      }
+    },
+    {
+      "label": "[A234 {model:TZP-27-3,rear_unit:manure_spreader_discs,shaft_set:false,extensions:false,cover:none,tyres:850_40_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€65,703",
+        "bar": "€65,703"
+      }
+    },
+    {
+      "label": "[A235 {model:TZP-46,rear_unit:reloading_auger,shaft_set:false,extensions:false,cover:guides,tyres:560_60_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€80,289",
+        "bar": "€80,289"
+      }
+    },
+    {
+      "label": "[A236 {model:TZP-39,rear_unit:manure_spreader_discs,shaft_set:true,extensions:false,cover:guides,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€99,193",
+        "bar": "€99,193"
+      }
+    },
+    {
+      "label": "[A241 {model:TZP-35-3,rear_unit:manure_spreader,shaft_set:true,extensions:true,cover:none,tyres:850_40_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€85,156",
+        "bar": "€85,156"
+      }
+    },
+    {
+      "label": "[A246 {model:TZP-27-3,rear_unit:reloading_auger,shaft_set:true,extensions:false,cover:guides,tyres:560_60_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€66,563",
+        "bar": "€66,563"
+      }
+    },
+    {
+      "label": "[A247 {model:TZP-35,rear_unit:beet_reloader,shaft_set:false,extensions:false,cover:none,tyres:850_40_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€59,302",
+        "bar": "€59,302"
+      }
+    },
+    {
+      "label": "[A249 {model:TZP-27-3,rear_unit:tailgate,shaft_set:true,extensions:true,cover:platform,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€56,101",
+        "bar": "€56,101"
+      }
+    },
+    {
+      "label": "[A250 {model:TZP-46,rear_unit:beet_clamp,shaft_set:false,extensions:true,cover:platform,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€88,984",
+        "bar": "€88,984"
+      }
+    },
+    {
+      "label": "[A252 {model:TZP-35-3,rear_unit:reloading_auger,shaft_set:false,extensions:false,cover:platform,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€81,098",
+        "bar": "€81,098"
+      }
+    },
+    {
+      "label": "[A256 {model:TZP-27,rear_unit:beet_clamp,shaft_set:true,extensions:true,cover:platform,tyres:850_40_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€73,202",
+        "bar": "€73,202"
+      }
+    },
+    {
+      "label": "[A258 {model:TZP-39,rear_unit:tailgate,shaft_set:true,extensions:false,cover:guides,tyres:560_60_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€66,409",
+        "bar": "€66,409"
+      }
+    },
+    {
+      "label": "[A262 {model:TZP-46,rear_unit:manure_spreader,shaft_set:false,extensions:true,cover:guides,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€87,307",
+        "bar": "€87,307"
+      }
+    },
+    {
+      "label": "[A263 {model:TZP-35-3,rear_unit:beet_clamp,shaft_set:false,extensions:false,cover:none,tyres:850_40_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€78,702",
+        "bar": "€78,702"
+      }
+    },
+    {
+      "label": "[A266 {model:TZP-22,rear_unit:tailgate,shaft_set:false,extensions:true,cover:guides,tyres:650_50_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€35,228",
+        "bar": "€35,228"
+      }
+    },
+    {
+      "label": "[A267 {model:TZP-27-3,rear_unit:beet_reloader,shaft_set:true,extensions:true,cover:none,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€85,024",
+        "bar": "€85,024"
+      }
+    },
+    {
+      "label": "[A268 {model:TZP-22,rear_unit:reloading_auger,shaft_set:false,extensions:false,cover:platform,tyres:650_50_r22_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€45,556",
+        "bar": "€45,556"
+      }
+    },
+    {
+      "label": "[A269 {model:TZP-35-3,rear_unit:beet_clamp,shaft_set:true,extensions:false,cover:guides,tyres:710_50_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€86,351",
+        "bar": "€86,351"
+      }
+    },
+    {
+      "label": "[A270 {model:TZP-39,rear_unit:tailgate,shaft_set:false,extensions:false,cover:platform,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€73,608",
+        "bar": "€73,608"
+      }
+    },
+    {
+      "label": "[A271 {model:TZP-27,rear_unit:manure_spreader,shaft_set:false,extensions:true,cover:guides,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€70,502",
+        "bar": "€70,502"
+      }
+    },
+    {
+      "label": "[A272 {model:TZP-27-3,rear_unit:manure_spreader_discs,shaft_set:false,extensions:false,cover:guides,tyres:650_55_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€82,382",
+        "bar": "€82,382"
+      }
+    },
+    {
+      "label": "[A273 {model:TZP-35,rear_unit:beet_clamp,shaft_set:false,extensions:true,cover:guides,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€72,426",
+        "bar": "€72,426"
+      }
+    },
+    {
+      "label": "[A274 {model:TZP-27-3,rear_unit:beet_reloader,shaft_set:true,extensions:true,cover:guides,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€73,195",
+        "bar": "€73,195"
+      }
+    },
+    {
+      "label": "[A275 {model:TZP-22,rear_unit:tailgate,shaft_set:true,extensions:false,cover:guides,tyres:710_50_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€35,161",
+        "bar": "€35,161"
+      }
+    },
+    {
+      "label": "[A277 {model:TZP-22,rear_unit:beet_clamp,shaft_set:false,extensions:false,cover:none,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€32,034",
+        "bar": "€32,034"
+      }
+    },
+    {
+      "label": "[A278 {model:TZP-39,rear_unit:reloading_auger,shaft_set:false,extensions:false,cover:platform,tyres:650_50_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€79,661",
+        "bar": "€79,661"
+      }
+    },
+    {
+      "label": "[A279 {model:TZP-22,rear_unit:tailgate,shaft_set:true,extensions:false,cover:platform,tyres:650_50_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€34,815",
+        "bar": "€34,815"
+      }
+    },
+    {
+      "label": "[A281 {model:TZP-27,rear_unit:reloading_auger,shaft_set:false,extensions:true,cover:none,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€63,590",
+        "bar": "€63,590"
+      }
+    },
+    {
+      "label": "[A282 {model:TZP-35,rear_unit:beet_reloader,shaft_set:false,extensions:true,cover:platform,tyres:650_50_r22_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€53,503",
+        "bar": "€53,503"
+      }
+    },
+    {
+      "label": "[A285 {model:TZP-35,rear_unit:beet_reloader,shaft_set:false,extensions:false,cover:none,tyres:560_60_r22_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€46,016",
+        "bar": "€46,016"
+      }
+    },
+    {
+      "label": "[A286 {model:TZP-27,rear_unit:reloading_auger,shaft_set:true,extensions:true,cover:guides,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€58,887",
+        "bar": "€58,887"
+      }
+    },
+    {
+      "label": "[A289 {model:TZP-35,rear_unit:reloading_auger,shaft_set:false,extensions:true,cover:none,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€70,302",
+        "bar": "€70,302"
+      }
+    },
+    {
+      "label": "[A290 {model:TZP-46,rear_unit:manure_spreader,shaft_set:true,extensions:true,cover:platform,tyres:650_55_r26_5,suspension:leaf,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€88,174",
+        "bar": "€88,174"
+      }
+    },
+    {
+      "label": "[A291 {model:TZP-27,rear_unit:tailgate,shaft_set:false,extensions:false,cover:guides,tyres:650_50_r22_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€49,979",
+        "bar": "€49,979"
+      }
+    },
+    {
+      "label": "[A292 {model:TZP-35-3,rear_unit:manure_spreader,shaft_set:true,extensions:false,cover:platform,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€79,906",
+        "bar": "€79,906"
+      }
+    },
+    {
+      "label": "[A294 {model:TZP-22,rear_unit:beet_clamp,shaft_set:false,extensions:true,cover:none,tyres:650_55_r26_5,suspension:hydraulic,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€33,384",
+        "bar": "€33,384"
+      }
+    },
+    {
+      "label": "[A298 {model:TZP-35-3,rear_unit:reloading_auger,shaft_set:false,extensions:false,cover:platform,tyres:710_50_r26_5,suspension:leaf,steering_axle:true}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€82,212",
+        "bar": "€82,212"
+      }
+    },
+    {
+      "label": "[A299 {model:TZP-35,rear_unit:tailgate,shaft_set:false,extensions:false,cover:platform,tyres:710_50_r26_5,suspension:hydraulic,steering_axle:false}] precio en pantalla = oráculo",
+      "detail": {
+        "price": "€56,229",
+        "bar": "€56,229"
+      }
+    },
+    {
+      "label": "[B0] paso 1: precio = oráculo (53700)",
+      "detail": {
+        "kz": 53700,
+        "price": "€53,699",
+        "trail": [
+          "model=TZP-35-3",
+          "shaft_set=true",
+          "steering_axle=true",
+          "suspension=hydraulic(oculto)",
+          "tyres=710_50_r26_5",
+          "rear_unit=beet_reloader",
+          "suspension=hydraulic(oculto)",
+          "rear_unit=manure_spreader",
+          "cover=guides",
+          "shaft_set=false",
+          "suspension=leaf(oculto)"
+        ]
+      }
+    },
+    {
+      "label": "[B0] paso 4: precio = oráculo (68900)",
+      "detail": {
+        "kz": 68900,
+        "price": "€68,877",
+        "trail": [
+          "model=TZP-35-3",
+          "shaft_set=true",
+          "steering_axle=true",
+          "suspension=hydraulic(oculto)",
+          "tyres=710_50_r26_5",
+          "rear_unit=beet_reloader",
+          "suspension=hydraulic(oculto)",
+          "rear_unit=manure_spreader",
+          "cover=guides",
+          "shaft_set=false",
+          "suspension=leaf(oculto)"
+        ]
+      }
+    },
+    {
+      "label": "[B0] paso 7: precio = oráculo (82900)",
+      "detail": {
+        "kz": 82900,
+        "price": "€82,799",
+        "trail": [
+          "model=TZP-35-3",
+          "shaft_set=true",
+          "steering_axle=true",
+          "suspension=hydraulic(oculto)",
+          "tyres=710_50_r26_5",
+          "rear_unit=beet_reloader",
+          "suspension=hydraulic(oculto)",
+          "rear_unit=manure_spreader",
+          "cover=guides",
+          "shaft_set=false",
+          "suspension=leaf(oculto)"
+        ]
+      }
+    },
+    {
+      "label": "[B1] paso 1: precio = oráculo (49100)",
+      "detail": {
+        "kz": 49100,
+        "price": "€49,962",
+        "trail": [
+          "cover=guides",
+          "model=TZP-22",
+          "rear_unit=beet_reloader",
+          "shaft_set=false",
+          "shaft_set=false",
+          "tyres=850_40_r26_5"
+        ]
+      }
+    },
+    {
+      "label": "[B2] paso 1: precio = oráculo (84800)",
+      "detail": {
+        "kz": 84800,
+        "price": "€83,730",
+        "trail": [
+          "tyres=650_50_r22_5",
+          "model=TZP-46",
+          "rear_unit=tailgate",
+          "model=TZP-35-3",
+          "rear_unit=tailgate",
+          "shaft_set=true",
+          "cover=none",
+          "extensions=true"
+        ]
+      }
+    },
+    {
+      "label": "[B2] paso 2: precio = oráculo (69600)",
+      "detail": {
+        "kz": 69600,
+        "price": "€69,815",
+        "trail": [
+          "tyres=650_50_r22_5",
+          "model=TZP-46",
+          "rear_unit=tailgate",
+          "model=TZP-35-3",
+          "rear_unit=tailgate",
+          "shaft_set=true",
+          "cover=none",
+          "extensions=true"
+        ]
+      }
+    },
+    {
+      "label": "[B2] paso 3: precio = oráculo (55200)",
+      "detail": {
+        "kz": 55200,
+        "price": "€55,635",
+        "trail": [
+          "tyres=650_50_r22_5",
+          "model=TZP-46",
+          "rear_unit=tailgate",
+          "model=TZP-35-3",
+          "rear_unit=tailgate",
+          "shaft_set=true",
+          "cover=none",
+          "extensions=true"
+        ]
+      }
+    },
+    {
+      "label": "[B2] paso 7: precio = oráculo (55600)",
+      "detail": {
+        "kz": 55600,
+        "price": "€55,581",
+        "trail": [
+          "tyres=650_50_r22_5",
+          "model=TZP-46",
+          "rear_unit=tailgate",
+          "model=TZP-35-3",
+          "rear_unit=tailgate",
+          "shaft_set=true",
+          "cover=none",
+          "extensions=true"
+        ]
+      }
+    },
+    {
+      "label": "[B3] paso 0: precio = oráculo (53700)",
+      "detail": {
+        "kz": 53700,
+        "price": "€53,704",
+        "trail": [
+          "extensions=false",
+          "cover=guides",
+          "extensions=true",
+          "rear_unit=beet_reloader",
+          "rear_unit=beet_clamp",
+          "cover=none"
+        ]
+      }
+    },
+    {
+      "label": "[B3] paso 4: precio = oráculo (74300)",
+      "detail": {
+        "kz": 74300,
+        "price": "€74,273",
+        "trail": [
+          "extensions=false",
+          "cover=guides",
+          "extensions=true",
+          "rear_unit=beet_reloader",
+          "rear_unit=beet_clamp",
+          "cover=none"
+        ]
+      }
+    },
+    {
+      "label": "[B4] paso 0: precio = oráculo (74300)",
+      "detail": {
+        "kz": 74300,
+        "price": "€74,290",
+        "trail": [
+          "cover=guides",
+          "model=TZP-46",
+          "shaft_set=false",
+          "suspension=hydraulic(oculto)",
+          "extensions=false",
+          "model=TZP-27",
+          "suspension=leaf(oculto)",
+          "tyres=850_40_r26_5",
+          "shaft_set=true"
+        ]
+      }
+    },
+    {
+      "label": "[B4] paso 1: precio = oráculo (89300)",
+      "detail": {
+        "kz": 89300,
+        "price": "€88,885",
+        "trail": [
+          "cover=guides",
+          "model=TZP-46",
+          "shaft_set=false",
+          "suspension=hydraulic(oculto)",
+          "extensions=false",
+          "model=TZP-27",
+          "suspension=leaf(oculto)",
+          "tyres=850_40_r26_5",
+          "shaft_set=true"
+        ]
+      }
+    },
+    {
+      "label": "[B4] paso 2: precio = oráculo (88100)",
+      "detail": {
+        "kz": 88100,
+        "price": "€88,104",
+        "trail": [
+          "cover=guides",
+          "model=TZP-46",
+          "shaft_set=false",
+          "suspension=hydraulic(oculto)",
+          "extensions=false",
+          "model=TZP-27",
+          "suspension=leaf(oculto)",
+          "tyres=850_40_r26_5",
+          "shaft_set=true"
+        ]
+      }
+    },
+    {
+      "label": "[B4] paso 7: precio = oráculo (64200)",
+      "detail": {
+        "kz": 64200,
+        "price": "€64,180",
+        "trail": [
+          "cover=guides",
+          "model=TZP-46",
+          "shaft_set=false",
+          "suspension=hydraulic(oculto)",
+          "extensions=false",
+          "model=TZP-27",
+          "suspension=leaf(oculto)",
+          "tyres=850_40_r26_5",
+          "shaft_set=true"
+        ]
+      }
+    },
+    {
+      "label": "[B4] paso 8: precio = oráculo (65400)",
+      "detail": {
+        "kz": 65400,
+        "price": "€65,396",
+        "trail": [
+          "cover=guides",
+          "model=TZP-46",
+          "shaft_set=false",
+          "suspension=hydraulic(oculto)",
+          "extensions=false",
+          "model=TZP-27",
+          "suspension=leaf(oculto)",
+          "tyres=850_40_r26_5",
+          "shaft_set=true"
+        ]
+      }
+    },
+    {
+      "label": "[B5] paso 1: precio = oráculo (65400)",
+      "detail": {
+        "kz": 65400,
+        "price": "€65,418",
+        "trail": [
+          "steering_axle=true",
+          "steering_axle=false",
+          "extensions=true",
+          "rear_unit=reloading_auger",
+          "tyres=650_50_r22_5",
+          "steering_axle=true",
+          "tyres=650_50_r22_5",
+          "model=TZP-27-3"
+        ]
+      }
+    },
+    {
+      "label": "[B5] paso 2: precio = oráculo (67000)",
+      "detail": {
+        "kz": 67000,
+        "price": "€66,994",
+        "trail": [
+          "steering_axle=true",
+          "steering_axle=false",
+          "extensions=true",
+          "rear_unit=reloading_auger",
+          "tyres=650_50_r22_5",
+          "steering_axle=true",
+          "tyres=650_50_r22_5",
+          "model=TZP-27-3"
+        ]
+      }
+    },
+    {
+      "label": "[B5] paso 3: precio = oráculo (60500)",
+      "detail": {
+        "kz": 60500,
+        "price": "€60,592",
+        "trail": [
+          "steering_axle=true",
+          "steering_axle=false",
+          "extensions=true",
+          "rear_unit=reloading_auger",
+          "tyres=650_50_r22_5",
+          "steering_axle=true",
+          "tyres=650_50_r22_5",
+          "model=TZP-27-3"
+        ]
+      }
+    },
+    {
+      "label": "[B5] paso 7: precio = oráculo (71200)",
+      "detail": {
+        "kz": 71200,
+        "price": "€71,114",
+        "trail": [
+          "steering_axle=true",
+          "steering_axle=false",
+          "extensions=true",
+          "rear_unit=reloading_auger",
+          "tyres=650_50_r22_5",
+          "steering_axle=true",
+          "tyres=650_50_r22_5",
+          "model=TZP-27-3"
+        ]
+      }
+    },
+    {
+      "label": "[B6] paso 5: precio = oráculo (58100)",
+      "detail": {
+        "kz": 58100,
+        "price": "€58,252",
+        "trail": [
+          "cover=none",
+          "rear_unit=manure_spreader",
+          "tyres=650_50_r22_5",
+          "suspension=hydraulic(oculto)",
+          "cover=none",
+          "rear_unit=tailgate",
+          "tyres=650_55_r26_5",
+          "model=TZP-22"
+        ]
+      }
+    },
+    {
+      "label": "[B7] paso 0: precio = oráculo (40100)",
+      "detail": {
+        "kz": 40100,
+        "price": "€40,085",
+        "trail": [
+          "tyres=850_40_r26_5",
+          "shaft_set=true",
+          "shaft_set=false",
+          "rear_unit=reloading_auger",
+          "tyres=560_60_r22_5",
+          "cover=platform",
+          "shaft_set=false",
+          "model=TZP-35-3",
+          "rear_unit=tailgate"
+        ]
+      }
+    },
+    {
+      "label": "[B7] paso 3: precio = oráculo (50800)",
+      "detail": {
+        "kz": 50800,
+        "price": "€50,737",
+        "trail": [
+          "tyres=850_40_r26_5",
+          "shaft_set=true",
+          "shaft_set=false",
+          "rear_unit=reloading_auger",
+          "tyres=560_60_r22_5",
+          "cover=platform",
+          "shaft_set=false",
+          "model=TZP-35-3",
+          "rear_unit=tailgate"
+        ]
+      }
+    },
+    {
+      "label": "[B7] paso 5: precio = oráculo (46800)",
+      "detail": {
+        "kz": 46800,
+        "price": "€46,799",
+        "trail": [
+          "tyres=850_40_r26_5",
+          "shaft_set=true",
+          "shaft_set=false",
+          "rear_unit=reloading_auger",
+          "tyres=560_60_r22_5",
+          "cover=platform",
+          "shaft_set=false",
+          "model=TZP-35-3",
+          "rear_unit=tailgate"
+        ]
+      }
+    },
+    {
+      "label": "[B7] paso 7: precio = oráculo (68700)",
+      "detail": {
+        "kz": 68700,
+        "price": "€68,169",
+        "trail": [
+          "tyres=850_40_r26_5",
+          "shaft_set=true",
+          "shaft_set=false",
+          "rear_unit=reloading_auger",
+          "tyres=560_60_r22_5",
+          "cover=platform",
+          "shaft_set=false",
+          "model=TZP-35-3",
+          "rear_unit=tailgate"
+        ]
+      }
+    },
+    {
+      "label": "[B7] EXCEPCIÓN (tyres=850_40_r26_5 → shaft_set=true → shaft_set=false → rear_unit=reloading_auger → tyres=560_60_r22_5 → cover=platform → shaft_set=false → model=TZP-35-3 → rear_unit=tailgate)",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B8] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B9] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B10] EXCEPCIÓN ()",
+      "detail": "Error: page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B11] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B12] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B13] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B14] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B15] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B16] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B17] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B18] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B19] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B20] EXCEPCIÓN ()",
+      "detail": "Error: page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B21] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B22] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B23] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B24] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B25] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B26] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B27] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B28] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B29] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B30] EXCEPCIÓN ()",
+      "detail": "Error: page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B31] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B32] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B33] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B34] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B35] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B36] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B37] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B38] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B39] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B40] EXCEPCIÓN ()",
+      "detail": "Error: page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B41] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B42] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B43] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B44] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B45] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B46] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B47] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B48] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B49] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B50] EXCEPCIÓN ()",
+      "detail": "Error: page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B51] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B52] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B53] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B54] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B55] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B56] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B57] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B58] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B59] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B60] EXCEPCIÓN ()",
+      "detail": "Error: page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B61] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B62] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B63] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B64] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B65] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B66] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B67] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B68] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B69] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B70] EXCEPCIÓN ()",
+      "detail": "Error: page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B71] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B72] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B73] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B74] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B75] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B76] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B77] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B78] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B79] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B80] EXCEPCIÓN ()",
+      "detail": "Error: page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B81] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B82] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B83] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B84] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B85] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B86] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B87] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B88] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B89] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B90] EXCEPCIÓN ()",
+      "detail": "Error: page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B91] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B92] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B93] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B94] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B95] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B96] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B97] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B98] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B99] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    }
+  ],
+  "notes": [
+    {
+      "text": "A: configuraciones distintas alcanzadas",
+      "data": 260
+    },
+    {
+      "text": "A: casos en que solo difiere el juego de cardanes (pedido con equipo sin toma de fuerza)",
+      "data": 32
+    },
+    {
+      "text": "A: memoria JS usada tras 300 cambios (MB)",
+      "data": 11
+    },
+    {
+      "text": "B: clics reales hechos",
+      "data": 65
+    },
+    {
+      "text": "B: configuraciones distintas alcanzadas",
+      "data": 40
+    }
+  ],
+  "seed": 20261222
+}

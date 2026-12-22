@@ -1,0 +1,36 @@
+{
+  "name": "60b-robustez-motion",
+  "checks": 11,
+  "failed": 0,
+  "seconds": 18,
+  "fails": [],
+  "notes": [
+    {
+      "text": "[prefers-reduced-motion]: transiciones/animaciones CSS de más de 0,2 s que siguen activas",
+      "data": []
+    },
+    {
+      "text": "[prefers-reduced-motion]: interruptor de giro automático",
+      "data": {
+        "existe": false,
+        "items": [
+          "Auto",
+          "Low",
+          "High",
+          "Credits"
+        ]
+      }
+    },
+    {
+      "text": "[prefers-reduced-motion]: «See it in action» a los 3 s",
+      "data": {
+        "state": "done",
+        "phase": "done",
+        "time": 21.3,
+        "hud": "Unloaded · 40 m³ load\nIllustrative sequence",
+        "live": "Animation skipped (reduced motion). The trailer is shown unloaded.",
+        "col": []
+      }
+    }
+  ]
+}

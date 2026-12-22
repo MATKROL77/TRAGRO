@@ -1,0 +1,1202 @@
+{
+  "name": "45-repro",
+  "checks": 90,
+  "failed": 54,
+  "seconds": 111,
+  "fails": [
+    {
+      "label": "[comparador pasada 1] «Load this configuration» (B) deja la configuración y el precio de B",
+      "detail": {
+        "sel": {
+          "model": "TZP-46",
+          "rear_unit": "beet_clamp",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 82000,
+        "open": true,
+        "price": "€82,000",
+        "toast": null,
+        "focus": "Save current as A, then load",
+        "q": "?model=TZP-46&rear_unit=beet_clamp"
+      }
+    },
+    {
+      "label": "[comparador pasada 1] tras cargar B, la columna Current muestra el total de B",
+      "detail": [
+        {
+          "col": "current",
+          "name": "Current",
+          "total": "€82,000"
+        },
+        {
+          "col": "A",
+          "name": "Configuration A",
+          "total": "€55,500"
+        },
+        {
+          "col": "B",
+          "name": "Configuration B",
+          "total": "€55,800"
+        }
+      ]
+    },
+    {
+      "label": "[comparador pasada 1] «Load this configuration» (A) deja la configuración de A",
+      "detail": {
+        "sel": {
+          "model": "TZP-46",
+          "rear_unit": "beet_clamp",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 82000,
+        "open": true
+      }
+    },
+    {
+      "label": "[comparador pasada 1] «Remove» (B) quita la columna y la borra del almacenamiento",
+      "detail": {
+        "heads": [
+          {
+            "col": "current",
+            "name": "Current",
+            "total": "€82,000"
+          },
+          {
+            "col": "A",
+            "name": "Configuration A",
+            "total": "€55,500"
+          },
+          {
+            "col": "B",
+            "name": "Configuration B"
+          }
+        ],
+        "stored": {
+          "A": ""
+        },
+        "dlgs": [
+          "compare"
+        ]
+      }
+    },
+    {
+      "label": "[comparador pasada 2] «Load this configuration» (B) deja la configuración y el precio de B",
+      "detail": {
+        "sel": {
+          "model": "TZP-46",
+          "rear_unit": "beet_clamp",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 82000,
+        "open": true,
+        "price": "€82,000",
+        "toast": null,
+        "focus": "Save current as A, then load",
+        "q": "?model=TZP-46&rear_unit=beet_clamp"
+      }
+    },
+    {
+      "label": "[comparador pasada 2] tras cargar B, la columna Current muestra el total de B",
+      "detail": [
+        {
+          "col": "current",
+          "name": "Current",
+          "total": "€82,000"
+        },
+        {
+          "col": "A",
+          "name": "Configuration A",
+          "total": "€55,500"
+        },
+        {
+          "col": "B",
+          "name": "Configuration B",
+          "total": "€55,800"
+        }
+      ]
+    },
+    {
+      "label": "[comparador pasada 2] «Load this configuration» (A) deja la configuración de A",
+      "detail": {
+        "sel": {
+          "model": "TZP-46",
+          "rear_unit": "beet_clamp",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 82000,
+        "open": true
+      }
+    },
+    {
+      "label": "[comparador pasada 2] «Remove» (B) quita la columna y la borra del almacenamiento",
+      "detail": {
+        "heads": [
+          {
+            "col": "current",
+            "name": "Current",
+            "total": "€82,000"
+          },
+          {
+            "col": "A",
+            "name": "Configuration A",
+            "total": "€55,500"
+          },
+          {
+            "col": "B",
+            "name": "Configuration B"
+          }
+        ],
+        "stored": {
+          "A": ""
+        },
+        "dlgs": [
+          "compare"
+        ]
+      }
+    },
+    {
+      "label": "[portapapeles pasada 1] Share sin ninguna vía de copiado: no dice «copied»",
+      "detail": {
+        "toast": "Link copied",
+        "btn": "Copy link",
+        "selected": false,
+        "calls": [
+          "writeText",
+          "execCommand copy → false (forzado)"
+        ]
+      }
+    },
+    {
+      "label": "[portapapeles pasada 1] Share sin ninguna vía de copiado: deja el link seleccionado o explica cómo copiarlo a mano",
+      "detail": {
+        "toast": "Link copied",
+        "btn": "Copy link",
+        "selected": false,
+        "calls": [
+          "writeText",
+          "execCommand copy → false (forzado)"
+        ]
+      }
+    },
+    {
+      "label": "[portapapeles pasada 1] Copy summary sin ninguna vía de copiado: no dice «copied»",
+      "detail": {
+        "toast": "Summary copied",
+        "calls": [
+          "writeText",
+          "execCommand copy → false (forzado)"
+        ]
+      }
+    },
+    {
+      "label": "[portapapeles pasada 2] Share sin ninguna vía de copiado: no dice «copied»",
+      "detail": {
+        "toast": "Link copied",
+        "btn": "Copy link",
+        "selected": false,
+        "calls": [
+          "writeText",
+          "execCommand copy → false (forzado)"
+        ]
+      }
+    },
+    {
+      "label": "[portapapeles pasada 2] Share sin ninguna vía de copiado: deja el link seleccionado o explica cómo copiarlo a mano",
+      "detail": {
+        "toast": "Link copied",
+        "btn": "Copy link",
+        "selected": false,
+        "calls": [
+          "writeText",
+          "execCommand copy → false (forzado)"
+        ]
+      }
+    },
+    {
+      "label": "[portapapeles pasada 2] Copy summary sin ninguna vía de copiado: no dice «copied»",
+      "detail": {
+        "toast": "Summary copied",
+        "calls": [
+          "writeText",
+          "execCommand copy → false (forzado)"
+        ]
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-27 + 710/50 R26.5] alto: cota 3D (3.63 m) = Summary (3.49 m)",
+      "detail": {
+        "cota": [
+          "L 9.1 m",
+          "W 2.84 m (est.)",
+          "H 3.63 m (est.)",
+          "Body 7.1 m"
+        ],
+        "resumen": "9.1 × 2.7 × 3.49 m"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-27 + 710/50 R26.5] ancho: cota 3D (2.84 m) = Summary (2.7 m)",
+      "detail": {
+        "cota": [
+          "L 9.1 m",
+          "W 2.84 m (est.)",
+          "H 3.63 m (est.)",
+          "Body 7.1 m"
+        ],
+        "resumen": "9.1 × 2.7 × 3.49 m"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-27 + 710/50 R26.5] alto: cota 3D (3.63 m) = Technical data (3.49 m)",
+      "detail": {
+        "cota": [
+          "L 9.1 m",
+          "W 2.84 m (est.)",
+          "H 3.63 m (est.)",
+          "Body 7.1 m"
+        ],
+        "tech": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-27 + 710/50 R26.5] la marca «(est.)» coincide entre la cota 3D y el Summary",
+      "detail": {
+        "cota": true,
+        "resumen": false
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-27 + 710/50 R26.5] si el alto mostrado en 3D es estimado, Technical data no lo da como «Published»",
+      "detail": {
+        "cota3D": "estimado",
+        "tech": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-27 + extensiones 380 mm] alto: cota 3D (3.87 m) = Technical data (3.49 m)",
+      "detail": {
+        "cota": [
+          "L 9.1 m",
+          "W 2.7 m",
+          "H 3.87 m (est.)",
+          "Body 7.1 m"
+        ],
+        "tech": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-27 + extensiones 380 mm] si el alto mostrado en 3D es estimado, Technical data no lo da como «Published»",
+      "detail": {
+        "cota3D": "estimado",
+        "tech": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-27 + 710/50 R26.5 + extensiones] alto: cota 3D (4.01 m) = Summary (3.87 m)",
+      "detail": {
+        "cota": [
+          "L 9.1 m",
+          "W 2.84 m (est.)",
+          "H 4.01 m (est.)",
+          "Body 7.1 m"
+        ],
+        "resumen": "9.1 × 2.7 × 3.87 m (est.)"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-27 + 710/50 R26.5 + extensiones] ancho: cota 3D (2.84 m) = Summary (2.7 m)",
+      "detail": {
+        "cota": [
+          "L 9.1 m",
+          "W 2.84 m (est.)",
+          "H 4.01 m (est.)",
+          "Body 7.1 m"
+        ],
+        "resumen": "9.1 × 2.7 × 3.87 m (est.)"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-27 + 710/50 R26.5 + extensiones] alto: cota 3D (4.01 m) = Technical data (3.49 m)",
+      "detail": {
+        "cota": [
+          "L 9.1 m",
+          "W 2.84 m (est.)",
+          "H 4.01 m (est.)",
+          "Body 7.1 m"
+        ],
+        "tech": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-27 + 710/50 R26.5 + extensiones] si el alto mostrado en 3D es estimado, Technical data no lo da como «Published»",
+      "detail": {
+        "cota3D": "estimado",
+        "tech": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-22 + 850/40 R26.5] alto: cota 3D (3.6 m) = Summary (3.49 m)",
+      "detail": {
+        "cota": [
+          "L 7.63 m",
+          "W 2.99 m (est.)",
+          "H 3.6 m (est.)",
+          "Body 5.65 m"
+        ],
+        "resumen": "7.63 × 2.7 × 3.49 m"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-22 + 850/40 R26.5] ancho: cota 3D (2.99 m) = Summary (2.7 m)",
+      "detail": {
+        "cota": [
+          "L 7.63 m",
+          "W 2.99 m (est.)",
+          "H 3.6 m (est.)",
+          "Body 5.65 m"
+        ],
+        "resumen": "7.63 × 2.7 × 3.49 m"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-22 + 850/40 R26.5] alto: cota 3D (3.6 m) = Technical data (3.49 m)",
+      "detail": {
+        "cota": [
+          "L 7.63 m",
+          "W 2.99 m (est.)",
+          "H 3.6 m (est.)",
+          "Body 5.65 m"
+        ],
+        "tech": {
+          "value": "7,626 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-22 + 850/40 R26.5] la marca «(est.)» coincide entre la cota 3D y el Summary",
+      "detail": {
+        "cota": true,
+        "resumen": false
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-22 + 850/40 R26.5] si el alto mostrado en 3D es estimado, Technical data no lo da como «Published»",
+      "detail": {
+        "cota3D": "estimado",
+        "tech": {
+          "value": "7,626 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-39 + 650/55 R26.5 + extensiones] alto: cota 3D (4.09 m) = Summary (3.95 m)",
+      "detail": {
+        "cota": [
+          "L 11.6 m",
+          "W 2.78 m (est.)",
+          "H 4.09 m (est.)",
+          "Body 9.6 m"
+        ],
+        "resumen": "11.6 × 2.7 × 3.95 m (est.)"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-39 + 650/55 R26.5 + extensiones] ancho: cota 3D (2.78 m) = Summary (2.7 m)",
+      "detail": {
+        "cota": [
+          "L 11.6 m",
+          "W 2.78 m (est.)",
+          "H 4.09 m (est.)",
+          "Body 9.6 m"
+        ],
+        "resumen": "11.6 × 2.7 × 3.95 m (est.)"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-39 + 650/55 R26.5 + extensiones] alto: cota 3D (4.09 m) = Technical data (3.57 m)",
+      "detail": {
+        "cota": [
+          "L 11.6 m",
+          "W 2.78 m (est.)",
+          "H 4.09 m (est.)",
+          "Body 9.6 m"
+        ],
+        "tech": {
+          "value": "11,600 × 2,695 × 3,570 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 1 · TZP-39 + 650/55 R26.5 + extensiones] si el alto mostrado en 3D es estimado, Technical data no lo da como «Published»",
+      "detail": {
+        "cota3D": "estimado",
+        "tech": {
+          "value": "11,600 × 2,695 × 3,570 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-27 + 710/50 R26.5] alto: cota 3D (3.63 m) = Summary (3.49 m)",
+      "detail": {
+        "cota": [
+          "L 9.1 m",
+          "W 2.84 m (est.)",
+          "H 3.63 m (est.)",
+          "Body 7.1 m"
+        ],
+        "resumen": "9.1 × 2.7 × 3.49 m"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-27 + 710/50 R26.5] ancho: cota 3D (2.84 m) = Summary (2.7 m)",
+      "detail": {
+        "cota": [
+          "L 9.1 m",
+          "W 2.84 m (est.)",
+          "H 3.63 m (est.)",
+          "Body 7.1 m"
+        ],
+        "resumen": "9.1 × 2.7 × 3.49 m"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-27 + 710/50 R26.5] alto: cota 3D (3.63 m) = Technical data (3.49 m)",
+      "detail": {
+        "cota": [
+          "L 9.1 m",
+          "W 2.84 m (est.)",
+          "H 3.63 m (est.)",
+          "Body 7.1 m"
+        ],
+        "tech": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-27 + 710/50 R26.5] la marca «(est.)» coincide entre la cota 3D y el Summary",
+      "detail": {
+        "cota": true,
+        "resumen": false
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-27 + 710/50 R26.5] si el alto mostrado en 3D es estimado, Technical data no lo da como «Published»",
+      "detail": {
+        "cota3D": "estimado",
+        "tech": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-27 + extensiones 380 mm] alto: cota 3D (3.87 m) = Technical data (3.49 m)",
+      "detail": {
+        "cota": [
+          "L 9.1 m",
+          "W 2.7 m",
+          "H 3.87 m (est.)",
+          "Body 7.1 m"
+        ],
+        "tech": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-27 + extensiones 380 mm] si el alto mostrado en 3D es estimado, Technical data no lo da como «Published»",
+      "detail": {
+        "cota3D": "estimado",
+        "tech": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-27 + 710/50 R26.5 + extensiones] alto: cota 3D (4.01 m) = Summary (3.87 m)",
+      "detail": {
+        "cota": [
+          "L 9.1 m",
+          "W 2.84 m (est.)",
+          "H 4.01 m (est.)",
+          "Body 7.1 m"
+        ],
+        "resumen": "9.1 × 2.7 × 3.87 m (est.)"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-27 + 710/50 R26.5 + extensiones] ancho: cota 3D (2.84 m) = Summary (2.7 m)",
+      "detail": {
+        "cota": [
+          "L 9.1 m",
+          "W 2.84 m (est.)",
+          "H 4.01 m (est.)",
+          "Body 7.1 m"
+        ],
+        "resumen": "9.1 × 2.7 × 3.87 m (est.)"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-27 + 710/50 R26.5 + extensiones] alto: cota 3D (4.01 m) = Technical data (3.49 m)",
+      "detail": {
+        "cota": [
+          "L 9.1 m",
+          "W 2.84 m (est.)",
+          "H 4.01 m (est.)",
+          "Body 7.1 m"
+        ],
+        "tech": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-27 + 710/50 R26.5 + extensiones] si el alto mostrado en 3D es estimado, Technical data no lo da como «Published»",
+      "detail": {
+        "cota3D": "estimado",
+        "tech": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-22 + 850/40 R26.5] alto: cota 3D (3.6 m) = Summary (3.49 m)",
+      "detail": {
+        "cota": [
+          "L 7.63 m",
+          "W 2.99 m (est.)",
+          "H 3.6 m (est.)",
+          "Body 5.65 m"
+        ],
+        "resumen": "7.63 × 2.7 × 3.49 m"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-22 + 850/40 R26.5] ancho: cota 3D (2.99 m) = Summary (2.7 m)",
+      "detail": {
+        "cota": [
+          "L 7.63 m",
+          "W 2.99 m (est.)",
+          "H 3.6 m (est.)",
+          "Body 5.65 m"
+        ],
+        "resumen": "7.63 × 2.7 × 3.49 m"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-22 + 850/40 R26.5] alto: cota 3D (3.6 m) = Technical data (3.49 m)",
+      "detail": {
+        "cota": [
+          "L 7.63 m",
+          "W 2.99 m (est.)",
+          "H 3.6 m (est.)",
+          "Body 5.65 m"
+        ],
+        "tech": {
+          "value": "7,626 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-22 + 850/40 R26.5] la marca «(est.)» coincide entre la cota 3D y el Summary",
+      "detail": {
+        "cota": true,
+        "resumen": false
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-22 + 850/40 R26.5] si el alto mostrado en 3D es estimado, Technical data no lo da como «Published»",
+      "detail": {
+        "cota3D": "estimado",
+        "tech": {
+          "value": "7,626 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-39 + 650/55 R26.5 + extensiones] alto: cota 3D (4.09 m) = Summary (3.95 m)",
+      "detail": {
+        "cota": [
+          "L 11.6 m",
+          "W 2.78 m (est.)",
+          "H 4.09 m (est.)",
+          "Body 9.6 m"
+        ],
+        "resumen": "11.6 × 2.7 × 3.95 m (est.)"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-39 + 650/55 R26.5 + extensiones] ancho: cota 3D (2.78 m) = Summary (2.7 m)",
+      "detail": {
+        "cota": [
+          "L 11.6 m",
+          "W 2.78 m (est.)",
+          "H 4.09 m (est.)",
+          "Body 9.6 m"
+        ],
+        "resumen": "11.6 × 2.7 × 3.95 m (est.)"
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-39 + 650/55 R26.5 + extensiones] alto: cota 3D (4.09 m) = Technical data (3.57 m)",
+      "detail": {
+        "cota": [
+          "L 11.6 m",
+          "W 2.78 m (est.)",
+          "H 4.09 m (est.)",
+          "Body 9.6 m"
+        ],
+        "tech": {
+          "value": "11,600 × 2,695 × 3,570 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "label": "[dimensiones pasada 2 · TZP-39 + 650/55 R26.5 + extensiones] si el alto mostrado en 3D es estimado, Technical data no lo da como «Published»",
+      "detail": {
+        "cota3D": "estimado",
+        "tech": {
+          "value": "11,600 × 2,695 × 3,570 mm",
+          "status": "Published"
+        }
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "[comparador pasada 1] columnas y botones",
+      "data": {
+        "open": true,
+        "heads": [
+          {
+            "col": "current",
+            "name": "Current",
+            "total": "€82,000"
+          },
+          {
+            "col": "A",
+            "name": "Configuration A",
+            "total": "€55,500"
+          },
+          {
+            "col": "B",
+            "name": "Configuration B",
+            "total": "€55,800"
+          }
+        ],
+        "buttons": [
+          {
+            "text": "",
+            "data": "",
+            "col": null
+          },
+          {
+            "text": "My configurations",
+            "data": "",
+            "col": null
+          },
+          {
+            "text": "Pre-built models",
+            "data": "",
+            "col": null
+          },
+          {
+            "text": "Save as A",
+            "data": "saveSlot=A",
+            "col": null
+          },
+          {
+            "text": "Save as B",
+            "data": "saveSlot=B",
+            "col": null
+          },
+          {
+            "text": "Load this configuration",
+            "data": "load=A",
+            "col": "A"
+          },
+          {
+            "text": "Rename",
+            "data": "",
+            "col": "A"
+          },
+          {
+            "text": "Remove",
+            "data": "remove=A",
+            "col": "A"
+          },
+          {
+            "text": "Copy link",
+            "data": "",
+            "col": "A"
+          },
+          {
+            "text": "Load this configuration",
+            "data": "load=B",
+            "col": "B"
+          },
+          {
+            "text": "Rename",
+            "data": "",
+            "col": "B"
+          },
+          {
+            "text": "Remove",
+            "data": "remove=B",
+            "col": "B"
+          },
+          {
+            "text": "Copy link",
+            "data": "",
+            "col": "B"
+          }
+        ],
+        "stored": {
+          "A": "",
+          "B": "?model=TZP-27&rear_unit=manure_spreader&shaft_set=1&extensions=1"
+        }
+      }
+    },
+    {
+      "text": "[comparador pasada 1] tras Load B",
+      "data": {
+        "sel": {
+          "model": "TZP-46",
+          "rear_unit": "beet_clamp",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 82000,
+        "open": true,
+        "price": "€82,000",
+        "toast": null,
+        "focus": "Save current as A, then load",
+        "q": "?model=TZP-46&rear_unit=beet_clamp"
+      }
+    },
+    {
+      "text": "[comparador pasada 1] tras Remove B",
+      "data": {
+        "heads": [
+          "current",
+          "A",
+          "B"
+        ],
+        "stored": {
+          "A": ""
+        },
+        "toast": null,
+        "confirm": []
+      }
+    },
+    {
+      "text": "[comparador pasada 1] tras confirmar",
+      "data": []
+    },
+    {
+      "text": "[comparador pasada 2] columnas y botones",
+      "data": {
+        "open": true,
+        "heads": [
+          {
+            "col": "current",
+            "name": "Current",
+            "total": "€82,000"
+          },
+          {
+            "col": "A",
+            "name": "Configuration A",
+            "total": "€55,500"
+          },
+          {
+            "col": "B",
+            "name": "Configuration B",
+            "total": "€55,800"
+          }
+        ],
+        "buttons": [
+          {
+            "text": "",
+            "data": "",
+            "col": null
+          },
+          {
+            "text": "My configurations",
+            "data": "",
+            "col": null
+          },
+          {
+            "text": "Pre-built models",
+            "data": "",
+            "col": null
+          },
+          {
+            "text": "Save as A",
+            "data": "saveSlot=A",
+            "col": null
+          },
+          {
+            "text": "Save as B",
+            "data": "saveSlot=B",
+            "col": null
+          },
+          {
+            "text": "Load this configuration",
+            "data": "load=A",
+            "col": "A"
+          },
+          {
+            "text": "Rename",
+            "data": "",
+            "col": "A"
+          },
+          {
+            "text": "Remove",
+            "data": "remove=A",
+            "col": "A"
+          },
+          {
+            "text": "Copy link",
+            "data": "",
+            "col": "A"
+          },
+          {
+            "text": "Load this configuration",
+            "data": "load=B",
+            "col": "B"
+          },
+          {
+            "text": "Rename",
+            "data": "",
+            "col": "B"
+          },
+          {
+            "text": "Remove",
+            "data": "remove=B",
+            "col": "B"
+          },
+          {
+            "text": "Copy link",
+            "data": "",
+            "col": "B"
+          }
+        ],
+        "stored": {
+          "A": "",
+          "B": "?model=TZP-27&rear_unit=manure_spreader&shaft_set=1&extensions=1"
+        }
+      }
+    },
+    {
+      "text": "[comparador pasada 2] tras Load B",
+      "data": {
+        "sel": {
+          "model": "TZP-46",
+          "rear_unit": "beet_clamp",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 82000,
+        "open": true,
+        "price": "€82,000",
+        "toast": null,
+        "focus": "Save current as A, then load",
+        "q": "?model=TZP-46&rear_unit=beet_clamp"
+      }
+    },
+    {
+      "text": "[comparador pasada 2] tras Remove B",
+      "data": {
+        "heads": [
+          "current",
+          "A",
+          "B"
+        ],
+        "stored": {
+          "A": ""
+        },
+        "toast": null,
+        "confirm": []
+      }
+    },
+    {
+      "text": "[comparador pasada 2] tras confirmar",
+      "data": []
+    },
+    {
+      "text": "[portapapeles pasada 1] Share → Copy link con writeText rechazado",
+      "data": {
+        "toast": "Link copied",
+        "btn": "Copy link",
+        "val": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-46&extensions=1",
+        "selected": false,
+        "calls": [
+          "writeText",
+          "execCommand copy → true"
+        ],
+        "live": "",
+        "portapapeles": "VACIO"
+      }
+    },
+    {
+      "text": "[portapapeles pasada 1] Summary → Copy summary con writeText rechazado",
+      "data": {
+        "toast": "Summary copied",
+        "calls": [
+          "writeText",
+          "execCommand copy → true"
+        ],
+        "portapapeles": "VACIO"
+      }
+    },
+    {
+      "text": "[portapapeles pasada 1] Comparador → Copy link con writeText rechazado",
+      "data": {
+        "toast": "Link copied.",
+        "calls": [
+          "writeText",
+          "execCommand copy → true"
+        ],
+        "portapapeles": "VACIO"
+      }
+    },
+    {
+      "text": "[portapapeles pasada 1] Share → Copy link sin ninguna vía de copiado",
+      "data": {
+        "toast": "Link copied",
+        "btn": "Copy link",
+        "selected": false,
+        "calls": [
+          "writeText",
+          "execCommand copy → false (forzado)"
+        ],
+        "portapapeles": "VACIO"
+      }
+    },
+    {
+      "text": "[portapapeles pasada 1] Copy summary sin ninguna vía de copiado",
+      "data": {
+        "toast": "Summary copied",
+        "calls": [
+          "writeText",
+          "execCommand copy → false (forzado)"
+        ]
+      }
+    },
+    {
+      "text": "[portapapeles pasada 2] Share → Copy link con writeText rechazado",
+      "data": {
+        "toast": "Link copied",
+        "btn": "Copy link",
+        "val": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-46&extensions=1",
+        "selected": false,
+        "calls": [
+          "writeText",
+          "execCommand copy → true"
+        ],
+        "live": "",
+        "portapapeles": "VACIO"
+      }
+    },
+    {
+      "text": "[portapapeles pasada 2] Summary → Copy summary con writeText rechazado",
+      "data": {
+        "toast": "Summary copied",
+        "calls": [
+          "writeText",
+          "execCommand copy → true"
+        ],
+        "portapapeles": "VACIO"
+      }
+    },
+    {
+      "text": "[portapapeles pasada 2] Comparador → Copy link con writeText rechazado",
+      "data": {
+        "toast": "Link copied.",
+        "calls": [
+          "writeText",
+          "execCommand copy → true"
+        ],
+        "portapapeles": "VACIO"
+      }
+    },
+    {
+      "text": "[portapapeles pasada 2] Share → Copy link sin ninguna vía de copiado",
+      "data": {
+        "toast": "Link copied",
+        "btn": "Copy link",
+        "selected": false,
+        "calls": [
+          "writeText",
+          "execCommand copy → false (forzado)"
+        ],
+        "portapapeles": "VACIO"
+      }
+    },
+    {
+      "text": "[portapapeles pasada 2] Copy summary sin ninguna vía de copiado",
+      "data": {
+        "toast": "Summary copied",
+        "calls": [
+          "writeText",
+          "execCommand copy → false (forzado)"
+        ]
+      }
+    },
+    {
+      "text": "[dimensiones pasada 1 · TZP-27 de serie]",
+      "data": {
+        "cotas3D": [
+          "L 9.1 m",
+          "W 2.7 m",
+          "H 3.49 m",
+          "Body 7.1 m"
+        ],
+        "resumen": "9.1 × 2.7 × 3.49 m",
+        "technical": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "text": "[dimensiones pasada 1 · TZP-27 + 710/50 R26.5]",
+      "data": {
+        "cotas3D": [
+          "L 9.1 m",
+          "W 2.84 m (est.)",
+          "H 3.63 m (est.)",
+          "Body 7.1 m"
+        ],
+        "resumen": "9.1 × 2.7 × 3.49 m",
+        "technical": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "text": "[dimensiones pasada 1 · TZP-27 + extensiones 380 mm]",
+      "data": {
+        "cotas3D": [
+          "L 9.1 m",
+          "W 2.7 m",
+          "H 3.87 m (est.)",
+          "Body 7.1 m"
+        ],
+        "resumen": "9.1 × 2.7 × 3.87 m (est.)",
+        "technical": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "text": "[dimensiones pasada 1 · TZP-27 + 710/50 R26.5 + extensiones]",
+      "data": {
+        "cotas3D": [
+          "L 9.1 m",
+          "W 2.84 m (est.)",
+          "H 4.01 m (est.)",
+          "Body 7.1 m"
+        ],
+        "resumen": "9.1 × 2.7 × 3.87 m (est.)",
+        "technical": {
+          "value": "9,100 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "text": "[dimensiones pasada 1 · TZP-22 + 850/40 R26.5]",
+      "data": {
+        "cotas3D": [
+          "L 7.63 m",
+          "W 2.99 m (est.)",
+          "H 3.6 m (est.)",
+          "Body 5.65 m"
+        ],
+        "resumen": "7.63 × 2.7 × 3.49 m",
+        "technical": {
+          "value": "7,626 × 2,695 × 3,490 mm",
+          "status": "Published"
+        }
+      }
+    },
+    {
+      "text": "[dimensiones pasada 1 · TZP-39 + 650/55 R26.5 + extensiones]",
+      "data": {
+        "cotas3D": [
+          "L 11.6 m",
+          "W 2.78 m (est.)",
+          "H 4.09 m (est.)",
+          "Body 9.6 m"
+        ],
+        "resumen": "11.6 × 2.7 × 3.95 m (est.)",
+        "technical": {
+          "value": "11,600 × 2,695 × 3,570 mm",
+          "status": "Published"
+        }
+      }
+    }
+  ]
+}

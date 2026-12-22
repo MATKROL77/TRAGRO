@@ -1,0 +1,336 @@
+{
+  "name": "85-repro-movil",
+  "checks": 45,
+  "failed": 8,
+  "seconds": 104,
+  "fails": [
+    {
+      "label": "[360×740 pasada 1] toque 2: el aviso tapa menos de un cuarto de la tarjeta que se quiere tocar (85 de 191 px)",
+      "detail": {
+        "toast": {
+          "box": [
+            90,
+            568,
+            270,
+            653
+          ],
+          "text": "Shaft set added: this rear unit is driven by the tractor PTO.",
+          "pe": "auto"
+        },
+        "card": [
+          184,
+          467,
+          344,
+          658
+        ]
+      }
+    },
+    {
+      "label": "[360×740 pasada 2] toque 2: el aviso tapa menos de un cuarto de la tarjeta que se quiere tocar (85 de 191 px)",
+      "detail": {
+        "toast": {
+          "box": [
+            90,
+            568,
+            270,
+            653
+          ],
+          "text": "Shaft set added: this rear unit is driven by the tractor PTO.",
+          "pe": "auto"
+        },
+        "card": [
+          184,
+          467,
+          344,
+          658
+        ]
+      }
+    },
+    {
+      "label": "[320×568 pasada 1] toque 2 (cargador de remolacha), hecho con el aviso del toque 1 todavía visible, se registra",
+      "detail": {
+        "s2": "manure_spreader",
+        "quienRecibe": [
+          "AVISO",
+          "opción",
+          "opción",
+          "BARRA"
+        ],
+        "aviso": {
+          "box": [
+            80,
+            376,
+            240,
+            481
+          ],
+          "text": "Shaft set added: this rear unit is driven by the tractor PTO.",
+          "pe": "auto"
+        },
+        "tarjeta": [
+          164,
+          343,
+          304,
+          568
+        ]
+      }
+    },
+    {
+      "label": "[320×568 pasada 1] toque 2: el centro de la tarjeta no está tapado (AVISO)",
+      "detail": {
+        "who": [
+          "AVISO",
+          "opción",
+          "opción",
+          "BARRA"
+        ],
+        "toast": [
+          80,
+          376,
+          240,
+          481
+        ],
+        "card": [
+          164,
+          343,
+          304,
+          568
+        ],
+        "barTop": 494
+      }
+    },
+    {
+      "label": "[320×568 pasada 1] toque 2: el aviso tapa menos de un cuarto de la tarjeta que se quiere tocar (105 de 225 px)",
+      "detail": {
+        "toast": {
+          "box": [
+            80,
+            376,
+            240,
+            481
+          ],
+          "text": "Shaft set added: this rear unit is driven by the tractor PTO.",
+          "pe": "auto"
+        },
+        "card": [
+          164,
+          343,
+          304,
+          568
+        ]
+      }
+    },
+    {
+      "label": "[320×568 pasada 2] toque 2 (cargador de remolacha), hecho con el aviso del toque 1 todavía visible, se registra",
+      "detail": {
+        "s2": "manure_spreader",
+        "quienRecibe": [
+          "AVISO",
+          "opción",
+          "opción",
+          "BARRA"
+        ],
+        "aviso": {
+          "box": [
+            80,
+            376,
+            240,
+            481
+          ],
+          "text": "Shaft set added: this rear unit is driven by the tractor PTO.",
+          "pe": "auto"
+        },
+        "tarjeta": [
+          164,
+          343,
+          304,
+          568
+        ]
+      }
+    },
+    {
+      "label": "[320×568 pasada 2] toque 2: el centro de la tarjeta no está tapado (AVISO)",
+      "detail": {
+        "who": [
+          "AVISO",
+          "opción",
+          "opción",
+          "BARRA"
+        ],
+        "toast": [
+          80,
+          376,
+          240,
+          481
+        ],
+        "card": [
+          164,
+          343,
+          304,
+          568
+        ],
+        "barTop": 494
+      }
+    },
+    {
+      "label": "[320×568 pasada 2] toque 2: el aviso tapa menos de un cuarto de la tarjeta que se quiere tocar (105 de 225 px)",
+      "detail": {
+        "toast": {
+          "box": [
+            80,
+            376,
+            240,
+            481
+          ],
+          "text": "Shaft set added: this rear unit is driven by the tractor PTO.",
+          "pe": "auto"
+        },
+        "card": [
+          164,
+          343,
+          304,
+          568
+        ]
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "[360×740 pasada 1] aviso tras volver a portón estándar",
+      "data": {
+        "text": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
+        "segundos": 3.291,
+        "box": {
+          "h": false,
+          "t": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
+          "box": [
+            90,
+            528,
+            270,
+            653
+          ],
+          "vh": 740,
+          "bar": 666
+        }
+      }
+    },
+    {
+      "text": "[360×740 pasada 1] tocar el aviso",
+      "data": {
+        "seCierra": false,
+        "tieneBotonCerrar": false,
+        "seleccionCambio": false
+      }
+    },
+    {
+      "text": "[360×740 pasada 2] aviso tras volver a portón estándar",
+      "data": {
+        "text": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
+        "segundos": 3.373,
+        "box": {
+          "h": false,
+          "t": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
+          "box": [
+            90,
+            528,
+            270,
+            653
+          ],
+          "vh": 740,
+          "bar": 666
+        }
+      }
+    },
+    {
+      "text": "[390×844 pasada 1] aviso tras volver a portón estándar",
+      "data": {
+        "text": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
+        "segundos": 3.37,
+        "box": {
+          "h": false,
+          "t": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
+          "box": [
+            98,
+            632,
+            293,
+            757
+          ],
+          "vh": 844,
+          "bar": 770
+        }
+      }
+    },
+    {
+      "text": "[390×844 pasada 1] tocar el aviso",
+      "data": {
+        "seCierra": false,
+        "tieneBotonCerrar": false,
+        "seleccionCambio": false
+      }
+    },
+    {
+      "text": "[390×844 pasada 2] aviso tras volver a portón estándar",
+      "data": {
+        "text": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
+        "segundos": 3.283,
+        "box": {
+          "h": false,
+          "t": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
+          "box": [
+            98,
+            632,
+            293,
+            757
+          ],
+          "vh": 844,
+          "bar": 770
+        }
+      }
+    },
+    {
+      "text": "[320×568 pasada 1] aviso tras volver a portón estándar",
+      "data": {
+        "text": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
+        "segundos": 3.242,
+        "box": {
+          "h": false,
+          "t": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
+          "box": [
+            80,
+            335,
+            240,
+            481
+          ],
+          "vh": 568,
+          "bar": 494
+        }
+      }
+    },
+    {
+      "text": "[320×568 pasada 1] tocar el aviso",
+      "data": {
+        "seCierra": false,
+        "tieneBotonCerrar": false,
+        "seleccionCambio": false
+      }
+    },
+    {
+      "text": "[320×568 pasada 2] aviso tras volver a portón estándar",
+      "data": {
+        "text": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
+        "segundos": 3.351,
+        "box": {
+          "h": false,
+          "t": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
+          "box": [
+            80,
+            335,
+            240,
+            481
+          ],
+          "vh": 568,
+          "bar": 494
+        }
+      }
+    }
+  ]
+}

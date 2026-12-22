@@ -1,0 +1,188 @@
+{
+ "paso 1 Model": [
+  {
+   "text": "Loading 3D view…",
+   "sel": "p.placeholder-text",
+   "ratio": 1,
+   "need": 4.5,
+   "size": 14,
+   "bold": false,
+   "fg": "rgb(243,245,244)",
+   "bg": "rgb(243,245,244)",
+   "uncertain": false,
+   "disabled": null,
+   "op": 0
+  },
+  {
+   "text": "Previous",
+   "sel": "span",
+   "ratio": 2.7,
+   "need": 4.5,
+   "size": 14,
+   "bold": true,
+   "fg": "rgb(157,157,157)",
+   "bg": "rgb(255,255,255)",
+   "uncertain": false,
+   "disabled": true,
+   "op": 0.45
+  }
+ ],
+ "paso 2 Rear unit": [
+  {
+   "text": "Loading 3D view…",
+   "sel": "p.placeholder-text",
+   "ratio": 1,
+   "need": 4.5,
+   "size": 14,
+   "bold": false,
+   "fg": "rgb(243,245,244)",
+   "bg": "rgb(243,245,244)",
+   "uncertain": false,
+   "disabled": null,
+   "op": 0
+  }
+ ],
+ "paso 3 Body": [
+  {
+   "text": "Loading 3D view…",
+   "sel": "p.placeholder-text",
+   "ratio": 1,
+   "need": 4.5,
+   "size": 14,
+   "bold": false,
+   "fg": "rgb(243,245,244)",
+   "bg": "rgb(243,245,244)",
+   "uncertain": false,
+   "disabled": null,
+   "op": 0
+  }
+ ],
+ "paso 4 Running gear": [
+  {
+   "text": "Loading 3D view…",
+   "sel": "p.placeholder-text",
+   "ratio": 1,
+   "need": 4.5,
+   "size": 14,
+   "bold": false,
+   "fg": "rgb(243,245,244)",
+   "bg": "rgb(243,245,244)",
+   "uncertain": false,
+   "disabled": null,
+   "op": 0
+  }
+ ],
+ "paso 5 Summary": [
+  {
+   "text": "Loading 3D view…",
+   "sel": "p.placeholder-text",
+   "ratio": 1,
+   "need": 4.5,
+   "size": 14,
+   "bold": false,
+   "fg": "rgb(243,245,244)",
+   "bg": "rgb(243,245,244)",
+   "uncertain": false,
+   "disabled": null,
+   "op": 0
+  }
+ ],
+ "Technical data": [
+  {
+   "text": "Loading 3D view…",
+   "sel": "p.placeholder-text",
+   "ratio": 1,
+   "need": 4.5,
+   "size": 14,
+   "bold": false,
+   "fg": "rgb(243,245,244)",
+   "bg": "rgb(243,245,244)",
+   "uncertain": false,
+   "disabled": null,
+   "op": 0
+  }
+ ],
+ "diálogo Price details": [],
+ "diálogo Summary": [],
+ "diálogo Share": [],
+ "diálogo Order": [],
+ "diálogo Order con errores": [],
+ "comparador vacío": [],
+ "comparador con A y B": [],
+ "comparador · modelos": [
+  {
+   "text": "Current",
+   "sel": "button.btn.btn-ghost",
+   "ratio": 2.7,
+   "need": 4.5,
+   "size": 13,
+   "bold": true,
+   "fg": "rgb(157,157,157)",
+   "bg": "rgb(255,255,255)",
+   "uncertain": false,
+   "disabled": true,
+   "op": 0.45
+  }
+ ],
+ "diálogo Credits": [],
+ "menú Cameras abierto": [
+  {
+   "text": "Loading 3D view…",
+   "sel": "p.placeholder-text",
+   "ratio": 1,
+   "need": 4.5,
+   "size": 14,
+   "bold": false,
+   "fg": "rgb(243,245,244)",
+   "bg": "rgb(243,245,244)",
+   "uncertain": false,
+   "disabled": null,
+   "op": 0
+  }
+ ],
+ "menú ··· abierto": [
+  {
+   "text": "Loading 3D view…",
+   "sel": "p.placeholder-text",
+   "ratio": 1,
+   "need": 4.5,
+   "size": 14,
+   "bold": false,
+   "fg": "rgb(243,245,244)",
+   "bg": "rgb(243,245,244)",
+   "uncertain": false,
+   "disabled": null,
+   "op": 0
+  }
+ ],
+ "Dimensions + secuencia en marcha": [
+  {
+   "text": "Loading 3D view…",
+   "sel": "p.placeholder-text",
+   "ratio": 1,
+   "need": 4.5,
+   "size": 14,
+   "bold": false,
+   "fg": "rgb(243,245,244)",
+   "bg": "rgb(243,245,244)",
+   "uncertain": false,
+   "disabled": null,
+   "op": 0
+  }
+ ],
+ "aviso (toast) visible": [
+  {
+   "text": "Loading 3D view…",
+   "sel": "p.placeholder-text",
+   "ratio": 1,
+   "need": 4.5,
+   "size": 14,
+   "bold": false,
+   "fg": "rgb(243,245,244)",
+   "bg": "rgb(243,245,244)",
+   "uncertain": false,
+   "disabled": null,
+   "op": 0
+  }
+ ]
+}

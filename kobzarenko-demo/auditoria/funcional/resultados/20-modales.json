@@ -1,0 +1,466 @@
+{
+  "name": "20-modales",
+  "checks": 548,
+  "failed": 24,
+  "seconds": 207,
+  "fails": [
+    {
+      "label": "[1366×800] menú Cameras: al salir con Tab el menú no queda abierto sin foco",
+      "detail": {
+        "hidden": false,
+        "inside": false,
+        "act": "BUTTON"
+      }
+    },
+    {
+      "label": "[1366×800] menú More: al salir con Tab el menú no queda abierto sin foco",
+      "detail": {
+        "hidden": false,
+        "inside": false,
+        "act": "tab-configure"
+      }
+    },
+    {
+      "label": "[1366×768] menú Cameras: al salir con Tab el menú no queda abierto sin foco",
+      "detail": {
+        "hidden": false,
+        "inside": false,
+        "act": "BUTTON"
+      }
+    },
+    {
+      "label": "[1366×768] menú More: al salir con Tab el menú no queda abierto sin foco",
+      "detail": {
+        "hidden": false,
+        "inside": false,
+        "act": "tab-configure"
+      }
+    },
+    {
+      "label": "[1024×600] Price details: cabe entero en la ventana",
+      "detail": {
+        "x": 14,
+        "y": 76,
+        "w": 400,
+        "h": 568,
+        "vw": 1024,
+        "vh": 600
+      }
+    },
+    {
+      "label": "[1024×600] Order: cabe entero en la ventana",
+      "detail": {
+        "x": 232,
+        "y": 12,
+        "w": 560,
+        "h": 698,
+        "vw": 1024,
+        "vh": 600
+      }
+    },
+    {
+      "label": "[1024×600] menú Cameras: al salir con Tab el menú no queda abierto sin foco",
+      "detail": {
+        "hidden": false,
+        "inside": false,
+        "act": "BUTTON"
+      }
+    },
+    {
+      "label": "[1024×600] menú More: al salir con Tab el menú no queda abierto sin foco",
+      "detail": {
+        "hidden": false,
+        "inside": false,
+        "act": "tab-configure"
+      }
+    },
+    {
+      "label": "[1024×600] Price details: el botón #details-save-compare se puede ver (directo o con scroll)",
+      "detail": {
+        "first": false,
+        "after": false,
+        "top0": 582,
+        "bottom0": 626,
+        "vh": 600,
+        "hit": true
+      }
+    },
+    {
+      "label": "[1024×600] Price details: el botón #details-save-compare está a la vista al abrir",
+      "detail": {
+        "first": false,
+        "after": false,
+        "top0": 582,
+        "bottom0": 626,
+        "vh": 600,
+        "hit": true
+      }
+    },
+    {
+      "label": "[1024×600] Price details: el botón #details-summary se puede ver (directo o con scroll)",
+      "detail": {
+        "first": false,
+        "after": false,
+        "top0": 582,
+        "bottom0": 626,
+        "vh": 600,
+        "hit": true
+      }
+    },
+    {
+      "label": "[1024×600] Price details: el botón #details-summary está a la vista al abrir",
+      "detail": {
+        "first": false,
+        "after": false,
+        "top0": 582,
+        "bottom0": 626,
+        "vh": 600,
+        "hit": true
+      }
+    },
+    {
+      "label": "[1024×600] Price details: el botón #details-quote se puede ver (directo o con scroll)",
+      "detail": {
+        "first": false,
+        "after": false,
+        "top0": 582,
+        "bottom0": 626,
+        "vh": 600,
+        "hit": true
+      }
+    },
+    {
+      "label": "[1024×600] Price details: el botón #details-quote está a la vista al abrir",
+      "detail": {
+        "first": false,
+        "after": false,
+        "top0": 582,
+        "bottom0": 626,
+        "vh": 600,
+        "hit": true
+      }
+    },
+    {
+      "label": "[911×512 = 1366×768 al 150 %] Price details: cabe entero en la ventana",
+      "detail": {
+        "x": 14,
+        "y": 76,
+        "w": 400,
+        "h": 480,
+        "vw": 911,
+        "vh": 512
+      }
+    },
+    {
+      "label": "[911×512 = 1366×768 al 150 %] Order: cabe entero en la ventana",
+      "detail": {
+        "x": 176,
+        "y": 12,
+        "w": 560,
+        "h": 698,
+        "vw": 911,
+        "vh": 512
+      }
+    },
+    {
+      "label": "[911×512 = 1366×768 al 150 %] menú Cameras: al salir con Tab el menú no queda abierto sin foco",
+      "detail": {
+        "hidden": false,
+        "inside": false,
+        "act": "BUTTON"
+      }
+    },
+    {
+      "label": "[911×512 = 1366×768 al 150 %] menú More: al salir con Tab el menú no queda abierto sin foco",
+      "detail": {
+        "hidden": false,
+        "inside": false,
+        "act": "tab-configure"
+      }
+    },
+    {
+      "label": "[911×512 = 1366×768 al 150 %] Price details: el botón #details-save-compare se puede ver (directo o con scroll)",
+      "detail": {
+        "first": false,
+        "after": false,
+        "top0": 494,
+        "bottom0": 538,
+        "vh": 512,
+        "hit": true
+      }
+    },
+    {
+      "label": "[911×512 = 1366×768 al 150 %] Price details: el botón #details-save-compare está a la vista al abrir",
+      "detail": {
+        "first": false,
+        "after": false,
+        "top0": 494,
+        "bottom0": 538,
+        "vh": 512,
+        "hit": true
+      }
+    },
+    {
+      "label": "[911×512 = 1366×768 al 150 %] Price details: el botón #details-summary se puede ver (directo o con scroll)",
+      "detail": {
+        "first": false,
+        "after": false,
+        "top0": 494,
+        "bottom0": 538,
+        "vh": 512,
+        "hit": true
+      }
+    },
+    {
+      "label": "[911×512 = 1366×768 al 150 %] Price details: el botón #details-summary está a la vista al abrir",
+      "detail": {
+        "first": false,
+        "after": false,
+        "top0": 494,
+        "bottom0": 538,
+        "vh": 512,
+        "hit": true
+      }
+    },
+    {
+      "label": "[911×512 = 1366×768 al 150 %] Price details: el botón #details-quote se puede ver (directo o con scroll)",
+      "detail": {
+        "first": false,
+        "after": false,
+        "top0": 494,
+        "bottom0": 538,
+        "vh": 512,
+        "hit": true
+      }
+    },
+    {
+      "label": "[911×512 = 1366×768 al 150 %] Price details: el botón #details-quote está a la vista al abrir",
+      "detail": {
+        "first": false,
+        "after": false,
+        "top0": 494,
+        "bottom0": 538,
+        "vh": 512,
+        "hit": true
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "[1366×800] Price details: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1366×800] Summary: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1366×800] Order: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1366×800] Compare: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1366×800] Share: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1366×800] Credits: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1366×800] cadena Price details → Summary: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "price-details-btn",
+        "tag": "BUTTON",
+        "text": "Price details",
+        "cls": "link-btn"
+      }
+    },
+    {
+      "text": "[1366×800] cadena Price details → Order: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "price-details-btn",
+        "tag": "BUTTON",
+        "text": "Price details",
+        "cls": "link-btn"
+      }
+    },
+    {
+      "text": "[1366×800] cadena Summary → Order: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "summary-button",
+        "tag": "BUTTON",
+        "text": "Summary",
+        "cls": "btn btn-ghost"
+      }
+    },
+    {
+      "text": "[1366×800] cadena Summary → Share: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "summary-button",
+        "tag": "BUTTON",
+        "text": "Summary",
+        "cls": "btn btn-ghost"
+      }
+    },
+    {
+      "text": "[1366×768] Price details: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1366×768] Summary: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1366×768] Order: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1366×768] Compare: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1366×768] Share: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1366×768] Credits: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1366×768] cadena Price details → Summary: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "price-details-btn",
+        "tag": "BUTTON",
+        "text": "Price details",
+        "cls": "link-btn"
+      }
+    },
+    {
+      "text": "[1366×768] cadena Price details → Order: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "price-details-btn",
+        "tag": "BUTTON",
+        "text": "Price details",
+        "cls": "link-btn"
+      }
+    },
+    {
+      "text": "[1366×768] cadena Summary → Order: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "summary-button",
+        "tag": "BUTTON",
+        "text": "Summary",
+        "cls": "btn btn-ghost"
+      }
+    },
+    {
+      "text": "[1366×768] cadena Summary → Share: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "summary-button",
+        "tag": "BUTTON",
+        "text": "Summary",
+        "cls": "btn btn-ghost"
+      }
+    },
+    {
+      "text": "[1024×600] Price details: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1024×600] Summary: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1024×600] Order: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1024×600] Compare: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1024×600] Share: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1024×600] Credits: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[1024×600] cadena Price details → Summary: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "price-details-btn",
+        "tag": "BUTTON",
+        "text": "Price details",
+        "cls": "link-btn"
+      }
+    },
+    {
+      "text": "[1024×600] cadena Price details → Order: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "price-details-btn",
+        "tag": "BUTTON",
+        "text": "Price details",
+        "cls": "link-btn"
+      }
+    },
+    {
+      "text": "[1024×600] cadena Summary → Order: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "summary-button",
+        "tag": "BUTTON",
+        "text": "Summary",
+        "cls": "btn btn-ghost"
+      }
+    },
+    {
+      "text": "[1024×600] cadena Summary → Share: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "summary-button",
+        "tag": "BUTTON",
+        "text": "Summary",
+        "cls": "btn btn-ghost"
+      }
+    },
+    {
+      "text": "[911×512 = 1366×768 al 150 %] Price details: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[911×512 = 1366×768 al 150 %] Summary: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[911×512 = 1366×768 al 150 %] Order: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[911×512 = 1366×768 al 150 %] Compare: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[911×512 = 1366×768 al 150 %] Share: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[911×512 = 1366×768 al 150 %] Credits: clic fuera del diálogo → cierra"
+    },
+    {
+      "text": "[911×512 = 1366×768 al 150 %] cadena Price details → Summary: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "price-details-btn",
+        "tag": "BUTTON",
+        "text": "Price details",
+        "cls": "link-btn"
+      }
+    },
+    {
+      "text": "[911×512 = 1366×768 al 150 %] cadena Price details → Order: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "price-details-btn",
+        "tag": "BUTTON",
+        "text": "Price details",
+        "cls": "link-btn"
+      }
+    },
+    {
+      "text": "[911×512 = 1366×768 al 150 %] cadena Summary → Order: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "summary-button",
+        "tag": "BUTTON",
+        "text": "Summary",
+        "cls": "btn btn-ghost"
+      }
+    },
+    {
+      "text": "[911×512 = 1366×768 al 150 %] cadena Summary → Share: tras Escape: primer diálogo cerrado, foco en",
+      "data": {
+        "id": "summary-button",
+        "tag": "BUTTON",
+        "text": "Summary",
+        "cls": "btn btn-ghost"
+      }
+    }
+  ]
+}

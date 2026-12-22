@@ -1,0 +1,5 @@
+[["click","#quote-button"],["wait",1200],
+["fill","dialog[open] input[name=name]","Audit Tester"],["fill","dialog[open] input[name=company]","AUDIT TEST"],["fill","dialog[open] input[name=email]","audit@example.com"],["fill","dialog[open] input[name=country]","Argentina"],
+["click","dialog[open] input[name=consent]"],["click","role=button|Send order",{"clickCount":2}],["wait",2500],["shot","09e-pedido-error-STATUS"],
+["eval","[...document.querySelectorAll(\"dialog[open] [role=alert], dialog[open] [role=status], dialog[open] [class*=error], dialog[open] [class*=status]\")].map(e=>e.innerText).filter(Boolean)"],
+["eval","[...document.querySelectorAll(\"dialog[open] button\")].map(b=>b.innerText+(b.disabled?\" (disabled)\":\"\"))"]]

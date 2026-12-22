@@ -1,0 +1,1421 @@
+{
+ "escritorio 1366×800 · paso 1 Model": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 14,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">Indicative price</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-describedby=\"price-disclaimer\" data-total=\"€55,500\">€55,500</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   },
+   {
+    "id": "skip-link",
+    "n": 1,
+    "nodes": [
+     {
+      "target": "a[href$=\"#summary\"]",
+      "html": "<a class=\"skip\" href=\"#summary\">Skip to summary</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     }
+    ]
+   }
+  ],
+  "passes": 47
+ },
+ "escritorio 1366×800 · paso 2 Rear unit": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 14,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">Indicative price</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-describedby=\"price-disclaimer\" data-total=\"€55,500\">€55,500</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   },
+   {
+    "id": "skip-link",
+    "n": 1,
+    "nodes": [
+     {
+      "target": "a[href$=\"#summary\"]",
+      "html": "<a class=\"skip\" href=\"#summary\">Skip to summary</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     }
+    ]
+   }
+  ],
+  "passes": 47
+ },
+ "escritorio 1366×800 · paso 3 Body": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 14,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">Indicative price</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-describedby=\"price-disclaimer\" data-total=\"€55,500\">€55,500</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   },
+   {
+    "id": "skip-link",
+    "n": 1,
+    "nodes": [
+     {
+      "target": "a[href$=\"#summary\"]",
+      "html": "<a class=\"skip\" href=\"#summary\">Skip to summary</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "escritorio 1366×800 · paso 4 Running gear": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 14,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">Indicative price</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-describedby=\"price-disclaimer\" data-total=\"€55,500\">€55,500</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   },
+   {
+    "id": "skip-link",
+    "n": 1,
+    "nodes": [
+     {
+      "target": "a[href$=\"#summary\"]",
+      "html": "<a class=\"skip\" href=\"#summary\">Skip to summary</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     }
+    ]
+   }
+  ],
+  "passes": 47
+ },
+ "escritorio 1366×800 · paso 5 Summary": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 14,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">Indicative price</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-describedby=\"price-disclaimer\" data-total=\"€55,500\">€55,500</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "escritorio 1366×800 · Technical data": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 14,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">Indicative price</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-describedby=\"price-disclaimer\" data-total=\"€55,500\">€55,500</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   },
+   {
+    "id": "skip-link",
+    "n": 2,
+    "nodes": [
+     {
+      "target": "a[href$=\"#options\"]",
+      "html": "<a class=\"skip\" href=\"#options\">Skip to options</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     },
+     {
+      "target": "a[href$=\"#summary\"]",
+      "html": "<a class=\"skip\" href=\"#summary\">Skip to summary</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     }
+    ]
+   }
+  ],
+  "passes": 48
+ },
+ "escritorio 1366×800 · diálogo Price details": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 20
+ },
+ "escritorio 1366×800 · diálogo Summary": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 22
+ },
+ "escritorio 1366×800 · diálogo Share": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 21
+ },
+ "escritorio 1366×800 · diálogo Order": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 25
+ },
+ "escritorio 1366×800 · diálogo Order con errores": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 25
+ },
+ "escritorio 1366×800 · comparador vacío": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 26
+ },
+ "escritorio 1366×800 · comparador con A y B": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 40,
+    "nodes": [
+     {
+      "target": "th[data-col=\"current\"] > .cmpx-name",
+      "html": "<span class=\"cmpx-name\">Current</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+     },
+     {
+      "target": "th[data-col=\"current\"] > .cmpx-total[data-total=\"€54,200\"]",
+      "html": "<span class=\"cmpx-total\" data-total=\"€54,200\">€54,200</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+     },
+     {
+      "target": "th[data-col=\"A\"][scope=\"col\"] > .cmpx-slot",
+      "html": "<span class=\"cmpx-slot\">A</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+     }
+    ]
+   },
+   {
+    "id": "th-has-data-cells",
+    "n": 1,
+    "nodes": [
+     {
+      "target": ".cmp",
+      "html": "<table class=\"cmp cmpx-table\">",
+      "msg": "Fix all of the following: Table data cells are missing or empty"
+     }
+    ]
+   }
+  ],
+  "passes": 35
+ },
+ "escritorio 1366×800 · comparador · modelos": {
+  "violations": [
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "tags": "wcag21a,wcag253",
+    "nodes": [
+     {
+      "target": "button[data-select-model=\"TZP-27\"]",
+      "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-select-model=\"TZP-27\" disabled=\"\" aria-label=\"Select this model: ATLANT TZP-27\">Current</button>",
+      "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+      "data": null
+     }
+    ],
+    "n": 1
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 87,
+    "nodes": [
+     {
+      "target": ".sticky[scope=\"col\"]",
+      "html": "<th scope=\"col\" class=\"sticky\">Specification</th>",
+      "msg": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+     },
+     {
+      "target": ".is-current[scope=\"col\"] > .cmp-model",
+      "html": "<span class=\"cmp-model\">ATLANT TZP-27</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+     },
+     {
+      "target": ".cmp-current",
+      "html": "<span class=\"cmp-current\">Current</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+     }
+    ]
+   }
+  ],
+  "passes": 32
+ },
+ "escritorio 1366×800 · diálogo Credits": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 20
+ },
+ "escritorio 1366×800 · menú Cameras abierto": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 13,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">Indicative price</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-describedby=\"price-disclaimer\" data-total=\"€54,200\">€54,200</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "escritorio 1366×800 · menú ··· abierto": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 14,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">Indicative price</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-describedby=\"price-disclaimer\" data-total=\"€54,200\">€54,200</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "escritorio 1366×800 · Dimensions + secuencia en marcha": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 19,
+    "nodes": [
+     {
+      "target": ".dim-label[draggable=\"false\"]:nth-child(1)",
+      "html": "<div class=\"dim-label\" draggable=\"false\" style=\"position: absolute; user-select: none; transform: translate(-50%, -50%) translate(508.806px, 298.607px); z-index",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": ".dim-label[draggable=\"false\"]:nth-child(2)",
+      "html": "<div class=\"dim-label\" draggable=\"false\" style=\"position: absolute; user-select: none; transform: translate(-50%, -50%) translate(669.946px, 342.653px); z-index",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": ".dim-label[draggable=\"false\"]:nth-child(3)",
+      "html": "<div class=\"dim-label\" draggable=\"false\" style=\"position: absolute; user-select: none; transform: translate(-50%, -50%) translate(609.155px, 310.527px); z-index",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "escritorio 1366×800 · aviso (toast) visible": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 14,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">Indicative price</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-describedby=\"price-disclaimer\" data-total=\"€49,700\">€49,700</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   },
+   {
+    "id": "skip-link",
+    "n": 1,
+    "nodes": [
+     {
+      "target": "a[href$=\"#summary\"]",
+      "html": "<a class=\"skip\" href=\"#summary\">Skip to summary</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     }
+    ]
+   }
+  ],
+  "passes": 47
+ },
+ "RESUMEN escritorio 1366×800": {
+  "label-content-name-mismatch": {
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "tags": "wcag21a,wcag253",
+   "states": [
+    "comparador · modelos"
+   ],
+   "nodes": [
+    {
+     "state": "comparador · modelos",
+     "target": "button[data-select-model=\"TZP-27\"]",
+     "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-select-model=\"TZP-27\" disabled=\"\" aria-label=\"Select this model: ATLANT TZP-27\">Current</button>",
+     "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "data": null
+    }
+   ]
+  }
+ },
+ "celular 390×844 · paso 1 Model": {
+  "violations": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "help": "Buttons must have discernible text",
+    "tags": "wcag2a,wcag412",
+    "nodes": [
+     {
+      "target": "#share-button",
+      "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+      "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+      "data": null
+     }
+    ],
+    "n": 1
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "tags": "wcag21a,wcag253",
+    "nodes": [
+     {
+      "target": ".bar-price",
+      "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+      "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+      "data": null
+     }
+    ],
+    "n": 1
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 3,
+    "nodes": [
+     {
+      "target": "#help-pill",
+      "html": "<p class=\"help-pill\" id=\"help-pill\" aria-hidden=\"true\">Drag to rotate · Scroll or pinch to zoom</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   },
+   {
+    "id": "skip-link",
+    "n": 1,
+    "nodes": [
+     {
+      "target": "a[href$=\"#summary\"]",
+      "html": "<a class=\"skip\" href=\"#summary\">Skip to summary</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "celular 390×844 · paso 2 Rear unit": {
+  "violations": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "help": "Buttons must have discernible text",
+    "tags": "wcag2a,wcag412",
+    "nodes": [
+     {
+      "target": "#share-button",
+      "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+      "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+      "data": null
+     }
+    ],
+    "n": 1
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "tags": "wcag21a,wcag253",
+    "nodes": [
+     {
+      "target": ".bar-price",
+      "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+      "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+      "data": null
+     }
+    ],
+    "n": 1
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "nodes": [
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   },
+   {
+    "id": "skip-link",
+    "n": 1,
+    "nodes": [
+     {
+      "target": "a[href$=\"#summary\"]",
+      "html": "<a class=\"skip\" href=\"#summary\">Skip to summary</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "celular 390×844 · paso 3 Body": {
+  "violations": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "help": "Buttons must have discernible text",
+    "tags": "wcag2a,wcag412",
+    "nodes": [
+     {
+      "target": "#share-button",
+      "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+      "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+      "data": null
+     }
+    ],
+    "n": 1
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "tags": "wcag21a,wcag253",
+    "nodes": [
+     {
+      "target": ".bar-price",
+      "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+      "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+      "data": null
+     }
+    ],
+    "n": 1
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 5,
+    "nodes": [
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": ".bar-label",
+      "html": "<span class=\"bar-label\">Indicative price</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because it's partially obscured by another element"
+     }
+    ]
+   },
+   {
+    "id": "skip-link",
+    "n": 1,
+    "nodes": [
+     {
+      "target": "a[href$=\"#summary\"]",
+      "html": "<a class=\"skip\" href=\"#summary\">Skip to summary</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "celular 390×844 · paso 4 Running gear": {
+  "violations": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "help": "Buttons must have discernible text",
+    "tags": "wcag2a,wcag412",
+    "nodes": [
+     {
+      "target": "#share-button",
+      "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+      "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+      "data": null
+     }
+    ],
+    "n": 1
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "tags": "wcag21a,wcag253",
+    "nodes": [
+     {
+      "target": ".bar-price",
+      "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+      "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+      "data": null
+     }
+    ],
+    "n": 1
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "nodes": [
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   },
+   {
+    "id": "skip-link",
+    "n": 1,
+    "nodes": [
+     {
+      "target": "a[href$=\"#summary\"]",
+      "html": "<a class=\"skip\" href=\"#summary\">Skip to summary</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "celular 390×844 · paso 5 Summary": {
+  "violations": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "help": "Buttons must have discernible text",
+    "tags": "wcag2a,wcag412",
+    "nodes": [
+     {
+      "target": "#share-button",
+      "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+      "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+      "data": null
+     }
+    ],
+    "n": 1
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "tags": "wcag21a,wcag253",
+    "nodes": [
+     {
+      "target": ".bar-price",
+      "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+      "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+      "data": null
+     }
+    ],
+    "n": 1
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "nodes": [
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 45
+ },
+ "celular 390×844 · Technical data": {
+  "violations": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "help": "Buttons must have discernible text",
+    "tags": "wcag2a,wcag412",
+    "nodes": [
+     {
+      "target": "#share-button",
+      "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+      "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+      "data": null
+     }
+    ],
+    "n": 1
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "tags": "wcag21a,wcag253",
+    "nodes": [
+     {
+      "target": ".bar-price",
+      "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+      "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+      "data": null
+     }
+    ],
+    "n": 1
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "nodes": [
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   },
+   {
+    "id": "skip-link",
+    "n": 2,
+    "nodes": [
+     {
+      "target": "a[href$=\"#options\"]",
+      "html": "<a class=\"skip\" href=\"#options\">Skip to options</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     },
+     {
+      "target": "a[href$=\"#summary\"]",
+      "html": "<a class=\"skip\" href=\"#summary\">Skip to summary</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     }
+    ]
+   }
+  ],
+  "passes": 47
+ },
+ "celular 390×844 · diálogo Price details": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 3,
+    "nodes": [
+     {
+      "target": "#details-save-compare > span",
+      "html": "<span>Save to compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because it is overlapped by another element"
+     },
+     {
+      "target": "#details-summary",
+      "html": "<button type=\"button\" class=\"btn btn-ghost\" id=\"details-summary\">Summary</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because it is overlapped by another element"
+     },
+     {
+      "target": "#details-quote",
+      "html": "<button type=\"button\" class=\"btn btn-primary\" id=\"details-quote\">Order</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because it is overlapped by another element"
+     }
+    ]
+   }
+  ],
+  "passes": 20
+ },
+ "celular 390×844 · diálogo Share": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 21
+ },
+ "celular 390×844 · comparador vacío": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 26
+ },
+ "celular 390×844 · comparador · modelos": {
+  "violations": [
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "tags": "wcag21a,wcag253",
+    "nodes": [
+     {
+      "target": "button[data-select-model=\"TZP-39\"]",
+      "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-select-model=\"TZP-39\" disabled=\"\" aria-label=\"Select this model: ATLANT TZP-39\">Current</button>",
+      "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+      "data": null
+     }
+    ],
+    "n": 1
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 45,
+    "nodes": [
+     {
+      "target": ".sticky[scope=\"col\"]",
+      "html": "<th scope=\"col\" class=\"sticky\">Specification</th>",
+      "msg": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+     },
+     {
+      "target": ".is-current[scope=\"col\"] > .cmp-model",
+      "html": "<span class=\"cmp-model\">ATLANT TZP-39</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+     },
+     {
+      "target": ".cmp-current",
+      "html": "<span class=\"cmp-current\">Current</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+     }
+    ]
+   }
+  ],
+  "passes": 33
+ },
+ "celular 390×844 · diálogo Credits": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 20
+ },
+ "celular 390×844 · menú Cameras abierto": {
+  "violations": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "help": "Buttons must have discernible text",
+    "tags": "wcag2a,wcag412",
+    "nodes": [
+     {
+      "target": "#share-button",
+      "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+      "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+      "data": null
+     }
+    ],
+    "n": 1
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "tags": "wcag21a,wcag253",
+    "nodes": [
+     {
+      "target": ".bar-price",
+      "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+      "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+      "data": null
+     }
+    ],
+    "n": 1
+   },
+   {
+    "id": "target-size",
+    "impact": "serious",
+    "help": "All touch targets must be 24px large, or leave sufficient space",
+    "tags": "wcag22aa,wcag258",
+    "nodes": [
+     {
+      "target": "#action-btn",
+      "html": "<button type=\"button\" class=\"tb-btn tb-action\" aria-label=\"See it in action\" title=\"See it in action\" id=\"action-btn\" aria-pressed=\"false\" data-state=\"idle\" ari",
+      "msg": "Fix any of the following: Target has insufficient size because it is partially obscured (smallest space is 149.2px by 5px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px inst"
+     }
+    ],
+    "n": 1
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 3,
+    "nodes": [
+     {
+      "target": "#action-btn > .tb-text",
+      "html": "<span class=\"tb-text\">See it in action</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because it is overlapped by another element"
+     },
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 45
+ },
+ "celular 390×844 · menú ··· abierto": {
+  "violations": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "help": "Buttons must have discernible text",
+    "tags": "wcag2a,wcag412",
+    "nodes": [
+     {
+      "target": "#share-button",
+      "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+      "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+      "data": null
+     }
+    ],
+    "n": 1
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "tags": "wcag21a,wcag253",
+    "nodes": [
+     {
+      "target": ".bar-price",
+      "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+      "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+      "data": null
+     }
+    ],
+    "n": 1
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 3,
+    "nodes": [
+     {
+      "target": "#action-btn > .tb-text",
+      "html": "<span class=\"tb-text\">See it in action</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because it is overlapped by another element"
+     },
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 45
+ },
+ "celular 390×844 · Dimensions + secuencia en marcha": {
+  "violations": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "help": "Buttons must have discernible text",
+    "tags": "wcag2a,wcag412",
+    "nodes": [
+     {
+      "target": "#share-button",
+      "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+      "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+      "data": null
+     }
+    ],
+    "n": 1
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "tags": "wcag21a,wcag253",
+    "nodes": [
+     {
+      "target": ".bar-price",
+      "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+      "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+      "data": null
+     }
+    ],
+    "n": 1
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 8,
+    "nodes": [
+     {
+      "target": ".dim-label[draggable=\"false\"]:nth-child(1)",
+      "html": "<div class=\"dim-label\" draggable=\"false\" style=\"position: absolute; user-select: none; transform: translate(-50%, -50%) translate(24.8171px, 187.541px); z-index",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": ".dim-label[draggable=\"false\"]:nth-child(2)",
+      "html": "<div class=\"dim-label\" draggable=\"false\" style=\"position: absolute; user-select: none; transform: translate(-50%, -50%) translate(171.175px, 247.437px); z-index",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": ".dim-label[draggable=\"false\"]:nth-child(3)",
+      "html": "<div class=\"dim-label\" draggable=\"false\" style=\"position: absolute; user-select: none; transform: translate(-50%, -50%) translate(97.1343px, 209.319px); z-index",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 45
+ },
+ "celular 390×844 · aviso (toast) visible": {
+  "violations": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "help": "Buttons must have discernible text",
+    "tags": "wcag2a,wcag412",
+    "nodes": [
+     {
+      "target": "#share-button",
+      "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+      "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+      "data": null
+     }
+    ],
+    "n": 1
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "tags": "wcag21a,wcag253",
+    "nodes": [
+     {
+      "target": ".bar-price",
+      "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+      "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+      "data": null
+     }
+    ],
+    "n": 1
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "nodes": [
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   },
+   {
+    "id": "skip-link",
+    "n": 1,
+    "nodes": [
+     {
+      "target": "a[href$=\"#summary\"]",
+      "html": "<a class=\"skip\" href=\"#summary\">Skip to summary</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "RESUMEN celular 390×844": {
+  "button-name": {
+   "impact": "critical",
+   "help": "Buttons must have discernible text",
+   "tags": "wcag2a,wcag412",
+   "states": [
+    "paso 1 Model",
+    "paso 2 Rear unit",
+    "paso 3 Body",
+    "paso 4 Running gear",
+    "paso 5 Summary",
+    "Technical data",
+    "menú Cameras abierto",
+    "menú ··· abierto",
+    "Dimensions + secuencia en marcha",
+    "aviso (toast) visible"
+   ],
+   "nodes": [
+    {
+     "state": "paso 1 Model",
+     "target": "#share-button",
+     "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+     "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+     "data": null
+    },
+    {
+     "state": "paso 2 Rear unit",
+     "target": "#share-button",
+     "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+     "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+     "data": null
+    },
+    {
+     "state": "paso 3 Body",
+     "target": "#share-button",
+     "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+     "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+     "data": null
+    },
+    {
+     "state": "paso 4 Running gear",
+     "target": "#share-button",
+     "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+     "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+     "data": null
+    },
+    {
+     "state": "paso 5 Summary",
+     "target": "#share-button",
+     "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+     "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+     "data": null
+    },
+    {
+     "state": "Technical data",
+     "target": "#share-button",
+     "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+     "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+     "data": null
+    },
+    {
+     "state": "menú Cameras abierto",
+     "target": "#share-button",
+     "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+     "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+     "data": null
+    },
+    {
+     "state": "menú ··· abierto",
+     "target": "#share-button",
+     "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+     "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+     "data": null
+    },
+    {
+     "state": "Dimensions + secuencia en marcha",
+     "target": "#share-button",
+     "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+     "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+     "data": null
+    },
+    {
+     "state": "aviso (toast) visible",
+     "target": "#share-button",
+     "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+     "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+     "data": null
+    }
+   ]
+  },
+  "label-content-name-mismatch": {
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "tags": "wcag21a,wcag253",
+   "states": [
+    "paso 1 Model",
+    "paso 2 Rear unit",
+    "paso 3 Body",
+    "paso 4 Running gear",
+    "paso 5 Summary",
+    "Technical data",
+    "comparador · modelos",
+    "menú Cameras abierto",
+    "menú ··· abierto",
+    "Dimensions + secuencia en marcha",
+    "aviso (toast) visible"
+   ],
+   "nodes": [
+    {
+     "state": "paso 1 Model",
+     "target": ".bar-price",
+     "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+     "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "data": null
+    },
+    {
+     "state": "paso 2 Rear unit",
+     "target": ".bar-price",
+     "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+     "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "data": null
+    },
+    {
+     "state": "paso 3 Body",
+     "target": ".bar-price",
+     "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+     "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "data": null
+    },
+    {
+     "state": "paso 4 Running gear",
+     "target": ".bar-price",
+     "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+     "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "data": null
+    },
+    {
+     "state": "paso 5 Summary",
+     "target": ".bar-price",
+     "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+     "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "data": null
+    },
+    {
+     "state": "Technical data",
+     "target": ".bar-price",
+     "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+     "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "data": null
+    },
+    {
+     "state": "comparador · modelos",
+     "target": "button[data-select-model=\"TZP-39\"]",
+     "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-select-model=\"TZP-39\" disabled=\"\" aria-label=\"Select this model: ATLANT TZP-39\">Current</button>",
+     "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "data": null
+    },
+    {
+     "state": "menú Cameras abierto",
+     "target": ".bar-price",
+     "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+     "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "data": null
+    },
+    {
+     "state": "menú ··· abierto",
+     "target": ".bar-price",
+     "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+     "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "data": null
+    },
+    {
+     "state": "Dimensions + secuencia en marcha",
+     "target": ".bar-price",
+     "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+     "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "data": null
+    },
+    {
+     "state": "aviso (toast) visible",
+     "target": ".bar-price",
+     "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+     "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+     "data": null
+    }
+   ]
+  },
+  "target-size": {
+   "impact": "serious",
+   "help": "All touch targets must be 24px large, or leave sufficient space",
+   "tags": "wcag22aa,wcag258",
+   "states": [
+    "menú Cameras abierto"
+   ],
+   "nodes": [
+    {
+     "state": "menú Cameras abierto",
+     "target": "#action-btn",
+     "html": "<button type=\"button\" class=\"tb-btn tb-action\" aria-label=\"See it in action\" title=\"See it in action\" id=\"action-btn\" aria-pressed=\"false\" data-state=\"idle\" ari",
+     "msg": "Fix any of the following: Target has insufficient size because it is partially obscured (smallest space is 149.2px by 5px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px inst"
+    }
+   ]
+  }
+ }
+}

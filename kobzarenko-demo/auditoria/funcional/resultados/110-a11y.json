@@ -1,0 +1,823 @@
+{
+  "name": "110-a11y",
+  "checks": 2246,
+  "failed": 49,
+  "seconds": 496,
+  "fails": [
+    {
+      "label": "[axe · escritorio 1366×800 · comparador · modelos] regla label-content-name-mismatch (serious): Elements must have their visible text as part of their accessible name — 1 elemento(s)",
+      "detail": [
+        {
+          "target": "button[data-select-model=\"TZP-27\"]",
+          "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-select-model=\"TZP-27\" disabled=\"\" aria-label=\"Select this model: ATLANT TZP-27\">Current</button>",
+          "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · paso 1 Model] regla button-name (critical): Buttons must have discernible text — 1 elemento(s)",
+      "detail": [
+        {
+          "target": "#share-button",
+          "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+          "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · paso 1 Model] regla label-content-name-mismatch (serious): Elements must have their visible text as part of their accessible name — 1 elemento(s)",
+      "detail": [
+        {
+          "target": ".bar-price",
+          "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+          "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · paso 2 Rear unit] regla button-name (critical): Buttons must have discernible text — 1 elemento(s)",
+      "detail": [
+        {
+          "target": "#share-button",
+          "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+          "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · paso 2 Rear unit] regla label-content-name-mismatch (serious): Elements must have their visible text as part of their accessible name — 1 elemento(s)",
+      "detail": [
+        {
+          "target": ".bar-price",
+          "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+          "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · paso 3 Body] regla button-name (critical): Buttons must have discernible text — 1 elemento(s)",
+      "detail": [
+        {
+          "target": "#share-button",
+          "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+          "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · paso 3 Body] regla label-content-name-mismatch (serious): Elements must have their visible text as part of their accessible name — 1 elemento(s)",
+      "detail": [
+        {
+          "target": ".bar-price",
+          "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+          "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · paso 4 Running gear] regla button-name (critical): Buttons must have discernible text — 1 elemento(s)",
+      "detail": [
+        {
+          "target": "#share-button",
+          "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+          "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · paso 4 Running gear] regla label-content-name-mismatch (serious): Elements must have their visible text as part of their accessible name — 1 elemento(s)",
+      "detail": [
+        {
+          "target": ".bar-price",
+          "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+          "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · paso 5 Summary] regla button-name (critical): Buttons must have discernible text — 1 elemento(s)",
+      "detail": [
+        {
+          "target": "#share-button",
+          "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+          "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · paso 5 Summary] regla label-content-name-mismatch (serious): Elements must have their visible text as part of their accessible name — 1 elemento(s)",
+      "detail": [
+        {
+          "target": ".bar-price",
+          "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+          "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · Technical data] regla button-name (critical): Buttons must have discernible text — 1 elemento(s)",
+      "detail": [
+        {
+          "target": "#share-button",
+          "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+          "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · Technical data] regla label-content-name-mismatch (serious): Elements must have their visible text as part of their accessible name — 1 elemento(s)",
+      "detail": [
+        {
+          "target": ".bar-price",
+          "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+          "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · comparador · modelos] regla label-content-name-mismatch (serious): Elements must have their visible text as part of their accessible name — 1 elemento(s)",
+      "detail": [
+        {
+          "target": "button[data-select-model=\"TZP-39\"]",
+          "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-select-model=\"TZP-39\" disabled=\"\" aria-label=\"Select this model: ATLANT TZP-39\">Current</button>",
+          "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · menú Cameras abierto] regla button-name (critical): Buttons must have discernible text — 1 elemento(s)",
+      "detail": [
+        {
+          "target": "#share-button",
+          "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+          "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · menú Cameras abierto] regla label-content-name-mismatch (serious): Elements must have their visible text as part of their accessible name — 1 elemento(s)",
+      "detail": [
+        {
+          "target": ".bar-price",
+          "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+          "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · menú Cameras abierto] regla target-size (serious): All touch targets must be 24px large, or leave sufficient space — 1 elemento(s)",
+      "detail": [
+        {
+          "target": "#action-btn",
+          "html": "<button type=\"button\" class=\"tb-btn tb-action\" aria-label=\"See it in action\" title=\"See it in action\" id=\"action-btn\" aria-pressed=\"false\" data-state=\"idle\" ari",
+          "msg": "Fix any of the following: Target has insufficient size because it is partially obscured (smallest space is 149.2px by 5px, should be at least 24px by 24px) Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 18px inst"
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · menú ··· abierto] regla button-name (critical): Buttons must have discernible text — 1 elemento(s)",
+      "detail": [
+        {
+          "target": "#share-button",
+          "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+          "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · menú ··· abierto] regla label-content-name-mismatch (serious): Elements must have their visible text as part of their accessible name — 1 elemento(s)",
+      "detail": [
+        {
+          "target": ".bar-price",
+          "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+          "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · Dimensions + secuencia en marcha] regla button-name (critical): Buttons must have discernible text — 1 elemento(s)",
+      "detail": [
+        {
+          "target": "#share-button",
+          "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+          "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · Dimensions + secuencia en marcha] regla label-content-name-mismatch (serious): Elements must have their visible text as part of their accessible name — 1 elemento(s)",
+      "detail": [
+        {
+          "target": ".bar-price",
+          "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+          "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · aviso (toast) visible] regla button-name (critical): Buttons must have discernible text — 1 elemento(s)",
+      "detail": [
+        {
+          "target": "#share-button",
+          "html": "<button type=\"button\" class=\"btn btn-ghost btn-sm share-btn\" id=\"share-button\" aria-haspopup=\"dialog\">",
+          "msg": "Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty E",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[axe · celular 390×844 · aviso (toast) visible] regla label-content-name-mismatch (serious): Elements must have their visible text as part of their accessible name — 1 elemento(s)",
+      "detail": [
+        {
+          "target": ".bar-price",
+          "html": "<button type=\"button\" class=\"bar-price\" aria-haspopup=\"dialog\" aria-label=\"Price details\"><span class=\"bar-label\">Indicative price</span><span class=\"bar-amount",
+          "msg": "Fix any of the following: Text inside the element is not included in the accessible name",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[contraste · paso 1 Model] p.placeholder-text «Loading 3D view…» rgb(243,245,244) sobre rgb(243,245,244), 14px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · paso 2 Rear unit] p.placeholder-text «Loading 3D view…» rgb(243,245,244) sobre rgb(243,245,244), 14px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · paso 3 Body] p.placeholder-text «Loading 3D view…» rgb(243,245,244) sobre rgb(243,245,244), 14px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · paso 4 Running gear] p.placeholder-text «Loading 3D view…» rgb(243,245,244) sobre rgb(243,245,244), 14px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · paso 5 Summary] p.placeholder-text «Loading 3D view…» rgb(243,245,244) sobre rgb(243,245,244), 14px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · Technical data] p.placeholder-text «Loading 3D view…» rgb(243,245,244) sobre rgb(243,245,244), 14px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · menú Cameras abierto] p.placeholder-text «Loading 3D view…» rgb(243,245,244) sobre rgb(243,245,244), 14px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · menú ··· abierto] p.placeholder-text «Loading 3D view…» rgb(243,245,244) sobre rgb(243,245,244), 14px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · Dimensions + secuencia en marcha] p.placeholder-text «Loading 3D view…» rgb(243,245,244) sobre rgb(243,245,244), 14px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · aviso (toast) visible] p.placeholder-text «Loading 3D view…» rgb(243,245,244) sobre rgb(243,245,244), 14px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste por imagen] #help-pill «Drag to rotate · Scroll or pin» 12.5px: ≈1.42:1 (mínimo 4.5)",
+      "detail": {
+        "bg": [
+          140,
+          124,
+          76
+        ],
+        "fg": [
+          116,
+          100,
+          44
+        ]
+      }
+    },
+    {
+      "label": "[contraste por imagen] #more-btn «More» 13px: ≈1.07:1 (mínimo 4.5)",
+      "detail": {
+        "bg": [
+          244,
+          244,
+          236
+        ],
+        "fg": [
+          236,
+          236,
+          236
+        ]
+      }
+    },
+    {
+      "label": "[contraste por imagen] #fullscreen-btn «Full screen» 13px: ≈1.16:1 (mínimo 4.5)",
+      "detail": {
+        "bg": [
+          244,
+          244,
+          236
+        ],
+        "fg": [
+          228,
+          228,
+          220
+        ]
+      }
+    },
+    {
+      "label": "[tab · página, paso 1]: #opt-model-TZP-39 «ATLANT TZP-393 axles · 30 t · 40 m³. 1st» queda dentro de la ventana al recibir foco",
+      "detail": {
+        "x": 967,
+        "y": 724.984375,
+        "w": 379,
+        "h": 106
+      }
+    },
+    {
+      "label": "[tab · página, paso 1]: #opt-model-TZP-39 «ATLANT TZP-393 axles · 30 t · 40 m³. 1st» no queda tapado por otro elemento al recibir foco",
+      "detail": "steps-foot"
+    },
+    {
+      "label": "[tab] la primera parada es un enlace «Skip to…»",
+      "detail": {
+        "tag": "button",
+        "id": "share-button",
+        "cls": "btn",
+        "role": null,
+        "type": "button",
+        "name": "Share",
+        "x": 1257,
+        "y": 8,
+        "w": 89,
+        "h": 44,
+        "vx": 1257,
+        "vy": 8,
+        "inView": true,
+        "tabindex": null,
+        "outline": "solid 2px rgb(53, 94, 44)",
+        "shadow": "none",
+        "labOutline": null,
+        "labShadow": null,
+        "fv": true,
+        "covered": null,
+        "diff": 617
+      }
+    },
+    {
+      "label": "[tab · Technical data]: #pane-technical «Technical dataCurrent configuration. Eac» muestra un indicador de foco visible",
+      "detail": {
+        "diffPx": 0,
+        "outline": "none 3px rgb(38, 38, 38)",
+        "shadow": "none",
+        "labOutline": null
+      }
+    },
+    {
+      "label": "[tab · diálogo Order]: #q-message «» tiene nombre accesible",
+      "detail": {
+        "tag": "textarea",
+        "id": "q-message",
+        "cls": "",
+        "role": null,
+        "type": "textarea",
+        "name": "",
+        "x": 425,
+        "y": 515,
+        "w": 516,
+        "h": 88,
+        "vx": 425,
+        "vy": 515.4375,
+        "inView": true,
+        "tabindex": null,
+        "outline": "none 3px rgb(38, 38, 38)",
+        "shadow": "rgba(0, 142, 90, 0.14) 0px 0px 0px 2.87475px",
+        "labOutline": null,
+        "labShadow": null,
+        "fv": true,
+        "covered": null,
+        "diff": 4802
+      }
+    },
+    {
+      "label": "[estructura] la página tiene título que nombra el producto",
+      "detail": "ATLANT TZP Configurator"
+    },
+    {
+      "label": "[roles] el grupo de opciones «model» está agrupado y con nombre",
+      "detail": "fieldset:(sin legend)"
+    },
+    {
+      "label": "[roles] el grupo de opciones «rear_unit» está agrupado y con nombre",
+      "detail": "fieldset:(sin legend)"
+    },
+    {
+      "label": "[roles] el grupo de opciones «cover» está agrupado y con nombre",
+      "detail": "fieldset:(sin legend)"
+    },
+    {
+      "label": "[roles] el grupo de opciones «tyres» está agrupado y con nombre",
+      "detail": "fieldset:(sin legend)"
+    },
+    {
+      "label": "[roles] el grupo de opciones «suspension» está agrupado y con nombre",
+      "detail": "fieldset:(sin legend)"
+    },
+    {
+      "label": "[anuncios] el aviso largo (52 palabras) queda visible el tiempo suficiente para leerlo (≈15.8 s a 200 palabras/min); duró 3.143 s",
+      "detail": {
+        "dur": 3.143,
+        "words": 52
+      }
+    },
+    {
+      "label": "[zoom 400 % de 1280×1024 (reflujo WCAG 1.4.10)] paso rear_unit: los 7 controles se pueden alcanzar y no quedan tapados",
+      "detail": [
+        "opt-rear_unit-beet_clamp tapado por tab-configure",
+        "opt-rear_unit-beet_reloader tapado por tab-technical"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "text": "axe-core 4.14.1 cargado (escritorio 1366×800)"
+    },
+    {
+      "text": "axe · escritorio 1366×800: reglas con violaciones",
+      "data": {
+        "label-content-name-mismatch": {
+          "impact": "serious",
+          "estados": 1
+        }
+      }
+    },
+    {
+      "text": "axe-core 4.14.1 cargado (celular 390×844)"
+    },
+    {
+      "text": "[axe · celular 390×844 · diálogo Summary] no se pudo evaluar",
+      "data": "TimeoutError: page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#summary-button')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" id=\"summary-button\" class=\"btn btn"
+    },
+    {
+      "text": "[axe · celular 390×844 · diálogo Order] no se pudo evaluar",
+      "data": "TimeoutError: page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#quote-button')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" id=\"quote-button\" aria-haspopup=\"dia"
+    },
+    {
+      "text": "[axe · celular 390×844 · diálogo Order con errores] no se pudo evaluar",
+      "data": "TimeoutError: page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#quote-button')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" id=\"quote-button\" aria-haspopup=\"dia"
+    },
+    {
+      "text": "[axe · celular 390×844 · comparador con A y B] no se pudo evaluar",
+      "data": "TimeoutError: page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#save-compare-btn')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"link-btn\" id=\"save-compar"
+    },
+    {
+      "text": "axe · celular 390×844: reglas con violaciones",
+      "data": {
+        "button-name": {
+          "impact": "critical",
+          "estados": 10
+        },
+        "label-content-name-mismatch": {
+          "impact": "serious",
+          "estados": 11
+        },
+        "target-size": {
+          "impact": "serious",
+          "estados": 1
+        }
+      }
+    },
+    {
+      "text": "[contraste · paso 1 Model] control deshabilitado con contraste 2.7:1 (exento por norma)",
+      "data": {
+        "sel": "span",
+        "text": "Previous"
+      }
+    },
+    {
+      "text": "[contraste · paso 1 Model] textos medidos 61, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[contraste · paso 2 Rear unit] textos medidos 64, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[contraste · paso 3 Body] textos medidos 51, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[contraste · paso 4 Running gear] textos medidos 66, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[contraste · paso 5 Summary] textos medidos 63, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[contraste · Technical data] textos medidos 106, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[contraste · diálogo Price details] textos medidos 11, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · diálogo Summary] textos medidos 33, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · diálogo Share] textos medidos 3, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · diálogo Order] textos medidos 13, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · diálogo Order con errores] textos medidos 18, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · comparador vacío] textos medidos 9, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · comparador con A y B] textos medidos 85, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · comparador · modelos] control deshabilitado con contraste 2.7:1 (exento por norma)",
+      "data": {
+        "sel": "button.btn.btn-ghost",
+        "text": "Current"
+      }
+    },
+    {
+      "text": "[contraste · comparador · modelos] textos medidos 94, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · diálogo Credits] textos medidos 5, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · menú Cameras abierto] textos medidos 68, sobre fondo no uniforme (medidos aparte por imagen): 13"
+    },
+    {
+      "text": "[contraste · menú ··· abierto] textos medidos 69, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[contraste · Dimensions + secuencia en marcha] textos medidos 67, sobre fondo no uniforme (medidos aparte por imagen): 13"
+    },
+    {
+      "text": "[contraste · aviso (toast) visible] textos medidos 65, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[tab · página, paso 1]: orden de tabulación (27 paradas)",
+      "data": "#share-button«Share» › canvas.«3D view of the con» › button.icon-btn«Collapse price car» › #price-details-btn«Price details» › #save-compare-btn«Save to compare» › #summary-button«Summary» › #quote-button«Order» › #action-btn«See it in action» › #cam-btn«Cameras» › button.seg-btn«Field» › button.seg-btn«Studio» › button.tb-btn«Dimensions» › button.tb-btn«Tractor» › #more-btn«More» › #capture-btn«Save image» › #fullscreen-btn«Full screen» › #compare-fab«Compare» › #tab-configure«Configure» › button.step-btn«1Model» › button.step-btn«2Rear unit» › button.step-btn«3Body» › button.step-btn«4Running gear» › button.step-btn«5Summary» › #opt-model-TZP-39«ATLANT TZP-393 axl» › #step-next«Next: Rear unit» › a.skip«Skip to options» › a.skip«Skip to summary»"
+    },
+    {
+      "text": "[tab] posiciones de bloques",
+      "data": {
+        "pasos": 18,
+        "opciones": 23,
+        "siguiente": 24,
+        "visor": 8,
+        "precio": 2,
+        "tabs": 17
+      }
+    },
+    {
+      "text": "[teclado] Tab después del grupo Rear unit cae en",
+      "data": {
+        "tag": "input",
+        "id": "opt-shaft_set",
+        "cls": "vh",
+        "role": null,
+        "type": "checkbox",
+        "name": "Shaft setPTO shafts between tractor and ",
+        "x": 967,
+        "y": 625,
+        "w": 379,
+        "h": 82,
+        "vx": 967,
+        "vy": 624.75,
+        "inView": true,
+        "tabindex": null,
+        "outline": "solid 2px rgb(53, 94, 44)",
+        "shadow": "none",
+        "labOutline": "solid 2px rgb(53, 94, 44)",
+        "labShadow": "none",
+        "fv": true,
+        "covered": null
+      }
+    },
+    {
+      "text": "[teclado] foco después de «Next»",
+      "data": {
+        "step": 3,
+        "act": "step-next",
+        "actText": "Next: Summary",
+        "body": false
+      }
+    },
+    {
+      "text": "[tab · Technical data]: orden de tabulación (21 paradas)",
+      "data": "#pane-technical«Technical dataCurr» › a.skip«Skip to options» › a.skip«Skip to summary» › #share-button«Share» › canvas.«3D view of the con» › button.icon-btn«Collapse price car» › #price-details-btn«Price details» › #save-compare-btn«Save to compare» › #summary-button«Summary» › #quote-button«Order» › #action-btn«See it in action» › #cam-btn«Cameras» › button.seg-btn«Field» › button.seg-btn«Studio» › button.tb-btn«Dimensions» › button.tb-btn«Tractor» › #more-btn«More» › #capture-btn«Save image» › #fullscreen-btn«Full screen» › #compare-fab«Compare» › #tab-technical«Technical data»"
+    },
+    {
+      "text": "[tab · diálogo Order]: orden de tabulación (9 paradas)",
+      "data": "#q-company«Company» › #q-email«Email» › #q-phone«Phone (optional)» › #q-country«Country» › #q-message«» › #q-consent«I agree that Kobza» › button.btn«Cancel» › button.btn«Send order» › #q-name«Full name»"
+    },
+    {
+      "text": "[tab · diálogo Summary]: orden de tabulación (4 paradas)",
+      "data": "#summary-copy«Copy summary» › #summary-share«Share» › #summary-quote«Order» › button.icon-btn«Close»"
+    },
+    {
+      "text": "[tab · diálogo Compare]: orden de tabulación (3 paradas)",
+      "data": "#cmpx-tab-mine«My configurations» › button.btn«Save current confi» › button.icon-btn«Close»"
+    },
+    {
+      "text": "[estructura] títulos",
+      "data": [
+        "H1 ATLANT TZP Configurator",
+        "H2 Indicative price",
+        "H2 Choose your ATLANT"
+      ]
+    },
+    {
+      "text": "[roles] visor 3D",
+      "data": [
+        {
+          "role": "img",
+          "label": "3D view of the configured ATLANT semi-trailer. Use the camera buttons or drag to rotate.",
+          "tabindex": "0",
+          "desc": null,
+          "parentRole": null,
+          "parentLabel": null
+        }
+      ]
+    },
+    {
+      "text": "[roles] barra del visor",
+      "data": [
+        {
+          "id": "action-btn",
+          "name": "See it in action",
+          "pressed": "false",
+          "expanded": null,
+          "haspopup": null,
+          "controls": null,
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "cam-btn",
+          "name": "Cameras",
+          "pressed": null,
+          "expanded": "false",
+          "haspopup": "true",
+          "controls": "cam-pop",
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "site",
+          "name": "Field",
+          "pressed": "true",
+          "expanded": null,
+          "haspopup": null,
+          "controls": null,
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "studio",
+          "name": "Studio",
+          "pressed": "false",
+          "expanded": null,
+          "haspopup": null,
+          "controls": null,
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "show_dimensions",
+          "name": "Dimensions",
+          "pressed": "false",
+          "expanded": null,
+          "haspopup": null,
+          "controls": null,
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "show_vehicle",
+          "name": "Tractor",
+          "pressed": "true",
+          "expanded": null,
+          "haspopup": null,
+          "controls": null,
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "more-btn",
+          "name": "More",
+          "pressed": null,
+          "expanded": "false",
+          "haspopup": "true",
+          "controls": "more-pop",
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "capture-btn",
+          "name": "Save image",
+          "pressed": null,
+          "expanded": null,
+          "haspopup": null,
+          "controls": null,
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "fullscreen-btn",
+          "name": "Full screen",
+          "pressed": "false",
+          "expanded": null,
+          "haspopup": null,
+          "controls": null,
+          "role": null,
+          "checked": null
+        }
+      ]
+    },
+    {
+      "text": "[roles] tablas",
+      "data": [
+        {
+          "caption": null,
+          "ths": 22,
+          "scope": 22
+        }
+      ]
+    },
+    {
+      "text": "[roles] precio",
+      "data": {
+        "el": "OUTPUT",
+        "live": "no",
+        "label": "Indicative price€55,500"
+      }
+    },
+    {
+      "text": "[anuncios] aviso al perder opciones por cambio de modelo",
+      "data": {
+        "texto": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Changed to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Changed to 560/60 R22.5. Suspension is not available for the ATLANT TZP-22 and was removed. Steering axle is not available for the ATLANT TZP-22 and was removed.",
+        "palabras": 52,
+        "segundosVisible": 3.143
+      }
+    },
+    {
+      "text": "[anuncios] el aviso tiene botón para cerrarlo",
+      "data": false
+    },
+    {
+      "text": "[zoom 200 % de 1366×768] diálogo Summary: no se pudo probar",
+      "data": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#summary-button:visible').first()\u001b[22m\n"
+    },
+    {
+      "text": "[zoom 400 % de 1280×1024 (reflujo WCAG 1.4.10)] diálogo Summary: no se pudo probar",
+      "data": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#summary-button:visible').first()\u001b[22m\n"
+    },
+    {
+      "text": "[texto del navegador al 200 %] (simulado subiendo el tamaño base del documento): título de paso 21px → 21px; desborde 0px",
+      "data": {
+        "escala": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+ "dir": "03-options/tyres",
+ "items": [
+  {
+   "name": "tyre-TZP-39-560_60_r22_5",
+   "sheet": "tyre-TZP-39-560_60_r22_5",
+   "cfg": {
+    "model": "TZP-39",
+    "tyres": "560_60_r22_5"
+   },
+   "looks": [
+    "axlesL",
+    "wheel1",
+    "axlesFront",
+    "fenderToolbox",
+    "axlesBack",
+    "q3rearL",
+    "underL",
+    "axlesTop"
+   ]
+  },
+  {
+   "name": "tyre-TZP-39-650_50_r22_5",
+   "sheet": "tyre-TZP-39-650_50_r22_5",
+   "cfg": {
+    "model": "TZP-39",
+    "tyres": "650_50_r22_5"
+   },
+   "looks": [
+    "axlesL",
+    "wheel1",
+    "axlesFront",
+    "fenderToolbox",
+    "axlesBack",
+    "q3rearL",
+    "underL",
+    "axlesTop"
+   ]
+  },
+  {
+   "name": "tyre-TZP-39-650_55_r26_5",
+   "sheet": "tyre-TZP-39-650_55_r26_5",
+   "cfg": {
+    "model": "TZP-39",
+    "tyres": "650_55_r26_5"
+   },
+   "looks": [
+    "axlesL",
+    "wheel1",
+    "axlesFront",
+    "fenderToolbox",
+    "axlesBack",
+    "q3rearL",
+    "underL",
+    "axlesTop"
+   ]
+  },
+  {
+   "name": "tyre-TZP-27-710_50_r26_5",
+   "sheet": "tyre-TZP-27-710_50_r26_5",
+   "cfg": {
+    "model": "TZP-27",
+    "tyres": "710_50_r26_5"
+   },
+   "looks": [
+    "axlesL",
+    "wheel1",
+    "axlesFront",
+    "fenderToolbox",
+    "axlesBack",
+    "q3rearL",
+    "underL",
+    "axlesTop"
+   ]
+  },
+  {
+   "name": "tyre-TZP-27-850_40_r26_5",
+   "sheet": "tyre-TZP-27-850_40_r26_5",
+   "cfg": {
+    "model": "TZP-27",
+    "tyres": "850_40_r26_5"
+   },
+   "looks": [
+    "axlesL",
+    "wheel1",
+    "axlesFront",
+    "fenderToolbox",
+    "axlesBack",
+    "q3rearL",
+    "underL",
+    "axlesTop"
+   ]
+  },
+  {
+   "name": "tyre-TZP-22-850_40_r26_5",
+   "sheet": "tyre-TZP-22-850_40_r26_5",
+   "cfg": {
+    "model": "TZP-22",
+    "tyres": "850_40_r26_5"
+   },
+   "looks": [
+    "axlesL",
+    "wheel1",
+    "axlesFront",
+    "fenderToolbox",
+    "axlesBack",
+    "q3rearL",
+    "underL",
+    "axlesTop"
+   ]
+  },
+  {
+   "name": "tyre-TZP-46-650_50_r22_5",
+   "sheet": "tyre-TZP-46-650_50_r22_5",
+   "cfg": {
+    "model": "TZP-46",
+    "tyres": "650_50_r22_5"
+   },
+   "looks": [
+    "axlesL",
+    "wheel1",
+    "axlesFront",
+    "fenderToolbox",
+    "axlesBack",
+    "q3rearL",
+    "underL",
+    "axlesTop"
+   ]
+  },
+  {
+   "name": "tyre-TZP-35-3-850_40_r26_5",
+   "sheet": "tyre-TZP-35-3-850_40_r26_5",
+   "cfg": {
+    "model": "TZP-35-3",
+    "tyres": "850_40_r26_5"
+   },
+   "looks": [
+    "axlesL",
+    "wheel1",
+    "axlesFront",
+    "fenderToolbox",
+    "axlesBack",
+    "q3rearL",
+    "underL",
+    "axlesTop"
+   ]
+  },
+  {
+   "name": "tyre-TZP-27-3-650_55_r26_5",
+   "sheet": "tyre-TZP-27-3-650_55_r26_5",
+   "cfg": {
+    "model": "TZP-27-3",
+    "tyres": "650_55_r26_5"
+   },
+   "looks": [
+    "axlesL",
+    "wheel1",
+    "axlesFront",
+    "fenderToolbox",
+    "axlesBack",
+    "q3rearL",
+    "underL",
+    "axlesTop"
+   ]
+  }
+ ]
+}

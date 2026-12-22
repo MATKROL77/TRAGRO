@@ -1,0 +1,394 @@
+[
+ {
+  "cfg": {
+   "model": "TZP-22"
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-22\nRear unit\nStandard tailgate\nPayload\n16,500 kg\nBody volume\n22 m³\nAxles\n2 axles\nTyres\n560/60 R22.5\nTractor power\n150–200 hp\nLength × width × height\n7.63 × 2.7 × 3.49 m\nPRICE BREAKDOWN\nATLANT TZP-22, standard specification\n€32,000\nRear unit\nNo extras\nBody\nNo extras\nRunning gear\nNo extras\nIndicative total\n€32,000\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-22"
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-22\nRear unit: Standard tailgate\nPayload: 16,500 kg\nBody volume: 22 m³\nAxles: 2 axles\nTyres: 560/60 R22.5\nTractor power: 150–200 hp\nLength × width × height: 7.63 × 2.7 × 3.49 m\n\nOptions:\nRear unit · No extras\nBody · No extras\nRunning gear · No extras\n\nPrice:\nATLANT TZP-22, standard specification                                €32,000\nOptions subtotal                                                          €0\nIndicative total                                                     €32,000\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-22",
+   "rear_unit": "manure_spreader",
+   "shaft_set": true,
+   "extensions": true,
+   "cover": "platform",
+   "tyres": "850_40_r26_5",
+   "suspension": "hydraulic",
+   "steering_axle": true
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-22\nRear unit\nManure spreading unit\nPayload\n16,500 kg\nBody volume\n26 m³\nAxles\n2 axles\nTyres\n850/40 R26.5\nTractor power\n150–200 hp\nLength × width × height\n7.63 × 2.7 × 3.87 m (est.)\nPRICE BREAKDOWN\nATLANT TZP-22, standard specification\n€32,000\nRear unit\n2 extras · €15,200\nRear unit: Manure spreading unit\n€14,000\nShaft set\n€1,200\nBody\n2 extras · €4,100\n380 mm side extensions\n€1,300\nCover system: Awning system with observation deck\n€2,800\nRunning gear\n1 extra · €6,800\nTyres: 850/40 R26.5\n€6,800\n4 × €1,700 per wheel\nIndicative total\n€58,100\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-22",
+   "rear_unit": "manure_spreader",
+   "shaft_set": true,
+   "extensions": true,
+   "cover": "platform",
+   "tyres": "850_40_r26_5",
+   "suspension": "hydraulic",
+   "steering_axle": true
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-22\nRear unit: Manure spreading unit\nPayload: 16,500 kg\nBody volume: 26 m³\nAxles: 2 axles\nTyres: 850/40 R26.5\nTractor power: 150–200 hp\nLength × width × height: 7.63 × 2.7 × 3.87 m (est.)\n\nOptions:\nRear unit · 2 extras                                                 €15,200\n----------------------------------------------------------------------------\n  Rear unit: Manure spreading unit                                   €14,000\n  Shaft set                                                           €1,200\n\nBody · 2 extras                                                       €4,100\n----------------------------------------------------------------------------\n  380 mm side extensions                                              €1,300\n  Cover system: Awning system with observation deck                   €2,800\n\nRunning gear · 1 extra                                                €6,800\n----------------------------------------------------------------------------\n  Tyres: 850/40 R26.5                                                 €6,800\n    4 × €1,700 per wheel\n\nPrice:\nATLANT TZP-22, standard specification                                €32,000\nOptions subtotal                                                     €26,100\nIndicative total                                                     €58,100\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-22",
+   "rear_unit": "manure_spreader",
+   "cover": "guides",
+   "tyres": "850_40_r26_5"
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-22\nRear unit\nManure spreading unit\nPayload\n16,500 kg\nBody volume\n22 m³\nAxles\n2 axles\nTyres\n850/40 R26.5\nTractor power\n150–200 hp\nLength × width × height\n7.63 × 2.7 × 3.49 m\nPRICE BREAKDOWN\nATLANT TZP-22, standard specification\n€32,000\nRear unit\n2 extras · €15,200\nRear unit: Manure spreading unit\n€14,000\nShaft set\n€1,200\nBody\n1 extra · €1,900\nCover system: Awning system with guides\n€1,900\nRunning gear\n1 extra · €6,800\nTyres: 850/40 R26.5\n€6,800\n4 × €1,700 per wheel\nIndicative total\n€55,900\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-22",
+   "rear_unit": "manure_spreader",
+   "cover": "guides",
+   "tyres": "850_40_r26_5"
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-22\nRear unit: Manure spreading unit\nPayload: 16,500 kg\nBody volume: 22 m³\nAxles: 2 axles\nTyres: 850/40 R26.5\nTractor power: 150–200 hp\nLength × width × height: 7.63 × 2.7 × 3.49 m\n\nOptions:\nRear unit · 2 extras                                                 €15,200\n----------------------------------------------------------------------------\n  Rear unit: Manure spreading unit                                   €14,000\n  Shaft set                                                           €1,200\n\nBody · 1 extra                                                        €1,900\n----------------------------------------------------------------------------\n  Cover system: Awning system with guides                             €1,900\n\nRunning gear · 1 extra                                                €6,800\n----------------------------------------------------------------------------\n  Tyres: 850/40 R26.5                                                 €6,800\n    4 × €1,700 per wheel\n\nPrice:\nATLANT TZP-22, standard specification                                €32,000\nOptions subtotal                                                     €23,900\nIndicative total                                                     €55,900\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-27"
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-27\nRear unit\nStandard tailgate\nPayload\n18,800 kg\nBody volume\n30 m³\nAxles\n2 axles\nTyres\n560/60 R22.5\nTractor power\n220–250 hp\nLength × width × height\n9.1 × 2.7 × 3.49 m\nPRICE BREAKDOWN\nATLANT TZP-27, standard specification\n€39,000\nRear unit\nNo extras\nBody\nNo extras\nRunning gear\nNo extras\nIndicative total\n€39,000\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-27"
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-27\nRear unit: Standard tailgate\nPayload: 18,800 kg\nBody volume: 30 m³\nAxles: 2 axles\nTyres: 560/60 R22.5\nTractor power: 220–250 hp\nLength × width × height: 9.1 × 2.7 × 3.49 m\n\nOptions:\nRear unit · No extras\nBody · No extras\nRunning gear · No extras\n\nPrice:\nATLANT TZP-27, standard specification                                €39,000\nOptions subtotal                                                          €0\nIndicative total                                                     €39,000\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-27",
+   "rear_unit": "beet_reloader",
+   "shaft_set": true,
+   "extensions": true,
+   "cover": "platform",
+   "tyres": "850_40_r26_5",
+   "suspension": "hydraulic",
+   "steering_axle": true
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-27\nRear unit\nBeet reloader\nPayload\n18,800 kg\nBody volume\n36 m³\nAxles\n2 axles\nTyres\n850/40 R26.5\nTractor power\n220–250 hp\nLength × width × height\n9.1 × 2.7 × 3.87 m (est.)\nPRICE BREAKDOWN\nATLANT TZP-27, standard specification\n€39,000\nRear unit\n2 extras · €22,200\nRear unit: Beet reloader\n€21,000\nShaft set\n€1,200\nBody\n2 extras · €4,900\n380 mm side extensions\n€1,600\nCover system: Awning system with observation deck\n€3,300\nRunning gear\n2 extras · €13,300\nTyres: 850/40 R26.5\n€6,800\n4 × €1,700 per wheel\nSteering axle\n€6,500\nIndicative total\n€79,400\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-27",
+   "rear_unit": "beet_reloader",
+   "shaft_set": true,
+   "extensions": true,
+   "cover": "platform",
+   "tyres": "850_40_r26_5",
+   "suspension": "hydraulic",
+   "steering_axle": true
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-27\nRear unit: Beet reloader\nPayload: 18,800 kg\nBody volume: 36 m³\nAxles: 2 axles\nTyres: 850/40 R26.5\nTractor power: 220–250 hp\nLength × width × height: 9.1 × 2.7 × 3.87 m (est.)\n\nOptions:\nRear unit · 2 extras                                                 €22,200\n----------------------------------------------------------------------------\n  Rear unit: Beet reloader                                           €21,000\n  Shaft set                                                           €1,200\n\nBody · 2 extras                                                       €4,900\n----------------------------------------------------------------------------\n  380 mm side extensions                                              €1,600\n  Cover system: Awning system with observation deck                   €3,300\n\nRunning gear · 2 extras                                              €13,300\n----------------------------------------------------------------------------\n  Tyres: 850/40 R26.5                                                 €6,800\n    4 × €1,700 per wheel\n  Steering axle                                                       €6,500\n\nPrice:\nATLANT TZP-27, standard specification                                €39,000\nOptions subtotal                                                     €40,400\nIndicative total                                                     €79,400\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-27",
+   "rear_unit": "manure_spreader",
+   "cover": "guides",
+   "tyres": "650_50_r22_5"
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-27\nRear unit\nManure spreading unit\nPayload\n18,800 kg\nBody volume\n30 m³\nAxles\n2 axles\nTyres\n650/50 R22.5\nTractor power\n220–250 hp\nLength × width × height\n9.1 × 2.7 × 3.49 m\nPRICE BREAKDOWN\nATLANT TZP-27, standard specification\n€39,000\nRear unit\n2 extras · €15,200\nRear unit: Manure spreading unit\n€14,000\nShaft set\n€1,200\nBody\n1 extra · €2,400\nCover system: Awning system with guides\n€2,400\nRunning gear\n1 extra · €2,000\nTyres: 650/50 R22.5\n€2,000\n4 × €500 per wheel\nIndicative total\n€58,600\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-27",
+   "rear_unit": "manure_spreader",
+   "cover": "guides",
+   "tyres": "650_50_r22_5"
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-27\nRear unit: Manure spreading unit\nPayload: 18,800 kg\nBody volume: 30 m³\nAxles: 2 axles\nTyres: 650/50 R22.5\nTractor power: 220–250 hp\nLength × width × height: 9.1 × 2.7 × 3.49 m\n\nOptions:\nRear unit · 2 extras                                                 €15,200\n----------------------------------------------------------------------------\n  Rear unit: Manure spreading unit                                   €14,000\n  Shaft set                                                           €1,200\n\nBody · 1 extra                                                        €2,400\n----------------------------------------------------------------------------\n  Cover system: Awning system with guides                             €2,400\n\nRunning gear · 1 extra                                                €2,000\n----------------------------------------------------------------------------\n  Tyres: 650/50 R22.5                                                 €2,000\n    4 × €500 per wheel\n\nPrice:\nATLANT TZP-27, standard specification                                €39,000\nOptions subtotal                                                     €19,600\nIndicative total                                                     €58,600\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-27-3"
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-27-3\nRear unit\nStandard tailgate\nPayload\n29,500 kg\nBody volume\n30 m³\nAxles\n3 axles\nTyres\n560/60 R22.5\nTractor power\n220–250 hp\nLength × width × height\n9.1 × 2.7 × 3.57 m\nPRICE BREAKDOWN\nATLANT TZP-27-3, standard specification\n€47,000\nRear unit\nNo extras\nBody\nNo extras\nRunning gear\nNo extras\nIndicative total\n€47,000\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-27-3"
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-27-3\nRear unit: Standard tailgate\nPayload: 29,500 kg\nBody volume: 30 m³\nAxles: 3 axles\nTyres: 560/60 R22.5\nTractor power: 220–250 hp\nLength × width × height: 9.1 × 2.7 × 3.57 m\n\nOptions:\nRear unit · No extras\nBody · No extras\nRunning gear · No extras\n\nPrice:\nATLANT TZP-27-3, standard specification                              €47,000\nOptions subtotal                                                          €0\nIndicative total                                                     €47,000\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-27-3",
+   "rear_unit": "beet_reloader",
+   "shaft_set": true,
+   "extensions": true,
+   "cover": "platform",
+   "tyres": "710_50_r26_5",
+   "suspension": "hydraulic",
+   "steering_axle": true
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-27-3\nRear unit\nBeet reloader\nPayload\n29,500 kg\nBody volume\n36 m³\nAxles\n3 axles\nTyres\n710/50 R26.5\nTractor power\n220–250 hp\nLength × width × height\n9.1 × 2.7 × 3.95 m (est.)\nPRICE BREAKDOWN\nATLANT TZP-27-3, standard specification\n€47,000\nRear unit\n2 extras · €22,200\nRear unit: Beet reloader\n€21,000\nShaft set\n€1,200\nBody\n2 extras · €4,900\n380 mm side extensions\n€1,600\nCover system: Awning system with observation deck\n€3,300\nRunning gear\n2 extras · €15,200\nTyres: 710/50 R26.5\n€8,700\n6 × €1,450 per wheel\nSteering axle\n€6,500\nIndicative total\n€89,300\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-27-3",
+   "rear_unit": "beet_reloader",
+   "shaft_set": true,
+   "extensions": true,
+   "cover": "platform",
+   "tyres": "710_50_r26_5",
+   "suspension": "hydraulic",
+   "steering_axle": true
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-27-3\nRear unit: Beet reloader\nPayload: 29,500 kg\nBody volume: 36 m³\nAxles: 3 axles\nTyres: 710/50 R26.5\nTractor power: 220–250 hp\nLength × width × height: 9.1 × 2.7 × 3.95 m (est.)\n\nOptions:\nRear unit · 2 extras                                                 €22,200\n----------------------------------------------------------------------------\n  Rear unit: Beet reloader                                           €21,000\n  Shaft set                                                           €1,200\n\nBody · 2 extras                                                       €4,900\n----------------------------------------------------------------------------\n  380 mm side extensions                                              €1,600\n  Cover system: Awning system with observation deck                   €3,300\n\nRunning gear · 2 extras                                              €15,200\n----------------------------------------------------------------------------\n  Tyres: 710/50 R26.5                                                 €8,700\n    6 × €1,450 per wheel\n  Steering axle                                                       €6,500\n\nPrice:\nATLANT TZP-27-3, standard specification                              €47,000\nOptions subtotal                                                     €42,300\nIndicative total                                                     €89,300\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-27-3",
+   "rear_unit": "manure_spreader",
+   "cover": "guides",
+   "tyres": "650_50_r22_5"
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-27-3\nRear unit\nManure spreading unit\nPayload\n29,500 kg\nBody volume\n30 m³\nAxles\n3 axles\nTyres\n650/50 R22.5\nTractor power\n220–250 hp\nLength × width × height\n9.1 × 2.7 × 3.57 m\nPRICE BREAKDOWN\nATLANT TZP-27-3, standard specification\n€47,000\nRear unit\n2 extras · €15,200\nRear unit: Manure spreading unit\n€14,000\nShaft set\n€1,200\nBody\n1 extra · €2,400\nCover system: Awning system with guides\n€2,400\nRunning gear\n1 extra · €3,000\nTyres: 650/50 R22.5\n€3,000\n6 × €500 per wheel\nIndicative total\n€67,600\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-27-3",
+   "rear_unit": "manure_spreader",
+   "cover": "guides",
+   "tyres": "650_50_r22_5"
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-27-3\nRear unit: Manure spreading unit\nPayload: 29,500 kg\nBody volume: 30 m³\nAxles: 3 axles\nTyres: 650/50 R22.5\nTractor power: 220–250 hp\nLength × width × height: 9.1 × 2.7 × 3.57 m\n\nOptions:\nRear unit · 2 extras                                                 €15,200\n----------------------------------------------------------------------------\n  Rear unit: Manure spreading unit                                   €14,000\n  Shaft set                                                           €1,200\n\nBody · 1 extra                                                        €2,400\n----------------------------------------------------------------------------\n  Cover system: Awning system with guides                             €2,400\n\nRunning gear · 1 extra                                                €3,000\n----------------------------------------------------------------------------\n  Tyres: 650/50 R22.5                                                 €3,000\n    6 × €500 per wheel\n\nPrice:\nATLANT TZP-27-3, standard specification                              €47,000\nOptions subtotal                                                     €20,600\nIndicative total                                                     €67,600\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-35"
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-35\nRear unit\nStandard tailgate\nPayload\n18,400 kg\nBody volume\n35 m³\nAxles\n2 axles\nTyres\n560/60 R22.5\nTractor power\n220–250 hp\nLength × width × height\n10.08 × 2.7 × 3.57 m\nPRICE BREAKDOWN\nATLANT TZP-35, standard specification\n€46,000\nRear unit\nNo extras\nBody\nNo extras\nRunning gear\nNo extras\nIndicative total\n€46,000\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-35"
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-35\nRear unit: Standard tailgate\nPayload: 18,400 kg\nBody volume: 35 m³\nAxles: 2 axles\nTyres: 560/60 R22.5\nTractor power: 220–250 hp\nLength × width × height: 10.08 × 2.7 × 3.57 m\n\nOptions:\nRear unit · No extras\nBody · No extras\nRunning gear · No extras\n\nPrice:\nATLANT TZP-35, standard specification                                €46,000\nOptions subtotal                                                          €0\nIndicative total                                                     €46,000\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-35",
+   "rear_unit": "manure_spreader_discs",
+   "shaft_set": true,
+   "extensions": true,
+   "cover": "platform",
+   "tyres": "850_40_r26_5",
+   "suspension": "hydraulic",
+   "steering_axle": true
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-35\nRear unit\nManure spreading unit with Grazioli discs\nPayload\n18,400 kg\nBody volume\n41 m³\nAxles\n2 axles\nTyres\n850/40 R26.5\nTractor power\n220–250 hp\nLength × width × height\n10.08 × 2.7 × 3.95 m (est.)\nPRICE BREAKDOWN\nATLANT TZP-35, standard specification\n€46,000\nRear unit\n2 extras · €18,700\nRear unit: Manure spreading unit with Grazioli discs\n€17,500\nShaft set\n€1,200\nBody\n2 extras · €5,500\n380 mm side extensions\n€1,900\nCover system: Awning system with observation deck\n€3,600\nRunning gear\n2 extras · €13,300\nTyres: 850/40 R26.5\n€6,800\n4 × €1,700 per wheel\nSteering axle\n€6,500\nIndicative total\n€83,500\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-35",
+   "rear_unit": "manure_spreader_discs",
+   "shaft_set": true,
+   "extensions": true,
+   "cover": "platform",
+   "tyres": "850_40_r26_5",
+   "suspension": "hydraulic",
+   "steering_axle": true
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-35\nRear unit: Manure spreading unit with Grazioli discs\nPayload: 18,400 kg\nBody volume: 41 m³\nAxles: 2 axles\nTyres: 850/40 R26.5\nTractor power: 220–250 hp\nLength × width × height: 10.08 × 2.7 × 3.95 m (est.)\n\nOptions:\nRear unit · 2 extras                                                 €18,700\n----------------------------------------------------------------------------\n  Rear unit: Manure spreading unit with Grazioli discs               €17,500\n  Shaft set                                                           €1,200\n\nBody · 2 extras                                                       €5,500\n----------------------------------------------------------------------------\n  380 mm side extensions                                              €1,900\n  Cover system: Awning system with observation deck                   €3,600\n\nRunning gear · 2 extras                                              €13,300\n----------------------------------------------------------------------------\n  Tyres: 850/40 R26.5                                                 €6,800\n    4 × €1,700 per wheel\n  Steering axle                                                       €6,500\n\nPrice:\nATLANT TZP-35, standard specification                                €46,000\nOptions subtotal                                                     €37,500\nIndicative total                                                     €83,500\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-35",
+   "rear_unit": "manure_spreader",
+   "cover": "guides",
+   "tyres": "650_50_r22_5"
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-35\nRear unit\nManure spreading unit\nPayload\n18,400 kg\nBody volume\n35 m³\nAxles\n2 axles\nTyres\n650/50 R22.5\nTractor power\n220–250 hp\nLength × width × height\n10.08 × 2.7 × 3.57 m\nPRICE BREAKDOWN\nATLANT TZP-35, standard specification\n€46,000\nRear unit\n2 extras · €15,200\nRear unit: Manure spreading unit\n€14,000\nShaft set\n€1,200\nBody\n1 extra · €2,700\nCover system: Awning system with guides\n€2,700\nRunning gear\n1 extra · €2,000\nTyres: 650/50 R22.5\n€2,000\n4 × €500 per wheel\nIndicative total\n€65,900\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-35",
+   "rear_unit": "manure_spreader",
+   "cover": "guides",
+   "tyres": "650_50_r22_5"
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-35\nRear unit: Manure spreading unit\nPayload: 18,400 kg\nBody volume: 35 m³\nAxles: 2 axles\nTyres: 650/50 R22.5\nTractor power: 220–250 hp\nLength × width × height: 10.08 × 2.7 × 3.57 m\n\nOptions:\nRear unit · 2 extras                                                 €15,200\n----------------------------------------------------------------------------\n  Rear unit: Manure spreading unit                                   €14,000\n  Shaft set                                                           €1,200\n\nBody · 1 extra                                                        €2,700\n----------------------------------------------------------------------------\n  Cover system: Awning system with guides                             €2,700\n\nRunning gear · 1 extra                                                €2,000\n----------------------------------------------------------------------------\n  Tyres: 650/50 R22.5                                                 €2,000\n    4 × €500 per wheel\n\nPrice:\nATLANT TZP-35, standard specification                                €46,000\nOptions subtotal                                                     €19,900\nIndicative total                                                     €65,900\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-35-3"
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-35-3\nRear unit\nStandard tailgate\nPayload\n29,200 kg\nBody volume\n35 m³\nAxles\n3 axles\nTyres\n560/60 R22.5\nTractor power\n220–250 hp\nLength × width × height\n10.08 × 2.7 × 3.57 m\nPRICE BREAKDOWN\nATLANT TZP-35-3, standard specification\n€52,500\nRear unit\nNo extras\nBody\nNo extras\nRunning gear\nNo extras\nIndicative total\n€52,500\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-35-3"
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-35-3\nRear unit: Standard tailgate\nPayload: 29,200 kg\nBody volume: 35 m³\nAxles: 3 axles\nTyres: 560/60 R22.5\nTractor power: 220–250 hp\nLength × width × height: 10.08 × 2.7 × 3.57 m\n\nOptions:\nRear unit · No extras\nBody · No extras\nRunning gear · No extras\n\nPrice:\nATLANT TZP-35-3, standard specification                              €52,500\nOptions subtotal                                                          €0\nIndicative total                                                     €52,500\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-35-3",
+   "rear_unit": "manure_spreader_discs",
+   "shaft_set": true,
+   "extensions": true,
+   "cover": "platform",
+   "tyres": "850_40_r26_5",
+   "suspension": "hydraulic",
+   "steering_axle": true
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-35-3\nRear unit\nManure spreading unit with Grazioli discs\nPayload\n29,200 kg\nBody volume\n41 m³\nAxles\n3 axles\nTyres\n850/40 R26.5\nTractor power\n220–250 hp\nLength × width × height\n10.08 × 2.7 × 3.95 m (est.)\nPRICE BREAKDOWN\nATLANT TZP-35-3, standard specification\n€52,500\nRear unit\n2 extras · €18,700\nRear unit: Manure spreading unit with Grazioli discs\n€17,500\nShaft set\n€1,200\nBody\n2 extras · €5,500\n380 mm side extensions\n€1,900\nCover system: Awning system with observation deck\n€3,600\nRunning gear\n2 extras · €16,700\nTyres: 850/40 R26.5\n€10,200\n6 × €1,700 per wheel\nSteering axle\n€6,500\nIndicative total\n€93,400\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-35-3",
+   "rear_unit": "manure_spreader_discs",
+   "shaft_set": true,
+   "extensions": true,
+   "cover": "platform",
+   "tyres": "850_40_r26_5",
+   "suspension": "hydraulic",
+   "steering_axle": true
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-35-3\nRear unit: Manure spreading unit with Grazioli discs\nPayload: 29,200 kg\nBody volume: 41 m³\nAxles: 3 axles\nTyres: 850/40 R26.5\nTractor power: 220–250 hp\nLength × width × height: 10.08 × 2.7 × 3.95 m (est.)\n\nOptions:\nRear unit · 2 extras                                                 €18,700\n----------------------------------------------------------------------------\n  Rear unit: Manure spreading unit with Grazioli discs               €17,500\n  Shaft set                                                           €1,200\n\nBody · 2 extras                                                       €5,500\n----------------------------------------------------------------------------\n  380 mm side extensions                                              €1,900\n  Cover system: Awning system with observation deck                   €3,600\n\nRunning gear · 2 extras                                              €16,700\n----------------------------------------------------------------------------\n  Tyres: 850/40 R26.5                                                €10,200\n    6 × €1,700 per wheel\n  Steering axle                                                       €6,500\n\nPrice:\nATLANT TZP-35-3, standard specification                              €52,500\nOptions subtotal                                                     €40,900\nIndicative total                                                     €93,400\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-35-3",
+   "rear_unit": "manure_spreader",
+   "cover": "guides",
+   "tyres": "650_50_r22_5"
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-35-3\nRear unit\nManure spreading unit\nPayload\n29,200 kg\nBody volume\n35 m³\nAxles\n3 axles\nTyres\n650/50 R22.5\nTractor power\n220–250 hp\nLength × width × height\n10.08 × 2.7 × 3.57 m\nPRICE BREAKDOWN\nATLANT TZP-35-3, standard specification\n€52,500\nRear unit\n2 extras · €15,200\nRear unit: Manure spreading unit\n€14,000\nShaft set\n€1,200\nBody\n1 extra · €2,700\nCover system: Awning system with guides\n€2,700\nRunning gear\n1 extra · €3,000\nTyres: 650/50 R22.5\n€3,000\n6 × €500 per wheel\nIndicative total\n€73,400\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-35-3",
+   "rear_unit": "manure_spreader",
+   "cover": "guides",
+   "tyres": "650_50_r22_5"
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-35-3\nRear unit: Manure spreading unit\nPayload: 29,200 kg\nBody volume: 35 m³\nAxles: 3 axles\nTyres: 650/50 R22.5\nTractor power: 220–250 hp\nLength × width × height: 10.08 × 2.7 × 3.57 m\n\nOptions:\nRear unit · 2 extras                                                 €15,200\n----------------------------------------------------------------------------\n  Rear unit: Manure spreading unit                                   €14,000\n  Shaft set                                                           €1,200\n\nBody · 1 extra                                                        €2,700\n----------------------------------------------------------------------------\n  Cover system: Awning system with guides                             €2,700\n\nRunning gear · 1 extra                                                €3,000\n----------------------------------------------------------------------------\n  Tyres: 650/50 R22.5                                                 €3,000\n    6 × €500 per wheel\n\nPrice:\nATLANT TZP-35-3, standard specification                              €52,500\nOptions subtotal                                                     €20,900\nIndicative total                                                     €73,400\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-39"
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-39\nRear unit\nStandard tailgate\nPayload\n30,000 kg\nBody volume\n40 m³\nAxles\n3 axles\nTyres\n560/60 R22.5\nTractor power\n250–300 hp\nLength × width × height\n11.6 × 2.7 × 3.57 m\nPRICE BREAKDOWN\nATLANT TZP-39, standard specification\n€55,500\nRear unit\nNo extras\nBody\nNo extras\nRunning gear\nNo extras\nIndicative total\n€55,500\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-39"
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-39\nRear unit: Standard tailgate\nPayload: 30,000 kg\nBody volume: 40 m³\nAxles: 3 axles\nTyres: 560/60 R22.5\nTractor power: 250–300 hp\nLength × width × height: 11.6 × 2.7 × 3.57 m\n\nOptions:\nRear unit · No extras\nBody · No extras\nRunning gear · No extras\n\nPrice:\nATLANT TZP-39, standard specification                                €55,500\nOptions subtotal                                                          €0\nIndicative total                                                     €55,500\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-39",
+   "rear_unit": "beet_reloader",
+   "shaft_set": true,
+   "extensions": true,
+   "cover": "platform",
+   "tyres": "650_55_r26_5",
+   "suspension": "hydraulic",
+   "steering_axle": true
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-39\nRear unit\nBeet reloader\nPayload\n30,000 kg\nBody volume\n47 m³\nAxles\n3 axles\nTyres\n650/55 R26.5\nTractor power\n250–300 hp\nLength × width × height\n11.6 × 2.7 × 3.95 m (est.)\nPRICE BREAKDOWN\nATLANT TZP-39, standard specification\n€55,500\nRear unit\n2 extras · €22,200\nRear unit: Beet reloader\n€21,000\nShaft set\n€1,200\nBody\n2 extras · €6,300\n380 mm side extensions\n€2,200\nCover system: Awning system with observation deck\n€4,100\nRunning gear\n3 extras · €21,800\nTyres: 650/55 R26.5\n€7,800\n6 × €1,300 per wheel\nSuspension: Hydraulic suspension\n€7,500\nSteering axle\n€6,500\nIndicative total\n€105,800\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-39",
+   "rear_unit": "beet_reloader",
+   "shaft_set": true,
+   "extensions": true,
+   "cover": "platform",
+   "tyres": "650_55_r26_5",
+   "suspension": "hydraulic",
+   "steering_axle": true
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-39\nRear unit: Beet reloader\nPayload: 30,000 kg\nBody volume: 47 m³\nAxles: 3 axles\nTyres: 650/55 R26.5\nTractor power: 250–300 hp\nLength × width × height: 11.6 × 2.7 × 3.95 m (est.)\n\nOptions:\nRear unit · 2 extras                                                 €22,200\n----------------------------------------------------------------------------\n  Rear unit: Beet reloader                                           €21,000\n  Shaft set                                                           €1,200\n\nBody · 2 extras                                                       €6,300\n----------------------------------------------------------------------------\n  380 mm side extensions                                              €2,200\n  Cover system: Awning system with observation deck                   €4,100\n\nRunning gear · 3 extras                                              €21,800\n----------------------------------------------------------------------------\n  Tyres: 650/55 R26.5                                                 €7,800\n    6 × €1,300 per wheel\n  Suspension: Hydraulic suspension                                    €7,500\n  Steering axle                                                       €6,500\n\nPrice:\nATLANT TZP-39, standard specification                                €55,500\nOptions subtotal                                                     €50,300\nIndicative total                                                    €105,800\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-39",
+   "rear_unit": "manure_spreader",
+   "cover": "guides",
+   "tyres": "650_50_r22_5"
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-39\nRear unit\nManure spreading unit\nPayload\n30,000 kg\nBody volume\n40 m³\nAxles\n3 axles\nTyres\n650/50 R22.5\nTractor power\n250–300 hp\nLength × width × height\n11.6 × 2.7 × 3.57 m\nPRICE BREAKDOWN\nATLANT TZP-39, standard specification\n€55,500\nRear unit\n2 extras · €15,200\nRear unit: Manure spreading unit\n€14,000\nShaft set\n€1,200\nBody\n1 extra · €3,200\nCover system: Awning system with guides\n€3,200\nRunning gear\n1 extra · €3,000\nTyres: 650/50 R22.5\n€3,000\n6 × €500 per wheel\nIndicative total\n€76,900\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-39",
+   "rear_unit": "manure_spreader",
+   "cover": "guides",
+   "tyres": "650_50_r22_5"
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-39\nRear unit: Manure spreading unit\nPayload: 30,000 kg\nBody volume: 40 m³\nAxles: 3 axles\nTyres: 650/50 R22.5\nTractor power: 250–300 hp\nLength × width × height: 11.6 × 2.7 × 3.57 m\n\nOptions:\nRear unit · 2 extras                                                 €15,200\n----------------------------------------------------------------------------\n  Rear unit: Manure spreading unit                                   €14,000\n  Shaft set                                                           €1,200\n\nBody · 1 extra                                                        €3,200\n----------------------------------------------------------------------------\n  Cover system: Awning system with guides                             €3,200\n\nRunning gear · 1 extra                                                €3,000\n----------------------------------------------------------------------------\n  Tyres: 650/50 R22.5                                                 €3,000\n    6 × €500 per wheel\n\nPrice:\nATLANT TZP-39, standard specification                                €55,500\nOptions subtotal                                                     €21,400\nIndicative total                                                     €76,900\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-46"
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-46\nRear unit\nStandard tailgate\nPayload\n37,000 kg\nBody volume\n46 m³\nAxles\n4 axles\nTyres\n560/60 R22.5\nTractor power\n300–350 hp\nLength × width × height\n12.87 × 2.7 × 3.57 m\nPRICE BREAKDOWN\nATLANT TZP-46, standard specification\n€66,000\nRear unit\nNo extras\nBody\nNo extras\nRunning gear\nNo extras\nIndicative total\n€66,000\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-46"
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-46\nRear unit: Standard tailgate\nPayload: 37,000 kg\nBody volume: 46 m³\nAxles: 4 axles\nTyres: 560/60 R22.5\nTractor power: 300–350 hp\nLength × width × height: 12.87 × 2.7 × 3.57 m\n\nOptions:\nRear unit · No extras\nBody · No extras\nRunning gear · No extras\n\nPrice:\nATLANT TZP-46, standard specification                                €66,000\nOptions subtotal                                                          €0\nIndicative total                                                     €66,000\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-46",
+   "rear_unit": "beet_clamp",
+   "shaft_set": true,
+   "extensions": true,
+   "cover": "platform",
+   "tyres": "650_50_r22_5",
+   "suspension": "hydraulic",
+   "steering_axle": true
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-46\nRear unit\nBeet conveyor (clamp builder)\nPayload\n37,000 kg\nBody volume\n55 m³\nAxles\n4 axles\nTyres\n650/50 R22.5\nTractor power\n300–350 hp\nLength × width × height\n12.87 × 2.7 × 3.95 m (est.)\nPRICE BREAKDOWN\nATLANT TZP-46, standard specification\n€66,000\nRear unit\n2 extras · €17,200\nRear unit: Beet conveyor (clamp builder)\n€16,000\nShaft set\n€1,200\nBody\n2 extras · €7,000\n380 mm side extensions\n€2,500\nCover system: Awning system with observation deck\n€4,500\nRunning gear\n1 extra · €4,000\nTyres: 650/50 R22.5\n€4,000\n8 × €500 per wheel\nIndicative total\n€94,200\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-46",
+   "rear_unit": "beet_clamp",
+   "shaft_set": true,
+   "extensions": true,
+   "cover": "platform",
+   "tyres": "650_50_r22_5",
+   "suspension": "hydraulic",
+   "steering_axle": true
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-46\nRear unit: Beet conveyor (clamp builder)\nPayload: 37,000 kg\nBody volume: 55 m³\nAxles: 4 axles\nTyres: 650/50 R22.5\nTractor power: 300–350 hp\nLength × width × height: 12.87 × 2.7 × 3.95 m (est.)\n\nOptions:\nRear unit · 2 extras                                                 €17,200\n----------------------------------------------------------------------------\n  Rear unit: Beet conveyor (clamp builder)                           €16,000\n  Shaft set                                                           €1,200\n\nBody · 2 extras                                                       €7,000\n----------------------------------------------------------------------------\n  380 mm side extensions                                              €2,500\n  Cover system: Awning system with observation deck                   €4,500\n\nRunning gear · 1 extra                                                €4,000\n----------------------------------------------------------------------------\n  Tyres: 650/50 R22.5                                                 €4,000\n    8 × €500 per wheel\n\nPrice:\nATLANT TZP-46, standard specification                                €66,000\nOptions subtotal                                                     €28,200\nIndicative total                                                     €94,200\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ },
+ {
+  "cfg": {
+   "model": "TZP-46",
+   "rear_unit": "manure_spreader",
+   "cover": "guides",
+   "tyres": "650_50_r22_5"
+  },
+  "summaryModal": "Configuration summary\nModel\nATLANT TZP-46\nRear unit\nManure spreading unit\nPayload\n37,000 kg\nBody volume\n46 m³\nAxles\n4 axles\nTyres\n650/50 R22.5\nTractor power\n300–350 hp\nLength × width × height\n12.87 × 2.7 × 3.57 m\nPRICE BREAKDOWN\nATLANT TZP-46, standard specification\n€66,000\nRear unit\n2 extras · €15,200\nRear unit: Manure spreading unit\n€14,000\nShaft set\n€1,200\nBody\n1 extra · €3,600\nCover system: Awning system with guides\n€3,600\nRunning gear\n1 extra · €4,000\nTyres: 650/50 R22.5\n€4,000\n8 × €500 per wheel\nIndicative total\n€88,800\n\nIndicative price, excl. VAT\n\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nCopy summary\nShare\nOrder"
+ },
+ {
+  "cfg": {
+   "model": "TZP-46",
+   "rear_unit": "manure_spreader",
+   "cover": "guides",
+   "tyres": "650_50_r22_5"
+  },
+  "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-46\nRear unit: Manure spreading unit\nPayload: 37,000 kg\nBody volume: 46 m³\nAxles: 4 axles\nTyres: 650/50 R22.5\nTractor power: 300–350 hp\nLength × width × height: 12.87 × 2.7 × 3.57 m\n\nOptions:\nRear unit · 2 extras                                                 €15,200\n----------------------------------------------------------------------------\n  Rear unit: Manure spreading unit                                   €14,000\n  Shaft set                                                           €1,200\n\nBody · 1 extra                                                        €3,600\n----------------------------------------------------------------------------\n  Cover system: Awning system with guides                             €3,600\n\nRunning gear · 1 extra                                                €4,000\n----------------------------------------------------------------------------\n  Tyres: 650/50 R22.5                                                 €4,000\n    8 × €500 per wheel\n\nPrice:\nATLANT TZP-46, standard specification                                €66,000\nOptions subtotal                                                     €22,800\nIndicative total                                                     €88,800\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+ }
+]

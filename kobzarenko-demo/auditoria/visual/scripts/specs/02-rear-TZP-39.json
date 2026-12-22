@@ -1,0 +1,95 @@
+{
+ "dir": "02-rear/TZP-39",
+ "items": [
+  {
+   "name": "reloading_auger",
+   "sheet": "reloading_auger",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "looks": [
+    "rearL",
+    "rearR",
+    "rearBack",
+    "rearSideL",
+    "rearTop",
+    "rearClose",
+    "rearCloseR",
+    "rearLow"
+   ]
+  },
+  {
+   "name": "manure_spreader",
+   "sheet": "manure_spreader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader"
+   },
+   "looks": [
+    "rearL",
+    "rearR",
+    "rearBack",
+    "rearSideL",
+    "rearTop",
+    "rearClose",
+    "rearCloseR",
+    "rearLow"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs",
+   "sheet": "manure_spreader_discs",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "looks": [
+    "rearL",
+    "rearR",
+    "rearBack",
+    "rearSideL",
+    "rearTop",
+    "rearClose",
+    "rearCloseR",
+    "rearLow"
+   ]
+  },
+  {
+   "name": "beet_clamp",
+   "sheet": "beet_clamp",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp"
+   },
+   "looks": [
+    "rearL",
+    "rearR",
+    "rearBack",
+    "rearSideL",
+    "rearTop",
+    "rearClose",
+    "rearCloseR",
+    "rearLow"
+   ]
+  },
+  {
+   "name": "beet_reloader",
+   "sheet": "beet_reloader",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader"
+   },
+   "looks": [
+    "rearL",
+    "rearR",
+    "rearBack",
+    "rearSideL",
+    "rearTop",
+    "rearClose",
+    "rearCloseR",
+    "rearLow"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "open": true,
+ "empty": false,
+ "replace": false,
+ "heads": [
+  {
+   "col": "current",
+   "name": "Current",
+   "nameHTML": "Current",
+   "total": "€72,300",
+   "thumb": 14999,
+   "thumbAlt": "3D view of Current",
+   "w": 315
+  },
+  {
+   "col": "A",
+   "name": "Configuration A",
+   "nameHTML": "Configuration A",
+   "total": "€73,900",
+   "delta": "+€1,600 vs current",
+   "deltaData": "1600",
+   "thumb": 15839,
+   "thumbAlt": "3D view of Configuration A",
+   "w": 315
+  },
+  {
+   "col": "B",
+   "name": "Configuration B",
+   "nameHTML": "Configuration B",
+   "total": "€88,500",
+   "delta": "+€16,200 vs current",
+   "deltaData": "16200",
+   "thumb": 14883,
+   "thumbAlt": "3D view of Configuration B",
+   "w": 315
+  }
+ ],
+ "rows": [
+  {
+   "sec": "Price",
+   "k": "base",
+   "label": "Base price",
+   "cells": [
+    "€39,000",
+    "€55,500",
+    "€66,000"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Price",
+   "k": "options",
+   "label": "Options",
+   "cells": [
+    "€33,300",
+    "€18,400",
+    "€22,500"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Price",
+   "k": "total",
+   "label": "Indicative total",
+   "cells": [
+    "€72,300",
+    "€73,900",
+    "€88,500"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Specifications",
+   "k": "model",
+   "label": "Model",
+   "cells": [
+    "ATLANT TZP-27",
+    "ATLANT TZP-39",
+    "ATLANT TZP-46"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Specifications",
+   "k": "rear_unit",
+   "label": "Rear unit",
+   "cells": [
+    "Beet reloader",
+    "Manure spreading unit",
+    "Beet conveyor (clamp builder)"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Specifications",
+   "k": "payload",
+   "label": "Payload",
+   "cells": [
+    "18,800 kg",
+    "30,000 kg",
+    "37,000 kg"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Specifications",
+   "k": "volume",
+   "label": "Body volume",
+   "cells": [
+    "30 m³",
+    "40 m³",
+    "55 m³"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Specifications",
+   "k": "axles",
+   "label": "Axles",
+   "cells": [
+    "2 axles",
+    "3 axles",
+    "4 axles"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Specifications",
+   "k": "tyres",
+   "label": "Tyres",
+   "cells": [
+    "710/50 R26.5",
+    "560/60 R22.5",
+    "650/50 R22.5"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Specifications",
+   "k": "tractor",
+   "label": "Tractor power",
+   "cells": [
+    "220–250 hp",
+    "250–300 hp",
+    "300–350 hp"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Specifications",
+   "k": "dimensions",
+   "label": "Length × width × height",
+   "cells": [
+    "9.1 × 2.7 × 3.49 m",
+    "11.6 × 2.7 × 3.57 m",
+    "12.87 × 2.7 × 3.95 m (est.)"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Specifications",
+   "k": "weight",
+   "label": "Own weight",
+   "cells": [
+    "8,200 kg",
+    "9,830 kg",
+    "12,000 kg"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Rear unit",
+   "k": "rear_unit",
+   "label": "Rear unit",
+   "cells": [
+    "✓ €21,000",
+    "✓ €14,000",
+    "✓ €16,000"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Rear unit",
+   "k": "shaft_set",
+   "label": "Shaft set",
+   "cells": [
+    "—",
+    "✓ €1,200",
+    "—"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Body",
+   "k": "extensions",
+   "label": "380 mm side extensions",
+   "cells": [
+    "—",
+    "—",
+    "✓ €2,500"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Body",
+   "k": "cover",
+   "label": "Cover system",
+   "cells": [
+    "—",
+    "✓ €3,200",
+    "—"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Running gear",
+   "k": "tyres",
+   "label": "Tyres",
+   "cells": [
+    "✓ €5,800 (× 4)",
+    "—",
+    "✓ €4,000 (× 8)"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Running gear",
+   "k": "steering_axle",
+   "label": "Steering axle",
+   "cells": [
+    "✓ €6,500",
+    "—",
+    "—"
+   ],
+   "hidden": false,
+   "diff": true,
+   "cls": "is-diff-row"
+  },
+  {
+   "sec": "Running gear",
+   "label": "Load this configuration",
+   "cells": [
+    "Save as ASave as B",
+    "Load this configurationRenameRemoveCopy link",
+    "Load this configurationRenameRemoveCopy link"
+   ],
+   "hidden": false,
+   "diff": false,
+   "cls": "cmp-actions"
+  }
+ ],
+ "text": "Compare configurations\nMy configurations\nPre-built models\n\nSave what you configure as A and B on this computer, keep changing the current one and compare price, specifications and options.\n\nShow differences only\nSpecifications\n\t\nCurrent\n€72,300\n\t\nAConfiguration A\n€73,900\n+€1,600 vs current\n\t\nBConfiguration B\n€88,500\n+€16,200 vs current\n\nPRICE\nBase price\t€39,000\t€55,500\t€66,000\nOptions\t€33,300\t€18,400\t€22,500\nIndicative total\t€72,300\t€73,900\t€88,500\nSPECIFICATIONS\nModel\tATLANT TZP-27\tATLANT TZP-39\tATLANT TZP-46\nRear unit\tBeet reloader\tManure spreading unit\tBeet conveyor (clamp builder)\nPayload\t18,800 kg\t30,000 kg\t37,000 kg\nBody volume\t30 m³\t40 m³\t55 m³\nAxles\t2 axles\t3 axles\t4 axles\nTyres\t710/50 R26.5\t560/60 R22.5\t650/50 R22.5\nTractor power\t220–250 hp\t250–300 hp\t300–350 hp\nLength × width × height\t9.1 × 2.7 × 3.49 m\t11.6 × 2.7 × 3.57 m\t12.87 × 2.7 × 3.95 m (est.)\nOwn weight\t8,200 kg\t9,830 kg\t12,000 kg\nREAR UNIT\nRear unit\t✓ €21,000\t✓ €14,000\t✓ €16,000\nShaft set\t—\t✓ €1,200\t—\nBODY\n380 mm side extensions\t—\t—\t✓ €2,500\nCover system\t—\t✓ €3,200\t—\nRUNNING GEAR\nTyres\t✓ €5,800 (× 4)\t—\t✓ €4,000 (× 8)\nSteering axle\t✓ €6,500\t—\t—\n\nLoad this configuration\n\t\nSave as A\nSave as B\n\t\nLoad this configuration\nRename\nRemove\nCopy link\n\t\nLoad this configuration\nRename\nRemove\nCopy link\n\nIndicative price, excl. VAT",
+ "imgsBad": 0,
+ "docOverflow": 0,
+ "innerScroll": 0
+}

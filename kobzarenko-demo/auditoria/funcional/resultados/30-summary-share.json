@@ -1,0 +1,163 @@
+{
+  "name": "30-summary-share",
+  "checks": 1047,
+  "failed": 30,
+  "seconds": 162,
+  "fails": [
+    {
+      "label": "[2 TZP-22 €58100] Summary: alto ≈ 3.979 m",
+      "detail": "7.63 × 2.7 × 3.87 m (est.)"
+    },
+    {
+      "label": "[2 TZP-22 €58100] Summary: ancho ≈ 2.985 m",
+      "detail": "7.63 × 2.7 × 3.87 m (est.)"
+    },
+    {
+      "label": "[3 TZP-22 €55900] Summary: alto ≈ 3.599 m",
+      "detail": "7.63 × 2.7 × 3.49 m"
+    },
+    {
+      "label": "[3 TZP-22 €55900] Summary: ancho ≈ 2.985 m",
+      "detail": "7.63 × 2.7 × 3.49 m"
+    },
+    {
+      "label": "[5 TZP-27 €79400] Summary: alto ≈ 3.979 m",
+      "detail": "9.1 × 2.7 × 3.87 m (est.)"
+    },
+    {
+      "label": "[5 TZP-27 €79400] Summary: ancho ≈ 2.985 m",
+      "detail": "9.1 × 2.7 × 3.87 m (est.)"
+    },
+    {
+      "label": "[6 TZP-27 €58600] Summary: alto ≈ 3.468 m",
+      "detail": "9.1 × 2.7 × 3.49 m"
+    },
+    {
+      "label": "[6 TZP-27 €58600] Summary: ancho ≈ 2.785 m",
+      "detail": "9.1 × 2.7 × 3.49 m"
+    },
+    {
+      "label": "[8 TZP-27-3 €89300] Summary: alto ≈ 4.089 m",
+      "detail": "9.1 × 2.7 × 3.95 m (est.)"
+    },
+    {
+      "label": "[8 TZP-27-3 €89300] Summary: ancho ≈ 2.845 m",
+      "detail": "9.1 × 2.7 × 3.95 m (est.)"
+    },
+    {
+      "label": "[9 TZP-27-3 €67600] Summary: alto ≈ 3.548 m",
+      "detail": "9.1 × 2.7 × 3.57 m"
+    },
+    {
+      "label": "[9 TZP-27-3 €67600] Summary: ancho ≈ 2.785 m",
+      "detail": "9.1 × 2.7 × 3.57 m"
+    },
+    {
+      "label": "[11 TZP-35 €83500] Summary: alto ≈ 4.059 m",
+      "detail": "10.08 × 2.7 × 3.95 m (est.)"
+    },
+    {
+      "label": "[11 TZP-35 €83500] Summary: ancho ≈ 2.985 m",
+      "detail": "10.08 × 2.7 × 3.95 m (est.)"
+    },
+    {
+      "label": "[12 TZP-35 €65900] Summary: alto ≈ 3.548 m",
+      "detail": "10.08 × 2.7 × 3.57 m"
+    },
+    {
+      "label": "[12 TZP-35 €65900] Summary: ancho ≈ 2.785 m",
+      "detail": "10.08 × 2.7 × 3.57 m"
+    },
+    {
+      "label": "[14 TZP-35-3 €93400] Summary: alto ≈ 4.059 m",
+      "detail": "10.08 × 2.7 × 3.95 m (est.)"
+    },
+    {
+      "label": "[14 TZP-35-3 €93400] Summary: ancho ≈ 2.985 m",
+      "detail": "10.08 × 2.7 × 3.95 m (est.)"
+    },
+    {
+      "label": "[15 TZP-35-3 €73400] Summary: alto ≈ 3.548 m",
+      "detail": "10.08 × 2.7 × 3.57 m"
+    },
+    {
+      "label": "[15 TZP-35-3 €73400] Summary: ancho ≈ 2.785 m",
+      "detail": "10.08 × 2.7 × 3.57 m"
+    },
+    {
+      "label": "[17 TZP-39 €105800] Summary: alto ≈ 4.094 m",
+      "detail": "11.6 × 2.7 × 3.95 m (est.)"
+    },
+    {
+      "label": "[17 TZP-39 €105800] Summary: ancho ≈ 2.785 m",
+      "detail": "11.6 × 2.7 × 3.95 m (est.)"
+    },
+    {
+      "label": "[18 TZP-39 €76900] Summary: alto ≈ 3.548 m",
+      "detail": "11.6 × 2.7 × 3.57 m"
+    },
+    {
+      "label": "[18 TZP-39 €76900] Summary: ancho ≈ 2.785 m",
+      "detail": "11.6 × 2.7 × 3.57 m"
+    },
+    {
+      "label": "[20 TZP-46 €94200] Summary: alto ≈ 3.928 m",
+      "detail": "12.87 × 2.7 × 3.95 m (est.)"
+    },
+    {
+      "label": "[20 TZP-46 €94200] Summary: ancho ≈ 2.785 m",
+      "detail": "12.87 × 2.7 × 3.95 m (est.)"
+    },
+    {
+      "label": "[21 TZP-46 €88800] Summary: alto ≈ 3.548 m",
+      "detail": "12.87 × 2.7 × 3.57 m"
+    },
+    {
+      "label": "[21 TZP-46 €88800] Summary: ancho ≈ 2.785 m",
+      "detail": "12.87 × 2.7 × 3.57 m"
+    },
+    {
+      "label": "Share con writeText bloqueado: solo dice «copied» si de verdad copió",
+      "detail": {
+        "toast": "Link copied",
+        "btn": "Copy link",
+        "selected": false,
+        "val": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-46&extensions=1",
+        "clip": "VACIO"
+      }
+    },
+    {
+      "label": "Share con writeText bloqueado: copia por otra vía, o deja el link seleccionado / explica cómo copiarlo",
+      "detail": {
+        "toast": "Link copied",
+        "btn": "Copy link",
+        "selected": false,
+        "val": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-46&extensions=1",
+        "clip": "VACIO"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "Copy summary: ¿incluye el link de la configuración?",
+      "data": false
+    },
+    {
+      "text": "Share con writeText bloqueado",
+      "data": {
+        "toast": "Link copied",
+        "btn": "Copy link",
+        "selected": false,
+        "val": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-46&extensions=1",
+        "clip": "VACIO"
+      }
+    },
+    {
+      "text": "Copy summary con writeText bloqueado",
+      "data": {
+        "toast": "Summary copied",
+        "clip": "ATLANT TZP Configurator\n\nModel: ATLANT TZP-46\nRear unit: Sta"
+      }
+    }
+  ]
+}

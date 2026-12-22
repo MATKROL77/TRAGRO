@@ -1,0 +1,582 @@
+{
+  "name": "115-a11y-repro",
+  "checks": 44,
+  "failed": 22,
+  "seconds": 142,
+  "fails": [
+    {
+      "label": "[pasada 1] «Skip to summary» lleva a un resumen visible (estando en el paso 1)",
+      "detail": {
+        "hash": "#summary",
+        "step": 0,
+        "targetExists": true,
+        "targetVisible": false,
+        "active": "BODY",
+        "q": ""
+      }
+    },
+    {
+      "label": "[pasada 1] paso model: el grupo de 7 opciones tiene nombre para lectores de pantalla (legend / aria-label / aria-labelledby)",
+      "detail": {
+        "tag": "fieldset",
+        "role": null,
+        "legend": null,
+        "ariaLabel": null,
+        "labelledby": null,
+        "radios": 7,
+        "visibleHeading": null
+      }
+    },
+    {
+      "label": "[pasada 1] paso rear_unit: el grupo de 6 opciones tiene nombre para lectores de pantalla (legend / aria-label / aria-labelledby)",
+      "detail": {
+        "tag": "fieldset",
+        "role": null,
+        "legend": null,
+        "ariaLabel": null,
+        "labelledby": null,
+        "radios": 6,
+        "visibleHeading": null
+      }
+    },
+    {
+      "label": "[pasada 1] paso body: el grupo de 3 opciones tiene nombre para lectores de pantalla (legend / aria-label / aria-labelledby)",
+      "detail": {
+        "tag": "fieldset",
+        "role": null,
+        "legend": null,
+        "ariaLabel": null,
+        "labelledby": null,
+        "radios": 3,
+        "visibleHeading": null
+      }
+    },
+    {
+      "label": "[pasada 1] paso running_gear: el grupo de 7 opciones tiene nombre para lectores de pantalla (legend / aria-label / aria-labelledby)",
+      "detail": {
+        "tag": "fieldset",
+        "role": null,
+        "legend": null,
+        "ariaLabel": null,
+        "labelledby": null,
+        "radios": 7,
+        "visibleHeading": null
+      }
+    },
+    {
+      "label": "[pasada 1] con Tab se llega al grupo de modelos",
+      "detail": null
+    },
+    {
+      "label": "[pasada 1] el aviso de 52 palabras dura lo suficiente para leerlo (≈16 s a 200 palabras/min); duró 3.265 s",
+      "detail": {
+        "dur": 3.265,
+        "words": 52
+      }
+    },
+    {
+      "label": "[pasada 1] con el 3D ya cargado, el texto «Loading 3D view…» deja de estar disponible para lectores de pantalla",
+      "detail": {
+        "scene": "ready",
+        "text": "Loading 3D view…",
+        "hiddenAttr": false,
+        "ariaHidden": null,
+        "display": "block/flex",
+        "visibility": "visible/visible",
+        "opacity": "1/0",
+        "color": "rgb(93, 97, 87)",
+        "box": [
+          392,
+          438,
+          162,
+          20
+        ],
+        "encima": "canvas",
+        "enInnerText": true
+      }
+    },
+    {
+      "label": "[pasada 1] el texto crece cuando el usuario agranda la letra base del navegador (no solo con zoom)",
+      "detail": {
+        "before": {
+          "titulo": 21,
+          "opcion": 15,
+          "precio": 30,
+          "boton": 14
+        },
+        "after": {
+          "titulo": 21,
+          "opcion": 15,
+          "precio": 30,
+          "boton": 14
+        },
+        "htmlFont": "16px"
+      }
+    },
+    {
+      "label": "[pasada 1] celular: el nombre accesible del botón de precio de la barra incluye el precio que se ve",
+      "detail": {
+        "ariaLabel": "Price details",
+        "title": null,
+        "textoVisible": "Indicative price €55,500 Indicative price, excl. VAT",
+        "textoTotal": "Indicative price€55,500Indicative price, excl. VAT",
+        "w": 278,
+        "h": 53
+      }
+    },
+    {
+      "label": "[pasada 1] celular: los campos del pedido usan letra de 16 px o más (por debajo, Safari de iPhone acerca la página al enfocar)",
+      "detail": [
+        "name:15px",
+        "company:15px",
+        "email:15px",
+        "phone:15px",
+        "country:15px",
+        "message:15px"
+      ]
+    },
+    {
+      "label": "[pasada 2] «Skip to summary» lleva a un resumen visible (estando en el paso 1)",
+      "detail": {
+        "hash": "#summary",
+        "step": 0,
+        "targetExists": true,
+        "targetVisible": false,
+        "active": "BODY",
+        "q": ""
+      }
+    },
+    {
+      "label": "[pasada 2] paso model: el grupo de 7 opciones tiene nombre para lectores de pantalla (legend / aria-label / aria-labelledby)",
+      "detail": {
+        "tag": "fieldset",
+        "role": null,
+        "legend": null,
+        "ariaLabel": null,
+        "labelledby": null,
+        "radios": 7,
+        "visibleHeading": null
+      }
+    },
+    {
+      "label": "[pasada 2] paso rear_unit: el grupo de 6 opciones tiene nombre para lectores de pantalla (legend / aria-label / aria-labelledby)",
+      "detail": {
+        "tag": "fieldset",
+        "role": null,
+        "legend": null,
+        "ariaLabel": null,
+        "labelledby": null,
+        "radios": 6,
+        "visibleHeading": null
+      }
+    },
+    {
+      "label": "[pasada 2] paso body: el grupo de 3 opciones tiene nombre para lectores de pantalla (legend / aria-label / aria-labelledby)",
+      "detail": {
+        "tag": "fieldset",
+        "role": null,
+        "legend": null,
+        "ariaLabel": null,
+        "labelledby": null,
+        "radios": 3,
+        "visibleHeading": null
+      }
+    },
+    {
+      "label": "[pasada 2] paso running_gear: el grupo de 7 opciones tiene nombre para lectores de pantalla (legend / aria-label / aria-labelledby)",
+      "detail": {
+        "tag": "fieldset",
+        "role": null,
+        "legend": null,
+        "ariaLabel": null,
+        "labelledby": null,
+        "radios": 7,
+        "visibleHeading": null
+      }
+    },
+    {
+      "label": "[pasada 2] con Tab se llega al grupo de modelos",
+      "detail": null
+    },
+    {
+      "label": "[pasada 2] el aviso de 52 palabras dura lo suficiente para leerlo (≈16 s a 200 palabras/min); duró 3.038 s",
+      "detail": {
+        "dur": 3.038,
+        "words": 52
+      }
+    },
+    {
+      "label": "[pasada 2] con el 3D ya cargado, el texto «Loading 3D view…» deja de estar disponible para lectores de pantalla",
+      "detail": {
+        "scene": "ready",
+        "text": "Loading 3D view…",
+        "hiddenAttr": false,
+        "ariaHidden": null,
+        "display": "block/flex",
+        "visibility": "visible/visible",
+        "opacity": "1/0",
+        "color": "rgb(93, 97, 87)",
+        "box": [
+          392,
+          438,
+          162,
+          20
+        ],
+        "encima": "canvas",
+        "enInnerText": true
+      }
+    },
+    {
+      "label": "[pasada 2] el texto crece cuando el usuario agranda la letra base del navegador (no solo con zoom)",
+      "detail": {
+        "before": {
+          "titulo": 21,
+          "opcion": 15,
+          "precio": 30,
+          "boton": 14
+        },
+        "after": {
+          "titulo": 21,
+          "opcion": 15,
+          "precio": 30,
+          "boton": 14
+        },
+        "htmlFont": "16px"
+      }
+    },
+    {
+      "label": "[pasada 2] celular: el nombre accesible del botón de precio de la barra incluye el precio que se ve",
+      "detail": {
+        "ariaLabel": "Price details",
+        "title": null,
+        "textoVisible": "Indicative price €55,500 Indicative price, excl. VAT",
+        "textoTotal": "Indicative price€55,500Indicative price, excl. VAT",
+        "w": 278,
+        "h": 53
+      }
+    },
+    {
+      "label": "[pasada 2] celular: los campos del pedido usan letra de 16 px o más (por debajo, Safari de iPhone acerca la página al enfocar)",
+      "detail": [
+        "name:15px",
+        "company:15px",
+        "email:15px",
+        "phone:15px",
+        "country:15px",
+        "message:15px"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "text": "[pasada 1] «Skip to summary»",
+      "data": {
+        "enlace": "Skip to summary",
+        "despues": {
+          "hash": "#summary",
+          "step": 0,
+          "targetExists": true,
+          "targetVisible": false,
+          "active": "BODY",
+          "q": ""
+        },
+        "siguienteTab": {
+          "tag": "button",
+          "id": "step-next",
+          "cls": "btn btn-primary",
+          "text": "Next: Rear unit",
+          "top": 744,
+          "bottom": 788,
+          "left": 1183,
+          "right": 1350,
+          "vh": 800
+        }
+      }
+    },
+    {
+      "text": "paso model: grupos",
+      "data": [
+        {
+          "tag": "fieldset",
+          "role": null,
+          "legend": null,
+          "ariaLabel": null,
+          "labelledby": null,
+          "radios": 7,
+          "visibleHeading": null
+        },
+        {
+          "tag": "div",
+          "role": "radiogroup",
+          "legend": null,
+          "ariaLabel": null,
+          "labelledby": "Model",
+          "radios": 7,
+          "visibleHeading": null
+        }
+      ]
+    },
+    {
+      "text": "paso rear_unit: grupos",
+      "data": [
+        {
+          "tag": "fieldset",
+          "role": null,
+          "legend": null,
+          "ariaLabel": null,
+          "labelledby": null,
+          "radios": 6,
+          "visibleHeading": null
+        },
+        {
+          "tag": "div",
+          "role": "radiogroup",
+          "legend": null,
+          "ariaLabel": null,
+          "labelledby": "Rear unit",
+          "radios": 6,
+          "visibleHeading": null
+        },
+        {
+          "tag": "fieldset",
+          "role": null,
+          "legend": "PTO drive",
+          "ariaLabel": null,
+          "labelledby": null,
+          "radios": 0,
+          "visibleHeading": null
+        }
+      ]
+    },
+    {
+      "text": "paso body: grupos",
+      "data": [
+        {
+          "tag": "fieldset",
+          "role": null,
+          "legend": null,
+          "ariaLabel": null,
+          "labelledby": null,
+          "radios": 3,
+          "visibleHeading": null
+        },
+        {
+          "tag": "div",
+          "role": "radiogroup",
+          "legend": null,
+          "ariaLabel": null,
+          "labelledby": "Cover system",
+          "radios": 3,
+          "visibleHeading": null
+        }
+      ]
+    },
+    {
+      "text": "paso running_gear: grupos",
+      "data": [
+        {
+          "tag": "fieldset",
+          "role": null,
+          "legend": null,
+          "ariaLabel": null,
+          "labelledby": null,
+          "radios": 7,
+          "visibleHeading": null
+        },
+        {
+          "tag": "div",
+          "role": "radiogroup",
+          "legend": null,
+          "ariaLabel": null,
+          "labelledby": "Tyres",
+          "radios": 5,
+          "visibleHeading": null
+        },
+        {
+          "tag": "div",
+          "role": "radiogroup",
+          "legend": null,
+          "ariaLabel": null,
+          "labelledby": "Suspension",
+          "radios": 2,
+          "visibleHeading": null
+        }
+      ]
+    },
+    {
+      "text": "[pasada 1] aviso al pasar de TZP-39 full a TZP-22",
+      "data": {
+        "palabras": 52,
+        "segundosVisible": 3.265,
+        "texto": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Changed to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Changed to 560/60 R22.5. Suspension is not available for the ATLANT TZP-22 and was removed. Steering axle is not available for the ATLANT TZP-22 and was removed.",
+        "despues": {
+          "live": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Changed to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Changed to 560/60 R22.5. Suspension is not available for the ATLANT TZP-22 and was removed. Steering axle is not available for the ATLANT TZP-22 and was removed. Total updated: €36,100",
+          "notes": [],
+          "body": true
+        }
+      }
+    },
+    {
+      "text": "[pasada 1] con el mouse encima, el aviso sigue visible a los 6,5 s",
+      "data": {
+        "held": false,
+        "box": [
+          423,
+          651,
+          943,
+          776
+        ]
+      }
+    },
+    {
+      "text": "[pasada 1] texto «Loading 3D view…» con la escena lista",
+      "data": {
+        "scene": "ready",
+        "text": "Loading 3D view…",
+        "hiddenAttr": false,
+        "ariaHidden": null,
+        "display": "block/flex",
+        "visibility": "visible/visible",
+        "opacity": "1/0",
+        "color": "rgb(93, 97, 87)",
+        "box": [
+          392,
+          438,
+          162,
+          20
+        ],
+        "encima": "canvas",
+        "enInnerText": true
+      }
+    },
+    {
+      "text": "[pasada 1] letra con el tamaño base del documento al 200 % (simula «letra grande» del navegador)",
+      "data": {
+        "before": {
+          "titulo": 21,
+          "opcion": 15,
+          "precio": 30,
+          "boton": 14
+        },
+        "after": {
+          "titulo": 21,
+          "opcion": 15,
+          "precio": 30,
+          "boton": 14
+        },
+        "htmlFont": "16px"
+      }
+    },
+    {
+      "text": "celular: nombres",
+      "data": {
+        "share": {
+          "ariaLabel": null,
+          "title": null,
+          "textoVisible": "",
+          "textoTotal": "Share",
+          "w": 44,
+          "h": 44
+        },
+        "barPrice": {
+          "ariaLabel": "Price details",
+          "title": null,
+          "textoVisible": "Indicative price €55,500 Indicative price, excl. VAT",
+          "textoTotal": "Indicative price€55,500Indicative price, excl. VAT",
+          "w": 278,
+          "h": 53
+        },
+        "fonts": null
+      }
+    },
+    {
+      "text": "[pasada 2] «Skip to summary»",
+      "data": {
+        "enlace": "Skip to summary",
+        "despues": {
+          "hash": "#summary",
+          "step": 0,
+          "targetExists": true,
+          "targetVisible": false,
+          "active": "BODY",
+          "q": ""
+        },
+        "siguienteTab": {
+          "tag": "button",
+          "id": "step-next",
+          "cls": "btn btn-primary",
+          "text": "Next: Rear unit",
+          "top": 744,
+          "bottom": 788,
+          "left": 1183,
+          "right": 1350,
+          "vh": 800
+        }
+      }
+    },
+    {
+      "text": "[pasada 2] aviso al pasar de TZP-39 full a TZP-22",
+      "data": {
+        "palabras": 52,
+        "segundosVisible": 3.038,
+        "texto": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Changed to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Changed to 560/60 R22.5. Suspension is not available for the ATLANT TZP-22 and was removed. Steering axle is not available for the ATLANT TZP-22 and was removed.",
+        "despues": {
+          "live": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Changed to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Changed to 560/60 R22.5. Suspension is not available for the ATLANT TZP-22 and was removed. Steering axle is not available for the ATLANT TZP-22 and was removed. Total updated: €36,100",
+          "notes": [],
+          "body": true
+        }
+      }
+    },
+    {
+      "text": "[pasada 2] con el mouse encima, el aviso sigue visible a los 6,5 s",
+      "data": {
+        "held": false,
+        "box": [
+          423,
+          651,
+          943,
+          776
+        ]
+      }
+    },
+    {
+      "text": "[pasada 2] texto «Loading 3D view…» con la escena lista",
+      "data": {
+        "scene": "ready",
+        "text": "Loading 3D view…",
+        "hiddenAttr": false,
+        "ariaHidden": null,
+        "display": "block/flex",
+        "visibility": "visible/visible",
+        "opacity": "1/0",
+        "color": "rgb(93, 97, 87)",
+        "box": [
+          392,
+          438,
+          162,
+          20
+        ],
+        "encima": "canvas",
+        "enInnerText": true
+      }
+    },
+    {
+      "text": "[pasada 2] letra con el tamaño base del documento al 200 % (simula «letra grande» del navegador)",
+      "data": {
+        "before": {
+          "titulo": 21,
+          "opcion": 15,
+          "precio": 30,
+          "boton": 14
+        },
+        "after": {
+          "titulo": 21,
+          "opcion": 15,
+          "precio": 30,
+          "boton": 14
+        },
+        "htmlFont": "16px"
+      }
+    }
+  ]
+}

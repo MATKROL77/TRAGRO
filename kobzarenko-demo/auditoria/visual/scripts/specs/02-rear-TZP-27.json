@@ -1,0 +1,78 @@
+{
+ "dir": "02-rear/TZP-27",
+ "items": [
+  {
+   "name": "reloading_auger",
+   "sheet": "units",
+   "cfg": {
+    "model": "TZP-27",
+    "rear_unit": "reloading_auger"
+   },
+   "looks": [
+    "rearL",
+    "rearR",
+    "rearSideL",
+    "rearWideL"
+   ]
+  },
+  {
+   "name": "manure_spreader",
+   "sheet": "units",
+   "cfg": {
+    "model": "TZP-27",
+    "rear_unit": "manure_spreader"
+   },
+   "looks": [
+    "rearL",
+    "rearR",
+    "rearSideL",
+    "rearWideL"
+   ]
+  },
+  {
+   "name": "manure_spreader_discs",
+   "sheet": "units",
+   "cfg": {
+    "model": "TZP-27",
+    "rear_unit": "manure_spreader_discs"
+   },
+   "looks": [
+    "rearL",
+    "rearR",
+    "rearSideL",
+    "rearWideL"
+   ]
+  },
+  {
+   "name": "beet_clamp",
+   "sheet": "units",
+   "cfg": {
+    "model": "TZP-27",
+    "rear_unit": "beet_clamp"
+   },
+   "looks": [
+    "rearL",
+    "rearR",
+    "rearSideL",
+    "rearWideL"
+   ]
+  },
+  {
+   "name": "beet_reloader",
+   "sheet": "units",
+   "cfg": {
+    "model": "TZP-27",
+    "rear_unit": "beet_reloader"
+   },
+   "looks": [
+    "rearL",
+    "rearR",
+    "rearSideL",
+    "rearWideL"
+   ]
+  }
+ ],
+ "sheetTile": "4x5",
+ "tileW": 390,
+ "tileH": 321
+}

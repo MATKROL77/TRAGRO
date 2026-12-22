@@ -1,0 +1,183 @@
+{
+  "name": "70-form",
+  "checks": 108,
+  "failed": 3,
+  "seconds": 98,
+  "fails": [
+    {
+      "label": "email inválido «a@b..com»: lo rechaza",
+      "detail": {
+        "hits": 1,
+        "val": "a@b..com"
+      }
+    },
+    {
+      "label": "éxito: el formulario ya enviado no queda editable (campos ocultos o bloqueados)",
+      "detail": {
+        "fieldsVisible": 7,
+        "editable": 7,
+        "focus": "Close",
+        "statusInView": true
+      }
+    },
+    {
+      "label": "respuesta 200 con ok:false: no dice «gracias», muestra un error",
+      "detail": "Thank you, your order has been sent. Kobzarenko will contact you shortly. Reference:"
+    }
+  ],
+  "notes": [
+    {
+      "text": "emails mal formados que el formulario acepta",
+      "data": [
+        "a@b..com",
+        "a@b.com.",
+        ".a@b.com",
+        "a..b@c.com",
+        "a@-b.com",
+        "a@b_c.com"
+      ]
+    },
+    {
+      "text": "teléfono «abc»",
+      "data": {
+        "enviado": true
+      }
+    },
+    {
+      "text": "teléfono «+54 9 11 5555-0100»",
+      "data": {
+        "enviado": true
+      }
+    },
+    {
+      "text": "teléfono «(011) 5555 0100»",
+      "data": {
+        "enviado": true
+      }
+    },
+    {
+      "text": "teléfono «1»",
+      "data": {
+        "enviado": true
+      }
+    },
+    {
+      "text": "claves del pedido",
+      "data": {
+        "keys": [
+          "config",
+          "contact",
+          "clientTotal",
+          "locale",
+          "userAgent"
+        ],
+        "contact": [
+          "name",
+          "company",
+          "email",
+          "phone",
+          "country",
+          "message",
+          "consent",
+          "website"
+        ]
+      }
+    },
+    {
+      "text": "éxito: estado del formulario después de enviar",
+      "data": {
+        "fieldsVisible": 7,
+        "editable": 7,
+        "focus": "Close",
+        "statusInView": true
+      }
+    },
+    {
+      "text": "reabrir tras un envío: ¿conserva los datos de contacto?",
+      "data": {
+        "name": "",
+        "company": "",
+        "email": "",
+        "phone": "",
+        "country": "",
+        "message": "",
+        "website": "",
+        "consent": false
+      }
+    },
+    {
+      "text": "red caída: mensaje",
+      "data": {
+        "status": "Sorry, something went wrong. Please try again later.",
+        "cls": "quote-status err"
+      }
+    },
+    {
+      "text": "respuesta 429: mensaje",
+      "data": "Sorry, something went wrong. Please try again later."
+    },
+    {
+      "text": "respuesta 500: mensaje",
+      "data": "Sorry, something went wrong. Please try again later."
+    },
+    {
+      "text": "respuesta 500 con HTML: mensaje",
+      "data": "Sorry, something went wrong. Please try again later."
+    },
+    {
+      "text": "respuesta 400 de validación: mensaje",
+      "data": "Sorry, something went wrong. Please try again later."
+    },
+    {
+      "text": "respuesta 403: mensaje",
+      "data": "Sorry, something went wrong. Please try again later."
+    },
+    {
+      "text": "respuesta 200 con cuerpo que no es JSON: muestra",
+      "data": {
+        "status": "Sorry, something went wrong. Please try again later.",
+        "okShown": false
+      }
+    },
+    {
+      "text": "respuesta 200 con cuerpo que no es JSON: mensaje",
+      "data": "Sorry, something went wrong. Please try again later."
+    },
+    {
+      "text": "respuesta 200 con ok:false: mensaje",
+      "data": "Thank you, your order has been sent. Kobzarenko will contact you shortly. Reference:"
+    },
+    {
+      "text": "respuesta 503: mensaje",
+      "data": "Sorry, something went wrong. Please try again later."
+    },
+    {
+      "text": "servidor que no responde en 12 s: estado del formulario",
+      "data": {
+        "status": "Sending…",
+        "submit": {
+          "text": "Send order",
+          "disabled": true,
+          "hidden": false,
+          "busy": null
+        }
+      }
+    },
+    {
+      "text": "Escape mientras envía: el diálogo queda",
+      "data": "cerrado"
+    },
+    {
+      "text": "campo trampa lleno: ¿sale el pedido?",
+      "data": {
+        "hits": 1,
+        "status": "Thank you, your order has been sent. Kobzarenko will contact you shortly. Reference: TEST-OK",
+        "website": "http://spam.example"
+      }
+    },
+    {
+      "text": "clic fuera del formulario lo cierra",
+      "data": true
+    }
+  ]
+}

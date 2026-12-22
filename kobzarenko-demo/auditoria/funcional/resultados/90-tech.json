@@ -1,0 +1,339 @@
+{
+  "name": "90-tech",
+  "checks": 574,
+  "failed": 33,
+  "seconds": 111,
+  "fails": [
+    {
+      "label": "[TZP-22] {\"tyres\":\"850_40_r26_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "7,626 × 2,695 × 3,490 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-22] extensiones: alto = publicado + 380 mm",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "7,626 × 2,695 × 3,490 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-22] extensiones: alto con suplementos va como estimado/supuesto",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "7,626 × 2,695 × 3,490 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-27] {\"tyres\":\"650_50_r22_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "9,100 × 2,695 × 3,490 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-27] {\"tyres\":\"650_55_r26_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "9,100 × 2,695 × 3,490 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-27] {\"tyres\":\"710_50_r26_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "9,100 × 2,695 × 3,490 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-27] {\"tyres\":\"850_40_r26_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "9,100 × 2,695 × 3,490 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-27] extensiones: alto = publicado + 380 mm",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "9,100 × 2,695 × 3,490 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-27] extensiones: alto con suplementos va como estimado/supuesto",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "9,100 × 2,695 × 3,490 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-27-3] {\"tyres\":\"650_50_r22_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "9,100 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-27-3] {\"tyres\":\"650_55_r26_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "9,100 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-27-3] {\"tyres\":\"710_50_r26_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "9,100 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-27-3] extensiones: alto = publicado + 380 mm",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "9,100 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-27-3] extensiones: alto con suplementos va como estimado/supuesto",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "9,100 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-35] {\"tyres\":\"650_50_r22_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "10,080 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-35] {\"tyres\":\"650_55_r26_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "10,080 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-35] {\"tyres\":\"710_50_r26_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "10,080 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-35] {\"tyres\":\"850_40_r26_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "10,080 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-35] extensiones: alto = publicado + 380 mm",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "10,080 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-35] extensiones: alto con suplementos va como estimado/supuesto",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "10,080 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-35-3] {\"tyres\":\"650_50_r22_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "10,080 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-35-3] {\"tyres\":\"650_55_r26_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "10,080 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-35-3] {\"tyres\":\"710_50_r26_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "10,080 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-35-3] {\"tyres\":\"850_40_r26_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "10,080 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-35-3] extensiones: alto = publicado + 380 mm",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "10,080 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-35-3] extensiones: alto con suplementos va como estimado/supuesto",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "10,080 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-39] {\"tyres\":\"650_50_r22_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "11,600 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-39] {\"tyres\":\"650_55_r26_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "11,600 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-39] extensiones: alto = publicado + 380 mm",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "11,600 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-39] extensiones: alto con suplementos va como estimado/supuesto",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "11,600 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-46] {\"tyres\":\"650_50_r22_5\"}: con otra cubierta, alto/ancho total va como estimado",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "12,865 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-46] extensiones: alto = publicado + 380 mm",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "12,865 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    },
+    {
+      "label": "[TZP-46] extensiones: alto con suplementos va como estimado/supuesto",
+      "detail": {
+        "k": "dims",
+        "label": "Overall length × width × height",
+        "value": "12,865 × 2,695 × 3,570 mm",
+        "status": "Published",
+        "cls": "status st-publicado"
+      }
+    }
+  ],
+  "notes": []
+}

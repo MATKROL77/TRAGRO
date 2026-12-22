@@ -1,0 +1,89 @@
+{
+  "name": "55-visor-extra",
+  "checks": 10,
+  "failed": 0,
+  "seconds": 69,
+  "fails": [],
+  "notes": [
+    {
+      "text": "[pasada 1] estado según el gancho de prueba (plan().tractor y debug)",
+      "data": {
+        "con": [
+          6.419999999999999,
+          11.069999999999999,
+          3.2
+        ],
+        "sin": [
+          6.419999999999999,
+          11.069999999999999,
+          3.2
+        ],
+        "dbg": {
+          "tractor": [
+            "tractor:tractorDark:v",
+            "tractor:tractorBody:v",
+            "tractor:lens:v"
+          ],
+          "shaft": [
+            "shaft:steel:v",
+            "shaft:ptoGuard:v",
+            "shaft:frame:v",
+            "shaft:rubber:v"
+          ]
+        }
+      }
+    },
+    {
+      "text": "[pasada 1] tras recargar con Tractor oculto + Dimensions + Studio",
+      "data": {
+        "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-27&rear_unit=reloading_auger&shaft_set=1",
+        "after": {
+          "tractor": "true",
+          "dims": "false",
+          "studio": "false",
+          "q": "?model=TZP-27&rear_unit=reloading_auger&shaft_set=1"
+        }
+      }
+    },
+    {
+      "text": "[pasada 2] estado según el gancho de prueba (plan().tractor y debug)",
+      "data": {
+        "con": [
+          6.419999999999999,
+          11.069999999999999,
+          3.2
+        ],
+        "sin": [
+          6.419999999999999,
+          11.069999999999999,
+          3.2
+        ],
+        "dbg": {
+          "tractor": [
+            "tractor:tractorDark:v",
+            "tractor:tractorBody:v",
+            "tractor:lens:v"
+          ],
+          "shaft": [
+            "shaft:steel:v",
+            "shaft:ptoGuard:v",
+            "shaft:frame:v",
+            "shaft:rubber:v"
+          ]
+        }
+      }
+    },
+    {
+      "text": "[pasada 2] tras recargar con Tractor oculto + Dimensions + Studio",
+      "data": {
+        "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-27&rear_unit=reloading_auger&shaft_set=1",
+        "after": {
+          "tractor": "true",
+          "dims": "false",
+          "studio": "false",
+          "q": "?model=TZP-27&rear_unit=reloading_auger&shaft_set=1"
+        }
+      }
+    }
+  ]
+}

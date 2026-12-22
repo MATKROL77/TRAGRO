@@ -1,0 +1,965 @@
+{
+ "iPhone 13 · inicio": {
+  "n": 28,
+  "small": [],
+  "clipped": []
+ },
+ "iPhone 13 · paso Rear unit": {
+  "n": 28,
+  "small": [],
+  "clipped": []
+ },
+ "iPhone 13 · paso Body": {
+  "n": 25,
+  "small": [],
+  "clipped": []
+ },
+ "iPhone 13 · paso Running gear": {
+  "n": 27,
+  "small": [],
+  "clipped": []
+ },
+ "iPhone 13 · paso Summary": {
+  "n": 22,
+  "small": [],
+  "clipped": []
+ },
+ "iPhone 13 · desglose": {
+  "n": 4,
+  "small": [],
+  "clipped": []
+ },
+ "iPhone 13 · pedido": {
+  "n": 9,
+  "small": [],
+  "clipped": []
+ },
+ "iPhone 13 · Technical data": {
+  "n": 14,
+  "small": [],
+  "clipped": []
+ },
+ "iPhone 13 · comparador": {
+  "n": 11,
+  "small": [
+   {
+    "nm": "#cmpx-tab-mine My configurations",
+    "w": 157,
+    "h": 40,
+    "tag": "button"
+   },
+   {
+    "nm": "#cmpx-tab-models Pre-built models",
+    "w": 148,
+    "h": 40,
+    "tag": "button"
+   },
+   {
+    "nm": "Show differences only",
+    "w": 181,
+    "h": 40,
+    "tag": "label"
+   }
+  ],
+  "clipped": []
+ },
+ "iPhone 13 · comparador · modelos": {
+  "n": 10,
+  "small": [
+   {
+    "nm": "#cmpx-tab-mine My configurations",
+    "w": 157,
+    "h": 40,
+    "tag": "button"
+   },
+   {
+    "nm": "#cmpx-tab-models Pre-built models",
+    "w": 148,
+    "h": 40,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "iPhone 13 · secuencia en marcha": {
+  "n": 22,
+  "small": [],
+  "clipped": []
+ },
+ "iPhone 13 · Share": {
+  "n": 3,
+  "small": [
+   {
+    "nm": "Close",
+    "w": 37,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "iPhone 13 · apaisado": {
+  "n": 23,
+  "small": [],
+  "clipped": []
+ },
+ "320×568 · inicio": {
+  "n": 28,
+  "small": [
+   {
+    "nm": "#cam-btn Cameras",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Dimensions",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Tractor",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#more-btn More",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#fullscreen-btn Full screen",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "320×568 · paso Rear unit": {
+  "n": 28,
+  "small": [
+   {
+    "nm": "#cam-btn Cameras",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Dimensions",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Tractor",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#more-btn More",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#fullscreen-btn Full screen",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "320×568 · paso Body": {
+  "n": 25,
+  "small": [
+   {
+    "nm": "#cam-btn Cameras",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Dimensions",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Tractor",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#more-btn More",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#fullscreen-btn Full screen",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "320×568 · paso Running gear": {
+  "n": 27,
+  "small": [
+   {
+    "nm": "#cam-btn Cameras",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Dimensions",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Tractor",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#more-btn More",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#fullscreen-btn Full screen",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "320×568 · paso Summary": {
+  "n": 22,
+  "small": [
+   {
+    "nm": "#cam-btn Cameras",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Dimensions",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Tractor",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#more-btn More",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#fullscreen-btn Full screen",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "320×568 · desglose": {
+  "n": 4,
+  "small": [],
+  "clipped": []
+ },
+ "320×568 · pedido": {
+  "n": 9,
+  "small": [],
+  "clipped": []
+ },
+ "320×568 · Technical data": {
+  "n": 14,
+  "small": [
+   {
+    "nm": "#cam-btn Cameras",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Dimensions",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Tractor",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#more-btn More",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#fullscreen-btn Full screen",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "320×568 · comparador": {
+  "n": 11,
+  "small": [
+   {
+    "nm": "Close",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#cmpx-tab-mine My configurations",
+    "w": 133,
+    "h": 40,
+    "tag": "button"
+   },
+   {
+    "nm": "#cmpx-tab-models Pre-built models",
+    "w": 117,
+    "h": 40,
+    "tag": "button"
+   },
+   {
+    "nm": "Show differences only",
+    "w": 181,
+    "h": 40,
+    "tag": "label"
+   }
+  ],
+  "clipped": []
+ },
+ "320×568 · comparador · modelos": {
+  "n": 10,
+  "small": [
+   {
+    "nm": "Close",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#cmpx-tab-mine My configurations",
+    "w": 133,
+    "h": 40,
+    "tag": "button"
+   },
+   {
+    "nm": "#cmpx-tab-models Pre-built models",
+    "w": 117,
+    "h": 40,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "320×568 · secuencia en marcha": {
+  "n": 22,
+  "small": [
+   {
+    "nm": "#cam-btn Cameras",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Dimensions",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Tractor",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#more-btn More",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#fullscreen-btn Full screen",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "320×568 · Share": {
+  "n": 3,
+  "small": [
+   {
+    "nm": "Close",
+    "w": 32,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "360×740 · inicio": {
+  "n": 28,
+  "small": [
+   {
+    "nm": "#cam-btn Cameras",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Dimensions",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Tractor",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#more-btn More",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#fullscreen-btn Full screen",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "360×740 · paso Rear unit": {
+  "n": 28,
+  "small": [
+   {
+    "nm": "#cam-btn Cameras",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Dimensions",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Tractor",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#more-btn More",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#fullscreen-btn Full screen",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "360×740 · paso Body": {
+  "n": 25,
+  "small": [
+   {
+    "nm": "#cam-btn Cameras",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Dimensions",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Tractor",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#more-btn More",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#fullscreen-btn Full screen",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "360×740 · paso Running gear": {
+  "n": 27,
+  "small": [
+   {
+    "nm": "#cam-btn Cameras",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Dimensions",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Tractor",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#more-btn More",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#fullscreen-btn Full screen",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "360×740 · paso Summary": {
+  "n": 22,
+  "small": [
+   {
+    "nm": "#cam-btn Cameras",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Dimensions",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Tractor",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#more-btn More",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#fullscreen-btn Full screen",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "360×740 · desglose": {
+  "n": 4,
+  "small": [],
+  "clipped": []
+ },
+ "360×740 · pedido": {
+  "n": 9,
+  "small": [],
+  "clipped": []
+ },
+ "360×740 · Technical data": {
+  "n": 14,
+  "small": [
+   {
+    "nm": "#cam-btn Cameras",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Dimensions",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Tractor",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#more-btn More",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#fullscreen-btn Full screen",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "360×740 · comparador": {
+  "n": 11,
+  "small": [
+   {
+    "nm": "Close",
+    "w": 42,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#cmpx-tab-mine My configurations",
+    "w": 149,
+    "h": 40,
+    "tag": "button"
+   },
+   {
+    "nm": "#cmpx-tab-models Pre-built models",
+    "w": 141,
+    "h": 40,
+    "tag": "button"
+   },
+   {
+    "nm": "Show differences only",
+    "w": 181,
+    "h": 40,
+    "tag": "label"
+   }
+  ],
+  "clipped": []
+ },
+ "360×740 · comparador · modelos": {
+  "n": 10,
+  "small": [
+   {
+    "nm": "Close",
+    "w": 42,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#cmpx-tab-mine My configurations",
+    "w": 149,
+    "h": 40,
+    "tag": "button"
+   },
+   {
+    "nm": "#cmpx-tab-models Pre-built models",
+    "w": 141,
+    "h": 40,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "360×740 · secuencia en marcha": {
+  "n": 22,
+  "small": [
+   {
+    "nm": "#cam-btn Cameras",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Dimensions",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "Tractor",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#more-btn More",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   },
+   {
+    "nm": "#fullscreen-btn Full screen",
+    "w": 38,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "360×740 · Share": {
+  "n": 3,
+  "small": [
+   {
+    "nm": "Close",
+    "w": 35,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "360×740 · apaisado": {
+  "n": 23,
+  "small": [],
+  "clipped": []
+ },
+ "390×844 · inicio": {
+  "n": 28,
+  "small": [],
+  "clipped": []
+ },
+ "390×844 · paso Rear unit": {
+  "n": 28,
+  "small": [],
+  "clipped": []
+ },
+ "390×844 · paso Body": {
+  "n": 25,
+  "small": [],
+  "clipped": []
+ },
+ "390×844 · paso Running gear": {
+  "n": 29,
+  "small": [],
+  "clipped": []
+ },
+ "390×844 · paso Summary": {
+  "n": 22,
+  "small": [],
+  "clipped": []
+ },
+ "390×844 · desglose": {
+  "n": 4,
+  "small": [],
+  "clipped": []
+ },
+ "390×844 · pedido": {
+  "n": 9,
+  "small": [],
+  "clipped": []
+ },
+ "390×844 · Technical data": {
+  "n": 14,
+  "small": [],
+  "clipped": []
+ },
+ "390×844 · comparador": {
+  "n": 11,
+  "small": [
+   {
+    "nm": "#cmpx-tab-mine My configurations",
+    "w": 157,
+    "h": 40,
+    "tag": "button"
+   },
+   {
+    "nm": "#cmpx-tab-models Pre-built models",
+    "w": 148,
+    "h": 40,
+    "tag": "button"
+   },
+   {
+    "nm": "Show differences only",
+    "w": 181,
+    "h": 40,
+    "tag": "label"
+   }
+  ],
+  "clipped": []
+ },
+ "390×844 · comparador · modelos": {
+  "n": 10,
+  "small": [
+   {
+    "nm": "#cmpx-tab-mine My configurations",
+    "w": 157,
+    "h": 40,
+    "tag": "button"
+   },
+   {
+    "nm": "#cmpx-tab-models Pre-built models",
+    "w": 148,
+    "h": 40,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "390×844 · secuencia en marcha": {
+  "n": 22,
+  "small": [],
+  "clipped": []
+ },
+ "390×844 · Share": {
+  "n": 3,
+  "small": [
+   {
+    "nm": "Close",
+    "w": 37,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "412×915 · inicio": {
+  "n": 28,
+  "small": [],
+  "clipped": []
+ },
+ "412×915 · paso Rear unit": {
+  "n": 28,
+  "small": [],
+  "clipped": []
+ },
+ "412×915 · paso Body": {
+  "n": 25,
+  "small": [],
+  "clipped": []
+ },
+ "412×915 · paso Running gear": {
+  "n": 27,
+  "small": [],
+  "clipped": []
+ },
+ "412×915 · paso Summary": {
+  "n": 22,
+  "small": [],
+  "clipped": []
+ },
+ "412×915 · desglose": {
+  "n": 4,
+  "small": [],
+  "clipped": []
+ },
+ "412×915 · pedido": {
+  "n": 9,
+  "small": [],
+  "clipped": []
+ },
+ "412×915 · Technical data": {
+  "n": 14,
+  "small": [],
+  "clipped": []
+ },
+ "412×915 · comparador": {
+  "n": 11,
+  "small": [
+   {
+    "nm": "#cmpx-tab-mine My configurations",
+    "w": 157,
+    "h": 40,
+    "tag": "button"
+   },
+   {
+    "nm": "#cmpx-tab-models Pre-built models",
+    "w": 148,
+    "h": 40,
+    "tag": "button"
+   },
+   {
+    "nm": "Show differences only",
+    "w": 181,
+    "h": 40,
+    "tag": "label"
+   }
+  ],
+  "clipped": []
+ },
+ "412×915 · comparador · modelos": {
+  "n": 10,
+  "small": [
+   {
+    "nm": "#cmpx-tab-mine My configurations",
+    "w": 157,
+    "h": 40,
+    "tag": "button"
+   },
+   {
+    "nm": "#cmpx-tab-models Pre-built models",
+    "w": 148,
+    "h": 40,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ },
+ "412×915 · secuencia en marcha": {
+  "n": 22,
+  "small": [],
+  "clipped": []
+ },
+ "412×915 · Share": {
+  "n": 3,
+  "small": [
+   {
+    "nm": "Close",
+    "w": 39,
+    "h": 44,
+    "tag": "button"
+   }
+  ],
+  "clipped": []
+ }
+}

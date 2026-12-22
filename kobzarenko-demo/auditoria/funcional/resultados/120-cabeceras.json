@@ -1,0 +1,144 @@
+{
+  "name": "120-cabeceras",
+  "checks": 212,
+  "failed": 3,
+  "seconds": 43,
+  "fails": [
+    {
+      "label": "GET /: tiene Content-Security-Policy (defensa extra ante inyección de contenido)",
+      "detail": null
+    },
+    {
+      "label": "GET /: impide que otro sitio la incruste en un marco (X-Frame-Options o frame-ancestors)",
+      "detail": {
+        "xfo": null
+      }
+    },
+    {
+      "label": "sin sessionStorage, IndexedDB ni cookies de documento",
+      "detail": {
+        "ls": [
+          "kobzarenko-tzp-quality",
+          "kobzarenko-tzp-help-seen",
+          "kobzarenko-tzp:compare:v1",
+          "kobzarenko-tzp:last-config"
+        ],
+        "ss": [
+          "kobzarenko-tzp-help-seen"
+        ],
+        "idb": [],
+        "caches": [
+          "kobzarenko-tzp-dedf693bb56d"
+        ],
+        "sw": 1,
+        "docCookie": ""
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "cabeceras de seguridad del documento",
+      "data": {
+        "csp": null,
+        "xfo": null,
+        "hsts": null,
+        "perm": "camera=(), microphone=(), geolocation=()",
+        "coop": null,
+        "server": "cloudflare",
+        "powered": null
+      }
+    },
+    {
+      "text": "recursos pedidos al propio sitio",
+      "data": [
+        "/?v=2f749dfeef · text/html · no-cache · zstd",
+        "/assets/montserrat-latin-400-normal-CIMKXMQI.woff2 · font/woff2 · public, max-age=31536000, immutable · sin comprimir",
+        "/assets/montserrat-latin-700-normal-BYRy5CoC.woff2 · font/woff2 · public, max-age=31536000, immutable · sin comprimir",
+        "/assets/index-BA3g_6r4.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/assets/montserrat-latin-600-normal-CjtsKS3e.woff2 · font/woff2 · public, max-age=31536000, immutable · sin comprimir",
+        "/assets/three-addons-CCMZ1fW5.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/assets/scene-entry-DhguFmsA.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/assets/three-CSp9KvSC.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/tex/field_512.webp · image/webp · public, max-age=604800 · sin comprimir",
+        "/env/kd_2k.jpg · image/jpeg · public, max-age=604800 · sin comprimir",
+        "/tex/trees_512.webp · image/webp · public, max-age=604800 · sin comprimir",
+        "/assets/post-BCKp_Ho0.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/tex/field_1k.webp · image/webp · public, max-age=604800 · sin comprimir",
+        "/tex/trees_1k.webp · image/webp · public, max-age=604800 · sin comprimir",
+        "/assets/three-post-M1RF-6zD.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/assets/dialogs-K5qKeKk1.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/assets/compare-MIz3mb4r.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/assets/quote-xz1IeLl9.js · text/javascript · public, max-age=31536000, immutable · zstd"
+      ]
+    },
+    {
+      "text": "ruta inexistente",
+      "data": {
+        "status": 200,
+        "devuelveLaApp": true
+      }
+    },
+    {
+      "text": "acceso por http:// (sin cifrar)",
+      "data": {
+        "s": 200
+      }
+    },
+    {
+      "text": "almacenamiento del navegador",
+      "data": {
+        "ls": [
+          "kobzarenko-tzp-quality",
+          "kobzarenko-tzp-help-seen",
+          "kobzarenko-tzp:compare:v1",
+          "kobzarenko-tzp:last-config"
+        ],
+        "ss": [
+          "kobzarenko-tzp-help-seen"
+        ],
+        "idb": [],
+        "caches": [
+          "kobzarenko-tzp-dedf693bb56d"
+        ],
+        "sw": 1,
+        "docCookie": ""
+      }
+    },
+    {
+      "text": "enlaces salientes en la página",
+      "data": []
+    },
+    {
+      "text": "menciones de otras marcas / palabras sensibles en HTML, recursos y texto visible",
+      "data": {}
+    },
+    {
+      "text": "metadatos del HTML",
+      "data": {
+        "title": "ATLANT TZP Configurator",
+        "desc": "Build your sliding semi-trailer: seven models, one chassis for every season",
+        "og": [],
+        "comments": [],
+        "icon": "<link rel=\"icon\" type=\"image/svg+xml\" href=\"/assets/favicon-CiCr7fRx.svg\" />"
+      }
+    },
+    {
+      "text": "texto del diálogo Credits",
+      "data": "Credits Third-party media used in this demo. The trailer and the tractor are modelled in code from public Kobzarenko data; the tractor is generic and carries no brand. Sky: “Kloofendal 48d Partly Cloudy” HDRI by Greg Zaal, Poly Haven (CC0). Field: “Aerial Grass Rock” texture by Rob Tuytel, Poly Haven (CC0). Montserrat: The Montserrat Project Authors (SIL Open Font License 1.1). Kobzarenko logo: property of Kobzarenko; shown in this concept demo pending their authorisation."
+    },
+    {
+      "text": "recursos propios pedidos",
+      "data": {
+        "n": 18,
+        "bytesAprox": 1920349
+      }
+    },
+    {
+      "text": "advertencias de consola en la sesión",
+      "data": [
+        "[.WebGL-0x26c4003ad600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x26c4003ad600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      ]
+    }
+  ]
+}

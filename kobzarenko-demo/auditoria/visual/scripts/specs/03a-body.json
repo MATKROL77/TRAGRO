@@ -1,0 +1,93 @@
+{
+ "dir": "03-options/body",
+ "items": [
+  {
+   "name": "ext",
+   "sheet": "body-ext",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true
+   },
+   "looks": [
+    "q3frontL",
+    "topEdgeL",
+    "topEdgeRearL",
+    "frontTopClose",
+    "rearL",
+    "insideFromRear",
+    "q3rearR",
+    "roofSide"
+   ]
+  },
+  {
+   "name": "guides",
+   "sheet": "body-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "cover": "guides"
+   },
+   "looks": [
+    "q3frontL",
+    "highL",
+    "roofSide",
+    "frontTopClose",
+    "topEdgeRearL",
+    "rearL",
+    "front",
+    "back"
+   ]
+  },
+  {
+   "name": "platform",
+   "sheet": "body-platform",
+   "cfg": {
+    "model": "TZP-39",
+    "cover": "platform"
+   },
+   "looks": [
+    "q3frontL",
+    "highL",
+    "frontTopClose",
+    "frontTopCloseR",
+    "frontFace",
+    "topEdgeL",
+    "topEdgeRearL",
+    "q3frontR"
+   ]
+  },
+  {
+   "name": "ext-platform",
+   "sheet": "body-ext-platform",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "platform"
+   },
+   "looks": [
+    "q3frontL",
+    "highL",
+    "frontTopClose",
+    "frontTopCloseR",
+    "frontFace",
+    "topEdgeL",
+    "topEdgeRearL",
+    "rearL"
+   ]
+  },
+  {
+   "name": "ext-guides",
+   "sheet": "body-ext-guides",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true,
+    "cover": "guides"
+   },
+   "looks": [
+    "q3frontL",
+    "frontTopClose",
+    "topEdgeRearL",
+    "rearL"
+   ]
+  }
+ ]
+}

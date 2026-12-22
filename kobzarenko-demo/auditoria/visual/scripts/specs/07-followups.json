@@ -1,0 +1,269 @@
+{
+ "dir": "07-followups",
+ "items": [
+  {
+   "name": "auger-t9-back",
+   "sheet": "fu-a",
+   "cfg": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger"
+   },
+   "action": 9,
+   "looks": [
+    [
+     [
+      -20.15,
+      3.2,
+      -3.2
+     ],
+     [
+      -5.15,
+      2.2,
+      -3
+     ]
+    ],
+    [
+     [
+      -6.15,
+      14,
+      -9
+     ],
+     [
+      -6.15,
+      0,
+      -3
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "tailgate-t3.5-side",
+   "sheet": "fu-a",
+   "cfg": {
+    "model": "TZP-39"
+   },
+   "action": 3.5,
+   "looks": [
+    [
+     [
+      -8.15,
+      2.2,
+      -13
+     ],
+     [
+      -8.15,
+      1.6,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "tailgate-t20.5-side",
+   "sheet": "fu-a",
+   "cfg": {
+    "model": "TZP-39"
+   },
+   "action": 20.5,
+   "looks": [
+    [
+     [
+      -8.15,
+      2.2,
+      -13
+     ],
+     [
+      -8.15,
+      1.6,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "stand-notractor",
+   "sheet": "fu-a",
+   "cfg": {
+    "model": "TZP-39"
+   },
+   "looks": [
+    [
+     [
+      5.55,
+      0.7,
+      -4.2
+     ],
+     [
+      5.55,
+      0.55,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "stand-tractor",
+   "sheet": "fu-a",
+   "cfg": {
+    "model": "TZP-39"
+   },
+   "view": {
+    "show_vehicle": true
+   },
+   "looks": [
+    [
+     [
+      5.55,
+      0.7,
+      -4.2
+     ],
+     [
+      5.55,
+      0.55,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "ext-rear-gap",
+   "sheet": "fu-a",
+   "cfg": {
+    "model": "TZP-39",
+    "extensions": true
+   },
+   "looks": [
+    [
+     [
+      -9.350000000000001,
+      4.7700000000000005,
+      -2.8
+     ],
+     [
+      -4.95,
+      3.5700000000000003,
+      0
+     ]
+    ],
+    [
+     [
+      -5.3500000000000005,
+      4.07,
+      -5
+     ],
+     [
+      -5.3500000000000005,
+      3.47,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "ladder-bottom",
+   "sheet": "fu-b",
+   "cfg": {
+    "model": "TZP-39"
+   },
+   "looks": [
+    [
+     [
+      7.4,
+      1,
+      -3.6
+     ],
+     [
+      5.1,
+      1,
+      -0.8
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "wheel-contact",
+   "sheet": "fu-b",
+   "cfg": {
+    "model": "TZP-39"
+   },
+   "looks": [
+    [
+     [
+      -0.011,
+      0.22,
+      -3
+     ],
+     [
+      -0.011,
+      0.18,
+      -1.2
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "line-27-default",
+   "sheet": "fu-b",
+   "cfg": {
+    "model": "TZP-27"
+   },
+   "looks": [
+    "axlesFront",
+    [
+     [
+      4.3,
+      1,
+      -2.4
+     ],
+     [
+      1.5,
+      1.2,
+      0
+     ]
+    ],
+    [
+     [
+      3.9,
+      0.35,
+      0
+     ],
+     [
+      1,
+      1.25,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "line-39-default",
+   "sheet": "fu-b",
+   "cfg": {
+    "model": "TZP-39"
+   },
+   "looks": [
+    "axlesFront"
+   ]
+  },
+  {
+   "name": "line-46-default",
+   "sheet": "fu-b",
+   "cfg": {
+    "model": "TZP-46"
+   },
+   "looks": [
+    "axlesFront"
+   ]
+  },
+  {
+   "name": "line-22-default",
+   "sheet": "fu-b",
+   "cfg": {
+    "model": "TZP-22"
+   },
+   "looks": [
+    "axlesFront"
+   ]
+  }
+ ]
+}

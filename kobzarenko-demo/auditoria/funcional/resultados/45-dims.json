@@ -1,0 +1,182 @@
+[
+ {
+  "pass": 1,
+  "name": "TZP-27 de serie",
+  "cotas3D": [
+   "L 9.1 m",
+   "W 2.7 m",
+   "H 3.49 m",
+   "Body 7.1 m"
+  ],
+  "resumen": "9.1 × 2.7 × 3.49 m",
+  "technical": {
+   "value": "9,100 × 2,695 × 3,490 mm",
+   "status": "Published"
+  }
+ },
+ {
+  "pass": 1,
+  "name": "TZP-27 + 710/50 R26.5",
+  "cotas3D": [
+   "L 9.1 m",
+   "W 2.84 m (est.)",
+   "H 3.63 m (est.)",
+   "Body 7.1 m"
+  ],
+  "resumen": "9.1 × 2.7 × 3.49 m",
+  "technical": {
+   "value": "9,100 × 2,695 × 3,490 mm",
+   "status": "Published"
+  }
+ },
+ {
+  "pass": 1,
+  "name": "TZP-27 + extensiones 380 mm",
+  "cotas3D": [
+   "L 9.1 m",
+   "W 2.7 m",
+   "H 3.87 m (est.)",
+   "Body 7.1 m"
+  ],
+  "resumen": "9.1 × 2.7 × 3.87 m (est.)",
+  "technical": {
+   "value": "9,100 × 2,695 × 3,490 mm",
+   "status": "Published"
+  }
+ },
+ {
+  "pass": 1,
+  "name": "TZP-27 + 710/50 R26.5 + extensiones",
+  "cotas3D": [
+   "L 9.1 m",
+   "W 2.84 m (est.)",
+   "H 4.01 m (est.)",
+   "Body 7.1 m"
+  ],
+  "resumen": "9.1 × 2.7 × 3.87 m (est.)",
+  "technical": {
+   "value": "9,100 × 2,695 × 3,490 mm",
+   "status": "Published"
+  }
+ },
+ {
+  "pass": 1,
+  "name": "TZP-22 + 850/40 R26.5",
+  "cotas3D": [
+   "L 7.63 m",
+   "W 2.99 m (est.)",
+   "H 3.6 m (est.)",
+   "Body 5.65 m"
+  ],
+  "resumen": "7.63 × 2.7 × 3.49 m",
+  "technical": {
+   "value": "7,626 × 2,695 × 3,490 mm",
+   "status": "Published"
+  }
+ },
+ {
+  "pass": 1,
+  "name": "TZP-39 + 650/55 R26.5 + extensiones",
+  "cotas3D": [
+   "L 11.6 m",
+   "W 2.78 m (est.)",
+   "H 4.09 m (est.)",
+   "Body 9.6 m"
+  ],
+  "resumen": "11.6 × 2.7 × 3.95 m (est.)",
+  "technical": {
+   "value": "11,600 × 2,695 × 3,570 mm",
+   "status": "Published"
+  }
+ },
+ {
+  "pass": 2,
+  "name": "TZP-27 de serie",
+  "cotas3D": [
+   "L 9.1 m",
+   "W 2.7 m",
+   "H 3.49 m",
+   "Body 7.1 m"
+  ],
+  "resumen": "9.1 × 2.7 × 3.49 m",
+  "technical": {
+   "value": "9,100 × 2,695 × 3,490 mm",
+   "status": "Published"
+  }
+ },
+ {
+  "pass": 2,
+  "name": "TZP-27 + 710/50 R26.5",
+  "cotas3D": [
+   "L 9.1 m",
+   "W 2.84 m (est.)",
+   "H 3.63 m (est.)",
+   "Body 7.1 m"
+  ],
+  "resumen": "9.1 × 2.7 × 3.49 m",
+  "technical": {
+   "value": "9,100 × 2,695 × 3,490 mm",
+   "status": "Published"
+  }
+ },
+ {
+  "pass": 2,
+  "name": "TZP-27 + extensiones 380 mm",
+  "cotas3D": [
+   "L 9.1 m",
+   "W 2.7 m",
+   "H 3.87 m (est.)",
+   "Body 7.1 m"
+  ],
+  "resumen": "9.1 × 2.7 × 3.87 m (est.)",
+  "technical": {
+   "value": "9,100 × 2,695 × 3,490 mm",
+   "status": "Published"
+  }
+ },
+ {
+  "pass": 2,
+  "name": "TZP-27 + 710/50 R26.5 + extensiones",
+  "cotas3D": [
+   "L 9.1 m",
+   "W 2.84 m (est.)",
+   "H 4.01 m (est.)",
+   "Body 7.1 m"
+  ],
+  "resumen": "9.1 × 2.7 × 3.87 m (est.)",
+  "technical": {
+   "value": "9,100 × 2,695 × 3,490 mm",
+   "status": "Published"
+  }
+ },
+ {
+  "pass": 2,
+  "name": "TZP-22 + 850/40 R26.5",
+  "cotas3D": [
+   "L 7.63 m",
+   "W 2.99 m (est.)",
+   "H 3.6 m (est.)",
+   "Body 5.65 m"
+  ],
+  "resumen": "7.63 × 2.7 × 3.49 m",
+  "technical": {
+   "value": "7,626 × 2,695 × 3,490 mm",
+   "status": "Published"
+  }
+ },
+ {
+  "pass": 2,
+  "name": "TZP-39 + 650/55 R26.5 + extensiones",
+  "cotas3D": [
+   "L 11.6 m",
+   "W 2.78 m (est.)",
+   "H 4.09 m (est.)",
+   "Body 9.6 m"
+  ],
+  "resumen": "11.6 × 2.7 × 3.95 m (est.)",
+  "technical": {
+   "value": "11,600 × 2,695 × 3,570 mm",
+   "status": "Published"
+  }
+ }
+]

@@ -1,0 +1,20 @@
+[
+ {
+  "when": "2026-12-22T20:59:50.093Z",
+  "via": "interfaz escritorio",
+  "status": 201,
+  "accepted": true,
+  "body": {
+   "id": "5eff5e73-5ac7-4296-9d86-4d1be0a4690b"
+  }
+ },
+ {
+  "when": "2026-12-22T21:00:13.788Z",
+  "via": "interfaz celular (total alterado a 1 en el camino)",
+  "status": 201,
+  "accepted": true,
+  "body": {
+   "id": "692af93b-92dd-40ad-8ec9-1c3ad4f6c60e"
+  }
+ }
+]
