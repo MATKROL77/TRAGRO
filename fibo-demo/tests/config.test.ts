@@ -23,7 +23,7 @@ describe('validación del JSON', () => {
     expect(e).toMatch(/defaults\.silo_size/);
   });
   it('el texto del disclaimer es exacto', () => {
-    expect(raw.ui.price.disclaimer).toBe('Reference price in USD, excl. VAT.');
+    expect(raw.ui.price.disclaimer).toBe('Reference price in EUR, excl. VAT.');
   });
 });
 

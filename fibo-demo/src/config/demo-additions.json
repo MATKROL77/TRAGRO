@@ -326,7 +326,7 @@
       "collapse": "Collapse price card",
       "expand": "Expand price card",
       "total_label": "Indicative total",
-      "disclaimer": "Reference price in USD, excl. VAT."
+      "disclaimer": "Reference price in EUR, excl. VAT."
     },
     "summary": {
       "application": "Application",
