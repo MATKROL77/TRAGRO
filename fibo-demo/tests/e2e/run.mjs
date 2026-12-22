@@ -253,7 +253,7 @@ async function desktop(browser) {
   check(await total(page) === '€275,000', `shell interactivo con precio por defecto en ${Date.now() - t0} ms`);
   await ready(page);
   check(await page.evaluate(() => document.documentElement.dataset.scene) === 'ready', `escena 3D lista en ${Date.now() - t0} ms`);
-  check(await page.locator('#price-disclaimer').innerText() === 'Indicative price, subject to confirmation by fibo', 'disclaimer exacto visible');
+  check(await page.locator('#price-disclaimer').innerText() === 'Reference price in USD, excl. VAT.', 'disclaimer exacto visible');
   check(!(await page.locator('#row-fs_application').isVisible()) && !(await page.locator('#row-inliner_config').isVisible()), 'F1200: "Application" e Inliner ocultos');
   check(await page.evaluate(() => JSON.stringify(window.__fibo.collisions())) === '[]', 'F1200 por defecto: ninguna pieza atraviesa otra');
   check((await page.locator('meta[name=robots]').getAttribute('content')).includes('noindex'), 'meta robots noindex');

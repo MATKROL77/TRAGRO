@@ -325,7 +325,8 @@
       "close_details": "Close price details",
       "collapse": "Collapse price card",
       "expand": "Expand price card",
-      "total_label": "Indicative total"
+      "total_label": "Indicative total",
+      "disclaimer": "Reference price in USD, excl. VAT."
     },
     "summary": {
       "application": "Application",

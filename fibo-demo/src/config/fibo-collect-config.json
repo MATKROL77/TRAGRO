@@ -3685,7 +3685,7 @@
       "per_hopper": "per hopper",
       "included": "Included",
       "total": "Total",
-      "disclaimer": "Indicative price, subject to confirmation by fibo",
+      "disclaimer": "Reference price in USD, excl. VAT.",
       "terms": "Ex works, excluding VAT, freight, groundworks and installation.",
       "live_region_update": "Total updated: {total}",
       "option_value": "{label}: {value}",
