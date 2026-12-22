@@ -43,7 +43,7 @@ test.describe('máquinas nuevas', () => {
       await expect(page.locator('.sim')).toBeVisible();
       await act(page, "window.__sp.store.getState().setScene('studio')", 800);
       // consulta: el lead lleva la máquina
-      await page.getByRole('button', { name: 'Pedir cotización' }).first().click();
+      await page.getByRole('button', { name: 'Enviar pedido' }).first().click();
       await page.getByLabel(/Nombre y apellido/).fill('Ana Test');
       await page.getByRole('radio', { name: '500–2000 ha' }).click();
       const popup = page.waitForEvent('popup');

@@ -92,7 +92,7 @@ test.describe('flujo completo', () => {
   test('cotización por WhatsApp valida y arma el mensaje', async ({ page }) => {
     await page.goto('/');
     await waitViewer(page);
-    await page.getByRole('button', { name: 'Pedir cotización' }).click();
+    await page.getByRole('button', { name: 'Enviar pedido' }).click();
     await page.getByRole('button', { name: /Enviar por WhatsApp/ }).click();
     await expect(page.locator('.error').first()).toBeVisible();
     await page.getByLabel(/Nombre y apellido/).fill('Juan Pérez');
