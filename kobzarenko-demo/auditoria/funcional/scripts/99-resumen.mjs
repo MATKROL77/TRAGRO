@@ -10,6 +10,7 @@ const TANDAS = [
   ['30-summary-share', '3 · Summary, Copy y Share (21 configuraciones)'],
   ['40-comparador', '4 · Comparador'],
   ['45-repro', '3/4/9 · Reproducciones: comparador Load/Remove, portapapeles, dimensiones'],
+  ['46-comparador-carga', '4 · Reproducción: aviso al cargar una guardada (pasada 2 cortada)'],
   ['50-visor', '5 · Barra del visor y «See it in action»'],
   ['55-visor-extra', '5 · Visor: tractor oculto verificado por imagen'],
   ['60a-urls', '6 · URLs inválidas (46 casos) y rutas raras'],
@@ -21,8 +22,9 @@ const TANDAS = [
   ['80-movil', '8 · Celular: iPhone 13 y 320/360/390/412 px con toques'],
   ['85-repro-movil', '8 · Reproducción: toques con aviso visible'],
   ['90-tech', '9 · Datos técnicos vs JSON, modelo por modelo'],
-  ['100-aleatorio', '10 · Al azar con semilla: 300 selecciones + 100 recorridas con clics'],
+  ['100-aleatorio-run1', '10 · Al azar con semilla: 300 selecciones (las 100 recorridas con clics quedaron sin completar)'],
   ['110-a11y', '11 · Accesibilidad: axe-core, contraste, foco, roles, zoom'],
+  ['115-a11y-repro', '11 · Reproducciones de accesibilidad'],
   ['120-cabeceras', '12 · Cabeceras y privacidad'],
 ];
 let tot = 0, fail = 0; const rows = [];
@@ -31,7 +33,7 @@ for (const [name, label] of TANDAS) {
   if (!fs.existsSync(p)) { rows.push(`| ${label} | \`${name}\` | — | — | no hay resultado |`); continue; }
   const r = JSON.parse(fs.readFileSync(p, 'utf8'));
   tot += r.checks; fail += r.failed;
-  rows.push(`| ${label} | \`${name.replace('-all', '')}\` | ${r.checks.toLocaleString('es-AR')} | ${r.failed.toLocaleString('es-AR')} | ${r.seconds} s |`);
+  rows.push(`| ${label} | \`${name.replace('-all', '').replace('-run1', '')}\` | ${r.checks.toLocaleString('es-AR')} | ${r.failed.toLocaleString('es-AR')} | ${r.seconds} s |`);
 }
 console.log('| Tanda (ítem de la matriz) | Script | Verificaciones | No pasaron | Duración |\n|---|---|---:|---:|---:|');
 console.log(rows.join('\n'));
