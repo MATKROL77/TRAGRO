@@ -114,17 +114,43 @@ Busqué listas públicas de opciones de Kobzarenko, de sus revendedores en Polon
 
 ## 3. Medidas para el 3D
 
-Publicadas: largo, ancho y alto totales, caja interior 9.600 × 2.300 × 1.950 mm, espesores de chapa, distancia entre ejes 1.525 mm, eje 130 × 2150, medidas de neumáticos, suplementos de 380 mm, cinta de 900 mm, alturas de descarga.
+Publicadas (y respetadas por el modelo; lo comprueba `tests/plan.test.ts`): largo, ancho y alto totales de cada modelo, caja interior (largo por modelo × 2.300 × 1.950 mm), distancia entre ejes (1.810 o 1.525 mm), cantidad de ejes, medidas de las cinco cubiertas, suplementos de 380 mm, sinfín Ø 500 mm con descarga hasta 4,5 m, cinta de 900 mm con pila de 3 m o descarga a 4,5 m con nariz de 1,5 m, ancho de esparcido de 18 y 24 m.
 
-No publicadas: se dibujan mirando las 25 fotos de la ficha (no se guardan en el repo) y se anotan acá a medida que se construye el modelo:
+No publicadas: se dibujaron mirando las fotos de la ficha (no se guardan en el repo). Cada medida está en `src/config/visual-details.json` (ninguna en el código) y hay que confirmarla con Kobzarenko antes de usar el 3D como referencia dimensional:
 
-- alto del piso de la caja y largo de la lanza;
-- forma y bisagras del portón trasero, y cilindros;
-- plataforma frontal con visera de malla y escalera;
-- guardabarros, paragolpes trasero, luces y placas reflectivas;
-- cilindros de la pared corrediza y recorrido de cada etapa;
-- geometría del sinfín, del esparcidor y de las cintas de remolacha (la web tiene texto pero casi no tiene fotos de esos equipos);
-- tractor de escena: genérico, sin marca.
+**Remolque**
+
+- **Alto del piso.** Sale de restar al alto total publicado el alto de la caja y 0,10 m de borde superior y visera (`trailer.top_extra`). Da un piso a 1,44–1,52 m según el modelo.
+- **Largo de la lanza.** Sale del largo total publicado menos el largo de la caja y 0,35 m de voladizo del portón (`trailer.rear_overhang`): el ojal queda donde cierra la cuenta. Altura del ojal 0,55 m (`trailer.hitch_height`).
+- **Posición del tren rodante.** Centro del bogie a 16 % del largo de la caja detrás de su centro (`trailer.bogie_offset_ratio`). No hay cota publicada.
+- **Cubiertas distintas de la de serie.** El remolque sube la diferencia completa de diámetro (con 650/55 R26.5, +14 cm) y el ancho total crece con el ancho de la cubierta. La ficha publica un solo alto y un solo ancho; por eso, con otra cubierta, las cotas de alto y ancho llevan la marca de estimadas.
+- **Trocha.** El ancho total publicado (2,695 m) se toma como el exterior de las cubiertas de serie.
+- **Ejes direccionales.** TZP-39 (de serie): primero y último. Con la opción «steering axle» en los demás modelos: solo el último. Se dibujan girados 7° para que se distingan, con barra de acoplamiento y cilindro.
+- **Suspensión.** Ballestas de 6 hojas con barra de reacción; la hidráulica (TZP-39) con brazo, cilindro y acumulador por rueda. Formas estimadas.
+- **Chasis.** Dos largueros de 320 × 140 mm a 0,5 m del eje, travesaños cada 1,15 m. Estimado.
+- **Caja.** Costillas verticales cada 0,64 m, borde superior de 140 mm, riel inferior, postes traseros de 200 mm y regla de nivel pintada adelante. Chapa lisa: los espesores publicados no se ven a escala.
+- **Suplementos.** Chapa de 380 mm sobre el borde, con la junta marcada y estacas. La forma real no está en las fotos.
+- **Pared corrediza y piso.** La pared arranca a 0,20 m del frente y recorre toda la caja; en la etapa 1 avanza hasta la mitad junto con la mitad delantera del piso, en la etapa 2 sigue sola. Dos cilindros de empuje de Ø 200 mm en el frente. El reparto de recorrido por etapa (mitad y mitad) es un supuesto.
+- **Portón trasero.** Tipo capota, abisagrado arriba, abre 78° con un cilindro por lado. Color antracita (como el chasis). Forma y ángulo estimados.
+- **Frente.** Bastidor con visera de malla, escalera del lado izquierdo y caja de herramientas sobre el chasis.
+- **Guardabarros, luces y paragolpes.** Guardabarros de chapa con faldón y barreros; barra de luces con placas reflectivas y triángulos; paragolpes a 0,52 m. Estimados.
+- **Pie de apoyo.** Telescópico, del lado izquierdo de la lanza; levantado con tractor, apoyado sin tractor.
+- **Lona.** Las opciones «guides» y «platform» se dibujan con la lona cerrada sobre arcos, dentro del alto publicado; en la secuencia se recoge hacia adelante. Con «platform» se agrega una plataforma con baranda en el frente, a 1,15 m del borde.
+- **Juego de cardanes.** Cardán con protector amarillo desde el tractor hasta una caja de mando sobre la lanza. Solo se ve con tractor.
+
+**Equipos traseros** (la web tiene texto pero casi no tiene fotos; son esquemas reconocibles, no planos)
+
+- **Todos menos el portón** llevan una compuerta de guillotina que sube 1,05 m con dos cilindros.
+- **Sinfín de recarga.** Tolva trasera de 0,8 m y caño de Ø 0,5 m inclinado 50°, orientado hacia atrás (en la máquina real puede girar al costado), con boca a 4,5 m.
+- **Esparcidor.** Dos batidores horizontales de Ø 0,56 m con dientes y capota. Con discos: capota cerrada y dos discos de Ø 1,05 m debajo.
+- **Cinta remolachera.** Recta, inclinada 27°, hasta 3 m. **Cargador de remolacha:** tramo a 40° y nariz de 1,5 m hasta 4,5 m.
+
+**Escena**
+
+- **Tractor.** Genérico de 250–300 hp, sin marca ni emblemas, blanco y gris oscuro; distancia entre ejes 3,0 m, ruedas traseras de 2,05 m. Es referencia de escala, no una recomendación de tractor.
+- **Secuencia «See it in action».** Ilustrativa: el equipo no avanza y la carga forma una pila detrás (talud 0,62, alto máximo 2,4 m) con el volumen publicado del modelo. Con los esparcidores se dibuja un abanico de 15 m de largo y el ancho publicado. Tiempos: 2,4 s para abrir, 6,5 s por etapa, 5,2 s de vuelta; no son tiempos reales de descarga.
+- **Carga.** El color cambia con el equipo: silaje (portón), grano (sinfín), estiércol (esparcidores), remolacha (cintas). Solo se ve durante la secuencia.
+- **Campo.** Textura de pasto, cielo fotográfico y árboles lejanos, todos CC0 (`CREDITS.md`). No representa un lugar real.
 
 ## 4. Marca y textos
 

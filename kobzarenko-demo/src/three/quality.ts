@@ -2,7 +2,7 @@
 // Los valores de esta tabla son parámetros de render de la sección D (RENDIMIENTO), no datos de producto.
 
 export type Tier = 'low' | 'medium' | 'high';
-export type QualityChoice = 'auto' | 'low' | 'high';
+export type QualityChoice = 'auto' | 'low' | 'medium' | 'high';
 
 export interface TierSettings {
   tier: Tier;

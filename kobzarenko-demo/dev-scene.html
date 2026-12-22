@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>ATLANT TZP — 3D scene (dev)</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #9ba0ae; }
+      .stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; }
+      .stage canvas { display: block; width: 100%; height: 100%; outline: none; }
+      .stage .labels { position: absolute; inset: 0; pointer-events: none; }
+      .dim-label { font: 600 12px/1 system-ui, sans-serif; color: #1d2a2e; background: rgb(255 255 255 / 0.94); border: 1px solid #c9cfd2; border-radius: 6px; padding: 4px 6px; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div class="stage" id="stage"></div>
+    <script type="module" src="/src/three/dev-scene.ts"></script>
+  </body>
+</html>

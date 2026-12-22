@@ -1628,13 +1628,13 @@
           "el": 4,
           "az_portrait": -112,
           "el_portrait": 6,
-          "fill": 1
+          "fill": 0.82
         },
         "hitch": {
-          "az": -42,
-          "el": 14,
-          "az_portrait": -42,
-          "el_portrait": 14,
+          "az": -97,
+          "el": 24,
+          "az_portrait": -97,
+          "el_portrait": 30,
           "fill": 1
         },
         "action": {
@@ -1691,8 +1691,8 @@
       "rib_w": 0.09,
       "rib_d": 0.07,
       "top_rail": 0.14,
-      "bottom_rail_h": 0.2,
-      "bottom_rail_drop": 0.14,
+      "bottom_rail_h": 0.18,
+      "bottom_rail_drop": 0.1,
       "bottom_rail_d": 0.09,
       "rear_post_w": 0.2,
       "floor_t": 0.06,
@@ -1715,15 +1715,16 @@
       "ram_len": 1.05,
       "wall_gap": 0.2,
       "wall_t": 0.1,
-      "ladder_z": 0.8,
+      "ladder_z": 0.85,
       "ladder_w": 0.42,
       "rung_pitch": 0.3,
       "ladder_foot_y": 0.75,
       "gate_open_deg": 78,
       "gate_lower": 0.8,
-      "gate_cyl_d": 0.09,
+      "gate_cyl_d": 0.11,
       "gate_sheet": 0.04,
       "slide_gate_t": 0.05,
+      "slide_gate_lift": 1.05,
       "fender_t": 0.03,
       "fender_gap": 0.1,
       "fender_arc_deg": 95,
@@ -1786,7 +1787,7 @@
       "front_tyre_d": 1.6,
       "front_tyre_w": 0.6,
       "front_rim_d": 0.76,
-      "rear_track_z": 1,
+      "rear_track_z": 1.02,
       "front_track_z": 0.98,
       "hitch_back": 1.22,
       "cab_len": 1.8,
@@ -1812,9 +1813,9 @@
     "field": {
       "radius": 2600,
       "texture_tile": 15,
-      "tree_min": 150,
-      "tree_max": 520,
-      "tree_count": 170,
+      "tree_min": 260,
+      "tree_max": 720,
+      "tree_count": 220,
       "contact_opacity": 0.45,
       "studio_radius": 60
     },
@@ -1828,8 +1829,8 @@
       "pile_slope": 0.62,
       "pile_max_h": 2.4,
       "pile_aspect": 1.25,
-      "lump": 0.11,
-      "particles": 200
+      "lump": 0.1,
+      "particles": 320
     }
   },
   "steps": [

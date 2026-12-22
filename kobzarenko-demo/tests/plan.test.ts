@@ -1,73 +1,133 @@
+// Plan geométrico del semirremolque: medidas publicadas, ejes, cubiertas, suplementos y equipos traseros.
 import { describe, expect, it } from 'vitest';
-import { CONFIG } from '../src/config';
-import { normalize } from '../src/core/rules';
-import { computePlan } from '../src/three/plan';
+import raw from '../src/config/kobzarenko-config.json';
+import type { KzConfig, Selection } from '../src/config/types';
+import { pileHeightAt } from '../src/three/action-plan';
+import { computePlan, pileVolume, solvePile } from '../src/three/plan';
 
-const plan = (input: Record<string, unknown>) => computePlan(CONFIG, normalize(CONFIG, input as never).selection);
+const cfg = raw as unknown as KzConfig;
+const sel = (o: Selection = {}): Selection => ({ ...cfg.defaults, ...o });
+const UNITS = ['tailgate', 'reloading_auger', 'manure_spreader', 'manure_spreader_discs', 'beet_clamp', 'beet_reloader'];
+const TOL = 0.02;
 
-describe('plan de la escena', () => {
-  it('cinta: largo en planta = √(L² − Δh²) y kiosco relativo al fin de la cinta', () => {
-    const p = plan({});
-    const dh = 2.2 - 0.6;
-    expect(p.conveyor.planLength).toBeCloseTo(Math.sqrt(100 - dh * dh), 6);
-    // la cinta nace bajo la compuerta del mezclador (conveyor_inlet.x = 0, supuesto de demo-additions)
-    expect(p.conveyor.endX).toBeCloseTo(0.0 + Math.sqrt(100 - dh * dh), 6);
-    expect(p.kiosk.x).toBeCloseTo(p.conveyor.endX - 3.52, 6);
-    expect(p.kiosk.z).toBe(5.0);
-    expect(p.lane.x).toBeCloseTo(p.conveyor.endX, 6);
-  });
+describe('plan del remolque', () => {
+  for (const m of cfg.models) {
+    it(`${m.id}: largo, ancho y alto de la configuración base = publicados (±2 %)`, () => {
+      const p = computePlan(cfg, sel({ model: m.id }));
+      expect(Math.abs(p.dims.length - m.length_m) / m.length_m).toBeLessThan(TOL);
+      expect(Math.abs(p.dims.width - m.width_m) / m.width_m).toBeLessThan(TOL);
+      expect(Math.abs(p.dims.height - m.height_m) / m.height_m).toBeLessThan(TOL);
+      expect(p.dims.bodyLength).toBeCloseTo(m.body.length_m, 6);
+      // la caja mide lo publicado por dentro
+      expect(p.body.x1 - p.body.x0).toBeCloseTo(m.body.length_m, 6);
+      expect(2 * p.body.halfIn).toBeCloseTo(m.body.width_m, 6);
+      expect(p.body.rimY - p.body.floorY).toBeCloseTo(m.body.height_m, 6);
+      // el ojal queda adelante de la caja y el portón no sobresale más que el voladizo declarado
+      expect(p.drawbar.eyeX).toBeGreaterThan(p.body.x1 + 0.8);
+      expect(p.drawbar.eyeX - p.rearMost).toBeCloseTo(m.length_m, 2);
+    });
 
-  it('la caja de carga del vehículo queda bajo la salida', () => {
-    for (const model of ['F1200', 'FP1200']) {
-      const p = plan({ model });
-      const v = CONFIG.parts.site.reference_vehicle;
-      const bed = CONFIG.visual_details.pickup.bed_length;
-      const rear = p.vehicle.z - p.vehicle.dir * v.l / 2;
-      const bedCenter = rear + p.vehicle.dir * bed / 2;
-      expect(bedCenter).toBeCloseTo(p.conveyor.inlet.z, 6);
-      // la salida (fin de la cinta, en X) cae centrada a lo ancho de la caja
-      expect(p.vehicle.x).toBeCloseTo(p.conveyor.endX, 6);
+    it(`${m.id}: ejes con la separación publicada, bajo la caja y sin pisarse`, () => {
+      const p = computePlan(cfg, sel({ model: m.id }));
+      expect(p.axles).toHaveLength(m.axles);
+      for (let i = 1; i < p.axles.length; i++) expect(Math.abs(p.axles[i].x - p.axles[i - 1].x)).toBeCloseTo(m.axle_spacing_m.value, 6);
+      for (const a of p.axles) {
+        expect(a.x - p.tyre.r).toBeGreaterThan(p.body.x0);
+        expect(a.x + p.tyre.r).toBeLessThan(p.body.x1);
+      }
+      expect(m.axle_spacing_m.value).toBeGreaterThan(2 * p.tyre.r);
+      // la cubierta entra debajo de la caja
+      expect(2 * p.tyre.r).toBeLessThan(p.body.floorY);
+    });
+  }
+
+  it('los suplementos suman 0,38 m de alto y el volumen publicado', () => {
+    for (const m of cfg.models) {
+      const a = computePlan(cfg, sel({ model: m.id })), b = computePlan(cfg, sel({ model: m.id, extensions: true }));
+      expect(b.dims.height - a.dims.height).toBeCloseTo(cfg.shared.extensions_height_m.value, 6);
+      expect(b.body.topY - a.body.topY).toBeCloseTo(cfg.shared.extensions_height_m.value, 6);
+      expect(a.volume).toBe(m.volume_m3);
+      expect(b.volume).toBe(m.volume_ext_m3);
     }
   });
 
-  it('mini mix: salida a 3,6 m', () => {
-    expect(plan({ minimix_kit: true }).conveyor.outletY).toBe(3.6);
-  });
-
-  it('laterales extendidos: borde a 3,1 m solo en F/FS', () => {
-    expect(plan({ hopper_extended_sides: true }).rimTop).toBe(3.1);
-    expect(plan({ model: 'FP1200', hopper_extended_sides: true }).rimTop).toBe(2.6);
-  });
-
-  it('canaleta telescópica: el tanque se corre 2 m en −X', () => {
-    expect(plan({ telescopic_chute: true }).tank.x).toBeCloseTo(plan({}).tank.x - 2, 6);
-  });
-
-  it('el tanque nunca invade la planta (F2200, FP2200)', () => {
-    for (const model of ['F2200', 'FP2200', 'FS1200']) {
-      const p = plan({ model });
-      expect(p.tank.x + p.tank.sizeX / 2).toBeLessThanOrEqual(-p.plantHalfWidth);
+  it('cada cubierta usa su diámetro y su ancho; las más grandes levantan el remolque', () => {
+    for (const [id, t] of Object.entries(cfg.shared.tyres)) {
+      for (const m of cfg.models) {
+        const p = computePlan(cfg, sel({ model: m.id, tyres: id }));
+        expect(p.tyre.r).toBeCloseTo(t.diameter_m / 2, 6);
+        expect(p.tyre.w).toBeCloseTo(t.width_m, 6);
+        expect(p.tyre.rim).toBeLessThan(p.tyre.r);
+        const std = cfg.shared.tyres[String(cfg.defaults.tyres)];
+        expect(p.lift).toBeCloseTo(t.diameter_m - std.diameter_m, 6);
+        expect(p.dims.height).toBeCloseTo(m.height_m + p.lift, 6);
+        expect(2 * p.tyre.r).toBeLessThan(p.body.floorY - 0.02);
+        expect(m.axle_spacing_m.value).toBeGreaterThan(2 * p.tyre.r + 0.05);
+      }
     }
   });
 
-  it('Inliner: largo de caja = cinta ÷ cajas, desde start_z', () => {
-    const p = plan({ model: 'FP1800', inliner_config: '10x8' });
-    expect(p.inliner!.boxLength).toBeCloseTo(23.5 / 8, 6);
-    expect(p.inliner!.startZ).toBe(5.2);
-    expect(p.content.zMax).toBeGreaterThanOrEqual(5.2 + 23.5);
+  it('ejes direccionales: de serie en TZP-39 (primero y último); con la opción, el último', () => {
+    const p39 = computePlan(cfg, sel({ model: 'TZP-39' }));
+    expect(p39.axles.map((a) => a.steer !== 0)).toEqual([true, false, true]);
+    // giran en sentidos opuestos (el remolque sigue la huella del tractor)
+    expect(Math.sign(p39.axles[0].steer)).toBe(-Math.sign(p39.axles[2].steer));
+    const p35 = computePlan(cfg, sel({ model: 'TZP-35-3' }));
+    expect(p35.axles.some((a) => a.steer !== 0)).toBe(false);
+    const p35s = computePlan(cfg, sel({ model: 'TZP-35-3', steering_axle: true }));
+    expect(p35s.axles.map((a) => a.steer !== 0)).toEqual([false, false, true]);
+    expect(computePlan(cfg, sel({ model: 'TZP-39', suspension: 'hydraulic' })).hydraulic).toBe(true);
+    expect(p39.hydraulic).toBe(false);
   });
 
-  it('losa = envolvente + 1,5 m y silo según variante', () => {
-    const p = plan({ silo_size: '57' });
-    expect(p.pad.xMin).toBeCloseTo(p.content.xMin - 1.5, 6);
-    expect(p.silo.variant.diameter).toBe(2.75);
-    expect(p.maxHeight).toBeCloseTo(13.3 + 1.1, 6);
+  it('equipos traseros con las medidas publicadas', () => {
+    const S = cfg.shared;
+    for (const m of cfg.models) {
+      const auger = computePlan(cfg, sel({ model: m.id, rear_unit: 'reloading_auger' })).rear;
+      const [base, tip] = auger.path;
+      expect(Math.hypot(tip.x - base.x, tip.y - base.y)).toBeLessThanOrEqual(S.auger.length + 1e-6);
+      expect(auger.outlet.y).toBeLessThanOrEqual(S.auger.unloading_height + 1e-6);
+      expect(auger.outlet.y).toBeGreaterThan(S.auger.unloading_height - 1.2);
+      const clamp = computePlan(cfg, sel({ model: m.id, rear_unit: 'beet_clamp' })).rear;
+      expect(clamp.path).toHaveLength(2);
+      expect(clamp.outlet.y).toBeGreaterThanOrEqual(S.beet_conveyor.clamp_height);
+      expect(clamp.pile.h).toBeLessThanOrEqual(S.beet_conveyor.clamp_height + 1e-6);
+      const rel = computePlan(cfg, sel({ model: m.id, rear_unit: 'beet_reloader' })).rear;
+      expect(rel.path).toHaveLength(3);
+      expect(rel.outlet.y).toBeLessThanOrEqual(S.beet_conveyor.reloader_height + 0.5);
+      expect(Math.hypot(rel.path[2].x - rel.path[1].x, rel.path[2].y - rel.path[1].y)).toBeCloseTo(S.beet_conveyor.reloader_nose, 1);
+      const sp = computePlan(cfg, sel({ model: m.id, rear_unit: 'manure_spreader' })).rear;
+      const spd = computePlan(cfg, sel({ model: m.id, rear_unit: 'manure_spreader_discs' })).rear;
+      expect(sp.drop).toBe('fan');
+      expect(2 * sp.fan.halfWidth).toBeCloseTo(S.spreading_width_m.standard, 6);
+      expect(2 * spd.fan.halfWidth).toBeCloseTo(S.spreading_width_m.max, 6);
+    }
+    for (const u of UNITS) expect(computePlan(cfg, sel({ rear_unit: u })).unit).toBe(u);
   });
 
-  it('generador por kVA según mezclador e IBC por bomba', () => {
-    const p = plan({ model: 'F1800', generator: true, additive_pumps: 3 });
-    expect(p.generator!.kva).toBe(100);
-    expect(p.ibcs).toHaveLength(3);
-    expect(p.ibcs[1].z - p.ibcs[0].z).toBeCloseTo(1.3, 6);
+  it('la pila de la descarga tiene el volumen de la caja y no supera el alto máximo', () => {
+    const A = cfg.visual_details.action, T = cfg.visual_details.trailer;
+    for (const m of cfg.models) for (const ext of [false, true]) {
+      const p = computePlan(cfg, sel({ model: m.id, extensions: ext }));
+      expect(pileVolume(p.rear.pile)).toBeCloseTo(p.volume, 3);
+      expect(p.rear.pile.h).toBeLessThanOrEqual(A.pile_max_h + 1e-9);
+      // queda detrás del remolque: el borde apenas entra bajo el voladizo y no llega al paragolpes
+      expect(p.rear.pile.x).toBeLessThan(p.rear.rearX);
+      expect(pileHeightAt(p, 1, p.body.x0, 0)).toBeLessThan(T.bumper_y - T.bumper_h / 2);
+    }
+    const s = solvePile(10, 0.6, 1.2, 9);
+    expect(s.h / s.rz).toBeCloseTo(0.6, 6);
+    expect(pileVolume(s)).toBeCloseTo(10, 6);
+  });
+
+  it('el tractor queda enganchado al ojal, adelante del remolque', () => {
+    const TR = cfg.visual_details.tractor;
+    for (const m of cfg.models) {
+      const p = computePlan(cfg, sel({ model: m.id }));
+      expect(p.tractor.x - TR.hitch_back).toBeCloseTo(p.drawbar.eyeX, 6);
+      // la rueda trasera del tractor no toca el frente de la caja
+      expect(p.tractor.x - TR.rear_tyre_d / 2).toBeGreaterThan(p.body.x1 + 0.4);
+      expect(p.fullBox.xMax).toBeGreaterThan(p.trailerBox.xMax);
+    }
   });
 });

@@ -45,6 +45,7 @@ export interface Plan {
   chassis: { top: number; bottom: number; x0: number; x1: number };
   drawbar: { rootX: number; eyeX: number; eyeY: number; standX: number };
   fender: { gap: number; top: number };
+  lightBarY: number;
   toolbox: Box3;
   rear: RearPlan;
   /** Medidas que muestran las cotas: remolque sin el equipo trasero opcional. */
@@ -87,7 +88,7 @@ function steeredAxles(model: Model, sel: Selection): boolean[] {
 }
 
 export function computePlan(cfg: KzConfig, sel: Selection): Plan {
-  const V = cfg.visual_details, T = V.trailer, R = V.rear, A = V.action, TR = V.tractor;
+  const V = cfg.visual_details, T = V.trailer, TR = V.tractor;
   const model = modelOf(cfg, sel);
   const unit = (typeof sel.rear_unit === 'string' ? sel.rear_unit : 'tailgate') as RearUnit;
   const ext = sel.extensions === true;
@@ -106,7 +107,7 @@ export function computePlan(cfg: KzConfig, sel: Selection): Plan {
   const rimY = floorY + model.body.height_m;
   const topY = rimY + extH;
   const halfIn = model.body.width_m / 2;
-  const halfOut = halfIn + T.wall + T.rib_d + T.top_rail - T.rib_d - 0.02;
+  const halfOut = halfIn + T.wall + T.rib_d + 0.02;
   const wallX = x1 - T.wall_gap;
   const travel = wallX - T.wall_t - x0 - 0.15;
 
@@ -129,6 +130,7 @@ export function computePlan(cfg: KzConfig, sel: Selection): Plan {
   const gap = Math.max(0.02, Math.min(T.fender_gap, railUnder - 2 * tyre.r - T.fender_t - 0.004));
   const fender = { gap, top: 2 * tyre.r + gap + T.fender_t };
 
+  const lightBarY = Math.min(T.light_bar_y, chassis.bottom - T.light_bar_h / 2 - 0.02);
   const firstAxle = axles[0].x;
   const tbX = Math.min(x1 - 0.6 - T.toolbox_l, firstAxle + tyre.r + 0.75);
   const toolbox: Box3 = { name: 'toolbox', xMin: tbX, xMax: tbX + T.toolbox_l, yMin: chassis.bottom - T.toolbox_h + 0.12, yMax: chassis.bottom + 0.12, zMin: -halfOut + 0.03, zMax: -halfOut + 0.03 + T.toolbox_d };
@@ -140,14 +142,13 @@ export function computePlan(cfg: KzConfig, sel: Selection): Plan {
   const tractor = { x: tractorX, frontX: tractorX + TR.wheelbase + TR.front_tyre_d / 2 + TR.weight_len + 0.35, halfW: TR.rear_track_z + TR.rear_tyre_w / 2, height: TR.roof_y };
   const width = Math.max(2 * halfOut, 2 * wheelZ + tyre.w);
   const dims = { length: model.length_m, width, height: model.height_m + lift + extH, bodyLength: len };
-  const half = Math.max(width / 2, rear.drop === 'pile' ? 0 : 0);
+  const half = width / 2;
   const trailerBox: Box2 = { xMin: rear.rearX, xMax: eyeX + T.eye_r, zMin: -half, zMax: half };
   const fullBox: Box2 = { xMin: rear.rearX, xMax: tractor.frontX, zMin: -Math.max(half, tractor.halfW), zMax: Math.max(half, tractor.halfW) };
-  void A;
   return {
     model, unit, ext, cover, shaft: sel.shaft_set === true, hydraulic: sel.suspension === 'hydraulic', tyre, lift, wheelZ, axles,
     body: { x0, x1, halfIn, halfOut, floorY, rimY, topY, wallX, travel, midX: (x0 + x1) / 2 },
-    chassis, drawbar, fender, toolbox, rear, dims, rearMost: rear.rearX, maxHeight: Math.max(dims.height, rear.topY), tractor, volume, trailerBox, fullBox,
+    chassis, drawbar, fender, lightBarY, toolbox, rear, dims, rearMost: rear.rearX, maxHeight: Math.max(dims.height, rear.topY), tractor, volume, trailerBox, fullBox,
   };
 }
 
@@ -155,9 +156,10 @@ interface RearCtx { x0: number; floorY: number; rimY: number; topY: number; half
 
 function rearPlan(cfg: KzConfig, unit: RearUnit, b: RearCtx): RearPlan {
   const V = cfg.visual_details, T = V.trailer, R = V.rear, A = V.action, S = cfg.shared;
-  const pileAt = (outlet: P3, maxH: number, back: number): PileShape => {
-    const s = solvePile(b.volume, A.pile_slope, A.pile_aspect, Math.min(A.pile_max_h, maxH));
-    return { ...s, x: outlet.x - back - s.rx * 0.9, z: outlet.z };
+  /** Pila con la cima `back` m detrás de la salida; con `edge`, con el borde delantero a esa distancia. */
+  const pileAt = (outlet: P3, maxH: number, back: number, edge = false): PileShape => {
+    const s = solvePile(b.volume, A.pile_slope, A.pile_aspect, maxH);
+    return { ...s, x: outlet.x - back - (edge ? s.rx * 0.9 : 0), z: outlet.z };
   };
   const none = { length: 0, halfWidth: 0 };
   switch (unit) {
@@ -169,7 +171,7 @@ function rearPlan(cfg: KzConfig, unit: RearUnit, b: RearCtx): RearPlan {
       const length = Math.min(S.auger.length, (tipY - base.y) / Math.sin(a));
       const tip: P3 = { x: base.x - Math.cos(a) * length, y: base.y + Math.sin(a) * length, z: 0 };
       const outlet: P3 = { x: tip.x - S.auger.diameter * 0.55, y: tip.y - R.spout_len, z: 0 };
-      return { unit, rearX: outlet.x - S.auger.diameter * 0.6, topY: tip.y + S.auger.diameter * 0.6, outlet, path: [base, tip], drop: 'pile', pile: pileAt(outlet, outlet.y - 0.9, 0.2), fan: none, load: 'grain' };
+      return { unit, rearX: outlet.x - S.auger.diameter * 0.6, topY: tip.y + S.auger.diameter * 0.6, outlet, path: [base, tip], drop: 'pile', pile: pileAt(outlet, Math.min(A.pile_max_h * 1.3, outlet.y - 0.9), 0.3), fan: none, load: 'grain' };
     }
     case 'manure_spreader':
     case 'manure_spreader_discs': {
@@ -191,13 +193,13 @@ function rearPlan(cfg: KzConfig, unit: RearUnit, b: RearCtx): RearPlan {
       let end = head;
       if (reloader) { end = { x: head.x - S.beet_conveyor.reloader_nose, y: head.y - 0.12, z: 0 }; path.push(end); }
       const outlet: P3 = { x: end.x - R.roller_d * 0.6, y: end.y - 0.1, z: 0 };
-      const maxH = reloader ? outlet.y - 1.0 : S.beet_conveyor.clamp_height;
-      return { unit, rearX: outlet.x - 0.1, topY: Math.max(b.topY, headY + R.conveyor_side_h + 0.1), outlet, path, drop: 'pile', pile: pileAt(outlet, maxH, reloader ? 0.2 : -1.2), fan: none, load: 'beet' };
+      const maxH = reloader ? Math.min(A.pile_max_h * 1.3, outlet.y - 1.0) : S.beet_conveyor.clamp_height;
+      return { unit, rearX: outlet.x - 0.1, topY: Math.max(b.topY, headY + R.conveyor_side_h + 0.1), outlet, path, drop: 'pile', pile: pileAt(outlet, maxH, 0.5), fan: none, load: 'beet' };
     }
     default: {
       const outlet: P3 = { x: b.x0 - 0.05, y: b.floorY, z: 0 };
       const rearX = b.x0 - T.rear_overhang;
-      return { unit: 'tailgate', rearX, topY: b.topY, outlet, path: [], drop: 'pile', pile: pileAt({ ...outlet, x: rearX }, A.pile_max_h, -0.4), fan: none, load: 'silage' };
+      return { unit: 'tailgate', rearX, topY: b.topY, outlet, path: [], drop: 'pile', pile: pileAt({ ...outlet, x: rearX }, A.pile_max_h, -0.4, true), fan: none, load: 'silage' };
     }
   }
 }
@@ -207,10 +209,10 @@ export function collisionBoxes(cfg: KzConfig, plan: Plan, withTractor = true): B
   const V = cfg.visual_details, T = V.trailer, TR = V.tractor;
   const p = plan, b = p.body, out: Box3[] = [];
   const box = (name: string, xMin: number, xMax: number, yMin: number, yMax: number, zMin: number, zMax: number) => out.push({ name, xMin, xMax, yMin, yMax, zMin, zMax });
-  box('body', b.x0, b.x1, b.floorY - T.floor_t, b.topY, -b.halfOut, b.halfOut);
+  box('body', b.x0, b.x1, b.floorY - T.floor_t, b.topY, -b.halfIn - T.wall, b.halfIn + T.wall);
   box('chassis', p.chassis.x0, p.chassis.x1, p.chassis.bottom, p.chassis.top, -(T.rail_z + T.rail_w / 2), T.rail_z + T.rail_w / 2);
-  box('siderail:L', b.x0, b.x1, b.floorY - T.bottom_rail_drop, b.floorY, -b.halfOut, -b.halfIn);
-  box('siderail:R', b.x0, b.x1, b.floorY - T.bottom_rail_drop, b.floorY, b.halfIn, b.halfOut);
+  box('siderail:L', b.x0, b.x1, b.floorY - T.bottom_rail_drop, b.floorY, -b.halfOut, -b.halfIn - T.wall);
+  box('siderail:R', b.x0, b.x1, b.floorY - T.bottom_rail_drop, b.floorY, b.halfIn + T.wall, b.halfOut);
   p.axles.forEach((a, i) => {
     for (const s of [-1, 1]) {
       const z = s * p.wheelZ, name = `wheel:${i}:${s < 0 ? 'L' : 'R'}`;
@@ -220,7 +222,7 @@ export function collisionBoxes(cfg: KzConfig, plan: Plan, withTractor = true): B
   });
   out.push(p.toolbox);
   box('stand', p.drawbar.standX - T.stand_tube, p.drawbar.standX + T.stand_tube, withTractor ? T.stand_raise : 0, p.chassis.bottom, -T.rail_z - T.stand_tube * 2, -T.rail_z + 0.02);
-  box('lightbar', b.x0 + 0.04, b.x0 + 0.16, T.light_bar_y - T.light_bar_h / 2, T.light_bar_y + T.light_bar_h / 2, -b.halfOut, b.halfOut);
+  box('lightbar', b.x0 + 0.04, b.x0 + 0.14, p.lightBarY - T.light_bar_h / 2, p.lightBarY + T.light_bar_h / 2, -b.halfOut, b.halfOut);
   box('bumper', b.x0 - 0.02, b.x0 + 0.1, T.bumper_y - T.bumper_h / 2, T.bumper_y + T.bumper_h / 2, -b.halfOut + 0.1, b.halfOut - 0.1);
   const r = p.rear;
   if (r.unit === 'tailgate') box('rear:tailgate', r.rearX, b.x0 - 0.005, b.floorY - 0.1, b.topY + 0.05, -b.halfOut, b.halfOut);
@@ -234,7 +236,7 @@ export function collisionBoxes(cfg: KzConfig, plan: Plan, withTractor = true): B
       box(`tractor:rear:${s}`, t.x - TR.rear_tyre_d / 2, t.x + TR.rear_tyre_d / 2, 0, TR.rear_tyre_d, s * TR.rear_track_z - TR.rear_tyre_w / 2, s * TR.rear_track_z + TR.rear_tyre_w / 2);
       box(`tractor:front:${s}`, t.x + TR.wheelbase - TR.front_tyre_d / 2, t.x + TR.wheelbase + TR.front_tyre_d / 2, 0, TR.front_tyre_d, s * TR.front_track_z - TR.front_tyre_w / 2, s * TR.front_track_z + TR.front_tyre_w / 2);
     }
-    box('tractor:cab', t.x + TR.cab_x - TR.cab_len / 2, t.x + TR.cab_x + TR.cab_len / 2, TR.cab_base_y, TR.roof_y, -TR.cab_w / 2, TR.cab_w / 2);
+    box('tractor:cab', t.x + TR.cab_x - TR.cab_len / 2, t.x + TR.cab_x + TR.cab_len / 2, TR.rear_tyre_d + 0.06, TR.roof_y, -TR.cab_w / 2, TR.cab_w / 2);
     box('tractor:chassis', t.x - 0.5, t.x + TR.wheelbase + 0.4, TR.chassis_y, TR.chassis_y + TR.chassis_h, -TR.chassis_w / 2, TR.chassis_w / 2);
   }
   if (p.cover === 'platform') box('platform', b.x1 + 0.005, b.x1 + T.platform_depth, b.rimY - T.platform_drop - 0.05, b.rimY - T.platform_drop + T.platform_rail, -b.halfIn, b.halfIn);

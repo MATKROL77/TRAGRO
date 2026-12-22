@@ -1,7 +1,7 @@
 // Kit de construcción procedural: junta piezas estáticas por material (mergeGeometries)
 // y piezas repetidas en InstancedMesh.
 import {
-  BoxGeometry, BufferGeometry, CylinderGeometry, Euler, Float32BufferAttribute, Group, InstancedMesh, Matrix4, Mesh, Quaternion, Vector3, type Object3D,
+  BoxGeometry, BufferGeometry, CylinderGeometry, Euler, ExtrudeGeometry, Group, InstancedMesh, LatheGeometry, Matrix4, Mesh, Quaternion, Shape, Vector2, Vector3,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -111,6 +111,31 @@ export class Kit {
 
   mesh(m: Mesh): void { this.extra.push(m); }
 
+  /** Chapa entre dos puntos del plano XY (vista lateral): espesor `t`, ancho `depth` en Z, centrada en `z`. */
+  slab(mat: MatKey, a: [number, number], b: [number, number], t: number, depth: number, z = 0, opts?: PartOpts): void {
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    this.add(new BoxGeometry(Math.hypot(dx, dy), t, depth), mat, mat4((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z, 0, 0, Math.atan2(dy, dx)), opts);
+  }
+
+  /** Polígono del plano XY extruido en Z (cachas, cartelas, perfiles): centrado en `z`. */
+  prism(mat: MatKey, pts: [number, number][], depth: number, z = 0, opts?: PartOpts): void {
+    const sh = new Shape(pts.map(([x, y]) => new Vector2(x, y)));
+    const g = new ExtrudeGeometry(sh, { depth, bevelEnabled: false });
+    g.translate(0, 0, z - depth / 2);
+    this.add(g, mat, undefined, opts);
+  }
+
+  /** Sector de corona en el plano XY (guardabarros): radios r0–r1, ángulos a0–a1 (rad), extruido `depth` en Z. */
+  arc(mat: MatKey, cx: number, cy: number, r0: number, r1: number, a0: number, a1: number, depth: number, z = 0, opts?: PartOpts): void {
+    const sh = new Shape();
+    sh.absarc(0, 0, r1, a0, a1, false);
+    sh.absarc(0, 0, r0, a1, a0, true);
+    sh.closePath();
+    const g = new ExtrudeGeometry(sh, { depth, bevelEnabled: false, curveSegments: Math.max(6, Math.round(this.segs / 2)) });
+    g.translate(cx, cy, z - depth / 2);
+    this.add(g, mat, undefined, opts);
+  }
+
   build(name: string): Group {
     const group = new Group();
     group.name = name;
@@ -149,87 +174,29 @@ export class Kit {
   }
 }
 
-/**
- * Tolva/caja: paredes rectas desde el borde hasta topY − straight y luego tronco de pirámide invertido
- * hasta la boca (outletW × outletL) a outletY. Abierta arriba, doble cara. Centrada en X/Z.
- */
-export function hopperGeometry(wx: number, lz: number, topY: number, straight: number, outletY: number, outletW: number, outletL: number): BufferGeometry {
-  const pos: number[] = [];
-  const uv: number[] = [];
-  const hx = wx / 2, hz = lz / 2, ox = outletW / 2, oz = outletL / 2;
-  const yb = topY - straight;
-  const quad = (a: Vec, b: Vec, c: Vec, d: Vec) => {
-    pos.push(...a, ...b, ...c, ...a, ...c, ...d);
-    uv.push(0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0);
-  };
-  // paredes rectas (normales hacia afuera: orden antihorario visto desde afuera)
-  quad([-hx, topY, hz], [hx, topY, hz], [hx, yb, hz], [-hx, yb, hz]); // +Z... (doble cara igual)
-  quad([hx, topY, -hz], [-hx, topY, -hz], [-hx, yb, -hz], [hx, yb, -hz]);
-  quad([hx, topY, hz], [hx, topY, -hz], [hx, yb, -hz], [hx, yb, hz]);
-  quad([-hx, topY, -hz], [-hx, topY, hz], [-hx, yb, hz], [-hx, yb, -hz]);
-  // embudo
-  quad([-hx, yb, hz], [hx, yb, hz], [ox, outletY, oz], [-ox, outletY, oz]);
-  quad([hx, yb, -hz], [-hx, yb, -hz], [-ox, outletY, -oz], [ox, outletY, -oz]);
-  quad([hx, yb, hz], [hx, yb, -hz], [ox, outletY, -oz], [ox, outletY, oz]);
-  quad([-hx, yb, -hz], [-hx, yb, hz], [-ox, outletY, oz], [-ox, outletY, -oz]);
-  // fondo (boca cerrada por la compuerta)
-  quad([-ox, outletY, oz], [ox, outletY, oz], [ox, outletY, -oz], [-ox, outletY, -oz]);
-  const g = new BufferGeometry();
-  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
-  g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
-  g.computeVertexNormals();
-  return g;
+
+
+/** Cuerpo de revolución alrededor del eje Z (ruedas): perfil [radio, posición axial]. */
+export function latheZ(profile: [number, number][], segs: number): BufferGeometry {
+  return new LatheGeometry(profile.map(([r, a]) => new Vector2(r, a)), segs).rotateX(Math.PI / 2);
 }
 
-/** Montículo de áridos: plano con domo suave (para el interior de tolvas y cajas). */
-export function heapGeometry(wx: number, lz: number, rise: number, segs: number): BufferGeometry {
-  const pos: number[] = [];
-  const uv: number[] = [];
-  const idx: number[] = [];
-  for (let j = 0; j <= segs; j++) for (let i = 0; i <= segs; i++) {
-    const u = i / segs, v = j / segs;
-    const x = (u - 0.5) * wx, z = (v - 0.5) * lz;
-    const r = Math.min(1, Math.hypot((u - 0.5) * 2, (v - 0.5) * 2));
-    const n = Math.sin(i * 1.7 + j * 2.3) * 0.02 + Math.cos(i * 2.9 - j * 1.1) * 0.015;
-    pos.push(x, rise * (1 - r * r) + n * rise * 4, z);
-    uv.push(u * wx, v * lz);
+/** Barra cilíndrica que cambia con la pose (vástagos y cilindros hidráulicos): se ubica con `aim`. */
+export function strut(lib: MaterialLib, tier: TierSettings, mat: MatKey, r: number): Mesh {
+  const m = new Mesh(new CylinderGeometry(r, r, 1, 10, 1), lib.m[mat]);
+  m.castShadow = tier.shadows;
+  m.matrixAutoUpdate = false;
+  m.name = `strut:${mat}`;
+  return m;
+}
+
+/** Lleva una barra de `strut` de a hasta b; con `length`, mide eso desde a hacia b (camisa del cilindro). */
+export function aim(m: Mesh, a: Vec, b: Vec, length?: number): void {
+  let e = b;
+  if (length !== undefined) {
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1, k = length / d;
+    e = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
   }
-  for (let j = 0; j < segs; j++) for (let i = 0; i < segs; i++) {
-    const a = j * (segs + 1) + i, b = a + 1, c = a + segs + 1, d = c + 1;
-    idx.push(a, c, b, b, c, d);
-  }
-  const g = new BufferGeometry();
-  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
-  g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
-  g.setIndex(idx);
-  g.computeVertexNormals();
-  return g;
-}
-
-/** Tronco de pirámide rectangular abierto (embudos de la cinta). */
-export function funnelGeometry(topW: number, topL: number, botW: number, botL: number, h: number): BufferGeometry {
-  return hopperGeometry(topW, topL, h, 0.0001, 0, botW, botL);
-}
-
-/**
- * Instancia un modelo cargado (GLB) en varias posiciones: una InstancedMesh por malla del modelo, con
- * geometría y material compartidos (no se liberan con el subgrafo).
- */
-export function placeModel(kit: Kit, model: Object3D, placements: Matrix4[], opts: { cast?: boolean; receive?: boolean } = {}): void {
-  if (!placements.length) return;
-  model.updateMatrixWorld(true);
-  const inv = new Matrix4().copy(model.matrixWorld).invert();
-  model.traverse((o) => {
-    const m = o as Mesh;
-    if (!m.isMesh) return;
-    const rel = new Matrix4().multiplyMatrices(inv, m.matrixWorld);
-    const im = new InstancedMesh(m.geometry, m.material, placements.length);
-    placements.forEach((p, i) => im.setMatrixAt(i, new Matrix4().multiplyMatrices(p, rel)));
-    im.instanceMatrix.needsUpdate = true;
-    im.computeBoundingSphere();
-    im.castShadow = opts.cast ?? true;
-    im.receiveShadow = opts.receive ?? true;
-    im.userData.sharedGeometry = true;
-    kit.mesh(im as unknown as Mesh);
-  });
+  m.matrix.copy(segmentMatrix(a, e));
+  m.matrixWorldNeedsUpdate = true;
 }
