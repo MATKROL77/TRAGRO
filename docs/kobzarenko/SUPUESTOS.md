@@ -1,12 +1,14 @@
-# Supuestos y preguntas para Kobzarenko (demo ATLANT TZP-39)
+# Supuestos y preguntas para Kobzarenko (demo de la familia ATLANT TZP)
 
-Todo lo que no está publicado en la web oficial de Kobzarenko está en esta lista. Cada punto se cambia en minutos en `docs/kobzarenko/kobzarenko-tzp39-config.json`. Fecha de la investigación: 22/12/2026.
+Todo lo que no está publicado en la web oficial de Kobzarenko está en esta lista. Cada punto se cambia en minutos en `docs/kobzarenko/kobzarenko-tzp-config.json`. Fecha de la investigación: 22/12/2026.
+
+Alcance: los siete modelos de la familia (TZP-22, TZP-27, TZP-27-3, TZP-35, TZP-35-3, TZP-39 y TZP-46). El TZP-39 fue el primero y es el que tiene más datos públicos; es el que abre la demo.
 
 ## 1. Precios (todos orientativos)
 
 Kobzarenko no publica precios: la ficha solo tiene el botón "Get price". La demo muestra siempre **"Indicative price, excl. VAT"** junto al total.
 
-### 1.1 Precio base: EUR 55.500 sin IVA
+### 1.1 Precio base del TZP-39: EUR 55.500 sin IVA
 
 Es la mediana de cuatro precios públicos de unidades nuevas en configuración base, pasados a euros sin IVA y redondeada a 500.
 
@@ -35,7 +37,23 @@ Otros precios públicos que vi y no entran en la mediana (sirven de control):
 
 Control: base 55.500 + suplementos 2.200 + dirección 6.500 = 64.200. El anuncio alemán con ese equipamiento pedía 71.261 (un 11 % más: flete y margen del concesionario alemán). Es coherente.
 
-### 1.2 Opciones
+### 1.2 Precio base de los otros modelos
+
+Hay muchos menos anuncios que del TZP-39: un precio público para tres modelos y ninguno para los otros tres. Los que no tienen anuncio se escalaron desde el vecino más parecido.
+
+| Modelo | Base en la demo (EUR sin IVA) | De dónde sale | Estado |
+|---|---|---|---|
+| TZP-22 | 32.000 | Sin anuncio público. Escalado desde el TZP-27 por tamaño (caja de 5,65 m contra 7,1 m). | Supuesto |
+| TZP-27 | 39.000 | Un anuncio en la lista de landwirt.com: TZP-27 nuevo, 39.000 EUR netos. | Estimado |
+| TZP-27-3 | 47.000 | Sin anuncio público. TZP-27 + 8.000 por el tercer eje con frenos. | Supuesto |
+| TZP-35 | 46.000 | Un anuncio en la lista de landwirt.com: TZP 35 de demostración, 43.100 EUR netos; se suma cerca de un 7 % para una unidad nueva. | Estimado |
+| TZP-35-3 | 52.500 | Sin anuncio público. TZP-35 + 6.500 por el tercer eje; queda por debajo del TZP-39, que es más largo. | Supuesto |
+| TZP-39 | 55.500 | Mediana de cuatro anuncios (punto 1.1). | Estimado |
+| TZP-46 | 66.000 | Un anuncio (resultado de búsqueda de landwirt.com): 68.235 EUR netos, 55 m³, 2023, es decir con suplementos; se restan 2.500 de suplementos y se redondea. | Estimado |
+
+Los datos de landwirt.com salen de la lista de anuncios o del resultado de búsqueda: no pude abrir cada anuncio para ver el detalle.
+
+### 1.3 Opciones
 
 Solo una opción tiene un precio público. El resto son estimaciones nuestras, para que la demo sume algo creíble: **hay que reemplazarlas por la lista de Kobzarenko**.
 
@@ -46,26 +64,30 @@ Solo una opción tiene un precio público. El resto son estimaciones nuestras, p
 | Sinfín de trasvase | 9.500 | Estimación. |
 | Cinta para remolacha, hasta 3 m | 16.000 | Estimación. |
 | Cargador de remolacha, hasta 4,5 m | 21.000 | Estimación. |
-| Suplementos de 380 mm | 2.200 | Estimación. |
-| Lona con guías | 3.200 | Estimación. |
-| Lona con plataforma de inspección | 4.100 | Estimación. |
-| Neumáticos 650/50 R22.5 | 3.000 | Estimación (6 ruedas). |
-| Neumáticos 650/55 R26.5 | 7.800 | Estimación (6 ruedas con llantas de 26,5"). |
-| Suspensión hidráulica | 7.500 | Estimación. |
-| Eje direccional | 6.500 | Estimación. |
+| Suplementos de 380 mm | 1.300 a 2.500 según el modelo (TZP-39: 2.200) | Estimación proporcional al largo de la caja, unos 230 EUR por metro. |
+| Lona con guías | 1.900 a 3.600 según el modelo (TZP-39: 3.200) | Estimación proporcional al largo de la caja. |
+| Lona con plataforma de inspección | Lona con guías + 900 (TZP-39: 4.100) | Estimación. |
+| Neumáticos 650/50 R22.5 | 500 por rueda (TZP-39, 6 ruedas: 3.000) | Estimación: diferencia por rueda contra la de serie, por las ruedas del modelo (4, 6 u 8). |
+| Neumáticos 650/55 R26.5 | 1.300 por rueda (TZP-39: 7.800) | Estimación, con llantas de 26,5". |
+| Neumáticos 710/50 R26.5 | 1.450 por rueda | Estimación. Solo en TZP-27, 27-3, 35 y 35-3. |
+| Neumáticos 850/40 R26.5 | 1.700 por rueda | Estimación. Solo en TZP-22, 27, 35 y 35-3. |
+| Suspensión hidráulica | 7.500 | Estimación. Solo en TZP-39. |
+| Eje direccional | 6.500 | Estimación. En TZP-27, 27-3, 35, 35-3 y 39. |
 | Juego de cardanes | 1.200 | Estimación. |
+
+Los equipos traseros cuestan lo mismo en todos los modelos: no hay ningún dato público que permita diferenciarlos por tamaño.
 
 Busqué listas públicas de opciones de Kobzarenko, de sus revendedores en Polonia y Ucrania y de otros fabricantes de remolques de pared corrediza: no hay ninguna con precios por opción.
 
-### 1.3 Preguntas de precio para Kobzarenko
+### 1.4 Preguntas de precio para Kobzarenko
 
-1. ¿Pueden pasarnos la lista de precios del TZP-39 y de cada opción?
+1. ¿Pueden pasarnos la lista de precios de cada modelo TZP y de cada opción?
 2. ¿El precio va en EUR sin IVA y puesto en fábrica?
 3. ¿Qué incluye el precio base?
 
 ## 2. Opciones y reglas
 
-1. **Neumáticos.** La tabla técnica nombra 560/60 R22.5 y 850/40 R26.5; la lista de opciones nombra 650/50 R22.5 y 650/55 R26.5. La demo ofrece 560/60 (de serie), 650/50 y 650/55. ¿El 850/40 R26.5 se ofrece?
+1. **Neumáticos.** En el TZP-39 la tabla técnica nombra 560/60 R22.5 y 850/40 R26.5; la lista de opciones nombra 650/50 R22.5 y 650/55 R26.5. La demo ofrece para el TZP-39 560/60 (de serie), 650/50 y 650/55. ¿El 850/40 R26.5 se ofrece en el TZP-39? En los otros modelos la demo ofrece las medidas que nombra cada ficha (punto 13). El 850/40 R26.5 no tiene carga publicada.
 2. **"Steering axle".** La web dice que el 1.º y el 3.º eje ya son direccionales de serie, y además lista "Steering axle" como opción sin explicarla. La demo la muestra como opción suelta. Un anuncio alemán habla de dirección forzada. ¿Es eso?
 3. **Juego de cardanes.** Publicado: el sinfín y el esparcidor van con la toma de fuerza a 540 rpm. Supuesto: al elegirlos, la demo agrega el juego de cardanes y avisa. ¿Es obligatorio o ya viene incluido?
 4. **Sinfín.** La ficha del TZP-39 dice Ø 500 mm y 4,5 m de largo; la ficha del sinfín dice Ø 520 mm y 4,5 m de altura de descarga. La demo usa 500 mm.
@@ -73,10 +95,22 @@ Busqué listas públicas de opciones de Kobzarenko, de sus revendedores en Polon
 6. **Lona.** "Con guías" o "con plataforma de inspección": no hay fotos ni medidas. ¿Es compatible con los suplementos y con cada equipo trasero? La demo no bloquea ninguna combinación.
 7. **Combinaciones prohibidas.** No hay ninguna publicada. La demo permite todas.
 8. **Altura con suplementos.** Publicado: 3.570 mm sin equipamiento adicional. Supuesto: con suplementos, 3.950 mm.
-9. **Peso de cada opción.** No está publicado. La demo muestra el peso propio de 9.830 kg solo para la configuración base.
+9. **Peso de cada opción.** No está publicado. La demo muestra el peso propio de cada modelo solo para la configuración base.
 10. **Colores.** Publicado: caja RAL 6003, portón y chasis RAL 7016. La demo no ofrece otros colores. ¿Hay colores a pedido?
 11. **"El más vendido".** La web no lo dice: la demo no lo afirma.
 12. **Sistema de pesaje.** Lo ofrece un revendedor polaco, no la web de Kobzarenko: no está en la demo.
+13. **Qué se ofrece en cada modelo.** La demo sigue lo que nombra cada ficha:
+    - Sinfín de trasvase y esparcidor de estiércol: en los siete modelos.
+    - Esparcidor con discos Grazioli: TZP-27, 27-3, 35, 35-3 y 39.
+    - Cinta para remolacha: todos menos el TZP-22.
+    - Cargador de remolacha: TZP-27, 27-3 y 39.
+    - Neumáticos: 650/50 en todos menos el TZP-22; 650/55 en 27, 27-3, 35, 35-3 y 39; 710/50 en 27, 27-3, 35 y 35-3; 850/40 en 22, 27, 35 y 35-3.
+    - Suspensión hidráulica: solo TZP-39. Eje direccional: 27, 27-3, 35, 35-3 y 39.
+    ¿Está bien esa tabla? ¿Qué equipos faltan o sobran en cada modelo?
+14. **TZP-22 y TZP-46 sin lista de opciones.** Sus fichas no traen la lista de opciones. La demo ofrece igual la lona y el juego de cardanes (supuesto), y los suplementos porque las dos fichas publican el volumen con suplementos.
+15. **TZP-22: pesos que no cierran.** La ficha publica 27.000 kg de peso total, 6.000 kg de tara y 16.500 kg de carga. La demo los muestra tal cual. ¿Cuál es el correcto?
+16. **Distancia entre ejes.** Publicada: 1.810 mm en los de dos ejes y 1.525 mm en el TZP-27-3 y el TZP-39. En el TZP-35-3 y el TZP-46 no figura: la demo usa 1.525 mm (supuesto).
+17. **Altura con suplementos en los otros modelos.** Igual que el punto 8: altura publicada + 380 mm.
 
 ## 3. Medidas para el 3D
 

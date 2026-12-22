@@ -1,14 +1,32 @@
-# Kobzarenko ATLANT TZP-39: investigación para el configurador 3D
+# Kobzarenko ATLANT TZP: investigación para el configurador 3D
 
-Fecha: 22/12/2026. Fase 1 del manual (`docs/fabrica/MANUAL.md`): investigación, archivo de datos y supuestos. No hay código ni nada publicado todavía.
+Fecha: 22/12/2026. Fase 1 del manual (`docs/fabrica/MANUAL.md`): investigación, archivo de datos y supuestos. La investigación empezó por el TZP-39 y se amplió a toda la familia TZP por pedido del usuario (sección 0). El código de la demo está en `kobzarenko-demo/`.
 
-- Datos (fuente única de verdad): `docs/kobzarenko/kobzarenko-tzp39-config.json`
+- Datos (fuente única de verdad): `docs/kobzarenko/kobzarenko-tzp-config.json`
 - Supuestos, precios y preguntas para el cliente: `docs/kobzarenko/SUPUESTOS.md`
+
+## 0. Ampliación a la familia TZP
+
+El usuario pidió hacer todos los TZP y dejar los demás productos de Kobzarenko para más adelante. Fichas leídas completas, todas en `https://kobzarenko.com/catalog/universal-sliding-semi-trailers-atlant/`:
+
+| Modelo | Ficha | Ejes | Peso total / tara / carga (kg) | Volumen sin / con suplementos (m³) | Largo × alto (mm) | Caja (mm) | Tractor (hp) |
+|---|---|---|---|---|---|---|---|
+| TZP-22 | `tzp-22/` | 2 | 27.000 / 6.000 / 16.500 (no cierran) | 22 / 26 | 7.626 × 3.490 | 5.650 | 150–200 |
+| TZP-27 | `tzp-27-tzp-27-3/` | 2 | 27.000 / 8.200 / 18.800 | 30 / 36 | 9.100 × 3.490 | 7.100 | 220–250 |
+| TZP-27-3 | `tzp-27-tzp-27-3/` | 3 | 39.000 / 9.500 / 29.500 | 30 / 36 | 9.100 × 3.570 | 7.100 | 220–250 |
+| TZP-35 | `tzp-35-tzp-35-3/` | 2 | 27.000 / 8.600 / 18.400 | 35 / 41 | 10.080 × 3.570 | 8.100 | 220–250 |
+| TZP-35-3 | `tzp-35-tzp-35-3/` | 3 | 39.000 / 9.800 / 29.200 | 35 / 41 | 10.080 × 3.570 | 8.100 | 220–250 |
+| TZP-39 | `tzp-39/` | 3 | 39.830 / 9.830 / 30.000 | 40 / 47 | 11.600 × 3.570 | 9.600 | 250–300 |
+| TZP-46 | `tzp-46/` | 4 | 49.000 / 12.000 / 37.000 | 46 / 55 | 12.865 × 3.570 | 10.800 | 300–350 |
+
+Ancho total 2.695 mm y caja de 2.300 × 1.950 mm en todos. Lo que cambia de un modelo a otro (equipos traseros, neumáticos, suspensión, eje direccional) y lo que no está publicado quedó en `SUPUESTOS.md`, sección 2, puntos 13 a 17. Los precios por modelo, en la sección 1.2.
+
+El resto de este documento es la investigación original del TZP-39, que sigue valiendo para toda la familia (funcionamiento, equipos traseros, marca).
 
 ## 1. Pedido
 
 - Cliente: Zavod Kobzarenka (Kobzarenko Plant LLC), Ucrania. Web: kobzarenko.com.ua (ucraniano), kobzarenko.com (inglés), kobzarenko.de, kobzarenko.hu.
-- Producto: semirremolque de tractor ATLANT TZP-39.
+- Producto: semirremolques de tractor ATLANT TZP (siete modelos; el pedido original era el TZP-39).
 - Piel: marca y colores de Kobzarenko. Idioma: inglés. Moneda: EUR.
 - Precios: orientativos, rotulados así en la demo.
 - Datos: solo lo publicado en su web. Lo demás, a `SUPUESTOS.md`.

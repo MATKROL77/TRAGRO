@@ -1,0 +1,1083 @@
+{
+  "meta": {
+    "project": "kobzarenko-tzp-demo",
+    "title": "Kobzarenko ATLANT, familia TZP — datos para el configurador 3D",
+    "version": 2,
+    "researched_on": "2026-12-22",
+    "language": "en",
+    "currency": "EUR",
+    "status_legend": {
+      "publicado": "Dato tomado tal cual de la web oficial de Kobzarenko.",
+      "estimado": "Número calculado a partir de datos públicos de terceros (anuncios, foro). Ver SUPUESTOS.md.",
+      "supuesto": "No publicado. Valor puesto por nosotros con el criterio anotado en SUPUESTOS.md."
+    },
+    "sources": {
+      "KZ-EN-FAMILY": "https://kobzarenko.com/catalog/universal-sliding-semi-trailers-atlant/",
+      "KZ-EN-TZP22": "https://kobzarenko.com/catalog/universal-sliding-semi-trailers-atlant/tzp-22/",
+      "KZ-EN-TZP27": "https://kobzarenko.com/catalog/universal-sliding-semi-trailers-atlant/tzp-27-tzp-27-3/",
+      "KZ-EN-TZP35": "https://kobzarenko.com/catalog/universal-sliding-semi-trailers-atlant/tzp-35-tzp-35-3/",
+      "KZ-EN-TZP39": "https://kobzarenko.com/catalog/universal-sliding-semi-trailers-atlant/tzp-39/",
+      "KZ-UA-TZP39": "https://kobzarenko.com.ua/catalog/universalni-zsuvni-napivprychepy-atlant/tzp-39/",
+      "KZ-EN-TZP46": "https://kobzarenko.com/catalog/universal-sliding-semi-trailers-atlant/tzp-46/",
+      "KZ-EN-AUGER": "https://kobzarenko.com/catalog/universal-sliding-semi-trailers-atlant/the-reloading-auger/",
+      "KZ-EN-SPREADER": "https://kobzarenko.com/catalog/universal-sliding-semi-trailers-atlant/fertilizer-spreader/",
+      "KZ-EN-BEET": "https://kobzarenko.com/catalog/universal-sliding-semi-trailers-atlant/beetroot-reloader/",
+      "KZ-CSS": "https://kobzarenko.com/wp-content/themes/main/css/main.css",
+      "KZ-LOGO": "https://kobzarenko.com/wp-content/uploads/2025/11/logo_en.svg",
+      "KZ-PHOTOS": "https://kobzarenko.com/wp-content/uploads/2025/10/tzp-39.jpg … tzp-39-24.jpg (25 fotos de la ficha; solo miradas, no están en el repo)",
+      "PRICES": "docs/kobzarenko/SUPUESTOS.md, sección 1"
+    },
+    "scope": "Los 7 modelos TZP de la familia Atlant. El AZP-46 (para camión) y otros productos de Kobzarenko quedan fuera."
+  },
+  "brand": {
+    "name": "Kobzarenko",
+    "legal_name": "Kobzarenko Plant LLC (Zavod Kobzarenka)",
+    "logo": {
+      "file": "logo_en.svg",
+      "source": "KZ-LOGO",
+      "status": "publicado",
+      "note": "Copia local del SVG oficial. Su uso necesita autorización de Kobzarenko."
+    },
+    "colors": {
+      "ink": {
+        "value": "#262626",
+        "source": "KZ-CSS",
+        "status": "publicado"
+      },
+      "accent": {
+        "value": "#f2b800",
+        "source": "KZ-CSS",
+        "status": "publicado"
+      },
+      "logo_dark": {
+        "value": "#22201e",
+        "source": "KZ-LOGO",
+        "status": "publicado"
+      },
+      "logo_yellow": {
+        "value": "#fbbc1c",
+        "source": "KZ-LOGO",
+        "status": "publicado"
+      },
+      "olive_dark": {
+        "value": "#3e4430",
+        "source": "KZ-CSS",
+        "status": "publicado"
+      },
+      "olive": {
+        "value": "#637251",
+        "source": "KZ-CSS",
+        "status": "publicado"
+      },
+      "green": {
+        "value": "#355e2c",
+        "source": "KZ-CSS",
+        "status": "publicado"
+      },
+      "green_tint": {
+        "value": "#d9e4ce",
+        "source": "KZ-CSS",
+        "status": "publicado"
+      },
+      "surface": {
+        "value": "#f2f2f2",
+        "source": "KZ-CSS",
+        "status": "publicado"
+      },
+      "background": {
+        "value": "#ffffff",
+        "source": "KZ-CSS",
+        "status": "publicado"
+      }
+    },
+    "product_paint": {
+      "body": {
+        "ral": "RAL 6003",
+        "name": "Olive green",
+        "screen": "#50533c",
+        "source": "KZ-EN-TZP39",
+        "status": "publicado",
+        "note": "El código RAL es publicado; el color en pantalla es una aproximación."
+      },
+      "frame_tailgate": {
+        "ral": "RAL 7016",
+        "name": "Anthracite grey",
+        "screen": "#383e42",
+        "source": "KZ-EN-TZP39",
+        "status": "publicado",
+        "note": "El código RAL es publicado; el color en pantalla es una aproximación."
+      }
+    },
+    "fonts": {
+      "site_text": {
+        "value": "Montserrat",
+        "license": "OFL",
+        "source": "KZ-CSS",
+        "status": "publicado"
+      },
+      "site_display": {
+        "value": "Otoiwo Grotesk Wide",
+        "license": "comercial",
+        "source": "KZ-CSS",
+        "status": "publicado"
+      },
+      "demo_text": {
+        "value": "Montserrat 400/500/600/700",
+        "status": "publicado"
+      },
+      "demo_display": {
+        "value": "Montserrat 800",
+        "status": "supuesto",
+        "note": "Reemplaza a Otoiwo Grotesk, que no es libre."
+      }
+    }
+  },
+  "models": [
+    {
+      "id": "TZP-22",
+      "name": "ATLANT TZP-22",
+      "source": "KZ-EN-TZP22",
+      "status": "publicado",
+      "axles": 2,
+      "gross_kg": 27000,
+      "own_kg": 6000,
+      "payload_kg": 16500,
+      "volume_m3": 22,
+      "volume_ext_m3": 26,
+      "length_m": 7.626,
+      "width_m": 2.695,
+      "height_m": 3.49,
+      "body": {
+        "length_m": 5.65,
+        "width_m": 2.3,
+        "height_m": 1.95
+      },
+      "axle_spacing_m": {
+        "value": 1.81,
+        "status": "publicado"
+      },
+      "oil_l": 23,
+      "tractor_hp": [
+        150,
+        200
+      ],
+      "tyres_in_table": [
+        "560/60 R22.5",
+        "850/40 R26.5"
+      ],
+      "rear_units_published": "Tres remolques en uno: transporte, tolva de trasbordo y esparcidor.",
+      "homologation": {
+        "gross": "23,000 (24,000)",
+        "payload": "16,050 (17,050)"
+      },
+      "note": "La ficha publica 27.000 kg de peso total, 6.000 de tara y 16.500 de carga: los tres números no cierran entre sí. Se muestran tal cual."
+    },
+    {
+      "id": "TZP-27",
+      "name": "ATLANT TZP-27",
+      "source": "KZ-EN-TZP27",
+      "status": "publicado",
+      "axles": 2,
+      "gross_kg": 27000,
+      "own_kg": 8200,
+      "payload_kg": 18800,
+      "volume_m3": 30,
+      "volume_ext_m3": 36,
+      "length_m": 9.1,
+      "width_m": 2.695,
+      "height_m": 3.49,
+      "body": {
+        "length_m": 7.1,
+        "width_m": 2.3,
+        "height_m": 1.95
+      },
+      "axle_spacing_m": {
+        "value": 1.81,
+        "status": "publicado"
+      },
+      "oil_l": 30,
+      "tractor_hp": [
+        220,
+        250
+      ],
+      "tyres_in_table": [
+        "560/60 R22.5",
+        "850/40 R26.5"
+      ],
+      "rear_units_published": "Lista de opciones publicada: esparcidor, sinfín, cinta remolachera (pila y carga a camión).",
+      "homologation": {
+        "gross": "23,000 (24,000)",
+        "payload": "14,800 (15,800)"
+      }
+    },
+    {
+      "id": "TZP-27-3",
+      "name": "ATLANT TZP-27-3",
+      "source": "KZ-EN-TZP27",
+      "status": "publicado",
+      "axles": 3,
+      "gross_kg": 39000,
+      "own_kg": 9500,
+      "payload_kg": 29500,
+      "volume_m3": 30,
+      "volume_ext_m3": 36,
+      "length_m": 9.1,
+      "width_m": 2.695,
+      "height_m": 3.57,
+      "body": {
+        "length_m": 7.1,
+        "width_m": 2.3,
+        "height_m": 1.95
+      },
+      "axle_spacing_m": {
+        "value": 1.525,
+        "status": "publicado"
+      },
+      "oil_l": 30,
+      "tractor_hp": [
+        220,
+        250
+      ],
+      "tyres_in_table": [
+        "560/60 R22.5",
+        "650/55 R26.5"
+      ],
+      "rear_units_published": "Igual que TZP-27."
+    },
+    {
+      "id": "TZP-35",
+      "name": "ATLANT TZP-35",
+      "source": "KZ-EN-TZP35",
+      "status": "publicado",
+      "axles": 2,
+      "gross_kg": 27000,
+      "own_kg": 8600,
+      "payload_kg": 18400,
+      "volume_m3": 35,
+      "volume_ext_m3": 41,
+      "length_m": 10.08,
+      "width_m": 2.695,
+      "height_m": 3.57,
+      "body": {
+        "length_m": 8.1,
+        "width_m": 2.3,
+        "height_m": 1.95
+      },
+      "axle_spacing_m": {
+        "value": 1.81,
+        "status": "publicado"
+      },
+      "oil_l": 35,
+      "tractor_hp": [
+        220,
+        250
+      ],
+      "tyres_in_table": [
+        "560/60 R22.5",
+        "850/40 R26.5"
+      ],
+      "rear_units_published": "Cuatro remolques en uno: transporte, sinfín, esparcidor, cinta remolachera recta.",
+      "homologation": {
+        "gross": "23,000 (24,000)",
+        "payload": "14,400 (15,400)"
+      }
+    },
+    {
+      "id": "TZP-35-3",
+      "name": "ATLANT TZP-35-3",
+      "source": "KZ-EN-TZP35",
+      "status": "publicado",
+      "axles": 3,
+      "gross_kg": 39000,
+      "own_kg": 9800,
+      "payload_kg": 29200,
+      "volume_m3": 35,
+      "volume_ext_m3": 41,
+      "length_m": 10.08,
+      "width_m": 2.695,
+      "height_m": 3.57,
+      "body": {
+        "length_m": 8.1,
+        "width_m": 2.3,
+        "height_m": 1.95
+      },
+      "axle_spacing_m": {
+        "value": 1.525,
+        "status": "supuesto"
+      },
+      "oil_l": 35,
+      "tractor_hp": [
+        220,
+        250
+      ],
+      "tyres_in_table": [
+        "560/60 R22.5",
+        "850/40 R26.5"
+      ],
+      "rear_units_published": "Igual que TZP-35."
+    },
+    {
+      "id": "TZP-39",
+      "name": "ATLANT TZP-39",
+      "source": "KZ-EN-TZP39",
+      "status": "publicado",
+      "axles": 3,
+      "gross_kg": 39830,
+      "own_kg": 9830,
+      "payload_kg": 30000,
+      "volume_m3": 40,
+      "volume_ext_m3": 47,
+      "length_m": 11.6,
+      "width_m": 2.695,
+      "height_m": 3.57,
+      "body": {
+        "length_m": 9.6,
+        "width_m": 2.3,
+        "height_m": 1.95
+      },
+      "axle_spacing_m": {
+        "value": 1.525,
+        "status": "publicado"
+      },
+      "oil_l": 41,
+      "tractor_hp": [
+        250,
+        300
+      ],
+      "tyres_in_table": [
+        "560/60 R22.5"
+      ],
+      "rear_units_published": "Transporte, sinfín, esparcidor (común o con discos Grazioli), cinta remolachera.",
+      "homologation": {
+        "gross": "27,000 (28,000)",
+        "payload": "17,170 (18,170)"
+      },
+      "steering_std": "1st and 3rd axles steering",
+      "suspension_std": "Leaf springs with reaction rods (ADR, Italy)"
+    },
+    {
+      "id": "TZP-46",
+      "name": "ATLANT TZP-46",
+      "source": "KZ-EN-TZP46",
+      "status": "publicado",
+      "axles": 4,
+      "gross_kg": 49000,
+      "own_kg": 12000,
+      "payload_kg": 37000,
+      "volume_m3": 46,
+      "volume_ext_m3": 55,
+      "length_m": 12.865,
+      "width_m": 2.695,
+      "height_m": 3.57,
+      "body": {
+        "length_m": 10.8,
+        "width_m": 2.3,
+        "height_m": 1.95
+      },
+      "axle_spacing_m": {
+        "value": 1.525,
+        "status": "supuesto"
+      },
+      "oil_l": 55,
+      "tractor_hp": [
+        300,
+        350
+      ],
+      "tyres_in_table": [
+        "560/60 R22.5",
+        "650/50 R22.5"
+      ],
+      "rear_units_published": "Cuatro remolques en uno: transporte, sinfín, esparcidor, cinta remolachera."
+    }
+  ],
+  "shared": {
+    "type_label": "Tractor sliding semi-trailer",
+    "family": "Universal sliding semi-trailers Atlant",
+    "how_it_works": {
+      "text": "Unloads horizontally in two stages: the tailgate opens, a hydraulic cylinder pushes the front part of the floor together with the front wall to the middle of the body, then a second cylinder pushes the front wall alone to the rear end.",
+      "source": "KZ-EN-FAMILY",
+      "status": "publicado"
+    },
+    "sheet_mm": {
+      "floor": 5,
+      "sides": 3,
+      "sliding_wall": 5,
+      "tailgate": 4,
+      "source": "KZ-EN-TZP39",
+      "status": "publicado"
+    },
+    "paint": {
+      "body": {
+        "ral": "RAL 6003",
+        "name": "Olive green",
+        "screen": "#50533c",
+        "source": "KZ-EN-TZP39",
+        "status": "publicado",
+        "note": "El código RAL es publicado; el color en pantalla es una aproximación."
+      },
+      "frame_tailgate": {
+        "ral": "RAL 7016",
+        "name": "Anthracite grey",
+        "screen": "#383e42",
+        "source": "KZ-EN-TZP39",
+        "status": "publicado",
+        "note": "El código RAL es publicado; el color en pantalla es una aproximación."
+      }
+    },
+    "included": [
+      {
+        "id": "hydraulic_tailgate",
+        "label": "Hydraulically opened tailgate",
+        "source": "KZ-EN-TZP39",
+        "status": "publicado"
+      },
+      {
+        "id": "two_stage_floor",
+        "label": "Two-part floor with sliding front wall",
+        "source": "KZ-EN-TZP39",
+        "status": "publicado"
+      },
+      {
+        "id": "hydraulic_drawbar",
+        "label": "Hydraulic drawbar",
+        "source": "KZ-EN-TZP39",
+        "status": "publicado"
+      },
+      {
+        "id": "drawbar_support",
+        "label": "Mechanical drawbar support",
+        "source": "KZ-EN-TZP39",
+        "status": "publicado"
+      },
+      {
+        "id": "slide_valve",
+        "label": "Slide valve",
+        "source": "KZ-EN-TZP39",
+        "status": "publicado"
+      },
+      {
+        "id": "ladder",
+        "label": "Ladder",
+        "source": "KZ-EN-TZP39",
+        "status": "publicado"
+      },
+      {
+        "id": "fenders",
+        "label": "Front and rear fenders",
+        "source": "KZ-EN-TZP39",
+        "status": "publicado"
+      },
+      {
+        "id": "tool_box",
+        "label": "Tool box",
+        "source": "KZ-EN-TZP39",
+        "status": "publicado"
+      },
+      {
+        "id": "air_brakes",
+        "label": "WABCO 2-circuit air brakes",
+        "source": "KZ-EN-TZP39",
+        "status": "publicado"
+      }
+    ],
+    "extensions_height_m": {
+      "value": 0.38,
+      "source": "KZ-EN-TZP39",
+      "status": "publicado"
+    },
+    "auger": {
+      "diameter": 0.5,
+      "length": 4.5,
+      "unloading_height": 4.5,
+      "source": "KZ-EN-TZP39 / KZ-EN-AUGER",
+      "status": "publicado",
+      "note": "La ficha del sinfín dice Ø 520 mm; la del TZP-39, Ø 500 mm. Ver SUPUESTOS.md 2.4."
+    },
+    "beet_conveyor": {
+      "belt_width": 0.9,
+      "clamp_height": 3.0,
+      "reloader_height": 4.5,
+      "reloader_nose": 1.5,
+      "source": "KZ-EN-BEET",
+      "status": "publicado"
+    },
+    "spreading_width_m": {
+      "standard": 18,
+      "max": 24,
+      "source": "KZ-EN-SPREADER",
+      "status": "publicado",
+      "note": "Hasta 24 m con cachaza (defecate) y gallinaza, con el lateral rebatible hidráulico."
+    },
+    "low_building_m": {
+      "value": 4.4,
+      "source": "KZ-EN-FAMILY",
+      "status": "publicado"
+    },
+    "tyres": {
+      "560_60_r22_5": {
+        "label": "560/60 R22.5",
+        "width_m": 0.56,
+        "diameter_m": 1.244,
+        "load": "6,300 kg at 40 km/h",
+        "status": "publicado",
+        "note": "Ancho y diámetro calculados de la medida nominal."
+      },
+      "650_50_r22_5": {
+        "label": "650/50 R22.5",
+        "width_m": 0.65,
+        "diameter_m": 1.222,
+        "load": "6.6 t at 40 km/h",
+        "status": "publicado"
+      },
+      "650_55_r26_5": {
+        "label": "650/55 R26.5",
+        "width_m": 0.65,
+        "diameter_m": 1.388,
+        "load": "7.5 t at 40 km/h",
+        "status": "publicado"
+      },
+      "710_50_r26_5": {
+        "label": "710/50 R26.5",
+        "width_m": 0.71,
+        "diameter_m": 1.383,
+        "load": "7.5 t at 40 km/h",
+        "status": "publicado"
+      },
+      "850_40_r26_5": {
+        "label": "850/40 R26.5",
+        "width_m": 0.85,
+        "diameter_m": 1.353,
+        "load": null,
+        "status": "publicado",
+        "note": "Figura en la tabla técnica como segunda medida de rueda; la ficha no da su carga."
+      }
+    }
+  },
+  "options": [
+    {
+      "id": "model",
+      "group": "model",
+      "type": "select",
+      "label": "Model",
+      "values": [
+        {
+          "id": "TZP-22",
+          "label": "ATLANT TZP-22"
+        },
+        {
+          "id": "TZP-27",
+          "label": "ATLANT TZP-27"
+        },
+        {
+          "id": "TZP-27-3",
+          "label": "ATLANT TZP-27-3"
+        },
+        {
+          "id": "TZP-35",
+          "label": "ATLANT TZP-35"
+        },
+        {
+          "id": "TZP-35-3",
+          "label": "ATLANT TZP-35-3"
+        },
+        {
+          "id": "TZP-39",
+          "label": "ATLANT TZP-39"
+        },
+        {
+          "id": "TZP-46",
+          "label": "ATLANT TZP-46"
+        }
+      ],
+      "source": "KZ-EN-FAMILY",
+      "status": "publicado"
+    },
+    {
+      "id": "rear_unit",
+      "group": "rear_unit",
+      "type": "select",
+      "label": "Rear unit",
+      "source": "KZ-EN-FAMILY",
+      "status": "publicado",
+      "values": [
+        {
+          "id": "tailgate",
+          "label": "Standard tailgate",
+          "detail": "Transport trailer. Hydraulically opened tailgate with slide valve.",
+          "status": "publicado"
+        },
+        {
+          "id": "reloading_auger",
+          "label": "Reloading auger",
+          "detail": "Grain transfer trailer. Ø 500 mm auger, 4.5 m unloading height, 6 t/min, tractor PTO 540 rpm.",
+          "needs_pto": true,
+          "source": "KZ-EN-AUGER",
+          "status": "publicado"
+        },
+        {
+          "id": "manure_spreader",
+          "label": "Manure spreading unit",
+          "detail": "Organic fertiliser spreader. Spreading width up to 18 m, tractor PTO 540 rpm.",
+          "needs_pto": true,
+          "source": "KZ-EN-SPREADER",
+          "status": "publicado"
+        },
+        {
+          "id": "manure_spreader_discs",
+          "label": "Manure spreading unit with Grazioli discs",
+          "detail": "Spreading discs for a wider, more even application.",
+          "needs_pto": true,
+          "status": "publicado",
+          "note": "La web solo dice 'manure spreading mechanism with Grazioli plates'. El detalle es nuestro (supuesto)."
+        },
+        {
+          "id": "beet_clamp",
+          "label": "Beet conveyor (clamp builder)",
+          "detail": "Straight conveyor, 900 mm wide, hydraulic drive. Builds beet clamps up to 3 m high.",
+          "source": "KZ-EN-BEET",
+          "status": "publicado"
+        },
+        {
+          "id": "beet_reloader",
+          "label": "Beet reloader",
+          "detail": "Conveyor with a 1.5 m nose, hydraulic drive. Loads trucks up to 4.5 m high.",
+          "source": "KZ-EN-BEET",
+          "status": "publicado"
+        }
+      ],
+      "value_applies_to": {
+        "reloading_auger": [
+          "TZP-22",
+          "TZP-27",
+          "TZP-27-3",
+          "TZP-35",
+          "TZP-35-3",
+          "TZP-39",
+          "TZP-46"
+        ],
+        "manure_spreader": [
+          "TZP-22",
+          "TZP-27",
+          "TZP-27-3",
+          "TZP-35",
+          "TZP-35-3",
+          "TZP-39",
+          "TZP-46"
+        ],
+        "manure_spreader_discs": [
+          "TZP-27",
+          "TZP-27-3",
+          "TZP-35",
+          "TZP-35-3",
+          "TZP-39"
+        ],
+        "beet_clamp": [
+          "TZP-27",
+          "TZP-27-3",
+          "TZP-35",
+          "TZP-35-3",
+          "TZP-39",
+          "TZP-46"
+        ],
+        "beet_reloader": [
+          "TZP-27",
+          "TZP-27-3",
+          "TZP-39"
+        ]
+      },
+      "availability_note": "TZP-22: la ficha dice tres usos (transporte, trasbordo, esparcidor). TZP-35: la lista publica solo la cinta recta. TZP-46: la ficha nombra cuatro usos y una cinta. TZP-39: la lista publica el cargador; la cinta recta sale de la ficha de la cinta remolachera."
+    },
+    {
+      "id": "shaft_set",
+      "group": "drive",
+      "type": "boolean",
+      "label": "Shaft set",
+      "detail": "PTO shafts for the auger or the spreading unit.",
+      "source": "KZ-EN-TZP39",
+      "status": "publicado",
+      "note": "La web solo dice 'Shaft set'. En TZP-22 y TZP-46 la ficha no trae lista de opciones: se ofrece igual (supuesto)."
+    },
+    {
+      "id": "extensions",
+      "group": "body",
+      "type": "boolean",
+      "label": "380 mm side extensions",
+      "detail": "Adds body volume.",
+      "source": "KZ-EN-FAMILY",
+      "status": "publicado",
+      "note": "Todas las fichas publican el volumen con suplementos."
+    },
+    {
+      "id": "cover",
+      "group": "body",
+      "type": "select",
+      "label": "Cover system",
+      "source": "KZ-EN-TZP39",
+      "status": "publicado",
+      "note": "En TZP-22 y TZP-46 la ficha no trae lista de opciones: se ofrece igual (supuesto).",
+      "values": [
+        {
+          "id": "none",
+          "label": "No cover"
+        },
+        {
+          "id": "guides",
+          "label": "Awning system with guides"
+        },
+        {
+          "id": "platform",
+          "label": "Awning system with observation deck"
+        }
+      ]
+    },
+    {
+      "id": "tyres",
+      "group": "running_gear",
+      "type": "select",
+      "label": "Tyres",
+      "source": "KZ-EN-FAMILY",
+      "status": "publicado",
+      "values": [
+        {
+          "id": "560_60_r22_5",
+          "label": "560/60 R22.5",
+          "detail": "6,300 kg at 40 km/h."
+        },
+        {
+          "id": "650_50_r22_5",
+          "label": "650/50 R22.5",
+          "detail": "6.6 t at 40 km/h."
+        },
+        {
+          "id": "650_55_r26_5",
+          "label": "650/55 R26.5",
+          "detail": "7.5 t at 40 km/h."
+        },
+        {
+          "id": "710_50_r26_5",
+          "label": "710/50 R26.5",
+          "detail": "7.5 t at 40 km/h."
+        },
+        {
+          "id": "850_40_r26_5",
+          "label": "850/40 R26.5"
+        }
+      ],
+      "value_applies_to": {
+        "650_50_r22_5": [
+          "TZP-27",
+          "TZP-27-3",
+          "TZP-35",
+          "TZP-35-3",
+          "TZP-39",
+          "TZP-46"
+        ],
+        "650_55_r26_5": [
+          "TZP-27",
+          "TZP-27-3",
+          "TZP-35",
+          "TZP-35-3",
+          "TZP-39"
+        ],
+        "710_50_r26_5": [
+          "TZP-27",
+          "TZP-27-3",
+          "TZP-35",
+          "TZP-35-3"
+        ],
+        "850_40_r26_5": [
+          "TZP-22",
+          "TZP-27",
+          "TZP-35",
+          "TZP-35-3"
+        ]
+      }
+    },
+    {
+      "id": "suspension",
+      "group": "running_gear",
+      "type": "select",
+      "label": "Suspension",
+      "applies_to": [
+        "TZP-39"
+      ],
+      "source": "KZ-EN-TZP39",
+      "status": "publicado",
+      "values": [
+        {
+          "id": "leaf",
+          "label": "Leaf springs with reaction rods",
+          "detail": "ADR (Italy)."
+        },
+        {
+          "id": "hydraulic",
+          "label": "Hydraulic suspension"
+        }
+      ]
+    },
+    {
+      "id": "steering_axle",
+      "group": "running_gear",
+      "type": "boolean",
+      "label": "Steering axle",
+      "applies_to": [
+        "TZP-27",
+        "TZP-27-3",
+        "TZP-35",
+        "TZP-35-3",
+        "TZP-39"
+      ],
+      "source": "KZ-EN-TZP39",
+      "status": "publicado",
+      "note": "La web no explica qué agrega. Ver SUPUESTOS.md 2.2."
+    }
+  ],
+  "defaults": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate",
+    "shaft_set": false,
+    "extensions": false,
+    "cover": "none",
+    "tyres": "560_60_r22_5",
+    "suspension": "leaf",
+    "steering_axle": false
+  },
+  "rules": [
+    {
+      "id": "pto_units_add_shaft_set",
+      "when": {
+        "rear_unit": [
+          "reloading_auger",
+          "manure_spreader",
+          "manure_spreader_discs"
+        ]
+      },
+      "set": {
+        "shaft_set": true
+      },
+      "message": "shaft_set_added",
+      "status": "supuesto",
+      "note": "Publicado: sinfín y esparcidor van con la toma de fuerza a 540 rpm. Que el juego de cardanes sea obligatorio es supuesto nuestro. Ver SUPUESTOS.md 2.3."
+    }
+  ],
+  "pricing": {
+    "currency": "EUR",
+    "locale": "en-IE",
+    "vat": "excluded",
+    "status": "estimado",
+    "source": "PRICES",
+    "note": "Kobzarenko no publica precios. Todos los números son orientativos. De dónde sale cada uno: SUPUESTOS.md, sección 1.",
+    "models": {
+      "TZP-22": {
+        "base": 32000,
+        "status": "supuesto",
+        "basis": "Sin anuncio público. Escalado desde el TZP-27 por tamaño (5,65 m de caja contra 7,1 m)."
+      },
+      "TZP-27": {
+        "base": 39000,
+        "status": "estimado",
+        "basis": "Un anuncio: TZP-27 nuevo, 39.000 EUR netos (lista de landwirt.com)."
+      },
+      "TZP-27-3": {
+        "base": 47000,
+        "status": "supuesto",
+        "basis": "TZP-27 + 8.000 por el tercer eje con frenos. Estimación propia."
+      },
+      "TZP-35": {
+        "base": 46000,
+        "status": "estimado",
+        "basis": "Un anuncio: TZP 35 de demostración, 43.100 EUR netos (lista de landwirt.com); se suma ~7 % para una unidad nueva."
+      },
+      "TZP-35-3": {
+        "base": 52500,
+        "status": "supuesto",
+        "basis": "TZP-35 + 6.500 por el tercer eje; queda por debajo del TZP-39, que es más largo. Estimación propia."
+      },
+      "TZP-39": {
+        "base": 55500,
+        "status": "estimado",
+        "basis": "Mediana de 4 precios netos públicos de unidades nuevas en configuración base (Polonia y Ucrania, 2022–2026)."
+      },
+      "TZP-46": {
+        "base": 66000,
+        "status": "estimado",
+        "basis": "Un anuncio (resultado de búsqueda, landwirt.com): 68.235 EUR netos, 55 m³, 2023, o sea con suplementos; se restan 2.500 de suplementos y se redondea."
+      }
+    },
+    "options": {
+      "rear_unit": {
+        "unit": "fixed",
+        "values": {
+          "tailgate": 0,
+          "reloading_auger": 9500,
+          "manure_spreader": 14000,
+          "manure_spreader_discs": 17500,
+          "beet_clamp": 16000,
+          "beet_reloader": 21000
+        },
+        "status_by_value": {
+          "tailgate": "publicado",
+          "reloading_auger": "supuesto",
+          "manure_spreader": "estimado",
+          "manure_spreader_discs": "supuesto",
+          "beet_clamp": "supuesto",
+          "beet_reloader": "supuesto"
+        },
+        "basis": {
+          "tailgate": "De serie.",
+          "reloading_auger": "Sin dato público. Estimación propia.",
+          "manure_spreader": "Foro agrofoto.pl (2017): 'adapter do obornika to 14 tys EUR'.",
+          "manure_spreader_discs": "Esparcidor estimado + 3.500 por los discos. Estimación propia.",
+          "beet_clamp": "Sin dato público. Estimación propia.",
+          "beet_reloader": "Sin dato público. Estimación propia (cinta más larga y nariz de 1,5 m)."
+        }
+      },
+      "shaft_set": {
+        "unit": "fixed",
+        "price": 1200,
+        "status": "supuesto",
+        "basis": "Sin dato público. Estimación propia."
+      },
+      "extensions": {
+        "unit": "fixed",
+        "by_model": {
+          "TZP-22": 1300,
+          "TZP-27": 1600,
+          "TZP-27-3": 1600,
+          "TZP-35": 1900,
+          "TZP-35-3": 1900,
+          "TZP-39": 2200,
+          "TZP-46": 2500
+        },
+        "status": "supuesto",
+        "basis": "Sin dato público. Estimación propia, proporcional al largo de la caja (unos 230 EUR por metro)."
+      },
+      "cover": {
+        "unit": "fixed",
+        "values_by_model": {
+          "TZP-22": {
+            "none": 0,
+            "guides": 1900,
+            "platform": 2800
+          },
+          "TZP-27": {
+            "none": 0,
+            "guides": 2400,
+            "platform": 3300
+          },
+          "TZP-27-3": {
+            "none": 0,
+            "guides": 2400,
+            "platform": 3300
+          },
+          "TZP-35": {
+            "none": 0,
+            "guides": 2700,
+            "platform": 3600
+          },
+          "TZP-35-3": {
+            "none": 0,
+            "guides": 2700,
+            "platform": 3600
+          },
+          "TZP-39": {
+            "none": 0,
+            "guides": 3200,
+            "platform": 4100
+          },
+          "TZP-46": {
+            "none": 0,
+            "guides": 3600,
+            "platform": 4500
+          }
+        },
+        "status": "supuesto",
+        "basis": "Sin dato público. Estimación propia, proporcional al largo de la caja; la plataforma de observación suma 900."
+      },
+      "tyres": {
+        "unit": "per_wheel",
+        "values": {
+          "560_60_r22_5": 0,
+          "650_50_r22_5": 500,
+          "650_55_r26_5": 1300,
+          "710_50_r26_5": 1450,
+          "850_40_r26_5": 1700
+        },
+        "status": "supuesto",
+        "basis": "Sin dato público. Estimación propia: diferencia por rueda contra la de serie, por la cantidad de ruedas del modelo (4, 6 u 8)."
+      },
+      "suspension": {
+        "unit": "fixed",
+        "values": {
+          "leaf": 0,
+          "hydraulic": 7500
+        },
+        "status": "supuesto",
+        "basis": "Sin dato público. Estimación propia."
+      },
+      "steering_axle": {
+        "unit": "fixed",
+        "price": 6500,
+        "status": "supuesto",
+        "basis": "Sin dato público. Estimación propia."
+      }
+    },
+    "checks": [
+      {
+        "name": "TZP-39 por defecto",
+        "config": {},
+        "total": 55500
+      },
+      {
+        "name": "TZP-39 esparcidor suma cardanes",
+        "config": {
+          "rear_unit": "manure_spreader"
+        },
+        "total": 70700
+      },
+      {
+        "name": "TZP-39 transporte completo",
+        "config": {
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_50_r22_5",
+          "steering_axle": true
+        },
+        "total": 70400
+      },
+      {
+        "name": "TZP-22 por defecto",
+        "config": {
+          "model": "TZP-22"
+        },
+        "total": 32000
+      },
+      {
+        "name": "TZP-27 cargador de remolacha y 710/50",
+        "config": {
+          "model": "TZP-27",
+          "rear_unit": "beet_reloader",
+          "tyres": "710_50_r26_5"
+        },
+        "total": 65800
+      },
+      {
+        "name": "TZP-46 suplementos y 650/50 (8 ruedas)",
+        "config": {
+          "model": "TZP-46",
+          "extensions": true,
+          "tyres": "650_50_r22_5"
+        },
+        "total": 72500
+      },
+      {
+        "name": "TZP-22 no admite cinta remolachera",
+        "config": {
+          "model": "TZP-22",
+          "rear_unit": "beet_clamp"
+        },
+        "total": 32000
+      }
+    ]
+  }
+}
