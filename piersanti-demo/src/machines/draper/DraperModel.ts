@@ -1466,14 +1466,23 @@ export class DraperModel extends GenericMachine {
         );
       }
     }
-    // palpador de altura: patín amarillo curvo que asoma bajo la barra hacia adelante (render "sensor de altura")
+    // palpador de altura (render "sensor de altura"): soporte galvanizado bajo la barra y una planchuela amarilla
+    // larga y curva que avanza rozando el suelo y sube en la punta, con un buje en el extremo. La cantidad de
+    // palpadores por ancho no está publicada (supuesto: 3)
     if (L.heightSensor) {
       for (const x of [-(half - 1.1), 0, half - 1.1]) {
-        b.box(0.14, 0.04, 0.22, m.galvanized, V(x, 0.085, KNIFE_Z - 0.4), undefined, 0.01);
-        b.box(0.06, 0.07, 0.06, m.castIron, V(x, 0.06, KNIFE_Z - 0.33), undefined, 0.01);
-        const pts = [V(x, 0.06, KNIFE_Z - 0.32), V(x, 0.035, KNIFE_Z - 0.05), V(x + 0.02, 0.04, KNIFE_Z + 0.32), V(x + 0.04, 0.13, KNIFE_Z + 0.62), V(x + 0.05, 0.3, KNIFE_Z + 0.78)];
-        b.add(tube(pts, 0.026, 32, 8), m.paintAccent);
-        b.add(new THREE.SphereGeometry(0.034, seg(10, 5), seg(6, 3)), m.paintAccent, pts[4]);
+        b.box(0.3, 0.035, 0.12, m.galvanized, V(x, 0.09, KNIFE_Z - 0.42), undefined, 0.008);
+        b.box(0.08, 0.08, 0.08, m.castIron, V(x, 0.06, KNIFE_Z - 0.34), undefined, 0.01);
+        const pts = [
+          V(x, 0.05, KNIFE_Z - 0.34),
+          V(x, 0.02, KNIFE_Z - 0.05),
+          V(x, 0.02, KNIFE_Z + 0.3),
+          V(x, 0.06, KNIFE_Z + 0.62),
+          V(x, 0.15, KNIFE_Z + 0.88),
+          V(x, 0.3, KNIFE_Z + 1.05),
+        ];
+        for (let i = 0; i < pts.length - 1; i++) this.plate(b, pts[i], pts[i + 1], 0.08, m.paintAccent);
+        b.add(drumX(0.045, 0.1, seg(14, 8), 0.008), m.paintAccent, pts[pts.length - 1]);
       }
     }
   }
