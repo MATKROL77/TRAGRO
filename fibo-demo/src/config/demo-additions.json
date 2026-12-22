@@ -410,7 +410,8 @@
       "dialog_title": "Order",
       "consent": "I agree that fibo may contact me about this order.",
       "submit": "Send order",
-      "success": "Thank you, your order has been sent. fibo will contact you shortly. Reference: {id}"
+      "success": "Thank you, your order has been sent. fibo will contact you shortly. Reference: {id}",
+      "email_disclaimer": "Indicative price, subject to confirmation by fibo"
     },
     "controls": {
       "decrease": "Decrease {label}",

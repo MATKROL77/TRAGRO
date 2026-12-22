@@ -3785,7 +3785,8 @@
         "email": "Email",
         "phone": "Phone",
         "country": "Country"
-      }
+      },
+      "email_disclaimer": "Indicative price, subject to confirmation by fibo"
     },
     "view": {
       "camera_presets": "Camera views",

@@ -136,7 +136,7 @@ function renderText(cfg: FiboConfig, v: View, id: string): string {
   for (const l of v.head) out.push(...textRow(l.label, money(cfg, l.amount)));
   out.push(...textRow(t(cfg, 'summary.options_subtotal'), money(cfg, v.optionsSum)));
   out.push('='.repeat(TEXT_WIDTH), ...textRow(t(cfg, 'price.total_label').toUpperCase(), v.total));
-  out.push(...wrapText(`${t(cfg, 'price.disclaimer')}. ${t(cfg, 'price.terms')}`, TEXT_WIDTH));
+  out.push(...wrapText(`${t(cfg, 'quote.email_disclaimer')}. ${t(cfg, 'price.terms')}`, TEXT_WIDTH));
   if (v.differ) out.push('', ...wrapText(`! ${v.differ}`, TEXT_WIDTH, '  '));
   out.push('', ...wrapText(Q('email_reply_hint', { name: c.name }), TEXT_WIDTH), Q('email_consent_given'));
   return out.map((l) => l.trimEnd()).join('\n');
