@@ -92,7 +92,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: var(--muted); background: var(--c-scene-bg); transition: opacity 0.4s ease; z-index: 1; }
 .load-logo { width: 205px; height: 39px; animation: breathe 1.6s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: scale(0.94); opacity: 0.75; } }
-.placeholder-text { margin: 0; font-size: 14px; font-weight: 600; }
+.placeholder-text { margin: 0; padding: 0 16px; font-size: 14px; font-weight: 600; text-align: center; }
 .load-bar { width: 180px; height: 4px; border-radius: 4px; background: rgb(38 40 28 / 0.12); overflow: hidden; }
 .load-bar i { display: block; height: 100%; width: 100%; background: var(--c-accent); transform-origin: left; transform: scaleX(var(--p, 0.04)); transition: transform 0.4s var(--ease); }
 .placeholder.is-hidden { opacity: 0; pointer-events: none; }
@@ -326,6 +326,12 @@ input:checked + .check-box .tick { stroke-dashoffset: 0; }
 .st-publicado { background: #e6efdc; color: var(--c-green-dark); }
 .st-estimado, .st-supuesto { background: #fdf3dc; color: #6b5310; }
 .st-no-publicado { background: var(--soft-2); color: var(--muted); }
+.tech-sub { margin: 20px 0 6px; font-size: 14px; color: var(--c-primary); }
+.tech-text { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--c-text); }
+.tech-text .status { margin-left: 4px; vertical-align: 1px; }
+.tech-included { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; font-size: 13px; color: var(--c-text); }
+.tech-included li { position: relative; padding-left: 14px; }
+.tech-included li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: var(--c-green-bright); }
 .tech-foot { margin-top: 18px; font-size: 12px; color: var(--muted); display: grid; gap: 6px; }
 .tech-foot p { margin: 0; }
 
@@ -487,7 +493,8 @@ textarea { min-height: 88px; resize: vertical; }
   .topbar { padding: 6px 12px; gap: 10px; }
   .brand-name, .concept-tag, .titles p { display: none; }
   .titles { padding-left: 10px; }
-  .titles h1 { font-size: 15px; }
+  .titles h1 { font-size: 14px; line-height: 1.2; }
+  .brand-logo { width: 126px; height: 24px; }
   .share-btn span { display: none; }
   .share-btn { padding: 0; width: 44px; }
   .share-btn .ico { margin: 0; }
@@ -533,6 +540,10 @@ textarea { min-height: 88px; resize: vertical; }
 }
 
 @media (max-width: 380px) {
+  /* Pantallas angostas: solo el emblema del logo (el nombre completo no entra junto al título). */
+  .brand-logo { width: 26px; height: 26px; overflow: hidden; }
+  .brand-logo svg { width: 137px; height: 26px; max-width: none; }
+  .tech-included { grid-template-columns: 1fr; }
   .model-grid { grid-template-columns: 1fr; }
   .opt-cards { grid-template-columns: 1fr 1fr; }
 }

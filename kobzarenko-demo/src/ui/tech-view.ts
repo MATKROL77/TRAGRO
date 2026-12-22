@@ -21,6 +21,8 @@ export function mountTech(root: HTMLElement, cfg: KzConfig) {
         h('th', { scope: 'col', text: t(cfg, 'tech.col_value') }),
         h('th', { scope: 'col', class: 'st-col', text: t(cfg, 'tech.col_status') }))),
       tbody),
+    h('h3', { class: 'tech-sub', text: t(cfg, 'tech.rows.unloading') }),
+    h('p', { class: 'tech-text', 'data-row': 'unloading' }, cfg.shared.how_it_works.text, ' ', statusPill(cfg, cfg.shared.how_it_works.status)),
     h('h3', { class: 'tech-sub', text: t(cfg, 'tech.included') }),
     h('ul', { class: 'tech-included' }, ...cfg.shared.included.map((x) => h('li', { text: x.label }))),
     h('div', { class: 'tech-foot' },
@@ -55,7 +57,6 @@ export function mountTech(root: HTMLElement, cfg: KzConfig) {
       rows.push(['oil', F('l', { value: num(cfg, m.oil_l) }), m.status]);
       rows.push(['tractor', F('hp', { min: m.tractor_hp[0], max: m.tractor_hp[1] }), m.status]);
       rows.push(['rear_unit', valueLabel(cfg, opt('rear_unit'), sel.rear_unit), P]);
-      rows.push(['unloading', sh.how_it_works.text, sh.how_it_works.status]);
       rows.push(['low_building', F('m', { value: num(cfg, sh.low_building_m.value) }), sh.low_building_m.status]);
       rows.push(['paint', F('paint', { body: sh.paint.body.ral, frame: sh.paint.frame_tailgate.ral }), sh.paint.body.status]);
       const frag = document.createDocumentFragment();
