@@ -467,5 +467,356 @@
   "ts": [
    "Configuration restarted: back to the base ATLANT TZP-39."
   ]
- }
+ },
+ "tab_Order_p2": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 9,
+   "first": "q-name"
+  },
+  "seq": "in,in,in,in,in,in,in,in,BODY,in,in,in,in",
+  "back": "in,in,in"
+ },
+ "pose_Order_p2": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "tab_Summary_p2": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 5,
+   "first": "Close"
+  },
+  "seq": "in,in,in,in,in,BODY,in,in,in",
+  "back": "in,in,BODY"
+ },
+ "pose_Summary_p2": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "tab_Price details_p2": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 4,
+   "first": "Close price details"
+  },
+  "seq": "in,in,in,BODY,in,in,in,in",
+  "back": "in,in,in"
+ },
+ "pose_Price details_p2": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "tab_Compare_p2": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 11,
+   "first": "Close"
+  },
+  "seq": "in,in,in,in,in,in,in,in,in,in,BODY,in,in,in,in",
+  "back": "in,in,in"
+ },
+ "pose_Compare_p2": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "tab_Share_p2": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 4,
+   "first": "Close"
+  },
+  "seq": "in,in,in,BODY,in,in,in,in",
+  "back": "in,in,in"
+ },
+ "pose_Share_p2": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "tab_Keyboard shortcuts_p2": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 1,
+   "first": "Close"
+  },
+  "seq": "BODY,in,BODY,in,BODY",
+  "back": "in,BODY,in"
+ },
+ "pose_Keyboard shortcuts_p2": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "tab_Credits_p2": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 1,
+   "first": "Close"
+  },
+  "seq": "BODY,in,BODY,in,BODY",
+  "back": "in,BODY,in"
+ },
+ "pose_Credits_p2": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "tab_Privacy_p2": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 1,
+   "first": "Close"
+  },
+  "seq": "BODY,in,BODY,in,BODY",
+  "back": "in,BODY,in"
+ },
+ "pose_Privacy_p2": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "focoError_p2": {
+  "onSubmit": "Send order",
+  "a1": "BODY",
+  "st": "Our server could not save your order. Please try again in a few minutes. Your details are still in the form.",
+  "a2": "BODY"
+ },
+ "vida_p2": {
+  "save": {
+   "text": "Saved as Configuration A.",
+   "ms": 4104,
+   "words": 4
+  },
+  "shaft": {
+   "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+   "ms": 7390,
+   "words": 13
+  },
+  "shaftOff": {
+   "text": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in the Rear unit step.",
+   "ms": 9498,
+   "words": 22
+  }
+ },
+ "avisoViejo_p2": {
+  "tA": [
+   "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in the Rear unit step."
+  ],
+  "tB": [
+   "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in the Rear unit step."
+  ],
+  "shaft": true
+ },
+ "apilado_p2": [
+  {
+   "text": "Link copied",
+   "y": 74,
+   "b": 126
+  }
+ ]
 }

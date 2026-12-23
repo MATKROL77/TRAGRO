@@ -1,8 +1,8 @@
 {
   "name": "27-foco-atajos",
-  "checks": 88,
-  "failed": 10,
-  "seconds": 404,
+  "checks": 153,
+  "failed": 20,
+  "seconds": 546,
   "fails": [
     {
       "label": "[p1] Order: Tab da la vuelta dentro del diálogo (no pasa por el cuerpo de la página)",
@@ -70,6 +70,79 @@
     },
     {
       "label": "[p1] al volver a marcar «Shaft set», el aviso «Shaft set removed…» no sigue a la vista",
+      "detail": {
+        "tB": [
+          "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in the Rear unit step."
+        ],
+        "shaft": true
+      }
+    },
+    {
+      "label": "[p2] Order: Tab da la vuelta dentro del diálogo (no pasa por el cuerpo de la página)",
+      "detail": {
+        "seq": "in,in,in,in,in,in,in,in,BODY,in,in,in,in",
+        "n": 9
+      }
+    },
+    {
+      "label": "[p2] Summary: Tab da la vuelta dentro del diálogo (no pasa por el cuerpo de la página)",
+      "detail": {
+        "seq": "in,in,in,in,in,BODY,in,in,in",
+        "n": 5
+      }
+    },
+    {
+      "label": "[p2] Price details: Tab da la vuelta dentro del diálogo (no pasa por el cuerpo de la página)",
+      "detail": {
+        "seq": "in,in,in,BODY,in,in,in,in",
+        "n": 4
+      }
+    },
+    {
+      "label": "[p2] Compare: Tab da la vuelta dentro del diálogo (no pasa por el cuerpo de la página)",
+      "detail": {
+        "seq": "in,in,in,in,in,in,in,in,in,in,BODY,in,in,in,in",
+        "n": 11
+      }
+    },
+    {
+      "label": "[p2] Share: Tab da la vuelta dentro del diálogo (no pasa por el cuerpo de la página)",
+      "detail": {
+        "seq": "in,in,in,BODY,in,in,in,in",
+        "n": 4
+      }
+    },
+    {
+      "label": "[p2] Keyboard shortcuts: Tab da la vuelta dentro del diálogo (no pasa por el cuerpo de la página)",
+      "detail": {
+        "seq": "BODY,in,BODY,in,BODY",
+        "n": 1
+      }
+    },
+    {
+      "label": "[p2] Credits: Tab da la vuelta dentro del diálogo (no pasa por el cuerpo de la página)",
+      "detail": {
+        "seq": "BODY,in,BODY,in,BODY",
+        "n": 1
+      }
+    },
+    {
+      "label": "[p2] Privacy: Tab da la vuelta dentro del diálogo (no pasa por el cuerpo de la página)",
+      "detail": {
+        "seq": "BODY,in,BODY,in,BODY",
+        "n": 1
+      }
+    },
+    {
+      "label": "[p2] tras un error enviado con teclado, el foco sigue en un control del formulario",
+      "detail": {
+        "antes": "Send order",
+        "despues": "BODY",
+        "siguienteTab": "BODY"
+      }
+    },
+    {
+      "label": "[p2] al volver a marcar «Shaft set», el aviso «Shaft set removed…» no sigue a la vista",
       "detail": {
         "tB": [
           "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in the Rear unit step."

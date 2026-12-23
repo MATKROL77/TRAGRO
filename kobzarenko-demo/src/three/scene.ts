@@ -71,6 +71,8 @@ const LIGHT = {
   site: { sun: 3.6, env: 1.15, hemi: 0.3, fill: 2.2, rim: 0.35, color: '#fffaf4' },
   studio: { sun: 2.3, env: 0.58, hemi: 0.24, fill: 1.3, rim: 0.7, color: '#fffaf3' },
 };
+/** Lo que tarda el conjunto en volver a su lugar al cortar una secuencia con avance (ms). */
+const TRAVEL_BACK_MS = 900;
 /** Relación de aspecto por debajo de la cual el visor se trata como vertical (celular). */
 const PORTRAIT = 0.85;
 const r2 = (n: number) => Math.round(n * 20) / 20;
@@ -225,7 +227,10 @@ export class KzScene {
       setCamera: (pos, target) => { this.camTween = null; this.camera.position.copy(pos); this.controls.target.copy(target); },
       subject: (pts) => { this.framePts = pts.map((q) => q.clone()); },
       interacting: () => this.interacting,
-      travel: (m, ease = false) => { this.travelGoal = m; if (!ease) this.applyTravel(m); else if (this.travel !== m) this.requestRender(); },
+      travel: (m, ease = false) => {
+        if (!ease || this.reduced.matches) { this.travelBack = null; this.applyTravel(m); return; }
+        if (this.travel !== m && !this.travelBack) { this.travelBack = { from: this.travel, to: m, start: performance.now() }; this.requestRender(); }
+      },
       emit: (e) => { this.events.onAction?.(e); if (e.state !== 'playing') { this.events.onActionEnd?.(); this.applyPendingTier(); } },
     });
   }
@@ -553,6 +558,10 @@ export class KzScene {
     out.frames = [String(this.frames)];
     out.gpu = this.gpuStats();
     out.action = [this.action.state, this.action.phase, `group:${!!this.scene.getObjectByName('action')}`, `tractor:${!!this.slots.tractor.group?.visible}`];
+    // avance del conjunto (m) y giro acumulado de la primera rueda del remolque (rad)
+    let turn = 0;
+    this.slots.trailer.group?.traverse((o) => { const w = o.userData.wheel as { angle?: number } | undefined; if (w && !turn) turn = w.angle ?? 0; });
+    out.travel = [this.travel.toFixed(2), turn.toFixed(2), `hotspots:${this.hotspotsOn}`];
     out.shadowInfo = [`cast:${cast}`, `recv:${recv}`, `sun:${this.sun.position.toArray().map((n) => n.toFixed(1))}`, `cam:${this.sun.shadow.camera.left},${this.sun.shadow.camera.far}`];
     // draw calls y triángulos del pase principal (sin sombras ni oclusión), medidos con un render aparte
     if (!this.contextLost) {
@@ -1204,7 +1213,7 @@ export class KzScene {
   }
 
   private travel = 0;
-  private travelGoal = 0;
+  private travelBack: { from: number; to: number; start: number } | null = null;
 
   /** Avance del conjunto (m): el equipo no sale del origen; el suelo y el entorno corren hacia atrás y las ruedas giran. */
   private applyTravel(m: number): void {
@@ -1290,12 +1299,12 @@ export class KzScene {
       active = true;
     }
     if (this.action.tick(now)) active = true;
-    // el conjunto vuelve a su lugar después de una secuencia con avance
-    if (this.travel !== this.travelGoal) {
-      const next = this.travel + (this.travelGoal - this.travel) * (1 - Math.exp(-dt * 5));
-      this.applyTravel(Math.abs(this.travelGoal - next) < 0.02 ? this.travelGoal : next);
+    // el conjunto vuelve a su lugar después de una secuencia con avance (por reloj: tarda lo mismo en un equipo lento)
+    if (this.travelBack) {
+      const tb = this.travelBack, k = Math.min(1, (now - tb.start) / TRAVEL_BACK_MS), e = k * k * (3 - 2 * k);
+      this.applyTravel(tb.from + (tb.to - tb.from) * e);
       this.renderer.shadowMap.needsUpdate = true;
-      active = true;
+      if (k >= 1) this.travelBack = null; else active = true;
     }
     // el cielo y las texturas del campo aparecen con fundido
     if (this.backdrop.fade(dt)) active = true;
