@@ -993,3 +993,82 @@ html[data-boot] .boot-fail { display: none; }
 .prod-formula { margin-top: 6px; }
 /* un menú abierto de la barra del visor queda por encima del botón Compare y de las fichas */
 .view-tools:has(.popover:not([hidden])) { z-index: 6; }
+
+/* ---------- Aviso resumido en el visor (celular) y su lista completa ---------- */
+.toast-item.is-summary { flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+.toast-item.is-summary .toast-text { flex: 1 1 12rem; }
+.notice-all-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 0.9375rem; line-height: 1.45; }
+.notice-all-list li { padding: 10px 12px; border: var(--line); border-radius: var(--r); background: var(--soft); }
+
+/* ---------- Visor angosto: los menús de la barra se centran en el visor, sobre la barra, y entran enteros (F-103) ----------
+   La barra no es bloque contenedor en este modo (ver "See it in action"): los menús se ubican contra el visor. */
+@container (max-width: calc(540em / 15)) {
+  .tb .tb-anchor { position: static; }
+  .tb .popover { --pop-w: min(272px, calc(100cqw - 16px)); left: calc(50% - var(--pop-w) / 2); right: auto; bottom: 76px; width: var(--pop-w); min-width: 0; }
+  .tb #cam-pop { --pop-w: min(348px, calc(100cqw - 20px)); }
+  /* More: dos interruptores y la calidad en un renglón (ícono + cuatro opciones); nada queda bajo la barra */
+  .tb #more-pop { grid-template-columns: auto minmax(0, 1fr); padding: 4px; }
+  .tb #more-pop > .pop-item { grid-column: 1 / -1; }
+  .tb #more-pop > .pop-row { grid-column: 1; margin: 0; padding: 0 2px 0 12px; border-top: 0; }
+  .tb #more-pop > .pop-row > span[id] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tb #more-pop > .pop-seg { grid-column: 2; margin: 0; }
+}
+@media (max-height: 520px) {
+  @container (max-width: calc(540em / 15)) { .tb .popover { bottom: 74px; max-height: calc(100dvh - var(--header-h) - 82px); } }
+}
+@media (max-width: 899.98px) and (min-height: 520.02px) {
+  .tb .popover { max-height: calc(max(36svh, 232px) - 80px); }
+}
+/* El visor no se desplaza de costado al enfocar un control que no entra (antes corría toda la barra) */
+.viewer { overflow: clip; }
+/* Apaisado angosto: la barra de una fila no entraba y More quedaba fuera del visor.
+   Visor de menos de 410 px (p. ej. 640×360): "See it in action" flota arriba a la izquierda.
+   Visor de menos de 350 px (p. ej. 568×320): además sale Full screen (como en 320–380 px) y Field/Studio se compacta. */
+@media (max-height: 520px) {
+  @container (max-width: 410px) {
+    .view-tools { padding-inline: 4px; }
+    .tb .tb-action { position: absolute; box-shadow: var(--shadow-lg); width: 44px; }
+    .tb-action + .tb-sep { display: none; }
+    .viewer > .toast { left: 60px; }
+  }
+  @container (max-width: 350px) {
+    .tb #fullscreen-btn { display: none; }
+    .tb .seg-btn { padding: 0 3px; }
+  }
+}
+/* Pedido: el error recibe el foco (F-104); la confirmación trae el total enviado (F-106) */
+.quote-status[tabindex]:focus-visible { outline: 2px solid #a4161a; outline-offset: 2px; }
+.quote-ref-total { font-size: 0.875rem; font-weight: 700; color: var(--c-primary); }
+/* Cuerpo de diálogo desplazable: recibe el foco (F-112) */
+.modal-body { outline: none; }
+.modal-body:focus-visible { outline: var(--focus); outline-offset: -2px; }
+/* Summary: la fila fija del total llega hasta el borde del área que desplaza (F-110): el margen de abajo va como bloque */
+@media (min-width: 900px) and (min-height: 520.02px) {
+  .summary-modal .modal-body { padding-bottom: 0; }
+  .summary-modal .modal-body::after { content: ''; display: block; height: 16px; }
+  .sum-price .price-total-row { bottom: 0; }
+}
+/* Technical data en paneles angostos (apaisado 568×320): la tabla entra con sus tres columnas, sin desplazar de costado (F-111) */
+.tech-table tbody th, .tech-table td:not(.st-col) { overflow-wrap: anywhere; }
+@media (max-height: 520px) and (max-width: 700px) {
+  .pane-tech { padding-inline: 12px; }
+  .tech-table { font-size: 0.8125rem; }
+  .tech-table th, .tech-table td { padding-inline: 4px; }
+  .tech-table tbody th { width: 40%; hyphens: auto; }
+  .tech-table .st-col { padding-right: 0; }
+}
+/* Carga que tarda o falla: mensaje con "Retry" dentro de la pantalla de carga */
+.load-issue { display: grid; justify-items: center; gap: 8px; max-width: min(42ch, calc(100% - 24px)); padding: 12px 14px; border-radius: 14px; background: rgb(255 255 255 / 0.94); color: var(--c-text); font-size: 0.8438rem; line-height: 1.4; text-align: center; box-shadow: var(--shadow-sm); }
+.load-issue[hidden] { display: none; }
+.load-issue p { margin: 0; }
+.load-issue .btn { min-height: 44px; padding-inline: 20px; }
+.placeholder.is-fallback .placeholder-text:empty { display: none; }
+@media (max-width: 899.98px), (max-height: 520px) {
+  /* visor chico: el aviso reemplaza a la barra (el texto de carga sigue arriba) */
+  .placeholder:has(.load-issue:not([hidden])) .load-row { display: none; }
+  .load-issue { padding: 10px 12px; font-size: 0.8125rem; }
+}
+@media (max-height: 520px) {
+  .placeholder:has(.load-issue:not([hidden])) .placeholder-text { display: none; }
+  .load-issue { grid-template-columns: minmax(0, 1fr) auto; align-items: center; text-align: left; gap: 10px; max-width: calc(100% - 16px); }
+}

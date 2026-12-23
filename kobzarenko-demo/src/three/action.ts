@@ -42,9 +42,10 @@ export interface ActionHost {
   flyTo(pos: Vector3, target: Vector3, preset: string | null, insets?: Insets): void;
   /**
    * Pose de cámara que encuadra esos puntos desde un azimut y una elevación. `free`: rectángulo libre a usar; sin él
-   * elige, entre las alternativas de la interfaz, el que deja el sujeto más grande y lo devuelve en la pose.
+   * elige, entre las alternativas de la interfaz, el que deja el sujeto más grande (con `loose`, más chico: para un
+   * primer plano, así entra más de la máquina alrededor) y lo devuelve en la pose.
    */
-  frame(pts: Vector3[], azDeg: number, elDeg: number, fill: number, free?: Insets): Pose;
+  frame(pts: Vector3[], azDeg: number, elDeg: number, fill: number, free?: Insets, loose?: boolean): Pose;
   /** Pone la cámara en una pose exacta (plano de la secuencia). */
   setCamera(pos: Vector3, target: Vector3): void;
   /** Sujeto del plano actual y el rectángulo libre en el que se encuadró (para la prueba de encuadre). */
@@ -372,7 +373,8 @@ export class ActionSequence implements ActionApi {
       // queda al descubierto y la carga que se va hacia el fondo
       const ps = this.pose(), A = this.host.cfg.visual_details.action;
       const wall = b.wallX - b.travel * (ps.s1 + ps.s2) / 2;
-      return { pts: this.box(Math.max(b.x0, wall - A.push_behind), Math.min(b.x1, wall + A.push_ahead), b.floorY, b.topY, -b.halfOut, b.halfOut), c: S.push };
+      // el frente de la caja no sale de cuadro: el plano se abre hacia atrás a medida que la pared avanza
+      return { pts: this.box(Math.max(b.x0, wall - A.push_behind), b.x1, b.floorY, b.topY, -b.halfOut, b.halfOut), c: S.push };
     }
     const pts = this.rigPts();
     if (name === 'open') {
@@ -416,8 +418,7 @@ export class ActionSequence implements ActionApi {
     const { pts, c } = this.shot(name), portrait = this.host.portrait(), A = this.host.cfg.visual_details.action;
     const az = portrait ? c.az_portrait : c.az, el = portrait ? c.el_portrait : c.el;
     // el rectángulo libre de cada plano se elige una vez (no salta mientras el plano dura)
-    // (el primer plano del empuje se queda en el rectángulo de la vista de partida: no se cierra más)
-    const pose = this.host.frame(pts, az, name === 'push' ? el : this.clearEl(az, el), c.fill, name === 'push' ? this.ret?.insets : this.shotFree.get(name));
+    const pose = this.host.frame(pts, az, name === 'push' ? el : this.clearEl(az, el), c.fill, this.shotFree.get(name), name === 'push');
     if (pose.free) this.shotFree.set(name, pose.free);
     // travelling lento hacia el sujeto
     pose.pos.sub(pose.target).multiplyScalar(1 + A.dolly * (1 - u)).add(pose.target);
@@ -721,7 +722,7 @@ export class ActionSequence implements ActionApi {
         const sx = front - base[i * 3], az = Math.abs(base[i * 3 + 2]);
         let a = 0;
         if (sx > 0) {
-          const half = fanHalfAt(p, sx), edge = Math.min(half * 0.3, f.halfWidth * 0.18);
+          const half = fanHalfAt(p, sx), edge = Math.min(half * 0.3, f.halfWidth * 0.1);
           a = (1 - smooth((az - (half - edge)) / edge)) * smooth(sx / 1.2) * (0.35 + 0.65 * smooth(sx / reach)) * smooth((base[i * 3] - tail) / 3) * amount;
         }
         // lo ya esparcido no se borra (al volver, la descarga no retrocede)

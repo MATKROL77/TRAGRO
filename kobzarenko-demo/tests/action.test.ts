@@ -321,4 +321,24 @@ describe('secuencia de descarga', () => {
       expect(clearElevation(pt, -58, 11, 0.84)).toBe(11);
     }
   });
+
+  it('las tomas de apertura y descarga miran de costado desde atrás y dejan lugar para la leyenda', () => {
+    const A = cfg.visual_details.action, S = A.shots;
+    for (const name of ['open', 'open_receiver', 'drop_pile', 'drop_receiver', 'drop_receiver_side', 'drop_fan'] as const) for (const [az, el] of [[S[name].az, S[name].el], [S[name].az_portrait, S[name].el_portrait]]) {
+      // del lado izquierdo (donde descargan el sinfín y miran las vistas), entre el costado y la cola
+      expect(az, name).toBeLessThanOrEqual(-95);
+      expect(az, name).toBeGreaterThanOrEqual(-160);
+      expect(el, name).toBeGreaterThan(5);
+      expect(el, name).toBeLessThan(45);
+      expect(S[name].fill, name).toBeLessThanOrEqual(0.97);
+    }
+    expect(A.hud_reserve).toBeGreaterThanOrEqual(90);
+    // el camión del sinfín estaciona más atrás que la boca y no pegado al remolque
+    expect(cfg.visual_details.receiver.side_back).toBeGreaterThan(1);
+    for (const m of cfg.models) {
+      const p = computePlan(cfg, { ...cfg.defaults, model: m.id, rear_unit: 'reloading_auger' }), rc = p.receiver!;
+      expect(p.rear.outlet.x - rc.x, m.id).toBeCloseTo(cfg.visual_details.receiver.side_back, 6);
+      expect(Math.abs(rc.z) - rc.inner.hz, m.id).toBeGreaterThan(p.body.halfOut + 0.5);
+    }
+  });
 });

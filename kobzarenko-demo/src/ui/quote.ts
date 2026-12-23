@@ -112,6 +112,8 @@ function build(cfg: KzConfig, state: () => { sel: Selection; price: PriceResult 
   // Panel de confirmación (reemplaza al formulario cuando el pedido salió).
   const ref = h('b', { class: 'quote-ref-id', id: 'quote-ref' });
   const refNumber = h('span', { class: 'quote-ref-number' });
+  // total que quedó registrado con el pedido (no se muestra con los precios ocultos)
+  const refTotal = h('span', { class: 'quote-ref-total' });
   const steps = h('ol', { class: 'quote-next' });
   const copyRef = h('button', { type: 'button', class: 'btn btn-ghost', id: 'quote-copy-ref' }) as HTMLButtonElement;
   copyRef.innerHTML = `${icon('copy', 18)}<span>${Q('copy_reference')}</span>`;
@@ -126,7 +128,7 @@ function build(cfg: KzConfig, state: () => { sel: Selection; price: PriceResult 
     badge, doneTitle,
     h('p', { class: 'quote-intro', text: Q('done_lead') }),
     // .quote-status.ok lleva la referencia (el identificador del pedido), bien visible.
-    h('p', { class: 'quote-status ok quote-ref', role: 'status' }, h('span', { class: 'quote-ref-label', text: Q('reference') }), ref, refNumber),
+    h('p', { class: 'quote-status ok quote-ref', role: 'status' }, h('span', { class: 'quote-ref-label', text: Q('reference') }), ref, refNumber, refTotal),
     h('h3', { class: 'quote-next-title', text: Q('next_title') }), steps,
     h('div', { class: 'quote-actions' }, copyRef, pdf, close), copied);
 
@@ -187,9 +189,20 @@ function build(cfg: KzConfig, state: () => { sel: Selection; price: PriceResult 
   }
   consent.addEventListener('change', () => { if (touched.has('consent') || !consentErr.hidden) validateConsent(); });
 
+  // Error de envío: el mensaje se anuncia (alert) y recibe el foco, así el Tab siguiente sigue desde ahí
+  // (el botón de envío estuvo deshabilitado mientras se enviaba y el foco había quedado en el cuerpo).
   const fail = (key: string) => {
     status.className = 'quote-status err';
+    status.setAttribute('role', 'alert');
+    status.tabIndex = -1;
     status.textContent = Q(key);
+    status.focus();
+  };
+  const calm = (text: string) => {
+    status.className = 'quote-status';
+    status.setAttribute('role', 'status');
+    status.removeAttribute('tabindex');
+    status.textContent = text;
   };
 
   let sending = false;
@@ -204,8 +217,7 @@ function build(cfg: KzConfig, state: () => { sel: Selection; price: PriceResult 
     const val = (k: string) => (form.querySelector<HTMLInputElement>(`#q-${k}`)?.value ?? '').trim();
     sending = true;
     submit.disabled = true;
-    status.className = 'quote-status';
-    status.textContent = Q('sending');
+    calm(Q('sending'));
     try {
       let res: Response;
       const abort = new AbortController();
@@ -220,7 +232,6 @@ function build(cfg: KzConfig, state: () => { sel: Selection; price: PriceResult 
             configNumber: extras.number,
             contact: { name: val('name'), company: val('company'), email: val('email'), phone: val('phone'), country: val('country'), message: val('message'), consent: consent.checked, website: val('website') },
             clientTotal: price.total,
-            locale: navigator.language,
           }),
         });
       } catch {
@@ -232,9 +243,10 @@ function build(cfg: KzConfig, state: () => { sel: Selection; price: PriceResult 
       }
       if (res.status === 200 || res.status === 201) {
         // Éxito solo con una referencia real: un 200 sin id (o con ok:false) es un error del servidor.
-        const data = (await res.json().catch(() => ({}))) as { id?: unknown; ok?: unknown; configNumber?: string };
+        const data = (await res.json().catch(() => ({}))) as { id?: unknown; ok?: unknown; configNumber?: string; total?: unknown };
         if (typeof data.id !== 'string' || !data.id || data.ok === false) { fail('errors.server'); return; }
-        showDone(data.id, data.configNumber ?? extras.number, val('email'));
+        // número y total: los que registró el servidor (los recalcula); si no vienen, los que se enviaron
+        showDone(data.id, data.configNumber ?? extras.number, val('email'), typeof data.total === 'number' ? data.total : price.total);
         return;
       }
       if (res.status === 429) { fail('errors.rate_limited'); return; }
@@ -259,9 +271,10 @@ function build(cfg: KzConfig, state: () => { sel: Selection; price: PriceResult 
     }
   });
 
-  function showDone(id: string, number: string, email: string) {
+  function showDone(id: string, number: string, email: string, total: number) {
     ref.textContent = id;
     refNumber.textContent = number ? `${Q('number')} ${number}` : '';
+    refTotal.textContent = pricesHidden() ? '' : Q('done_total', { total: money(cfg, total) });
     steps.replaceChildren(h('li', { text: Q('next_1') }), h('li', { text: Q('next_2', { email }) }), h('li', { text: Q('next_3') }));
     form.dataset.sent = 'true';
     form.hidden = true;
@@ -279,8 +292,7 @@ function build(cfg: KzConfig, state: () => { sel: Selection; price: PriceResult 
       form.querySelectorAll<HTMLElement>('[aria-invalid]').forEach((e) => { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });
       touched.clear();
       form.dataset.sent = '';
-      status.textContent = '';
-      status.className = 'quote-status';
+      calm('');
       form.hidden = false;
       done.hidden = true;
       dlg.setAttribute('aria-labelledby', 'quote-title');

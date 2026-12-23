@@ -160,12 +160,14 @@ export function optionsText(cfg: KzConfig, groups: OptionGroup[], width = TEXT_W
 }
 
 /** Texto plano para "Copy summary": número y fecha, datos del remolque, opciones agrupadas y precio (sin importes si están ocultos). */
-export function summaryText(cfg: KzConfig, items: SummaryItem[], price: PriceResult, opts: { number?: string; date?: string; hidePrices?: boolean } = {}): string {
+export function summaryText(cfg: KzConfig, items: SummaryItem[], price: PriceResult, opts: { number?: string; date?: string; hidePrices?: boolean; url?: string } = {}): string {
   const rows = items.filter((i) => i.key !== 'options' && i.key !== 'total').map((i) => `${i.label}: ${i.value}`);
   const groups = groupOptions(cfg, price);
   const head = price.lines.filter((l) => l.kind === 'base');
   const optSum = groups.reduce((s, g) => s + g.subtotal, 0);
   const meta = [opts.number ? `${t(cfg, 'summary.number')}: ${opts.number}` : '', opts.date ? `${t(cfg, 'summary.date')}: ${opts.date}` : ''].filter(Boolean);
+  // el link para volver a abrir esta configuración va al final, en una línea propia (se puede copiar o tocar)
+  const link = opts.url ? ['', `${t(cfg, 'share.link_label')}: ${opts.url}`] : [];
   if (opts.hidePrices) {
     const lines: string[] = [];
     for (const g of groups) {
@@ -174,7 +176,7 @@ export function summaryText(cfg: KzConfig, items: SummaryItem[], price: PriceRes
       const inc = includedLine(cfg, g);
       if (inc) lines.push(...wrapText(`  ${inc}`, TEXT_WIDTH, '    '));
     }
-    return [t(cfg, 'app.title'), ...meta, '', ...rows, '', `${t(cfg, 'quote.email_options_heading')}:`, ...lines, '', t(cfg, 'price.on_request'), t(cfg, 'app.demo_note')].join('\n');
+    return [t(cfg, 'app.title'), ...meta, '', ...rows, '', `${t(cfg, 'quote.email_options_heading')}:`, ...lines, '', t(cfg, 'price.on_request'), t(cfg, 'app.demo_note'), ...link].join('\n');
   }
   return [
     t(cfg, 'app.title'),
@@ -191,5 +193,6 @@ export function summaryText(cfg: KzConfig, items: SummaryItem[], price: PriceRes
     ...textRow(t(cfg, 'price.total_label'), money(cfg, price.total)),
     t(cfg, 'price.disclaimer'),
     t(cfg, 'price.terms'),
+    ...link,
   ].join('\n');
 }

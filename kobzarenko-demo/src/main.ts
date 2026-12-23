@@ -33,7 +33,12 @@ if (import.meta.env.PROD) setStrictText(false);
 const $ = (id: string) => document.getElementById(id)!;
 const live = $('live');
 // Avisos apilados (#toast): los que cambian el pedido duran ≥ 6 s; las confirmaciones cortas, menos.
-const notices = mountNotices($('toast'), live, t(CONFIG, 'app.notice_dismiss'));
+const notices = mountNotices($('toast'), live, t(CONFIG, 'app.notice_dismiss'), {
+  summary: (count) => t(CONFIG, 'app.notice_summary', { count }),
+  showAll: t(CONFIG, 'app.notice_show_all'),
+  title: t(CONFIG, 'app.notice_all_title'),
+  close: t(CONFIG, 'app.notice_all_close'),
+});
 const toast = (msg: string) => { notices.show(msg, { brief: true }); };
 
 const QUALITY_KEY = 'kobzarenko-tzp-quality';
@@ -71,7 +76,7 @@ function openShare(opener: HTMLElement) {
   void import('./ui/dialogs').then((d) => d.openShare(CONFIG, { url: shareUrl(), number: number(), model: modelLabel() }, opener, toast)).catch(lazyFail);
 }
 function openSummary(opener: HTMLElement) {
-  void import('./ui/dialogs').then((d) => d.openSummary(CONFIG, state, { onQuote: openQuote, onShare: openShare, onPdf: downloadPdf, views: configViews, number, date: () => longDate(CONFIG) }, opener, toast)).catch(lazyFail);
+  void import('./ui/dialogs').then((d) => d.openSummary(CONFIG, state, { onQuote: openQuote, onShare: openShare, onPdf: downloadPdf, views: configViews, number, date: () => longDate(CONFIG), url: shareUrl }, opener, toast)).catch(lazyFail);
 }
 
 // Tres vistas del armado (3/4, lateral, trasera) para el resumen y el PDF. Se guardan mientras no cambie el armado ni la escena.
@@ -128,7 +133,9 @@ function lazyFail(err: unknown) {
   if (CHUNK_ERR.test(String((err as Error)?.message ?? err))) showUpdate();
   else console.error(err);
 }
-window.addEventListener('vite:preloadError', (e) => { e.preventDefault(); showUpdate(); });
+// mientras carga el 3D, sus fallos los maneja load3d (reintento y mensaje con "Retry"): no se suma este aviso
+let loading3d = false;
+window.addEventListener('vite:preloadError', (e) => { e.preventDefault(); if (!loading3d) showUpdate(); });
 window.addEventListener('unhandledrejection', (e) => { if (CHUNK_ERR.test(String((e.reason as Error)?.message ?? e.reason))) { e.preventDefault(); showUpdate(); } });
 
 // ---------- Comparar: configuraciones guardadas en este navegador (A y B) + todos los modelos ----------
@@ -137,7 +144,7 @@ const compareDeps = {
   state,
   store: compareStore,
   capture: () => { try { return scene?.capture() ?? null; } catch { return null; } },
-  onLoad(next: Selection) { sel = normalize(CONFIG, next).selection; rowNotes.clear(); refresh(); },
+  onLoad(next: Selection) { sel = normalize(CONFIG, next).selection; rowNotes.clear(); dropRuleNotice(); refresh(); },
   onSelectModel(id: string) { setOption('model', id); },
   onStoreChange: () => updateCompareCount(),
   toast,
@@ -348,7 +355,8 @@ document.addEventListener('keydown', (e) => {
   else if (key === 'e') clickIn('[data-env][aria-pressed=false]');
   else if (key === 'f') { if (document.fullscreenEnabled) toggleFullscreen(); else done = false; }
   else if (key === 'p') togglePrices();
-  else if (key === 'r') restart();
+  // R borra el armado: solo con el foco en el documento o en el visor 3D, nunca sobre un control (tarjeta, botón, pestaña)
+  else if (key === 'r') { if (el === document.body || el === document.documentElement || el.closest('#stage')) restart(); else done = false; }
   else done = false;
   if (done) e.preventDefault();
 });
@@ -419,7 +427,7 @@ function refresh(notice = '') {
   price = computePrice(sel, CONFIG);
   pruneRowNotes();
   priceCard.update(price, sel, notice);
-  summaryView.update(sel, price, number(), longDate(CONFIG));
+  summaryView.update(sel, price, number(), longDate(CONFIG), shareUrl());
   steps.update(sel, rowNoteText);
   hotspots.refresh();
   syncSummaryViews();
@@ -468,15 +476,28 @@ function setOption(id: string, value: OptionValue) {
   let msg = '';
   if (r.notices.length) {
     msg = r.notices.map((n) => n.message).join(' ');
-    notices.show(r.notices.map((n) => n.message), { id: 'rule-notice' });
-  }
+    ruleNotice = { ...notices.show(r.notices.map((n) => n.message), { id: 'rule-notice' }), list: r.notices };
+  } else trimRuleNotice();
   refresh(msg);
 }
+
+// Aviso de reglas a la vista: cuando el usuario cambia a mano lo que lo originó (o la opción que el aviso nombra),
+// las líneas que ya no valen se van; si no queda ninguna, se retira el aviso.
+let ruleNotice: { close(): void; list: Notice[] } | null = null;
+function trimRuleNotice() {
+  if (!ruleNotice || !document.getElementById('rule-notice')) { ruleNotice = null; return; }
+  const left = ruleNotice.list.filter((n) => rowNotes.get(n.optionId)?.message === n.message);
+  if (left.length === ruleNotice.list.length) return;
+  ruleNotice.close();
+  ruleNotice = left.length ? { ...notices.show(left.map((n) => n.message), { id: 'rule-notice', quiet: true }), list: left } : null;
+}
+function dropRuleNotice() { ruleNotice?.close(); ruleNotice = null; }
 
 /** Vuelve a la unidad base (modelo y opciones por defecto, paso 1). */
 function resetToBase() {
   sel = normalize(CONFIG, {}).selection;
   rowNotes.clear();
+  dropRuleNotice();
   steps.go(0);
   refresh();
 }
@@ -491,7 +512,7 @@ function restart() {
   const before = { sel, step: steps.current, notes: new Map(rowNotes), byHand };
   resetToBase();
   notices.show(t(CONFIG, 'app.restart_done', { model }), {
-    id: 'restart-notice', duration: 10000,
+    id: 'restart-notice', duration: 15000,
     action: {
       label: t(CONFIG, 'app.undo'), id: 'restart-undo',
       run() {
@@ -647,12 +668,43 @@ function gpuFatal() {
   document.documentElement.dataset.scene = 'gpu-fatal';
 }
 
-function fallback() {
+// ---------- Carga que tarda o falla: reintento y, si no se recupera, mensaje claro con "Retry" (nunca una carga infinita) ----------
+/** Sin 3D listo en este tiempo (con la pestaña a la vista) aparece el aviso con "Retry"; la carga sigue por detrás. */
+const LOAD_SLOW_MS = 25000;
+/** Reintentos automáticos del módulo 3D antes de mostrar el error. */
+const LOAD_RETRIES = 2;
+const loadIssue = h('div', { class: 'load-issue', id: 'load-issue', role: 'alert', hidden: true });
+placeholder.append(loadIssue);
+let slowTimer = 0, loadTries = 0;
+function showLoadIssue(key: 'load_slow' | 'load_failed') {
+  const btn = h('button', { type: 'button', class: 'btn btn-primary btn-sm', id: 'load-retry', text: t(CONFIG, 'app.load_retry') }) as HTMLButtonElement;
+  // recargar es el reintento que siempre sirve: un módulo que falló o quedó colgado no se puede volver a pedir
+  // desde la misma página en todos los navegadores; el armado está en el link y en este navegador
+  btn.addEventListener('click', () => location.reload());
+  loadIssue.replaceChildren(h('p', { text: t(CONFIG, `app.${key}`) }), btn);
+  loadIssue.dataset.kind = key;
+  loadIssue.hidden = false;
+}
+function clearLoadWatch() {
+  clearTimeout(slowTimer);
+  document.removeEventListener('visibilitychange', armLoadWatch);
+}
+/** El reloj corre solo con la pestaña a la vista (oculta, el 3D no dibuja). */
+function armLoadWatch() {
+  clearTimeout(slowTimer);
+  if (document.hidden) return;
+  slowTimer = window.setTimeout(() => { if (document.documentElement.dataset.scene !== 'ready') showLoadIssue('load_slow'); }, LOAD_SLOW_MS);
+}
+
+function fallback(reason: 'webgl' | 'load' = 'webgl') {
   clearInterval(pctTimer);
+  clearLoadWatch();
+  loading3d = false;
   placeholder.classList.add('is-fallback');
   // Sin 3D: el cartel se anuncia solo (región de estado) y ya no queda una barra de progreso expuesta.
   loadText.setAttribute('role', 'status');
-  loadText.textContent = t(CONFIG, 'app.webgl_fallback');
+  loadText.textContent = reason === 'load' ? '' : t(CONFIG, 'app.webgl_fallback');
+  if (reason === 'load') showLoadIssue('load_failed'); else loadIssue.hidden = true;
   bar.removeAttribute('role');
   bar.hidden = true;
   loadPct.hidden = true;
@@ -661,16 +713,31 @@ function fallback() {
   document.documentElement.dataset.scene = 'fallback';
 }
 function load3d() {
-  progress(8, t(CONFIG, 'app.loading_engine'), 42);
+  loading3d = true;
+  if (!loadTries) {
+    progress(8, t(CONFIG, 'app.loading_engine'), 42);
+    document.addEventListener('visibilitychange', armLoadWatch);
+    armLoadWatch();
+  }
   import('./three/scene-entry')
     .then(({ mountScene }) => {
       progress(45, t(CONFIG, 'app.loading_model', { model: modelLabel() }), 94);
-      // tipo propio: la escena puede todavía no declarar onHotspots entre sus eventos
-      const sceneEvents: SceneEvents & { onHotspots(list: HotspotPoint[]): void } = {
+      // tipo propio: la escena puede todavía no declarar onHotspots ni onMediaError entre sus eventos
+      const sceneEvents: SceneEvents & { onHotspots(list: HotspotPoint[]): void; onMediaError(what: string): void } = {
         onFirstFrame() {
+          clearLoadWatch();
+          loading3d = false;
+          loadIssue.hidden = true;
           progress(100, t(CONFIG, 'app.loading_ready'));
           placeholder.classList.add('is-hidden');
           document.documentElement.dataset.scene = 'ready';
+        },
+        // cielo o texturas que no llegaron después de los reintentos de la escena: aviso con "Retry"
+        onMediaError() {
+          notices.show(t(CONFIG, 'app.media_failed'), {
+            id: 'media-notice',
+            action: { label: t(CONFIG, 'app.load_retry'), id: 'media-retry', run() { const s = scene as (KzScene & { retryMedia?(): void }) | null; if (s?.retryMedia) s.retryMedia(); else location.reload(); } },
+          });
         },
         onTierChange(tier) { precacheMedia(tier); },
         onCameraChange(name) { toolbar.setCamera(name); },
@@ -698,8 +765,14 @@ function load3d() {
     })
     .catch((e: unknown) => {
       console.warn('3D view unavailable', e);
-      if (CHUNK_ERR.test(String((e as Error)?.message ?? e))) showUpdate();
-      fallback();
+      // el módulo 3D no llegó (red, versión recién publicada): se vuelve a pedir solo un par de veces
+      if (!scene && loadTries < LOAD_RETRIES) {
+        loadTries++;
+        loadText.textContent = t(CONFIG, 'app.load_retrying');
+        setTimeout(load3d, 1500 * loadTries);
+        return;
+      }
+      fallback('load');
     });
 }
 // El shell ya está pintado: el 3D se pide en el frame siguiente, sin esperar al evento load.

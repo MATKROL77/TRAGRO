@@ -28,12 +28,24 @@ export function createModal(opts: { id: string; title: string; closeLabel: strin
   close.addEventListener('click', doClose);
   dialog.addEventListener('click', (e) => { if (e.target === dialog) doClose(); });
   dialog.addEventListener('close', () => { if (returnTo?.isConnected) returnTo.focus(); returnTo = null; });
+  // Cuerpo con desplazamiento: se puede enfocar y mover con el teclado (flechas, AvPág), con rol y nombre.
+  // Solo mientras desplaza: un cuerpo que entra entero no suma una parada de Tab.
+  const syncScroll = () => {
+    if (!dialog.open) return;
+    const scrolls = body.scrollHeight > body.clientHeight + 1 || body.scrollWidth > body.clientWidth + 1;
+    if (scrolls === body.hasAttribute('tabindex')) return;
+    if (scrolls) { body.tabIndex = 0; body.setAttribute('role', 'region'); body.setAttribute('aria-labelledby', titleId); }
+    else { body.removeAttribute('tabindex'); body.removeAttribute('role'); body.removeAttribute('aria-labelledby'); }
+  };
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncScroll).observe(body);
+  new MutationObserver(syncScroll).observe(body, { childList: true, subtree: true, characterData: true });
   return {
     dialog, body, foot,
     open(opener) {
       returnTo = opener ?? (document.activeElement as HTMLElement | null);
       if (!dialog.open) dialog.showModal();
       close.focus();
+      syncScroll();
     },
     close: doClose,
   };

@@ -308,8 +308,8 @@
    "drop_fan": { "az": -110, "el": 15, "az_portrait": -110, "el_portrait": 15, "fill": 0.96 }
   },
   "dolly": 0.07,
+  "hud_reserve": 100,
   "push_behind": 3.4,
-  "push_ahead": 2.4,
   "spread_travel": 18,
   "pile_slope": 0.62,
   "pile_max_h": 2.4,

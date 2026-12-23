@@ -14,11 +14,21 @@ export interface NoticeOptions {
   brief?: boolean;
   /** Duración fija en ms (si no, según el largo del texto). */
   duration?: number;
+  /** No repite el texto en la región viva (aviso que solo se vuelve a dibujar). */
+  quiet?: boolean;
+}
+
+/** Textos del aviso resumido de celular: cuando no entra entero en el visor, queda una línea y "Show all". */
+export interface NoticeLabels {
+  summary(count: number): string;
+  showAll: string;
+  title: string;
+  close: string;
 }
 
 const MAX = 4;
 
-export function mountNotices(stack: HTMLElement, live: HTMLElement, dismissLabel: string) {
+export function mountNotices(stack: HTMLElement, live: HTMLElement, dismissLabel: string, labels?: NoticeLabels) {
   /** El aviso se ve siempre: dentro del diálogo abierto (capa superior), del visor en pantalla completa o del body. */
   // En celular (y en pantallas bajas) va dentro del visor, que queda fijo arriba: nunca encima de las opciones.
   const compact = matchMedia('(max-width: 899.98px), (max-height: 520px)');
@@ -30,6 +40,20 @@ export function mountNotices(stack: HTMLElement, live: HTMLElement, dismissLabel
   compact.addEventListener('change', () => { if (stack.childElementCount) home(); });
   document.addEventListener('fullscreenchange', home);
   document.addEventListener('close', () => { if (stack.childElementCount) home(); }, true);
+
+  /** Lista completa de un aviso resumido, en un diálogo (se puede desplazar y no se va sola). */
+  function showAll(lines: string[], opener: HTMLElement | null) {
+    void import('./modal').then(({ createModal }) => {
+      document.getElementById('notice-all')?.remove();
+      const m = createModal({ id: 'notice-all', title: labels!.title, closeLabel: labels!.close, cls: 'notice-all' });
+      m.body.append(h('ul', { class: 'notice-all-list' }, ...lines.map((l) => h('li', { text: l }))));
+      const ok = h('button', { type: 'button', class: 'btn btn-primary', text: labels!.close }) as HTMLButtonElement;
+      ok.addEventListener('click', () => m.close());
+      m.foot.append(ok);
+      m.dialog.addEventListener('close', () => m.dialog.remove());
+      m.open(opener?.isConnected ? opener : null);
+    }).catch(() => undefined);
+  }
 
   function show(text: string | string[], opts: NoticeOptions = {}): { close(): void } {
     const lines = (Array.isArray(text) ? text : [text]).filter(Boolean);
@@ -63,7 +87,21 @@ export function mountNotices(stack: HTMLElement, live: HTMLElement, dismissLabel
     home();
     stack.append(item);
     while (stack.childElementCount > MAX) stack.firstElementChild!.remove();
-    live.textContent = all;
+    // Dentro del visor (celular y apaisado) el aviso tiene que leerse entero: si no entra, primero se van los
+    // avisos anteriores y, si sigue sin entrar y trae varias líneas, queda resumido con "Show all".
+    if (stack.parentElement?.id === 'viewer') {
+      const over = () => stack.scrollHeight > stack.clientHeight + 1;
+      while (over() && stack.firstElementChild !== item) stack.firstElementChild!.remove();
+      if (over() && lines.length > 1 && labels) {
+        const more = h('button', { type: 'button', class: 'btn toast-action toast-more', text: labels.showAll }) as HTMLButtonElement;
+        // al cerrar la lista el foco vuelve al título del paso (el aviso ya no está)
+        more.addEventListener('click', () => { close(); showAll(lines, document.getElementById('step-title')); });
+        body.replaceChildren(h('p', { text: labels.summary(lines.length) }));
+        item.classList.add('is-summary');
+        item.insertBefore(more, x);
+      }
+    }
+    if (!opts.quiet) live.textContent = all;
     run();
     return { close };
   }

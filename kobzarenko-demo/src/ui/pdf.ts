@@ -30,6 +30,26 @@ export function pdfSafe(text: string): string {
     .replace(/[^\u0009\u000a\u0020-\u007e\u00a1-\u00ff\u20ac\u2013\u2014\u2018\u2019\u201c\u201d\u2022\u2026\u2122]/g, '');
 }
 
+/**
+ * Parte un texto sin espacios (el link de la configuración) en renglones que entran en `max`, sin perder ni agregar
+ * ningún carácter: quien lo tipea desde el papel obtiene el link completo. Corta, si puede, después de un separador.
+ */
+export function splitByWidth(text: string, widthOf: (s: string) => number, max: number): string[] {
+  const lines: string[] = [];
+  let rest = text;
+  while (rest) {
+    if (widthOf(rest) <= max) { lines.push(rest); break; }
+    let n = 1;
+    while (n < rest.length && widthOf(rest.slice(0, n + 1)) <= max) n++;
+    // mejor cortar después de & ? / = que en medio de una palabra, si no acorta demasiado el renglón
+    let cut = n;
+    for (let i = n; i > n * 0.6; i--) if ('&?/='.includes(rest[i - 1])) { cut = i; break; }
+    lines.push(rest.slice(0, cut));
+    rest = rest.slice(cut);
+  }
+  return lines;
+}
+
 export function pdfFileName(sel: Selection, number: string): string {
   const model = String(sel.model).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   return `kobzarenko-atlant-${model}-${number}.pdf`;
@@ -83,6 +103,18 @@ export async function savePdf(cfg: KzConfig, input: PdfInput): Promise<string> {
     y += bh + 8;
   }
 
+  // ---- Pie (se mide antes del cuerpo: el link impreso va completo, en los renglones que haga falta) ----
+  const linkLabel = `${S('pdf.link_label')}:`;
+  font('bold', 8, GREEN);
+  const linkX = M + doc.getTextWidth(pdfSafe(linkLabel)) + 1.6;
+  font('normal', 7.5, GREEN);
+  const linkLines = splitByWidth(pdfSafe(input.url), (s) => doc.getTextWidth(s), W - M - linkX);
+  font('normal', 7.5, MUTED);
+  const noteLines = wrap(t(cfg, 'app.demo_note'), INNER);
+  const LINK_LH = 3.5, NOTE_LH = 3.3;
+  /** Alto donde empieza el pie: nota del demo, link y, abajo, número y página. */
+  const footTop = H - 7 - 4.4 - linkLines.length * LINK_LH - 2.2 - noteLines.length * NOTE_LH - 2.4;
+
   // ---- Dos columnas: datos clave | desglose ----
   const colL = 78, gapC = 10, xR = M + colL + gapC, colR = INNER - colL - gapC;
   const top = y;
@@ -102,7 +134,7 @@ export async function savePdf(cfg: KzConfig, input: PdfInput): Promise<string> {
 
   // Desglose agrupado por paso, con "Included: …" por grupo. Si no entra, sigue en otra página.
   let yr = top;
-  const need = (h: number) => { if (yr + h > H - 30) { doc.addPage(); yr = M + 4; } };
+  const need = (h: number) => { if (yr + h > footTop - 6) { doc.addPage(); yr = M + 4; } };
   head(S('breakdown'), xR, yr);
   yr += 6;
   const amount = (v: number) => (hidePrices ? '' : money(cfg, v));
@@ -161,18 +193,17 @@ export async function savePdf(cfg: KzConfig, input: PdfInput): Promise<string> {
   const pages = doc.getNumberOfPages();
   for (let p = 1; p <= pages; p++) {
     doc.setPage(p);
-    const fy = H - 24;
+    const fy = footTop;
     rule(fy);
     font('normal', 7.5, MUTED);
-    doc.text(wrap(t(cfg, 'app.demo_note'), INNER), M, fy + 4.6);
+    doc.text(noteLines, M, fy + 4.6, { lineHeightFactor: NOTE_LH / (7.5 * 0.3528) });
+    const ly = fy + 4.6 + noteLines.length * NOTE_LH + 2.2;
     font('bold', 8, GREEN);
-    const label = `${S('pdf.link_label')}:`;
-    text(label, M, fy + 12.6);
-    const lx = M + doc.getTextWidth(pdfSafe(label)) + 1.6;
-    font('normal', 8, GREEN);
-    const link = (doc.splitTextToSize(pdfSafe(input.url), W - M - lx) as string[])[0] ?? '';
-    doc.textWithLink(link, lx, fy + 12.6, { url: input.url });
-    doc.link(M, fy + 9.4, INNER, 4.4, { url: input.url });
+    text(linkLabel, M, ly);
+    // el link completo, renglón por renglón, y toda la zona clicable
+    font('normal', 7.5, GREEN);
+    linkLines.forEach((line, i) => doc.text(line, linkX, ly + i * LINK_LH));
+    doc.link(M, ly - 3, INNER, linkLines.length * LINK_LH + 1, { url: input.url });
     font('normal', 7.5, MUTED);
     text(S('pdf.footer', { model: modelLabel, number: input.number }), M, H - 7);
     text(S('pdf.page', { n: p, total: pages }), W - M, H - 7, 'right');

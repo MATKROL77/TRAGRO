@@ -155,7 +155,7 @@ function str(v: unknown, max: number): string | null {
 }
 
 /** Valida el cuerpo. Devuelve los campos con error o los datos limpios. */
-export function parseBody(body: unknown): { errors: string[]; data?: { config: Partial<Selection>; contact: Contact; clientTotal: number | null; locale: string; configNumber: string | null } } {
+export function parseBody(body: unknown): { errors: string[]; data?: { config: Partial<Selection>; contact: Contact; clientTotal: number | null; configNumber: string | null } } {
   const errors: string[] = [];
   if (!body || typeof body !== 'object' || Array.isArray(body)) return { errors: ['body'] };
   const b = body as Record<string, unknown>;
@@ -192,7 +192,6 @@ export function parseBody(body: unknown): { errors: string[]; data?: { config: P
   if (contact.email && !EMAIL_RE.test(contact.email)) errors.push('email');
   if (!contact.consent) errors.push('consent');
   const clientTotal = typeof b.clientTotal === 'number' && Number.isFinite(b.clientTotal) ? Math.round(b.clientTotal) : null;
-  const locale = (str(b.locale, 35) ?? '').slice(0, 35);
   // El navegador del cliente (userAgent) no se usa para nada: ni se lee ni se guarda, aunque un cliente viejo lo mande.
   // Número de configuración que vio el cliente: opcional (clientes viejos no lo mandan); si viene, tiene que tener el formato.
   let clientNumber: string | null = null;
@@ -200,7 +199,7 @@ export function parseBody(body: unknown): { errors: string[]; data?: { config: P
     if (typeof b.configNumber === 'string' && CONFIG_NUMBER_RE.test(b.configNumber)) clientNumber = b.configNumber;
     else errors.push('configNumber');
   }
-  return errors.length ? { errors: [...new Set(errors)] } : { errors, data: { config, contact, clientTotal, locale, configNumber: clientNumber } };
+  return errors.length ? { errors: [...new Set(errors)] } : { errors, data: { config, contact, clientTotal, configNumber: clientNumber } };
 }
 
 /** Email del pedido (multipart/alternative, ver ./email.ts). Reply-To: el cliente. */
@@ -240,7 +239,7 @@ export async function handleQuote(request: Request, env: Env, deps: Deps = defau
   const parsed = parseBody(body);
   if (!parsed.data) return json(400, { error: 'invalid', fields: parsed.errors });
   const cfg = CONFIG!;
-  const { config, contact, clientTotal, locale } = parsed.data;
+  const { config, contact, clientTotal } = parsed.data;
 
   const selection = normalize(cfg, config).selection;
   const price = computePrice(selection, cfg);
@@ -257,7 +256,8 @@ export async function handleQuote(request: Request, env: Env, deps: Deps = defau
     id, now.toISOString(), JSON.stringify(selection), JSON.stringify({ lines: price.lines, total: price.total, configNumber: number, ...(parsed.data.configNumber && parsed.data.configNumber !== number ? { clientConfigNumber: parsed.data.configNumber } : {}) }),
     clientTotal, price.total, differ ? 1 : 0,
     contact.name, contact.company, contact.email, contact.phone || null, contact.country, contact.message || null,
-    1, locale || null, null,
+    // locale y user_agent: columnas que ya no se llenan (no se guarda idioma ni identificador del navegador)
+    1, null, null,
   ).run();
 
   const to = env.QUOTE_EMAIL_TO?.trim();
@@ -272,7 +272,8 @@ export async function handleQuote(request: Request, env: Env, deps: Deps = defau
   } else {
     console.warn('quote email not configured; quote stored', { id });
   }
-  return json(201, { id, configNumber: number });
+  // número y total recalculados acá: son los que la confirmación le muestra al cliente
+  return json(201, { id, configNumber: number, total: price.total });
 }
 
 export default {

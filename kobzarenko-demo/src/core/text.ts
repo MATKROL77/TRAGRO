@@ -49,7 +49,7 @@ export function num(cfg: KzConfig, value: number, maxDecimals = 2): string {
   return nf(cfg.pricing.locale, { maximumFractionDigits: maxDecimals }).format(value);
 }
 
-/** Medida con 1 decimal fijo (3.0 · 2.6). */
+/** Medida en metros, siempre con dos decimales (11.60 · 2.70 · 3.57): largo, ancho y alto se leen con el mismo formato. */
 export function len(cfg: KzConfig, value: number): string {
-  return nf(cfg.pricing.locale, { minimumFractionDigits: 1, maximumFractionDigits: 2 }).format(value);
+  return nf(cfg.pricing.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
 }

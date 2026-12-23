@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { CONFIG } from '../src/config';
 import { CONFIG_NUMBER_RE, configNumber } from '../src/core/config-id';
+import { computePrice } from '../src/core/price';
+import { normalize } from '../src/core/rules';
+import { money, t } from '../src/core/text';
 import worker, { handleQuote, type Deps, type Env } from '../src/worker/index';
 
 const ORIGIN = 'https://kobzarenko-tzp-demo.example.workers.dev';
@@ -334,5 +337,125 @@ describe('Worker: página 404 de marca y HTTPS estricto', () => {
       await handleQuote(req(null, {}, 'GET'), qenv, deps),
     ];
     for (const r of responses) expect(r.headers.get('strict-transport-security'), `${r.status} ${r.url}`).toBe(hsts);
+  });
+});
+
+describe('F-044: el servidor no confía en el total ni en el número que manda el cliente', () => {
+  const text = (raw: string) => Buffer.from(raw.split('\r\n\r\n')[2].replace(/\r\n/g, ''), 'base64').toString('utf8');
+  const fullConfig = { model: 'TZP-39', rear_unit: 'manure_spreader_discs', shaft_set: true, extensions: true, cover: 'platform', tyres: '650_50_r22_5', suspension: 'hydraulic', steering_axle: true };
+
+  it('el total guardado, el del email y el de la respuesta salen del cálculo del servidor, mande lo que mande el cliente', async () => {
+    const real = computePrice(normalize(CONFIG, fullConfig).selection, CONFIG).total;
+    for (const fake of [0, 1, -5000, real - 1, real + 1, 9_999_999, 12.4]) {
+      const { env, rows, sent } = fakeEnv({ email: true });
+      const res = await handleQuote(req(validBody({ config: fullConfig, clientTotal: fake })), env, deps);
+      expect(res.status).toBe(201);
+      expect(await res.json()).toMatchObject({ total: real });
+      const r = rows[0] as unknown[];
+      expect(JSON.parse(r[4] as string).total).toBe(real);
+      // las líneas guardadas suman el total del servidor
+      expect((JSON.parse(r[4] as string).lines as { amount: number }[]).reduce((s, l) => s + l.amount, 0)).toBe(real);
+      expect(r[5]).toBe(Math.round(fake)); // lo que dijo el cliente queda solo como dato de control
+      expect(r[6]).toBe(real);
+      expect(r[7]).toBe(1);
+      const mail = text((sent[0] as { raw: string }).raw).replace(/\s+/g, ' ');
+      expect(mail).toContain(money(CONFIG, real));
+      // el email avisa de la diferencia y nunca presenta el total del cliente como el del pedido
+      expect(mail).toContain(t(CONFIG, 'quote.email_totals_differ', { client: money(CONFIG, Math.round(fake)), server: money(CONFIG, real) }));
+    }
+  });
+
+  it('un total que no es un número finito se ignora: vale el del servidor y no se marca diferencia', async () => {
+    const real = computePrice(normalize(CONFIG, { model: 'TZP-27', extensions: true }).selection, CONFIG).total;
+    for (const junk of ['40600', null, undefined, {}, [1], true, '€1']) {
+      const { env, rows } = fakeEnv();
+      const res = await handleQuote(req(validBody({ clientTotal: junk })), env, deps);
+      expect(res.status).toBe(201);
+      expect(await res.json()).toMatchObject({ total: real });
+      const r = rows[0] as unknown[];
+      expect(r[5]).toBeNull();
+      expect(r[6]).toBe(real);
+      expect(r[7]).toBe(0);
+    }
+  });
+
+  it('los precios que el cliente meta en la configuración no cuentan: solo se leen las opciones conocidas', async () => {
+    const real = computePrice(normalize(CONFIG, { model: 'TZP-27', extensions: true }).selection, CONFIG).total;
+    const { env, rows } = fakeEnv();
+    const res = await handleQuote(req(validBody({ config: { model: 'TZP-27', extensions: true, price: 1, total: 1, base_price: 1 }, price: { total: 1 }, lines: [] })), env, deps);
+    expect(res.status).toBe(201);
+    const r = rows[0] as unknown[];
+    expect(r[6]).toBe(real);
+    expect(Object.keys(JSON.parse(r[3] as string)).sort()).toEqual(CONFIG.options.map((o) => o.id).sort());
+    // y una configuración con valores que no son texto, número o sí/no se rechaza entera
+    const bad = fakeEnv();
+    const rb = await handleQuote(req(validBody({ config: { model: 'TZP-27', lines: [{ amount: 1 }] } })), bad.env, deps);
+    expect(rb.status).toBe(400);
+    expect(await rb.json()).toMatchObject({ error: 'invalid', fields: ['config'] });
+    expect(bad.rows).toHaveLength(0);
+  });
+
+  it('configNumber: se valida el formato (KZ- y 7 caracteres del alfabeto) y se compara con la configuración recibida', async () => {
+    const mine = configNumber(CONFIG, normalize(CONFIG, fullConfig).selection);
+    // formato inválido: 400 con el campo, sin guardar
+    for (const bad of ['', 'KZ-', 'KZ-ABCDEF', 'KZ-ABCDEFGH', ' ' + mine, mine + ' ', mine.toLowerCase(), 'XX-' + mine.slice(3), mine.replace('-', ''), 0, true, {}, []]) {
+      const { env, rows } = fakeEnv();
+      const res = await handleQuote(req(validBody({ config: fullConfig, configNumber: bad })), env, deps);
+      expect([bad, res.status]).toEqual([bad, 400]);
+      expect(await res.json()).toMatchObject({ error: 'invalid', fields: ['configNumber'] });
+      expect(rows).toHaveLength(0);
+    }
+    // null o ausente: se acepta (cliente viejo) y vale el calculado
+    for (const none of [null, undefined]) {
+      const { env, rows } = fakeEnv();
+      const res = await handleQuote(req(validBody({ config: fullConfig, configNumber: none })), env, deps);
+      expect(res.status).toBe(201);
+      expect(await res.json()).toMatchObject({ configNumber: mine });
+      expect(JSON.parse((rows[0] as string[])[4])).toMatchObject({ configNumber: mine });
+    }
+    // bien formado pero de otra configuración: no se rechaza; la respuesta, la base y el email llevan el del servidor,
+    // y el recibido queda anotado aparte para poder revisarlo
+    const other = configNumber(CONFIG, normalize(CONFIG, { model: 'TZP-22' }).selection);
+    expect(other).not.toBe(mine);
+    const { env, rows, sent } = fakeEnv({ email: true });
+    const res = await handleQuote(req(validBody({ config: fullConfig, configNumber: other })), env, deps);
+    expect(res.status).toBe(201);
+    expect(await res.json()).toMatchObject({ configNumber: mine });
+    expect(JSON.parse((rows[0] as string[])[4])).toMatchObject({ configNumber: mine, clientConfigNumber: other });
+    const mail = text((sent[0] as { raw: string }).raw);
+    expect(mail).toContain(mine);
+    expect(mail).not.toContain(other);
+  });
+
+  it('el número de la respuesta es el de la configuración ya normalizada (lo que se guarda), no el de lo que llegó', async () => {
+    // suspensión hidráulica y eje direccional en un TZP-22: no existen para ese modelo; el número corresponde a lo guardado
+    const sent = { model: 'TZP-22', suspension: 'hydraulic', steering_axle: true };
+    const stored = normalize(CONFIG, sent).selection;
+    expect(stored.suspension).not.toBe('hydraulic');
+    expect(stored.steering_axle).toBe(false);
+    const { env, rows } = fakeEnv();
+    const res = await handleQuote(req(validBody({ config: sent })), env, deps);
+    const body = await res.json() as { configNumber: string; total: number };
+    expect(body.configNumber).toBe(configNumber(CONFIG, stored));
+    expect(body.total).toBe(computePrice(stored, CONFIG).total);
+    expect(configNumber(CONFIG, JSON.parse((rows[0] as string[])[3]))).toBe(body.configNumber);
+  });
+});
+
+describe('F-109: el idioma del navegador tampoco se guarda', () => {
+  it('el locale que mande un cliente viejo no llega a la base', async () => {
+    const { env, rows } = fakeEnv();
+    await handleQuote(req(validBody({ locale: 'xx-SECRET' })), env, deps);
+    const r = rows[0] as unknown[];
+    expect(r[15]).toBeNull();
+    expect(JSON.stringify(r)).not.toContain('xx-SECRET');
+  });
+
+  it('el texto de Privacy nombra lo que se envía y lo que no', () => {
+    const items = (CONFIG.ui.privacy as { items: Record<string, string> }).items;
+    for (const word of ['name', 'e-mail', 'company', 'phone', 'country', 'message', 'consent', 'configuration', 'number', 'total', 'date and time']) expect(items.order).toContain(word);
+    expect(items.order_not).toMatch(/language/);
+    expect(items.order_not).toMatch(/browser or device identifier/);
+    expect(items.local).toMatch(/offline/);
   });
 });

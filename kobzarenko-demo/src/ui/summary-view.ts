@@ -33,12 +33,12 @@ export function mountSummary(root: HTMLElement, cfg: KzConfig, toast: (msg: stri
     toast(t(cfg, 'summary.copied'));
   });
   return {
-    update(sel: Selection, p: PriceResult, number: string, date: string) {
+    update(sel: Selection, p: PriceResult, number: string, date: string, url: string) {
       meta.replaceChildren(summaryMeta(cfg, number, date));
       views.setModel(t(cfg, `models.${String(sel.model)}.label`));
       data.replaceChildren(keyData(cfg, sel, p));
       price.replaceChildren(breakdown(cfg, p, sel));
-      text = summaryText(cfg, buildSummary(cfg, sel, p), p, { number, date, hidePrices: pricesHidden() });
+      text = summaryText(cfg, buildSummary(cfg, sel, p), p, { number, date, hidePrices: pricesHidden(), url });
     },
     /** null: dibujando · []: sin 3D · [...]: data URLs en el orden overview, side, rear. */
     setViews(urls: string[] | null) { views.set(urls); },

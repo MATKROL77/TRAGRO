@@ -221,28 +221,29 @@ export class KzScene {
         this.allowDistance(pos, target);
         this.moveCamera(pos.clone(), target.clone(), false);
       },
-      frame: (pts, az, el, fill, free) => {
+      frame: (pts, az, el, fill, free, loose = false) => {
         const keep = this.framePts, keepFree = this.frameFree, cur = this.insets, c = new Vector3(), dir = this.dirFrom(az, el);
         for (const q of pts) c.addScaledVector(q, 1 / pts.length);
         // durante la secuencia la proyección (punto principal) no cambia de un plano a otro; cada plano se encuadra
         // en el rectángulo libre que deja su sujeto más grande (el pedido, si sigue entre las alternativas)
         let use = free && this.insetOptions.find((o) => sameInsets(o, free)), pose: { pos: Vector3; target: Vector3 } | null = null;
         if (!use) {
+          // `loose` (primer plano): al revés, el que lo deja más chico, para que entre más de la máquina alrededor
           let bd = Infinity;
           for (const o of this.insetOptions) {
-            this.insets = o;
-            const q = this.framed(pts, c.clone(), dir, fill, false), d = q.pos.distanceTo(q.target) * (sameInsets(o, cur) ? 0.93 : 1);
+            this.insets = this.seqRect(o);
+            const q = this.framed(pts, c.clone(), dir, fill, false), d = q.pos.distanceTo(q.target) * (sameInsets(o, cur) ? 0.93 : 1) * (loose ? -1 : 1);
             if (d < bd) { bd = d; use = o; pose = q; }
           }
         }
-        this.insets = use!;
+        this.insets = this.seqRect(use!);
         pose ??= this.framed(pts, c, dir, fill, false);
         this.insets = cur;
         this.framePts = keep; this.frameFree = keepFree;
         return { ...pose, free: { ...use! } };
       },
       setCamera: (pos, target) => { this.camTween = null; this.allowDistance(pos, target); this.camera.position.copy(pos); this.controls.target.copy(target); },
-      subject: (pts, free) => { this.framePts = pts.map((q) => q.clone()); this.frameFree = free ? { ...free } : null; },
+      subject: (pts, free) => { this.framePts = pts.map((q) => q.clone()); this.frameFree = free ? this.seqRect(free) : null; },
       interacting: () => this.interacting,
       tractor: () => !!this.slots.tractor.group?.visible,
       travel: (m, ease = false) => {
@@ -269,9 +270,18 @@ export class KzScene {
     const list = (Array.isArray(ins) ? ins : [ins]).filter((o, n, all) => all.findIndex((q) => sameInsets(q, o)) === n);
     if (list.length === this.insetOptions.length && list.every((o, n) => sameInsets(o, this.insetOptions[n]))) return;
     this.insetOptions = list.map((o) => ({ ...o }));
+    this.frameFree = null;
     if (!list.some((o) => sameInsets(o, this.insets))) this.insets = { ...list[0] };
     this.resize();
     if (this.ready && this.activePreset && !this.interacting) this.setCameraPreset(this.activePreset, true);
+  }
+
+  /**
+   * Rectángulo libre para un plano de la secuencia: si llega al borde de arriba del visor, deja libre la franja
+   * donde va la leyenda de la secuencia (`action.hud_reserve`, px).
+   */
+  private seqRect(o: Insets): Insets {
+    return o.top < 8 ? { ...o, top: this.cfg.visual_details.action.hud_reserve } : o;
   }
 
   /** Rectángulo libre en NDC: centro y semiancho/semialto. */
@@ -284,7 +294,7 @@ export class KzScene {
   /** Para pruebas: rectángulo libre y caja proyectada del sujeto del preset activo, en px CSS. */
   frameCheck(): { free: number[]; subject: number[]; preset: string | null } {
     const w = this.stage.clientWidth, h = this.stage.clientHeight;
-    const i = this.frameFree && this.insetOptions.some((o) => sameInsets(o, this.frameFree!)) ? this.frameFree : this.insets;
+    const i = this.frameFree ?? this.insets;
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     const v = new Vector3();
     this.camera.updateMatrixWorld();

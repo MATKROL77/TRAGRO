@@ -84,6 +84,8 @@ export interface SummaryActions {
   views(): Promise<string[]>;
   number(): string;
   date(): string;
+  /** Link de la configuración (va en el texto de "Copy summary"). */
+  url(): string;
 }
 
 let summary: Modal | null = null;
@@ -98,7 +100,7 @@ export function openSummary(cfg: KzConfig, state: State, actions: SummaryActions
     const quote = h('button', { type: 'button', class: 'btn btn-primary', id: 'summary-quote', text: t(cfg, 'quote.button') }) as HTMLButtonElement;
     copy.addEventListener('click', async () => {
       const { sel, price } = state();
-      const ok = await copyText(summaryText(cfg, buildSummary(cfg, sel, price), price, { number: actions.number(), date: actions.date(), hidePrices: pricesHidden() }));
+      const ok = await copyText(summaryText(cfg, buildSummary(cfg, sel, price), price, { number: actions.number(), date: actions.date(), hidePrices: pricesHidden(), url: actions.url() }));
       toast(t(cfg, ok ? 'summary.copied' : 'summary.copy_failed'));
     });
     share.addEventListener('click', () => { summary!.close(); actions.onShare(opener); });
