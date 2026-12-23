@@ -1,7 +1,7 @@
 // Equipo trasero: portón hidráulico de serie, sinfín de recarga, esparcidor de estiércol (común o con discos),
 // cinta remolachera recta y cargador de remolacha. Lo fijo va al kit del remolque; lo que se mueve (portón o
 // compuerta, cilindros, batidores, discos) queda en un grupo propio.
-import { BoxGeometry, CylinderGeometry, Group, SphereGeometry, type Matrix4 } from 'three';
+import { BoxGeometry, CylinderGeometry, Group, InstancedMesh, SphereGeometry, type Matrix4 } from 'three';
 import { augerSupport, conveyorFrame, spreaderDrive } from './build-boxes';
 import type { KzConfig } from '../config/types';
 import { aim, chamferBox, Kit, mat4, metricBoxUV, strut, type Vec } from './kit';
@@ -35,6 +35,7 @@ export function buildRear(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSe
   const side = b.halfOut - b.halfIn, zs = (b.halfIn + b.halfOut) / 2;
   const spinners: { g: Group; axis: 'y' | 'z'; rate: number }[] = [];
   let belt = 0;
+  let moveCleats: ((d: number) => void) | null = null;
   let setOpen: (o: number) => void;
 
   if (r.unit === 'tailgate') {
@@ -194,8 +195,10 @@ export function buildRear(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSe
     kit.box('frame', 0.12, 0.08, 0.1, stay[0], stay[1] + D * 0.5 + 0.02, stay[2], 0.01);
     // cilindro de plegado, del pie del pórtico al caño
     const q = at(au.kRam);
-    ram(kit, [base.x - 0.22, b.floorY + 0.55, sd * (b.halfOut + 0.1)], [q[0] - 0.22, q[1] - 0.05, q[2] + sd * 0.05], 0.05, 0.62);
-    kit.box('frame', 0.1, 0.14, 0.12, q[0] - 0.2, q[1] - 0.05, q[2], 0.012);
+    // va por fuera del plano del pórtico, entre sus dos patas, apoyado en un travesaño al pie
+    ram(kit, [base.x, b.floorY + 0.55, sd * (b.halfOut + 0.2)], [q[0], q[1] - 0.05, q[2] + sd * 0.05], 0.05, 0.62);
+    kit.box('frame', 0.7, 0.08, 0.2, base.x, b.floorY + 0.47, sd * (b.halfOut + 0.14), 0.012);
+    kit.box('frame', 0.1, 0.14, 0.12, q[0], q[1] - 0.05, q[2], 0.012);
   }
 
   if (r.drop === 'fan') {
@@ -378,6 +381,26 @@ export function buildRear(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSe
       }
       kit.box('frame', 0.06, 0.06, 2 * fz + 0.1, kp[0], kp[1], 0, 0.01);
     }
+    // tacos de la banda: piezas instanciadas sobre el tramo de arriba, que avanzan hacia la punta con la banda
+    const pitch = 0.3, lens = r.path.slice(1).map((v, i) => Math.hypot(v.x - r.path[i].x, v.y - r.path[i].y));
+    const total = lens.reduce((a, n) => a + n, 0) - 0.1, nc = Math.floor(total / pitch);
+    const cleats = new InstancedMesh(chamferBox(0.03, 0.036, bw - 0.08, 0.006), lib.m.rubber, nc);
+    cleats.name = 'belt:cleats';
+    cleats.castShadow = false;
+    cleats.receiveShadow = true;
+    let phase = 0;
+    const place = () => {
+      for (let k = 0; k < nc; k++) {
+        let d = 0.05 + ((k * pitch + phase) % (nc * pitch)), i = 0;
+        while (i < lens.length - 1 && d > lens[i]) { d -= lens[i]; i++; }
+        const u = r.path[i], v = r.path[i + 1], L = lens[i], dx = (v.x - u.x) / L, dy = (v.y - u.y) / L;
+        cleats.setMatrixAt(k, mat4(u.x + dx * d + dy * 0.032, u.y + dy * d - dx * 0.032, 0, 0, 0, Math.atan2(dy, dx)));
+      }
+      cleats.instanceMatrix.needsUpdate = true;
+    };
+    place();
+    root.add(cleats);
+    moveCleats = (d) => { phase = (phase + d) % pitch; place(); };
     belt = 1;
   }
 
@@ -388,6 +411,7 @@ export function buildRear(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSe
       for (const sp of spinners) sp.g.rotation[sp.axis] += sp.rate * dt * speed;
       const map = lib.beltMap;
       if (belt && map) map.offset.x = (map.offset.x - (1.6 * dt * speed) / period) % 1;
+      if (moveCleats && dt * speed > 0) moveCleats(1.6 * dt * speed);
     },
   };
 }

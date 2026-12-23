@@ -2,8 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import raw from '../src/config/kobzarenko-config.json';
 import type { KzConfig, Selection } from '../src/config/types';
-import { buildTimeline, particleAt, pileHeightAt, pileScale, poseAt } from '../src/three/action-plan';
-import { computePlan } from '../src/three/plan';
+import { buildTimeline, particleAt, pileCentreX, pileHeightAt, pileScale, poseAt, receiverFill, receiverX, shotAt } from '../src/three/action-plan';
+import { collisionBoxes, collisions, computePlan } from '../src/three/plan';
 
 const cfg = raw as unknown as KzConfig;
 const tl = buildTimeline(cfg);
@@ -84,5 +84,89 @@ describe('secuencia de descarga', () => {
       }
       expect(alive).toBeGreaterThan(100);
     }
+  });
+
+  it('con el portón la pila nace al ras de la cola y crece hacia atrás, sin meterse debajo del voladizo', () => {
+    for (const m of cfg.models) {
+      const p = computePlan(cfg, { ...cfg.defaults, model: m.id, rear_unit: 'tailgate' });
+      const s = p.rear.pile;
+      for (const k of [0.2, 0.5, 0.8, 1]) {
+        // el borde delantero queda fijo en la cola del remolque
+        expect(pileCentreX(p, k) + s.rx * k, m.id).toBeCloseTo(s.x + s.rx, 9);
+        expect(pileCentreX(p, k) + s.rx * k, m.id).toBeLessThanOrEqual(p.rear.rearX + 1e-9);
+        expect(pileHeightAt(p, k, p.rear.rearX + 0.05, 0), m.id).toBe(0);
+      }
+    }
+  });
+
+  it('con sinfín y cargador de remolacha la carga cae en un vehículo receptor que no choca con nada; con los demás no hay vehículo', () => {
+    for (const m of cfg.models) for (const unit of UNITS) {
+      const sel: Selection = { ...cfg.defaults, model: m.id, rear_unit: unit };
+      const p = computePlan(cfg, sel);
+      const needs = unit === 'reloading_auger' || unit === 'beet_reloader';
+      expect(!!p.receiver, `${m.id} ${unit}`).toBe(needs);
+      if (!p.receiver) continue;
+      const r = p.receiver, o = p.rear.outlet;
+      // la boca queda sobre el interior de la caja y por encima del borde
+      expect(Math.abs(o.x - r.x), `${m.id} ${unit}`).toBeLessThan(r.inner.hx);
+      expect(Math.abs(o.z - r.z), `${m.id} ${unit}`).toBeLessThan(r.inner.hz);
+      expect(o.y, `${m.id} ${unit}`).toBeGreaterThan(r.inner.topY);
+      // sin pila en el piso; la caja se llena sin rebalsar
+      expect(pileHeightAt(p, 1, p.rear.pile.x, p.rear.pile.z)).toBe(0);
+      expect(receiverFill(p, 0)).toBeCloseTo(r.inner.floorY, 9);
+      expect(receiverFill(p, 1)).toBeCloseTo(r.fillY, 9);
+      expect(r.fillY).toBeLessThan(r.inner.topY);
+      // entra desde atrás y queda estacionado antes de que empiece a caer la carga
+      expect(receiverX(tl, p, 0)).toBeCloseTo(r.fromX, 9);
+      expect(receiverX(tl, p, tl.t1)).toBeCloseTo(r.x, 9);
+      expect(receiverX(tl, p, tl.end)).toBeCloseTo(r.x, 9);
+      // ninguna caja del receptor se superpone con el remolque, el equipo ni el tractor
+      const mine = collisions(collisionBoxes(cfg, p, true)).filter((c) => /receiver/.test(c));
+      expect(mine, `${m.id} ${unit}`).toEqual([]);
+      // el material termina dentro de la caja
+      for (let i = 0; i < 60; i++) {
+        const q = particleAt(cfg, p, i, 0.999, 0.7);
+        if (!q) continue;
+        expect(Math.abs(q.x - r.x), `${m.id} ${unit}`).toBeLessThanOrEqual(r.inner.hx + 0.05);
+        expect(Math.abs(q.z - r.z), `${m.id} ${unit}`).toBeLessThanOrEqual(r.inner.hz + 0.05);
+        expect(q.y, `${m.id} ${unit}`).toBeGreaterThanOrEqual(r.inner.floorY - 0.01);
+      }
+    }
+  });
+
+  it('con los esparcidores los terrones salen de los rotores, detrás del equipo', () => {
+    for (const unit of ['manure_spreader', 'manure_spreader_discs']) {
+      const p = computePlan(cfg, { ...cfg.defaults, model: 'TZP-39', rear_unit: unit });
+      for (let i = 0; i < 80; i++) {
+        const q = particleAt(cfg, p, i, 0, 0.7);
+        if (!q) continue;
+        expect(Math.abs(q.x - p.rear.outlet.x), unit).toBeLessThan(0.6);
+        expect(Math.abs(q.z), unit).toBeLessThan(p.body.halfOut + 0.3);
+      }
+    }
+  });
+
+  it('los planos de cámara van en orden: apertura, empuje, descarga y vuelta a la vista de partida', () => {
+    const fly = cfg.visual_details.action.camera_fly;
+    expect(shotAt(tl, 0, fly)).toMatchObject({ from: 'home', to: 'open' });
+    expect(shotAt(tl, tl.t1 - 0.05, fly)).toMatchObject({ from: 'open', to: 'open', mix: 0 });
+    expect(shotAt(tl, (tl.t1 + tl.t2) / 2, fly)).toMatchObject({ from: 'push', to: 'push' });
+    expect(shotAt(tl, tl.t3 - 0.05, fly)).toMatchObject({ from: 'drop', to: 'drop' });
+    expect(shotAt(tl, tl.t4 + 0.01, fly)).toMatchObject({ from: 'drop', to: 'home' });
+    // la vuelta termina antes del final: el último tramo ya es la vista de partida
+    expect(shotAt(tl, tl.end - 0.2, fly)).toMatchObject({ from: 'home', to: 'home', mix: 0 });
+    expect(fly * 1.6).toBeLessThan(tl.end - tl.t4);
+    // la mezcla entre planos nunca retrocede dentro de un viaje
+    let prev = -1, key = '';
+    for (let t = 0; t <= tl.end; t += 0.05) {
+      const s = shotAt(tl, t, fly), k = `${s.from}>${s.to}`;
+      expect(s.mix).toBeGreaterThanOrEqual(0);
+      expect(s.mix).toBeLessThanOrEqual(1);
+      if (k === key && s.from !== s.to) expect(s.mix).toBeGreaterThanOrEqual(prev);
+      prev = s.mix; key = k;
+    }
+    // duración total pedida: entre 15 y 25 s
+    expect(tl.end).toBeGreaterThanOrEqual(15);
+    expect(tl.end).toBeLessThanOrEqual(25);
   });
 });

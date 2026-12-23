@@ -89,7 +89,7 @@ function modelCards(cfg: KzConfig, opt: OptionDef, handlers: ControlHandlers): B
     grid.append(h('label', { class: 'model-card', for: `${id}-${v}` }, r,
       h('span', { class: 'card-body' },
         h('span', { class: 'card-top' },
-          h('b', { text: t(cfg, `models.${v}.label`) }),
+          h('b', {}, ...t(cfg, `models.${v}.label`).split(' ').flatMap((w, i) => [i ? ' ' : null, h('span', { class: 'nb', text: w })])),
           h('span', { class: 'radio-dot', 'aria-hidden': 'true' })),
         h('small', { text: t(cfg, `models.${v}.description`) }),
         h('span', { class: 'from', 'data-from': v }))));

@@ -5,7 +5,7 @@
 import { BoxGeometry, BufferGeometry, CircleGeometry, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, InstancedMesh, Mesh, PlaneGeometry, type Matrix4 } from 'three';
 import { CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import type { KzConfig, Selection } from '../config/types';
-import { trailerDimensions } from '../core/summary';
+import { trailerDimensions } from '../core/dimensions';
 import { len, t } from '../core/text';
 import { SUN_DIR } from './env-assets';
 import { Batch, between, tint, trs, type V3 } from './env-kit';
@@ -202,9 +202,9 @@ export function buildDimensions(cfg: KzConfig, p: Plan, env: EnvLib, sel: Select
   dim([rearX, y0, zL], [p.drawbar.eyeX, y0, zL], [0, 0, 1], 'length', pub.l, false);
   // ancho, detrás
   const xW = Math.min(rearX, p.rearMost) - off;
-  dim([xW, y0, -d.width / 2], [xW, y0, d.width / 2], [1, 0, 0], 'width', pub.w, false);
+  dim([xW, y0, -d.width / 2], [xW, y0, d.width / 2], [1, 0, 0], 'width', pub.w, pub.wEstimated);
   // alto, en la esquina trasera izquierda
-  dim([xW, 0, zL], [xW, d.height, zL], [1, 0, 0], 'height', pub.h, pub.estimated);
+  dim([xW, 0, zL], [xW, d.height, zL], [1, 0, 0], 'height', pub.h, pub.hEstimated);
   // largo de la caja, sobre el borde superior izquierdo
   const yB = b.topY + off * 0.45;
   dim([b.x0, yB, -b.halfOut], [b.x1, yB, -b.halfOut], [0, 1, 0], 'body_length', d.bodyLength, false);

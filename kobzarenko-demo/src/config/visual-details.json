@@ -62,13 +62,6 @@
     "az_portrait": -150,
     "el_portrait": 56,
     "fill": 0.97
-   },
-   "action": {
-    "az": -143,
-    "el": 25,
-    "az_portrait": -150,
-    "el_portrait": 27,
-    "fill": 0.98
    }
   }
  },
@@ -257,7 +250,6 @@
   "gate_w": 7,
   "keep_out": 44,
   "bale_count": 40,
-  "bale_clear": 30,
   "shed_x": -74,
   "shed_z": 112,
   "blob_opacity": 0.42

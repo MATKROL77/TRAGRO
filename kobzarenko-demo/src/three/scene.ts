@@ -1081,7 +1081,8 @@ export class KzScene {
     for (const name of presets) {
       if (this.disposed || this.contextLost || !this.ready || !this.plan) return [];
       const cam = this.camera, pr = this.renderer.getPixelRatio();
-      const keep = { pos: cam.position.clone(), quat: cam.quaternion.clone(), insets: this.insets, options: this.insetOptions, pts: this.framePts };
+      const keep = { pos: cam.position.clone(), quat: cam.quaternion.clone(), insets: this.insets, options: this.insetOptions, pts: this.framePts, fov: cam.fov };
+      const dims = this.slots.dims.group, dimsOn = dims?.visible ?? false;
       try {
         this.insets = { top: 0, right: 0, bottom: 0, left: 0 };
         this.insetOptions = [this.insets];
@@ -1089,6 +1090,10 @@ export class KzScene {
         this.renderer.setSize(width, height, false);
         cam.aspect = width / height;
         cam.clearViewOffset();
+        // la vista Inside usa un ángulo más abierto: las capturas salen siempre con el de las vistas generales
+        cam.fov = this.cfg.visual_details.camera.fov;
+        // las líneas de cota sin sus etiquetas (que son HTML) no dicen nada en una imagen: no salen
+        if (dims) dims.visible = false;
         cam.updateProjectionMatrix();
         const pose = this.presetPose(name);
         cam.position.copy(pose.pos);
@@ -1101,6 +1106,8 @@ export class KzScene {
       } finally {
         this.insets = keep.insets; this.insetOptions = keep.options; this.framePts = keep.pts;
         cam.position.copy(keep.pos); cam.quaternion.copy(keep.quat);
+        cam.fov = keep.fov;
+        if (dims) dims.visible = dimsOn;
         this.renderer.setPixelRatio(pr);
         this.resize();
         this.renderNow(true);
@@ -1133,13 +1140,56 @@ export class KzScene {
     }).catch(() => { this.postLoading = false; });
   }
 
+  private readonly labelSize = new Map<string, [number, number]>();
+
+  /** Las etiquetas de cotas que se pisan en pantalla se separan y ninguna queda cortada ni debajo de la interfaz. */
+  private spreadLabels(): void {
+    const dims = this.slots.dims.group;
+    if (!dims) return;
+    const w = this.stage.clientWidth, h = this.stage.clientHeight, ins = this.insets, pad = 3;
+    const v = new Vector3();
+    const items: { el: HTMLElement; x: number; y: number; hw: number; hh: number }[] = [];
+    dims.traverse((o) => {
+      const el = (o as unknown as { element?: HTMLElement }).element;
+      if (!el || !(o as { isCSS2DObject?: boolean }).isCSS2DObject || el.style.display === 'none') return;
+      const text = el.textContent ?? '';
+      let size = this.labelSize.get(text);
+      if (!size) { size = [el.offsetWidth, el.offsetHeight]; if (size[0] > 0) this.labelSize.set(text, size); }
+      v.setFromMatrixPosition(o.matrixWorld).project(this.camera);
+      items.push({ el, x: (v.x + 1) / 2 * w, y: (1 - v.y) / 2 * h, hw: size[0] / 2 + pad, hh: size[1] / 2 + pad });
+    });
+    if (items.length < 1) return;
+    // el rectángulo útil es el libre de interfaz, salvo que no alcance
+    const x0 = ins.left, x1 = Math.max(ins.left + 120, w - ins.right), y0 = ins.top, y1 = Math.max(ins.top + 60, h - ins.bottom);
+    const clamp = (it: (typeof items)[number]) => {
+      it.x = Math.min(Math.max(it.x, x0 + it.hw), Math.max(x0 + it.hw, x1 - it.hw));
+      it.y = Math.min(Math.max(it.y, y0 + it.hh), Math.max(y0 + it.hh, y1 - it.hh));
+    };
+    items.forEach(clamp);
+    for (let pass = 0; pass < 8; pass++) {
+      let moved = false;
+      for (let a = 0; a < items.length; a++) for (let b = a + 1; b < items.length; b++) {
+        const A = items[a], B = items[b];
+        const ox = A.hw + B.hw - Math.abs(A.x - B.x), oy = A.hh + B.hh - Math.abs(A.y - B.y);
+        if (ox <= 0 || oy <= 0) continue;
+        moved = true;
+        // se separan por el eje que pide menos movimiento
+        if (oy <= ox) { const d = oy / 2 * (A.y <= B.y ? -1 : 1); A.y += d; B.y -= d; }
+        else { const d = ox / 2 * (A.x <= B.x ? -1 : 1); A.x += d; B.x -= d; }
+      }
+      items.forEach(clamp);
+      if (!moved) break;
+    }
+    for (const it of items) it.el.style.transform = `translate(-50%,-50%) translate(${it.x.toFixed(1)}px,${it.y.toFixed(1)}px)`;
+  }
+
   /** withAO: el frame final (escena quieta) lleva oclusión ambiental; durante la interacción no. */
   private renderNow(withAO = true): void {
     if (this.contextLost) return;
     try {
       if (this.post && withAO) this.post.render();
       else this.renderer.render(this.scene, this.camera);
-      if (this.view?.show_dimensions) this.labels.render(this.scene, this.camera);
+      if (this.view?.show_dimensions) { this.labels.render(this.scene, this.camera); this.spreadLabels(); }
     } catch (e) {
       // una excepción de GL no deja el bucle muerto: si el contexto se perdió, se recupera
       if (this.renderer.getContext().isContextLost()) this.handleLoss('lost');

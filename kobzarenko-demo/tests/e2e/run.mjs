@@ -139,7 +139,7 @@ async function desktop(browser) {
         } else {
           for (const v of o.values) {
             const input = page.locator(`#opt-${o.id}-${v.id}`);
-            const allowed = !o.value_applies_to?.[v.id] || o.value_applies_to[v.id].includes(m.id);
+            const allowed = (!o.applies_to || o.applies_to.includes(m.id) || v.id === CFG.defaults[o.id]) && (!o.value_applies_to?.[v.id] || o.value_applies_to[v.id].includes(m.id));
             if (await input.isDisabled() !== !allowed) bad.push(`${m.id} ${o.id}=${v.id}: habilitado=${!(await input.isDisabled())}, esperado=${allowed}`);
             if (!allowed) continue;
             await page.locator(`label[for="opt-${o.id}-${v.id}"]`).click();

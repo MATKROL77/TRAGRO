@@ -78,7 +78,7 @@ export function extraBoxes(cfg: KzConfig, p: Plan, withTractor: boolean): Box3[]
   const b = p.body, c = p.chassis, r = p.rear, out: Box3[] = [];
   const box = (name: string, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => {
     if (x1 - x0 < 0.01 || y1 - y0 < 0.01 || z1 - z0 < 0.01) return;
-    out.push({ name, xMin: x0, xMax: x1, yMin: Math.max(0, y0), yMax: y1, zMin: z0, zMax: z1 });
+    out.push({ name, xMin: x0, xMax: x1, yMin: y0, yMax: y1, zMin: z0, zMax: z1 });
   };
   const at = (name: string, q: Vec, hx: number, hy: number, hz: number) => box(name, q[0] - hx, q[0] + hx, q[1] - hy, q[1] + hy, q[2] - hz, q[2] + hz);
   // fila de cajitas sobre un tramo inclinado, separadas sobre su eje dominante (no se pisan entre sí)
@@ -116,12 +116,12 @@ export function extraBoxes(cfg: KzConfig, p: Plan, withTractor: boolean): Box3[]
   if (r.unit === 'reloading_auger') {
     // pórtico del sinfín sobre el costado de la caja, tensor al lado opuesto y cilindro de plegado
     const [base, tip] = r.path, sd = tip.z < base.z ? -1 : 1, zo = b.halfOut;
-    const z0 = sd * (zo + 0.01), z1 = sd * (zo + 0.11), mastY = b.topY + 0.75;
-    box('auger:mast', base.x - 0.34, base.x + 0.34, b.floorY + 0.4, mastY + 0.05, Math.min(z0, z1), Math.max(z0, z1));
+    const mastY = b.topY + 0.75;
+    for (const dx of [-0.3, 0.3]) seg(`auger:leg:${dx < 0 ? 'a' : 'b'}`, [base.x + dx, b.floorY + 0.5, sd * (zo + 0.06)], [base.x + dx * 0.3, mastY, sd * (zo + 0.06)], 0.05, 0, 0.97);
     seg('auger:stay', [base.x, mastY, sd * (zo + 0.06)], [base.x, b.topY - 0.3, -sd * (zo - 0.05)], 0.016, 0.1, 0.66);
     const au = augerSupport(p), kr = au.kRam;
-    const q: Vec = [lerp(base.x, tip.x, kr) - 0.22, lerp(base.y, tip.y, kr) - 0.05, lerp(base.z, tip.z, kr) + sd * 0.05];
-    seg('auger:ram', [base.x - 0.22, b.floorY + 0.55, sd * (zo + 0.1)], q, 0.05, 0.15, 0.9);
+    const q: Vec = [lerp(base.x, tip.x, kr), lerp(base.y, tip.y, kr) - 0.05, lerp(base.z, tip.z, kr) + sd * 0.05];
+    seg('auger:ram', [base.x, b.floorY + 0.55, sd * (zo + 0.2)], q, 0.05, 0.05, 0.9);
   }
 
   if (r.drop === 'fan') {

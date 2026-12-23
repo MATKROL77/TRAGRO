@@ -472,6 +472,15 @@ function togglePrices() {
 // La app arrancó: se apaga el cartel de "no se pudo iniciar" (CSS lo muestra solo si esto no llega a correr).
 document.documentElement.dataset.boot = 'ok';
 // "Skip to summary": lleva al paso Summary (siempre visible) y deja el foco en su título.
+// Foco por teclado en una opción: el control real está oculto, así que se trae a la vista la tarjeta entera
+// (respeta scroll-padding: no queda debajo del pie fijo ni del visor).
+document.addEventListener('focusin', (e) => {
+  const el = e.target;
+  if (!(el instanceof HTMLInputElement) || !el.classList.contains('vh') || !el.matches(':focus-visible')) return;
+  const card = el.closest('label') ?? (el.id ? document.querySelector(`label[for="${CSS.escape(el.id)}"]`) : null);
+  card?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+});
+
 $('skip-summary').addEventListener('click', (e) => {
   e.preventDefault();
   steps.go(steps.count - 1);

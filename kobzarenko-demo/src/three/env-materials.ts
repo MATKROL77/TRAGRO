@@ -111,7 +111,7 @@ export class EnvLib {
   #else
   float kzDist = -(modelViewMatrix * vec4(0.0, position.y, 0.0, 1.0)).z;
   #endif
-  transformed.xz *= clamp(kzDist * 0.0026, 0.012, 0.09);`);
+  transformed.xz *= clamp(kzDist * 0.0021, 0.012, 0.09);`);
     });
     // árboles de tarjetas: se levantan las sombras del atlas y las dos caras reciben la misma luz
     patchMaterial(this.m.tree, 'tree-lift', (shader) => {

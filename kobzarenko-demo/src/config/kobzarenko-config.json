@@ -1674,7 +1674,9 @@
       "col_action": "Action",
       "items": {
         "cameras": "Camera views, in the order of the Cameras menu",
-        "steps": "Previous / next step",
+        "steps": "Previous / next step (anywhere except on the 3D view)",
+        "orbit": "Turn the camera, with the focus on the 3D view",
+        "zoom": "Zoom in / out, with the focus on the 3D view",
         "action": "Play or stop “See it in action”",
         "dimensions": "Show or hide dimensions",
         "tractor": "Show or hide the tractor",
@@ -1688,6 +1690,8 @@
       "keys": {
         "cameras": "1 – {count}",
         "steps": "← / →",
+        "orbit": "← / → / ↑ / ↓",
+        "zoom": "+ / −",
         "action": "A / Space",
         "dimensions": "D",
         "tractor": "T",
@@ -1780,13 +1784,6 @@
           "az_portrait": -150,
           "el_portrait": 56,
           "fill": 0.97
-        },
-        "action": {
-          "az": -143,
-          "el": 25,
-          "az_portrait": -150,
-          "el_portrait": 27,
-          "fill": 0.98
         }
       }
     },
@@ -1975,7 +1972,6 @@
       "gate_w": 7,
       "keep_out": 44,
       "bale_count": 40,
-      "bale_clear": 30,
       "shed_x": -74,
       "shed_z": 112,
       "blob_opacity": 0.42

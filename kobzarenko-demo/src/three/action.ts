@@ -147,10 +147,23 @@ export class ActionSequence implements ActionApi {
     this.state = 'playing';
     this.paused = true;
     this.t = Math.min(this.tl.end, Math.max(0, t));
-    if (this.t >= this.tl.end) this.state = 'done';
+    if (this.t >= this.tl.end) { this.finish(); this.host.requestRender(); return; }
     this.apply();
     this.host.shadowsDirty();
     this.host.requestRender();
+  }
+
+  /** Fin de la secuencia: todo en su lugar, la carga descargada a la vista y la cámara de vuelta en la vista de partida. */
+  private finish(): void {
+    this.t = this.tl.end;
+    this.state = 'done';
+    this.apply();
+    this.host.shadowsDirty();
+    // la cámara ya volvió a la vista de partida: queda activa con su rectángulo libre
+    const back = this.camOwned ? this.ret : null;
+    this.camOwned = false;
+    if (back) this.goHome(back);
+    this.emit();
   }
 
   /** La escena cambió: una secuencia en curso se corta; la pila se quita si cambió la configuración. */
@@ -181,18 +194,7 @@ export class ActionSequence implements ActionApi {
     this.lastNow = now;
     if (dt < 1) this.t += dt; // un hueco largo (pestaña oculta) no cuenta
     this.host.rig()?.run(Math.min(dt, 0.1), this.speed());
-    if (this.t >= this.tl.end) {
-      this.t = this.tl.end;
-      this.state = 'done';
-      this.apply();
-      this.host.shadowsDirty();
-      // la cámara ya volvió a la vista de partida: queda activa con su rectángulo libre
-      const back = this.camOwned ? this.ret : null;
-      this.camOwned = false;
-      if (back) this.goHome(back);
-      this.emit();
-      return false;
-    }
+    if (this.t >= this.tl.end) { this.finish(); return false; }
     this.apply();
     this.host.shadowsDirty();
     return true;
