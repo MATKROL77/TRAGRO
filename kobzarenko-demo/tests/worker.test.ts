@@ -210,7 +210,7 @@ describe('email, cabeceras y rutas inexistentes', () => {
   it('rechaza emails mal formados y acepta los normales (incluidos dominios con letras no latinas)', async () => {
     const { EMAIL_RE } = await import('../src/core/contact');
     for (const bad of ['a@b..com', 'a@b.com.', '.a@b.com', 'a..b@c.com', 'a@-b.com', 'a@b_c.com', 'a.@b.com', 'a@b', 'a b@c.com', 'a@b.c', '@b.com', 'a@@b.com']) expect(EMAIL_RE.test(bad), bad).toBe(false);
-    for (const ok of ['juan.perez+x@mail.example.co.uk', "o'brien@farm-co.ua", 'x@y.io', 'іван@ферма.укр']) expect(EMAIL_RE.test(ok), ok).toBe(true);
+    for (const ok of ['juan.perez+x@mail.example.co.uk', "o'brien@farm-co.example", 'x@example.org', 'іван@ферма.example']) expect(EMAIL_RE.test(ok), ok).toBe(true);
   });
 
   it('una ruta que no es de la app responde 404 con una página mínima; "/" y los archivos siguen igual', async () => {

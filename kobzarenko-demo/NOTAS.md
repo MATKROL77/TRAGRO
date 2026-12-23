@@ -46,10 +46,14 @@ Decisiones y supuestos de construcción. Los supuestos de datos y las preguntas 
 
 Ver el estado de fases y auditorías al final de este archivo cuando se cierre cada una.
 
-## Estado al cierre de la sesión (22/12/2026)
+## Ronda de arreglos tras la auditoría 1 (23/12/2026)
 
-- **Publicado y verificado:** el commit `97b20cd` (versión `?v=2f749dfeef`, Worker `kobzarenko-tzp-demo`). Esa versión pasó `npm run verificar` completo (102 controles e2e). Es la que está en línea.
-- **Auditoría, ronda 1** (sobre esa versión): paridad con referencias completa (`auditoria/paridad/RONDA-1.md`: 0 bloqueantes, 4 altas, 8 medias, 14 bajas); visual cerrada con alcance reducido (`auditoria/visual/RONDA-1.md`: 0 bloqueantes, 2 altas, 9 medias, 7 bajas); funcional **sin terminar** (`auditoria/funcional/RONDA-1.md` es un volcado parcial: matriz de precios 37.395 clics sin fallas, 3 hallazgos medios confirmados).
-- **Arreglos en curso, sin terminar ni verificar:** el commit siguiente a este estado ("trabajo en curso") trae lo que tres agentes llevaban hecho cuando el dueño pidió cerrar: detalle del remolque, tren rodante, equipos traseros y tractor; campo, sombra de contacto, vehículo receptor y cámaras; resumen con número y PDF, menú general, avisos, pedido y celular. Compila y pasan los tests de vitest (108), pero **no** se corrió el build, ni el e2e, ni se miró en pantalla, y hay piezas a medio escribir. No está publicado. Los encargos de cada agente están resumidos en los informes de auditoría (ids P- y V-).
-- **Para retomar:** partir de este commit, terminar cada frente, `npm run verificar`, publicar con `node scripts/deploy.mjs` y auditar de nuevo completo (funcional, visual y paridad) hasta 0 pendientes. Para volver al estado publicado: `97b20cd`.
-- `scripts/budget.mjs`: el tope del código 3D pasó de 200 a 280 KB gzip (valor del manual de la fábrica).
+- **Base:** la versión `97b20cd` (`?v=2f749dfeef`) fue auditada en la ronda 1: paridad (`auditoria/paridad/RONDA-1.md`), visual (`auditoria/visual/RONDA-1.md`) y funcional (`auditoria/funcional/RONDA-1.md`). Ningún bloqueante; lo alto era el poco detalle del 3D, el campo, la sombra y el final de la secuencia.
+- **Vara de calidad:** por pedido del dueño, la referencia principal pasa a ser la demo de Piersanti (la de mejor calidad), además de semirremolques y fibo. Ninguna de las tres se toca.
+- **Tres frentes de arreglos**, cada uno con su agente y auditados acá:
+  - *Producto 3D*: caja, chasis, lanza, tren rodante, señalización y rotulado; equipos traseros con su estructura; tractor rehecho con cuatro portes; cajas de choque para todas las piezas nuevas (`src/three/build-boxes.ts`), 0 choques en 2.520 combinaciones.
+  - *Escena*: campo con rastrojo, alambrado, galpón y silos; sombra de contacto en los tres niveles; Studio; cámaras Top e Inside; límites de cámara; secuencia en cuatro planos; camión receptor para el sinfín y el cargador de remolacha; franja esparcida; cotas con la cuenta única de medidas.
+  - *Interfaz*: resumen con número `KZ-…`, fecha, tres vistas y PDF; menú general y atajos; celular con el visor fijo arriba; avisos legibles; errores del pedido por tipo; cuenta única de medidas (`src/core/dimensions.ts`); CSP y 404.
+- **Integración (esta sesión):** se quitó el parche de la clave de dirección forzada; en celular el cartel de la secuencia va en la fila de arriba (no tapa la máquina); al terminar la secuencia la vista de llegada se abre lo justo para que entre lo descargado (`ActionSequence.homeCam`); el e2e suma número y PDF, cámaras nuevas, fin de secuencia por tipo de descarga, menú, precios ocultos, atajos, cabeceras y 404.
+- **Decisiones:** no se hacen colores de carrocería, semáforo legal, selector de idioma o moneda ni código para insertar (no hay datos publicados). Puntos de interés sobre la máquina: pendientes. En 320×568 entra una sola tarjeta de modelo (el visor no baja de 232 px).
+- `scripts/budget.mjs`: el tope del código 3D pasó de 200 a 280 KB gzip por archivo (valor del manual de la fábrica).

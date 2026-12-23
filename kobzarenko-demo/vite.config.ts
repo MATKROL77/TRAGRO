@@ -1,7 +1,7 @@
 /// <reference types="vitest" />
 import { defineConfig, type Plugin } from 'vitest/config';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { validateConfig } from './src/config/validate';
 import type { KzConfig, UiTree } from './src/config/types';
@@ -75,6 +75,7 @@ function shellFromConfig(): Plugin {
 
 /** CSS crítico inline: el CSS entero (≤ 20 KB gzip) va dentro del HTML. */
 function inlineCss(): Plugin {
+  const inlined: string[] = [];
   return {
     name: 'kz-inline-css',
     apply: 'build',
@@ -89,9 +90,23 @@ function inlineCss(): Plugin {
         if (tag.test(src)) {
           src = src.replace(tag, () => `<style>${String(file.source)}</style>`);
           delete bundle[name];
+          inlined.push(name);
         }
       }
       html.source = src;
+    },
+    // Los import() listan la hoja entre lo que precargan (Vite lo escribe después de generateBundle). Ya no existe
+    // como archivo: en su lugar va el propio chunk de entrada, que ya está cargado, y el navegador no pide nada.
+    writeBundle(o, bundle) {
+      const entry = Object.values(bundle).find((c) => c.type === 'chunk' && c.isEntry);
+      if (!entry || !o.dir) return;
+      for (const c of Object.values(bundle)) {
+        if (c.type !== 'chunk') continue;
+        const file = resolve(o.dir, c.fileName);
+        let code = readFileSync(file, 'utf8'), changed = false;
+        for (const name of inlined) if (code.includes(`"${name}"`)) { code = code.split(`"${name}"`).join(`"${entry.fileName}"`); changed = true; }
+        if (changed) writeFileSync(file, code);
+      }
     },
   };
 }

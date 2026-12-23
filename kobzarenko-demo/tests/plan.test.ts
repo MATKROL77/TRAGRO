@@ -164,8 +164,6 @@ describe('plan del remolque', () => {
     const on = computePlan(cfg, sel({ model: 'TZP-39', steering_axle: true }));
     expect(on.forcedSteer).toBe(true);
     expect(on.axles.map((a) => a.steer !== 0)).toEqual([true, false, true]);
-    // el ángulo cambia apenas para que la escena redibuje el remolque al marcar la opción
-    expect(on.axles[0].steer).not.toBe(computePlan(cfg, sel({ model: 'TZP-39' })).axles[0].steer);
     expect(computePlan(cfg, sel({ model: 'TZP-35-3', steering_axle: true })).forcedSteer).toBe(false);
   });
 });

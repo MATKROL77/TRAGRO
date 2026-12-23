@@ -21,6 +21,7 @@ export function mountActionHud(viewer: HTMLElement, cfg: KzConfig) {
     update(e: ActionEvent) {
       const volume = num(cfg, e.volumeM3);
       chip.hidden = e.state === 'idle';
+      chip.dataset.state = e.state;
       if (e.state !== 'idle') {
         const done = e.state === 'done';
         const at = PHASES.indexOf(e.phase);

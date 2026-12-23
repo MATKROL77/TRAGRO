@@ -824,8 +824,16 @@ dialog > .toast { top: 10px; left: 12px; right: 64px; bottom: auto; }
   .tb { position: static; max-width: 100%; pointer-events: auto; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgb(255 255 255 / 0.95); }
   .tb .tb-action { top: 10px; left: 10px; bottom: auto; pointer-events: auto; }
   .help-pill { bottom: 72px; }
-  .action-hud { top: 62px; }
-  .ah-chip { max-width: 100%; }
+  /* Durante la secuencia el cartel va en la fila de arriba, al lado de Stop, y Compare se esconde (sigue ocupando
+     su lugar para no cambiar el encuadre): así no tapa la máquina. */
+  .action-hud { top: 10px; left: 108px; right: 10px; justify-content: flex-start; }
+  .ah-chip { max-width: 100%; min-height: 44px; align-content: center; padding: 4px 10px; gap: 1px; grid-template-columns: auto 1fr; column-gap: 8px; }
+  .ah-main { grid-column: 1 / -1; font-size: 0.6875rem; line-height: 1.2; }
+  .ah-sub { font-size: 0.625rem; white-space: nowrap; }
+  .ah-bar { margin-top: 0; align-self: center; }
+  .ah-bar i { width: 12px; }
+  .action-hud[data-state="done"] { left: 140px; }
+  html:has(#action-hud:not([hidden])) .compare-fab { visibility: hidden; }
 }
 @media (max-width: 899.98px) and (max-height: 800px), (max-height: 520px) {
   /* pantallas bajas: el subtítulo del paso cede su lugar a las opciones */

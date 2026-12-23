@@ -55,6 +55,9 @@ interface Parts {
 
 /** Tamaño de los terrones respecto de `action.lump` y cuántos hay respecto de `action.particles`, según la carga. */
 const LUMPS = { silage: { size: 0.42, count: 2 }, grain: { size: 0.24, count: 2.5 }, manure: { size: 0.4, count: 3 }, beet: { size: 0.68, count: 1 } };
+/** Vistas del conjunto entero: al terminar se abren para que entre lo descargado. */
+const WHOLE_VIEWS = new Set(["overview", "side", "rear", "top"]);
+const HOME_FILL = 0.96;
 
 export class ActionSequence implements ActionApi {
   state: ActionState = 'idle';
@@ -69,6 +72,7 @@ export class ActionSequence implements ActionApi {
   /** La secuencia maneja la cámara (hasta que el usuario la mueva o elija otra vista). */
   private camOwned = false;
   private ret: CamState | null = null;
+  private home: CamState | null = null;
   private readonly m4 = new Matrix4();
   private readonly v = new Vector3();
 
@@ -101,6 +105,7 @@ export class ActionSequence implements ActionApi {
     const keepRet = this.state !== 'idle' && this.camOwned ? this.ret : null;
     this.clear();
     this.ret = keepRet ?? h.getCamera();
+    this.home = null;
     this.plan = h.plan();
     this.volume = this.plan.volume;
     this.build();
@@ -160,7 +165,7 @@ export class ActionSequence implements ActionApi {
     this.apply();
     this.host.shadowsDirty();
     // la cámara ya volvió a la vista de partida: queda activa con su rectángulo libre
-    const back = this.camOwned ? this.ret : null;
+    const back = this.camOwned && this.ret ? this.homeCam() : null;
     this.camOwned = false;
     if (back) this.goHome(back);
     this.emit();
@@ -275,9 +280,27 @@ export class ActionSequence implements ActionApi {
     return { pts, c: S.drop_pile };
   }
 
+  /** Lo que queda descargado al terminar: la pila en el piso o el vehículo que recibió la carga. */
+  private unloadedPts(): Vector3[] {
+    const r = this.plan!.rear, rc = this.plan!.receiver;
+    if (rc) return rc.boxes.flatMap((q) => this.box(q.xMin, q.xMax, 0, q.yMax, q.zMin, q.zMax));
+    if (r.drop === 'pile') { const s = r.pile; return this.box(s.x - s.rx, s.x + s.rx, 0, s.h, s.z - s.rz, s.z + s.rz); }
+    return [];
+  }
+
+  /** Vista de llegada: la de partida, abierta lo justo para que también entre lo descargado (no queda cortado por el borde). */
+  private homeCam(): CamState {
+    if (this.home) return this.home;
+    const ret = this.ret!, extra = WHOLE_VIEWS.has(ret.preset ?? '') && ret.subject ? this.unloadedPts() : [];
+    if (!extra.length) return (this.home = ret);
+    const d = ret.pos.clone().sub(ret.target).normalize(), deg = 180 / Math.PI;
+    const subject = [...ret.subject!.map((q) => q.clone()), ...extra];
+    const pose = this.host.frame(subject, Math.atan2(d.z, d.x) * deg, Math.asin(d.y) * deg, HOME_FILL);
+    return (this.home = { ...ret, pos: pose.pos, target: pose.target, subject });
+  }
+
   private shotPose(name: Shot, u: number): { pose: Pose; pts: Vector3[] | undefined } {
-    const ret = this.ret!;
-    if (name === 'home') return { pose: { pos: ret.pos.clone(), target: ret.target.clone() }, pts: ret.subject };
+    if (name === 'home') { const hm = this.homeCam(); return { pose: { pos: hm.pos.clone(), target: hm.target.clone() }, pts: hm.subject }; }
     const { pts, c } = this.shot(name), portrait = this.host.portrait(), A = this.host.cfg.visual_details.action;
     const pose = this.host.frame(pts, portrait ? c.az_portrait : c.az, portrait ? c.el_portrait : c.el, c.fill);
     // travelling lento hacia el sujeto

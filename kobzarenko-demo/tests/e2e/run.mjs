@@ -262,8 +262,16 @@ async function desktop(browser) {
   await page.locator('#summary-button').click();
   await page.locator('#summary-modal').waitFor();
   check((await page.locator('#summary-modal dd[data-key=model]').innerText()).includes('TZP-35-3'), 'resumen con el modelo elegido');
+  const kzNo = await page.locator('#summary-modal dd[data-key=number]').innerText();
+  check(/^KZ-[A-Z0-9]{7}$/.test(kzNo), `resumen con número de configuración (${kzNo})`);
+  await page.locator('#summary-modal .sum-view img').nth(2).waitFor({ timeout: 30000 }).catch(() => {});
+  check(await page.locator('#summary-modal .sum-view img').count() === 3, 'resumen con tres vistas del equipo');
   await settle(page, 300);
   await page.screenshot({ path: `${shots}/desktop-9-resumen.jpg`, quality: 82 });
+  const [pdf] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.locator('#summary-pdf').click()]);
+  check(pdf.suggestedFilename().toLowerCase() === `kobzarenko-atlant-tzp-35-3-${kzNo}.pdf`.toLowerCase(), `PDF descargado con el mismo número (${pdf.suggestedFilename()})`);
+  const pdfHead = readFileSync(await pdf.path()).subarray(0, 5).toString('latin1');
+  check(pdfHead === '%PDF-', 'el archivo descargado es un PDF');
   await page.locator('#summary-share').click();
   const shared = await page.locator('#share-url').inputValue();
   check(shared.includes('model=TZP-35-3') && shared.includes('rear_unit=manure_spreader_discs') && !/[?&](name|email)=/.test(shared), `enlace con la configuración (${shared.slice(shared.indexOf('?'))})`);
@@ -300,6 +308,18 @@ async function desktop(browser) {
     await settle(page, 1300);
     await page.screenshot({ path: `${shots}/desktop-11-camara-${cam}.jpg`, quality: 82 });
   }
+  check(CFG.cameras.length === 7 && CFG.cameras.includes('top') && CFG.cameras.includes('inside'), `siete cámaras, con Top e Inside (${CFG.cameras.join(', ')})`);
+  for (const cam of ['top', 'inside']) {
+    await page.evaluate((c) => window.__kz.camera(c), cam);
+    await settle(page, 1200);
+    check((await page.evaluate(() => window.__kz.frame()))?.preset === cam, `cámara ${cam} activa`);
+  }
+  // Con foco en el 3D las flechas giran la cámara y no cambian de paso
+  const stepBefore = await page.evaluate(() => window.__kz.state().step);
+  await page.locator('#viewer canvas').first().focus();
+  await page.keyboard.press('ArrowRight');
+  await settle(page, 300);
+  check(await page.evaluate(() => window.__kz.state().step) === stepBefore, 'flechas con foco en el 3D: no cambian de paso');
   await page.evaluate(() => window.__kz.camera('overview'));
   await page.locator('[data-view=show_dimensions]').click();
   await settle(page, 1000);
@@ -340,6 +360,20 @@ async function desktop(browser) {
     await page.screenshot({ path: `${shots}/desktop-16-accion-${name}.jpg`, quality: 82 });
   }
   await page.evaluate(() => window.__kz.action.stop());
+  // Final de la secuencia con cada forma de descarga: termina, lo anuncia y todo (con lo descargado) queda dentro del área libre
+  for (const unit of ['tailgate', 'reloading_auger', 'manure_spreader']) {
+    await page.evaluate((u) => window.__kz.set({ rear_unit: u }), unit);
+    await idle(page);
+    await page.evaluate(() => { window.__kz.camera('overview'); window.__kz.action.play(); window.__kz.action.seek(999); });
+    await settle(page, 2500);
+    const fin = await page.evaluate(() => ({ state: window.__kz.action.state, hud: document.querySelector('#action-hud .ah-main')?.textContent ?? '', f: window.__kz.frame(), col: window.__kz.collisions() }));
+    const inside = fin.f && fin.f.subject[0] >= fin.f.free[0] - 2 && fin.f.subject[1] >= fin.f.free[1] - 2 && fin.f.subject[2] <= fin.f.free[2] + 2 && fin.f.subject[3] <= fin.f.free[3] + 2;
+    check(fin.state === 'done' && fin.hud.includes(CFG.ui.action.phase_done) && fin.f?.preset === 'overview' && inside && JSON.stringify(fin.col) === '[]', `fin de la secuencia con ${unit}: terminada, vista restaurada y todo dentro del área libre${inside ? '' : ' — ' + JSON.stringify(fin.f)}`);
+    if (unit === 'tailgate') await page.screenshot({ path: `${shots}/desktop-17-accion-fin.jpg`, quality: 82 });
+    await page.evaluate(() => window.__kz.action.stop());
+  }
+  await page.evaluate(() => window.__kz.set({ rear_unit: 'tailgate', shaft_set: false }));
+  await idle(page);
   await page.locator('#action-btn').click();
   await settle(page, 600);
   await page.keyboard.press('Escape');
@@ -348,6 +382,30 @@ async function desktop(browser) {
   // PNG
   const [download] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), page.locator('#capture-btn').click()]);
   check(/^kobzarenko-tzp-TZP-39\.png$/.test(download.suggestedFilename()), `PNG descargado (${download.suggestedFilename()})`);
+
+  // Menú general: ocultar precios, atajos, reinicio
+  await page.locator('#menu-button').click();
+  check(await page.locator('#menu-pop').isVisible() && await page.locator('#menu-pop button').count() >= 5, 'menú general con sus cinco acciones');
+  await page.locator('#menu-prices').click();
+  await settle(page, 400);
+  const hiddenTxt = await page.evaluate(() => [document.getElementById('pricebox')?.innerText ?? '', document.getElementById('pane-configure')?.innerText ?? ''].join(' '));
+  check(!hiddenTxt.includes('€'), 'precios ocultos: ningún importe en la tarjeta ni en las opciones');
+  await page.locator('#menu-button').click();
+  await page.locator('#menu-prices').click();
+  await settle(page, 400);
+  check((await page.locator('#pricebox').innerText()).includes('€'), 'precios visibles otra vez');
+  await page.keyboard.press('Escape');
+  await page.locator('body').click({ position: { x: 700, y: 30 } });
+  await page.keyboard.press('?');
+  await settle(page, 400);
+  check(await page.locator('dialog[open]').count() === 1, 'atajo "?" abre la ayuda de teclado');
+  await page.keyboard.press('Escape');
+
+  // Cabeceras de seguridad y rutas desconocidas
+  const home = await page.request.get(BASE + '/');
+  const hh = home.headers();
+  check(/default-src/.test(hh['content-security-policy'] ?? '') && hh['x-frame-options'] === 'DENY' && /noindex/.test(hh['x-robots-tag'] ?? ''), 'cabeceras: CSP, X-Frame-Options y X-Robots-Tag noindex');
+  check((await page.request.get(BASE + '/no-existe')).status() === 404, 'ruta desconocida responde 404');
 
   check(errors.length === 0, `escritorio: cero errores de consola${errors.length ? ' — ' + errors.slice(0, 4).join(' | ') : ''}`);
   await ctx.close();

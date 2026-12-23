@@ -132,7 +132,7 @@ export function computePlan(cfg: KzConfig, sel: Selection): Plan {
     const x = centre + ((model.axles - 1) / 2 - i) * sp;
     // 1.º y último giran en sentidos opuestos (el remolque sigue la curva)
     // (con dirección forzada el ángulo cambia una milésima: así la escena, que arma su clave con estos ángulos, redibuja)
-    const steer = steered[i] ? rad(V.running.steer_deg) * (i === 0 && model.axles > 2 ? 1 : -1) * (forcedSteer ? 1.001 : 1) : 0;
+    const steer = steered[i] ? rad(V.running.steer_deg) * (i === 0 && model.axles > 2 ? 1 : -1) : 0;
     return { x, steer };
   });
 
