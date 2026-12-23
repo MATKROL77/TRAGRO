@@ -232,5 +232,610 @@
    "[\"is-done\",\"is-done\",\"is-on\",\"\"]",
    "[\"is-done\",\"is-done\",\"is-done\",\"is-on\"]"
   ]
+ },
+ "reloading_auger": {
+  "total": 44616,
+  "duration": 21.3,
+  "phases": [
+   "opening",
+   "stage1",
+   "stage2",
+   "returning"
+  ],
+  "mains": [
+   "Opening the rear gate · 40 m³",
+   "Stage 1: front wall and floor push the load · 40 m³",
+   "Stage 2: front wall pushes to the rear · 40 m³",
+   "Front wall and floor return · 40 m³"
+  ],
+  "subs": [
+   "Illustrative sequence"
+  ],
+  "cuts": 4,
+  "cutAt": [
+   [
+    0.93,
+    43
+   ],
+   [
+    2.83,
+    22
+   ],
+   [
+    10.17,
+    9
+   ],
+   [
+    16.25,
+    16
+   ]
+  ],
+  "lives": [
+   "Unloading sequence started: the trailer pushes out 40 m³ in two stages.",
+   "Sequence finished: the body is empty."
+  ],
+  "colRun": [],
+  "btnRun": {
+   "state": "playing",
+   "pressed": "true",
+   "text": "Stop",
+   "label": "Stop"
+  },
+  "dbgDiff": {
+   "shaft": [
+    "[\"shaft:steel:v\",\"shaft:ptoGuard:v\",\"shaft:steel:v\",\"shaft:frame:v\"]"
+   ],
+   "contact": [
+    "[\"apoyo:v\",\"sol:v\",\"bakes:5\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:19\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:29\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:38\"]"
+   ],
+   "media": [
+    "[\"true\"]"
+   ],
+   "state": [
+    "[\"busy:false\",\"queued:false\",\"paint:50533c\",\"model:TZP-39\",\"rear:reloading_auger\"]"
+   ],
+   "frames": [
+    "[\"12\"]",
+    "[\"26\"]",
+    "[\"36\"]",
+    "[\"45\"]"
+   ],
+   "action": [
+    "[\"playing\",\"opening\",\"group:true\",\"tractor:true\"]",
+    "[\"playing\",\"stage1\",\"group:true\",\"tractor:true\"]",
+    "[\"playing\",\"stage2\",\"group:true\",\"tractor:true\"]",
+    "[\"playing\",\"returning\",\"group:true\",\"tractor:true\"]"
+   ],
+   "shadowInfo": [
+    "[\"cast:0\",\"recv:0\",\"sun:-13.2,59.6,-54.4\",\"cam:-5,500\"]"
+   ],
+   "render": [
+    "[\"calls:63\",\"triangles:88234\"]",
+    "[\"calls:64\",\"triangles:88650\"]",
+    "[\"calls:65\",\"triangles:88690\"]",
+    "[\"calls:65\",\"triangles:87598\"]"
+   ],
+   "frame": [
+    "[\"calls:63\",\"triangles:88234\"]",
+    "[\"calls:64\",\"triangles:88650\"]",
+    "[\"calls:65\",\"triangles:88690\"]",
+    "[\"calls:65\",\"triangles:87598\"]"
+   ],
+   "trailer": [
+    "[\"trailer:static:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:v\",\"stand:v\",\"hoses:parked:h\"]"
+   ]
+  },
+  "bar": [
+   "[\"is-on\",\"\",\"\",\"\"]",
+   "[\"is-done\",\"is-on\",\"\",\"\"]",
+   "[\"is-done\",\"is-done\",\"is-on\",\"\"]",
+   "[\"is-done\",\"is-done\",\"is-done\",\"is-on\"]"
+  ]
+ },
+ "manure_spreader": {
+  "total": 41422,
+  "duration": 21.3,
+  "phases": [
+   "opening",
+   "stage1",
+   "stage2",
+   "returning"
+  ],
+  "mains": [
+   "Opening the rear gate · 40 m³",
+   "Stage 1: front wall and floor push the load · 40 m³",
+   "Stage 2: front wall pushes to the rear · 40 m³",
+   "Front wall and floor return · 40 m³"
+  ],
+  "subs": [
+   "Illustrative sequence"
+  ],
+  "cuts": 2,
+  "cutAt": [
+   [
+    7.55,
+    47
+   ],
+   [
+    11.6,
+    68
+   ]
+  ],
+  "lives": [
+   "Unloading sequence started: the trailer pushes out 40 m³ in two stages.",
+   "Sequence finished: the body is empty."
+  ],
+  "colRun": [],
+  "btnRun": {
+   "state": "playing",
+   "pressed": "true",
+   "text": "Stop",
+   "label": "Stop"
+  },
+  "dbgDiff": {
+   "shaft": [
+    "[\"shaft:steel:v\",\"shaft:ptoGuard:v\",\"shaft:steel:v\",\"shaft:frame:v\"]"
+   ],
+   "contact": [
+    "[\"apoyo:v\",\"sol:v\",\"bakes:6\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:15\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:24\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:34\"]"
+   ],
+   "media": [
+    "[\"true\"]"
+   ],
+   "state": [
+    "[\"busy:false\",\"queued:false\",\"paint:50533c\",\"model:TZP-39\",\"rear:manure_spreader\"]"
+   ],
+   "frames": [
+    "[\"13\"]",
+    "[\"22\"]",
+    "[\"31\"]",
+    "[\"41\"]"
+   ],
+   "action": [
+    "[\"playing\",\"stage1\",\"group:true\",\"tractor:true\"]",
+    "[\"playing\",\"stage2\",\"group:true\",\"tractor:true\"]",
+    "[\"playing\",\"returning\",\"group:true\",\"tractor:true\"]"
+   ],
+   "shadowInfo": [
+    "[\"cast:0\",\"recv:0\",\"sun:-9.4,59.6,-51.7\",\"cam:-5,500\"]"
+   ],
+   "render": [
+    "[\"calls:67\",\"triangles:90694\"]",
+    "[\"calls:69\",\"triangles:90958\"]",
+    "[\"calls:69\",\"triangles:89866\"]"
+   ],
+   "frame": [
+    "[\"calls:67\",\"triangles:90694\"]",
+    "[\"calls:69\",\"triangles:90958\"]",
+    "[\"calls:69\",\"triangles:89866\"]"
+   ],
+   "trailer": [
+    "[\"trailer:static:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:v\",\"stand:v\",\"hoses:parked:h\"]"
+   ]
+  },
+  "bar": [
+   "[\"is-on\",\"\",\"\",\"\"]",
+   "[\"is-done\",\"is-on\",\"\",\"\"]",
+   "[\"is-done\",\"is-done\",\"is-on\",\"\"]",
+   "[\"is-done\",\"is-done\",\"is-done\",\"is-on\"]"
+  ]
+ },
+ "manure_spreader_discs": {
+  "total": 49067,
+  "duration": 21.3,
+  "phases": [
+   "opening",
+   "stage1",
+   "stage2",
+   "returning"
+  ],
+  "mains": [
+   "Opening the rear gate · 40 m³",
+   "Stage 1: front wall and floor push the load · 40 m³",
+   "Stage 2: front wall pushes to the rear · 40 m³",
+   "Front wall and floor return · 40 m³"
+  ],
+  "subs": [
+   "Illustrative sequence"
+  ],
+  "cuts": 4,
+  "cutAt": [
+   [
+    6.75,
+    26
+   ],
+   [
+    12.1,
+    68
+   ],
+   [
+    16.55,
+    10
+   ],
+   [
+    20.97,
+    55
+   ]
+  ],
+  "lives": [
+   "Unloading sequence started: the trailer pushes out 40 m³ in two stages.",
+   "Sequence finished: the body is empty."
+  ],
+  "colRun": [],
+  "btnRun": {
+   "state": "playing",
+   "pressed": "true",
+   "text": "Stop",
+   "label": "Stop"
+  },
+  "dbgDiff": {
+   "shaft": [
+    "[\"shaft:steel:v\",\"shaft:ptoGuard:v\",\"shaft:steel:v\",\"shaft:frame:v\"]"
+   ],
+   "contact": [
+    "[\"apoyo:v\",\"sol:v\",\"bakes:6\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:16\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:25\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:41\"]"
+   ],
+   "media": [
+    "[\"true\"]"
+   ],
+   "state": [
+    "[\"busy:false\",\"queued:false\",\"paint:50533c\",\"model:TZP-39\",\"rear:manure_spreader_discs\"]"
+   ],
+   "frames": [
+    "[\"13\"]",
+    "[\"23\"]",
+    "[\"32\"]",
+    "[\"48\"]"
+   ],
+   "action": [
+    "[\"playing\",\"opening\",\"group:true\",\"tractor:true\"]",
+    "[\"playing\",\"stage2\",\"group:true\",\"tractor:true\"]",
+    "[\"playing\",\"returning\",\"group:true\",\"tractor:true\"]"
+   ],
+   "shadowInfo": [
+    "[\"cast:0\",\"recv:0\",\"sun:-9.6,59.6,-51.7\",\"cam:-5,500\"]"
+   ],
+   "render": [
+    "[\"calls:72\",\"triangles:92194\"]",
+    "[\"calls:73\",\"triangles:92234\"]",
+    "[\"calls:72\",\"triangles:90918\"]"
+   ],
+   "frame": [
+    "[\"calls:72\",\"triangles:92194\"]",
+    "[\"calls:73\",\"triangles:92234\"]",
+    "[\"calls:72\",\"triangles:90918\"]"
+   ],
+   "trailer": [
+    "[\"trailer:static:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:v\",\"stand:v\",\"hoses:parked:h\"]"
+   ]
+  },
+  "bar": [
+   "[\"is-on\",\"\",\"\",\"\"]",
+   "[\"is-done\",\"is-on\",\"\",\"\"]",
+   "[\"is-done\",\"is-done\",\"is-on\",\"\"]",
+   "[\"is-done\",\"is-done\",\"is-done\",\"is-on\"]"
+  ]
+ },
+ "beet_clamp": {
+  "total": 38821,
+  "duration": 21.3,
+  "phases": [
+   "opening",
+   "stage1",
+   "stage2",
+   "returning"
+  ],
+  "mains": [
+   "Opening the rear gate · 40 m³",
+   "Stage 1: front wall and floor push the load · 40 m³",
+   "Stage 2: front wall pushes to the rear · 40 m³",
+   "Front wall and floor return · 40 m³"
+  ],
+  "subs": [
+   "Illustrative sequence"
+  ],
+  "cuts": 3,
+  "cutAt": [
+   [
+    5.42,
+    28
+   ],
+   [
+    11.65,
+    50
+   ],
+   [
+    17.45,
+    36
+   ]
+  ],
+  "lives": [
+   "Unloading sequence started: the trailer pushes out 40 m³ in two stages.",
+   "Sequence finished: the body is empty."
+  ],
+  "colRun": [],
+  "btnRun": {
+   "state": "playing",
+   "pressed": "true",
+   "text": "Stop",
+   "label": "Stop"
+  },
+  "dbgDiff": {
+   "contact": [
+    "[\"apoyo:v\",\"sol:v\",\"bakes:6\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:14\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:23\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:32\"]"
+   ],
+   "media": [
+    "[\"true\"]"
+   ],
+   "state": [
+    "[\"busy:false\",\"queued:false\",\"paint:50533c\",\"model:TZP-39\",\"rear:beet_clamp\"]"
+   ],
+   "frames": [
+    "[\"13\"]",
+    "[\"21\"]",
+    "[\"30\"]",
+    "[\"39\"]"
+   ],
+   "action": [
+    "[\"playing\",\"opening\",\"group:true\",\"tractor:true\"]",
+    "[\"playing\",\"stage1\",\"group:true\",\"tractor:true\"]",
+    "[\"playing\",\"stage2\",\"group:true\",\"tractor:true\"]",
+    "[\"playing\",\"returning\",\"group:true\",\"tractor:true\"]"
+   ],
+   "shadowInfo": [
+    "[\"cast:0\",\"recv:1\",\"sun:-13.7,59.6,-51.7\",\"cam:-5,500\"]"
+   ],
+   "render": [
+    "[\"calls:60\",\"triangles:82502\"]",
+    "[\"calls:61\",\"triangles:82958\"]",
+    "[\"calls:55\",\"triangles:73870\"]",
+    "[\"calls:62\",\"triangles:81906\"]"
+   ],
+   "frame": [
+    "[\"calls:60\",\"triangles:82502\"]",
+    "[\"calls:61\",\"triangles:82958\"]",
+    "[\"calls:55\",\"triangles:73870\"]",
+    "[\"calls:62\",\"triangles:81906\"]"
+   ],
+   "trailer": [
+    "[\"trailer:static:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:v\",\"stand:v\",\"hoses:parked:h\"]"
+   ]
+  },
+  "bar": [
+   "[\"is-on\",\"\",\"\",\"\"]",
+   "[\"is-done\",\"is-on\",\"\",\"\"]",
+   "[\"is-done\",\"is-done\",\"is-on\",\"\"]",
+   "[\"is-done\",\"is-done\",\"is-done\",\"is-on\"]"
+  ]
+ },
+ "beet_reloader": {
+  "total": 38427,
+  "duration": 21.3,
+  "phases": [
+   "opening",
+   "stage1",
+   "stage2",
+   "returning"
+  ],
+  "mains": [
+   "Opening the rear gate · 40 m³",
+   "Stage 1: front wall and floor push the load · 40 m³",
+   "Stage 2: front wall pushes to the rear · 40 m³",
+   "Front wall and floor return · 40 m³"
+  ],
+  "subs": [
+   "Illustrative sequence"
+  ],
+  "cuts": 3,
+  "cutAt": [
+   [
+    5.82,
+    28
+   ],
+   [
+    13.07,
+    52
+   ],
+   [
+    18.88,
+    52
+   ]
+  ],
+  "lives": [
+   "Unloading sequence started: the trailer pushes out 40 m³ in two stages.",
+   "Sequence finished: the body is empty."
+  ],
+  "colRun": [],
+  "btnRun": {
+   "state": "playing",
+   "pressed": "true",
+   "text": "Stop",
+   "label": "Stop"
+  },
+  "dbgDiff": {
+   "contact": [
+    "[\"apoyo:v\",\"sol:v\",\"bakes:5\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:16\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:25\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:34\"]"
+   ],
+   "media": [
+    "[\"true\"]"
+   ],
+   "state": [
+    "[\"busy:false\",\"queued:false\",\"paint:50533c\",\"model:TZP-39\",\"rear:beet_reloader\"]"
+   ],
+   "frames": [
+    "[\"12\"]",
+    "[\"23\"]",
+    "[\"32\"]",
+    "[\"41\"]"
+   ],
+   "action": [
+    "[\"playing\",\"opening\",\"group:true\",\"tractor:true\"]",
+    "[\"playing\",\"stage1\",\"group:true\",\"tractor:true\"]",
+    "[\"playing\",\"stage2\",\"group:true\",\"tractor:true\"]",
+    "[\"playing\",\"returning\",\"group:true\",\"tractor:true\"]"
+   ],
+   "shadowInfo": [
+    "[\"cast:0\",\"recv:1\",\"sun:-14.2,59.6,-51.7\",\"cam:-5,500\"]"
+   ],
+   "render": [
+    "[\"calls:59\",\"triangles:84886\"]",
+    "[\"calls:62\",\"triangles:86054\"]",
+    "[\"calls:63\",\"triangles:86094\"]",
+    "[\"calls:63\",\"triangles:85002\"]"
+   ],
+   "frame": [
+    "[\"calls:59\",\"triangles:84886\"]",
+    "[\"calls:62\",\"triangles:86054\"]",
+    "[\"calls:63\",\"triangles:86094\"]",
+    "[\"calls:63\",\"triangles:85002\"]"
+   ],
+   "trailer": [
+    "[\"trailer:static:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:v\",\"stand:v\",\"hoses:parked:h\"]"
+   ]
+  },
+  "bar": [
+   "[\"is-on\",\"\",\"\",\"\"]",
+   "[\"is-done\",\"is-on\",\"\",\"\"]",
+   "[\"is-done\",\"is-done\",\"is-on\",\"\"]",
+   "[\"is-done\",\"is-done\",\"is-done\",\"is-on\"]"
+  ]
+ },
+ "cambioAMitad": {
+  "s": {
+   "state": "idle",
+   "hud": true,
+   "main": "Stage 1: front wall and floor push the load · 40 m³"
+  },
+  "sel": {
+   "ru": "beet_reloader",
+   "total": 76500,
+   "scene": "ready"
+  }
+ },
+ "zoom": {
+  "d0": 22.185702603253294,
+  "dOut": 39.92104958540044,
+  "dIn": 3.497055904614623,
+  "frameOut": {
+   "free": [
+    0,
+    290,
+    946,
+    599
+   ],
+   "subject": [
+    260,
+    367,
+    716,
+    522
+   ],
+   "preset": null
+  }
+ },
+ "png_p1": {
+  "name": "kobzarenko-tzp-TZP-46.png",
+  "size": 1352630,
+  "px": {
+   "w": 946,
+   "h": 739,
+   "semi": 0,
+   "pct": 0,
+   "minA": 255,
+   "range": 249.33333333333331,
+   "colors": 203
+  }
+ },
+ "png_p2": {
+  "name": "kobzarenko-tzp-TZP-46.png",
+  "size": 1352630,
+  "px": {
+   "w": 946,
+   "h": 739,
+   "semi": 0,
+   "pct": 0,
+   "minA": 255,
+   "range": 249.33333333333331,
+   "colors": 203
+  }
+ },
+ "tractor": {
+  "TZP-22": {
+   "hp": [
+    150,
+    200
+   ],
+   "plan": "{\"body\":[-2.825,2.825,1.4400000000000002,3.39,3.39,1.27],\"eye\":[4.4510000000000005,0.55],\"axles\":[0.0010000000000000009,-1.8090000000000002],\"tyre\":[0.622,0.56,1.0675],\"rear\":[-3.1750000000000003,3.39,-2.875,1.4400000000000002],\"pile\":[-6.67823374866819,0,3.45323374866819,2.762586998934552,1.7128039393394223],\"tractor\":[5.5002,9.4992,2.7520000000000002],\"dims\":[7.626,2.695,3.49,5.65],\"volume\":[22]}",
+   "dbg": "{\"ground\":[\"ground:field:v\"],\"horizon\":[\"horizon:prop:v\",\"horizon:metal:v\",\"bales:v\",\"blobs:v\",\"horizon:trees:v\",\"horizon:ridges:v\"],\"trailer\":[\"trailer:static:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:h\",\"stand:v\",\"hoses:parked:h\"],\"tractor\":[\"tractor:tractorDark:v\",\"tractor:steel:v\",\"tractor:chrome:v\",\"tractor:tractorBody:v\",\"tractor:rubber:v\",\"tractor:steel:v\",\"tractor:lens:v\",\"tractor:glass:v\",\"tractor:tractorDark:v\",\"tractor:rubber:v\",\"tractor:sign:v\",\"tractor:beac",
+   "col": 0
+  },
+  "TZP-27": {
+   "hp": [
+    220,
+    250
+   ],
+   "plan": "{\"body\":[-3.55,3.55,1.4400000000000002,3.39,3.39,1.27],\"eye\":[5.199999999999999,0.55],\"axles\":[-0.23099999999999987,-2.041],\"tyre\":[0.622,0.56,1.0675],\"rear\":[-3.9,3.39,-3.5999999999999996,1.4400000000000002],\"pile\":[-7.779353869921943,0,3.8293538699219436,3.063483095937555,1.899359519481284],\"tractor\":[6.334599999999999,10.659099999999999,2.9760000000000004],\"dims\":[9.1,2.695,3.49,7.1],\"volume\":[30]}",
+   "dbg": "{\"ground\":[\"ground:field:v\"],\"horizon\":[\"horizon:prop:v\",\"horizon:metal:v\",\"bales:v\",\"blobs:v\",\"horizon:trees:v\",\"horizon:ridges:v\"],\"trailer\":[\"trailer:static:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:h\",\"stand:v\",\"hoses:parked:h\"],\"tractor\":[\"tractor:tractorDark:v\",\"tractor:steel:v\",\"tractor:chrome:v\",\"tractor:tractorBody:v\",\"tractor:rubber:v\",\"tractor:steel:v\",\"tractor:lens:v\",\"tractor:glass:v\",\"tractor:tractorDark:v\",\"tractor:rubber:v\",\"tractor:sign:v\",\"tractor:beac",
+   "col": 0
+  },
+  "TZP-27-3": {
+   "hp": [
+    220,
+    250
+   ],
+   "plan": "{\"body\":[-3.55,3.55,1.5199999999999998,3.4699999999999998,3.4699999999999998,1.27],\"eye\":[5.199999999999999,0.55],\"axles\":[0.389,-1.136,-2.6609999999999996],\"tyre\":[0.622,0.56,1.0675],\"rear\":[-3.9,3.4699999999999998,-3.5999999999999996,1.5199999999999998],\"pile\":[-7.779353869921943,0,3.8293538699219436,3.063483095937555,1.899359519481284],\"tractor\":[6.334599999999999,10.659099999999999,2.9760000000000004],\"dims\":[9.1,2.695,3.57,7.1],\"volume\":[30]}",
+   "dbg": "{\"ground\":[\"ground:field:v\"],\"horizon\":[\"horizon:prop:v\",\"horizon:metal:v\",\"bales:v\",\"blobs:v\",\"horizon:trees:v\",\"horizon:ridges:v\"],\"trailer\":[\"trailer:static:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:h\",\"stand:v\",\"hoses:parked:h\"],\"tractor\":[\"tractor:tractorDark:v\",\"tractor:steel:v\",\"tractor:chrome:v\",\"tractor:tractorBody:v\",\"tractor:rubber:v\",\"tractor:steel:v\",\"tractor:lens:v\",\"tractor:glass:v\",\"tractor:tractorDark:v\",\"tractor:rubber:v\",\"tractor:sign:v\",\"tractor:beac",
+   "col": 0
+  },
+  "TZP-35": {
+   "hp": [
+    220,
+    250
+   ],
+   "plan": "{\"body\":[-4.05,4.05,1.5199999999999998,3.4699999999999998,3.4699999999999998,1.27],\"eye\":[5.68,0.55],\"axles\":[-0.391,-2.201],\"tyre\":[0.622,0.56,1.0675],\"rear\":[-4.3999999999999995,3.4699999999999998,-4.1,1.5199999999999998],\"pile\":[-8.48126267818401,0,4.031262678184011,3.225010142547209,1.9995062883792696],\"tractor\":[6.8145999999999995,11.1391,2.9760000000000004],\"dims\":[10.08,2.695,3.57,8.1],\"volume\":[35]}",
+   "dbg": "{\"ground\":[\"ground:field:v\"],\"horizon\":[\"horizon:prop:v\",\"horizon:metal:v\",\"bales:v\",\"blobs:v\",\"horizon:trees:v\",\"horizon:ridges:v\"],\"trailer\":[\"trailer:static:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:h\",\"stand:v\",\"hoses:parked:h\"],\"tractor\":[\"tractor:tractorDark:v\",\"tractor:steel:v\",\"tractor:chrome:v\",\"tractor:tractorBody:v\",\"tractor:rubber:v\",\"tractor:steel:v\",\"tractor:lens:v\",\"tractor:glass:v\",\"tractor:tractorDark:v\",\"tractor:rubber:v\",\"tractor:sign:v\",\"tractor:beac",
+   "col": 0
+  },
+  "TZP-35-3": {
+   "hp": [
+    220,
+    250
+   ],
+   "plan": "{\"body\":[-4.05,4.05,1.5199999999999998,3.4699999999999998,3.4699999999999998,1.27],\"eye\":[5.68,0.55],\"axles\":[0.22899999999999987,-1.296,-2.8209999999999997],\"tyre\":[0.622,0.56,1.0675],\"rear\":[-4.3999999999999995,3.4699999999999998,-4.1,1.5199999999999998],\"pile\":[-8.48126267818401,0,4.031262678184011,3.225010142547209,1.9995062883792696],\"tractor\":[6.8145999999999995,11.1391,2.9760000000000004],\"dims\":[10.08,2.695,3.57,8.1],\"volume\":[35]}",
+   "dbg": "{\"ground\":[\"ground:field:v\"],\"horizon\":[\"horizon:prop:v\",\"horizon:metal:v\",\"bales:v\",\"blobs:v\",\"horizon:trees:v\",\"horizon:ridges:v\"],\"trailer\":[\"trailer:static:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:h\",\"stand:v\",\"hoses:parked:h\"],\"tractor\":[\"tractor:tractorDark:v\",\"tractor:steel:v\",\"tractor:chrome:v\",\"tractor:tractorBody:v\",\"tractor:rubber:v\",\"tractor:steel:v\",\"tractor:lens:v\",\"tractor:glass:v\",\"tractor:tractorDark:v\",\"tractor:rubber:v\",\"tractor:sign:v\",\"tractor:beac",
+   "col": 0
+  },
+  "TZP-39": {
+   "hp": [
+    250,
+    300
+   ],
+   "plan": "{\"body\":[-4.8,4.8,1.5199999999999998,3.4699999999999998,3.4699999999999998,1.27],\"eye\":[6.449999999999999,0.55],\"axles\":[-0.01100000000000012,-1.536,-3.061],\"tyre\":[0.622,0.56,1.0675],\"rear\":[-5.1499999999999995,3.4699999999999998,-4.85,1.5199999999999998],\"pile\":[-9.414749296251784,0,4.214749296251785,3.371799437001428,2.0905156509408855],\"tractor\":[7.669999999999999,12.319999999999999,3.2],\"dims\":[11.6,2.695,3.57,9.6],\"volume\":[40]}",
+   "dbg": "{\"ground\":[\"ground:field:v\"],\"horizon\":[\"horizon:prop:v\",\"horizon:metal:v\",\"bales:v\",\"blobs:v\",\"horizon:trees:v\",\"horizon:ridges:v\"],\"trailer\":[\"trailer:static:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:h\",\"stand:v\",\"hoses:parked:h\"],\"tractor\":[\"tractor:tractorDark:v\",\"tractor:steel:v\",\"tractor:chrome:v\",\"tractor:tractorBody:v\",\"tractor:rubber:v\",\"tractor:steel:v\",\"tractor:lens:v\",\"tractor:glass:v\",\"tractor:tractorDark:v\",\"tractor:rubber:v\",\"tractor:sign:v\",\"tractor:beac",
+   "col": 0
+  },
+  "TZP-46": {
+   "hp": [
+    300,
+    350
+   ],
+   "plan": "{\"body\":[-5.4,5.4,1.5199999999999998,3.4699999999999998,3.4699999999999998,1.27],\"eye\":[7.115,0.55],\"axles\":[0.5594999999999994,-0.9655000000000002,-2.4905,-4.015499999999999],\"tyre\":[0.622,0.56,1.0675],\"rear\":[-5.75,3.4699999999999998,-5.45,1.5199999999999998],\"pile\":[-10.215748806920548,0,4.415748806920547,3.532599045536438,2.1902114082325914],\"tractor\":[8.4204,13.395900000000001,3.4240000000000004],\"dims\":[12.865,2.695,3.57,10.8],\"volume\":[46]}",
+   "dbg": "{\"ground\":[\"ground:field:v\"],\"horizon\":[\"horizon:prop:v\",\"horizon:metal:v\",\"bales:v\",\"blobs:v\",\"horizon:trees:v\",\"horizon:ridges:v\"],\"trailer\":[\"trailer:static:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:h\",\"stand:v\",\"hoses:parked:h\"],\"tractor\":[\"tractor:tractorDark:v\",\"tractor:steel:v\",\"tractor:chrome:v\",\"tractor:tractorBody:v\",\"tractor:rubber:v\",\"tractor:steel:v\",\"tractor:lens:v\",\"tractor:glass:v\",\"tractor:tractorDark:v\",\"tractor:rubber:v\",\"tractor:sign:v\",\"tractor:beac",
+   "col": 0
+  }
  }
 }

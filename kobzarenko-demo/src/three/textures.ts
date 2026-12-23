@@ -308,3 +308,66 @@ export function floorPlateTexture(size: number): Texture {
   tex.anisotropy = 16;
   return tex;
 }
+
+/**
+ * Metal desplegado (alphaMap): rombos de 60 × 30 mm sobre una baldosa de 0,24 m. Hebras blancas, huecos negros;
+ * lejos el promedio de los mipmaps queda por encima del corte y la chapa se lee llena.
+ */
+export function expandedMetalAlpha(size: number): Texture {
+  const [c, ctx] = canvas(size);
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, size, size);
+  const a = size / 4, b = size / 8;
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = size / 30;
+  ctx.lineCap = 'butt';
+  ctx.beginPath();
+  // dos familias de hebras con pendiente ±b/a; se pasan de la baldosa para que el dibujo cierre al repetir
+  for (let k = -9; k <= 13; k++) {
+    ctx.moveTo(k * a - a, -b);
+    ctx.lineTo(k * a + size * (a / b) + a, size + b);
+    ctx.moveTo(k * a - a, size + b);
+    ctx.lineTo(k * a + size * (a / b) + a, -b);
+  }
+  ctx.stroke();
+  // nudos: donde se cruzan las hebras el metal es más ancho
+  ctx.fillStyle = '#fff';
+  for (let i = 0; i <= 8; i++) for (let j = 0; j <= 16; j++) {
+    if ((i + j) % 2) continue;
+    ctx.beginPath();
+    ctx.ellipse(i * a * 0.5, j * b * 0.5, a * 0.13, b * 0.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const tex = finish(c, false);
+  tex.anisotropy = 8;
+  return tex;
+}
+
+/**
+ * Goma de banda transportadora (color y relieve): trama de la lona impresa, rayas de desgaste a lo largo y
+ * empalmes vulcanizados en diagonal. U a lo largo de la banda.
+ */
+export function beltRubberTexture(size: number): Texture {
+  const h = size / 2, [c, ctx] = canvas(size, h), r = rng(23);
+  ctx.fillStyle = 'rgb(196,196,196)';
+  ctx.fillRect(0, 0, size, h);
+  // trama de la lona
+  for (let x = 0; x < size; x += 4) { ctx.fillStyle = `rgba(${x % 8 ? 150 : 238},${x % 8 ? 150 : 238},${x % 8 ? 150 : 238},0.3)`; ctx.fillRect(x, 0, 2, h); }
+  for (let y = 0; y < h; y += 4) { ctx.fillStyle = 'rgba(140,140,140,0.22)'; ctx.fillRect(0, y, size, 1); }
+  // rayas de desgaste a lo largo: claras donde apoyan los rodillos, oscuras en los bordes
+  for (let i = 0; i < 26; i++) {
+    const y = r() * h, v = r() < 0.6 ? 255 : 110;
+    ctx.fillStyle = `rgba(${v},${v},${v},${0.1 + r() * 0.22})`;
+    ctx.fillRect(0, y, size, 1 + r() * 5);
+  }
+  for (const y of [0, h * 0.94]) { ctx.fillStyle = 'rgba(95,95,95,0.5)'; ctx.fillRect(0, y, size, h * 0.06); }
+  // empalmes en diagonal
+  ctx.strokeStyle = 'rgba(90,90,90,0.85)';
+  ctx.lineWidth = Math.max(2, size / 90);
+  for (const x of [size * 0.25, size * 0.75]) { ctx.beginPath(); ctx.moveTo(x - h * 0.2, 0); ctx.lineTo(x + h * 0.2, h); ctx.stroke(); }
+  // motas
+  for (let i = 0; i < 300 * (size / 256); i++) { const v = 120 + r() * 135; ctx.fillStyle = `rgba(${v},${v},${v},0.4)`; ctx.fillRect(r() * size, r() * h, 2, 2); }
+  const tex = finish(c, true);
+  tex.anisotropy = 8;
+  return tex;
+}

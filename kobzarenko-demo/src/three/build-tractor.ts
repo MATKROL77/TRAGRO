@@ -4,6 +4,7 @@
 // Origen del grupo: el piso bajo el eje trasero; adelante = +X. Incluye el juego de cardanes (grupo aparte).
 import { BufferGeometry, CylinderGeometry, Float32BufferAttribute, Group, Matrix4, Quaternion, SphereGeometry, TorusGeometry, Vector3 } from 'three';
 import type { KzConfig } from '../config/types';
+import { parkedShaft } from './build-boxes';
 import { wheelSegs } from './build-running';
 import { HOSE_POST } from './build-trailer';
 import { agTyreGeometry, rimGeometry, tyrePair, wheelPair } from './build-wheels';
@@ -335,13 +336,8 @@ export function buildTractor(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   return g;
 }
 
-/** Juego de cardanes: de la toma de fuerza del tractor a la caja de mando del remolque, con protector. */
-export function buildShaft(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSettings): Group {
-  const V = cfg.visual_details, TR = V.tractor, T = V.trailer;
-  const kit = new Kit(lib, tier);
-  const a: Vec = [p.tractor.x - 0.72 * p.tractor.scale, TR.pto_y * p.tractor.scale, 0];
-  const gx = p.body.x1 + 0.5, gy = T.hitch_height + 0.52;
-  const bq: Vec = [gx + 0.17, gy, 0];
+/** Cardán con su protector amarillo entre `a` (lado tractor o punta libre) y `bq` (caja de mando). */
+function shaftLine(kit: Kit, a: Vec, bq: Vec): void {
   const at = (k: number): Vec => [a[0] + (bq[0] - a[0]) * k, a[1] + (bq[1] - a[1]) * k, 0];
   kit.tube('steel', a, bq, 0.03);
   kit.tube('ptoGuard', at(0.08), at(0.56), 0.075, 14);
@@ -351,11 +347,42 @@ export function buildShaft(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierS
   // cadenitas de retención del protector
   kit.tube('steel', at(0.12), [at(0.12)[0], at(0.12)[1] + 0.16, 0.06], 0.005, 5, { cast: false });
   kit.tube('steel', at(0.88), [at(0.88)[0], at(0.88)[1] - 0.14, 0.05], 0.005, 5, { cast: false });
-  // caja de mando sobre la lanza, con su soporte y la salida hacia el frente de la caja
-  kit.box('frame', 0.34, 0.3, 0.3, gx, gy, 0, 0.03);
-  kit.cyl('steel', 0.05, 0.05, 0.08, gx + 0.2, gy, 0, 'x');
-  kit.box('frame', 0.1, 0.06, 0.9, gx, gy - 0.18, 0, 0.012);
-  for (const s of [-1, 1]) kit.bar('frame', [gx, gy - 0.18, s * 0.4], [gx, p.chassis.bottom - 0.35, s * 0.36], 0.05);
-  kit.tube('steel', [gx - 0.17, gy, 0], [p.body.x1 + 0.02, gy, 0], 0.025);
-  return kit.build('shaft');
+}
+
+/**
+ * Juego de cardanes. Devuelve un grupo con dos armados: enganchado (del tractor a la caja de mando) y en reposo
+ * (apoyado en su horquilla sobre la lanza). La escena apaga este grupo cuando oculta el tractor; como el juego
+ * se cobra igual, `visible = false` no lo esconde: cambia al armado en reposo.
+ */
+export function buildShaft(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSettings): Group {
+  const V = cfg.visual_details, TR = V.tractor;
+  const ps = parkedShaft(cfg, p), gx = ps.gx, gy = ps.gy;
+  // caja de mando sobre la lanza, con su soporte y la salida hacia el frente de la caja (en los dos armados)
+  const base = new Kit(lib, tier);
+  base.box('frame', 0.34, 0.3, 0.3, gx, gy, 0, 0.03);
+  base.cyl('steel', 0.05, 0.05, 0.08, gx + 0.2, gy, 0, 'x');
+  base.box('frame', 0.1, 0.06, 0.9, gx, gy - 0.18, 0, 0.012);
+  for (const s of [-1, 1]) base.bar('frame', [gx, gy - 0.18, s * 0.4], [gx, p.chassis.bottom - 0.35, s * 0.36], 0.05);
+  base.tube('steel', [gx - 0.17, gy, 0], [p.body.x1 + 0.02, gy, 0], 0.025);
+  const root = base.build('shaft');
+  const on = new Kit(lib, tier);
+  shaftLine(on, [p.tractor.x - 0.72 * p.tractor.scale, TR.pto_y * p.tractor.scale, 0], ps.a);
+  const hitched = on.build('shaft:hitched');
+  // en reposo: cardán recogido, con la horquilla de apoyo, su poste y la cadena que lo sujeta
+  const off = new Kit(lib, tier);
+  shaftLine(off, ps.e, ps.a);
+  off.cyl('steel', 0.034, 0.034, 0.09, ps.e[0] + 0.03, ps.e[1] - 0.005, 0, 'x', 10);
+  off.box('frame', 0.05, ps.cy - 0.085 - ps.baseY, 0.05, ps.cx, (ps.cy - 0.085 + ps.baseY) / 2, 0, 0.008);
+  off.box('frame', 0.07, 0.02, 0.2, ps.cx, ps.cy - 0.085, 0, 0.006);
+  for (const s of [-1, 1]) off.box('frame', 0.07, 0.11, 0.02, ps.cx, ps.cy - 0.03, s * 0.092, 0.006);
+  off.box('frame', 0.14, 0.012, 0.14, ps.cx, ps.baseY + 0.006, 0);
+  off.hose('steel', [[ps.cx, ps.cy + 0.02, -0.092], [ps.cx + 0.01, ps.cy + 0.1, -0.03], [ps.cx + 0.01, ps.cy + 0.1, 0.03], [ps.cx, ps.cy + 0.02, 0.092]], 0.005, { cast: false });
+  const parked = off.build('shaft:parked');
+  parked.visible = false;
+  root.add(hitched, parked);
+  Object.defineProperty(root, 'visible', {
+    get: () => true,
+    set: (v: boolean) => { hitched.visible = v; parked.visible = !v; },
+  });
+  return root;
 }

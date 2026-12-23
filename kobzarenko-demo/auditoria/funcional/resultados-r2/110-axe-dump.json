@@ -1,0 +1,768 @@
+{
+ "escritorio 1366×800 · paso 1 Model": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 14,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">ATLANT TZP-39</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-live=\"off\" aria-describedby=\"price-disclaimer\" data-total=\"€55,500\">€55,500</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "escritorio 1366×800 · paso 2 Rear unit": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 14,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">ATLANT TZP-39</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-live=\"off\" aria-describedby=\"price-disclaimer\" data-total=\"€55,500\">€55,500</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "escritorio 1366×800 · paso 3 Body": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 14,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">ATLANT TZP-39</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-live=\"off\" aria-describedby=\"price-disclaimer\" data-total=\"€55,500\">€55,500</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 45
+ },
+ "escritorio 1366×800 · paso 4 Running gear": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 14,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">ATLANT TZP-39</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-live=\"off\" aria-describedby=\"price-disclaimer\" data-total=\"€55,500\">€55,500</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "escritorio 1366×800 · paso 5 Summary": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 17,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">ATLANT TZP-39</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-live=\"off\" aria-describedby=\"price-disclaimer\" data-total=\"€55,500\">€55,500</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 47
+ },
+ "escritorio 1366×800 · Technical data": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 14,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">ATLANT TZP-39</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-live=\"off\" aria-describedby=\"price-disclaimer\" data-total=\"€55,500\">€55,500</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   },
+   {
+    "id": "skip-link",
+    "n": 1,
+    "nodes": [
+     {
+      "target": "a[href$=\"#options\"]",
+      "html": "<a class=\"skip\" href=\"#options\">Skip to options</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     }
+    ]
+   }
+  ],
+  "passes": 48
+ },
+ "escritorio 1366×800 · diálogo Price details": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 20
+ },
+ "escritorio 1366×800 · diálogo Summary": {
+  "violations": [
+   {
+    "id": "scrollable-region-focusable",
+    "impact": "serious",
+    "help": "Scrollable region must have keyboard access",
+    "tags": "wcag2a,wcag211,wcag213",
+    "nodes": [
+     {
+      "target": "#summary-modal > .modal-card > .modal-body",
+      "html": "<div class=\"modal-body\">",
+      "msg": "Fix any of the following: Element should have focusable content Element should be focusable",
+      "data": null
+     }
+    ],
+    "n": 1
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 3,
+    "nodes": [
+     {
+      "target": ".sum-left > figure > .sum-views-grid > .sum-view[data-view=\"overview\"] > .sum-view-tag[aria-hidden=\"true\"]",
+      "html": "<span class=\"sum-view-tag\" aria-hidden=\"true\">Overview</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": ".sum-left > figure > .sum-views-grid > .sum-view[data-view=\"side\"] > .sum-view-tag[aria-hidden=\"true\"]",
+      "html": "<span class=\"sum-view-tag\" aria-hidden=\"true\">Side</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": ".sum-left > figure > .sum-views-grid > .sum-view[data-view=\"rear\"] > .sum-view-tag[aria-hidden=\"true\"]",
+      "html": "<span class=\"sum-view-tag\" aria-hidden=\"true\">Rear</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 24
+ },
+ "escritorio 1366×800 · diálogo Share": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 22
+ },
+ "escritorio 1366×800 · diálogo Order": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 22
+ },
+ "escritorio 1366×800 · diálogo Order con errores": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 22
+ },
+ "escritorio 1366×800 · comparador vacío": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 26
+ },
+ "escritorio 1366×800 · comparador con A y B": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 17,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">ATLANT TZP-27</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-live=\"off\" aria-describedby=\"price-disclaimer\" data-total=\"€54,200\">€54,200</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   },
+   {
+    "id": "th-has-data-cells",
+    "n": 1,
+    "nodes": [
+     {
+      "target": ".cmp",
+      "html": "<table class=\"cmp cmpx-table\">",
+      "msg": "Fix all of the following: Table data cells are missing or empty"
+     }
+    ]
+   }
+  ],
+  "passes": 54
+ },
+ "escritorio 1366×800 · comparador · modelos": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 87,
+    "nodes": [
+     {
+      "target": ".sticky[scope=\"col\"]",
+      "html": "<th scope=\"col\" class=\"sticky\">Specification</th>",
+      "msg": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+     },
+     {
+      "target": ".is-current[scope=\"col\"] > .cmp-model",
+      "html": "<span class=\"cmp-model\">ATLANT TZP-27</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+     },
+     {
+      "target": ".cmp-current",
+      "html": "<span class=\"cmp-current\">Current</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+     }
+    ]
+   }
+  ],
+  "passes": 32
+ },
+ "escritorio 1366×800 · diálogo Credits": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 20
+ },
+ "escritorio 1366×800 · menú Cameras abierto": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 16,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">ATLANT TZP-27</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-live=\"off\" aria-describedby=\"price-disclaimer\" data-total=\"€54,200\">€54,200</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 47
+ },
+ "escritorio 1366×800 · menú ··· abierto": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 17,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">ATLANT TZP-27</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-live=\"off\" aria-describedby=\"price-disclaimer\" data-total=\"€54,200\">€54,200</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 47
+ },
+ "escritorio 1366×800 · Dimensions + secuencia en marcha": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 23,
+    "nodes": [
+     {
+      "target": ".dim-label[draggable=\"false\"]:nth-child(1)",
+      "html": "<div class=\"dim-label\" draggable=\"false\" style=\"position: absolute; user-select: none; transform: translate(-50%, -50%) translate(203.3px, 493px); z-index: 1;\">",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": ".dim-label[draggable=\"false\"]:nth-child(2)",
+      "html": "<div class=\"dim-label\" draggable=\"false\" style=\"position: absolute; user-select: none; transform: translate(-50%, -50%) translate(612.1px, 585px); z-index: 4;\">",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": ".dim-label[draggable=\"false\"]:nth-child(3)",
+      "html": "<div class=\"dim-label\" draggable=\"false\" style=\"position: absolute; user-select: none; transform: translate(-50%, -50%) translate(493.1px, 585px); z-index: 5;\">",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 47
+ },
+ "escritorio 1366×800 · aviso (toast) visible": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 14,
+    "nodes": [
+     {
+      "target": "#price-heading",
+      "html": "<h2 class=\"pcard-label\" id=\"price-heading\">ATLANT TZP-27</h2>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-total",
+      "html": "<output class=\"pcard-amount\" id=\"price-total\" aria-live=\"off\" aria-describedby=\"price-disclaimer\" data-total=\"€49,700\">€49,700</output>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#price-disclaimer",
+      "html": "<p class=\"disclaimer\" id=\"price-disclaimer\">Indicative price, excl. VAT</p>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "RESUMEN escritorio 1366×800": {
+  "scrollable-region-focusable": {
+   "impact": "serious",
+   "help": "Scrollable region must have keyboard access",
+   "tags": "wcag2a,wcag211,wcag213",
+   "states": [
+    "diálogo Summary"
+   ],
+   "nodes": [
+    {
+     "state": "diálogo Summary",
+     "target": "#summary-modal > .modal-card > .modal-body",
+     "html": "<div class=\"modal-body\">",
+     "msg": "Fix any of the following: Element should have focusable content Element should be focusable",
+     "data": null
+    }
+   ]
+  }
+ },
+ "celular 390×844 · paso 1 Model": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "nodes": [
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 45
+ },
+ "celular 390×844 · paso 2 Rear unit": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "nodes": [
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 45
+ },
+ "celular 390×844 · paso 3 Body": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "nodes": [
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 45
+ },
+ "celular 390×844 · paso 4 Running gear": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "nodes": [
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 45
+ },
+ "celular 390×844 · paso 5 Summary": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 8,
+    "nodes": [
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "div[data-view=\"overview\"] > .sum-view-tag[aria-hidden=\"true\"]",
+      "html": "<span class=\"sum-view-tag\" aria-hidden=\"true\">Overview</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "celular 390×844 · Technical data": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "nodes": [
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   },
+   {
+    "id": "skip-link",
+    "n": 1,
+    "nodes": [
+     {
+      "target": "a[href$=\"#options\"]",
+      "html": "<a class=\"skip\" href=\"#options\">Skip to options</a>",
+      "msg": "Fix any of the following: Skip link target should become visible on activation",
+      "data": null
+     }
+    ]
+   }
+  ],
+  "passes": 47
+ },
+ "celular 390×844 · diálogo Price details": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 3,
+    "nodes": [
+     {
+      "target": "#details-save-compare > span",
+      "html": "<span>Save to compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because it is overlapped by another element"
+     },
+     {
+      "target": "#details-summary",
+      "html": "<button type=\"button\" class=\"btn btn-ghost\" id=\"details-summary\">Summary</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because it is overlapped by another element"
+     },
+     {
+      "target": "#details-quote",
+      "html": "<button type=\"button\" class=\"btn btn-primary\" id=\"details-quote\">Order</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because it is overlapped by another element"
+     }
+    ]
+   }
+  ],
+  "passes": 20
+ },
+ "celular 390×844 · diálogo Share": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 22
+ },
+ "celular 390×844 · comparador vacío": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 26
+ },
+ "celular 390×844 · comparador · modelos": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 45,
+    "nodes": [
+     {
+      "target": ".sticky[scope=\"col\"]",
+      "html": "<th scope=\"col\" class=\"sticky\">Specification</th>",
+      "msg": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+     },
+     {
+      "target": ".is-current[scope=\"col\"] > .cmp-model",
+      "html": "<span class=\"cmp-model\">ATLANT TZP-39</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+     },
+     {
+      "target": ".cmp-current",
+      "html": "<span class=\"cmp-current\">Current</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined due to a pseudo element"
+     }
+    ]
+   }
+  ],
+  "passes": 33
+ },
+ "celular 390×844 · diálogo Credits": {
+  "violations": [],
+  "incomplete": [],
+  "passes": 20
+ },
+ "celular 390×844 · menú Cameras abierto": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 9,
+    "nodes": [
+     {
+      "target": "#action-btn > .tb-text",
+      "html": "<span class=\"tb-text\">See it in action</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because it is overlapped by another element"
+     },
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 47
+ },
+ "celular 390×844 · menú ··· abierto": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 9,
+    "nodes": [
+     {
+      "target": "#action-btn > .tb-text",
+      "html": "<span class=\"tb-text\">See it in action</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because it is overlapped by another element"
+     },
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "celular 390×844 · Dimensions + secuencia en marcha": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 13,
+    "nodes": [
+     {
+      "target": ".dim-label[draggable=\"false\"]:nth-child(1)",
+      "html": "<div class=\"dim-label\" draggable=\"false\" style=\"position: absolute; user-select: none; transform: translate(-50%, -50%) translate(225px, 184px); z-index: 3;\">L ",
+      "msg": "Fix any of the following: Element's background color could not be determined because it is overlapped by another element"
+     },
+     {
+      "target": ".dim-label[draggable=\"false\"]:nth-child(2)",
+      "html": "<div class=\"dim-label\" draggable=\"false\" style=\"position: absolute; user-select: none; transform: translate(-50%, -50%) translate(244px, 112.2px); z-index: 1;\">",
+      "msg": "Fix any of the following: Element's background color could not be determined because it is overlapped by another element"
+     },
+     {
+      "target": ".dim-label[draggable=\"false\"]:nth-child(3)",
+      "html": "<div class=\"dim-label\" draggable=\"false\" style=\"position: absolute; user-select: none; transform: translate(-50%, -50%) translate(275.6px, 84.2px); z-index: 2;\"",
+      "msg": "Fix any of the following: Element's background color could not be determined because it is overlapped by another element"
+     }
+    ]
+   }
+  ],
+  "passes": 46
+ },
+ "celular 390×844 · aviso (toast) visible": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "n": 4,
+    "nodes": [
+     {
+      "target": "button[data-env=\"studio\"]",
+      "html": "<button type=\"button\" class=\"seg-btn\" data-env=\"studio\" aria-pressed=\"false\">Studio</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#compare-fab > span",
+      "html": "<span>Compare</span>",
+      "msg": "Fix any of the following: Element's background color could not be determined because element contains an image node"
+     },
+     {
+      "target": "#tab-configure",
+      "html": "<button type=\"button\" role=\"tab\" id=\"tab-configure\" aria-controls=\"pane-configure\" aria-selected=\"true\" class=\"tab\" tabindex=\"0\">Configure</button>",
+      "msg": "Fix any of the following: Element's background color could not be determined because it is overlapped by another element"
+     }
+    ]
+   }
+  ],
+  "passes": 45
+ },
+ "RESUMEN celular 390×844": {}
+}

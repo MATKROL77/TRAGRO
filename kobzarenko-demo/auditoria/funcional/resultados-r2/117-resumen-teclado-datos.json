@@ -1,0 +1,682 @@
+{
+ "1366x800_p1": {
+  "seq": [
+   [
+    "inicio",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 621,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "PageDown",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 621,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "ArrowDown",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 621,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "ArrowDown",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 621,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "Space",
+    {
+     "st": 0,
+     "sh": 0,
+     "ch": 0,
+     "focus": "summary-button",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "End",
+    {
+     "st": 0,
+     "sh": 0,
+     "ch": 0,
+     "focus": "summary-button",
+     "inBody": false,
+     "tabindex": null
+    }
+   ]
+  ],
+  "stops": [
+   "quote-button",
+   "action-btn",
+   "cam-btn",
+   "seg-btn",
+   "seg-btn",
+   "tb-btn tb-toggle",
+   "tb-btn tb-toggle",
+   "more-btn",
+   "capture-btn",
+   "fullscreen-btn",
+   "compare-fab",
+   "tab-configure"
+  ],
+  "maxSt": 0
+ },
+ "1366x800_p2": {
+  "seq": [
+   [
+    "inicio",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 621,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "PageDown",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 621,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "ArrowDown",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 621,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "ArrowDown",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 621,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "Space",
+    {
+     "st": 0,
+     "sh": 0,
+     "ch": 0,
+     "focus": "summary-button",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "End",
+    {
+     "st": 0,
+     "sh": 0,
+     "ch": 0,
+     "focus": "summary-button",
+     "inBody": false,
+     "tabindex": null
+    }
+   ]
+  ],
+  "stops": [
+   "quote-button",
+   "action-btn",
+   "cam-btn",
+   "seg-btn",
+   "seg-btn",
+   "tb-btn tb-toggle",
+   "tb-btn tb-toggle",
+   "more-btn",
+   "capture-btn",
+   "fullscreen-btn",
+   "compare-fab",
+   "tab-configure"
+  ],
+  "maxSt": 0
+ },
+ "1280x720_p1": {
+  "seq": [
+   [
+    "inicio",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 541,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "PageDown",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 541,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "ArrowDown",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 541,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "ArrowDown",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 541,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "Space",
+    {
+     "st": 0,
+     "sh": 0,
+     "ch": 0,
+     "focus": "summary-button",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "End",
+    {
+     "st": 0,
+     "sh": 0,
+     "ch": 0,
+     "focus": "summary-button",
+     "inBody": false,
+     "tabindex": null
+    }
+   ]
+  ],
+  "stops": [
+   "quote-button",
+   "action-btn",
+   "cam-btn",
+   "seg-btn",
+   "seg-btn",
+   "tb-btn tb-toggle",
+   "tb-btn tb-toggle",
+   "more-btn",
+   "capture-btn",
+   "fullscreen-btn",
+   "compare-fab",
+   "tab-configure"
+  ],
+  "maxSt": 0
+ },
+ "1280x720_p2": {
+  "seq": [
+   [
+    "inicio",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 541,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "PageDown",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 541,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "ArrowDown",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 541,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "ArrowDown",
+    {
+     "st": 0,
+     "sh": 858,
+     "ch": 541,
+     "focus": "icon-btn modal-close",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "Space",
+    {
+     "st": 0,
+     "sh": 0,
+     "ch": 0,
+     "focus": "summary-button",
+     "inBody": false,
+     "tabindex": null
+    }
+   ],
+   [
+    "End",
+    {
+     "st": 0,
+     "sh": 0,
+     "ch": 0,
+     "focus": "summary-button",
+     "inBody": false,
+     "tabindex": null
+    }
+   ]
+  ],
+  "stops": [
+   "quote-button",
+   "action-btn",
+   "cam-btn",
+   "seg-btn",
+   "seg-btn",
+   "tb-btn tb-toggle",
+   "tb-btn tb-toggle",
+   "more-btn",
+   "capture-btn",
+   "fullscreen-btn",
+   "compare-fab",
+   "tab-configure"
+  ],
+  "maxSt": 0
+ },
+ "zoom400_p1": {
+  "o0": {
+   "vh": 256,
+   "sy": 0,
+   "covered": 0,
+   "fx": [],
+   "overflowX": 0
+  },
+  "o1": {
+   "vh": 256,
+   "sy": 1070,
+   "covered": 0,
+   "fx": [],
+   "overflowX": 0
+  },
+  "reach": [
+   {
+    "id": "opt-rear_unit-tailgate",
+    "h": 189,
+    "y": -12,
+    "vis": [
+     "fuera",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "id": "opt-rear_unit-reloading_auger",
+    "h": 189,
+    "y": -12,
+    "vis": [
+     "fuera",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "id": "opt-rear_unit-manure_spreader",
+    "h": 195,
+    "y": -15,
+    "vis": [
+     "fuera",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "id": "opt-rear_unit-manure_spreader_discs",
+    "h": 195,
+    "y": -15,
+    "vis": [
+     "fuera",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "id": "opt-rear_unit-beet_clamp",
+    "h": 225,
+    "y": -30,
+    "vis": [
+     "fuera",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "id": "opt-rear_unit-beet_reloader",
+    "h": 225,
+    "y": -30,
+    "vis": [
+     "fuera",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "id": "opt-shaft_set",
+    "h": 82,
+    "y": 41,
+    "vis": [
+     "ok",
+     "ok",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "tab_p1": {
+  "stops": [
+   {
+    "tag": "A",
+    "id": "",
+    "text": "Skip to options",
+    "vis": true
+   },
+   {
+    "tag": "A",
+    "id": "skip-summary",
+    "text": "Skip to summary",
+    "vis": true
+   },
+   {
+    "tag": "BUTTON",
+    "id": "share-button",
+    "text": "Share",
+    "vis": true
+   }
+  ],
+  "names": [
+   {
+    "tag": "FIELDSET",
+    "role": null,
+    "name": null
+   },
+   {
+    "tag": "DIV",
+    "role": "radiogroup",
+    "name": "Model"
+   },
+   {
+    "tag": "FIELDSET",
+    "role": null,
+    "name": null
+   },
+   {
+    "tag": "DIV",
+    "role": "radiogroup",
+    "name": "Rear unit"
+   },
+   {
+    "tag": "FIELDSET",
+    "role": null,
+    "name": "PTO drive"
+   },
+   {
+    "tag": "FIELDSET",
+    "role": null,
+    "name": null
+   },
+   {
+    "tag": "DIV",
+    "role": "radiogroup",
+    "name": "Cover system"
+   },
+   {
+    "tag": "FIELDSET",
+    "role": null,
+    "name": null
+   },
+   {
+    "tag": "DIV",
+    "role": "radiogroup",
+    "name": "Tyres"
+   },
+   {
+    "tag": "DIV",
+    "role": "radiogroup",
+    "name": "Suspension"
+   }
+  ],
+  "msg": {
+   "labels": [
+    "Message (optional)"
+   ],
+   "aria": null,
+   "lb": null,
+   "ph": ""
+  }
+ },
+ "zoom400_p2": {
+  "o0": {
+   "vh": 256,
+   "sy": 0,
+   "covered": 0,
+   "fx": [],
+   "overflowX": 0
+  },
+  "o1": {
+   "vh": 256,
+   "sy": 1070,
+   "covered": 0,
+   "fx": [],
+   "overflowX": 0
+  },
+  "reach": [
+   {
+    "id": "opt-rear_unit-tailgate",
+    "h": 189,
+    "y": -12,
+    "vis": [
+     "fuera",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "id": "opt-rear_unit-reloading_auger",
+    "h": 189,
+    "y": -12,
+    "vis": [
+     "fuera",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "id": "opt-rear_unit-manure_spreader",
+    "h": 195,
+    "y": -15,
+    "vis": [
+     "fuera",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "id": "opt-rear_unit-manure_spreader_discs",
+    "h": 195,
+    "y": -15,
+    "vis": [
+     "fuera",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "id": "opt-rear_unit-beet_clamp",
+    "h": 225,
+    "y": -30,
+    "vis": [
+     "fuera",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "id": "opt-rear_unit-beet_reloader",
+    "h": 225,
+    "y": -30,
+    "vis": [
+     "fuera",
+     "ok",
+     "ok"
+    ]
+   },
+   {
+    "id": "opt-shaft_set",
+    "h": 82,
+    "y": 41,
+    "vis": [
+     "ok",
+     "ok",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "tab_p2": {
+  "stops": [
+   {
+    "tag": "A",
+    "id": "",
+    "text": "Skip to options",
+    "vis": true
+   },
+   {
+    "tag": "A",
+    "id": "skip-summary",
+    "text": "Skip to summary",
+    "vis": true
+   },
+   {
+    "tag": "BUTTON",
+    "id": "share-button",
+    "text": "Share",
+    "vis": true
+   }
+  ],
+  "names": [
+   {
+    "tag": "FIELDSET",
+    "role": null,
+    "name": null
+   },
+   {
+    "tag": "DIV",
+    "role": "radiogroup",
+    "name": "Model"
+   },
+   {
+    "tag": "FIELDSET",
+    "role": null,
+    "name": null
+   },
+   {
+    "tag": "DIV",
+    "role": "radiogroup",
+    "name": "Rear unit"
+   },
+   {
+    "tag": "FIELDSET",
+    "role": null,
+    "name": "PTO drive"
+   },
+   {
+    "tag": "FIELDSET",
+    "role": null,
+    "name": null
+   },
+   {
+    "tag": "DIV",
+    "role": "radiogroup",
+    "name": "Cover system"
+   },
+   {
+    "tag": "FIELDSET",
+    "role": null,
+    "name": null
+   },
+   {
+    "tag": "DIV",
+    "role": "radiogroup",
+    "name": "Tyres"
+   },
+   {
+    "tag": "DIV",
+    "role": "radiogroup",
+    "name": "Suspension"
+   }
+  ],
+  "msg": {
+   "labels": [
+    "Message (optional)"
+   ],
+   "aria": null,
+   "lb": null,
+   "ph": ""
+  }
+ }
+}

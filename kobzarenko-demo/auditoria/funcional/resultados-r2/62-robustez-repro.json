@@ -1,0 +1,63 @@
+{
+  "name": "62-robustez-repro",
+  "checks": 18,
+  "failed": 0,
+  "seconds": 188,
+  "fails": [],
+  "notes": [
+    {
+      "text": "[p1] recarga sin conexión",
+      "data": {
+        "sw": {
+          "r": {
+            "scope": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/",
+            "active": true
+          },
+          "keys": [
+            "kobzarenko-tzp-878398602c1b"
+          ],
+          "n": 26,
+          "controlled": true
+        },
+        "loaded": true,
+        "st": {
+          "scene": "ready",
+          "kz": true,
+          "total": 55800,
+          "sel": "TZP-27",
+          "price": "€55,800",
+          "body": "Skip to options Skip to summary ATLANT TZP Configurator Build your sliding semi-trailer: seven models, one chassis for every season Concept demo Share Ready 100% ATLANT TZP-27 €55,800 Indicative price",
+          "online": false,
+          "toasts": []
+        }
+      }
+    },
+    {
+      "text": "[p2] recarga sin conexión",
+      "data": {
+        "sw": {
+          "r": {
+            "scope": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/",
+            "active": true
+          },
+          "keys": [
+            "kobzarenko-tzp-878398602c1b"
+          ],
+          "n": 26,
+          "controlled": true
+        },
+        "loaded": true,
+        "st": {
+          "scene": "ready",
+          "kz": true,
+          "total": 55800,
+          "sel": "TZP-27",
+          "price": "€55,800",
+          "body": "Skip to options Skip to summary ATLANT TZP Configurator Build your sliding semi-trailer: seven models, one chassis for every season Concept demo Share Ready 100% ATLANT TZP-27 €55,800 Indicative price",
+          "online": false,
+          "toasts": []
+        }
+      }
+    }
+  ]
+}

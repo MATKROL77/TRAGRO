@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import raw from '../src/config/kobzarenko-config.json';
 import type { KzConfig, Selection } from '../src/config/types';
 import { collisionBoxes, collisions, computePlan } from '../src/three/plan';
-import { accumulatorBank, augerSupport, conveyorFrame, hoodLamps, ladderAt, spreaderDrive } from '../src/three/build-boxes';
+import { accumulatorBank, augerSupport, conveyorFrame, drawbarBeam, forcedSteerAxles, hoodLamps, ladderAt, parkedShaft, spreaderDrive } from '../src/three/build-boxes';
 
 const cfg = raw as unknown as KzConfig;
 const UNITS = ['tailgate', 'reloading_auger', 'manure_spreader', 'manure_spreader_discs', 'beet_clamp', 'beet_reloader'];
@@ -16,7 +16,7 @@ describe('choques entre piezas', () => {
     const bad: string[] = [];
     for (const m of cfg.models) for (const unit of UNITS) for (const tyres of Object.keys(cfg.shared.tyres)) for (const extensions of [false, true]) for (const cover of COVERS) {
       for (const special of [false, true]) {
-        const sel: Selection = { ...cfg.defaults, model: m.id, rear_unit: unit, tyres, extensions, cover, suspension: special && m.id === 'TZP-39' ? 'hydraulic' : 'leaf', steering_axle: special };
+        const sel: Selection = { ...cfg.defaults, model: m.id, rear_unit: unit, tyres, extensions, cover, suspension: special && m.id === 'TZP-39' ? 'hydraulic' : 'leaf', steering_axle: special, shaft_set: special };
         const plan = computePlan(cfg, sel);
         for (const tractor of [true, false]) {
           const hit = collisions(collisionBoxes(cfg, plan, tractor));
@@ -56,6 +56,10 @@ describe('choques entre piezas', () => {
       expect(has(names({ model: m.id }, false), 'tractor:'), m.id).toBe(false);
       const auger = names({ model: m.id, rear_unit: 'reloading_auger' });
       for (const k of ['auger:leg:a', 'auger:leg:b', 'auger:ram', 'auger:stay']) expect(has(auger, k), `${m.id} ${k}`).toBe(true);
+      // juego de cardanes: en reposo sobre la lanza solo cuando no hay tractor
+      expect(has(names({ model: m.id, shaft_set: true }, false), 'shaft:parked'), m.id).toBe(true);
+      expect(has(names({ model: m.id, shaft_set: true }, true), 'shaft:parked'), m.id).toBe(false);
+      expect(has(names({ model: m.id }, false), 'shaft:'), m.id).toBe(false);
       const spr = names({ model: m.id, rear_unit: 'manure_spreader' });
       for (const k of ['spreader:chaincase', 'spreader:gearbox', 'spreader:shaft']) expect(has(spr, k), `${m.id} ${k}`).toBe(true);
       const discs = names({ model: m.id, rear_unit: 'manure_spreader_discs' });
@@ -67,7 +71,7 @@ describe('choques entre piezas', () => {
       }
     }
     const hyd = names({ model: 'TZP-39', suspension: 'hydraulic', steering_axle: true });
-    for (const k of ['hyd:bank:L', 'hyd:bank:R', 'steer:master', 'steer:accumulators', 'steer:ball', 'steer:rod']) expect(has(hyd, k), k).toBe(true);
+    for (const k of ['hyd:bank:L', 'hyd:bank:R', 'steer:master', 'steer:accumulators', 'steer:ball', 'steer:rod', 'steer:unit', 'steer:pipes', 'steer:slave:0', 'steer:slave:1']) expect(has(hyd, k), k).toBe(true);
     expect(has(names({ model: 'TZP-39' }), 'hyd:')).toBe(false);
     expect(has(names({ model: 'TZP-22', steering_axle: true }), 'steer:')).toBe(false);
   });
@@ -106,6 +110,45 @@ describe('choques entre piezas', () => {
       const f = conveyorFrame(cfg, pc);
       expect(f.fy - 0.05, tag).toBeGreaterThan(T.bumper_y + T.bumper_h / 2);
       expect(f.fy + 0.05, tag).toBeLessThan(pc.lightBarY - T.light_bar_h / 2);
+    }
+  });
+
+  it('la dirección forzada entra en la zona de ejes con cualquier cubierta', () => {
+    const T = cfg.visual_details.trailer;
+    for (const tyres of Object.keys(cfg.shared.tyres)) for (const suspension of ['leaf', 'hydraulic']) {
+      const p = computePlan(cfg, { ...cfg.defaults, model: 'TZP-39', tyres, suspension, steering_axle: true });
+      expect(p.forcedSteer, tyres).toBe(true);
+      const f = forcedSteerAxles(cfg, p), tag = `${tyres} ${suspension}`;
+      // 1.º y 3.º eje direccionales, girados en contrafase
+      expect(f.steered.map((a) => Math.sign(a.steer)), tag).toEqual([1, -1]);
+      // la unidad de centrado queda entre el primer guardabarros y la caja de herramientas, sin tocar el piso
+      expect(f.ux - f.uw / 2, tag).toBeGreaterThan(p.axles[0].x + p.tyre.r + p.fender.gap + T.fender_t);
+      expect(f.ux + f.uw / 2, tag).toBeLessThan(p.toolbox.xMin);
+      expect(f.uy0, tag).toBeGreaterThan(0.45);
+      // los caños corren por fuera del larguero y por dentro de las ruedas
+      expect(-f.pipeZ, tag).toBeGreaterThan(T.rail_z + T.rail_w / 2);
+      expect(-f.pipeZ + 0.03, tag).toBeLessThan(p.wheelZ - p.tyre.w / 2);
+      // los cilindros esclavos caben entre los pivotes y no arrastran por el piso
+      expect(f.zz, tag).toBeGreaterThan(0.45);
+      expect(f.sy - 0.06, tag).toBeGreaterThan(0.4);
+    }
+    // en los demás modelos «Steering axle» hace direccional el último eje, sin kit de dirección forzada
+    for (const m of cfg.models.filter((q) => q.id !== 'TZP-39')) {
+      const p = computePlan(cfg, { ...cfg.defaults, model: m.id, steering_axle: true });
+      expect(p.forcedSteer, m.id).toBe(false);
+      expect(p.axles.map((a) => a.steer !== 0), m.id).toEqual(p.axles.map((_, i) => i === p.axles.length - 1));
+    }
+  });
+
+  it('sin tractor el cardán descansa sobre la lanza, antes del ojo de enganche', () => {
+    for (const m of cfg.models) {
+      const p = computePlan(cfg, { ...cfg.defaults, model: m.id, shaft_set: true });
+      const s = parkedShaft(cfg, p), db = drawbarBeam(cfg, p);
+      expect(s.e[0], m.id).toBeLessThan(p.drawbar.eyeX - 0.1);
+      expect(s.e[0] - s.a[0], m.id).toBeGreaterThan(0.6);
+      // la horquilla apoya en la chapa de cierre de la punta de la lanza y el cardán queda por encima
+      expect(Math.abs(s.cx - (db.tipX - 0.3)), m.id).toBeLessThan(0.31);
+      expect(s.cy - 0.12, m.id).toBeGreaterThan(s.baseY);
     }
   });
 

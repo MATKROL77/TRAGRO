@@ -24,7 +24,7 @@ await page.route('**/api/quote', async (route) => {
   if (sent > 1) { net.push({ blocked: true }); return route.abort('blockedbyclient'); } // jamás más de un POST por corrida
   let body = req.postData();
   const original = body;
-  if (tamper) { const j = JSON.parse(body); j.clientTotal = 1; body = JSON.stringify(j); }
+  if (tamper) { const j = JSON.parse(body); j.clientTotal = 1; j.configNumber = 'KZ-0000000'; body = JSON.stringify(j); }
   // registrar ANTES de dejar salir el pedido
   reg.push({ n: which, at: new Date().toISOString(), tamper, cfg, total: P.total, status: 'saliendo' }); fs.writeFileSync(REG, JSON.stringify(reg, null, 1));
   const resp = await route.fetch({ postData: body });
@@ -45,7 +45,7 @@ try {
   const head = await page.evaluate(() => document.querySelector('.quote-summary').textContent.trim());
   t.ok(head.includes(money(P.total)) && head.includes(number), 'el formulario muestra total y número', head);
   await page.fill('#q-name', 'Audit Test'); await page.fill('#q-company', 'AUDIT TEST'); await page.fill('#q-email', 'audit@example.com'); await page.fill('#q-country', 'Argentina');
-  await page.fill('#q-message', `Auditoría funcional ronda 2, envío de prueba ${which}${tamper ? ' (total alterado a 1 en el camino, a propósito)' : ''}. Ignorar.`);
+  await page.fill('#q-message', `Auditoría funcional ronda 2, envío de prueba ${which}${tamper ? ' (total alterado a 1 y número de configuración alterado en el camino, a propósito)' : ''}. Ignorar.`);
   if (which === '1') await page.click('label[for="q-consent"]'); else { await page.locator('label[for="q-consent"]').scrollIntoViewIfNeeded(); await page.locator('label[for="q-consent"]').tap(); }
   await sleep(300);
   await page.screenshot({ path: path.join(CAP, `envio-real-${which}-antes.png`) });

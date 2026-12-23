@@ -1,0 +1,130 @@
+{
+  "name": "75-envio-real-2",
+  "checks": 6,
+  "failed": 2,
+  "seconds": 24,
+  "fails": [
+    {
+      "label": "el servidor acepta el pedido (400)",
+      "detail": "{\"error\":\"invalid\",\"fields\":[\"configNumber\"]}"
+    },
+    {
+      "label": "la respuesta trae una referencia",
+      "detail": "{\"error\":\"invalid\",\"fields\":[\"configNumber\"]}"
+    }
+  ],
+  "notes": [
+    {
+      "text": "F-044: respuesta del servidor a un pedido con total alterado a 1",
+      "data": {
+        "status": 400,
+        "text": "{\"error\":\"invalid\",\"fields\":[\"configNumber\"]}",
+        "pantalla": "Thank you, your order has been sentKobzarenko will contact you shortly.Order referenceWhat happens nextCopy referenceDownload PDFClose"
+      }
+    },
+    {
+      "text": "cuerpo enviado (sin datos personales reales)",
+      "data": {
+        "keys": [
+          "config",
+          "configNumber",
+          "contact",
+          "clientTotal",
+          "locale",
+          "userAgent"
+        ],
+        "config": {
+          "model": "TZP-22",
+          "rear_unit": "reloading_auger",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "850_40_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "clientTotal": 1,
+        "extra": {
+          "configNumber": "KZ-0000000",
+          "clientTotal": 1,
+          "locale": "en-US",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1"
+        }
+      }
+    },
+    {
+      "text": "cabeceras de la respuesta",
+      "data": {
+        "date": "Wed, 23 Dec 2026 11:56:39 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=c%2F7Ycz9RNVyUdYWOE1lq3V7vCv5FjWPeATQuvlYCsqryWoAIlMtg0fuXs%2Bs7OuJnVgY%2BBuuta3wyyCRriGGVkjNoe81iLMdz3SlsYQaIAt1a0fxk1xA6%2BhFvCvL0Y9FSg%2FfcYl3vURMkW4nqG%2Ba7eKmmUiaSlDti6IaTg9Pvshg6%2Bw%3D%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "server": "cloudflare",
+        "cf-ray": "a6e72f29ef30ead2-ORD",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "content-length": "45"
+      }
+    },
+    {
+      "text": "pantalla",
+      "data": {
+        "doneVisible": false,
+        "doneText": "Thank you, your order has been sentKobzarenko will contact you shortly.Order referenceWhat happens nextCopy referenceDownload PDFClose",
+        "ref": "",
+        "next": [],
+        "formStatus": "This configuration could not be read by the server. Close this form, review the options and try again.",
+        "formVisible": true
+      }
+    }
+  ],
+  "net": [
+    {
+      "status": 400,
+      "headers": {
+        "date": "Wed, 23 Dec 2026 11:56:39 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=c%2F7Ycz9RNVyUdYWOE1lq3V7vCv5FjWPeATQuvlYCsqryWoAIlMtg0fuXs%2Bs7OuJnVgY%2BBuuta3wyyCRriGGVkjNoe81iLMdz3SlsYQaIAt1a0fxk1xA6%2BhFvCvL0Y9FSg%2FfcYl3vURMkW4nqG%2Ba7eKmmUiaSlDti6IaTg9Pvshg6%2Bw%3D%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "server": "cloudflare",
+        "cf-ray": "a6e72f29ef30ead2-ORD",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "content-length": "45"
+      },
+      "text": "{\"error\":\"invalid\",\"fields\":[\"configNumber\"]}",
+      "sentBody": {
+        "config": {
+          "model": "TZP-22",
+          "rear_unit": "reloading_auger",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "850_40_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "configNumber": "KZ-0000000",
+        "contact": {
+          "name": "Audit Test",
+          "company": "AUDIT TEST",
+          "email": "audit@example.com",
+          "phone": "",
+          "country": "Argentina",
+          "message": "Auditoría funcional ronda 2, envío de prueba 2 (total alterado a 1 y número de configuración alterado en el camino, a propósito). Ignorar.",
+          "consent": true,
+          "website": ""
+        },
+        "clientTotal": 1,
+        "locale": "en-US",
+        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Mobile/15E148 Safari/604.1"
+      },
+      "originalTotal": 49500
+    }
+  ],
+  "sent": 1
+}

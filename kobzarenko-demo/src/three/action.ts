@@ -3,10 +3,10 @@
 // el fondo, y todo vuelve. La carga sale por atrás y forma una pila, cae en la caja de un camión (sinfín y cinta
 // recargadora) o queda esparcida en una franja (esparcidores).
 // La matemática está en action-plan.ts; acá están las mallas y la cámara.
-import { BoxGeometry, BufferGeometry, Float32BufferAttribute, Group, IcosahedronGeometry, InstancedMesh, Matrix4, Mesh, Vector3, type MeshStandardMaterial, type Object3D, type Scene } from 'three';
+import { BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, Group, IcosahedronGeometry, InstancedMesh, Matrix4, Mesh, OctahedronGeometry, Vector3, type MeshStandardMaterial, type Object3D, type Scene } from 'three';
 import type { KzConfig } from '../config/types';
 import type { CameraPreset } from '../config/visual';
-import { buildTimeline, hash, particleAt, pileCentreX, pileScale, poseAt, receiverFill, receiverX, shotAt, smooth, travelAt, type ActionPose, type Shot, type Timeline } from './action-plan';
+import { buildTimeline, clearElevation, fanHalfAt, fanReach, hash, particleAt, pileCentreX, pileScale, poseAt, receiverFill, receiverX, shotAt, smooth, travelAt, type ActionPose, type Shot, type Timeline } from './action-plan';
 import type { ActionApi, ActionEvent, ActionPhase, ActionState } from './action-types';
 import { GROUND_Y } from './build-field';
 import { buildReceiver } from './build-receiver';
@@ -19,8 +19,8 @@ import { pileProfile, type Plan } from './plan';
 import type { TierSettings } from './quality';
 
 type Insets = { top: number; right: number; bottom: number; left: number };
-export interface CamState { pos: Vector3; target: Vector3; preset: string | null; insets?: Insets; subject?: Vector3[] }
-interface Pose { pos: Vector3; target: Vector3 }
+export interface CamState { pos: Vector3; target: Vector3; preset: string | null; insets?: Insets; subject?: Vector3[]; free?: Insets }
+interface Pose { pos: Vector3; target: Vector3; free?: Insets }
 
 export interface ActionHost {
   cfg: KzConfig;
@@ -40,14 +40,19 @@ export interface ActionHost {
   getCamera(): CamState;
   /** Vuela a una pose; `preset` es el nombre de la vista que queda activa (null: ninguna). `insets`: rectángulo libre con el que se guardó la pose (solo al volver). */
   flyTo(pos: Vector3, target: Vector3, preset: string | null, insets?: Insets): void;
-  /** Pose de cámara que encuadra esos puntos desde un azimut y una elevación, dentro del rectángulo libre actual. */
-  frame(pts: Vector3[], azDeg: number, elDeg: number, fill: number): Pose;
+  /**
+   * Pose de cámara que encuadra esos puntos desde un azimut y una elevación. `free`: rectángulo libre a usar; sin él
+   * elige, entre las alternativas de la interfaz, el que deja el sujeto más grande y lo devuelve en la pose.
+   */
+  frame(pts: Vector3[], azDeg: number, elDeg: number, fill: number, free?: Insets): Pose;
   /** Pone la cámara en una pose exacta (plano de la secuencia). */
   setCamera(pos: Vector3, target: Vector3): void;
-  /** Sujeto del plano actual (para la prueba de encuadre). */
-  subject(pts: Vector3[]): void;
+  /** Sujeto del plano actual y el rectángulo libre en el que se encuadró (para la prueba de encuadre). */
+  subject(pts: Vector3[], free?: Insets): void;
   /** El usuario está moviendo la cámara ahora mismo. */
   interacting(): boolean;
+  /** El tractor está a la vista. */
+  tractor(): boolean;
   /** Avance del conjunto (m): el equipo queda en el origen y el suelo corre hacia atrás. `ease`: vuelve de a poco. */
   travel(meters: number, ease?: boolean): void;
   emit(e: ActionEvent): void;
@@ -60,19 +65,61 @@ interface Parts {
   scatter: InstancedMesh | null; spots: number[][];
   /** Franja esparcida: densidad de cada vértice ya cubierto y su posición sobre el suelo. */
   fanBase: Float32Array | null;
+  /** Carga en la caja: alto de reposo y posición a lo largo (0 pared, 1 fondo) de cada vértice de arriba (−1: los de abajo). */
+  loadTop: Float32Array; loadU: Float32Array;
+  /** Remolachas sobre la pila: [x, y, z] en el domo unitario, tamaño y dos giros; y la escala con la que se ubicaron. */
+  beets: InstancedMesh | null; beetSpots: number[][]; beetK: number;
 }
 
-/** Tamaño de los terrones respecto de `action.lump` y cuántos hay respecto de `action.particles`, según la carga. */
-const LUMPS = { silage: { size: 0.42, count: 2 }, grain: { size: 0.24, count: 2.5 }, manure: { size: 0.4, count: 3 }, beet: { size: 0.68, count: 1 } };
+/**
+ * Material en el aire según la carga: radio mayor respecto de `action.lump` (con 0,1 m: picado 3 cm, grano 2 cm,
+ * estiércol 4 cm —nada pasa de 8 cm— y remolachas de unos 10 cm), cuántos hay respecto de `action.particles` y
+ * cuánto varía el tono de uno a otro. `min`: tamaño del más chico respecto del más grande.
+ */
+const LUMPS = {
+  silage: { size: 0.3, min: 0.38, count: 5, tone: [0.8, 1.22] },
+  grain: { size: 0.2, min: 0.5, count: 3, tone: [0.9, 1.15] },
+  manure: { size: 0.4, min: 0.38, count: 8, tone: [0.62, 1.2] },
+  beet: { size: 1, min: 0.7, count: 1.2, tone: [0.95, 1.4] },
+};
+/** Talud con el que la carga se desmorona en el borde del piso al abrir el portón, y el labio que queda en el borde (m). */
+const SLUMP = { slope: 0.8, lip: 0.1 };
+
+/** Terrón suelto: octaedro achatado e irregular (8 caras), de radio 1 en su eje mayor. */
+function clodGeometry(): BufferGeometry {
+  const g = new OctahedronGeometry(1, 0), pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    // los vértices que coinciden se corren igual
+    const j = 0.58 + 0.42 * hash(Math.round(x * 3 + y * 5 + z * 7), 41);
+    pos.setXYZ(i, x * j, y * j * 0.45, z * j * 0.8);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+/** Remolacha: bulto redondeado y algo alargado (20 caras con normales suaves), de radio 1. */
+function beetGeometry(): BufferGeometry {
+  const g = new IcosahedronGeometry(1, 0), pos = g.attributes.position, nor = g.attributes.normal;
+  for (let i = 0; i < pos.count; i++) nor.setXYZ(i, pos.getX(i), pos.getY(i), pos.getZ(i));
+  return g.scale(1.3, 0.9, 1);
+}
+/** Punto del domo unitario de la pila (radio 1, alto 1) en el ángulo `a` y el radio relativo `u`. */
+function pileDome(a: number, u: number): [number, number, number] {
+  const ca = Math.cos(a), free = 1 - 0.85 * Math.max(0, ca);
+  const wob = 1 + (Math.sin(a * 3 + 1.3) * 0.075 + Math.sin(a * 5 + 0.4) * 0.05 + Math.sin(a * 9 + 2.1) * 0.025) * u * free;
+  const slump = 1 - 0.13 * Math.max(0, Math.sin(a * 2 + 0.7)) * Math.sin(Math.PI * Math.min(1, u));
+  return [ca * u * wob, pileProfile(u) * slump * (0.97 + 0.03 * Math.cos(a * 2)), Math.sin(a) * u * wob];
+}
 /** Vistas del conjunto entero: al terminar se abren para que entre lo descargado. */
 const WHOLE_VIEWS = new Set(["overview", "side", "rear", "top"]);
-const HOME_FILL = 0.96;
-/** Metros de franja esparcida que entran en la vista de llegada. */
-const HOME_STRIP = 6;
+const HOME_FILL = 0.94;
+/** Metros de franja esparcida (de largo y de semiancho como mucho) que entran en la vista de llegada y en el plano de la descarga. */
+const HOME_STRIP = { len: 9, half: 6.5 };
+const DROP_STRIP = { len: 5.5, half: 4.5 };
+/** Con camión al costado: cuánto del acoplado tiene que quedar a la vista en el plano de la descarga y en la vista de llegada. */
+const CLEAR_VIEW = 0.84;
 /** Avance máximo de la secuencia por cuadro (s): normal y mientras se arrastra la cámara. */
 const STEP_MAX = 1, STEP_DRAG = 0.08;
-/** Cuánto del largo del abanico (rear.fan_length) alcanza el material detrás de los rotores. */
-const FAN_THROW = 0.6;
 
 export class ActionSequence implements ActionApi {
   state: ActionState = 'idle';
@@ -91,6 +138,9 @@ export class ActionSequence implements ActionApi {
   private ret: CamState | null = null;
   private home: CamState | null = null;
   private readonly m4 = new Matrix4();
+  private readonly m4b = new Matrix4();
+  private readonly clearCache = new Map<string, number>();
+  private readonly shotFree = new Map<Shot, Insets>();
   private readonly v = new Vector3();
 
   constructor(private readonly host: ActionHost) { this.tl = buildTimeline(host.cfg); }
@@ -124,6 +174,8 @@ export class ActionSequence implements ActionApi {
     this.clear();
     this.ret = keepRet ?? h.getCamera();
     this.home = null;
+    this.clearCache.clear();
+    this.shotFree.clear();
     this.plan = h.plan();
     this.volume = this.plan.volume;
     this.build();
@@ -256,7 +308,7 @@ export class ActionSequence implements ActionApi {
   }
 
   private goHome(back: CamState): void {
-    if (back.subject) this.host.subject(back.subject);
+    if (back.subject) this.host.subject(back.subject, back.free);
     this.host.flyTo(back.pos, back.target, back.preset, back.insets);
   }
 
@@ -289,7 +341,27 @@ export class ActionSequence implements ActionApi {
     return out;
   }
 
-  /** Sujeto y dirección de cada plano. */
+  /** El conjunto entero: remolque con su equipo trasero y, si está a la vista, el tractor. */
+  private rigPts(): Vector3[] {
+    const p = this.plan, b = p.body, r = p.rear, top = Math.max(b.topY, r.topY);
+    const pts = this.box(r.rearX, b.x1, 0, top, -b.halfOut, b.halfOut);
+    pts.push(new Vector3(p.drawbar.eyeX, p.drawbar.eyeY, 0));
+    if (Math.abs(r.outlet.z) > b.halfOut) pts.push(new Vector3(r.outlet.x, r.topY, r.outlet.z));
+    if (this.host.tractor()) pts.push(...this.box(p.tractor.x - 0.9 * p.tractor.scale, p.tractor.frontX, 0, p.tractor.height, -p.tractor.halfW, p.tractor.halfW));
+    return pts;
+  }
+
+  /** Con camión al costado: sube la elevación hasta que el camión deja ver el acoplado. */
+  private clearEl(az: number, el: number): number {
+    const p = this.plan;
+    if (!p.receiver || p.rear.unit !== 'reloading_auger') return el;
+    const key = `${az.toFixed(1)},${el.toFixed(1)}`;
+    let e = this.clearCache.get(key);
+    if (e === undefined) this.clearCache.set(key, (e = clearElevation(p, az, el, CLEAR_VIEW)));
+    return e;
+  }
+
+  /** Sujeto y dirección de cada plano. En la apertura y en la descarga entra el conjunto entero; el empuje es un primer plano. */
   private shot(name: Exclude<Shot, 'home'>): { pts: Vector3[]; c: CameraPreset } {
     const p = this.plan, b = p.body, r = p.rear, rc = p.receiver, S = this.host.cfg.visual_details.action.shots;
     const top = Math.max(b.topY, r.topY);
@@ -300,57 +372,50 @@ export class ActionSequence implements ActionApi {
       const wall = b.wallX - b.travel * (ps.s1 + ps.s2) / 2;
       return { pts: this.box(Math.max(b.x0, wall - A.push_behind), Math.min(b.x1, wall + A.push_ahead), b.floorY, b.topY, -b.halfOut, b.halfOut), c: S.push };
     }
+    const pts = this.rigPts();
     if (name === 'open') {
-      // la cola de cerca: portón o compuerta; con vehículo receptor, también el lugar donde estaciona
-      const pts = this.box(r.rearX - 0.4, b.x0 + 1.5, 0.2, top + (r.unit === 'tailgate' ? 0.9 : 0.2), -b.halfOut, b.halfOut);
-      if (rc) pts.push(...this.box(rc.reach.xMin + rc.inner.hx * 1.2, rc.reach.xMax, 0, rc.inner.topY, rc.reach.zMin, rc.reach.zMax));
-      else if (Math.abs(r.outlet.z) > b.halfOut) pts.push(new Vector3(r.outlet.x, r.topY, r.outlet.z));
-      return { pts, c: rc ? S.open_receiver : S.open };
+      // desde atrás, con la cola adelante: portón o compuerta; con vehículo receptor, también el lugar donde estaciona
+      pts.push(new Vector3(r.rearX - 0.4, top + (r.unit === 'tailgate' ? 0.9 : 0.2), 0));
+      if (rc) pts.push(...this.box(rc.reach.xMin + rc.inner.hx * 1.2, rc.reach.xMax, 0, rc.reach.top, rc.reach.zMin, rc.reach.zMax));
+      return { pts, c: rc ? (r.unit === 'reloading_auger' ? S.drop_receiver_side : S.open_receiver) : S.open };
     }
-    // descarga en primer plano
-    if (rc) {
-      const pts = this.box(rc.x - rc.inner.hx, rc.x + rc.inner.hx, rc.inner.floorY - 0.4, rc.inner.topY + 0.3, rc.z - rc.inner.hz, rc.z + rc.inner.hz);
-      pts.push(new Vector3(r.outlet.x, r.outlet.y + 0.5, r.outlet.z), new Vector3(b.x0, b.floorY, 0));
-      return { pts, c: S.drop_receiver };
-    }
-    if (r.drop === 'fan') {
-      // la cola del equipo de cerca y el arranque de la franja que va dejando
-      const L = r.fan.length * 0.5, hw = Math.min(r.fan.halfWidth * 0.55, 5.5);
-      const pts = this.box(r.outlet.x - L, b.x0 + 2.6, 0, b.topY, -b.halfOut, b.halfOut);
-      pts.push(new Vector3(r.outlet.x - L, 0, -hw), new Vector3(r.outlet.x - L, 0, hw));
-      return { pts, c: S.drop_fan };
-    }
-    const s = r.pile;
-    const pts = this.box(s.x - s.rx * 0.95, s.x + s.rx * 0.95, 0, s.h, s.z - s.rz * 0.9, s.z + s.rz * 0.9);
-    pts.push(...this.box(Math.min(r.outlet.x, b.x0) - 0.2, b.x0 + 1.2, b.floorY - 0.3, top, -b.halfOut, b.halfOut));
-    return { pts, c: S.drop_pile };
+    // descarga: el conjunto con lo que va dejando (de la franja esparcida, el arranque: sigue fuera de cuadro)
+    pts.push(...this.unloadedPts(r.drop === 'fan' ? DROP_STRIP : undefined));
+    if (rc) return { pts, c: r.unit === 'reloading_auger' ? S.drop_receiver_side : S.drop_receiver };
+    return { pts, c: r.drop === 'fan' ? S.drop_fan : S.drop_pile };
   }
 
-  /** Lo que queda descargado al terminar: la pila en el piso o el vehículo que recibió la carga. */
-  private unloadedPts(): Vector3[] {
+  /** Lo que queda descargado al terminar: la pila en el piso, el vehículo que recibió la carga o el arranque de la franja. */
+  private unloadedPts(strip = HOME_STRIP): Vector3[] {
     const r = this.plan!.rear, rc = this.plan!.receiver;
     if (rc) return rc.boxes.flatMap((q) => this.box(q.xMin, q.xMax, 0, q.yMax, q.zMin, q.zMax));
     if (r.drop === 'pile') { const s = r.pile; return this.box(s.x - s.rx, s.x + s.rx, 0, s.h, s.z - s.rz, s.z + s.rz); }
-    // esparcidores: el arranque de la franja que quedó detrás del equipo
-    if (r.drop === 'fan') return this.box(r.outlet.x - HOME_STRIP, r.outlet.x, 0, 0.1, -r.fan.halfWidth * 0.45, r.fan.halfWidth * 0.45);
+    if (r.drop === 'fan') { const hw = Math.min(r.fan.halfWidth, strip.half); return this.box(r.outlet.x - strip.len, r.outlet.x, 0, 0.1, -hw, hw); }
     return [];
   }
 
-  /** Vista de llegada: la de partida, abierta lo justo para que también entre lo descargado (no queda cortado por el borde). */
+  /**
+   * Vista de llegada: la de partida, abierta lo justo para que también entre lo descargado (no queda cortado por el
+   * borde). Con el camión al costado se levanta además lo necesario para que no tape el acoplado.
+   */
   private homeCam(): CamState {
     if (this.home) return this.home;
     const ret = this.ret!, extra = WHOLE_VIEWS.has(ret.preset ?? '') && ret.subject ? this.unloadedPts() : [];
     if (!extra.length) return (this.home = ret);
     const d = ret.pos.clone().sub(ret.target).normalize(), deg = 180 / Math.PI;
     const subject = [...ret.subject!.map((q) => q.clone()), ...extra];
-    const pose = this.host.frame(subject, Math.atan2(d.z, d.x) * deg, Math.asin(d.y) * deg, HOME_FILL);
-    return (this.home = { ...ret, pos: pose.pos, target: pose.target, subject });
+    const az = Math.atan2(d.z, d.x) * deg;
+    const pose = this.host.frame(subject, az, this.clearEl(az, Math.asin(d.y) * deg), HOME_FILL);
+    return (this.home = { ...ret, pos: pose.pos, target: pose.target, subject, free: pose.free });
   }
 
   private shotPose(name: Shot, u: number): { pose: Pose; pts: Vector3[] | undefined } {
-    if (name === 'home') { const hm = this.homeCam(); return { pose: { pos: hm.pos.clone(), target: hm.target.clone() }, pts: hm.subject }; }
+    if (name === 'home') { const hm = this.homeCam(); return { pose: { pos: hm.pos.clone(), target: hm.target.clone(), free: hm.free }, pts: hm.subject }; }
     const { pts, c } = this.shot(name), portrait = this.host.portrait(), A = this.host.cfg.visual_details.action;
-    const pose = this.host.frame(pts, portrait ? c.az_portrait : c.az, portrait ? c.el_portrait : c.el, c.fill);
+    const az = portrait ? c.az_portrait : c.az, el = portrait ? c.el_portrait : c.el;
+    // el rectángulo libre de cada plano se elige una vez (no salta mientras el plano dura)
+    const pose = this.host.frame(pts, az, name === 'push' ? el : this.clearEl(az, el), c.fill, this.shotFree.get(name));
+    if (pose.free) this.shotFree.set(name, pose.free);
     // travelling lento hacia el sujeto
     pose.pos.sub(pose.target).multiplyScalar(1 + A.dolly * (1 - u)).add(pose.target);
     return { pose, pts };
@@ -360,7 +425,7 @@ export class ActionSequence implements ActionApi {
     if (!this.camOwned || !this.ret) return;
     const sm = shotAt(this.tl, this.t, this.host.cfg.visual_details.action.camera_fly);
     const a = this.shotPose(sm.from, sm.uFrom);
-    let pos = a.pose.pos, target = a.pose.target, pts = a.pts;
+    let pos = a.pose.pos, target = a.pose.target, pts = a.pts, free = a.pose.free;
     if (sm.mix > 0) {
       const b = this.shotPose(sm.to, sm.uTo);
       // entre planos sube un poco: no roza la máquina
@@ -368,10 +433,10 @@ export class ActionSequence implements ActionApi {
       pos = pos.lerp(b.pose.pos, sm.mix);
       pos.y += lift;
       target = target.lerp(b.pose.target, sm.mix);
-      if (sm.mix > 0.5) pts = b.pts;
+      if (sm.mix > 0.5) { pts = b.pts; free = b.pose.free; }
     }
     this.host.setCamera(pos, target);
-    if (pts) this.host.subject(pts);
+    if (pts) this.host.subject(pts, free);
   }
 
   // ---------- mallas ----------
@@ -389,13 +454,16 @@ export class ActionSequence implements ActionApi {
     const nx = 28, nz = 10, hz = b.halfIn - 0.02, fill = b.topY - b.floorY - (p.cover === 'none' ? 0.1 : 0.16);
     const g = new BoxGeometry(1, 1, 2 * hz, nx, 1, nz).translate(-0.5, 0.5, 0);
     const pos = g.attributes.position;
+    const loadTop = new Float32Array(pos.count), loadU = new Float32Array(pos.count).fill(-1);
     for (let i = 0; i < pos.count; i++) {
       if (pos.getY(i) < 0.5) continue;
       const u = -pos.getX(i), z = pos.getZ(i) / hz;
       const bump = (Math.sin(u * 31 + z * 3.3) + Math.sin(u * 17 - z * 5.1) * 0.6) * 0.035;
       // hacia el fondo la carga cae en talud contra el portón
       const end = smooth((1 - u) * 7);
-      pos.setY(i, (fill + crown * (1 - z * z) + bump) * (0.55 + 0.45 * end));
+      loadTop[i] = (fill + crown * (1 - z * z) + bump) * (0.55 + 0.45 * end);
+      loadU[i] = u;
+      pos.setY(i, loadTop[i]);
     }
     g.computeVertexNormals();
     const load = new Mesh(g, lib.m.load);
@@ -463,8 +531,8 @@ export class ActionSequence implements ActionApi {
     } else {
       // franja esparcida, fija al suelo: va desde donde cayó el primer material hasta donde llega el equipo. Cada
       // cuadro se destapa lo que el abanico ya cubrió (alfa por vértice); el tono de cada vértice queda fijo
-      const nu = 20, nv = 44, fp: number[] = [], fuv: number[] = [], fc: number[] = [], fi: number[] = [];
-      const reach = r.fan.length * FAN_THROW, x1 = r.outlet.x - 0.3 + A.spread_travel, len = reach + A.spread_travel;
+      const nu = 30, nv = 46, fp: number[] = [], fuv: number[] = [], fc: number[] = [], fi: number[] = [];
+      const reach = fanReach(p), x1 = r.outlet.x - 0.3 + A.spread_travel, len = reach + 1.5 + A.spread_travel;
       for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
         const u = (i / nu) * 2 - 1, x = x1 - (j / nv) * len, z = u * r.fan.halfWidth;
         fp.push(x, GROUND_Y + 0.014, z);
@@ -491,29 +559,55 @@ export class ActionSequence implements ActionApi {
       root.add(fan);
     }
 
-    // material en el aire: terrones chicos y achatados (más cantidad cuanto más fino)
-    const L = LUMPS[r.load];
-    const count = Math.round(A.particles * L.count * (tier.tier === 'low' ? 0.5 : 1));
-    const lg = new IcosahedronGeometry(A.lump * L.size, r.load === 'beet' && tier.tier !== 'low' ? 1 : 0);
+    // material en el aire: suelto, chico, achatado e irregular (más cantidad cuanto más fino), con el tono variado
+    const L = LUMPS[r.load], low = tier.tier === 'low';
+    const count = Math.round(A.particles * L.count * (low ? 0.5 : 1));
+    const lg = (r.load === 'beet' ? beetGeometry() : clodGeometry()).scale(A.lump * L.size, A.lump * L.size, A.lump * L.size);
+    const tint = new Color(), tone = (i: number, c: number) => L.tone[0] + (L.tone[1] - L.tone[0]) * hash(i, c);
+    const shade = (im: InstancedMesh) => {
+      for (let i = 0; i < im.count; i++) { const t = tone(i, 51); im.setColorAt(i, tint.setRGB(t, t * (0.94 + 0.08 * hash(i, 52)), t * (0.86 + 0.14 * hash(i, 53)))); }
+    };
     const lumps = new InstancedMesh(lg, lib.m.load, count);
+    shade(lumps);
     lumps.castShadow = false;
     lumps.frustumCulled = false;
     lumps.userData.noAO = true;
     lumps.name = 'action:lumps';
     root.add(lumps);
 
+    // pila de remolacha: hecha de los mismos bultos que caen de la cinta
+    let beets: InstancedMesh | null = null;
+    const beetSpots: number[][] = [];
+    if ((pile || rc) && r.load === 'beet') {
+      // sobre la pila (domo unitario) o sobre la carga de la caja del camión (−1 a 1 a lo largo y a lo ancho)
+      const n = pile ? (low ? 1100 : 2600) : low ? 320 : 700;
+      for (let i = 0; i < n; i++) {
+        const [x, y, z] = pile ? pileDome(hash(i, 61) * Math.PI * 2, Math.sqrt(hash(i, 62)) * 1.02) : [hash(i, 61) * 2 - 1, 0, hash(i, 62) * 2 - 1];
+        beetSpots.push([x, y, z, 0.7 + 0.45 * hash(i, 63), hash(i, 64) * 6.28, hash(i, 65) * 6.28]);
+      }
+      beets = new InstancedMesh(lg, lib.m.load, n);
+      shade(beets);
+      beets.castShadow = false; beets.receiveShadow = sh;
+      beets.frustumCulled = false;
+      beets.userData.noAO = true;
+      beets.name = 'action:beets';
+      beets.visible = false;
+      root.add(beets);
+    }
+
     h.scene.add(root);
     // material desparramado al pie de la pila (no del lado del remolque)
     let scatter: InstancedMesh | null = null;
     const spots: number[][] = [];
     if (pile) {
-      const n = tier.tier === 'low' ? 70 : 150;
+      const n = (low ? 70 : 150) * (r.load === 'beet' ? 1 : 3);
       for (let i = 0; spots.length < n && i < n * 3; i++) {
         const a = hash(i, 31) * Math.PI * 2;
         if (Math.cos(a) > 0.55) continue;
-        spots.push([a, 0.96 + 0.42 * hash(i, 32) ** 2, 0.7 + 1.1 * hash(i, 33), hash(i, 34) * 6.28]);
+        spots.push([a, 0.96 + 0.42 * hash(i, 32) ** 2, r.load === 'beet' ? 0.75 + 0.4 * hash(i, 33) : 0.7 + 1.1 * hash(i, 33), hash(i, 34) * 6.28]);
       }
       scatter = new InstancedMesh(lg, lib.m.load, spots.length);
+      shade(scatter);
       scatter.castShadow = false; scatter.receiveShadow = sh;
       scatter.frustumCulled = false;
       scatter.userData.noAO = true;
@@ -521,7 +615,7 @@ export class ActionSequence implements ActionApi {
       scatter.count = 0;
       root.add(scatter);
     }
-    this.parts = { root, load, pile, fan, lumps, count, receiver, fill: fillMesh, scatter, spots, fanBase };
+    this.parts = { root, load, pile, fan, lumps, count, receiver, fill: fillMesh, scatter, spots, fanBase, loadTop, loadU, beets, beetSpots, beetK: -1 };
     h.extentChanged();
   }
 
@@ -538,7 +632,19 @@ export class ActionSequence implements ActionApi {
     const left = 1 - pose.unloaded;
     parts.load.visible = left > 0.004;
     parts.load.position.x = wallFace;
-    parts.load.scale.set(Math.max(0.01, wallFace - b.x0 - 0.02), left > 0.12 ? 1 : 0.35 + 0.65 * (left / 0.12), 1);
+    const len = Math.max(0.01, wallFace - b.x0 - 0.02);
+    parts.load.scale.set(len, left > 0.12 ? 1 : 0.35 + 0.65 * (left / 0.12), 1);
+    if (p.rear.unit === 'tailgate') {
+      // portón abierto: la carga no sale como un bloque; se desmorona en talud hacia el borde del piso
+      const lp = parts.load.geometry.attributes.position, top = parts.loadTop, lu = parts.loadU;
+      for (let i = 0; i < lp.count; i++) {
+        if (lu[i] < 0) continue;
+        const cap = SLUMP.lip + (1 - lu[i]) * len * SLUMP.slope;
+        lp.setY(i, top[i] - Math.max(0, top[i] - cap) * pose.open);
+      }
+      lp.needsUpdate = true;
+      parts.load.geometry.computeVertexNormals();
+    }
 
     const k = pileScale(pose.unloaded);
     if (parts.pile) {
@@ -557,20 +663,35 @@ export class ActionSequence implements ActionApi {
         sc.count = n;
         sc.instanceMatrix.needsUpdate = true;
       }
+      if (parts.beets && parts.beetK !== k) {
+        // (con camión receptor las remolachas van sobre su carga: más abajo)
+        // las remolachas siguen a la pila mientras crece (medio hundidas en ella)
+        const bt = parts.beets, r0 = this.host.cfg.visual_details.action.lump * LUMPS.beet.size;
+        for (let i = 0; i < parts.beetSpots.length; i++) {
+          const [x, y, z, size, ry, rx] = parts.beetSpots[i];
+          this.m4.makeRotationY(ry).multiply(this.m4b.makeRotationX(rx)).scale(this.v.set(size, size, size));
+          this.m4.setPosition(cx + x * s.rx * k, GROUND_Y + 0.02 + Math.max(0, y * s.h * k - r0 * size * 0.25), s.z + z * s.rz * k);
+          bt.setMatrixAt(i, this.m4);
+        }
+        bt.visible = k > 0.02;
+        bt.instanceMatrix.needsUpdate = true;
+        parts.beetK = k;
+      }
     }
     // con los esparcidores el conjunto avanza: el suelo corre hacia atrás y la franja queda sobre él
     const A = this.host.cfg.visual_details.action, d = travelAt(this.tl, p, this.t, A.spread_travel);
     this.host.travel(d);
     if (parts.fan && parts.fanBase) {
-      const f = p.rear.fan, base = parts.fanBase, col = parts.fan.geometry.attributes.color, reach = f.length * FAN_THROW;
-      const front = p.rear.outlet.x - 0.3 + d, hb = b.halfIn * 0.9, amount = smooth(pose.unloaded * 9);
+      const f = p.rear.fan, base = parts.fanBase, col = parts.fan.geometry.attributes.color, reach = fanReach(p);
+      const front = p.rear.outlet.x - 0.3 + d, amount = smooth(pose.unloaded * 9), tail = base[base.length - 3];
       for (let i = 0, n = base.length / 3; i < n; i++) {
-        // distancia detrás de los rotores: el abanico se abre hasta el ancho de trabajo y carga más cuanto más pasó
+        // distancia detrás de los rotores: se abre hasta el ancho de trabajo y de ahí queda una franja pareja,
+        // con el borde difuso; carga más cuanto más material ya cayó ahí
         const sx = front - base[i * 3], az = Math.abs(base[i * 3 + 2]);
         let a = 0;
         if (sx > 0) {
-          const half = hb + (f.halfWidth - hb) * Math.sqrt(Math.min(1, sx / reach));
-          a = (1 - smooth((az - half * 0.5) / (half * 0.5))) * smooth(sx / 1.4) * (0.4 + 0.6 * smooth(sx / reach)) * smooth((base[i * 3] - (base[base.length - 3])) / 3.5) * amount;
+          const half = fanHalfAt(p, sx), edge = Math.min(half * 0.3, f.halfWidth * 0.18);
+          a = (1 - smooth((az - (half - edge)) / edge)) * smooth(sx / 1.2) * (0.35 + 0.65 * smooth(sx / reach)) * smooth((base[i * 3] - tail) / 3) * amount;
         }
         // lo ya esparcido no se borra (al volver, la descarga no retrocede)
         if (a > col.getW(i)) col.setW(i, a);
@@ -586,17 +707,35 @@ export class ActionSequence implements ActionApi {
       parts.receiver.position.x = x;
       parts.fill.position.x = x;
       parts.fill.visible = pose.unloaded > 0.004;
-      parts.fill.scale.y = Math.max(0.01, receiverFill(p, pose.unloaded) - rc.inner.floorY);
+      const fh = Math.max(0.01, receiverFill(p, pose.unloaded) - rc.inner.floorY);
+      parts.fill.scale.y = fh;
+      if (parts.beets) {
+        // remolachas sobre la carga de la caja: siguen su lomo mientras sube
+        const bt = parts.beets, r0 = this.host.cfg.visual_details.action.lump * LUMPS.beet.size;
+        for (let i = 0; i < parts.beetSpots.length; i++) {
+          const [u, , w, size, ry, rx] = parts.beetSpots[i];
+          this.m4.makeRotationY(ry).multiply(this.m4b.makeRotationX(rx)).scale(this.v.set(size, size, size));
+          this.m4.setPosition(x + u * (rc.inner.hx - r0), rc.inner.floorY + 0.01 + fh * (0.72 + 0.28 * (1 - u * u) * (1 - w * w)) + r0 * size * 0.2, rc.z + w * (rc.inner.hz - r0));
+          bt.setMatrixAt(i, this.m4);
+        }
+        bt.visible = parts.fill.visible && fh > r0;
+        bt.instanceMatrix.needsUpdate = true;
+      }
     }
 
     // material en el aire
-    const cfg = this.host.cfg, m = this.m4, sc = this.v;
+    const cfg = this.host.cfg, m = this.m4, sc = this.v, lmin = LUMPS[p.rear.load].min;
     for (let i = 0; i < parts.count; i++) {
       const cycle = 0.9 + hash(i, 5) * 0.9, tau = ((this.t / cycle + hash(i, 4)) % 1);
       const on = pose.flow > hash(i, 6) * 0.98;
       const q = on ? particleAt(cfg, p, i, tau, k, pose.unloaded) : null;
       if (!q) { m.makeScale(0, 0, 0); m.setPosition(0, -5, 0); }
-      else { const s = 0.55 + hash(i, 9) * 0.9; m.makeRotationX(i + tau * 5).scale(sc.set(s * 1.25, s * 0.6, s)); m.setPosition(q.x, q.y, q.z); }
+      else {
+        // tamaño variable (los más grandes son pocos), dando vueltas sobre dos ejes
+        const s = lmin + (1 - lmin) * hash(i, 9) ** 1.6;
+        m.makeRotationY(i * 1.7 + tau * 3).multiply(this.m4b.makeRotationX(i + tau * 5)).scale(sc.set(s, s * (0.7 + 0.3 * hash(i, 10)), s * (0.75 + 0.25 * hash(i, 11))));
+        m.setPosition(q.x, q.y, q.z);
+      }
       parts.lumps.setMatrixAt(i, m);
     }
     parts.lumps.instanceMatrix.needsUpdate = true;

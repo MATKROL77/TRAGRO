@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import raw from '../src/config/kobzarenko-config.json';
 import type { KzConfig, Selection } from '../src/config/types';
-import { buildTimeline, particleAt, pileCentreX, pileHeightAt, pileScale, poseAt, receiverFill, receiverX, shotAt, travelAt } from '../src/three/action-plan';
+import { buildTimeline, clearElevation, fanHalfAt, fanReach, particleAt, pileCentreX, pileHeightAt, pileScale, poseAt, receiverFill, receiverVisibility, receiverX, shotAt, travelAt } from '../src/three/action-plan';
 import { HOTSPOT_IDS, hotspotAt, hotspotLayout } from '../src/three/hotspots';
 import { collisionBoxes, collisions, computePlan } from '../src/three/plan';
 
@@ -238,6 +238,87 @@ describe('secuencia de descarga', () => {
       // parado adentro de la caja se ven el piso y la pared, y nada de lo de afuera
       const b = p.body;
       expect(seen({ x: b.x0 + 0.6, y: b.floorY + 1.5, z: -0.4 }), tag).toEqual({ front_wall: true, floor: true, rear_unit: false, drawbar: false, running_gear: false });
+    }
+  });
+
+  it('esparcidores: el material sale de los rodillos o de los discos y cae dentro del ancho de trabajo publicado', () => {
+    const R = cfg.visual_details.rear, width: Record<string, number> = {};
+    for (const unit of ['manure_spreader', 'manure_spreader_discs']) for (const m of cfg.models) {
+      const p = computePlan(cfg, { ...cfg.defaults, model: m.id, rear_unit: unit }), b = p.body, r = p.rear, tag = `${m.id} ${unit}`;
+      const discs = unit.endsWith('discs');
+      expect(r.fan.halfWidth * 2, tag).toBe(discs ? cfg.shared.spreading_width_m.max : cfg.shared.spreading_width_m.standard);
+      let far = 0;
+      for (let i = 0; i < 400; i++) {
+        const q0 = particleAt(cfg, p, i, 0, 1)!;
+        if (discs) {
+          // del borde de un disco, por debajo del piso de la caja (no a la altura de la capota)
+          expect(q0.y, tag).toBeLessThan(b.floorY - 0.2);
+          expect(q0.y, tag).toBeGreaterThan(r.outlet.y);
+          expect(Math.hypot(q0.x - r.outlet.x, Math.abs(q0.z) - R.disc_d * 0.53), tag).toBeCloseTo(R.disc_d / 2, 5);
+        } else {
+          // de entre los dos rodillos, detrás de la caja y por debajo de la capota
+          expect(q0.y, tag).toBeGreaterThan(b.floorY - 0.15);
+          expect(q0.y, tag).toBeLessThan(b.floorY + R.beater_d * 2 + 0.35);
+          expect(q0.x, tag).toBeLessThan(b.x0 - 0.4);
+          expect(q0.x, tag).toBeGreaterThan(r.rearX - 0.05);
+          expect(Math.abs(q0.z), tag).toBeLessThan(b.halfIn);
+        }
+        // cae en parábola (sube y baja) y toca el suelo dentro de la franja
+        let top = q0.y, last = q0;
+        for (let tau = 0.02; tau < 1; tau += 0.02) { const q = particleAt(cfg, p, i, tau, 1); if (!q) break; top = Math.max(top, q.y); last = q; }
+        expect(top, tag).toBeGreaterThan(q0.y);
+        expect(last.y, tag).toBeLessThan(0.6);
+        const sx = r.outlet.x - last.x;
+        expect(sx, tag).toBeGreaterThan(0);
+        expect(sx, tag).toBeLessThan(fanReach(p) + 2.5);
+        expect(Math.abs(last.z), tag).toBeLessThanOrEqual(fanHalfAt(p, sx) + 0.05);
+        far = Math.max(far, Math.abs(last.z));
+      }
+      // llega casi hasta el borde del ancho publicado
+      expect(far, tag).toBeGreaterThan(r.fan.halfWidth * 0.8);
+      width[unit] = far;
+      // la franja: nace del ancho de la caja y de `fanReach` hacia atrás tiene el ancho de trabajo, parejo
+      expect(fanHalfAt(p, 0), tag).toBeLessThan(b.halfIn);
+      for (let sx = 0, prev = 0; sx < 30; sx += 0.5) { const h = fanHalfAt(p, sx); expect(h, tag).toBeGreaterThanOrEqual(prev); prev = h; }
+      for (const sx of [fanReach(p), fanReach(p) + 5, 25]) expect(fanHalfAt(p, sx), tag).toBeCloseTo(r.fan.halfWidth, 6);
+    }
+    expect(width.manure_spreader_discs).toBeGreaterThan(width.manure_spreader + 2);
+  });
+
+  it('con camión el acoplado no queda tapado: el plano de la descarga y la vista de llegada lo muestran al menos en un 80 %, con el camión entero', () => {
+    const rad = Math.PI / 180, P = cfg.visual_details.camera.presets, S = cfg.visual_details.action.shots;
+    const camAt = (p: ReturnType<typeof computePlan>, az: number, el: number) => {
+      const b = p.body, c = { x: (b.x0 + b.x1) / 2, y: 1.5, z: p.receiver!.z / 2 }, D = 40;
+      return { x: c.x + Math.cos(el * rad) * Math.cos(az * rad) * D, y: c.y + Math.sin(el * rad) * D, z: c.z + Math.cos(el * rad) * Math.sin(az * rad) * D };
+    };
+    for (const m of cfg.models) {
+      // sinfín: camión al costado, del lado de la cámara. La cámara sube lo necesario
+      const pa = computePlan(cfg, { ...cfg.defaults, model: m.id, rear_unit: 'reloading_auger' });
+      for (const [name, c] of [['overview', P.overview], ['rear', P.rear], ['side', P.side], ['drop', S.drop_receiver_side]] as const) for (const [az, el] of [[c.az, c.el], [c.az_portrait, c.el_portrait]]) {
+        const tag = `${m.id} sinfín ${name} ${az}/${el}`;
+        // sin subir, desde la vista de partida el camión tapa el acoplado
+        if (name === 'rear') expect(receiverVisibility(pa, camAt(pa, az, el)).trailer, tag).toBeLessThan(0.6);
+        const up = clearElevation(pa, az, el, 0.84);
+        expect(up, tag).toBeGreaterThanOrEqual(el);
+        expect(up, tag).toBeLessThan(66);
+        const v = receiverVisibility(pa, camAt(pa, az, up));
+        expect(v.trailer, tag).toBeGreaterThanOrEqual(0.8);
+        expect(v.truck, tag).toBeGreaterThan(0.97);
+      }
+      // la boca del sinfín cae dentro de la caja del camión
+      const rc = pa.receiver!, o = pa.rear.outlet;
+      expect(Math.abs(o.x - rc.x), m.id).toBeLessThan(rc.inner.hx - 0.3);
+      expect(Math.abs(o.z - rc.z), m.id).toBeLessThan(rc.inner.hz - 0.2);
+      // cargador de remolacha: camión detrás, en línea; no tapa desde ninguna de las vistas
+      const pr = computePlan(cfg, { ...cfg.defaults, model: m.id, rear_unit: 'beet_reloader' });
+      for (const c of [P.overview, P.rear, P.side, S.drop_receiver]) {
+        const v = receiverVisibility(pr, camAt(pr, c.az, c.el));
+        expect(v.trailer, `${m.id} cargador ${c.az}/${c.el}`).toBeGreaterThanOrEqual(0.9);
+        expect(clearElevation(pr, c.az, c.el, 0.84)).toBe(c.el);
+      }
+      // sin vehículo receptor no hay nada que despejar
+      const pt = computePlan(cfg, { ...cfg.defaults, model: m.id, rear_unit: 'tailgate' });
+      expect(clearElevation(pt, -58, 11, 0.84)).toBe(11);
     }
   });
 });

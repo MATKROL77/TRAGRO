@@ -5,7 +5,7 @@
 import { Color, DoubleSide, MeshPhysicalMaterial, MeshStandardMaterial, SphereGeometry, TorusGeometry, type Group, type Material, type Matrix4 } from 'three';
 import type { KzConfig } from '../config/types';
 import { pane } from './build-tractor';
-import { rimGeometry, tyreGeometry } from './build-wheels';
+import { rimGeometry, roadTyreGeometry } from './build-wheels';
 import type { EnvLib } from './env-materials';
 import { chamferBox, Kit, mat4, type Vec } from './kit';
 import type { MaterialLib } from './materials';
@@ -47,7 +47,6 @@ function receiverLib(cfg: KzConfig, tier: TierSettings): MaterialLib {
   addDirt(m.tractorBody as MeshStandardMaterial, { top: 1.5, bottom: 0.3, amount: 0.3 });
   addDirt(m.body as MeshStandardMaterial, { top: 2.2, bottom: 0.4, amount: 0.38 });
   addDirt(m.frame as MeshStandardMaterial, { top: 1.2, bottom: 0.1, amount: 0.4 });
-  addDirt(m.tyre as MeshStandardMaterial, { top: 0.8, bottom: 0, amount: 0.45, color: [0.2, 0.17, 0.12] });
   const lib = { m } as unknown as MaterialLib;
   libs.set(key, lib);
   return lib;
@@ -75,7 +74,7 @@ export function buildReceiver(cfg: KzConfig, _env: EnvLib, tier: TierSettings): 
       rims.push(mat4(x, r, zo, 0, face, 0), mat4(x, r, zi, 0, face + Math.PI, 0));
     }
   }
-  kit.inst(tyreGeometry(r, tw, rimR, segs), 'tyre', tyres, { name: 'receiver:tyres', wheelR: r });
+  kit.inst(roadTyreGeometry(r, tw, rimR, segs), 'tyre', tyres, { name: 'receiver:tyres', wheelR: r });
   kit.inst(rimGeometry(rimR, tw * 0.84, segs, 10), 'rim', rims, { name: 'receiver:rims', wheelR: r });
 
   // ---------- Chasis, ejes, transmisión, tanques ----------

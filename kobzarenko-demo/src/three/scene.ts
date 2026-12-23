@@ -73,6 +73,8 @@ const LIGHT = {
 };
 /** Lo que tarda el conjunto en volver a su lugar al cortar una secuencia con avance (ms). */
 const TRAVEL_BACK_MS = 900;
+/** Exposición con la cámara dentro de la caja con la lona cerrada (1 = la de siempre). */
+const INSIDE_EXPOSURE = { shadows: 2.1, flat: 1.5 };
 /** Relación de aspecto por debajo de la cual el visor se trata como vertical (celular). */
 const PORTRAIT = 0.85;
 const r2 = (n: number) => Math.round(n * 20) / 20;
@@ -216,17 +218,30 @@ export class KzScene {
         }
         this.moveCamera(pos.clone(), target.clone(), false);
       },
-      frame: (pts, az, el, fill) => {
-        const keep = this.framePts, c = new Vector3();
+      frame: (pts, az, el, fill, free) => {
+        const keep = this.framePts, keepFree = this.frameFree, cur = this.insets, c = new Vector3(), dir = this.dirFrom(az, el);
         for (const q of pts) c.addScaledVector(q, 1 / pts.length);
-        // durante la secuencia el rectángulo libre no cambia de un plano a otro
-        const pose = this.framed(pts, c, this.dirFrom(az, el), fill, false);
-        this.framePts = keep;
-        return pose;
+        // durante la secuencia la proyección (punto principal) no cambia de un plano a otro; cada plano se encuadra
+        // en el rectángulo libre que deja su sujeto más grande (el pedido, si sigue entre las alternativas)
+        let use = free && this.insetOptions.find((o) => sameInsets(o, free)), pose: { pos: Vector3; target: Vector3 } | null = null;
+        if (!use) {
+          let bd = Infinity;
+          for (const o of this.insetOptions) {
+            this.insets = o;
+            const q = this.framed(pts, c.clone(), dir, fill, false), d = q.pos.distanceTo(q.target) * (sameInsets(o, cur) ? 0.93 : 1);
+            if (d < bd) { bd = d; use = o; pose = q; }
+          }
+        }
+        this.insets = use!;
+        pose ??= this.framed(pts, c, dir, fill, false);
+        this.insets = cur;
+        this.framePts = keep; this.frameFree = keepFree;
+        return { ...pose, free: { ...use! } };
       },
       setCamera: (pos, target) => { this.camTween = null; this.camera.position.copy(pos); this.controls.target.copy(target); },
-      subject: (pts) => { this.framePts = pts.map((q) => q.clone()); },
+      subject: (pts, free) => { this.framePts = pts.map((q) => q.clone()); this.frameFree = free ? { ...free } : null; },
       interacting: () => this.interacting,
+      tractor: () => !!this.slots.tractor.group?.visible,
       travel: (m, ease = false) => {
         if (!ease || this.reduced.matches) { this.travelBack = null; this.applyTravel(m); return; }
         if (this.travel !== m && !this.travelBack) { this.travelBack = { from: this.travel, to: m, start: performance.now() }; this.requestRender(); }
@@ -241,6 +256,8 @@ export class KzScene {
   private insets = { top: 0, right: 0, bottom: 0, left: 0 };
   /** Puntos del sujeto del último preset (para la prueba de encuadre). */
   private framePts: Vector3[] = [];
+  /** Rectángulo libre en el que la secuencia encuadró su plano actual, si no es el de la vista (para la prueba de encuadre). */
+  private frameFree: Insets | null = null;
 
   /** Alternativas de rectángulo libre (la interfaz se puede esquivar de más de una manera): cada vista usa la que deja el sujeto más grande. */
   private insetOptions: Insets[] = [{ top: 0, right: 0, bottom: 0, left: 0 }];
@@ -263,7 +280,8 @@ export class KzScene {
 
   /** Para pruebas: rectángulo libre y caja proyectada del sujeto del preset activo, en px CSS. */
   frameCheck(): { free: number[]; subject: number[]; preset: string | null } {
-    const w = this.stage.clientWidth, h = this.stage.clientHeight, i = this.insets;
+    const w = this.stage.clientWidth, h = this.stage.clientHeight;
+    const i = this.frameFree && this.insetOptions.some((o) => sameInsets(o, this.frameFree!)) ? this.frameFree : this.insets;
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     const v = new Vector3();
     this.camera.updateMatrixWorld();
@@ -562,6 +580,21 @@ export class KzScene {
     let turn = 0;
     this.slots.trailer.group?.traverse((o) => { const w = o.userData.wheel as { angle?: number } | undefined; if (w && !turn) turn = w.angle ?? 0; });
     out.travel = [this.travel.toFixed(2), turn.toFixed(2), `hotspots:${this.hotspotsOn}`];
+    // para la prueba de encuadre: puntos del acoplado (caja y cola) y del tractor en pantalla (px del visor)
+    {
+      const p = this.plan, b = p.body, v = new Vector3(), w = this.stage.clientWidth, h = this.stage.clientHeight;
+      const grid = (x0: number, x1: number, y0: number, y1: number, hz: number, nx: number): string[] => {
+        const pts: string[] = [];
+        for (let i = 0; i <= nx; i++) for (const y of [y0, (y0 + y1) / 2, y1]) for (const z of [-hz, 0, hz]) {
+          v.set(x0 + (x1 - x0) * i / nx, y, z).project(this.camera);
+          pts.push(`${Math.round((v.x + 1) / 2 * w)},${Math.round((1 - v.y) / 2 * h)}`);
+        }
+        return pts;
+      };
+      this.camera.updateMatrixWorld();
+      out.trailerPts = grid(p.rear.rearX, b.x1, 0.3, Math.max(b.topY, p.rear.unit === 'tailgate' ? b.topY : Math.min(p.rear.topY, b.topY + 0.3)), b.halfOut, 8);
+      out.tractorPts = this.slots.tractor.group?.visible ? grid(p.tractor.x - 0.9 * p.tractor.scale, p.tractor.frontX, 0.2, p.tractor.height, p.tractor.halfW, 3) : [];
+    }
     out.shadowInfo = [`cast:${cast}`, `recv:${recv}`, `sun:${this.sun.position.toArray().map((n) => n.toFixed(1))}`, `cam:${this.sun.shadow.camera.left},${this.sun.shadow.camera.far}`];
     // draw calls y triángulos del pase principal (sin sombras ni oclusión), medidos con un render aparte
     if (!this.contextLost) {
@@ -951,6 +984,7 @@ export class KzScene {
     const corner = new Vector3();
     const pts = Array.isArray(bx) ? bx : boxPoints(bx);
     this.framePts = pts.map((p) => p.clone());
+    this.frameFree = null;
     // antes de copiar la cámara: elegir el rectángulo libre cambia su proyección (punto principal)
     if (pick) this.pickInsets(pts, target, dir);
     const cam = this.camera.clone();
@@ -1266,12 +1300,27 @@ export class KzScene {
     for (const it of items) it.el.style.transform = `translate(-50%,-50%) translate(${it.x.toFixed(1)}px,${it.y.toFixed(1)}px)`;
   }
 
+  /**
+   * Bajo la lona cerrada la caja queda en penumbra: con la cámara adentro se abre la exposición (de a poco al
+   * entrar), para que piso, pared y arcos se lean. Con sombras calculadas hace falta más que sin ellas.
+   */
+  private coverExposure(): number {
+    const p = this.plan, b = p?.body;
+    if (!b || p.cover === 'none') return 1;
+    const c = this.camera.position;
+    const depth = Math.min(c.x - b.x0, b.x1 - c.x, b.halfIn - Math.abs(c.z), c.y - b.floorY, b.topY + 0.4 - c.y);
+    const k = Math.min(1, Math.max(0, depth / 0.4));
+    return 1 + ((this.renderer.shadowMap.enabled ? INSIDE_EXPOSURE.shadows : INSIDE_EXPOSURE.flat) - 1) * k * k * (3 - 2 * k);
+  }
+
   /** withAO: el frame final (escena quieta) lleva oclusión ambiental; durante la interacción no. */
   private renderNow(withAO = true): void {
     if (this.contextLost) return;
     try {
+      this.renderer.toneMappingExposure = this.coverExposure();
       if (this.post && withAO) this.post.render();
       else this.renderer.render(this.scene, this.camera);
+      this.renderer.toneMappingExposure = 1;
       if (this.view?.show_dimensions) { this.labels.render(this.scene, this.camera); this.spreadLabels(); }
     } catch (e) {
       // una excepción de GL no deja el bucle muerto: si el contexto se perdió, se recupera

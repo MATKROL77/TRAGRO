@@ -1,0 +1,653 @@
+{
+  "name": "110-a11y",
+  "checks": 2294,
+  "failed": 37,
+  "seconds": 864,
+  "fails": [
+    {
+      "label": "[axe · escritorio 1366×800 · diálogo Summary] regla scrollable-region-focusable (serious): Scrollable region must have keyboard access — 1 elemento(s)",
+      "detail": [
+        {
+          "target": "#summary-modal > .modal-card > .modal-body",
+          "html": "<div class=\"modal-body\">",
+          "msg": "Fix any of the following: Element should have focusable content Element should be focusable",
+          "data": null
+        }
+      ]
+    },
+    {
+      "label": "[contraste · comparador con A y B] #compare-title «Compare configurations» rgb(255,255,255) sobre rgb(255,255,255), 20px: 1:1 (mínimo 3)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] #cmpx-tab-mine «My configurations» rgb(255,255,255) sobre rgb(255,255,255), 13.5008px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] #cmpx-tab-models «Pre-built models» rgb(246,247,243) sobre rgb(246,247,243), 13.5008px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] p.modal-intro «Save what you configure as A and B on th» rgb(255,255,255) sobre rgb(255,255,255), 13.5008px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] span «Show differences only» rgb(255,255,255) sobre rgb(255,255,255), 13px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] span.cmpx-name «Current» rgb(238,245,243) sobre rgb(238,245,243), 14px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] span.cmpx-total «€54,200» rgb(238,245,243) sobre rgb(238,245,243), 20px: 1:1 (mínimo 3)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] span.cmpx-slot «A» rgb(38,38,38) sobre rgb(38,38,38), 12px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 2
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] span.cmpx-name «Configuration A» rgb(255,255,255) sobre rgb(255,255,255), 14px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 2
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] span.cmpx-total «€54,200» rgb(255,255,255) sobre rgb(255,255,255), 20px: 1:1 (mínimo 3)",
+      "detail": {
+        "n": 2
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] span.cmpx-delta «Same price as current» rgb(255,255,255) sobre rgb(255,255,255), 12px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 2
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] span.cmpx-sec-label «Price» rgb(255,255,255) sobre rgb(255,255,255), 12px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 3
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] th.sticky «Base price» rgb(255,255,255) sobre rgb(255,255,255), 12px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 14
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] td.is-current «€39,000» rgb(241,245,234) sobre rgb(241,245,234), 12.4992px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 14
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] td «€39,000» rgb(255,255,255) sobre rgb(255,255,255), 12.4992px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 28
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] button.btn.btn-ghost «Save as A» rgb(255,255,255) sobre rgb(255,255,255), 13px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 2
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] button.btn.btn-primary «Load this configuration» rgb(242,184,0) sobre rgb(242,184,0), 13px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 2
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] button.link-btn «Rename» rgb(255,255,255) sobre rgb(255,255,255), 13px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 6
+      }
+    },
+    {
+      "label": "[contraste · comparador con A y B] p.cmp-legend «Indicative price, excl. VAT» rgb(255,255,255) sobre rgb(255,255,255), 12px: 1:1 (mínimo 4.5)",
+      "detail": {
+        "n": 1
+      }
+    },
+    {
+      "label": "[contraste por imagen] dim-label «H 3.49 m» 12px: ≈1.29:1 (mínimo 4.5)",
+      "detail": {
+        "bg": [
+          196,
+          172,
+          132
+        ],
+        "fg": [
+          220,
+          196,
+          148
+        ]
+      }
+    },
+    {
+      "label": "[contraste por imagen] dim-label «Body 7.1 m» 12px: ≈1.35:1 (mínimo 4.5)",
+      "detail": {
+        "bg": [
+          140,
+          148,
+          100
+        ],
+        "fg": [
+          124,
+          124,
+          76
+        ]
+      }
+    },
+    {
+      "label": "[contraste por imagen] #help-pill «Drag to rotate · Scroll or pin» 12.4992px: ≈1.34:1 (mínimo 4.5)",
+      "detail": {
+        "bg": [
+          188,
+          164,
+          124
+        ],
+        "fg": [
+          164,
+          140,
+          100
+        ]
+      }
+    },
+    {
+      "label": "[contraste por imagen] #more-btn «More» 13px: ≈1.07:1 (mínimo 4.5)",
+      "detail": {
+        "bg": [
+          252,
+          244,
+          244
+        ],
+        "fg": [
+          244,
+          236,
+          236
+        ]
+      }
+    },
+    {
+      "label": "[contraste por imagen] #fullscreen-btn «Full screen» 13px: ≈1.13:1 (mínimo 4.5)",
+      "detail": {
+        "bg": [
+          244,
+          244,
+          236
+        ],
+        "fg": [
+          236,
+          228,
+          228
+        ]
+      }
+    },
+    {
+      "label": "[tab] la primera parada es un enlace «Skip to…»",
+      "detail": {
+        "tag": "button",
+        "id": "share-button",
+        "cls": "btn",
+        "role": null,
+        "type": "button",
+        "name": "Share",
+        "x": 1197,
+        "y": 8,
+        "w": 89,
+        "h": 44,
+        "vx": 1197,
+        "vy": 8,
+        "inView": true,
+        "tabindex": null,
+        "outline": "solid 2px rgb(53, 94, 44)",
+        "shadow": "none",
+        "labOutline": null,
+        "labShadow": null,
+        "fv": true,
+        "covered": null,
+        "diff": 613
+      }
+    },
+    {
+      "label": "[tab · diálogo Order]: #q-message «» tiene nombre accesible",
+      "detail": {
+        "tag": "textarea",
+        "id": "q-message",
+        "cls": "",
+        "role": null,
+        "type": "textarea",
+        "name": "",
+        "x": 425,
+        "y": 521,
+        "w": 516,
+        "h": 88,
+        "vx": 425,
+        "vy": 521.234375,
+        "inView": true,
+        "tabindex": null,
+        "outline": "none 3px rgb(38, 38, 38)",
+        "shadow": "rgba(0, 142, 90, 0.145) 0px 0px 0px 2.93613px",
+        "labOutline": null,
+        "labShadow": null,
+        "fv": true,
+        "covered": null,
+        "diff": 4802
+      }
+    },
+    {
+      "label": "[estructura] la página tiene título que nombra el producto",
+      "detail": "ATLANT TZP Configurator"
+    },
+    {
+      "label": "[roles] el grupo de opciones «model» está agrupado y con nombre",
+      "detail": "fieldset:(sin legend)"
+    },
+    {
+      "label": "[roles] el grupo de opciones «rear_unit» está agrupado y con nombre",
+      "detail": "fieldset:(sin legend)"
+    },
+    {
+      "label": "[roles] el grupo de opciones «cover» está agrupado y con nombre",
+      "detail": "fieldset:(sin legend)"
+    },
+    {
+      "label": "[roles] el grupo de opciones «tyres» está agrupado y con nombre",
+      "detail": "fieldset:(sin legend)"
+    },
+    {
+      "label": "[roles] el grupo de opciones «suspension» está agrupado y con nombre",
+      "detail": "fieldset:(sin legend)"
+    },
+    {
+      "label": "[zoom 200 % de 1366×768] paso rear_unit: los 7 controles se pueden alcanzar y no quedan tapados",
+      "detail": [
+        "opt-rear_unit-beet_clamp tapado por "
+      ]
+    },
+    {
+      "label": "[zoom 200 % de 1366×768] paso body: los 4 controles se pueden alcanzar y no quedan tapados",
+      "detail": [
+        "opt-extensions tapado por steps-nav"
+      ]
+    },
+    {
+      "label": "[zoom 400 % de 1280×1024 (reflujo WCAG 1.4.10)] el precio se ve sin desplazar",
+      "detail": {
+        "price": null,
+        "bar": {
+          "top": 1446,
+          "bottom": 1471,
+          "left": 14,
+          "right": 110
+        },
+        "vh": 256
+      }
+    },
+    {
+      "label": "[zoom 400 % de 1280×1024 (reflujo WCAG 1.4.10)] paso rear_unit: los 7 controles se pueden alcanzar y no quedan tapados",
+      "detail": [
+        "opt-rear_unit-beet_clamp tapado por nada",
+        "opt-rear_unit-beet_reloader tapado por nada"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "text": "axe-core 4.14.1 cargado (escritorio 1366×800)"
+    },
+    {
+      "text": "axe · escritorio 1366×800: reglas con violaciones",
+      "data": {
+        "scrollable-region-focusable": {
+          "impact": "serious",
+          "estados": 1
+        }
+      }
+    },
+    {
+      "text": "axe-core 4.14.1 cargado (celular 390×844)"
+    },
+    {
+      "text": "[axe · celular 390×844 · diálogo Summary] no se pudo evaluar",
+      "data": "TimeoutError: page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#summary-button')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" id=\"summary-button\" class=\"btn btn"
+    },
+    {
+      "text": "[axe · celular 390×844 · diálogo Order] no se pudo evaluar",
+      "data": "TimeoutError: page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#quote-button')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" id=\"quote-button\" aria-haspopup=\"dia"
+    },
+    {
+      "text": "[axe · celular 390×844 · diálogo Order con errores] no se pudo evaluar",
+      "data": "TimeoutError: page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#quote-button')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" id=\"quote-button\" aria-haspopup=\"dia"
+    },
+    {
+      "text": "[axe · celular 390×844 · comparador con A y B] no se pudo evaluar",
+      "data": "TimeoutError: page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#save-compare-btn')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"link-btn\" id=\"save-compar"
+    },
+    {
+      "text": "axe · celular 390×844: reglas con violaciones",
+      "data": {}
+    },
+    {
+      "text": "[contraste · paso 1 Model] control deshabilitado con contraste 2.7:1 (exento por norma)",
+      "data": {
+        "sel": "span",
+        "text": "Previous"
+      }
+    },
+    {
+      "text": "[contraste · paso 1 Model] textos medidos 67, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[contraste · paso 2 Rear unit] textos medidos 63, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[contraste · paso 3 Body] textos medidos 50, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[contraste · paso 4 Running gear] textos medidos 65, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[contraste · paso 5 Summary] textos medidos 80, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[contraste · Technical data] textos medidos 105, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[contraste · diálogo Price details] textos medidos 11, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · diálogo Summary] textos medidos 43, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · diálogo Share] textos medidos 6, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · diálogo Order] textos medidos 13, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · diálogo Order con errores] textos medidos 18, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · comparador vacío] textos medidos 9, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · comparador con A y B] textos medidos 85, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · comparador · modelos] control deshabilitado con contraste 2.7:1 (exento por norma)",
+      "data": {
+        "sel": "button.btn.btn-ghost",
+        "text": "Current"
+      }
+    },
+    {
+      "text": "[contraste · comparador · modelos] textos medidos 94, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · diálogo Credits] textos medidos 5, sobre fondo no uniforme (medidos aparte por imagen): 0"
+    },
+    {
+      "text": "[contraste · menú Cameras abierto] textos medidos 90, sobre fondo no uniforme (medidos aparte por imagen): 13"
+    },
+    {
+      "text": "[contraste · menú ··· abierto] textos medidos 90, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[contraste · Dimensions + secuencia en marcha] textos medidos 88, sobre fondo no uniforme (medidos aparte por imagen): 13"
+    },
+    {
+      "text": "[contraste · aviso (toast) visible] textos medidos 64, sobre fondo no uniforme (medidos aparte por imagen): 14"
+    },
+    {
+      "text": "[tab · página, paso 1]: orden de tabulación (28 paradas)",
+      "data": "#share-button«Share» › #menu-button«More options» › canvas.«3D view of the con» › button.icon-btn«Collapse price car» › #price-details-btn«Price details» › #save-compare-btn«Save to compare» › #summary-button«Summary» › #quote-button«Order» › #action-btn«See it in action» › #cam-btn«Cameras» › button.seg-btn«Field» › button.seg-btn«Studio» › button.tb-btn«Dimensions» › button.tb-btn«Tractor» › #more-btn«More» › #capture-btn«Save image» › #fullscreen-btn«Full screen» › #compare-fab«Compare» › #tab-configure«Configure» › button.step-btn«1Model» › button.step-btn«2Rear unit» › button.step-btn«3Body» › button.step-btn«4Running gear» › button.step-btn«5Summary» › #opt-model-TZP-39«ATLANT TZP-393 axl» › #step-next«Next: Rear unit» › a.skip«Skip to options» › #skip-summary«Skip to summary»"
+    },
+    {
+      "text": "[tab] posiciones de bloques",
+      "data": {
+        "pasos": 19,
+        "opciones": 24,
+        "siguiente": 25,
+        "visor": 9,
+        "precio": 3,
+        "tabs": 18
+      }
+    },
+    {
+      "text": "[teclado] Tab después del grupo Rear unit cae en",
+      "data": {
+        "tag": "input",
+        "id": "opt-shaft_set",
+        "cls": "vh",
+        "role": null,
+        "type": "checkbox",
+        "name": "Shaft setPTO shafts between tractor and ",
+        "x": 967,
+        "y": 534,
+        "w": 379,
+        "h": 173,
+        "vx": 967,
+        "vy": 533.75,
+        "inView": true,
+        "tabindex": null,
+        "outline": "solid 2px rgb(53, 94, 44)",
+        "shadow": "none",
+        "labOutline": "solid 2px rgb(53, 94, 44)",
+        "labShadow": "none",
+        "fv": true,
+        "covered": null
+      }
+    },
+    {
+      "text": "[teclado] foco después de «Next»",
+      "data": {
+        "step": 3,
+        "act": "step-next",
+        "actText": "Next: Summary",
+        "body": false
+      }
+    },
+    {
+      "text": "[tab · Technical data]: orden de tabulación (22 paradas)",
+      "data": "#pane-technical«Technical dataCurr» › a.skip«Skip to options» › #skip-summary«Skip to summary» › #share-button«Share» › #menu-button«More options» › canvas.«3D view of the con» › button.icon-btn«Collapse price car» › #price-details-btn«Price details» › #save-compare-btn«Save to compare» › #summary-button«Summary» › #quote-button«Order» › #action-btn«See it in action» › #cam-btn«Cameras» › button.seg-btn«Field» › button.seg-btn«Studio» › button.tb-btn«Dimensions» › button.tb-btn«Tractor» › #more-btn«More» › #capture-btn«Save image» › #fullscreen-btn«Full screen» › #compare-fab«Compare» › #tab-technical«Technical data»"
+    },
+    {
+      "text": "[tab · diálogo Order]: orden de tabulación (9 paradas)",
+      "data": "#q-company«Company» › #q-email«Email» › #q-phone«Phone (optional)» › #q-country«Country» › #q-message«» › #q-consent«I agree that Kobza» › button.btn«Cancel» › button.btn«Send order» › #q-name«Full name»"
+    },
+    {
+      "text": "[tab · diálogo Summary]: orden de tabulación (7 paradas)",
+      "data": "div.modal-body«Configuration no.K» › #summary-copy«Copy summary» › #summary-share«Share» › #summary-pdf«Download PDF» › #summary-quote«Order» › button.icon-btn«Close» › div.modal-body«Configuration no.K»"
+    },
+    {
+      "text": "[tab · diálogo Compare]: orden de tabulación (3 paradas)",
+      "data": "#cmpx-tab-mine«My configurations» › button.btn«Save current confi» › button.icon-btn«Close»"
+    },
+    {
+      "text": "[estructura] títulos",
+      "data": [
+        "H1 ATLANT TZP Configurator",
+        "H2 ATLANT TZP-39",
+        "H2 Choose your ATLANT"
+      ]
+    },
+    {
+      "text": "[roles] visor 3D",
+      "data": [
+        {
+          "role": "img",
+          "label": "3D view of the configured ATLANT semi-trailer. Use the camera buttons or drag to rotate.",
+          "tabindex": "0",
+          "desc": null,
+          "parentRole": null,
+          "parentLabel": null
+        }
+      ]
+    },
+    {
+      "text": "[roles] barra del visor",
+      "data": [
+        {
+          "id": "action-btn",
+          "name": "See it in action",
+          "pressed": "false",
+          "expanded": null,
+          "haspopup": null,
+          "controls": null,
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "cam-btn",
+          "name": "Cameras",
+          "pressed": null,
+          "expanded": "false",
+          "haspopup": "true",
+          "controls": "cam-pop",
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "site",
+          "name": "Field",
+          "pressed": "true",
+          "expanded": null,
+          "haspopup": null,
+          "controls": null,
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "studio",
+          "name": "Studio",
+          "pressed": "false",
+          "expanded": null,
+          "haspopup": null,
+          "controls": null,
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "show_dimensions",
+          "name": "Dimensions",
+          "pressed": "false",
+          "expanded": null,
+          "haspopup": null,
+          "controls": null,
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "show_vehicle",
+          "name": "Tractor",
+          "pressed": "true",
+          "expanded": null,
+          "haspopup": null,
+          "controls": null,
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "more-btn",
+          "name": "More",
+          "pressed": null,
+          "expanded": "false",
+          "haspopup": "true",
+          "controls": "more-pop",
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "capture-btn",
+          "name": "Save image",
+          "pressed": null,
+          "expanded": null,
+          "haspopup": null,
+          "controls": null,
+          "role": null,
+          "checked": null
+        },
+        {
+          "id": "fullscreen-btn",
+          "name": "Full screen",
+          "pressed": "false",
+          "expanded": null,
+          "haspopup": null,
+          "controls": null,
+          "role": null,
+          "checked": null
+        }
+      ]
+    },
+    {
+      "text": "[roles] tablas",
+      "data": [
+        {
+          "caption": null,
+          "ths": 22,
+          "scope": 22
+        }
+      ]
+    },
+    {
+      "text": "[roles] precio",
+      "data": {
+        "el": "OUTPUT",
+        "live": "dentro de región viva",
+        "label": "ATLANT TZP-39€55,500"
+      }
+    },
+    {
+      "text": "[anuncios] aviso al perder opciones por cambio de modelo",
+      "data": {
+        "texto": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate.Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5.Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model.Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+        "palabras": 58,
+        "segundosVisible": null
+      }
+    },
+    {
+      "text": "[anuncios] el aviso tiene botón para cerrarlo",
+      "data": false
+    },
+    {
+      "text": "[zoom 150 % de 1366×768] diálogo Summary: no se pudo probar",
+      "data": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#summary-button:visible').first()\u001b[22m\n"
+    },
+    {
+      "text": "[zoom 200 % de 1366×768] diálogo Summary: no se pudo probar",
+      "data": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#summary-button:visible').first()\u001b[22m\n"
+    },
+    {
+      "text": "[zoom 400 % de 1280×1024 (reflujo WCAG 1.4.10)] diálogo Summary: no se pudo probar",
+      "data": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#summary-button:visible').first()\u001b[22m\n"
+    },
+    {
+      "text": "[texto del navegador al 200 %] (simulado subiendo el tamaño base del documento): título de paso 21px → 42px; desborde 0px",
+      "data": {
+        "escala": 2
+      }
+    }
+  ]
+}

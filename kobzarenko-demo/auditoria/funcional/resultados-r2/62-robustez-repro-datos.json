@@ -1,0 +1,194 @@
+{
+ "main404_p1": [
+  {
+   "s": 3,
+   "r": {
+    "bootFail": {
+     "vis": false,
+     "text": "",
+     "hidden": false
+    },
+    "loading": true,
+    "scene": null,
+    "body": "Skip to options Skip to summary ATLANT TZP Configurator Build your sliding semi-trailer: seven models, one chassis for every season Concept demo Share Loading 3D view… Drag to rotate · Scroll or pinch to zoom Compare"
+   }
+  },
+  {
+   "s": 10,
+   "r": {
+    "bootFail": {
+     "vis": false,
+     "text": "",
+     "hidden": false
+    },
+    "loading": true,
+    "scene": null,
+    "body": "Skip to options Skip to summary ATLANT TZP Configurator Build your sliding semi-trailer: seven models, one chassis for every season Concept demo Share Loading 3D view… Drag to rotate · Scroll or pinch to zoom Compare"
+   }
+  },
+  {
+   "s": 25,
+   "r": {
+    "bootFail": {
+     "vis": true,
+     "text": "The configurator could not start. Check your connection and reload the page. Reload",
+     "hidden": false
+    },
+    "loading": true,
+    "scene": null,
+    "body": "Skip to options Skip to summary ATLANT TZP Configurator Build your sliding semi-trailer: seven models, one chassis for every season Concept demo Share Loading 3D view… The configurator could not start. Check your connection and reload the page. Reload Drag to "
+   }
+  },
+  {
+   "s": 45,
+   "r": {
+    "bootFail": {
+     "vis": true,
+     "text": "The configurator could not start. Check your connection and reload the page. Reload",
+     "hidden": false
+    },
+    "loading": true,
+    "scene": null,
+    "body": "Skip to options Skip to summary ATLANT TZP Configurator Build your sliding semi-trailer: seven models, one chassis for every season Concept demo Share Loading 3D view… The configurator could not start. Check your connection and reload the page. Reload Drag to "
+   }
+  }
+ ],
+ "sinjs_p1": {
+  "txt": "Skip to options Skip to summary ATLANT TZP Configurator Build your sliding semi-trailer: seven models, one chassis for every season Concept demo Share Loading 3D view… This configurator needs JavaScript. Enable it in your browser and reload the page. Drag to rotate · Scroll or pinch to zoom Compare",
+  "ns": [
+   "This configurator needs JavaScript. Enable it in your browser and reload the page."
+  ]
+ },
+ "offline_p1": {
+  "sw": {
+   "r": {
+    "scope": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/",
+    "active": true
+   },
+   "keys": [
+    "kobzarenko-tzp-878398602c1b"
+   ],
+   "n": 26,
+   "controlled": true
+  },
+  "loaded": true,
+  "st": {
+   "scene": "ready",
+   "kz": true,
+   "total": 55800,
+   "sel": "TZP-27",
+   "price": "€55,800",
+   "body": "Skip to options Skip to summary ATLANT TZP Configurator Build your sliding semi-trailer: seven models, one chassis for every season Concept demo Share Ready 100% ATLANT TZP-27 €55,800 Indicative price",
+   "online": false,
+   "toasts": []
+  }
+ },
+ "offlineOrder_p1": {
+  "status": "There is no connection. Check your network and send the order again. Your details are still in the form.",
+  "name": "Audit Test",
+  "done": false
+ },
+ "main404_p2": [
+  {
+   "s": 3,
+   "r": {
+    "bootFail": {
+     "vis": false,
+     "text": "",
+     "hidden": false
+    },
+    "loading": true,
+    "scene": null,
+    "body": "Skip to options Skip to summary ATLANT TZP Configurator Build your sliding semi-trailer: seven models, one chassis for every season Concept demo Share Loading 3D view… Drag to rotate · Scroll or pinch to zoom Compare"
+   }
+  },
+  {
+   "s": 10,
+   "r": {
+    "bootFail": {
+     "vis": false,
+     "text": "",
+     "hidden": false
+    },
+    "loading": true,
+    "scene": null,
+    "body": "Skip to options Skip to summary ATLANT TZP Configurator Build your sliding semi-trailer: seven models, one chassis for every season Concept demo Share Loading 3D view… Drag to rotate · Scroll or pinch to zoom Compare"
+   }
+  },
+  {
+   "s": 25,
+   "r": {
+    "bootFail": {
+     "vis": true,
+     "text": "The configurator could not start. Check your connection and reload the page. Reload",
+     "hidden": false
+    },
+    "loading": true,
+    "scene": null,
+    "body": "Skip to options Skip to summary ATLANT TZP Configurator Build your sliding semi-trailer: seven models, one chassis for every season Concept demo Share Loading 3D view… The configurator could not start. Check your connection and reload the page. Reload Drag to "
+   }
+  },
+  {
+   "s": 45,
+   "r": {
+    "bootFail": {
+     "vis": true,
+     "text": "The configurator could not start. Check your connection and reload the page. Reload",
+     "hidden": false
+    },
+    "loading": true,
+    "scene": null,
+    "body": "Skip to options Skip to summary ATLANT TZP Configurator Build your sliding semi-trailer: seven models, one chassis for every season Concept demo Share Loading 3D view… The configurator could not start. Check your connection and reload the page. Reload Drag to "
+   }
+  }
+ ],
+ "sinjs_p2": {
+  "txt": "Skip to options Skip to summary ATLANT TZP Configurator Build your sliding semi-trailer: seven models, one chassis for every season Concept demo Share Loading 3D view… This configurator needs JavaScript. Enable it in your browser and reload the page. Drag to rotate · Scroll or pinch to zoom Compare",
+  "ns": [
+   "This configurator needs JavaScript. Enable it in your browser and reload the page."
+  ]
+ },
+ "offline_p2": {
+  "sw": {
+   "r": {
+    "scope": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/",
+    "active": true
+   },
+   "keys": [
+    "kobzarenko-tzp-878398602c1b"
+   ],
+   "n": 26,
+   "controlled": true
+  },
+  "loaded": true,
+  "st": {
+   "scene": "ready",
+   "kz": true,
+   "total": 55800,
+   "sel": "TZP-27",
+   "price": "€55,800",
+   "body": "Skip to options Skip to summary ATLANT TZP Configurator Build your sliding semi-trailer: seven models, one chassis for every season Concept demo Share Ready 100% ATLANT TZP-27 €55,800 Indicative price",
+   "online": false,
+   "toasts": []
+  }
+ },
+ "offlineOrder_p2": {
+  "status": "There is no connection. Check your network and send the order again. Your details are still in the form.",
+  "name": "Audit Test",
+  "done": false
+ },
+ "nogl_p1": {
+  "scene": "fallback",
+  "total": 58600,
+  "msg": "Your browser cannot display the 3D view. You can still configure the trailer and order it.",
+  "liveRole": "status",
+  "progressbars": 0
+ },
+ "nogl_p2": {
+  "scene": "fallback",
+  "total": 58600,
+  "msg": "Your browser cannot display the 3D view. You can still configure the trailer and order it.",
+  "liveRole": "status",
+  "progressbars": 0
+ }
+}

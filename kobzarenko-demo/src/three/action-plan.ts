@@ -96,6 +96,79 @@ export function travelAt(tl: Timeline, p: Plan, t: number, distance: number): nu
   return distance * clamp01(s);
 }
 
+/** Hasta dónde llega el material detrás de los rotores antes de tocar el suelo (m): los discos tiran más bajo y corto. */
+export const fanReach = (p: Plan) => p.rear.fan.length * (p.rear.unit === 'manure_spreader_discs' ? 0.36 : 0.44);
+
+/**
+ * Semiancho de lo esparcido a `sx` metros detrás de los rotores: sale del ancho de la caja y se abre hasta el
+ * ancho de trabajo publicado; de ahí hacia atrás queda una franja de ancho constante.
+ */
+export function fanHalfAt(p: Plan, sx: number): number {
+  const f = p.rear.fan, hb = p.body.halfIn * 0.9, k = clamp01(sx / fanReach(p));
+  return hb + (f.halfWidth - hb) * Math.pow(k, p.rear.unit === 'manure_spreader_discs' ? 0.4 : 0.6);
+}
+
+type Box6 = { xMin: number; xMax: number; yMin: number; yMax: number; zMin: number; zMax: number };
+function segHitsBox(a: P3, b: P3, q: Box6): boolean {
+  let t0 = 0, t1 = 1;
+  for (const [o, d, lo, hi] of [[a.x, b.x - a.x, q.xMin, q.xMax], [a.y, b.y - a.y, q.yMin, q.yMax], [a.z, b.z - a.z, q.zMin, q.zMax]]) {
+    if (Math.abs(d) < 1e-9) { if (o < lo || o > hi) return false; continue; }
+    const u = (lo - o) / d, v = (hi - o) / d;
+    t0 = Math.max(t0, Math.min(u, v));
+    t1 = Math.min(t1, Math.max(u, v));
+    if (t0 > t1) return false;
+  }
+  return true;
+}
+/** Fracción a la vista (por área proyectada) de las caras de `boxes` que miran a la cámara, con `blockers` delante. */
+function shownFraction(boxes: Box6[], blockers: Box6[], cam: P3): number {
+  let all = 0, seen = 0;
+  const n = 9;
+  for (const q of boxes) {
+    const size = [q.xMax - q.xMin, q.yMax - q.yMin, q.zMax - q.zMin], lo = [q.xMin, q.yMin, q.zMin], hi = [q.xMax, q.yMax, q.zMax];
+    for (let ax = 0; ax < 3; ax++) for (const sg of [-1, 1]) {
+      const u = (ax + 1) % 3, v = (ax + 2) % 3, area = (size[u] * size[v]) / (n * n);
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+        const c = [0, 0, 0];
+        c[ax] = (sg < 0 ? lo[ax] : hi[ax]) + sg * 0.03;
+        c[u] = lo[u] + size[u] * (i + 0.5) / n;
+        c[v] = lo[v] + size[v] * (j + 0.5) / n;
+        const pt = { x: c[0], y: c[1], z: c[2] }, d = [cam.x - pt.x, cam.y - pt.y, cam.z - pt.z], len = Math.hypot(d[0], d[1], d[2]) || 1;
+        const w = (area * sg * d[ax]) / len;
+        if (w <= 0) continue;
+        all += w;
+        if (!blockers.some((k) => segHitsBox(pt, cam, k))) seen += w;
+      }
+    }
+  }
+  return all > 0 ? seen / all : 1;
+}
+
+/**
+ * Con vehículo receptor estacionado: cuánto del acoplado (caja y tren rodante) y cuánto del camión quedan a la
+ * vista de una cámara en `cam`, de 0 a 1. Sirve para elegir los planos y para las pruebas.
+ */
+export function receiverVisibility(p: Plan, cam: P3): { trailer: number; truck: number } {
+  const rc = p.receiver, b = p.body;
+  if (!rc) return { trailer: 1, truck: 1 };
+  const trailer: Box6[] = [{ xMin: b.x0, xMax: b.x1, yMin: 0.3, yMax: b.topY, zMin: -b.halfOut, zMax: b.halfOut }];
+  return { trailer: shownFraction(trailer, rc.boxes, cam), truck: shownFraction(rc.boxes, trailer, cam) };
+}
+
+/**
+ * Elevación (grados) desde la que una cámara en el azimut `az` ve al menos `min` del acoplado con el camión
+ * estacionado: parte de `el` y sube de a poco (tope 66°). Sin vehículo receptor devuelve `el`.
+ */
+export function clearElevation(p: Plan, az: number, el: number, min: number): number {
+  if (!p.receiver) return el;
+  const b = p.body, c = { x: (b.x0 + b.x1) / 2, y: 1.5, z: p.receiver.z / 2 }, D = 40, rad = Math.PI / 180;
+  for (let e = el; e < 66; e += 2) {
+    const cam = { x: c.x + Math.cos(e * rad) * Math.cos(az * rad) * D, y: c.y + Math.sin(e * rad) * D, z: c.z + Math.cos(e * rad) * Math.sin(az * rad) * D };
+    if (receiverVisibility(p, cam).trailer >= min) return e;
+  }
+  return Math.max(el, 66);
+}
+
 export type Shot = 'home' | 'open' | 'push' | 'drop';
 export interface ShotMix {
   from: Shot; to: Shot;
@@ -136,11 +209,23 @@ export function particleAt(cfg: KzConfig, p: Plan, i: number, tau: number, k: nu
   const a = hash(i, 1), c = hash(i, 2), d = hash(i, 3);
   let start: P3, v: P3;
   if (r.drop === 'fan') {
-    // abanico: más ancho y más lejos con discos
-    const side = (a - 0.5) * 2, reach = 0.45 + 0.55 * c, speed = Math.sqrt(G * r.fan.length * reach) * 0.9;
-    // salen de los rotores, detrás de la caja
-    start = { x: r.outlet.x - 0.05, y: r.outlet.y + (d - 0.5) * 0.3, z: side * b.halfIn * 0.55 };
-    v = { x: -speed * Math.cos(side * 0.9), y: speed * (0.35 + 0.25 * d), z: speed * Math.sin(side * 0.9) * (r.fan.halfWidth / r.fan.length) * 1.3 };
+    const R = cfg.visual_details.rear, e = hash(i, 7), side = a < 0.5 ? -1 : 1;
+    // dónde cae: detrás de los rotores, dentro de lo que la franja ya tiene de ancho a esa distancia
+    const sx = 0.7 + (fanReach(p) + 1.2) * c, zt = (a * 2 - 1) * fanHalfAt(p, sx) * 0.97;
+    let vy: number;
+    if (r.unit === 'manure_spreader_discs') {
+      // discos: sale del borde del disco de su lado, casi a ras, hacia atrás y hacia afuera
+      const rd = R.disc_d / 2, th = -0.4 + 1.9 * e;
+      start = { x: r.outlet.x - Math.cos(th) * rd, y: r.outlet.y + 0.05 + d * 0.07, z: side * (rd * 1.06 + Math.sin(th) * rd) };
+      vy = 1.2 + 2.2 * d;
+    } else {
+      // batidores: sale entre los dientes de los dos rodillos, a todo el ancho de la caja, hacia atrás y arriba
+      const rb = R.beater_d / 2, top = e > 0.45;
+      start = { x: b.x0 - (top ? 0.52 : 0.42) - rb * (0.75 + 0.25 * d), y: b.floorY + rb * (top ? 3 : 1) + (top ? 0.14 : 0.06) + (e - 0.5) * rb * 1.3, z: (hash(i, 8) * 2 - 1) * b.halfIn * 0.9 };
+      vy = 2.4 + 3.2 * d;
+    }
+    const fly = (vy + Math.sqrt(vy * vy + 2 * G * start.y)) / G;
+    v = { x: (r.outlet.x - sx - start.x) / fly, y: vy, z: (zt - start.z) / fly };
   } else if (r.path.length >= 2 && r.unit !== 'reloading_auger') {
     // cinta: primero viaja sobre la banda y después cae desde la punta
     const ride = 0.72;
@@ -156,12 +241,12 @@ export function particleAt(cfg: KzConfig, p: Plan, i: number, tau: number, k: nu
     start = { x: r.outlet.x + (a - 0.5) * 0.2, y: r.outlet.y, z: r.outlet.z + (c - 0.5) * 0.2 };
     const vy = -1.2, fall = (vy + Math.sqrt(vy * vy + 2 * G * start.y)) / G;
     // con camión al lado cae casi a plomo en su caja; sin él, sobre el cordón del costado
-    const tx = p.receiver ? p.receiver.x : r.pile.x, tz = p.receiver ? r.outlet.z + (p.receiver.z - r.outlet.z) * 0.5 : r.pile.z;
+    const tx = p.receiver ? r.outlet.x - 0.25 : r.pile.x, tz = p.receiver ? r.outlet.z + (p.receiver.z - r.outlet.z) * 0.3 : r.pile.z;
     v = { x: (tx - r.outlet.x) / fall + (d - 0.5) * 0.5, y: vy, z: ((tz - r.outlet.z) / fall) * (0.75 + 0.3 * d) };
   } else {
-    start = { x: r.outlet.x - 0.02, y: b.floorY + c * (b.rimY - b.floorY) * 0.55, z: (a - 0.5) * 2 * b.halfIn * 0.92 };
-    // sale empujada: cae sobre el talud de la pila, no al pie del paragolpes
-    v = { x: -1.5 - d * 1.7, y: 0, z: (a - 0.5) * 0.3 };
+    // portón: la carga se desmorona en el borde del piso y cae en cortina sobre el talud de la pila
+    start = { x: r.outlet.x - 0.02, y: b.floorY + c * c * 0.55, z: (a - 0.5) * 2 * b.halfIn * 0.92 };
+    v = { x: -0.7 - d * 1.9, y: 0.4 * c, z: (a - 0.5) * 0.3 };
   }
   // caída balística: el tiempo total alcanza para llegar al piso desde la salida
   const T = (v.y + Math.sqrt(v.y * v.y + 2 * G * start.y)) / G;

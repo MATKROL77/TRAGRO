@@ -312,7 +312,17 @@ export function buildRear(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSe
       const mid: XY = [(u.x + v.x) / 2, (u.y + v.y) / 2], nx = Math.sin(ang), ny = -Math.cos(ang); // normal hacia abajo (la banda sube hacia −X)
       const dn = ny < 0 ? 1 : -1;
       kit.add(metricBoxUV(new BoxGeometry(L, 0.03, bw), L, 0.03, bw, 1), 'belt', mat4(mid[0], mid[1], 0, 0, 0, ang));
-      kit.add(new BoxGeometry(L, 0.02, bw), 'belt', mat4(mid[0] + nx * dn * 0.2, mid[1] + ny * dn * 0.2, 0, 0, 0, ang));
+      // ramal de retorno: misma goma con UV métrico invertido (corre al revés que el de arriba)
+      const back = metricBoxUV(new BoxGeometry(L, 0.02, bw), L, 0.02, bw, 1), buv = back.attributes.uv;
+      for (let q = 0; q < buv.count; q++) buv.setX(q, -buv.getX(q));
+      kit.add(back, 'belt', mat4(mid[0] + nx * dn * 0.2, mid[1] + ny * dn * 0.2, 0, 0, 0, ang));
+      // rodillos de retorno, colgados de los costados
+      const nr = Math.max(1, Math.round(L / 1.3));
+      for (let k = 0; k < nr; k++) {
+        const f = (k + 0.5) / nr, px = u.x + (v.x - u.x) * f, py = u.y + (v.y - u.y) * f;
+        idlers.push(mat4(px + nx * dn * 0.245, py + ny * dn * 0.245, 0, Math.PI / 2, 0, 0));
+        for (const s of [-1, 1]) truss.push([[px + nx * dn * 0.12, py + ny * dn * 0.12, s * fz], [px + nx * dn * 0.275, py + ny * dn * 0.275, s * fz]]);
+      }
       for (const s of [-1, 1]) {
         kit.slab('frame', [u.x, u.y], [v.x, v.y], R.conveyor_side_h, 0.05, s * fz);
         // baranda de contención sobre el costado
@@ -384,7 +394,7 @@ export function buildRear(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSe
     // tacos de la banda: piezas instanciadas sobre el tramo de arriba, que avanzan hacia la punta con la banda
     const pitch = 0.3, lens = r.path.slice(1).map((v, i) => Math.hypot(v.x - r.path[i].x, v.y - r.path[i].y));
     const total = lens.reduce((a, n) => a + n, 0) - 0.1, nc = Math.floor(total / pitch);
-    const cleats = new InstancedMesh(chamferBox(0.03, 0.036, bw - 0.08, 0.006), lib.m.rubber, nc);
+    const cleats = new InstancedMesh(chamferBox(0.03, 0.036, bw - 0.08, 0.006), lib.m.rubber, nc * 2);
     cleats.name = 'belt:cleats';
     cleats.castShadow = false;
     cleats.receiveShadow = true;
@@ -395,6 +405,13 @@ export function buildRear(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSe
         while (i < lens.length - 1 && d > lens[i]) { d -= lens[i]; i++; }
         const u = r.path[i], v = r.path[i + 1], L = lens[i], dx = (v.x - u.x) / L, dy = (v.y - u.y) / L;
         cleats.setMatrixAt(k, mat4(u.x + dx * d + dy * 0.032, u.y + dy * d - dx * 0.032, 0, 0, 0, Math.atan2(dy, dx)));
+      }
+      // ramal de retorno: los mismos tacos, colgando, que vuelven hacia la tolva
+      for (let k = 0; k < nc; k++) {
+        let d = 0.05 + ((((k + 0.5) * pitch - phase) % (nc * pitch)) + nc * pitch) % (nc * pitch), i = 0;
+        while (i < lens.length - 1 && d > lens[i]) { d -= lens[i]; i++; }
+        const u = r.path[i], v = r.path[i + 1], L = lens[i], dx = (v.x - u.x) / L, dy = (v.y - u.y) / L;
+        cleats.setMatrixAt(nc + k, mat4(u.x + dx * d - dy * 0.228, u.y + dy * d + dx * 0.228, 0, 0, 0, Math.atan2(dy, dx)));
       }
       cleats.instanceMatrix.needsUpdate = true;
     };

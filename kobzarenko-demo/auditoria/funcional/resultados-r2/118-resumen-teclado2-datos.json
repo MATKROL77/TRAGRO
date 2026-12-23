@@ -1,0 +1,158 @@
+{
+ "1366x800_p1": {
+  "s0": {
+   "open": true,
+   "st": 0,
+   "sh": 858,
+   "ch": 621,
+   "focus": "icon-btn modal-close",
+   "isBody": false,
+   "tabindex": null,
+   "role": null,
+   "label": null
+  },
+  "s1": {
+   "open": true,
+   "st": 0,
+   "sh": 858,
+   "ch": 621,
+   "focus": "icon-btn modal-close",
+   "isBody": false,
+   "tabindex": null,
+   "role": null,
+   "label": null
+  },
+  "s2": {
+   "open": true,
+   "st": 80,
+   "sh": 858,
+   "ch": 621,
+   "focus": "modal-body",
+   "isBody": true,
+   "tabindex": null,
+   "role": null,
+   "label": null
+  },
+  "tabs": 1,
+  "stops": [
+   "modal-body"
+  ]
+ },
+ "1366x800_p2": {
+  "s0": {
+   "open": true,
+   "st": 0,
+   "sh": 858,
+   "ch": 621,
+   "focus": "icon-btn modal-close",
+   "isBody": false,
+   "tabindex": null,
+   "role": null,
+   "label": null
+  },
+  "s1": {
+   "open": true,
+   "st": 0,
+   "sh": 858,
+   "ch": 621,
+   "focus": "icon-btn modal-close",
+   "isBody": false,
+   "tabindex": null,
+   "role": null,
+   "label": null
+  },
+  "s2": {
+   "open": true,
+   "st": 80,
+   "sh": 858,
+   "ch": 621,
+   "focus": "modal-body",
+   "isBody": true,
+   "tabindex": null,
+   "role": null,
+   "label": null
+  },
+  "tabs": 1,
+  "stops": [
+   "modal-body"
+  ]
+ },
+ "1280x720_p1": {
+  "s0": {
+   "open": true,
+   "st": 0,
+   "sh": 858,
+   "ch": 541,
+   "focus": "icon-btn modal-close",
+   "isBody": false,
+   "tabindex": null,
+   "role": null,
+   "label": null
+  },
+  "s1": {
+   "open": true,
+   "st": 0,
+   "sh": 858,
+   "ch": 541,
+   "focus": "icon-btn modal-close",
+   "isBody": false,
+   "tabindex": null,
+   "role": null,
+   "label": null
+  },
+  "s2": {
+   "open": true,
+   "st": 80,
+   "sh": 858,
+   "ch": 541,
+   "focus": "modal-body",
+   "isBody": true,
+   "tabindex": null,
+   "role": null,
+   "label": null
+  },
+  "tabs": 1,
+  "stops": [
+   "modal-body"
+  ]
+ },
+ "1280x720_p2": {
+  "s0": {
+   "open": true,
+   "st": 0,
+   "sh": 858,
+   "ch": 541,
+   "focus": "icon-btn modal-close",
+   "isBody": false,
+   "tabindex": null,
+   "role": null,
+   "label": null
+  },
+  "s1": {
+   "open": true,
+   "st": 0,
+   "sh": 858,
+   "ch": 541,
+   "focus": "icon-btn modal-close",
+   "isBody": false,
+   "tabindex": null,
+   "role": null,
+   "label": null
+  },
+  "s2": {
+   "open": true,
+   "st": 120,
+   "sh": 858,
+   "ch": 541,
+   "focus": "modal-body",
+   "isBody": true,
+   "tabindex": null,
+   "role": null,
+   "label": null
+  },
+  "tabs": 1,
+  "stops": [
+   "modal-body"
+  ]
+ }
+}

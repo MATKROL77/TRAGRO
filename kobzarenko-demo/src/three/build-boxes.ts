@@ -47,6 +47,32 @@ export function forcedSteerAt(cfg: KzConfig, p: Plan) {
   return { ball, mx1, my: fy + 0.02, mz: -(fz + 0.17), ax, ay: ay + db.dbH(ax) / 2, az: -az };
 }
 
+/**
+ * Dirección forzada en la zona de ejes: unidad de centrado (bloque, dos acumuladores y manómetro) colgada a la
+ * izquierda entre el guardabarros y la caja de herramientas, caños por fuera del larguero izquierdo y un par de
+ * cilindros esclavos por delante de cada eje direccional.
+ */
+export function forcedSteerAxles(cfg: KzConfig, p: Plan) {
+  const T = cfg.visual_details.trailer, c = p.chassis, tb = p.toolbox, r = p.tyre.r;
+  const x0 = p.axles[0].x + r + p.fender.gap + T.fender_t + 0.07, x1 = tb.xMin - 0.07;
+  const uw = Math.max(0.3, Math.min(0.4, x1 - x0)), ux = (x0 + x1) / 2;
+  const pipeZ = -(T.rail_z + T.rail_w / 2 + 0.022), pipeY = c.bottom + 0.2;
+  const steered = p.axles.filter((a) => a.steer !== 0);
+  // medio ancho útil entre las ruedas (hasta el pivote) y posición de los cilindros
+  const zz = p.wheelZ - p.tyre.w * 0.5 - 0.06;
+  return { ux, uw, uy0: c.bottom - 0.32, uy1: c.bottom + 0.1, uz: -(p.body.halfOut - 0.1), pipeZ, pipeY, pipeX0: steered[steered.length - 1].x + 0.3, pipeX1: p.drawbar.rootX - 0.06, steered, zz, sx: 0.3, sy: r - 0.06 };
+}
+
+/** Juego de cardanes en reposo (sin tractor): sale de la caja de mando y descansa en una horquilla sobre la lanza. */
+export function parkedShaft(cfg: KzConfig, p: Plan) {
+  const T = cfg.visual_details.trailer, db = drawbarBeam(cfg, p);
+  const gx = p.body.x1 + 0.5, gy = T.hitch_height + 0.52;
+  const a: Vec = [gx + 0.17, gy, 0], len = Math.min(0.95, p.drawbar.eyeX - 0.12 - a[0]);
+  const e: Vec = [a[0] + len, gy - 0.1, 0];
+  const cx = a[0] + len * 0.62, cy = gy - 0.1 * 0.62, [by] = db.beamAt(cx);
+  return { gx, gy, a, e, cx, cy, baseY: by + db.dbH(cx) / 2 };
+}
+
 /** Luces sobre la capota del esparcidor de discos (los discos taparían la barra de luces). */
 export function hoodLamps(cfg: KzConfig, p: Plan) {
   const V = cfg.visual_details, b = p.body;
@@ -107,10 +133,22 @@ export function extraBoxes(cfg: KzConfig, p: Plan, withTractor: boolean): Box3[]
     const f = forcedSteerAt(cfg, p);
     box('steer:master', f.mx1 - 0.72, f.mx1 + 0.02, f.my - 0.055, f.my + 0.055, f.mz - 0.055, f.mz + 0.19);
     box('steer:accumulators', f.ax - 0.075, f.ax + 0.275, f.ay, f.ay + 0.185, f.az - 0.075, f.az + 0.075);
+    // zona de ejes: unidad de centrado, caños del larguero y cilindros esclavos
+    const fa = forcedSteerAxles(cfg, p);
+    box('steer:unit', fa.ux - fa.uw / 2, fa.ux + fa.uw / 2, fa.uy0, fa.uy1, fa.uz - 0.08, fa.uz + 0.08);
+    box('steer:pipes', fa.pipeX0, fa.pipeX1, fa.pipeY - 0.014, fa.pipeY + 0.058, fa.pipeZ - 0.013, fa.pipeZ + 0.013);
+    fa.steered.forEach((a, i) => box(`steer:slave:${i}`, a.x + fa.sx - 0.05, a.x + fa.sx + 0.05, fa.sy - 0.05, fa.sy + 0.05, -(fa.zz - 0.03), fa.zz - 0.03));
     if (withTractor) {
       at('steer:ball', [f.ball[0] - 0.02, f.ball[1] + 0.01, f.ball[2]], 0.05, 0.03, 0.04);
       seg('steer:rod', [f.ball[0] - 0.05, f.ball[1], f.ball[2]], [f.mx1 + 0.02, f.my, f.mz], 0.016, 0.2, 0.9);
     }
+  }
+
+  // juego de cardanes apoyado en su horquilla cuando no hay tractor
+  if (p.shaft && !withTractor) {
+    const ps = parkedShaft(cfg, p);
+    box('shaft:parked', ps.a[0] + 0.02, ps.e[0], ps.e[1] - 0.08, ps.a[1] + 0.08, -0.08, 0.08);
+    box('shaft:cradle', ps.cx - 0.03, ps.cx + 0.03, ps.baseY + 0.02, Math.min(ps.cy - 0.09, ps.e[1] - 0.08), -0.03, 0.03);
   }
 
   if (r.unit === 'reloading_auger') {

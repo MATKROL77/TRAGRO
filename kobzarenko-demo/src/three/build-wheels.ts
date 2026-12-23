@@ -19,7 +19,7 @@ type Prof = [number, number][];
  * Cuerpo de revolución alrededor del eje Z: perfil [radio, posición axial]. Sin `flip` la cara de afuera queda a la
  * izquierda del recorrido (un perfil que va del flanco +Z a la banda y al flanco −Z mira hacia afuera).
  */
-function revolve(prof: Prof, segs: number, o: { flip?: boolean; color?: RGB; uv?: (t: number, phi: number) => [number, number] } = {}): BufferGeometry {
+function revolve(prof: Prof, segs: number, o: { flip?: boolean; color?: RGB; uv?: (t: number, phi: number) => [number, number]; axial?: (j: number, i: number) => number } = {}): BufferGeometry {
   const n = prof.length, pos: number[] = [], nor: number[] = [], uv: number[] = [], col: number[] = [], idx: number[] = [];
   const sg = o.flip ? -1 : 1, c = o.color ?? [1, 1, 1];
   for (let i = 0; i <= segs; i++) {
@@ -28,7 +28,7 @@ function revolve(prof: Prof, segs: number, o: { flip?: boolean; color?: RGB; uv?
       const a = prof[Math.max(0, j - 1)], b = prof[Math.min(n - 1, j + 1)];
       const dr = b[0] - a[0], da = b[1] - a[1], L = Math.hypot(dr, da) || 1;
       const nr = (-da / L) * sg, na = (dr / L) * sg;
-      pos.push(prof[j][0] * cs, prof[j][0] * sn, prof[j][1]);
+      pos.push(prof[j][0] * cs, prof[j][0] * sn, prof[j][1] + (o.axial ? o.axial(j, i) : 0));
       nor.push(nr * cs, nr * sn, na);
       const q = o.uv ? o.uv(j / (n - 1), phi) : [i / segs, j / (n - 1)];
       uv.push(q[0], q[1]);
@@ -123,6 +123,36 @@ export function tyreGeometry(r: number, w: number, rim: number, segs: number): B
       const a1 = s * hw * 0.62, a2 = s * hw * 0.2;
       parts.push(placeLug(lug(pitch * r * 0.66, hw * 0.44, td + 0.004, 0.25), phi, rho(a1), a1, s * 0.42));
       parts.push(placeLug(lug(pitch * r * 0.6, hw * 0.34, td + 0.004, 0.25), phi + pitch * 0.5, rho(a2), a2, s * 0.5));
+    }
+    return join(parts);
+  });
+}
+
+/**
+ * Cubierta de ruta (camión): banda con cuatro surcos longitudinales en zigzag y cortes en los hombros, sin tacos.
+ * `r` es el radio exterior.
+ */
+export function roadTyreGeometry(r: number, w: number, rim: number, segs: number): BufferGeometry {
+  return cached(`rd|${r.toFixed(3)}|${w.toFixed(3)}|${rim.toFixed(3)}|${segs}`, () => {
+    const crown = 0.01, hw = w / 2, te = hw * 0.885, gd = 0.014, gw = 0.055;
+    const [sideA, flat, sideB] = carcass(r, w, rim, segs, crown, segs >= 24 ? 7 : 5);
+    flat.dispose();
+    const R = (k: number) => r - crown * k * k;
+    // perfil de hombro a hombro; los cantos van duplicados para que el surco quede de arista viva
+    const prof: Prof = [[R(1), te]], inner: boolean[] = [false];
+    for (const kg of [0.62, 0.21, -0.21, -0.62]) {
+      const a = kg + gw, b = kg - gw;
+      for (const [rr, k] of [[R(a), a], [R(a), a], [R(a) - gd, a - gw * 0.35], [R(a) - gd, a - gw * 0.35], [R(b) - gd, b + gw * 0.35], [R(b) - gd, b + gw * 0.35], [R(b), b], [R(b), b]] as [number, number][]) { prof.push([rr, k * te]); inner.push(true); }
+    }
+    prof.push([R(1), -te]); inner.push(false);
+    // zigzag: los surcos se corren a un lado y al otro cada paso
+    const n = segs, zig = Math.min(0.012, w * 0.03);
+    const tread = revolve(prof, n, { uv: (_t, phi) => [(phi / (Math.PI * 2)) * 2, 0.1], axial: (j, i) => (inner[j] ? (i % 2 ? zig : -zig) : 0) });
+    const parts = [sideA, tread, sideB].map((g) => { g.deleteAttribute('color'); return g; });
+    // cortes de hombro: tacos bajos y anchos a cada lado, alternados
+    const m = Math.round(n * 1.5), pitch = (2 * Math.PI) / m;
+    for (let i = 0; i < m; i++) for (const s of [-1, 1]) {
+      parts.push(placeLug(lug(pitch * r * 0.62, hw * 0.12, 0.012, 0.3), (i + (s > 0 ? 0.5 : 0)) * pitch, r - crown - 0.02, s * hw * 0.89, 0));
     }
     return join(parts);
   });

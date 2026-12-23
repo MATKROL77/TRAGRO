@@ -1,0 +1,122 @@
+{
+  "name": "75-envio-real-1",
+  "checks": 12,
+  "failed": 1,
+  "seconds": 25,
+  "fails": [
+    {
+      "label": "la confirmación muestra el total de la configuración (€79,100)",
+      "detail": "Thank you, your order has been sent Kobzarenko will contact you shortly. ORDER REFERENCE b53996e1-8dfd-40be-a2d9-3f906b52a9c1 Configuration no. KZ-PV6C3GS What happens next Kobzarenko receives this configuration with its indicative price. A sales representative checks it and contacts you at audit@example.com with a confirmed offer. Keep the reference and the PDF: quote them if you contact Kobzarenko about this order. Copy reference Download PDF Close"
+    }
+  ],
+  "notes": [
+    {
+      "text": "cuerpo enviado (sin datos personales reales)",
+      "data": {
+        "keys": [
+          "config",
+          "configNumber",
+          "contact",
+          "clientTotal",
+          "locale",
+          "userAgent"
+        ],
+        "config": {
+          "model": "TZP-39",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_50_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "clientTotal": 79100,
+        "extra": {
+          "configNumber": "KZ-PV6C3GS",
+          "clientTotal": 79100,
+          "locale": "en-US",
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.112 Safari/537.36"
+        }
+      }
+    },
+    {
+      "text": "cabeceras de la respuesta",
+      "data": {
+        "date": "Wed, 23 Dec 2026 11:52:59 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=R5tRyljW1i64P2Zrszn8utuJAQZcGN1du9OEA3daOaxtG%2FGazk5mX%2FW%2BXXg%2B%2BSEMAuteX88ZX%2FTvGjKDn0qkH%2FudfiEUv5qEyxjrDA9VR3n0IRAY4d4fjw4hx7%2BsaYN71aUYVfpSM1Q9RgzM5Nl21%2BJmvisdB1CSBET0RxweZT3Fjw%3D%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "server": "cloudflare",
+        "cf-ray": "a6e729cc6bb60056-ORD",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "content-length": "73"
+      }
+    },
+    {
+      "text": "pantalla",
+      "data": {
+        "doneVisible": true,
+        "doneText": "Thank you, your order has been sent Kobzarenko will contact you shortly. ORDER REFERENCE b53996e1-8dfd-40be-a2d9-3f906b52a9c1 Configuration no. KZ-PV6C3GS What happens next Kobzarenko receives this configuration with its indicative price. A sales representative checks it and contacts you at audit@example.com with a confirmed offer. Keep the reference and the PDF: quote them if you contact Kobzarenko about this order. Copy reference Download PDF Close",
+        "ref": "b53996e1-8dfd-40be-a2d9-3f906b52a9c1",
+        "next": [
+          "Kobzarenko receives this configuration with its indicative price.",
+          "A sales representative checks it and contacts you at audit@example.com with a confirmed offer.",
+          "Keep the reference and the PDF: quote them if you contact Kobzarenko about this order."
+        ],
+        "formStatus": "Sending…",
+        "formVisible": false
+      }
+    }
+  ],
+  "net": [
+    {
+      "status": 201,
+      "headers": {
+        "date": "Wed, 23 Dec 2026 11:52:59 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=R5tRyljW1i64P2Zrszn8utuJAQZcGN1du9OEA3daOaxtG%2FGazk5mX%2FW%2BXXg%2B%2BSEMAuteX88ZX%2FTvGjKDn0qkH%2FudfiEUv5qEyxjrDA9VR3n0IRAY4d4fjw4hx7%2BsaYN71aUYVfpSM1Q9RgzM5Nl21%2BJmvisdB1CSBET0RxweZT3Fjw%3D%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "server": "cloudflare",
+        "cf-ray": "a6e729cc6bb60056-ORD",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "content-length": "73"
+      },
+      "text": "{\"id\":\"b53996e1-8dfd-40be-a2d9-3f906b52a9c1\",\"configNumber\":\"KZ-PV6C3GS\"}",
+      "sentBody": {
+        "config": {
+          "model": "TZP-39",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_50_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "configNumber": "KZ-PV6C3GS",
+        "contact": {
+          "name": "Audit Test",
+          "company": "AUDIT TEST",
+          "email": "audit@example.com",
+          "phone": "",
+          "country": "Argentina",
+          "message": "Auditoría funcional ronda 2, envío de prueba 1. Ignorar.",
+          "consent": true,
+          "website": ""
+        },
+        "clientTotal": 79100,
+        "locale": "en-US",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.112 Safari/537.36"
+      },
+      "originalTotal": 79100
+    }
+  ],
+  "sent": 1
+}

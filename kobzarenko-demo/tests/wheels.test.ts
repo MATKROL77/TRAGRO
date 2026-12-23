@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BoxGeometry, Group, InstancedMesh, Matrix4, MeshBasicMaterial, Vector3 } from 'three';
-import { spinWheels, tyrePair, wheelPair } from '../src/three/build-wheels';
+import { roadTyreGeometry, spinWheels, tyreGeometry, tyrePair, wheelPair } from '../src/three/build-wheels';
 
 /** Rueda instanciada como las arma el kit: pose de reposo y radio de rodadura en userData.wheel. */
 function wheels(base: Matrix4[], r: number): InstancedMesh {
@@ -54,5 +54,26 @@ describe('giro de las ruedas', () => {
     const base = wheelPair(0, 0.6, 1.1, 0.2), im = wheels(base, 0.6), root = new Group().add(im);
     spinWheels(root, 0.6 * Math.PI);
     for (let i = 0; i < 2; i++) expect(top(im, i, base[i]).y).toBeCloseTo(-1, 5);
+  });
+});
+
+describe('cubierta de ruta del camión', () => {
+  it('respeta el radio y el ancho, y no lleva los tacos de la cubierta agrícola', () => {
+    const r = 0.52, w = 0.3, g = roadTyreGeometry(r, w, r * 0.56, 18);
+    g.computeBoundingBox();
+    const bb = g.boundingBox!;
+    expect(bb.max.x).toBeGreaterThan(r - 0.02);
+    expect(bb.max.x).toBeLessThanOrEqual(r + 1e-6);
+    expect(bb.max.z).toBeLessThanOrEqual(w / 2 + 0.012);
+    expect(bb.min.z).toBeCloseTo(-bb.max.z, 5);
+    // banda con surcos: hay puntos de la banda hundidos respecto del radio exterior
+    const pos = g.attributes.position;
+    let grooves = 0;
+    for (let i = 0; i < pos.count; i++) {
+      const rr = Math.hypot(pos.getX(i), pos.getY(i));
+      if (Math.abs(pos.getZ(i)) < w * 0.35 && rr < r - 0.012 && rr > r - 0.022) grooves++;
+    }
+    expect(grooves).toBeGreaterThan(18 * 4);
+    expect(g).not.toBe(tyreGeometry(r, w, r * 0.56, 18));
   });
 });

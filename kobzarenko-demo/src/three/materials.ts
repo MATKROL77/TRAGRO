@@ -1,16 +1,16 @@
 // Biblioteca de materiales compartidos. Colores publicados: cfg.shared.paint (RAL 6003 / RAL 7016);
 // el resto: visual_details.colors (colores de escena, supuestos).
-import { Color, DoubleSide, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector4, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, type Material, type Texture } from 'three';
+import { Color, DoubleSide, type Scene, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector4, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, type Material, type Texture } from 'three';
 import type { KzConfig } from '../config/types';
 import { DecalAtlas } from './decals';
 import { addAntiTile, addDirt, addEdgeWear, addPaintGrain, addMacroVariation, addRadialFade, patchMaterial } from './patch';
 import type { LoadKind } from './plan';
 import type { TierSettings } from './quality';
-import { beltTexture, fanTexture, gridAlpha, noiseTexture, plateTexture, radialFade, radialShadow, scaleTexture, tyreTexture, floorPlateTexture } from './textures';
+import { beltRubberTexture, expandedMetalAlpha, fanTexture, gridAlpha, noiseTexture, plateTexture, radialFade, radialShadow, scaleTexture, tyreTexture, floorPlateTexture } from './textures';
 
 export type MatKey =
   | 'body' | 'frame' | 'bedSteel' | 'steel' | 'chrome' | 'rubber' | 'tyre' | 'tyreAg' | 'rim' | 'rimTractor' | 'scale' | 'red' | 'amber' | 'lens'
-  | 'plate' | 'mesh' | 'grating' | 'tarp' | 'belt' | 'tractorBody' | 'tractorDark' | 'glass' | 'lampGlass' | 'ptoGuard' | 'beacon' | 'load' | 'ground' | 'field'
+  | 'plate' | 'mesh' | 'grating' | 'wallPlate' | 'tarp' | 'belt' | 'tractorBody' | 'tractorDark' | 'glass' | 'lampGlass' | 'ptoGuard' | 'beacon' | 'load' | 'ground' | 'field'
   | 'shadow' | 'dimLine' | 'tree' | 'fan' | 'decal' | 'sign' | 'seat';
 
 export class MaterialLib {
@@ -22,6 +22,9 @@ export class MaterialLib {
   readonly decals: DecalAtlas;
   private tyreMaps = new Map<string, Texture>();
   private readonly tyreSize: number;
+  /** Polvo de las ruedas: 1 en el campo, 0 en el estudio (cubiertas y llantas limpias). */
+  private readonly wheelDirt = { value: 1 };
+  private studioAuto = true;
 
   constructor(private readonly cfg: KzConfig, tier: TierSettings, private readonly onTextureUpdate: () => void) {
     const V = cfg.visual_details.colors, P = cfg.shared.paint, F = cfg.visual_details.field;
@@ -40,7 +43,7 @@ export class MaterialLib {
     grassMap.repeat.set(1 / 6, 1 / 6);
     const loadMap = tex(noiseTexture(Math.min(s, 512), 9, { contrast: 1.5, speckles: 2600, speckleSize: 2.6 }));
     loadMap.repeat.set(0.9, 0.9);
-    const belt = tex(beltTexture(Math.min(s, 512)));
+    const belt = tex(beltRubberTexture(Math.min(s, 512)));
     belt.repeat.set(1 / 1.2, 1);
     this.tyreSize = Math.max(512, Math.min(1024, s * 2));
     const block = this.tyreMap(cfg.shared.tyres[String(cfg.defaults.tyres)]?.label ?? '');
@@ -51,8 +54,7 @@ export class MaterialLib {
     const atlas = this.decals.texture;
     const meshAlpha = tex(gridAlpha(Math.min(s, 512), 14, 0.2));
     meshAlpha.repeat.set(3, 1);
-    const gratingAlpha = tex(gridAlpha(128, 8, 0.3));
-    gratingAlpha.repeat.set(6, 2);
+    const gratingAlpha = tex(expandedMetalAlpha(tier.tier === 'low' ? 128 : 256));
 
     this.m = {
       // pintura del remolque: semibrillante, con suciedad por altura y desgaste de cantos
@@ -74,9 +76,12 @@ export class MaterialLib {
       plate: std('#ffffff', 0.45, 0, { map: tex(plateTexture(256)) }),
       // mallas: mezcla con el alfa promediado por los mipmaps (con corte por alfa hacían muaré de lejos)
       mesh: std(V.mesh, 0.55, 0.5, { alphaMap: meshAlpha, transparent: true, alphaTest: 0.04, depthWrite: false, side: DoubleSide }),
-      grating: std(V.steel, 0.5, 0.65, { alphaMap: gratingAlpha, transparent: true, alphaTest: 0.04, depthWrite: false, side: DoubleSide }),
+      // piso de la plataforma: metal desplegado opaco, recortado por alfa (UV métrico, baldosa de 0,24 m)
+      grating: std(V.steel, 0.58, 0.6, { alphaMap: gratingAlpha, alphaTest: 0.34, side: DoubleSide }),
+      // chapa de la pared corrediza: un gris más claro que el bastidor, para que marcos y nervios se lean
+      wallPlate: std('#' + new Color(P.frame_tailgate.screen).lerp(new Color(V.steel), 0.4).getHexString(), 0.56, 0.25),
       tarp: std(V.tarp, 0.8, 0, { side: DoubleSide }),
-      belt: std(V.belt, 0.92, 0, { map: belt }),
+      belt: std(V.belt, 0.9, 0, { map: belt, bumpMap: belt, bumpScale: 2.2 }),
       tractorBody: paint(V.tractor_body, 0.4, 0.12, 0.7, 0.16),
       tractorDark: std(V.tractor_dark, 0.55, 0.35),
       // vidrio tintado: refleja el cielo y deja adivinar el interior
@@ -102,9 +107,19 @@ export class MaterialLib {
     addDirt(this.m.body as MeshStandardMaterial, { top: 1.6, bottom: 0.3, amount: 0.34 });
     addDirt(this.m.frame as MeshStandardMaterial, { top: 1.3, bottom: 0.1, amount: 0.38 });
     addDirt(this.m.tractorBody as MeshStandardMaterial, { top: 1.5, bottom: 0.3, amount: 0.3 });
-    addDirt(this.m.rim as MeshStandardMaterial, { top: 1.2, bottom: 0, amount: 0.3 });
-    addDirt(this.m.tyre as MeshStandardMaterial, { top: 0.9, bottom: 0, amount: 0.5, color: [0.2, 0.17, 0.12] });
-    addDirt(this.m.tyreAg as MeshStandardMaterial, { top: 1.2, bottom: 0, amount: 0.5, color: [0.2, 0.17, 0.12] });
+    const k = this.wheelDirt;
+    addDirt(this.m.rim as MeshStandardMaterial, { top: 1.2, bottom: 0, amount: 0.3, k });
+    addDirt(this.m.tyre as MeshStandardMaterial, { top: 0.9, bottom: 0, amount: 0.5, color: [0.2, 0.17, 0.12], k });
+    addDirt(this.m.tyreAg as MeshStandardMaterial, { top: 1.2, bottom: 0, amount: 0.5, color: [0.2, 0.17, 0.12], k });
+    // la escena no avisa del ambiente a esta librería: se deduce del fondo de respaldo (en el estudio es el color
+    // `studio.bottom`), justo antes de dibujar cada rueda. `setStudio` lo fija a mano y apaga la deducción.
+    const studioHex = new Color(cfg.visual_details.studio.bottom).getHex();
+    const sense = (_r: unknown, scene: Scene) => {
+      if (!this.studioAuto) return;
+      const bg = scene.background as Color | null;
+      if (bg && bg.isColor) k.value = bg.getHex() === studioHex ? 0 : 1;
+    };
+    for (const key of ['rim', 'tyre', 'tyreAg'] as const) this.m[key].onBeforeRender = sense;
     addMacroVariation(this.m.field as MeshStandardMaterial, { scale: 70, amount: 0.7, tint: [0.42, 0.38, 0.26] });
     addAntiTile(this.m.field as MeshStandardMaterial);
     addRadialFade(this.m.field as MeshStandardMaterial, this.fieldFade);
@@ -126,6 +141,12 @@ export class MaterialLib {
     const V = this.cfg.visual_details.colors;
     (this.m.load as MeshStandardMaterial).color.set(V[`load_${kind}`]);
     (this.m.fan as MeshStandardMaterial).color.set(V.load_manure);
+  }
+
+  /** Ambiente de estudio: ruedas limpias, sin el polvo del campo. */
+  setStudio(on: boolean): void {
+    this.studioAuto = false;
+    this.wheelDirt.value = on ? 0 : 1;
   }
 
   private tyreMap(label: string): Texture {

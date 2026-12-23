@@ -1,0 +1,206 @@
+{
+  "name": "118-resumen-teclado2",
+  "checks": 12,
+  "failed": 8,
+  "seconds": 93,
+  "fails": [
+    {
+      "label": "[1366x800 p1] con el foco donde lo deja la app al abrir (icon-btn modal-close), AvPág y flechas desplazan el resumen",
+      "detail": {
+        "s0": {
+          "open": true,
+          "st": 0,
+          "sh": 858,
+          "ch": 621,
+          "focus": "icon-btn modal-close",
+          "isBody": false,
+          "tabindex": null,
+          "role": null,
+          "label": null
+        },
+        "s1": {
+          "open": true,
+          "st": 0,
+          "sh": 858,
+          "ch": 621,
+          "focus": "icon-btn modal-close",
+          "isBody": false,
+          "tabindex": null,
+          "role": null,
+          "label": null
+        }
+      }
+    },
+    {
+      "label": "[1366x800 p1] el cuerpo desplazable del diálogo tiene tabindex propio (no depende del navegador)",
+      "detail": {
+        "tabindex": null,
+        "role": null,
+        "label": null
+      }
+    },
+    {
+      "label": "[1366x800 p2] con el foco donde lo deja la app al abrir (icon-btn modal-close), AvPág y flechas desplazan el resumen",
+      "detail": {
+        "s0": {
+          "open": true,
+          "st": 0,
+          "sh": 858,
+          "ch": 621,
+          "focus": "icon-btn modal-close",
+          "isBody": false,
+          "tabindex": null,
+          "role": null,
+          "label": null
+        },
+        "s1": {
+          "open": true,
+          "st": 0,
+          "sh": 858,
+          "ch": 621,
+          "focus": "icon-btn modal-close",
+          "isBody": false,
+          "tabindex": null,
+          "role": null,
+          "label": null
+        }
+      }
+    },
+    {
+      "label": "[1366x800 p2] el cuerpo desplazable del diálogo tiene tabindex propio (no depende del navegador)",
+      "detail": {
+        "tabindex": null,
+        "role": null,
+        "label": null
+      }
+    },
+    {
+      "label": "[1280x720 p1] con el foco donde lo deja la app al abrir (icon-btn modal-close), AvPág y flechas desplazan el resumen",
+      "detail": {
+        "s0": {
+          "open": true,
+          "st": 0,
+          "sh": 858,
+          "ch": 541,
+          "focus": "icon-btn modal-close",
+          "isBody": false,
+          "tabindex": null,
+          "role": null,
+          "label": null
+        },
+        "s1": {
+          "open": true,
+          "st": 0,
+          "sh": 858,
+          "ch": 541,
+          "focus": "icon-btn modal-close",
+          "isBody": false,
+          "tabindex": null,
+          "role": null,
+          "label": null
+        }
+      }
+    },
+    {
+      "label": "[1280x720 p1] el cuerpo desplazable del diálogo tiene tabindex propio (no depende del navegador)",
+      "detail": {
+        "tabindex": null,
+        "role": null,
+        "label": null
+      }
+    },
+    {
+      "label": "[1280x720 p2] con el foco donde lo deja la app al abrir (icon-btn modal-close), AvPág y flechas desplazan el resumen",
+      "detail": {
+        "s0": {
+          "open": true,
+          "st": 0,
+          "sh": 858,
+          "ch": 541,
+          "focus": "icon-btn modal-close",
+          "isBody": false,
+          "tabindex": null,
+          "role": null,
+          "label": null
+        },
+        "s1": {
+          "open": true,
+          "st": 0,
+          "sh": 858,
+          "ch": 541,
+          "focus": "icon-btn modal-close",
+          "isBody": false,
+          "tabindex": null,
+          "role": null,
+          "label": null
+        }
+      }
+    },
+    {
+      "label": "[1280x720 p2] el cuerpo desplazable del diálogo tiene tabindex propio (no depende del navegador)",
+      "detail": {
+        "tabindex": null,
+        "role": null,
+        "label": null
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "[1366x800 p1] Summary con teclado",
+      "data": {
+        "foco0": "icon-btn modal-close",
+        "contenido": "858/621",
+        "trasFlechasConFocoInicial": 0,
+        "tabsHastaElCuerpo": 1,
+        "trasFlechasConFocoEnCuerpo": 80,
+        "tabindex": null,
+        "stops": [
+          "modal-body"
+        ]
+      }
+    },
+    {
+      "text": "[1366x800 p2] Summary con teclado",
+      "data": {
+        "foco0": "icon-btn modal-close",
+        "contenido": "858/621",
+        "trasFlechasConFocoInicial": 0,
+        "tabsHastaElCuerpo": 1,
+        "trasFlechasConFocoEnCuerpo": 80,
+        "tabindex": null,
+        "stops": [
+          "modal-body"
+        ]
+      }
+    },
+    {
+      "text": "[1280x720 p1] Summary con teclado",
+      "data": {
+        "foco0": "icon-btn modal-close",
+        "contenido": "858/541",
+        "trasFlechasConFocoInicial": 0,
+        "tabsHastaElCuerpo": 1,
+        "trasFlechasConFocoEnCuerpo": 80,
+        "tabindex": null,
+        "stops": [
+          "modal-body"
+        ]
+      }
+    },
+    {
+      "text": "[1280x720 p2] Summary con teclado",
+      "data": {
+        "foco0": "icon-btn modal-close",
+        "contenido": "858/541",
+        "trasFlechasConFocoInicial": 0,
+        "tabsHastaElCuerpo": 1,
+        "trasFlechasConFocoEnCuerpo": 120,
+        "tabindex": null,
+        "stops": [
+          "modal-body"
+        ]
+      }
+    }
+  ]
+}

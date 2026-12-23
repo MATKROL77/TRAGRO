@@ -1,0 +1,248 @@
+{
+  "name": "117-resumen-teclado",
+  "checks": 20,
+  "failed": 10,
+  "seconds": 169,
+  "fails": [
+    {
+      "label": "[1366x800 p1] Summary: el cuerpo del diálogo (858 px de contenido en 621 px) se puede desplazar con teclado",
+      "detail": {
+        "s0": {
+          "st": 0,
+          "sh": 858,
+          "ch": 621,
+          "focus": "icon-btn modal-close",
+          "inBody": false,
+          "tabindex": null
+        },
+        "maxSt": 0,
+        "stops": [
+          "quote-button",
+          "action-btn",
+          "cam-btn",
+          "seg-btn",
+          "seg-btn",
+          "tb-btn tb-toggle",
+          "tb-btn tb-toggle",
+          "more-btn"
+        ]
+      }
+    },
+    {
+      "label": "[1366x800 p1] excepción",
+      "detail": "TypeError: Cannot read properties of null (reading 'x')"
+    },
+    {
+      "label": "[1366x800 p2] Summary: el cuerpo del diálogo (858 px de contenido en 621 px) se puede desplazar con teclado",
+      "detail": {
+        "s0": {
+          "st": 0,
+          "sh": 858,
+          "ch": 621,
+          "focus": "icon-btn modal-close",
+          "inBody": false,
+          "tabindex": null
+        },
+        "maxSt": 0,
+        "stops": [
+          "quote-button",
+          "action-btn",
+          "cam-btn",
+          "seg-btn",
+          "seg-btn",
+          "tb-btn tb-toggle",
+          "tb-btn tb-toggle",
+          "more-btn"
+        ]
+      }
+    },
+    {
+      "label": "[1366x800 p2] excepción",
+      "detail": "TypeError: Cannot read properties of null (reading 'x')"
+    },
+    {
+      "label": "[1280x720 p1] Summary: el cuerpo del diálogo (858 px de contenido en 541 px) se puede desplazar con teclado",
+      "detail": {
+        "s0": {
+          "st": 0,
+          "sh": 858,
+          "ch": 541,
+          "focus": "icon-btn modal-close",
+          "inBody": false,
+          "tabindex": null
+        },
+        "maxSt": 0,
+        "stops": [
+          "quote-button",
+          "action-btn",
+          "cam-btn",
+          "seg-btn",
+          "seg-btn",
+          "tb-btn tb-toggle",
+          "tb-btn tb-toggle",
+          "more-btn"
+        ]
+      }
+    },
+    {
+      "label": "[1280x720 p1] excepción",
+      "detail": "TypeError: Cannot read properties of null (reading 'x')"
+    },
+    {
+      "label": "[1280x720 p2] Summary: el cuerpo del diálogo (858 px de contenido en 541 px) se puede desplazar con teclado",
+      "detail": {
+        "s0": {
+          "st": 0,
+          "sh": 858,
+          "ch": 541,
+          "focus": "icon-btn modal-close",
+          "inBody": false,
+          "tabindex": null
+        },
+        "maxSt": 0,
+        "stops": [
+          "quote-button",
+          "action-btn",
+          "cam-btn",
+          "seg-btn",
+          "seg-btn",
+          "tb-btn tb-toggle",
+          "tb-btn tb-toggle",
+          "more-btn"
+        ]
+      }
+    },
+    {
+      "label": "[1280x720 p2] excepción",
+      "detail": "TypeError: Cannot read properties of null (reading 'x')"
+    },
+    {
+      "label": "[p1] los grupos de opciones tienen nombre accesible",
+      "detail": [
+        {
+          "tag": "FIELDSET",
+          "role": null,
+          "name": null
+        },
+        {
+          "tag": "DIV",
+          "role": "radiogroup",
+          "name": "Model"
+        },
+        {
+          "tag": "FIELDSET",
+          "role": null,
+          "name": null
+        },
+        {
+          "tag": "DIV",
+          "role": "radiogroup",
+          "name": "Rear unit"
+        },
+        {
+          "tag": "FIELDSET",
+          "role": null,
+          "name": "PTO drive"
+        },
+        {
+          "tag": "FIELDSET",
+          "role": null,
+          "name": null
+        },
+        {
+          "tag": "DIV",
+          "role": "radiogroup",
+          "name": "Cover system"
+        },
+        {
+          "tag": "FIELDSET",
+          "role": null,
+          "name": null
+        },
+        {
+          "tag": "DIV",
+          "role": "radiogroup",
+          "name": "Tyres"
+        },
+        {
+          "tag": "DIV",
+          "role": "radiogroup",
+          "name": "Suspension"
+        }
+      ]
+    },
+    {
+      "label": "[p2] los grupos de opciones tienen nombre accesible",
+      "detail": [
+        {
+          "tag": "FIELDSET",
+          "role": null,
+          "name": null
+        },
+        {
+          "tag": "DIV",
+          "role": "radiogroup",
+          "name": "Model"
+        },
+        {
+          "tag": "FIELDSET",
+          "role": null,
+          "name": null
+        },
+        {
+          "tag": "DIV",
+          "role": "radiogroup",
+          "name": "Rear unit"
+        },
+        {
+          "tag": "FIELDSET",
+          "role": null,
+          "name": "PTO drive"
+        },
+        {
+          "tag": "FIELDSET",
+          "role": null,
+          "name": null
+        },
+        {
+          "tag": "DIV",
+          "role": "radiogroup",
+          "name": "Cover system"
+        },
+        {
+          "tag": "FIELDSET",
+          "role": null,
+          "name": null
+        },
+        {
+          "tag": "DIV",
+          "role": "radiogroup",
+          "name": "Tyres"
+        },
+        {
+          "tag": "DIV",
+          "role": "radiogroup",
+          "name": "Suspension"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "text": "[p1] zoom 400 % (320×256): alto ocupado por elementos fijos",
+      "data": {
+        "inicio": "0/256",
+        "paso2": "0/256",
+        "fx": []
+      }
+    },
+    {
+      "text": "[p2] zoom 400 % (320×256): alto ocupado por elementos fijos",
+      "data": {
+        "inicio": "0/256",
+        "paso2": "0/256",
+        "fx": []
+      }
+    }
+  ]
+}

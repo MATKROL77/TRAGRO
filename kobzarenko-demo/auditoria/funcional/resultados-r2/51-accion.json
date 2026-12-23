@@ -1,8 +1,8 @@
 {
   "name": "51-accion",
-  "checks": 11,
-  "failed": 1,
-  "seconds": 80,
+  "checks": 95,
+  "failed": 5,
+  "seconds": 1060,
   "fails": [
     {
       "label": "[tailgate] la secuencia corre y termina sola",
@@ -10,12 +10,113 @@
         "n": 4,
         "fin": "done"
       }
+    },
+    {
+      "label": "[manure_spreader] la secuencia corre y termina sola",
+      "detail": {
+        "n": 4,
+        "fin": "done"
+      }
+    },
+    {
+      "label": "[beet_clamp] la secuencia corre y termina sola",
+      "detail": {
+        "n": 4,
+        "fin": "done"
+      }
+    },
+    {
+      "label": "[beet_reloader] la secuencia corre y termina sola",
+      "detail": {
+        "n": 4,
+        "fin": "done"
+      }
+    },
+    {
+      "label": "F-020: tope de zoom hacia afuera (39.9 m; partida 22.2 m)",
+      "detail": {
+        "d0": 22.185702603253294,
+        "dOut": 39.92104958540044,
+        "dIn": 3.497055904614623,
+        "frameOut": {
+          "free": [
+            0,
+            290,
+            946,
+            599
+          ],
+          "subject": [
+            260,
+            367,
+            716,
+            522
+          ],
+          "preset": null
+        }
+      }
     }
   ],
   "notes": [
     {
       "text": "[tailgate] la cámara vuelve a la vista de partida (distancia al punto inicial, m)",
       "data": 44.1
+    },
+    {
+      "text": "[reloading_auger] la cámara vuelve a la vista de partida (distancia al punto inicial, m)",
+      "data": 0
+    },
+    {
+      "text": "[manure_spreader] la cámara vuelve a la vista de partida (distancia al punto inicial, m)",
+      "data": 36.9
+    },
+    {
+      "text": "[manure_spreader_discs] la cámara vuelve a la vista de partida (distancia al punto inicial, m)",
+      "data": 0
+    },
+    {
+      "text": "[beet_clamp] la cámara vuelve a la vista de partida (distancia al punto inicial, m)",
+      "data": 0
+    },
+    {
+      "text": "[beet_reloader] la cámara vuelve a la vista de partida (distancia al punto inicial, m)",
+      "data": 0
+    },
+    {
+      "text": "cambiar de equipo a mitad: estado de la secuencia",
+      "data": {
+        "state": "idle",
+        "hud": true,
+        "main": "Stage 1: front wall and floor push the load · 40 m³"
+      }
+    },
+    {
+      "text": "abrir Summary con la secuencia corriendo",
+      "data": {
+        "state": "playing",
+        "hud": false
+      }
+    },
+    {
+      "text": "ocultar el tractor con un equipo a toma de fuerza",
+      "data": {
+        "tr": {
+          "dis": "false",
+          "pressed": "true"
+        },
+        "tr2": {
+          "pressed": "false",
+          "sel": true,
+          "toasts": []
+        }
+      }
+    },
+    {
+      "text": "«See it in action» con el tractor oculto",
+      "data": {
+        "state": "playing",
+        "main": "Opening the rear gate · 46 m³",
+        "tractor": "false"
+      }
     }
   ]
 }

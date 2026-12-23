@@ -2199,6 +2199,8 @@
       "tyre_d": 1.04,
       "tyre_w": 0.3,
       "side_gap": 0.5,
+      "side_back": 2.2,
+      "side_inset": 0.4,
       "reloader_back": 1.2,
       "drive_in": 9,
       "fill": 0.82
@@ -2233,25 +2235,32 @@
           "fill": 0.97
         },
         "drop_pile": {
-          "az": -120,
-          "el": 14,
-          "az_portrait": -135,
-          "el_portrait": 17,
-          "fill": 0.92
+          "az": -112,
+          "el": 12,
+          "az_portrait": -112,
+          "el_portrait": 12,
+          "fill": 0.96
         },
         "drop_receiver": {
-          "az": -146,
-          "el": 34,
-          "az_portrait": -155,
+          "az": -108,
+          "el": 16,
+          "az_portrait": -108,
+          "el_portrait": 16,
+          "fill": 0.96
+        },
+        "drop_receiver_side": {
+          "az": -100,
+          "el": 38,
+          "az_portrait": -100,
           "el_portrait": 38,
-          "fill": 0.92
+          "fill": 0.96
         },
         "drop_fan": {
-          "az": -152,
-          "el": 24,
-          "az_portrait": -168,
-          "el_portrait": 30,
-          "fill": 0.95
+          "az": -110,
+          "el": 15,
+          "az_portrait": -110,
+          "el_portrait": 15,
+          "fill": 0.96
         }
       },
       "dolly": 0.07,

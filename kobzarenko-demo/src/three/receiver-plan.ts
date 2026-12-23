@@ -34,8 +34,10 @@ export function receiverPlan(cfg: KzConfig, unit: RearUnit, outlet: P3, trailerH
   if (side) {
     // al costado: la boca queda sobre la caja, y entre camión y remolque queda un paso
     const sd = outlet.z < 0 ? -1 : 1;
-    z = sd * Math.max(Math.abs(outlet.z) + 0.25, trailerHalfW + R.side_gap + hw);
-    x = outlet.x;
+    // lo más afuera que deja la boca (que cae `side_inset` adentro del borde de la caja): más aire entre los dos
+    z = sd * Math.max(Math.abs(outlet.z) + hw - R.side_inset, trailerHalfW + R.side_gap + hw);
+    // la boca cae sobre el tercio delantero de la caja: el camión queda más atrás y tapa menos al acoplado
+    x = outlet.x - R.side_back;
     facing = 1;
   } else {
     // detrás, de culata: la punta de la cinta queda sobre el tercio delantero de la caja
