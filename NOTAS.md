@@ -151,3 +151,30 @@ Sobre lo que no pude verificar acá:
 - **Analítica**: qué opciones se eligen más y dónde se abandona.
 - **Modo exposición sin conexión** (PWA) y kiosco táctil.
 - **Catálogo multimarca / concesionarios**: un despliegue por concesionario con su contacto y sus precios.
+
+## 7. Desvíos respecto del estándar Umbral
+
+Referencia: doc "Umbral – Base y estándares" y `docs/fabrica/MANUAL.md`. Orden de prioridad: lo que pida Matías en el momento, después ese doc, después el MANUAL. Este configurador es anterior al estándar y es una de las dos referencias de las que salió. Por decisión de Matías (21-dic-2026) **la demo general de semirremolques queda como está y el largo legal no se toca**: lo que sigue se anota, no se corrige, salvo pedido expreso.
+
+Revisado el 23-dic-2026 contra el código y la URL pública (versión `aa9ad31`).
+
+| Qué pide el estándar | Cómo está acá |
+|---|---|
+| Base de código de fibo (TypeScript sin framework) | React + React Three Fiber + Zustand. No se migra. |
+| JS inicial ≤ 60 KB gzip, 3D aparte ≤ 280 KB | Inicial 309 KB (app) + 77 KB (postprocesado); three.js 204 KB aparte. |
+| Draw calls ≤ 150 | Estudio ≈ 122; con tractor o en la Ruta en calidad alta llega a 153–211. |
+| Sin "precio orientativo" | La tarjeta dice "Precio orientativo" y la leyenda "Precio orientativo sin IVA. Sujeto a confirmación del fabricante."; también "Total orientativo" (Resumen), "Cotización orientativa" (PDF) y el mensaje de la consulta. |
+| Botón principal "Enviar pedido" | **Cumple** desde el 22-dic (botón y título del formulario). El texto de introducción del formulario y otros textos siguen hablando de "cotización". |
+| Formulario al servidor (Worker + base de pedidos, antispam, límite de envíos) | Sin servidor: abre WhatsApp (`wa.me`) o el mail con todo precargado. No hay `POST /api`, ni base, ni honeypot, ni límite. |
+| Sin `<select>` nativo | Quedan tres: idioma (encabezado), provincia (formulario) y un selector del panel de Datos técnicos. |
+| Leyenda DEMO visible en el encabezado | El chip "Valores de demostración" existe pero está oculto por CSS. La marca es la genérica Umbral_exp. |
+| Demo sin indexar (meta `noindex`, `X-Robots-Tag`, `robots.txt` con `Disallow: /`) | No tiene ninguna de las tres. |
+| Recordar la última configuración en el navegador | No está (solo el link compartible). |
+| Recuperación si se pierde el contexto de la placa de video | No está: no hay manejo de `webglcontextlost`. Sí hay pantalla para equipos sin WebGL. |
+| Service worker para recargas sin red | No hay. |
+| Gancho de pruebas completo (`set`, `state`, `look`, `collisions`, `action`…) | Solo `window.__store` (el estado) y los contadores del benchmark. |
+| Entregables FICHA y SUPUESTOS | No existen como archivos: lo publicado / estimado / supuesto está en la sección 1 de estas notas y en `DECISIONES.md`. |
+| Link con `?v=<versión>` | Los informes viejos traen el link sin versión. Desde el 23-dic se pasa con `?v=<commit publicado>`. |
+| 60 fps en compu, 30 en celular | Sin certificar (ver sección 3): nunca hubo placa de video real ni celular físico. |
+
+Lo que sí coincide con el estándar: tarjeta de precio flotante, barra flotante del visor en una fila, comparador, pestañas Configurar / Datos técnicos, pasos numerados, barra inferior fija en celular, precio en vivo con desglose, reglas con autoajuste y motivo, link compartible, Resumen, "Ver en acción", escenas Estudio / Exterior / Ruta, pantalla de carga, calidad por niveles, textos desde JSON, modelos propios, HDRI y AgX, recursos CC0 con créditos.
