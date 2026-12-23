@@ -301,7 +301,7 @@ El precio del configurador es el precio: los textos visibles no hablan de cotiza
 ## Desvíos respecto del estándar Umbral ("Umbral – Base y estándares")
 
 - Código 3D: 281 KB gzip (el estándar dice ≤ 280; el presupuesto del proyecto es 300).
-- Tonemapping Neutral (el estándar pide AgX): pendiente de la mejora de calidad visual en curso.
+- Tonemapping Neutral (Khronos PBR Neutral) en vez de AgX: probado el 23-dic, AgX desatura la pintura y la aleja de las muestras RAL/fibo (ΔE en Site: amarillo fibo 0,7 → 37, rojo tráfico 3,9 → 29, azul genciana 5,1 → 15). Neutral está hecho para conservar el color de producto, que acá es dato publicado. Se queda Neutral.
 
 ## Mejora visual (23-dic), parte 1
 
