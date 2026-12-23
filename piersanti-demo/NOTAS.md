@@ -46,3 +46,7 @@ Decisiones, supuestos y desvíos. Fuentes y datos: `docs/piersanti/` (FICHA.md, 
 - Visual: ronda 3 sin bloqueantes ni regresiones; único abierto V-009 (BAJA, máscaras por marca): depende de fotos/planos de Piersanti (SUPUESTOS 16c).
 - Versión publicada y auditada: c7b2a75 (chunk index-BSoDsecu.js).
 - Desvío conocido del manual: JS inicial por encima de 60 KB gzip (base del configurador de sembradoras, elegida por la usuaria).
+
+## Estándar de referencia (desde 23-dic)
+- Orden de prioridad: lo que pida Matías en el momento → doc "Umbral – Base y estándares" → docs/fabrica/MANUAL.md.
+- Desvíos de este proyecto respecto del estándar: JS inicial por encima de 60 KB gzip (base del configurador de sembradoras); máscaras de acople por marca sin forma real (falta dato del cliente, SUPUESTOS 16c); 3 palpadores de altura por ancho (supuesto).
