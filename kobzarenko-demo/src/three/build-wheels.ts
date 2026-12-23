@@ -149,8 +149,8 @@ export function roadTyreGeometry(r: number, w: number, rim: number, segs: number
     const n = segs, zig = Math.min(0.012, w * 0.03);
     const tread = revolve(prof, n, { uv: (_t, phi) => [(phi / (Math.PI * 2)) * 2, 0.1], axial: (j, i) => (inner[j] ? (i % 2 ? zig : -zig) : 0) });
     const parts = [sideA, tread, sideB].map((g) => { g.deleteAttribute('color'); return g; });
-    // cortes de hombro: tacos bajos y anchos a cada lado, alternados
-    const m = Math.round(n * 1.5), pitch = (2 * Math.PI) / m;
+    // cortes de hombro: tacos bajos y anchos a cada lado, alternados (en el nivel bajo no se dibujan)
+    const m = segs >= 24 ? Math.round(n * 1.5) : 0, pitch = (2 * Math.PI) / Math.max(1, m);
     for (let i = 0; i < m; i++) for (const s of [-1, 1]) {
       parts.push(placeLug(lug(pitch * r * 0.62, hw * 0.12, 0.012, 0.3), (i + (s > 0 ? 0.5 : 0)) * pitch, r - crown - 0.02, s * hw * 0.89, 0));
     }

@@ -349,7 +349,7 @@ export function expandedMetalAlpha(size: number): Texture {
  */
 export function beltRubberTexture(size: number): Texture {
   const h = size / 2, [c, ctx] = canvas(size, h), r = rng(23);
-  ctx.fillStyle = 'rgb(196,196,196)';
+  ctx.fillStyle = 'rgb(226,226,226)';
   ctx.fillRect(0, 0, size, h);
   // trama de la lona
   for (let x = 0; x < size; x += 4) { ctx.fillStyle = `rgba(${x % 8 ? 150 : 238},${x % 8 ? 150 : 238},${x % 8 ? 150 : 238},0.3)`; ctx.fillRect(x, 0, 2, h); }

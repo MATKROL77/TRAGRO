@@ -81,7 +81,8 @@ export class MaterialLib {
       // chapa de la pared corrediza: un gris más claro que el bastidor, para que marcos y nervios se lean
       wallPlate: std('#' + new Color(P.frame_tailgate.screen).lerp(new Color(V.steel), 0.4).getHexString(), 0.56, 0.25),
       tarp: std(V.tarp, 0.8, 0, { side: DoubleSide }),
-      belt: std(V.belt, 0.9, 0, { map: belt, bumpMap: belt, bumpScale: 2.2 }),
+      // la goma se enciende apenas con su propia trama: el ramal de retorno queda en sombra y, sin eso, es negro pleno
+      belt: std(V.belt, 0.9, 0, { map: belt, bumpMap: belt, bumpScale: 2.2, emissive: new Color(V.belt), emissiveMap: belt, emissiveIntensity: 1.6 }),
       tractorBody: paint(V.tractor_body, 0.4, 0.12, 0.7, 0.16),
       tractorDark: std(V.tractor_dark, 0.55, 0.35),
       // vidrio tintado: refleja el cielo y deja adivinar el interior

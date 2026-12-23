@@ -2221,11 +2221,11 @@
           "fill": 0.92
         },
         "open_receiver": {
-          "az": -127,
-          "el": 17,
-          "az_portrait": -140,
-          "el_portrait": 20,
-          "fill": 0.95
+          "az": -114,
+          "el": 16,
+          "az_portrait": -114,
+          "el_portrait": 16,
+          "fill": 0.96
         },
         "push": {
           "az": -52,

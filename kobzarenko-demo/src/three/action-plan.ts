@@ -222,7 +222,7 @@ export function particleAt(cfg: KzConfig, p: Plan, i: number, tau: number, k: nu
       // batidores: sale entre los dientes de los dos rodillos, a todo el ancho de la caja, hacia atrás y arriba
       const rb = R.beater_d / 2, top = e > 0.45;
       start = { x: b.x0 - (top ? 0.52 : 0.42) - rb * (0.75 + 0.25 * d), y: b.floorY + rb * (top ? 3 : 1) + (top ? 0.14 : 0.06) + (e - 0.5) * rb * 1.3, z: (hash(i, 8) * 2 - 1) * b.halfIn * 0.9 };
-      vy = 2.4 + 3.2 * d;
+      vy = 1.5 + 2.6 * d;
     }
     const fly = (vy + Math.sqrt(vy * vy + 2 * G * start.y)) / G;
     v = { x: (r.outlet.x - sx - start.x) / fly, y: vy, z: (zt - start.z) / fly };

@@ -1,0 +1,522 @@
+{
+ "p1-rear_unit-reloading_auger": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": true
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-00-base.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-rear_unit-reloading_auger.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "reloading_auger",
+   "shaft_set": true,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p1-rear_unit-manure_spreader": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-rear_unit-reloading_auger.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-rear_unit-manure_spreader.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "manure_spreader",
+   "shaft_set": true,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p1-rear_unit-manure_spreader_discs": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-rear_unit-manure_spreader.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-rear_unit-manure_spreader_discs.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "manure_spreader_discs",
+   "shaft_set": true,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p1-rear_unit-beet_clamp": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": true
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-rear_unit-manure_spreader_discs.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-rear_unit-beet_clamp.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "beet_clamp",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p1-rear_unit-beet_reloader": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-rear_unit-beet_clamp.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-rear_unit-beet_reloader.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "beet_reloader",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p1-shaft_set-on": {
+  "changed": {
+   "plan": false,
+   "trailer": false,
+   "shaft": true
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-rear_unit-vuelta.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-shaft_set-on.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": true,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p1-extensions-on": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-shaft_set-vuelta.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-extensions-on.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": false,
+   "extensions": true,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p1-cover-guides": {
+  "changed": {
+   "plan": false,
+   "trailer": true,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-extensions-vuelta.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-cover-guides.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "guides",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p1-cover-platform": {
+  "changed": {
+   "plan": false,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-cover-guides.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-cover-platform.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "platform",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p1-tyres-650_50_r22_5": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-cover-vuelta.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-tyres-650_50_r22_5.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "650_50_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p1-tyres-650_55_r26_5": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-tyres-650_50_r22_5.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-tyres-650_55_r26_5.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "650_55_r26_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p1-suspension-hydraulic": {
+  "changed": {
+   "plan": false,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-tyres-vuelta.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-suspension-hydraulic.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "hydraulic",
+   "steering_axle": false
+  }
+ },
+ "p1-steering_axle-on": {
+  "changed": {
+   "plan": false,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-suspension-vuelta.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p1-steering_axle-on.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": true
+  }
+ },
+ "p2-rear_unit-reloading_auger": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": true
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-00-base.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-rear_unit-reloading_auger.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "reloading_auger",
+   "shaft_set": true,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p2-rear_unit-manure_spreader": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-rear_unit-reloading_auger.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-rear_unit-manure_spreader.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "manure_spreader",
+   "shaft_set": true,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p2-rear_unit-manure_spreader_discs": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-rear_unit-manure_spreader.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-rear_unit-manure_spreader_discs.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "manure_spreader_discs",
+   "shaft_set": true,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p2-rear_unit-beet_clamp": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": true
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-rear_unit-manure_spreader_discs.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-rear_unit-beet_clamp.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "beet_clamp",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p2-rear_unit-beet_reloader": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-rear_unit-beet_clamp.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-rear_unit-beet_reloader.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "beet_reloader",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p2-shaft_set-on": {
+  "changed": {
+   "plan": false,
+   "trailer": false,
+   "shaft": true
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-rear_unit-vuelta.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-shaft_set-on.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": true,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p2-extensions-on": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-shaft_set-vuelta.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-extensions-on.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": false,
+   "extensions": true,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p2-cover-guides": {
+  "changed": {
+   "plan": false,
+   "trailer": true,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-extensions-vuelta.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-cover-guides.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "guides",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p2-cover-platform": {
+  "changed": {
+   "plan": false,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-cover-guides.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-cover-platform.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "platform",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p2-tyres-650_50_r22_5": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-cover-vuelta.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-tyres-650_50_r22_5.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "650_50_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p2-tyres-650_55_r26_5": {
+  "changed": {
+   "plan": true,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-tyres-650_50_r22_5.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-tyres-650_55_r26_5.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "650_55_r26_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  }
+ },
+ "p2-suspension-hydraulic": {
+  "changed": {
+   "plan": false,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-tyres-vuelta.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-suspension-hydraulic.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "hydraulic",
+   "steering_axle": false
+  }
+ },
+ "p2-steering_axle-on": {
+  "changed": {
+   "plan": false,
+   "trailer": false,
+   "shaft": false
+  },
+  "before": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-suspension-vuelta.png",
+  "after": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dibujo-p2-steering_axle-on.png",
+  "col": 0,
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "tailgate",
+   "shaft_set": false,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": true
+  }
+ }
+}

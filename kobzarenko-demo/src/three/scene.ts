@@ -216,6 +216,9 @@ export class KzScene {
           this.resize();
           if (preset && !sameInsets(insets, this.insets)) { const pose = this.presetPose(preset); this.moveCamera(pose.pos, pose.target, false); return; }
         }
+        this.seqDist = 0;
+        this.updateLimits();
+        this.allowDistance(pos, target);
         this.moveCamera(pos.clone(), target.clone(), false);
       },
       frame: (pts, az, el, fill, free) => {
@@ -238,7 +241,7 @@ export class KzScene {
         this.framePts = keep; this.frameFree = keepFree;
         return { ...pose, free: { ...use! } };
       },
-      setCamera: (pos, target) => { this.camTween = null; this.camera.position.copy(pos); this.controls.target.copy(target); },
+      setCamera: (pos, target) => { this.camTween = null; this.allowDistance(pos, target); this.camera.position.copy(pos); this.controls.target.copy(target); },
       subject: (pts, free) => { this.framePts = pts.map((q) => q.clone()); this.frameFree = free ? { ...free } : null; },
       interacting: () => this.interacting,
       tractor: () => !!this.slots.tractor.group?.visible,
@@ -499,7 +502,17 @@ export class KzScene {
     const pts = this.subjectPts(this.view.show_vehicle), center = new Vector3();
     for (const q of pts) center.addScaledVector(q, 1 / pts.length);
     const fit = this.fitDistance(pts, center, this.dirFrom(portrait ? P.az_portrait : P.az, portrait ? P.el_portrait : P.el));
-    this.controls.maxDistance = Math.min(vc.max_distance, fit * vc.zoom_out_factor);
+    // los planos de la secuencia y su vista de llegada pueden pedir más distancia (entra también lo descargado)
+    this.controls.maxDistance = Math.min(vc.max_distance, Math.max(fit * vc.zoom_out_factor, this.seqDist));
+  }
+
+  /** Distancia que pide la cámara de la secuencia: el tope de alejamiento la deja pasar. */
+  private seqDist = 0;
+  private allowDistance(pos: Vector3, target: Vector3): void {
+    const d = pos.distanceTo(target) * 1.02;
+    if (d <= this.seqDist) return;
+    this.seqDist = d;
+    this.controls.maxDistance = Math.min(this.cfg.visual_details.camera.max_distance, Math.max(this.controls.maxDistance, d));
   }
 
   /** La vista Inside usa un ángulo más abierto (adentro de la caja no hay lugar para alejarse). */
@@ -1042,6 +1055,7 @@ export class KzScene {
     const cut = name === 'inside' || this.camera.fov !== this.cfg.visual_details.camera.fov;
     this.applyFov(name);
     this.activePreset = name;
+    if (this.seqDist) { this.seqDist = 0; this.updateLimits(); }
     // Si hay una actualización en cola, encuadrar con la configuración más nueva.
     if (this.queued) this.plan = computePlan(this.cfg, this.queued.sel);
     const pose = this.presetPose(name);

@@ -300,7 +300,7 @@
   "camera_fly": 1.1,
   "shots": {
    "open": { "az": -150, "el": 10, "az_portrait": -158, "el_portrait": 12, "fill": 0.92 },
-   "open_receiver": { "az": -127, "el": 17, "az_portrait": -140, "el_portrait": 20, "fill": 0.95 },
+   "open_receiver": { "az": -114, "el": 16, "az_portrait": -114, "el_portrait": 16, "fill": 0.96 },
    "push": { "az": -52, "el": 36, "az_portrait": -52, "el_portrait": 38, "fill": 0.97 },
    "drop_pile": { "az": -112, "el": 12, "az_portrait": -112, "el_portrait": 12, "fill": 0.96 },
    "drop_receiver": { "az": -108, "el": 16, "az_portrait": -108, "el_portrait": 16, "fill": 0.96 },

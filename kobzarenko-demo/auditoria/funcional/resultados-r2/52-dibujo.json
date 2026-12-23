@@ -1,0 +1,70 @@
+{
+  "name": "52-dibujo",
+  "checks": 52,
+  "failed": 6,
+  "seconds": 326,
+  "fails": [
+    {
+      "label": "[p1] cover = platform: el dibujo cambia (plano o piezas)",
+      "detail": {
+        "plan": false,
+        "trailer": false,
+        "shaft": false
+      }
+    },
+    {
+      "label": "[p1] suspension = hydraulic: el dibujo cambia (plano o piezas)",
+      "detail": {
+        "plan": false,
+        "trailer": false,
+        "shaft": false
+      }
+    },
+    {
+      "label": "[p1] steering_axle = sí: el dibujo cambia (plano o piezas)",
+      "detail": {
+        "plan": false,
+        "trailer": false,
+        "shaft": false
+      }
+    },
+    {
+      "label": "[p2] cover = platform: el dibujo cambia (plano o piezas)",
+      "detail": {
+        "plan": false,
+        "trailer": false,
+        "shaft": false
+      }
+    },
+    {
+      "label": "[p2] suspension = hydraulic: el dibujo cambia (plano o piezas)",
+      "detail": {
+        "plan": false,
+        "trailer": false,
+        "shaft": false
+      }
+    },
+    {
+      "label": "[p2] steering_axle = sí: el dibujo cambia (plano o piezas)",
+      "detail": {
+        "plan": false,
+        "trailer": false,
+        "shaft": false
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "[p1] opt-tyres-710_50_r26_5 no disponible en TZP-39"
+    },
+    {
+      "text": "[p1] opt-tyres-850_40_r26_5 no disponible en TZP-39"
+    },
+    {
+      "text": "[p2] opt-tyres-710_50_r26_5 no disponible en TZP-39"
+    },
+    {
+      "text": "[p2] opt-tyres-850_40_r26_5 no disponible en TZP-39"
+    }
+  ]
+}

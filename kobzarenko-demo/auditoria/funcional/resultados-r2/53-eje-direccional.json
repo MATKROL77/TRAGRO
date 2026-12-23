@@ -1,0 +1,15 @@
+{
+  "name": "53-eje-direccional",
+  "checks": 2,
+  "failed": 0,
+  "seconds": 99,
+  "fails": [],
+  "notes": [
+    {
+      "text": "[p1] debug() igual: false; plan() igual: true; texto de la opción: Steering axle Additional steering axle for tighter turns and less tyre scrub. +€6,500"
+    },
+    {
+      "text": "[p2] debug() igual: false; plan() igual: true; texto de la opción: Steering axle Additional steering axle for tighter turns and less tyre scrub. +€6,500"
+    }
+  ]
+}

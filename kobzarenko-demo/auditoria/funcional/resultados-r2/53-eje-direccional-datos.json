@@ -1,0 +1,52 @@
+{
+ "p1": {
+  "a": {
+   "overview": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p1-sin-overview.png",
+   "axles": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p1-sin-axles.png",
+   "side": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p1-sin-side.png",
+   "rear": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p1-sin-rear.png",
+   "plan": "{\"body\":[-4.8,4.8,1.5199999999999998,3.4699999999999998,3.4699999999999998,1.27],\"eye\":[6.449999999999999,0.55],\"axles\":[-0.01100000000000012,-1.536,-3.061],\"tyre\":[0.622,0.56,1.0675],\"rear\":[-5.1499999999999995,3.4699999999999998,-4.85,1.5199999999999998],\"pile\":[-9.414749296251784,0,4.214749296251785,3.371799437001428,2.0905156509408855],\"tractor\":[7.669999999999999,12.319999999999999,3.2],\"dims\":[11.6,2.695,3.57,9.6],\"volume\":[40]}",
+   "sel": false
+  },
+  "b": {
+   "overview": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p1-con-overview.png",
+   "axles": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p1-con-axles.png",
+   "side": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p1-con-side.png",
+   "rear": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p1-con-rear.png",
+   "plan": "{\"body\":[-4.8,4.8,1.5199999999999998,3.4699999999999998,3.4699999999999998,1.27],\"eye\":[6.449999999999999,0.55],\"axles\":[-0.01100000000000012,-1.536,-3.061],\"tyre\":[0.622,0.56,1.0675],\"rear\":[-5.1499999999999995,3.4699999999999998,-4.85,1.5199999999999998],\"pile\":[-9.414749296251784,0,4.214749296251785,3.371799437001428,2.0905156509408855],\"tractor\":[7.669999999999999,12.319999999999999,3.2],\"dims\":[11.6,2.695,3.57,9.6],\"volume\":[40]}",
+   "sel": true
+  },
+  "debugIgual": false,
+  "planIgual": true,
+  "sel": [
+   false,
+   true
+  ],
+  "rows": "Steering axle Additional steering axle for tighter turns and less tyre scrub. +€6,500"
+ },
+ "p2": {
+  "a": {
+   "overview": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p2-sin-overview.png",
+   "axles": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p2-sin-axles.png",
+   "side": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p2-sin-side.png",
+   "rear": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p2-sin-rear.png",
+   "plan": "{\"body\":[-4.8,4.8,1.5199999999999998,3.4699999999999998,3.4699999999999998,1.27],\"eye\":[6.449999999999999,0.55],\"axles\":[-0.01100000000000012,-1.536,-3.061],\"tyre\":[0.622,0.56,1.0675],\"rear\":[-5.1499999999999995,3.4699999999999998,-4.85,1.5199999999999998],\"pile\":[-9.414749296251784,0,4.214749296251785,3.371799437001428,2.0905156509408855],\"tractor\":[7.669999999999999,12.319999999999999,3.2],\"dims\":[11.6,2.695,3.57,9.6],\"volume\":[40]}",
+   "sel": false
+  },
+  "b": {
+   "overview": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p2-con-overview.png",
+   "axles": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p2-con-axles.png",
+   "side": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p2-con-side.png",
+   "rear": "/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/eje-p2-con-rear.png",
+   "plan": "{\"body\":[-4.8,4.8,1.5199999999999998,3.4699999999999998,3.4699999999999998,1.27],\"eye\":[6.449999999999999,0.55],\"axles\":[-0.01100000000000012,-1.536,-3.061],\"tyre\":[0.622,0.56,1.0675],\"rear\":[-5.1499999999999995,3.4699999999999998,-4.85,1.5199999999999998],\"pile\":[-9.414749296251784,0,4.214749296251785,3.371799437001428,2.0905156509408855],\"tractor\":[7.669999999999999,12.319999999999999,3.2],\"dims\":[11.6,2.695,3.57,9.6],\"volume\":[40]}",
+   "sel": true
+  },
+  "debugIgual": false,
+  "planIgual": true,
+  "sel": [
+   false,
+   true
+  ],
+  "rows": "Steering axle Additional steering axle for tighter turns and less tyre scrub. +€6,500"
+ }
+}

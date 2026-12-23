@@ -199,7 +199,9 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   const ramY = [b.floorY + 0.27, b.floorY + 0.62], rx1 = b.x1 + T.ram_len;
   for (const y of ramY) {
     kit.cyl('frame', T.ram_d / 2, T.ram_d / 2, T.ram_len + 0.12, b.x1 + T.ram_len / 2 - 0.06, y, 0, 'x');
-    for (const x of [b.x1 + 0.16, rx1 - 0.3]) kit.cyl('frame', T.ram_d / 2 + 0.014, T.ram_d / 2 + 0.014, 0.05, x, y, 0, 'x');
+    // abrazaderas y prensaestopas en acero: es lo que se distingue del cilindro mirando por la malla
+    for (const x of [b.x1 + 0.16, rx1 - 0.3]) kit.cyl('steel', T.ram_d / 2 + 0.014, T.ram_d / 2 + 0.014, 0.05, x, y, 0, 'x');
+    kit.cyl('steel', T.ram_d / 2 + 0.01, T.ram_d / 2 + 0.01, 0.03, b.x1 - 0.105, y, 0, 'x');
     kit.cyl('steel', T.ram_d * 0.62, T.ram_d * 0.62, 0.05, rx1 - 0.1, y, 0, 'x');
     kit.bolts('steel', Array.from({ length: 6 }, (_, k) => [rx1 - 0.07, y + Math.sin(k * Math.PI / 3) * T.ram_d * 0.5, Math.cos(k * Math.PI / 3) * T.ram_d * 0.5] as Vec), 0.014, 0.02, 'x');
     kit.tube('steel', [rx1 - 0.3, y + T.ram_d / 2, 0.05], [b.x1 + 0.2, y + T.ram_d / 2 + 0.03, 0.05], 0.012, 5, { cast: false });
@@ -378,7 +380,7 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   const wy0 = b.floorY + 0.035, wy1 = b.topY - 0.03, wx = b.wallX - T.wall_t / 2, wzh = b.halfIn - 0.012, wxr = b.wallX - T.wall_t + 0.015;
   // chapa de empuje abajo, ventanas de malla arriba, burletes amarillos a los lados y rascador
   // la ventana del medio baja hasta la horquilla: desde adentro deja ver los cilindros de empuje y sus vástagos
-  const winY = lerp(wy0, wy1, 0.68), cwY = ramY[1] + 0.15, cwz = 0.25;
+  const winY = lerp(wy0, wy1, 0.68), cwY = ramY[1] + 0.12, cwz = 0.25;
   wk.box('wallPlate', 0.03, cwY - wy0, 2 * cwz, wxr, (wy0 + cwY) / 2, 0);
   wk.slab('mesh', [wxr, cwY], [wxr, wy1 - 0.08], 0.004, 2 * cwz, 0, { cast: false });
   for (const s of [-1, 1]) {

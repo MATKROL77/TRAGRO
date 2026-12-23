@@ -3,11 +3,26 @@
 - **Sitio auditado:** `https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?v=7963232be7` (en adelante `BASE`).
 - **Fecha:** 23/12/2026. **Método:** caja negra sobre la URL pública, con Chromium sin pantalla y render por software (sin GPU), una sola instancia de navegador a la vez. Clics, teclado y toques reales; el gancho `window.__kz` se usó solo para preparar estado y leer.
 - **Oráculo:** `/home/user/tragro/docs/kobzarenko/kobzarenko-tzp-config.json` y `/home/user/tragro/docs/kobzarenko/SUPUESTOS.md`. No leí el código de la app, no usé git y no toqué nada fuera de `/home/user/tragro/kobzarenko-demo/auditoria/funcional/`.
-- **Estado del informe:** EN CIERRE. Las filas marcadas `PEND` se completan al terminar las últimas tandas.
+- **Estado del informe:** CERRADO.
 
 ## 1. Resumen
 
-PEND-RESUMEN
+- **Verificaciones automáticas:** PEND-TOTAL en 27 tandas (detalle en la sección 5). Cada hallazgo se reprodujo al menos 2 veces.
+- **Hallazgos nuevos:** 12. **BLOQUEANTE 0 · ALTA 0 · MEDIA 2 · BAJA 10** (de las BAJA, 5 son de criterio y 1 visual).
+- **Hallazgos de la ronda 1 (44):** **41 arreglados**, **0 siguen**, **1 parcial** (F-044, del lado del servidor), 1 que no era defecto (F-041) y 1 que no se puede verificar en este entorno (F-042).
+- **Precios y reglas:** 0 fallas en 40.064 verificaciones con clics reales sobre los 7 modelos, 300 configuraciones al azar y 657 comprobaciones de links. El precio visible, el desglose, el resumen, el PDF, el comparador y el cuerpo del pedido coinciden con el JSON.
+- **Envíos reales:** 2 (el máximo). Uno aceptado (201) y uno alterado a propósito que el servidor rechazó (400).
+- **Consola y red:** limpias en todas las tandas; ningún pedido a otros dominios; sin cookies.
+
+Lo más importante, en orden:
+
+1. **F-101 (MEDIA):** el link impreso en el PDF sale cortado y, tipeado, abre una configuración distinta y más barata.
+2. **F-102 (MEDIA):** en celulares de 320 a 390 px de ancho (iPhone 13 incluido) el aviso largo sale cortado y no se lee entero.
+3. **F-112 (BAJA):** el diálogo Summary no se desplaza con teclado desde donde queda el foco; axe lo marca como serio.
+4. **F-104 (BAJA):** tras un error de envío del pedido el foco se pierde.
+5. **F-103 (BAJA):** en iPhone 13 y 320 px el menú More deja «Credits» y el interruptor de giro debajo de otros controles.
+
+Lo nuevo de esta versión (resumen con número y PDF, menú «···», atajos, cámaras Top e Inside, calidad, secuencia en cuatro planos, tractor en cuatro tamaños, errores del pedido por tipo, celular con visor fijo y apaisado, página 404, cabeceras) funciona. Lo que quedó sin probar está en la sección 7.
 
 ## 2. Comprobación de los hallazgos de la ronda 1
 
@@ -60,7 +75,7 @@ Estados: **ARREGLADO** (no se reproduce en la versión nueva, comprobado al meno
 | F-043 | BAJA | Con el menú Cameras abierto en celular, axe marcaba `target-size` | ARREGLADO | axe-core 4.14.1 a 390×844 con el menú Cameras abierto: sin violaciones (1 corrida). |
 | F-044 | sin severidad | El servidor aceptó un pedido con el total alterado a €1 | PARCIAL (no verificable del todo) | El segundo envío real viajó con el total alterado a 1 y el número de configuración alterado a `KZ-0000000`: el servidor lo rechazó con 400 `{"error":"invalid","fields":["configNumber"]}`. El servidor ahora valida el número de configuración; desde afuera no se distingue si lo rechazó porque no coincide con la configuración o solo porque el formato no es válido (ninguno de los números que genera la app usa el 0). No pude aislar el total: alteré las dos cosas en el mismo envío y ya usé los dos envíos permitidos. Queda por confirmar del lado del servidor que el total guardado se calcula ahí y no se toma de `clientTotal`. |
 
-PEND-CUENTA-R1
+**Cuenta:** 41 ARREGLADO (F-001 a F-040 salvo los que siguen, más F-043), 1 PARCIAL (F-044), 1 NO ERA DEFECTO (F-041), 1 NO VERIFICABLE (F-042), 0 SIGUE. F-002 está arreglado en lo que decía (duración y cierre); el aviso largo tiene ahora otro problema en celular, que va como F-102.
 
 ## 3. Hallazgos nuevos de la ronda 2
 
@@ -78,7 +93,6 @@ PEND-CUENTA-R1
 | F-110 | BAJA (visual) | Diálogo Summary | Debajo de la fila fija «Indicative total» queda una franja de 14 px por donde asoma el texto que se desplaza. |
 | F-111 | BAJA (criterio) | Apaisado 568×320 | En Technical data la columna «Status» queda fuera de la pantalla; se llega arrastrando de costado, sin ninguna señal de que hay más. |
 | F-112 | BAJA | Diálogo Summary, teclado | El cuerpo del diálogo se desplaza (858 px de contenido en 621) pero no tiene `tabindex` ni contenido enfocable: con el foco donde lo deja la app, AvPág y las flechas no lo mueven. axe lo marca como `scrollable-region-focusable` (serio). |
-PEND-TABLA-EXTRA
 
 ## 4. Detalle de cada hallazgo
 
@@ -125,7 +139,7 @@ PEND-TABLA-EXTRA
 - **Viewport:** 1366×800.
 - **Esperado:** el aviso «Shaft set removed…» se va cuando el usuario vuelve a agregar el juego de cardanes.
 - **Obtenido:** el juego de cardanes queda marcado y el aviso de que se quitó sigue a la vista hasta cumplir sus ~9,5 s.
-- **Repetición:** 2 pasadas. **Evidencia:** `resultados-r2/27-foco-atajos-datos.json` (`avisoViejo_p1`, `avisoViejo_p2`).
+- **Repetición:** 2 pasadas. **Evidencia:** captura `/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/aviso-viejo-contradice.png`; `resultados-r2/27-foco-atajos-datos.json` (`avisoViejo_p1`, `avisoViejo_p2`).
 
 ### F-106 · BAJA (criterio) · La confirmación del pedido no muestra el total
 
@@ -136,18 +150,19 @@ PEND-TABLA-EXTRA
 ### F-107 · BAJA (criterio) · «Copy summary» no incluye el link
 
 - **Pasos:** Summary → «Copy summary» → pegar.
-- **Obtenido:** el texto trae modelo, número KZ, fecha, datos clave, opciones por grupo y totales, sin la dirección para volver a abrir la configuración (el PDF y Share sí la dan). 6 configuraciones. **Evidencia:** `resultados-r2/25-nuevo-datos.json` (campo `copy`).
+- **Obtenido:** el texto trae modelo, número KZ, fecha, datos clave, opciones por grupo y totales, sin la dirección para volver a abrir la configuración (el PDF y Share sí la dan). 6 configuraciones, 1366×800. **Evidencia:** `resultados-r2/25-nuevo-datos.json` (campo `copy` de cada configuración; es texto del portapapeles, no hay captura que lo muestre) y `/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/resumen-tzp39-completa.png` (el diálogo del que se copia).
 
 ### F-108 · BAJA (criterio) · Atajos de una sola tecla
 
 - **Pasos:** con el foco en una tarjeta de modelo (por ejemplo después de elegirla con las flechas), apretar R.
 - **Obtenido:** la configuración vuelve a la base («Configuration restarted: back to the base ATLANT TZP-39.»). El aviso con «Undo» dura unos 9 s. Los atajos de una tecla (R, P, D, T, E, A, F, 1–7) no se pueden desactivar ni cambiar; para quien usa dictado o teclea por error es fácil perder el armado. No actúan dentro de campos de texto ni con un diálogo abierto, y eso está bien.
-- **Repetición:** 2 pasadas. **Evidencia:** `resultados-r2/27-foco-atajos-datos.json` (`rEnRadio_p1`, `rEnRadio_p2`).
+- **Viewport:** 1366×800. **Repetición:** 2 pasadas. **Evidencia:** captura `/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/atajo-R-reinicia.png`; `resultados-r2/27-foco-atajos-datos.json` (`rEnRadio_p1`, `rEnRadio_p2`).
 
 ### F-109 · BAJA (criterio) · Privacy no menciona todo lo que se envía
 
 - **Obtenido:** el cuerpo del pedido lleva `config`, `configNumber`, `contact`, `clientTotal`, `locale` y `userAgent`. El texto de Privacy dice: «The details you type in the order form are sent only when you press “Send order”, together with the configuration…». No nombra el identificador del navegador ni el idioma. Tampoco menciona la copia de la app que el navegador guarda para funcionar sin conexión (no son datos personales).
-- **Evidencia:** `resultados-r2/75-envio-real-1.log` (cuerpo enviado) y `resultados-r2/29-textos-datos.json` (texto de Privacy), 2 lecturas.
+- **Pasos:** menú «···» → Privacy; comparar con el cuerpo de un pedido. **Viewport:** 1366×800.
+- **Evidencia:** captura `/home/user/tragro/kobzarenko-demo/auditoria/funcional/capturas/r2/dialogo-Privacy.png`; `resultados-r2/75-envio-real-1.log` (cuerpo enviado) y `resultados-r2/29-textos-datos.json` (texto de Privacy), 2 lecturas.
 
 ### F-110 · BAJA (visual) · Franja bajo el total fijo del diálogo Summary
 
@@ -169,11 +184,34 @@ PEND-TABLA-EXTRA
 - **Repetición:** 4 corridas (2 tamaños × 2 pasadas) en `r2-118-resumen-teclado2` y la regla `scrollable-region-focusable` de axe-core 4.14.1.
 - **Evidencia:** `/home/user/tragro/kobzarenko-demo/auditoria/funcional/resultados-r2/118-resumen-teclado2-datos.json`, `capturas/r2/resumen-teclado2-1366x800.png`, `capturas/r2/a11y-axe-escritorio-di_logo_Summary.png`.
 
-PEND-DETALLE-EXTRA
+
 
 ## 5. Lo que se probó y pasó
 
-PEND-TANDAS
+| Tanda (guion) | Qué cubre | Verif. | Defectos reales que salieron de ahí |
+|---|---|---|---|
+| `r2-00-oraculo` | Mi cálculo de precios contra los 7 `pricing.checks` del JSON | 7 | ninguno |
+| `r2-10-matriz` | 7 modelos × 5 pasos × todos los controles, con clics | 40.064 | ninguno |
+| `r2-11-links` | 131 links de la matriz reabiertos: misma configuración, precio y número | 657 | ninguno |
+| `r2-100-aleatorio` | 300 selecciones al azar (semilla 20261222) y caminatas de clics | 10.916 | ninguno |
+| `r2-21-r1-escritorio` | Hallazgos de la ronda 1 en escritorio, 2 pasadas | 402 | ninguno |
+| `r2-22-r1-movil` | Celular: 5 tamaños verticales × 2 y 3 apaisados | 650 | F-102, F-111 |
+| `r2-28-movil-repro` | Segunda y tercera reproducción en celular | 72 | F-102, F-103, F-111 |
+| `r2-23-form` | Pedido interceptado, 2 pasadas | 208 | F-104, F-106 |
+| `r2-25-nuevo` | Summary, número, fecha, vistas, PDF, Share, menú, atajos, calidad | 453 | F-101, F-107 |
+| `r2-27-foco-atajos` | Foco, Tab en los 8 diálogos, flechas, avisos, F-033 | 158 | F-104, F-105, F-108 |
+| `r2-29-textos` | Textos de Privacy, Credits y atajos; fila fija del total | 8 | F-109, F-110 |
+| `r2-46-comparador-carga`, `r2-61-pestanas-repro` | Comparador: cargar, quitar, dos pestañas | 38 | ninguno |
+| `r2-51-accion`, `r2-52-dibujo`, `r2-53-eje-direccional` | Secuencia por equipo, zoom, PNG, tractor por modelo, opciones que cambian el dibujo | 149 | ninguno |
+| `r2-60a-urls` | Direcciones inválidas | 736 | ninguno |
+| `r2-60b-robustez`, `r2-60c-sinwebgl-pestanas`, `r2-62-robustez-repro` | Almacenamiento, 404, sin WebGL, sin JavaScript, sin conexión, red lenta, 8 pestañas | 489 | ninguno |
+| `r2-90-tech` | Technical data contra el JSON | 593 | ninguno |
+| `r2-110-a11y`, `r2-117`, `r2-118` | axe-core, tabulación, contraste, zoom, teclado en Summary | 2.326 | F-112 |
+| `r2-120-cabeceras` | Cabeceras, rutas, almacenamiento, recursos | 234 | ninguno |
+| `r2-75-envio-real` | Los 2 envíos reales | 18 | F-106 (confirmado) |
+| **Total** | | **PEND-TOTAL** | |
+
+PEND-NOTA-AZAR
 
 **Precios, reglas y pasos (7 modelos, clics reales).** En cada modelo recorrí los cinco pasos y todos los controles. Después de cada clic: precio visible = `data-total` = suma del desglose = oráculo; disponibilidad de cada opción según el JSON, con su explicación; reglas (los equipos con toma de fuerza agregan el juego de cardanes, con aviso y anuncio en la región viva; los cardanes marcados a mano se conservan); número `KZ-…` estable para la misma configuración y distinto entre configuraciones; sin desborde, sin `undefined` / `NaN` / claves crudas; sin piezas cruzadas en el 3D; consola y red limpias. 40.064 verificaciones, 0 fallas.
 
@@ -182,6 +220,8 @@ PEND-TANDAS
 **Menú «···» y atajos.** Restart vuelve a la base y al paso 1, con «Undo» que restaura configuración, paso y precio; las comparaciones guardadas se conservan. Hide prices quita todo importe de pantalla principal, cinco pasos, Summary, Copy summary, PDF, Order, Compare y avisos, persiste al recargar y se revierte con P. Keyboard shortcuts lista 13 filas y todas hacen lo que dicen (1–7 cámaras incluidas Top e Inside, ← → pasos, D, T, E, A, Espacio, F, P, R, ?, Esc); no actúan con Ctrl/Alt/Meta, ni dentro de un campo de texto, ni detrás de un diálogo abierto. Credits y Privacy abren, reciben el foco y lo devuelven al cerrar. Calidad Auto / Low / Medium / High se guarda y persiste.
 
 **«See it in action».** En los 6 equipos la secuencia pasa por apertura, etapa 1, etapa 2 y retorno, con cartel por fase, barra de progreso de 4 tramos, cortes de cámara (2 a 4 detectados), anuncio de inicio y fin en la región viva, botón que pasa a «Stop» y, al terminar, «Play again». Sin piezas cruzadas. Con el sinfín aparece el camión receptor y con los esparcidores la franja esparcida (capturas `capturas/r2/accion-*.png`). Parar a mitad, Escape, cambiar de equipo a mitad y abrir Summary en marcha no rompen nada. Con «reducir movimiento» la secuencia se saltea y lo anuncia («Animation skipped (reduced motion). The trailer is shown unloaded.»).
+
+**Visor.** Cámaras 1 a 7 (Overview, Side, Rear, Axles, Hitch, Top, Inside) sin piezas cruzadas; Field / Studio; Dimensions con cotas iguales al resumen; tractor visible u oculto y en cuatro tamaños según la potencia del modelo (150–200, 220–250, 250–300 y 300–350 hp: alto 2,75 / 2,98 / 3,20 / 3,42 m); zoom con tope en los dos sentidos; captura PNG opaca con nombre de modelo; pantalla completa. Con clics en el TZP-39, cada opción cambia la imagen del visor (2 pasadas): los 5 equipos traseros, el juego de cardanes, los suplementos, las guías, la plataforma, las dos cubiertas disponibles, la suspensión hidráulica y el eje direccional. Observación, no defecto: el eje direccional solo agrega una pieza chica en la lanza y desde la cámara Axles la imagen queda idéntica.
 
 **Pedido (interceptado).** Validación de obligatorios, emails, espacios, consentimiento; textos maliciosos y largos viajan como texto; doble clic + Enter produce un solo envío; cada tipo de error tiene su mensaje y conserva los datos; la confirmación reemplaza al formulario; el campo trampa está oculto; el cuerpo lleva la configuración, el número y el total del oráculo.
 

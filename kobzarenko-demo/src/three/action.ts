@@ -69,6 +69,8 @@ interface Parts {
   loadTop: Float32Array; loadU: Float32Array;
   /** Remolachas sobre la pila: [x, y, z] en el domo unitario, tamaño y dos giros; y la escala con la que se ubicaron. */
   beets: InstancedMesh | null; beetSpots: number[][]; beetK: number;
+  /** Remolachas sobre la carga de la caja: [u, z (−1 a 1), tamaño, dos giros], y el alto de reposo de la carga en (u, z). */
+  boxBeets: InstancedMesh | null; boxSpots: number[][]; loadH: (u: number, z: number) => number; loadHz: number;
 }
 
 /**
@@ -77,7 +79,7 @@ interface Parts {
  * cuánto varía el tono de uno a otro. `min`: tamaño del más chico respecto del más grande.
  */
 const LUMPS = {
-  silage: { size: 0.3, min: 0.38, count: 5, tone: [0.8, 1.22] },
+  silage: { size: 0.3, min: 0.38, count: 8, tone: [0.8, 1.22] },
   grain: { size: 0.2, min: 0.5, count: 3, tone: [0.9, 1.15] },
   manure: { size: 0.4, min: 0.38, count: 8, tone: [0.62, 1.2] },
   beet: { size: 1, min: 0.7, count: 1.2, tone: [0.95, 1.4] },
@@ -85,14 +87,14 @@ const LUMPS = {
 /** Talud con el que la carga se desmorona en el borde del piso al abrir el portón, y el labio que queda en el borde (m). */
 const SLUMP = { slope: 0.8, lip: 0.1 };
 
-/** Terrón suelto: octaedro achatado e irregular (8 caras), de radio 1 en su eje mayor. */
-function clodGeometry(): BufferGeometry {
-  const g = new OctahedronGeometry(1, 0), pos = g.attributes.position;
+/** Terrón suelto: achatado e irregular, de radio 1 en su eje mayor (20 caras; 8 con `coarse`). */
+function clodGeometry(coarse: boolean): BufferGeometry {
+  const g = coarse ? new OctahedronGeometry(1, 0) : new IcosahedronGeometry(1, 0), pos = g.attributes.position;
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
     // los vértices que coinciden se corren igual
-    const j = 0.58 + 0.42 * hash(Math.round(x * 3 + y * 5 + z * 7), 41);
-    pos.setXYZ(i, x * j, y * j * 0.45, z * j * 0.8);
+    const j = 0.5 + 0.5 * hash(Math.round(x * 31 + y * 57 + z * 83), 41);
+    pos.setXYZ(i, x * j, y * j * 0.5, z * j * 0.8);
   }
   g.computeVertexNormals();
   return g;
@@ -414,7 +416,8 @@ export class ActionSequence implements ActionApi {
     const { pts, c } = this.shot(name), portrait = this.host.portrait(), A = this.host.cfg.visual_details.action;
     const az = portrait ? c.az_portrait : c.az, el = portrait ? c.el_portrait : c.el;
     // el rectángulo libre de cada plano se elige una vez (no salta mientras el plano dura)
-    const pose = this.host.frame(pts, az, name === 'push' ? el : this.clearEl(az, el), c.fill, this.shotFree.get(name));
+    // (el primer plano del empuje se queda en el rectángulo de la vista de partida: no se cierra más)
+    const pose = this.host.frame(pts, az, name === 'push' ? el : this.clearEl(az, el), c.fill, name === 'push' ? this.ret?.insets : this.shotFree.get(name));
     if (pose.free) this.shotFree.set(name, pose.free);
     // travelling lento hacia el sujeto
     pose.pos.sub(pose.target).multiplyScalar(1 + A.dolly * (1 - u)).add(pose.target);
@@ -562,7 +565,7 @@ export class ActionSequence implements ActionApi {
     // material en el aire: suelto, chico, achatado e irregular (más cantidad cuanto más fino), con el tono variado
     const L = LUMPS[r.load], low = tier.tier === 'low';
     const count = Math.round(A.particles * L.count * (low ? 0.5 : 1));
-    const lg = (r.load === 'beet' ? beetGeometry() : clodGeometry()).scale(A.lump * L.size, A.lump * L.size, A.lump * L.size);
+    const lg = (r.load === 'beet' ? beetGeometry() : clodGeometry(low)).scale(A.lump * L.size, A.lump * L.size, A.lump * L.size);
     const tint = new Color(), tone = (i: number, c: number) => L.tone[0] + (L.tone[1] - L.tone[0]) * hash(i, c);
     const shade = (im: InstancedMesh) => {
       for (let i = 0; i < im.count; i++) { const t = tone(i, 51); im.setColorAt(i, tint.setRGB(t, t * (0.94 + 0.08 * hash(i, 52)), t * (0.86 + 0.14 * hash(i, 53)))); }
@@ -580,7 +583,7 @@ export class ActionSequence implements ActionApi {
     const beetSpots: number[][] = [];
     if ((pile || rc) && r.load === 'beet') {
       // sobre la pila (domo unitario) o sobre la carga de la caja del camión (−1 a 1 a lo largo y a lo ancho)
-      const n = pile ? (low ? 1100 : 2600) : low ? 320 : 700;
+      const n = pile ? (low ? 1700 : 3400) : low ? 320 : 700;
       for (let i = 0; i < n; i++) {
         const [x, y, z] = pile ? pileDome(hash(i, 61) * Math.PI * 2, Math.sqrt(hash(i, 62)) * 1.02) : [hash(i, 61) * 2 - 1, 0, hash(i, 62) * 2 - 1];
         beetSpots.push([x, y, z, 0.7 + 0.45 * hash(i, 63), hash(i, 64) * 6.28, hash(i, 65) * 6.28]);
@@ -594,6 +597,21 @@ export class ActionSequence implements ActionApi {
       beets.visible = false;
       root.add(beets);
     }
+    // y sobre la carga de la caja (la misma remolacha adentro, en el aire y en la pila)
+    let boxBeets: InstancedMesh | null = null;
+    const boxSpots: number[][] = [];
+    if (r.load === 'beet') {
+      const n = Math.round((low ? 34 : 62) * (b.x1 - b.x0));
+      for (let i = 0; i < n; i++) boxSpots.push([hash(i, 71), hash(i, 72) * 2 - 1, 0.7 + 0.45 * hash(i, 73), hash(i, 74) * 6.28, hash(i, 75) * 6.28]);
+      boxBeets = new InstancedMesh(lg, lib.m.load, n);
+      shade(boxBeets);
+      boxBeets.castShadow = false; boxBeets.receiveShadow = sh;
+      boxBeets.frustumCulled = false;
+      boxBeets.userData.noAO = true;
+      boxBeets.name = 'action:box-beets';
+      root.add(boxBeets);
+    }
+    const loadH = (u: number, z: number) => (fill + crown * (1 - z * z)) * (0.55 + 0.45 * smooth((1 - u) * 7));
 
     h.scene.add(root);
     // material desparramado al pie de la pila (no del lado del remolque)
@@ -615,7 +633,7 @@ export class ActionSequence implements ActionApi {
       scatter.count = 0;
       root.add(scatter);
     }
-    this.parts = { root, load, pile, fan, lumps, count, receiver, fill: fillMesh, scatter, spots, fanBase, loadTop, loadU, beets, beetSpots, beetK: -1 };
+    this.parts = { root, load, pile, fan, lumps, count, receiver, fill: fillMesh, scatter, spots, fanBase, loadTop, loadU, beets, beetSpots, beetK: -1, boxBeets, boxSpots, loadH, loadHz: hz };
     h.extentChanged();
   }
 
@@ -634,12 +652,25 @@ export class ActionSequence implements ActionApi {
     parts.load.position.x = wallFace;
     const len = Math.max(0.01, wallFace - b.x0 - 0.02);
     parts.load.scale.set(len, left > 0.12 ? 1 : 0.35 + 0.65 * (left / 0.12), 1);
+    if (parts.boxBeets) {
+      const bt = parts.boxBeets, r0 = this.host.cfg.visual_details.action.lump * LUMPS.beet.size, sy = parts.load.scale.y;
+      for (let i = 0; i < parts.boxSpots.length; i++) {
+        const [u, z, size, ry, rx] = parts.boxSpots[i];
+        this.m4.makeRotationY(ry).multiply(this.m4b.makeRotationX(rx)).scale(this.v.set(size, size, size));
+        this.m4.setPosition(wallFace - u * len, parts.load.position.y + parts.loadH(u, z) * sy + r0 * size * 0.15, z * (parts.loadHz - r0));
+        bt.setMatrixAt(i, this.m4);
+      }
+      bt.visible = parts.load.visible;
+      bt.instanceMatrix.needsUpdate = true;
+    }
     if (p.rear.unit === 'tailgate') {
       // portón abierto: la carga no sale como un bloque; se desmorona en talud hacia el borde del piso
       const lp = parts.load.geometry.attributes.position, top = parts.loadTop, lu = parts.loadU;
       for (let i = 0; i < lp.count; i++) {
         if (lu[i] < 0) continue;
-        const cap = SLUMP.lip + (1 - lu[i]) * len * SLUMP.slope;
+        // talud desparejo a lo ancho, con lomos
+        const z = lp.getZ(i), dx = (1 - lu[i]) * len;
+        const cap = SLUMP.lip * (1 + 0.6 * Math.sin(z * 4.1 + 0.6)) + dx * SLUMP.slope * (1 + 0.16 * Math.sin(z * 2.3 + 1.1) + 0.1 * Math.sin(z * 5.2 + dx * 2.6)) + 0.05 * Math.sin(dx * 7.3 + z * 3.1);
         lp.setY(i, top[i] - Math.max(0, top[i] - cap) * pose.open);
       }
       lp.needsUpdate = true;
