@@ -57,3 +57,24 @@
 - Panel de administración visual para editar los JSON, con versionado.
 - Financiación y cuotas por país; tipo de cambio en vivo para la versión local.
 - Video o GIF automático de la máquina sembrando para compartir por WhatsApp.
+
+## Desvíos del estándar Umbral ("Umbral – Base y estándares", revisado el 23-dic)
+
+Desde el 23-dic este configurador toma como referencia el doc "Umbral – Base y estándares"; orden de prioridad: lo que
+pide Matías en el momento, el doc y el MANUAL de la Fábrica (`docs/fabrica/MANUAL.md`, en las ramas de las demos; no
+está en esta rama). Desvíos conocidos de este proyecto, sin corregir (no se cambió nada de la app por esta revisión):
+
+| Punto del estándar | Este proyecto | Sección |
+|---|---|---|
+| Toda demo nueva parte de la base de Fibo | Es la base original de sembradoras (anterior a la regla); Piersanti partió de acá | 1 |
+| Panel con pestañas Configurar / Datos técnicos | Configurar / Rendimiento | 2 |
+| Controles propios, sin select nativo | Selector de idioma (encabezado) y perfil de rendimiento usan `<select>` nativo | 2 |
+| Celular probado en 320, 360, 390 y 412 px | Capturas y pruebas en 390 px (y 1440/1920 en compu) | 2 |
+| JS inicial ≤ 60 KB gzip | `index-*.js` ≈ 98 KB gzip (sin contar three/r3f) | 4 |
+| Escena visible en celular medio < 3,5 s | Medido sin GPU (SwiftShader, perfil celular): LOD2 visible 6,6–7,6 s; no certificado en equipo real | 4 |
+| Sin "precio orientativo" / "orientativo" ni "Indicative price" | Siguen en textos: leyendas de precio (`price.legendLocal/legendExport`), etiqueta para lectores (`price.label`), título del PDF "Cotización orientativa", resumen (`price`) y "Cálculos orientativos." de Rendimiento; en inglés "Indicative price" | 5 |
+| Botón principal: ES "Enviar pedido", EN "Order", nunca "Request a quote" | ES ya dice "Enviar pedido" (22-dic). EN sigue "Request a quote" y PT "Pedir cotação" | 5 |
+| Leyenda "Precio de referencia …" debajo del precio | Usa las leyendas "Precio orientativo …" de arriba | 5 |
+| Link con `?v=<versión>` | La URL pública se pasa sin `?v=` | 7 |
+| Entregables FICHA y SUPUESTOS | No existen como archivos (los valores de demo están en la tabla de arriba); hay NOTAS y CREDITS | 7 |
+| Piel con los colores del cliente | Piel genérica Umbral_exp (demo sin cliente) | 8 |
