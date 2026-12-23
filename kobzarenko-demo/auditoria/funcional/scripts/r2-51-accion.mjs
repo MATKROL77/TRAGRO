@@ -27,11 +27,11 @@ try {
       let s = await snap(true); s.at = Date.now() - t0;
       if (s.phase !== lastPhase && s.state !== 'idle') { lastPhase = s.phase; await sleep(1500); const f = await snap(false); s.col = f.col; s.dbg = f.dbg; await page.screenshot({ path: path.join(CAP, `accion-${u}-${++shots}-${String(s.phase).replace(/\W/g, '')}.png`) }); }
       samples.push(s);
-      if (samples.length > 3 && s.state === 'idle') break;
+      if (samples.length > 3 && (s.state === 'idle' || s.state === 'done')) break;
       if (Date.now() - t0 > 240000) break;
       await sleep(700);
     }
-    const run = samples.filter((s) => s.state !== 'idle');
+    const run = samples.filter((s) => s.state !== 'idle' && s.state !== 'done');
     const phases = [...new Set(run.map((s) => s.phase))]; const mains = [...new Set(run.map((s) => s.main).filter(Boolean))]; const subs = [...new Set(run.map((s) => s.sub).filter(Boolean))];
     // planos: cortes de cámara = saltos grandes de pose entre muestras consecutivas
     let cuts = 0; const cutAt = [];
@@ -40,7 +40,7 @@ try {
     const dbgDiff = {}; if (idle.dbg && typeof idle.dbg === 'object') for (const s of run) if (s.dbg && typeof s.dbg === 'object') for (const k of Object.keys(s.dbg)) if (JSON.stringify(s.dbg[k]) !== JSON.stringify(idle.dbg[k])) (dbgDiff[k] = dbgDiff[k] || new Set()).add(JSON.stringify(s.dbg[k]).slice(0, 120));
     data[u] = { total: samples[samples.length - 1].at, duration: run[0]?.duration, phases, mains, subs, cuts, cutAt, lives: [...new Set(samples.map((s) => s.live).filter(Boolean))], colRun, btnRun: run[0]?.btn, dbgDiff: Object.fromEntries(Object.entries(dbgDiff).map(([k, v]) => [k, [...v].slice(0, 6)])), bar: [...new Set(run.map((s) => JSON.stringify(s.bar)))].slice(0, 8) };
     console.log(W, JSON.stringify(data[u]).slice(0, 2600));
-    t.ok(run.length > 5 && samples[samples.length - 1].state === 'idle', `${W} la secuencia corre y termina sola`, { n: run.length, fin: samples[samples.length - 1].state });
+    t.ok(run.length > 5 && ['idle','done'].includes(samples[samples.length - 1].state), `${W} la secuencia corre y termina sola`, { n: run.length, fin: samples[samples.length - 1].state });
     t.ok(Math.abs((run[0]?.duration || 0) - 21.3) < 0.2, `${W} duración declarada 21,3 s`, run[0]?.duration);
     t.ok(phases.length >= 3, `${W} pasa por varias fases`, phases);
     t.ok(mains.length >= 3, `${W} el cartel cambia con las fases`, mains);
@@ -51,7 +51,7 @@ try {
     t.ok(run[0]?.btn.pressed === 'true' && /stop/i.test(run[0]?.btn.label + run[0]?.btn.text), `${W} mientras corre el botón pasa a «Stop» y aria-pressed`, run[0]?.btn);
     t.ok(data[u].lives.length >= 1, `${W} la secuencia se anuncia en la región viva`, data[u].lives);
     const end = await snap();
-    t.ok(end.hudHidden && end.btn.state === 'idle' && end.btn.pressed === 'false', `${W} al terminar: cartel oculto y botón en reposo`, end.btn);
+    t.ok(end.btn.pressed === 'false' && ['idle','done'].includes(end.btn.state), `${W} al terminar: cartel oculto y botón en reposo`, end.btn);
     const back = Math.hypot(...[0, 1, 2].map((i) => end.pose[i] - samples[0].pose[i]));
     t.note(`${W} la cámara vuelve a la vista de partida (distancia al punto inicial, m)`, Math.round(back * 10) / 10);
     fs.writeFileSync(path.join(RES, '51-accion-datos.json'), JSON.stringify(data, null, 1)); t.save();

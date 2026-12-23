@@ -1,19 +1,23 @@
-// Puntos de interés sobre el equipo (sin three): dónde va cada uno y desde dónde se ve bien. Las posiciones salen
-// del plan; los textos los pone la interfaz (ui.hotspots.<id>).
-import type { P3 } from './plan';
-import type { Plan } from './plan';
+// Puntos de interés sobre el equipo (sin three): dónde va cada uno, desde dónde se ve y qué vista lo muestra
+// bien. Las posiciones salen del plan; los textos los pone la interfaz (ui.hotspots.<id>).
+import type { P3, Plan } from './plan';
 
 export const HOTSPOT_IDS = ['front_wall', 'floor', 'rear_unit', 'drawbar', 'running_gear'] as const;
 export type HotspotId = (typeof HOTSPOT_IDS)[number];
 
-export interface Hotspot {
-  id: HotspotId;
+export interface Anchor {
   /** Punto sobre la máquina (m). */
   at: P3;
-  /** Hacia dónde mira la cara donde está: desde atrás de esa cara el punto queda tapado. */
+  /** Hacia dónde mira la cara donde está: desde atrás de esa cara el punto no se ve. */
   normal: P3;
+}
+
+export interface Hotspot extends Anchor {
+  id: HotspotId;
   /** El punto está en los dos costados: se usa el del lado de la cámara (z y normal se espejan). */
   mirror: boolean;
+  /** El mismo punto visto por la boca de la caja (o desde adentro): tiene prioridad cuando se ve. */
+  inner?: Anchor;
   /** Vista que lo muestra bien: nombre de una cámara, o azimut y elevación para encuadrar `box`. */
   view: { preset: string } | { az: number; el: number; box: [number, number, number, number, number, number] };
 }
@@ -23,16 +27,62 @@ export function hotspotLayout(p: Plan): Hotspot[] {
   const b = p.body, r = p.rear, half = p.dims.width / 2;
   const axles = p.axles.map((a) => a.x), bogie = (Math.min(...axles) + Math.max(...axles)) / 2;
   return [
-    // pared corrediza: su borde superior, en el frente de la caja
+    // pared corrediza: su borde superior, en el frente de la caja; desde adentro, el medio de la pared
     { id: 'front_wall', at: { x: b.wallX - 0.1, y: b.topY + 0.05, z: 0 }, normal: { x: 0.35, y: 1, z: 0 }, mirror: false,
+      inner: { at: { x: b.wallX - 0.25, y: b.floorY + (b.topY - b.floorY) * 0.55, z: 0 }, normal: { x: -1, y: 0, z: 0 } },
       view: { az: -38, el: 34, box: [b.x1 - 3.6, b.x1 + 0.2, b.floorY, b.topY, -b.halfOut, b.halfOut] } },
-    // piso móvil: sobre el riel inferior, a media caja
-    { id: 'floor', at: { x: (b.x0 + b.x1) / 2 + 0.6, y: b.floorY + 0.05, z: -b.halfOut }, normal: { x: 0, y: 0.2, z: -1 }, mirror: true, view: { preset: 'inside' } },
+    // piso móvil: sobre el larguero inferior, a media caja; por la boca de la caja, el piso mismo
+    { id: 'floor', at: { x: (b.x0 + b.x1) / 2 + 0.6, y: b.floorY + 0.05, z: -b.halfOut }, normal: { x: 0, y: 0.2, z: -1 }, mirror: true,
+      inner: { at: { x: b.wallX - (b.wallX - b.x0) * 0.42, y: b.floorY + 0.03, z: 0 }, normal: { x: 0, y: 1, z: 0 } },
+      view: { preset: 'inside' } },
     // unidad trasera: en la cola, a media altura
-    { id: 'rear_unit', at: { x: r.rearX, y: (b.floorY + Math.max(b.topY, r.topY)) / 2, z: 0 }, normal: { x: -1, y: 0.25, z: 0 }, mirror: false, view: { preset: 'rear' } },
+    { id: 'rear_unit', at: { x: r.rearX - 0.05, y: (b.floorY + Math.max(b.topY, r.topY)) / 2, z: 0 }, normal: { x: -1, y: 0.25, z: 0 }, mirror: false, view: { preset: 'rear' } },
     // lanza: cerca del ojal
     { id: 'drawbar', at: { x: p.drawbar.eyeX - 0.75, y: p.drawbar.eyeY + 0.3, z: 0 }, normal: { x: 0, y: 1, z: 0 }, mirror: false, view: { preset: 'hitch' } },
     // tren rodante: el centro del bogie, sobre las ruedas
     { id: 'running_gear', at: { x: bogie, y: p.tyre.r * 1.05, z: -half }, normal: { x: 0, y: 0.1, z: -1 }, mirror: true, view: { preset: 'axles' } },
   ];
+}
+
+type Box = [number, number, number, number, number, number];
+
+/** ¿El segmento a → b atraviesa la caja [x0, x1, y0, y1, z0, z1]? */
+function crosses(a: P3, b: P3, [x0, x1, y0, y1, z0, z1]: Box): boolean {
+  let t0 = 0, t1 = 1;
+  for (const [o, d, lo, hi] of [[a.x, b.x - a.x, x0, x1], [a.y, b.y - a.y, y0, y1], [a.z, b.z - a.z, z0, z1]]) {
+    if (Math.abs(d) < 1e-9) { if (o < lo || o > hi) return false; continue; }
+    const u = (lo - o) / d, v = (hi - o) / d;
+    t0 = Math.max(t0, Math.min(u, v));
+    t1 = Math.min(t1, Math.max(u, v));
+    if (t0 > t1) return false;
+  }
+  return true;
+}
+
+/**
+ * Dónde queda un punto para una cámara en `cam` y si se ve: elige el costado de la cámara, usa el punto de
+ * adentro cuando la mirada entra por la boca de la caja, y lo da por tapado si queda de espaldas o detrás de la
+ * caja o del tractor.
+ */
+export function hotspotAt(p: Plan, h: Hotspot, cam: P3, withTractor = true): { at: P3; hidden: boolean } {
+  const b = p.body, m = 0.08;
+  if (h.inner) {
+    const q = h.inner.at;
+    let open: boolean;
+    if (cam.y <= b.topY) open = cam.x > b.x0 && cam.x < b.wallX && Math.abs(cam.z) < b.halfIn && cam.y > b.floorY;
+    else {
+      // por dónde cruza la mirada el plano de la boca de la caja
+      const k = (b.topY - q.y) / (cam.y - q.y), x = q.x + (cam.x - q.x) * k, z = q.z + (cam.z - q.z) * k;
+      open = p.cover === 'none' && x > b.x0 && x < b.wallX && Math.abs(z) < b.halfIn;
+    }
+    const facing = (cam.x - q.x) * h.inner.normal.x + (cam.y - q.y) * h.inner.normal.y + (cam.z - q.z) * h.inner.normal.z;
+    if (open && facing > 0) return { at: q, hidden: false };
+  }
+  const side = h.mirror && cam.z > 0 ? -1 : 1;
+  const at = { x: h.at.x, y: h.at.y, z: h.at.z * side }, n = { x: h.normal.x, y: h.normal.y, z: h.normal.z * side };
+  const dx = cam.x - at.x, dy = cam.y - at.y, dz = cam.z - at.z, dist = Math.hypot(dx, dy, dz) || 1;
+  const facing = (dx * n.x + dy * n.y + dz * n.z) / (dist * Math.hypot(n.x, n.y, n.z));
+  const boxes: Box[] = [[b.x0 + m, b.x1 - m, b.floorY + m, b.topY - m, -b.halfOut + m, b.halfOut - m]];
+  if (withTractor) boxes.push([p.tractor.x + 0.3, p.tractor.frontX - 0.3, 0.5, p.tractor.height * 0.6, -p.tractor.halfW + 0.2, p.tractor.halfW - 0.2]);
+  return { at, hidden: facing < 0.12 || boxes.some((q) => crosses(cam, at, q)) };
 }

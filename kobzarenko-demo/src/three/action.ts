@@ -86,6 +86,8 @@ export class ActionSequence implements ActionApi {
   private volume = 0;
   /** La secuencia maneja la cámara (hasta que el usuario la mueva o elija otra vista). */
   private camOwned = false;
+  /** La cámara quedó en la vista de llegada (abierta para que entre lo descargado) y el usuario no la tocó. */
+  private atHome = false;
   private ret: CamState | null = null;
   private home: CamState | null = null;
   private readonly m4 = new Matrix4();
@@ -117,7 +119,8 @@ export class ActionSequence implements ActionApi {
     const h = this.host;
     if (!h.rig()) return;
     // se vuelve a correr desde el final: la cámara regresa a donde estaba antes de la primera vez
-    const keepRet = this.state !== 'idle' && this.camOwned ? this.ret : null;
+    const keepRet = this.state !== 'idle' && (this.camOwned || this.atHome) ? this.ret : null;
+    this.atHome = false;
     this.clear();
     this.ret = keepRet ?? h.getCamera();
     this.home = null;
@@ -129,12 +132,14 @@ export class ActionSequence implements ActionApi {
     this.paused = false;
     this.state = 'playing';
     if (h.reduced()) {
-      // movimiento reducido: estado final directo, sin animación ni movimiento de cámara
+      // movimiento reducido: estado final directo, sin animación; la cámara pasa de un corte a la vista de llegada
       this.t = this.tl.end;
       this.state = 'done';
       this.phase = 'done';
       this.apply();
       h.shadowsDirty();
+      const hm = this.homeCam();
+      if (hm !== this.ret) { this.goHome(hm); this.atHome = true; }
       this.emit(true);
       h.requestRender();
       return;
@@ -153,8 +158,9 @@ export class ActionSequence implements ActionApi {
   stop(): void {
     if (this.state === 'idle') return;
     const h = this.host;
-    const back = this.camOwned ? this.ret : null;
+    const back = this.camOwned || this.atHome ? this.ret : null;
     this.camOwned = false;
+    this.atHome = false;
     this.clear();
     this.emit();
     if (back) this.goHome(back);
@@ -182,6 +188,7 @@ export class ActionSequence implements ActionApi {
     // la cámara ya volvió a la vista de partida: queda activa con su rectángulo libre
     const back = this.camOwned && this.ret ? this.homeCam() : null;
     this.camOwned = false;
+    this.atHome = !!back && back !== this.ret;
     if (back) this.goHome(back);
     this.emit();
   }
@@ -192,7 +199,7 @@ export class ActionSequence implements ActionApi {
   }
 
   /** El usuario movió la cámara o eligió una vista: la secuencia deja de manejarla (y no la devuelve al terminar). */
-  releaseCamera(): void { this.camOwned = false; }
+  releaseCamera(): void { this.camOwned = false; this.atHome = false; }
 
   /** Se reconstruyó el remolque (cambio de calidad): las mallas de la secuencia se rehacen con los materiales nuevos. */
   refreshTier(): void {
@@ -307,8 +314,9 @@ export class ActionSequence implements ActionApi {
       return { pts, c: S.drop_receiver };
     }
     if (r.drop === 'fan') {
-      const L = r.fan.length * 0.8, hw = Math.min(r.fan.halfWidth * 0.75, 8);
-      const pts = this.box(r.outlet.x - L, b.x0 + 0.8, 0, b.topY, -b.halfOut, b.halfOut);
+      // la cola del equipo de cerca y el arranque de la franja que va dejando
+      const L = r.fan.length * 0.5, hw = Math.min(r.fan.halfWidth * 0.55, 5.5);
+      const pts = this.box(r.outlet.x - L, b.x0 + 2.6, 0, b.topY, -b.halfOut, b.halfOut);
       pts.push(new Vector3(r.outlet.x - L, 0, -hw), new Vector3(r.outlet.x - L, 0, hw));
       return { pts, c: S.drop_fan };
     }

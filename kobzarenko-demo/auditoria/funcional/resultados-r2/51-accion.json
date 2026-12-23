@@ -2,33 +2,33 @@
   "name": "51-accion",
   "checks": 12,
   "failed": 3,
-  "seconds": 89,
+  "seconds": 410,
   "fails": [
     {
       "label": "[tailgate] la secuencia corre y termina sola",
       "detail": {
-        "n": 47,
-        "fin": "playing"
+        "n": 310,
+        "fin": "done"
       }
     },
     {
       "label": "[tailgate] al terminar: cartel oculto y botón en reposo",
       "detail": {
-        "state": "playing",
-        "pressed": "true",
-        "text": "Stop",
-        "label": "Stop"
+        "state": "done",
+        "pressed": "false",
+        "text": "Play again",
+        "label": "Play again"
       }
     },
     {
       "label": "EXCEPCIÓN del script",
-      "detail": "page.click: Target page, context or browser has been closed\n    at /home/user/tragro/kobzarenko-demo/auditoria/funcional/scripts/r2-51-accion.mjs:24:16"
+      "detail": "page.evaluate: Target page, context or browser has been closed\n    at snap (/home/user/tragro/kobzarenko-demo/auditoria/funcional/scripts/r2-51-accion.mjs:10:38)\n    at /home/user/tragro/kobzarenko-demo/auditoria/funcional/scripts/r2-51-accion.mjs:27:21"
     }
   ],
   "notes": [
     {
       "text": "[tailgate] la cámara vuelve a la vista de partida (distancia al punto inicial, m)",
-      "data": 15.2
+      "data": 32.1
     }
   ]
 }

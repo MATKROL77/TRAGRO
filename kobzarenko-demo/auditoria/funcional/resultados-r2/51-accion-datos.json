@@ -148,17 +148,21 @@
   "frame"
  ],
  "tailgate": {
-  "total": 60222,
+  "total": 240239,
   "duration": 21.3,
   "phases": [
    "opening",
    "stage1",
-   "stage2"
+   "stage2",
+   "returning",
+   "done"
   ],
   "mains": [
    "Opening the rear gate · 40 m³",
    "Stage 1: front wall and floor push the load · 40 m³",
-   "Stage 2: front wall pushes to the rear · 40 m³"
+   "Stage 2: front wall pushes to the rear · 40 m³",
+   "Front wall and floor return · 40 m³",
+   "Unloading complete · 40 m³"
   ],
   "subs": [
    "Illustrative sequence"
@@ -166,20 +170,21 @@
   "cuts": 3,
   "cutAt": [
    [
-    2.5,
-    16
+    5.38,
+    38
    ],
    [
-    5.57,
-    48
+    10.93,
+    49
    ],
    [
-    13.75,
-    47
+    20.85,
+    39
    ]
   ],
   "lives": [
-   "Unloading sequence started: the trailer pushes out 40 m³ in two stages."
+   "Unloading sequence started: the trailer pushes out 40 m³ in two stages.",
+   "Sequence finished: the body is empty."
   ],
   "colRun": [],
   "btnRun": {
@@ -190,38 +195,39 @@
   },
   "dbgDiff": {
    "contact": [
-    "[\"apoyo:v\",\"sol:v\",\"bakes:3\"]",
-    "[\"apoyo:v\",\"sol:v\",\"bakes:8\"]",
-    "[\"apoyo:v\",\"sol:v\",\"bakes:17\"]",
-    "[\"apoyo:v\",\"sol:v\",\"bakes:18\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:7\"]",
     "[\"apoyo:v\",\"sol:v\",\"bakes:19\"]",
-    "[\"apoyo:v\",\"sol:v\",\"bakes:20\"]"
+    "[\"apoyo:v\",\"sol:v\",\"bakes:31\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:45\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:55\"]"
    ],
    "media": [
     "[\"true\"]"
    ],
    "frames": [
-    "[\"10\"]",
-    "[\"15\"]",
-    "[\"24\"]",
-    "[\"25\"]",
+    "[\"14\"]",
     "[\"26\"]",
-    "[\"27\"]"
+    "[\"38\"]",
+    "[\"52\"]",
+    "[\"65\"]"
    ],
    "action": [
-    "[\"playing\",\"opening\",\"group:true\",\"tractor:true\"]",
     "[\"playing\",\"stage1\",\"group:true\",\"tractor:true\"]",
-    "[\"playing\",\"stage2\",\"group:true\",\"tractor:true\"]"
+    "[\"playing\",\"stage2\",\"group:true\",\"tractor:true\"]",
+    "[\"playing\",\"returning\",\"group:true\",\"tractor:true\"]",
+    "[\"done\",\"done\",\"group:true\",\"tractor:true\"]"
    ],
    "render": [
-    "[\"calls:55\",\"triangles:75256\"]",
     "[\"calls:63\",\"triangles:84840\"]",
-    "[\"calls:57\",\"triangles:75752\"]"
+    "[\"calls:57\",\"triangles:75752\"]",
+    "[\"calls:64\",\"triangles:83788\"]",
+    "[\"calls:63\",\"triangles:83748\"]"
    ],
    "frame": [
-    "[\"calls:55\",\"triangles:75256\"]",
     "[\"calls:63\",\"triangles:84840\"]",
-    "[\"calls:57\",\"triangles:75752\"]"
+    "[\"calls:57\",\"triangles:75752\"]",
+    "[\"calls:64\",\"triangles:83788\"]",
+    "[\"calls:63\",\"triangles:83748\"]"
    ],
    "trailer": [
     "[\"trailer:static:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:v\",\"stand:v\",\"hoses:parked:h\"]"
@@ -230,7 +236,9 @@
   "bar": [
    "[\"is-on\",\"\",\"\",\"\"]",
    "[\"is-done\",\"is-on\",\"\",\"\"]",
-   "[\"is-done\",\"is-done\",\"is-on\",\"\"]"
+   "[\"is-done\",\"is-done\",\"is-on\",\"\"]",
+   "[\"is-done\",\"is-done\",\"is-done\",\"is-on\"]",
+   "[\"is-done\",\"is-done\",\"is-done\",\"is-done\"]"
   ]
  }
 }

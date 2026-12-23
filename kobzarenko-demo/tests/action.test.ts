@@ -2,7 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import raw from '../src/config/kobzarenko-config.json';
 import type { KzConfig, Selection } from '../src/config/types';
-import { buildTimeline, particleAt, pileCentreX, pileHeightAt, pileScale, poseAt, receiverFill, receiverX, shotAt } from '../src/three/action-plan';
+import { buildTimeline, particleAt, pileCentreX, pileHeightAt, pileScale, poseAt, receiverFill, receiverX, shotAt, travelAt } from '../src/three/action-plan';
+import { HOTSPOT_IDS, hotspotAt, hotspotLayout } from '../src/three/hotspots';
 import { collisionBoxes, collisions, computePlan } from '../src/three/plan';
 
 const cfg = raw as unknown as KzConfig;
@@ -168,5 +169,75 @@ describe('secuencia de descarga', () => {
     // duración total pedida: entre 15 y 25 s
     expect(tl.end).toBeGreaterThanOrEqual(15);
     expect(tl.end).toBeLessThanOrEqual(25);
+  });
+
+  it('con los esparcidores el conjunto avanza durante la descarga y queda donde llegó; con los demás equipos no se mueve', () => {
+    const D = cfg.visual_details.action.spread_travel;
+    expect(D).toBeGreaterThan(5);
+    for (const unit of UNITS) {
+      const p = computePlan(cfg, { ...cfg.defaults, model: 'TZP-39', rear_unit: unit });
+      const fan = p.rear.drop === 'fan';
+      expect(fan, unit).toBe(unit.startsWith('manure_spreader'));
+      let prev = 0;
+      for (let t = 0; t <= tl.end + 0.01; t += 0.05) {
+        const d = travelAt(tl, p, t, D);
+        if (!fan) { expect(d, unit).toBe(0); continue; }
+        if (t <= tl.t1) expect(d, unit).toBe(0);
+        expect(d, unit).toBeGreaterThanOrEqual(prev);
+        // paso parejo, sin tirones: nunca más del doble de la velocidad media
+        expect(d - prev, unit).toBeLessThan((D / (tl.t3 - tl.t1)) * 0.05 * 2);
+        prev = d;
+      }
+      if (fan) {
+        expect(travelAt(tl, p, tl.t3, D)).toBeCloseTo(D, 6);
+        expect(travelAt(tl, p, tl.end, D)).toBeCloseTo(D, 6);
+        // a mitad de la descarga va por la mitad del recorrido
+        expect(travelAt(tl, p, (tl.t1 + tl.t3) / 2, D)).toBeCloseTo(D / 2, 1);
+      }
+    }
+  });
+
+  it('cada unidad trasera tiene su leyenda por etapa y hasta 3 datos, con cifras que están en lo publicado', () => {
+    const A = cfg.ui.action as unknown as { units: Record<string, Record<string, string>>; facts: Record<string, Record<string, string>> };
+    const rear = cfg.options.find((o) => o.id === 'rear_unit')!;
+    for (const unit of UNITS) {
+      const cap = A.units[unit], facts = Object.values(A.facts[unit]);
+      for (const ph of ['opening', 'stage1', 'stage2', 'returning', 'done']) expect(cap[ph], `${unit} ${ph}`).toMatch(/\S/);
+      expect(facts.length, unit).toBeGreaterThan(0);
+      expect(facts.length, unit).toBeLessThanOrEqual(3);
+      // solo el portón estándar habla de portón
+      if (unit !== 'tailgate') expect(Object.values(cap).join(' ').toLowerCase(), unit).not.toMatch(/tailgate|rear gate/);
+      // toda cifra de los datos sale del detalle publicado de esa unidad
+      const published = JSON.stringify((rear.values ?? []).find((v) => v.id === unit));
+      for (const f of facts) for (const n of f.replace('{volume}', '').match(/\d+(?:\.\d+)?/g) ?? []) expect(published, `${unit}: ${f}`).toContain(n);
+    }
+  });
+
+  it('los puntos de interés salen del plano: los cinco, sobre la máquina, visibles desde su costado y tapados desde el otro', () => {
+    for (const m of cfg.models) for (const unit of UNITS) {
+      const p = computePlan(cfg, { ...cfg.defaults, model: m.id, rear_unit: unit });
+      const L = hotspotLayout(p), tag = `${m.id} ${unit}`;
+      expect(L.map((h) => h.id)).toEqual([...HOTSPOT_IDS]);
+      for (const h of L) for (const a of [h.at, ...(h.inner ? [h.inner.at] : [])]) {
+        expect(a.x, tag).toBeGreaterThan(p.rear.rearX - 0.2);
+        expect(a.x, tag).toBeLessThan(p.drawbar.eyeX);
+        expect(a.y, tag).toBeGreaterThan(0);
+        expect(a.y, tag).toBeLessThan(p.maxHeight + 0.2);
+        expect(Math.abs(a.z), tag).toBeLessThanOrEqual(p.dims.width / 2 + 0.01);
+      }
+      const seen = (cam: { x: number; y: number; z: number }) => Object.fromEntries(L.map((h) => [h.id, !hotspotAt(p, h, cam).hidden]));
+      // tres cuartos desde adelante a la izquierda: todo menos la cola
+      expect(seen({ x: 17, y: 5.5, z: -19 }), tag).toEqual({ front_wall: true, floor: true, rear_unit: false, drawbar: true, running_gear: true });
+      // desde atrás: la cola sí; la lanza queda tapada por la caja
+      expect(seen({ x: p.rear.rearX - 14, y: 4.5, z: -2.5 }), tag).toMatchObject({ rear_unit: true, drawbar: false });
+      expect(seen({ x: p.rear.rearX - 12, y: 5, z: -9 }), tag).toMatchObject({ rear_unit: true, floor: true, running_gear: true });
+      // del otro costado los puntos laterales pasan a ese lado
+      const floor = L.find((h) => h.id === 'floor')!;
+      expect(hotspotAt(p, floor, { x: 10, y: 4, z: 18 }).at.z, tag).toBeGreaterThan(0);
+      expect(hotspotAt(p, floor, { x: 10, y: 4, z: -18 }).at.z, tag).toBeLessThan(0);
+      // parado adentro de la caja se ven el piso y la pared, y nada de lo de afuera
+      const b = p.body;
+      expect(seen({ x: b.x0 + 0.6, y: b.floorY + 1.5, z: -0.4 }), tag).toEqual({ front_wall: true, floor: true, rear_unit: false, drawbar: false, running_gear: false });
+    }
   });
 });

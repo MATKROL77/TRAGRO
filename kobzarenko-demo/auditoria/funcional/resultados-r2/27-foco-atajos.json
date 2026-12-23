@@ -1,8 +1,8 @@
 {
   "name": "27-foco-atajos",
-  "checks": 153,
+  "checks": 158,
   "failed": 20,
-  "seconds": 546,
+  "seconds": 616,
   "fails": [
     {
       "label": "[p1] Order: Tab da la vuelta dentro del diálogo (no pasa por el cuerpo de la página)",

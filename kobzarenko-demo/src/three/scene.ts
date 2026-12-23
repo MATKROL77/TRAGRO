@@ -21,7 +21,7 @@ import { ContactShadow, EQUIP_LAYER, type ShadowRegion } from './contact-shadow'
 import { HORIZON, loadSky, resetSky, SKY_BAND, SKY_ROT, SUN_COLOR, SUN_DIR, STUDIO_SUN_DIR, type Sky } from './env-assets';
 import { EnvLib } from './env-materials';
 import { fieldLayout, type FieldLayout } from './field-plan';
-import { hotspotLayout, type Hotspot } from './hotspots';
+import { hotspotAt, hotspotLayout } from './hotspots';
 import { MaterialLib } from './materials';
 import type { Post } from './post';
 import { collisionBoxes, collisions, computePlan, type Plan } from './plan';
@@ -1195,16 +1195,13 @@ export class KzScene {
     if (!this.hotspotsOn || !this.events.onHotspots || !this.plan || !this.ready) return;
     const w = this.stage.clientWidth, h = this.stage.clientHeight, ins = this.insets, cam = this.camera.position;
     const busy = this.action.state === 'playing', v = new Vector3(), pad = 14;
-    const list = hotspotLayout(this.plan).map((q: Hotspot) => {
-      // los puntos de los costados van del lado de la cámara
-      const side = q.mirror && cam.z > 0 ? -1 : 1;
-      const at = v.set(q.at.x, q.at.y, q.at.z * side);
-      const facing = (cam.x - at.x) * q.normal.x + (cam.y - at.y) * q.normal.y + (cam.z - at.z) * q.normal.z * side;
-      const dist = cam.distanceTo(at);
-      at.project(this.camera);
-      const x = (at.x + 1) / 2 * w, y = (1 - at.y) / 2 * h;
-      const out = at.z > 1 || at.z < -1 || x < ins.left + pad || x > w - ins.right - pad || y < ins.top + pad || y > h - ins.bottom - pad;
-      return { id: q.id, x: Math.round(x), y: Math.round(y), hidden: busy || out || facing / (dist * Math.hypot(q.normal.x, q.normal.y, q.normal.z)) < 0.12 };
+    const tractor = !!this.slots.tractor.group?.visible;
+    const list = hotspotLayout(this.plan).map((q) => {
+      const r = hotspotAt(this.plan, q, cam, tractor);
+      v.set(r.at.x, r.at.y, r.at.z).project(this.camera);
+      const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h;
+      const out = v.z > 1 || v.z < -1 || x < ins.left + pad || x > w - ins.right - pad || y < ins.top + pad || y > h - ins.bottom - pad;
+      return { id: q.id, x: Math.round(x), y: Math.round(y), hidden: busy || out || r.hidden };
     });
     const key = JSON.stringify(list);
     if (key === this.hotspotsSent) return;
@@ -1401,6 +1398,7 @@ export class KzScene {
       const oldLib = this.lib, oldEnv = this.env;
       this.lib = new MaterialLib(this.cfg, this.settings, () => this.requestRender());
       this.env = new EnvLib(this.cfg, this.settings);
+      this.env.shift.value = this.travel;
       this.libGen++;
       await this.rebuild(false);
       oldLib.dispose();

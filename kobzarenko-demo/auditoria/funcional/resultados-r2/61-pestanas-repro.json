@@ -1,0 +1,61 @@
+{
+  "name": "61-pestanas-repro",
+  "checks": 6,
+  "failed": 0,
+  "seconds": 58,
+  "fails": [],
+  "notes": [
+    {
+      "text": "[pasada 1] pestaña 2 después de «Save to compare»",
+      "data": {
+        "A": "?model=TZP-22&rear_unit=reloading_auger&shaft_set=1",
+        "B": "?model=TZP-46",
+        "fab": "Compare · 2",
+        "toast": "Saved as Configuration B."
+      }
+    },
+    {
+      "text": "[pasada 1] pestaña 1 al abrir el comparador",
+      "data": [
+        {
+          "col": "current",
+          "total": "€42,700"
+        },
+        {
+          "col": "A",
+          "total": "€42,700"
+        },
+        {
+          "col": "B",
+          "total": "€66,000"
+        }
+      ]
+    },
+    {
+      "text": "[pasada 2] pestaña 2 después de «Save to compare»",
+      "data": {
+        "A": "?model=TZP-22&rear_unit=reloading_auger&shaft_set=1",
+        "B": "?model=TZP-46",
+        "fab": "Compare · 2",
+        "toast": "Saved as Configuration B."
+      }
+    },
+    {
+      "text": "[pasada 2] pestaña 1 al abrir el comparador",
+      "data": [
+        {
+          "col": "current",
+          "total": "€42,700"
+        },
+        {
+          "col": "A",
+          "total": "€42,700"
+        },
+        {
+          "col": "B",
+          "total": "€66,000"
+        }
+      ]
+    }
+  ]
+}

@@ -659,11 +659,11 @@
       "load": "{volume} m³",
       "units": {
         "tailgate": { "opening": "The tailgate opens", "stage1": "Stage 1: front wall and floor push the load", "stage2": "Stage 2: the front wall pushes the rest out", "returning": "Front wall and floor return", "done": "Unloaded without tipping" },
-        "reloading_auger": { "opening": "A truck pulls alongside · the slide gate opens", "stage1": "Stage 1: wall and floor feed the auger", "stage2": "Stage 2: the auger loads the truck", "returning": "Front wall and floor return", "done": "Truck loaded" },
+        "reloading_auger": { "opening": "A truck pulls up alongside · the slide gate opens", "stage1": "Stage 1: wall and floor feed the auger", "stage2": "Stage 2: the auger loads the truck", "returning": "Front wall and floor return", "done": "Truck loaded" },
         "manure_spreader": { "opening": "The slide gate opens · the beaters start", "stage1": "Stage 1: spreading on the move", "stage2": "Stage 2: the front wall feeds the beaters", "returning": "Front wall and floor return", "done": "Spreading complete" },
         "manure_spreader_discs": { "opening": "The slide gate opens · the discs start", "stage1": "Stage 1: spreading on the move", "stage2": "Stage 2: the front wall feeds the discs", "returning": "Front wall and floor return", "done": "Spreading complete" },
         "beet_clamp": { "opening": "The slide gate opens · the conveyor starts", "stage1": "Stage 1: wall and floor feed the conveyor", "stage2": "Stage 2: the conveyor builds the clamp", "returning": "Front wall and floor return", "done": "Clamp built" },
-        "beet_reloader": { "opening": "A truck backs in · the slide gate opens", "stage1": "Stage 1: wall and floor feed the conveyor", "stage2": "Stage 2: the conveyor loads the truck", "returning": "Front wall and floor return", "done": "Truck loaded" }
+        "beet_reloader": { "opening": "A truck pulls up behind · the slide gate opens", "stage1": "Stage 1: wall and floor feed the conveyor", "stage2": "Stage 2: the conveyor loads the truck", "returning": "Front wall and floor return", "done": "Truck loaded" }
       },
       "facts": {
         "tailgate": { "a": "Hydraulically opened tailgate", "b": "Horizontal unloading in two stages" },

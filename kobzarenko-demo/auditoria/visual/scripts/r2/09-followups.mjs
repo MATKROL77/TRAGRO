@@ -4,7 +4,7 @@ import { DEF } from './common.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 const CLIP = { x: 0, y: 61, width: 1020, height: 839 };
-const parts = process.argv[2] ? process.argv[2].split(',') : ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'I'];
+const parts = process.argv[2] ? process.argv[2].split(',') : ['A', 'B', 'C', 'D', 'F', 'G', 'J', 'E', 'I'];
 const D = '09-followups';
 const r2 = (a) => a.map((p) => p.map((v) => +v.toFixed(2)));
 const b = await launch();
@@ -171,6 +171,25 @@ try {
       }
     }
     if (f.length) sheet(f, `${D}/_sheet-K-flancos.jpg`, { tile: '4x', geom: '486x400+3+3' });
+  });
+
+
+  // J. Cotas con equipos que sobresalen: textos de las etiquetas (segunda pasada de alturas/largos estimados).
+  await sec('J', async () => {
+    await showUI(page); await veh(true); await stop();
+    const f = [];
+    for (const [id, cfg] of [['39-clamp', { model: 'TZP-39', ...DEF, rear_unit: 'beet_clamp' }], ['35-clamp', { model: 'TZP-35', ...DEF, rear_unit: 'beet_clamp' }], ['27-reloader', { model: 'TZP-27', ...DEF, rear_unit: 'beet_reloader' }], ['39-auger', { model: 'TZP-39', ...DEF, rear_unit: 'reloading_auger' }], ['39-spreader', { model: 'TZP-39', ...DEF, rear_unit: 'manure_spreader' }], ['22-850', { model: 'TZP-22', ...DEF, tyres: '850_40_r26_5' }]]) {
+      await set(page, cfg, 2200);
+      await page.evaluate(() => window.__kz.view({ show_dimensions: true })); await sleep(600);
+      await page.evaluate(() => window.__kz.camera('side')); await sleep(2200);
+      const labels = await page.evaluate(() => [...document.querySelectorAll('.dim-label')].map((e) => e.innerText.trim()));
+      const pl = await plan();
+      log(`${D}/log.jsonl`, { name: `J-${id}`, labels, rear: pl.rear, dims: pl.dims, body: pl.body });
+      console.log('J', id, labels.join(' | '), 'rearTop', pl.rear[1]);
+      f.push(await shot(page, `${D}/J-cotas-${id}.jpg`));
+    }
+    await page.evaluate(() => window.__kz.view({ show_dimensions: false }));
+    sheet(f, `${D}/_sheet-J-cotas.jpg`, { tile: '3x', geom: '720x450+3+3' });
   });
 
   // E. Resumen: las tres vistas del modal (clic real).

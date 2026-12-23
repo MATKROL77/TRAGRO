@@ -1,0 +1,115 @@
+{
+  "name": "60c-sinwebgl-pestanas",
+  "checks": 75,
+  "failed": 2,
+  "seconds": 201,
+  "fails": [
+    {
+      "label": "[sin WebGL] escritorio: EXCEPCIÓN",
+      "detail": "locator.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#q-consent')\u001b[22m\n\u001b[2m    - locator resolved to <input class=\"vh\" required=\"\" id=\"q-consent\" name=\"consent\" type=\"checkbox\" aria-required=\"true\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m"
+    },
+    {
+      "label": "[sin WebGL] celular 390×844: EXCEPCIÓN",
+      "detail": "locator.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#q-consent')\u001b[22m\n\u001b[2m    - locator resolved to <input class=\"vh\" required=\"\" id=\"q-consent\" name=\"consent\" type=\"checkbox\" aria-required=\"true\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m"
+    }
+  ],
+  "notes": [
+    {
+      "text": "[sin WebGL] escritorio: estado",
+      "data": {
+        "scene": "fallback",
+        "panel": "Your browser cannot display the 3D view. You can still configure the trailer and order it.",
+        "panelRole": "status",
+        "panelBox": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "placeholder": "Your browser cannot display the 3D view. You can still configure the trailer and order it.",
+        "poster": {
+          "vis": false,
+          "src": "",
+          "alt": "",
+          "natural": 0
+        },
+        "kz": true,
+        "price": "€55,500",
+        "tools": [],
+        "over": 0,
+        "vw": 1366
+      }
+    },
+    {
+      "text": "[sin WebGL] escritorio: botones del visor que quedan activos sin 3D",
+      "data": []
+    },
+    {
+      "text": "[sin WebGL] escritorio: precio leído 1,1 s después del último clic / 3,6 s después",
+      "data": {
+        "a1s": "€84,000",
+        "a3s": "€84,000"
+      }
+    },
+    {
+      "text": "[sin WebGL] celular 390×844: estado",
+      "data": {
+        "scene": "fallback",
+        "panel": "Your browser cannot display the 3D view. You can still configure the trailer and order it.",
+        "panelRole": "status",
+        "panelBox": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "placeholder": "Your browser cannot display the 3D view. You can still configure the trailer and order it.",
+        "poster": {
+          "vis": false,
+          "src": "",
+          "alt": "",
+          "natural": 0
+        },
+        "kz": true,
+        "price": "€55,500",
+        "tools": [],
+        "over": 0,
+        "vw": 390
+      }
+    },
+    {
+      "text": "[sin WebGL] celular 390×844: botones del visor que quedan activos sin 3D",
+      "data": []
+    },
+    {
+      "text": "[sin WebGL] celular 390×844: precio leído 1,1 s después del último clic / 3,6 s después",
+      "data": {
+        "a1s": "€84,000",
+        "a3s": "€84,000"
+      }
+    },
+    {
+      "text": "[8 pestañas] tiempo hasta tener las 8 listas (s)",
+      "data": 79
+    },
+    {
+      "text": "[8 pestañas] guardar A en la pestaña 1 → la pestaña 3 (ya abierta) ve",
+      "data": {
+        "n": 1,
+        "fab": "Compare · 1"
+      }
+    },
+    {
+      "text": "[8 pestañas] tras guardar en pestañas 1 y 3",
+      "data": {
+        "keys": [
+          "A",
+          "B"
+        ],
+        "A": "?model=TZP-22&rear_unit=reloading_auger&shaft_set=1",
+        "B": "?model=TZP-27-3",
+        "toast": "Saved as Configuration B."
+      }
+    }
+  ]
+}

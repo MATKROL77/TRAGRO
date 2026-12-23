@@ -1,0 +1,461 @@
+{
+  "name": "60b-robustez",
+  "checks": 396,
+  "failed": 2,
+  "seconds": 826,
+  "fails": [
+    {
+      "label": "[404 en el script principal]: la página muestra algún mensaje de error o de recarga (no queda en blanco o cargando)",
+      "detail": {
+        "text": "Skip to options\nSkip to summary\nATLANT TZP Configurator\n\nBuild your sliding semi-trailer: seven models, one chassis for every season\n\nConcept demo\nShare\n\nLoading 3D view…\n\nDrag to rotate · Scroll or pinch to zoom\n\nCompare",
+        "hasMsg": false
+      }
+    },
+    {
+      "label": "[offline]: EXCEPCIÓN",
+      "detail": "TimeoutError: page.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#q-consent')\u001b[22m\n\u001b[2m    - locator resolved to <input class=\"vh\" required=\"\" id=\"q-consent\" name=\"consent\" type=\"checkbox\" aria-required=\"true\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting "
+    }
+  ],
+  "notes": [
+    {
+      "text": "[storage bloqueado (getter lanza SecurityError)]: Save to compare",
+      "data": {
+        "toast": "Shaft set added automatically: this rear unit is driven by the tractor PTO.Configuration A is kept only until you close this tab: this browser is blocking storage for the site, or it is full.",
+        "n": 1,
+        "fab": "Compare · 1",
+        "dlg": []
+      }
+    },
+    {
+      "text": "[storage bloqueado (métodos lanzan)]: Save to compare",
+      "data": {
+        "toast": "Shaft set added automatically: this rear unit is driven by the tractor PTO.Configuration A is kept only until you close this tab: this browser is blocking storage for the site, or it is full.",
+        "n": 1,
+        "fab": "Compare · 1",
+        "dlg": []
+      }
+    },
+    {
+      "text": "[storage lleno (setItem lanza QuotaExceededError)]: Save to compare",
+      "data": {
+        "toast": "Shaft set added automatically: this rear unit is driven by the tractor PTO.Configuration A is kept only until you close this tab: this browser is blocking storage for the site, or it is full.",
+        "n": 1,
+        "fab": "Compare · 1",
+        "dlg": []
+      }
+    },
+    {
+      "text": "[storage ausente (localStorage = undefined)]: Save to compare",
+      "data": {
+        "toast": "Shaft set added automatically: this rear unit is driven by the tractor PTO.Configuration A is kept only until you close this tab: this browser is blocking storage for the site, or it is full.",
+        "n": 1,
+        "fab": "Compare · 1",
+        "dlg": []
+      }
+    },
+    {
+      "text": "[last-config = null]: abre en",
+      "data": {
+        "sel": "TZP-39",
+        "step": 0,
+        "query": "",
+        "toast": null
+      }
+    },
+    {
+      "text": "[last-config = llave rota]: abre en",
+      "data": {
+        "sel": "TZP-39",
+        "step": 0,
+        "query": "",
+        "toast": null
+      }
+    },
+    {
+      "text": "[last-config = lista vacía]: abre en",
+      "data": {
+        "sel": "TZP-39",
+        "step": 0,
+        "query": "",
+        "toast": null
+      }
+    },
+    {
+      "text": "[last-config = número]: abre en",
+      "data": {
+        "sel": "TZP-39",
+        "step": 0,
+        "query": "",
+        "toast": null
+      }
+    },
+    {
+      "text": "[last-config = texto]: abre en",
+      "data": {
+        "sel": "TZP-39",
+        "step": 0,
+        "query": "",
+        "toast": null
+      }
+    },
+    {
+      "text": "[last-config = vacío]: abre en",
+      "data": {
+        "sel": "TZP-39",
+        "step": 0,
+        "query": "",
+        "toast": null
+      }
+    },
+    {
+      "text": "[last-config = objeto vacío]: abre en",
+      "data": {
+        "sel": "TZP-39",
+        "step": 0,
+        "query": "",
+        "toast": null
+      }
+    },
+    {
+      "text": "[last-config = versión futura]: abre en",
+      "data": {
+        "sel": "TZP-39",
+        "step": 0,
+        "query": "",
+        "toast": null
+      }
+    },
+    {
+      "text": "[last-config = query con script]: abre en",
+      "data": {
+        "sel": "TZP-39",
+        "step": 1,
+        "query": "",
+        "toast": "Your last configuration was restored."
+      }
+    },
+    {
+      "text": "[last-config = paso fuera de rango]: abre en",
+      "data": {
+        "sel": "TZP-46",
+        "step": 0,
+        "query": "?model=TZP-46",
+        "toast": "Your last configuration was restored."
+      }
+    },
+    {
+      "text": "[last-config = paso negativo]: abre en",
+      "data": {
+        "sel": "TZP-46",
+        "step": 0,
+        "query": "?model=TZP-46",
+        "toast": "Your last configuration was restored."
+      }
+    },
+    {
+      "text": "[last-config = paso no numérico]: abre en",
+      "data": {
+        "sel": "TZP-46",
+        "step": 0,
+        "query": "?model=TZP-46",
+        "toast": "Your last configuration was restored."
+      }
+    },
+    {
+      "text": "[last-config = query no texto]: abre en",
+      "data": {
+        "sel": "TZP-39",
+        "step": 0,
+        "query": "",
+        "toast": null
+      }
+    },
+    {
+      "text": "[last-config = opción inválida para el modelo]: abre en",
+      "data": {
+        "sel": "TZP-22",
+        "step": 3,
+        "query": "?model=TZP-22",
+        "toast": "Your last configuration was restored."
+      }
+    },
+    {
+      "text": "[last-config = 200 KB de basura]: abre en",
+      "data": {
+        "sel": "TZP-39",
+        "step": 0,
+        "query": "",
+        "toast": null
+      }
+    },
+    {
+      "text": "[last-config = proto]: abre en",
+      "data": {
+        "sel": "TZP-27",
+        "step": 0,
+        "query": "?model=TZP-27",
+        "toast": "Your last configuration was restored."
+      }
+    },
+    {
+      "text": "[compare:v1 = null]: columnas",
+      "data": []
+    },
+    {
+      "text": "[compare:v1 = llave rota]: columnas",
+      "data": []
+    },
+    {
+      "text": "[compare:v1 = lista]: columnas",
+      "data": []
+    },
+    {
+      "text": "[compare:v1 = texto]: columnas",
+      "data": []
+    },
+    {
+      "text": "[compare:v1 = A null]: columnas",
+      "data": []
+    },
+    {
+      "text": "[compare:v1 = A sin campos]: columnas",
+      "data": []
+    },
+    {
+      "text": "[compare:v1 = A con tipos mal]: columnas",
+      "data": []
+    },
+    {
+      "text": "[compare:v1 = nombre y miniatura con HTML]: columnas",
+      "data": [
+        "current:€55,500",
+        "A:€32,000",
+        "B:€55,500"
+      ]
+    },
+    {
+      "text": "[compare:v1 = config inválida para el modelo]: columnas",
+      "data": [
+        "current:€55,500",
+        "A:€32,000",
+        "B:"
+      ]
+    },
+    {
+      "text": "[compare:v1 = ranura C]: columnas",
+      "data": [
+        "current:€55,500",
+        "A:€55,500",
+        "B:"
+      ]
+    },
+    {
+      "text": "[compare:v1 = 300 KB]: columnas",
+      "data": [
+        "current:€55,500",
+        "A:€55,500",
+        "B:"
+      ]
+    },
+    {
+      "text": "[quality = inventada]: nivel usado",
+      "data": [
+        "low",
+        "shadows:false",
+        "sunCast:false",
+        "map:null",
+        "aa:true",
+        "pr:1"
+      ]
+    },
+    {
+      "text": "[quality = vacía]: nivel usado",
+      "data": [
+        "low",
+        "shadows:false",
+        "sunCast:false",
+        "map:null",
+        "aa:true",
+        "pr:1"
+      ]
+    },
+    {
+      "text": "[quality = HTML]: nivel usado",
+      "data": [
+        "low",
+        "shadows:false",
+        "sunCast:false",
+        "map:null",
+        "aa:true",
+        "pr:1"
+      ]
+    },
+    {
+      "text": "[quality = json]: nivel usado",
+      "data": [
+        "low",
+        "shadows:false",
+        "sunCast:false",
+        "map:null",
+        "aa:true",
+        "pr:1"
+      ]
+    },
+    {
+      "text": "[quality = mayúsculas]: nivel usado",
+      "data": [
+        "low",
+        "shadows:false",
+        "sunCast:false",
+        "map:null",
+        "aa:true",
+        "pr:1"
+      ]
+    },
+    {
+      "text": "restauración de la última configuración: paso y aviso",
+      "data": {
+        "sel": "TZP-46",
+        "total": 84500,
+        "step": 2,
+        "toast": "Your last configuration was restored.Start new",
+        "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-46&rear_unit=beet_clamp&extensions=1"
+      }
+    },
+    {
+      "text": "[404 en scene-entry]: estado (bloqueados 1)",
+      "data": {
+        "scene": "fallback",
+        "panel": null,
+        "placeholder": "Your browser cannot display the 3D view. You can still configure the trailer and order it.",
+        "poster": false,
+        "kz": true,
+        "price": "€55,500",
+        "toolsDisabled": 0,
+        "tools": 22,
+        "viewerText": "Your browser cannot display the 3D view. You can still configure the trailer and order it.\n\nATLANT TZP-39\n€55,500\n\nIndicative price, excl. VAT\n\nPAYLOAD\n30 t\nVOLUME\n40 m³\nTRACTOR\n250–300 hp\nPrice details\nSave to compare\nSummary\nOrder\nCompare"
+      }
+    },
+    {
+      "text": "[404 en three]: estado (bloqueados 2)",
+      "data": {
+        "scene": "fallback",
+        "panel": null,
+        "placeholder": "Your browser cannot display the 3D view. You can still configure the trailer and order it.",
+        "poster": false,
+        "kz": true,
+        "price": "€55,500",
+        "toolsDisabled": 0,
+        "tools": 22,
+        "viewerText": "Your browser cannot display the 3D view. You can still configure the trailer and order it.\n\nATLANT TZP-39\n€55,500\n\nIndicative price, excl. VAT\n\nPAYLOAD\n30 t\nVOLUME\n40 m³\nTRACTOR\n250–300 hp\nPrice details\nSave to compare\nSummary\nOrder\nCompare"
+      }
+    },
+    {
+      "text": "[404 en three-addons]: estado (bloqueados 2)",
+      "data": {
+        "scene": "fallback",
+        "panel": null,
+        "placeholder": "Your browser cannot display the 3D view. You can still configure the trailer and order it.",
+        "poster": false,
+        "kz": true,
+        "price": "€55,500",
+        "toolsDisabled": 0,
+        "tools": 22,
+        "viewerText": "Your browser cannot display the 3D view. You can still configure the trailer and order it.\n\nATLANT TZP-39\n€55,500\n\nIndicative price, excl. VAT\n\nPAYLOAD\n30 t\nVOLUME\n40 m³\nTRACTOR\n250–300 hp\nPrice details\nSave to compare\nSummary\nOrder\nCompare"
+      }
+    },
+    {
+      "text": "[404 en todas las texturas e imágenes del 3D]: estado (bloqueados 0)",
+      "data": {
+        "scene": "ready",
+        "panel": null,
+        "placeholder": null,
+        "poster": false,
+        "kz": true,
+        "price": "€55,500",
+        "toolsDisabled": 0,
+        "tools": 22,
+        "viewerText": "ATLANT TZP-39\n€55,500\n\nIndicative price, excl. VAT\n\nPAYLOAD\n30 t\nVOLUME\n40 m³\nTRACTOR\n250–300 hp\nPrice details\nSave to compare\nSummary\nOrder\nSee it in action\nCameras\nField\nStudio\nDimensions\nTractor\nMore\nSave image\nFull screen\nCompare"
+      }
+    },
+    {
+      "text": "[404 en todas las texturas e imágenes del 3D]: no hubo pedidos que coincidan — caso no aplicable"
+    },
+    {
+      "text": "[404 en el script principal]: recursos",
+      "data": {
+        "main": "/assets/index-DNVK5pjT.js",
+        "noscript": true
+      }
+    },
+    {
+      "text": "[prefers-reduced-motion]: transiciones/animaciones CSS de más de 0,2 s que siguen activas",
+      "data": []
+    },
+    {
+      "text": "[prefers-reduced-motion]: interruptor de giro automático",
+      "data": {
+        "existe": false,
+        "items": [
+          "Auto",
+          "Low",
+          "Medium",
+          "High",
+          "Credits"
+        ]
+      }
+    },
+    {
+      "text": "[prefers-reduced-motion]: «See it in action» a los 3 s",
+      "data": {
+        "state": "done",
+        "phase": "done",
+        "time": 21.3,
+        "hud": "Unloading complete · 40 m³\nIllustrative sequence",
+        "live": "Animation skipped (reduced motion). The trailer is shown unloaded.",
+        "col": []
+      }
+    },
+    {
+      "text": "[pérdida de contexto WebGL]: 2,5 s después de perder el contexto",
+      "data": {
+        "scene": "restoring",
+        "panel": "Restoring 3D view…",
+        "poster": false,
+        "gpu": [
+          "lost:1",
+          "recreated:1",
+          "released:0",
+          "tier:low",
+          "contextLost:false",
+          "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        ],
+        "price": "€82,000"
+      }
+    },
+    {
+      "text": "[offline]: service workers registrados",
+      "data": 1
+    },
+    {
+      "text": "[red lenta: 400 kbit/s, 400 ms]: tiempos",
+      "data": {
+        "uiMs": 3240,
+        "readyMs": 13426,
+        "progreso": [
+          15,
+          24,
+          29,
+          33,
+          45,
+          48,
+          100
+        ]
+      }
+    },
+    {
+      "text": "[red lenta: 400 kbit/s, 400 ms]: peso total transferido (bytes)",
+      "data": 337093
+    }
+  ]
+}

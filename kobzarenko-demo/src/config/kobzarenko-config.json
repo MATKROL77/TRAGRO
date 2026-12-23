@@ -1779,7 +1779,7 @@
           "done": "Unloaded without tipping"
         },
         "reloading_auger": {
-          "opening": "A truck pulls alongside · the slide gate opens",
+          "opening": "A truck pulls up alongside · the slide gate opens",
           "stage1": "Stage 1: wall and floor feed the auger",
           "stage2": "Stage 2: the auger loads the truck",
           "returning": "Front wall and floor return",
@@ -1807,7 +1807,7 @@
           "done": "Clamp built"
         },
         "beet_reloader": {
-          "opening": "A truck backs in · the slide gate opens",
+          "opening": "A truck pulls up behind · the slide gate opens",
           "stage1": "Stage 1: wall and floor feed the conveyor",
           "stage2": "Stage 2: the conveyor loads the truck",
           "returning": "Front wall and floor return",

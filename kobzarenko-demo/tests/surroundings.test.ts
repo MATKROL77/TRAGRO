@@ -77,4 +77,15 @@ describe('entorno', () => {
     expect(size('medium')).toBeLessThanOrEqual(8e6);
     expect(size('high')).toBeLessThanOrEqual(8e6);
   });
+
+  it('con el avance de los esparcidores ningún rollo, árbol ni silo queda en el recorrido ni bajo la franja', () => {
+    const L = fieldLayout(cfg), D = cfg.visual_details.action.spread_travel;
+    for (const unit of ['manure_spreader', 'manure_spreader_discs']) for (const m of cfg.models) {
+      const p = computePlan(cfg, { ...cfg.defaults, model: m.id, rear_unit: unit });
+      // el suelo corre hacia atrás D metros: en coordenadas del suelo el conjunto barre de su cola a su frente + D
+      const x0 = p.rear.rearX - p.rear.fan.length, x1 = p.fullBox.xMax + D, half = Math.max(p.rear.fan.halfWidth, p.fullBox.zMax) + 2;
+      for (const q of [...L.bales, ...L.trees, ...L.silos]) expect(q.x < x0 - 2 || q.x > x1 + 2 || Math.abs(q.z) > half, `${m.id} ${unit} (${q.x.toFixed(1)}, ${q.z.toFixed(1)})`).toBe(true);
+      expect(L.trackZ - L.trackHalf).toBeGreaterThan(p.fullBox.zMax);
+    }
+  });
 });

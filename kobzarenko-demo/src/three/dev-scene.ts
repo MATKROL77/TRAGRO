@@ -1,7 +1,7 @@
 // Página de desarrollo del 3D (dev-scene.html): monta solo la escena a pantalla completa.
 // Selección y vista por query: ?model=TZP-46&rear_unit=reloading_auger&extensions=1&cover=tarp&tyres=710_50_r26_5
 //   &suspension=hydraulic&steering_axle=1&shaft_set=1&cam=rear&env=studio&q=high&tractor=0&dims=1&t=8.5
-//   &look=x,y,z,tx,ty,tz (cámara en una posición exacta)
+//   &look=x,y,z,tx,ty,tz (cámara en una posición exacta) &hot=1 (puntos de interés: window.__kzHot)
 // `t` (segundos) lleva "See it in action" a ese instante. Expone window.__kzScene.
 import raw from '../config/kobzarenko-config.json';
 import type { KzConfig, Selection } from '../config/types';
@@ -36,6 +36,8 @@ void mountScene(document.getElementById('stage') as HTMLElement, cfg, sel, view,
     if (t !== null) w.__kzScene?.action.seek(Number(t));
     const look = q.get('look')?.split(',').map(Number);
     if (look?.length === 6) setTimeout(() => w.__kzScene?.lookAt(look.slice(0, 3), look.slice(3)), 1200);
+    if (q.get('hot') === '1') w.__kzScene?.setHotspots(true);
     w.__kzReady = true;
   },
+  onHotspots(list) { (w as { __kzHot?: unknown }).__kzHot = list; },
 }).then((scene) => { if (!scene) document.body.textContent = 'WebGL unavailable'; });

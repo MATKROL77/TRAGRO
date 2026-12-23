@@ -1,0 +1,141 @@
+{
+  "name": "120-cabeceras",
+  "checks": 234,
+  "failed": 1,
+  "seconds": 57,
+  "fails": [
+    {
+      "label": "sin sessionStorage, IndexedDB ni cookies de documento",
+      "detail": {
+        "ls": [
+          "kobzarenko-tzp-quality",
+          "kobzarenko-tzp-help-seen",
+          "kobzarenko-tzp:compare:v1",
+          "kobzarenko-tzp:last-config"
+        ],
+        "ss": [
+          "kobzarenko-tzp-help-seen"
+        ],
+        "idb": [],
+        "caches": [
+          "kobzarenko-tzp-878398602c1b"
+        ],
+        "sw": 1,
+        "docCookie": ""
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "cabeceras de seguridad del documento",
+      "data": {
+        "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "xfo": "DENY",
+        "hsts": null,
+        "perm": "camera=(), microphone=(), geolocation=()",
+        "coop": null,
+        "server": "cloudflare",
+        "powered": null
+      }
+    },
+    {
+      "text": "recursos pedidos al propio sitio",
+      "data": [
+        "/?v=7963232be7 · text/html · no-cache · zstd",
+        "/assets/montserrat-latin-400-normal-CIMKXMQI.woff2 · font/woff2 · public, max-age=31536000, immutable · sin comprimir",
+        "/assets/montserrat-latin-600-normal-CjtsKS3e.woff2 · font/woff2 · public, max-age=31536000, immutable · sin comprimir",
+        "/assets/montserrat-latin-700-normal-BYRy5CoC.woff2 · font/woff2 · public, max-age=31536000, immutable · sin comprimir",
+        "/assets/index-DNVK5pjT.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/assets/scene-entry-CX2mP0wp.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/assets/three-addons-CIKfhIq4.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/assets/three-Ci1g78kB.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/assets/montserrat-latin-800-normal-Cp9CdP19.woff2 · font/woff2 · public, max-age=31536000, immutable · sin comprimir",
+        "/env/kd_3k.jpg · image/jpeg · public, max-age=604800 · sin comprimir",
+        "/tex/track_512.webp · image/webp · public, max-age=604800 · sin comprimir",
+        "/tex/straw_512.webp · image/webp · public, max-age=604800 · sin comprimir",
+        "/tex/field_512.webp · image/webp · public, max-age=604800 · sin comprimir",
+        "/tex/stubble_512.webp · image/webp · public, max-age=604800 · sin comprimir",
+        "/tex/trees_512.webp · image/webp · public, max-age=604800 · sin comprimir",
+        "/tex/metal_512.webp · image/webp · public, max-age=604800 · sin comprimir",
+        "/tex/stubble_1k.webp · image/webp · public, max-age=604800 · sin comprimir",
+        "/tex/track_1k.webp · image/webp · public, max-age=604800 · sin comprimir",
+        "/tex/field_1k.webp · image/webp · public, max-age=604800 · sin comprimir",
+        "/tex/trees_1k.webp · image/webp · public, max-age=604800 · sin comprimir",
+        "/assets/post-DK3VAKb9.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/assets/three-post-9fo7IEgG.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/assets/compare-Dm0ysty6.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/assets/dialogs-gFRotCZH.js · text/javascript · public, max-age=31536000, immutable · zstd",
+        "/assets/quote-D-G0hwY2.js · text/javascript · public, max-age=31536000, immutable · zstd"
+      ]
+    },
+    {
+      "text": "ruta inexistente",
+      "data": {
+        "status": 404,
+        "devuelveLaApp": true
+      }
+    },
+    {
+      "text": "acceso por http:// (sin cifrar)",
+      "data": {
+        "s": 200
+      }
+    },
+    {
+      "text": "almacenamiento del navegador",
+      "data": {
+        "ls": [
+          "kobzarenko-tzp-quality",
+          "kobzarenko-tzp-help-seen",
+          "kobzarenko-tzp:compare:v1",
+          "kobzarenko-tzp:last-config"
+        ],
+        "ss": [
+          "kobzarenko-tzp-help-seen"
+        ],
+        "idb": [],
+        "caches": [
+          "kobzarenko-tzp-878398602c1b"
+        ],
+        "sw": 1,
+        "docCookie": ""
+      }
+    },
+    {
+      "text": "enlaces salientes en la página",
+      "data": []
+    },
+    {
+      "text": "menciones de otras marcas / palabras sensibles en HTML, recursos y texto visible",
+      "data": {}
+    },
+    {
+      "text": "metadatos del HTML",
+      "data": {
+        "title": "ATLANT TZP Configurator",
+        "desc": "Build your sliding semi-trailer: seven models, one chassis for every season",
+        "og": [],
+        "comments": [],
+        "icon": "<link rel=\"icon\" type=\"image/svg+xml\" href=\"/assets/favicon-CiCr7fRx.svg\" />"
+      }
+    },
+    {
+      "text": "texto del diálogo Credits",
+      "data": "Credits Third-party media used in this demo. The trailer and the tractor are modelled in code from public Kobzarenko data; the tractor is generic and carries no brand. Sky: “Kloofendal 48d Partly Cloudy” HDRI by Greg Zaal, Poly Haven (CC0). Field: “Aerial Grass Rock” texture by Rob Tuytel, Poly Haven (CC0). Montserrat: The Montserrat Project Authors (SIL Open Font License 1.1). Kobzarenko logo: property of Kobzarenko; shown in this concept demo pending their authorisation."
+    },
+    {
+      "text": "recursos propios pedidos",
+      "data": {
+        "n": 25,
+        "bytesAprox": 3116434
+      }
+    },
+    {
+      "text": "advertencias de consola en la sesión",
+      "data": [
+        "[.WebGL-0xe34003c5600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0xe34003c5600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      ]
+    }
+  ]
+}
