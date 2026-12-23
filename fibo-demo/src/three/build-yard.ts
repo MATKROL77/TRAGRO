@@ -232,7 +232,8 @@ export function buildYardProps(_cfg: FiboConfig, plan: Plan, lib: MaterialLib, t
   run([y.xMin, y.zMin], [y.xMin, y.zMax]);
   run([y.xMax, y.zMin], [y.xMax, y.zMax]);
   for (const z of [y.zMin, y.zMax]) { run([y.xMin, z], [gate0, z]); run([gate1, z], [y.xMax, z]); }
-  // Cerco de paneles rígidos electrosoldados (tipo 2D, como el de la foto hero): alambres verticales cada 0,2 m,
+  // Cerco de paneles rígidos electrosoldados (tipo 2D, como el de la foto hero), pintado antracita como los postes
+  // (V-015: galvanizado reflejaba el suelo y se leía marrón): alambres verticales cada 0,2 m,
   // alambres horizontales dobles cada 0,2 m, postes rectangulares oscuros. Geometría instanciada (una sola
   // llamada para todos los alambres): se lee a cualquier distancia, sin texturas con alfa. Medidas: supuesto.
   void panels; void rails;
@@ -271,7 +272,7 @@ export function buildYardProps(_cfg: FiboConfig, plan: Plan, lib: MaterialLib, t
     dark.push(mat4(pos.x, 0.04, pos.z, 0, 0, 0, 0.16, 0.08, 0.16)); // base
   }
   const box = new BoxGeometry(1, 1, 1);
-  kit.inst(box, 'galv', wires, { cast: tier.tier !== 'low', name: 'fence:wires' });
+  kit.inst(box, 'darkMetal', wires, { cast: tier.tier !== 'low', name: 'fence:wires' });
   kit.inst(box.clone(), 'darkMetal', dark, { name: 'fence:posts' });
   void models;
   // portones corredizos (abiertos, estacionados sobre el cerco del lado exterior del carril)

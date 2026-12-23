@@ -601,7 +601,7 @@ textarea { min-height: 88px; resize: vertical; }
   .layout > *, .panel { min-width: 0; }
   .steps-nav { grid-template-columns: repeat(6, minmax(0, 1fr)); overflow-x: visible; max-width: 100%; }
   .step-btn { padding: 4px 0; min-width: 0; }
-  .step-label { font-size: 10.5px; max-width: 100%; overflow-wrap: anywhere; }
+  .step-label { font-size: 10.5px; max-width: 100%; overflow-wrap: normal; hyphens: auto; }
 }
 @media (max-width: 380px) {
   .tb-sep { margin: 0; }
@@ -633,3 +633,9 @@ textarea { min-height: 88px; resize: vertical; }
 .tb-btn.is-loading:disabled { opacity: 0.65; cursor: progress; animation: tb-loading 1.2s ease-in-out infinite; }
 @keyframes tb-loading { 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) { .tb-btn.is-loading:disabled { animation: none; } }
+
+/* V-018: en 380 px o menos las etiquetas de los pasos bajan medio punto para que "Aggregates" entre entera */
+@media (max-width: 380px) {
+  .step-label { font-size: 10px; letter-spacing: -0.01em; }
+  .steps-nav { padding-left: 4px; padding-right: 4px; gap: 1px; }
+}

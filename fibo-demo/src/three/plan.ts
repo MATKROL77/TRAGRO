@@ -428,7 +428,10 @@ export function collisionBoxes(cfg: FiboConfig, sel: Selection, plan: Plan): Box
   for (const st of plan.stairs) {
     const foot = st.zTop - st.dir * st.run;
     const z0 = st.dir > 0 ? foot - acc - 0.1 : foot + 0.1, z1 = st.dir > 0 ? foot - 0.1 : foot + acc + 0.1;
-    add(`acceso-escalera-${st.side > 0 ? '+x' : '-x'}`, st.x - st.width / 2, st.x + st.width / 2, 0, 2, z0, z1);
+    // V-006: paso libre al pie de la escalera: el ancho de la escalera + 0,8 m hacia afuera (lado opuesto a la
+    // planta), para bajar y salir caminando sin chocar con IBC ni generador
+    const out = st.side > 0 ? 0.8 : -0.8;
+    add(`acceso-escalera-${st.side > 0 ? '+x' : '-x'}`, Math.min(st.x - st.width / 2, st.x - st.width / 2 + out), Math.max(st.x + st.width / 2, st.x + st.width / 2 + out), 0, 2, z0, z1);
   }
   const ext = plan.waterParts.find((w) => w.name === 'extra-tank');
   const tx0 = Math.min(t.x - t.sizeX / 2, ext ? ext.x - ext.w / 2 : Infinity);

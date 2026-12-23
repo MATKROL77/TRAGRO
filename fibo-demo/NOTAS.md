@@ -302,3 +302,11 @@ El precio del configurador es el precio: los textos visibles no hablan de cotiza
 
 - Código 3D: 281 KB gzip (el estándar dice ≤ 280; el presupuesto del proyecto es 300).
 - Tonemapping Neutral (el estándar pide AgX): pendiente de la mejora de calidad visual en curso.
+
+## Mejora visual (23-dic), parte 1
+
+- V-006: el paso libre al pie de la escalera de la plataforma se ensanchó 0,8 m hacia afuera (lado opuesto a la planta): IBC y generador quedan corridos y se puede bajar y salir caminando.
+- V-014: la "chapita naranja" es la tapa amarilla del acople de carga del silo (con cadena), vista de canto: pieza real, se deja.
+- V-015: alambres del cerco 2D en antracita, como los postes (el galvanizado reflejaba el suelo y se leía marrón).
+- V-018: etiquetas de los pasos sin corte a mitad de palabra; en 380 px o menos, medio punto más chicas.
+- V-001 con cinta de 6 m en F/FS: sin solución limpia en el lugar actual. Para sacar el silo del carril con margen tiene que ir a x ≈ 2,2 o menos, y ahí las patas pisan las tolvas (FS: también el mezclador) y el tornillo pasa sobre la tolva. Resolverlo bien es llevar el silo al otro lado de la planta: decisión de layout que queda para Matías.
