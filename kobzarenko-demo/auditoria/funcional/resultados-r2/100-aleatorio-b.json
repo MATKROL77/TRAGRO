@@ -1,8 +1,8 @@
 {
   "name": "100-aleatorio-b",
-  "checks": 1890,
-  "failed": 28,
-  "seconds": 469,
+  "checks": 6046,
+  "failed": 164,
+  "seconds": 1500,
   "fails": [
     {
       "label": "[B0] fin (rear_unit=beet_reloader → tyres=650_50_r22_5 → extensions=true → cover=platform → tyres=710_50_r26_5 → shaft_set=true → suspension=leaf → rear_unit=reloading_auger → rear_unit=reloading_auger) · tyres=710_50_r26_5 no disponible: explica por qué",
@@ -337,7 +337,1171 @@
         },
         "rowHidden": false
       }
+    },
+    {
+      "label": "[B10] tras rear_unit=beet_clamp → shaft_set=true → rear_unit=manure_spreader_discs → rear_unit=tailgate: selección esperada",
+      "detail": {
+        "got": {
+          "model": "TZP-39",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "[B10] paso 3: precio = oráculo (55500)",
+      "detail": {
+        "kz": 56700,
+        "price": "€56,700",
+        "trail": [
+          "rear_unit=beet_clamp",
+          "shaft_set=true",
+          "rear_unit=manure_spreader_discs",
+          "rear_unit=tailgate",
+          "rear_unit=manure_spreader",
+          "tyres=650_55_r26_5",
+          "rear_unit=manure_spreader",
+          "suspension=hydraulic",
+          "model=TZP-39"
+        ]
+      }
+    },
+    {
+      "label": "[B10] paso 3: el desglose suma",
+      "detail": [
+        "€55,500",
+        "€1,200"
+      ]
+    },
+    {
+      "label": "[B10] fin (rear_unit=beet_clamp → shaft_set=true → rear_unit=manure_spreader_discs → rear_unit=tailgate → rear_unit=manure_spreader → tyres=650_55_r26_5 → rear_unit=manure_spreader → suspension=hydraulic → model=TZP-39) · tyres=710_50_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-39. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B10] fin (rear_unit=beet_clamp → shaft_set=true → rear_unit=manure_spreader_discs → rear_unit=tailgate → rear_unit=manure_spreader → tyres=650_55_r26_5 → rear_unit=manure_spreader → suspension=hydraulic → model=TZP-39) · tyres=850_40_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-22, TZP-27, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-39. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B11] fin (tyres=850_40_r26_5 → shaft_set=false → cover=none → tyres=650_55_r26_5 → shaft_set=false → suspension=leaf → suspension=leaf) · tyres=710_50_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-39. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B11] fin (tyres=850_40_r26_5 → shaft_set=false → cover=none → tyres=650_55_r26_5 → shaft_set=false → suspension=leaf → suspension=leaf) · tyres=850_40_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-22, TZP-27, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-39. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B12] fin (rear_unit=manure_spreader → rear_unit=manure_spreader → shaft_set=false → cover=none → tyres=650_50_r22_5 → cover=platform → model=TZP-35 → steering_axle=true → shaft_set=false → shaft_set=false → tyres=650_55_r26_5) · rear_unit=beet_reloader no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3 and TZP-39",
+        "note": {
+          "id": "opt-rear_unit-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-35. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B12] fin (rear_unit=manure_spreader → rear_unit=manure_spreader → shaft_set=false → cover=none → tyres=650_50_r22_5 → cover=platform → model=TZP-35 → steering_axle=true → shaft_set=false → shaft_set=false → tyres=650_55_r26_5) · suspension=hydraulic no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-39",
+        "note": {
+          "id": "opt-suspension-note",
+          "text": "Only the standard suspension is offered for the ATLANT TZP-35. Other choices are available on the TZP-39: change the model in the Model step to get them.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B13] fin (cover=none → cover=none → suspension=hydraulic → cover=none → rear_unit=manure_spreader_discs → model=TZP-35 → shaft_set=false) · rear_unit=beet_reloader no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3 and TZP-39",
+        "note": {
+          "id": "opt-rear_unit-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-35. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B13] fin (cover=none → cover=none → suspension=hydraulic → cover=none → rear_unit=manure_spreader_discs → model=TZP-35 → shaft_set=false) · suspension=hydraulic no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-39",
+        "note": {
+          "id": "opt-suspension-note",
+          "text": "Only the standard suspension is offered for the ATLANT TZP-35. Other choices are available on the TZP-39: change the model in the Model step to get them.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B14] fin (rear_unit=reloading_auger → tyres=650_50_r22_5 → cover=platform → rear_unit=reloading_auger → cover=guides → rear_unit=tailgate → steering_axle=false → tyres=560_60_r22_5) · rear_unit=beet_reloader no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3 and TZP-39",
+        "note": {
+          "id": "opt-rear_unit-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-35. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B14] fin (rear_unit=reloading_auger → tyres=650_50_r22_5 → cover=platform → rear_unit=reloading_auger → cover=guides → rear_unit=tailgate → steering_axle=false → tyres=560_60_r22_5) · suspension=hydraulic no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-39",
+        "note": {
+          "id": "opt-suspension-note",
+          "text": "Only the standard suspension is offered for the ATLANT TZP-35. Other choices are available on the TZP-39: change the model in the Model step to get them.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B15] fin (steering_axle=true → extensions=true → rear_unit=reloading_auger → model=TZP-27-3 → suspension=hydraulic → cover=none) · tyres=850_40_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-22, TZP-27, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-27-3. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B15] fin (steering_axle=true → extensions=true → rear_unit=reloading_auger → model=TZP-27-3 → suspension=hydraulic → cover=none) · suspension=hydraulic no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-39",
+        "note": {
+          "id": "opt-suspension-note",
+          "text": "Only the standard suspension is offered for the ATLANT TZP-27-3. Other choices are available on the TZP-39: change the model in the Model step to get them.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B16] fin (steering_axle=false → model=TZP-46 → tyres=850_40_r26_5 → rear_unit=beet_reloader → rear_unit=reloading_auger → model=TZP-35-3) · rear_unit=beet_reloader no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3 and TZP-39",
+        "note": {
+          "id": "opt-rear_unit-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-35-3. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B16] fin (steering_axle=false → model=TZP-46 → tyres=850_40_r26_5 → rear_unit=beet_reloader → rear_unit=reloading_auger → model=TZP-35-3) · suspension=hydraulic no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-39",
+        "note": {
+          "id": "opt-suspension-note",
+          "text": "Only the standard suspension is offered for the ATLANT TZP-35-3. Other choices are available on the TZP-39: change the model in the Model step to get them.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B17] fin (tyres=650_50_r22_5 → cover=platform → rear_unit=reloading_auger → tyres=850_40_r26_5 → tyres=650_50_r22_5 → suspension=hydraulic → model=TZP-27 → model=TZP-27 → cover=none → suspension=hydraulic → steering_axle=true) · suspension=hydraulic no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-39",
+        "note": {
+          "id": "opt-suspension-note",
+          "text": "Only the standard suspension is offered for the ATLANT TZP-27. Other choices are available on the TZP-39: change the model in the Model step to get them.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B18] fin (rear_unit=beet_clamp → steering_axle=false → shaft_set=true → tyres=850_40_r26_5 → suspension=hydraulic → rear_unit=tailgate → tyres=650_55_r26_5) · suspension=hydraulic no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-39",
+        "note": {
+          "id": "opt-suspension-note",
+          "text": "Only the standard suspension is offered for the ATLANT TZP-27. Other choices are available on the TZP-39: change the model in the Model step to get them.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B19] tras suspension=leaf → extensions=false → rear_unit=manure_spreader → steering_axle=true → steering_axle=false → rear_unit=tailgate: selección esperada",
+      "detail": {
+        "got": {
+          "model": "TZP-27",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-27",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "[B19] paso 5: precio = oráculo (44200)",
+      "detail": {
+        "kz": 45400,
+        "price": "€45,400",
+        "trail": [
+          "suspension=leaf",
+          "extensions=false",
+          "rear_unit=manure_spreader",
+          "steering_axle=true",
+          "steering_axle=false",
+          "rear_unit=tailgate",
+          "cover=platform",
+          "cover=guides",
+          "extensions=true",
+          "shaft_set=false",
+          "suspension=leaf"
+        ]
+      }
+    },
+    {
+      "label": "[B19] paso 5: el desglose suma",
+      "detail": [
+        "€39,000",
+        "€1,200",
+        "€5,200"
+      ]
+    },
+    {
+      "label": "[B19] fin (suspension=leaf → extensions=false → rear_unit=manure_spreader → steering_axle=true → steering_axle=false → rear_unit=tailgate → cover=platform → cover=guides → extensions=true → shaft_set=false → suspension=leaf) · suspension=hydraulic no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-39",
+        "note": {
+          "id": "opt-suspension-note",
+          "text": "Only the standard suspension is offered for the ATLANT TZP-27. Other choices are available on the TZP-39: change the model in the Model step to get them.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B20] fin (model=TZP-39 → steering_axle=true → rear_unit=manure_spreader → rear_unit=tailgate → extensions=true → suspension=leaf → shaft_set=true → tyres=710_50_r26_5 → model=TZP-27-3) · tyres=850_40_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-22, TZP-27, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-27-3. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B20] fin (model=TZP-39 → steering_axle=true → rear_unit=manure_spreader → rear_unit=tailgate → extensions=true → suspension=leaf → shaft_set=true → tyres=710_50_r26_5 → model=TZP-27-3) · suspension=hydraulic no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-39",
+        "note": {
+          "id": "opt-suspension-note",
+          "text": "Only the standard suspension is offered for the ATLANT TZP-27-3. Other choices are available on the TZP-39: change the model in the Model step to get them.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B21] fin (tyres=650_55_r26_5 → rear_unit=beet_clamp → tyres=560_60_r22_5 → shaft_set=false → model=TZP-46 → shaft_set=true → extensions=false → steering_axle=true → extensions=true → shaft_set=false) · rear_unit=manure_spreader_discs no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35, TZP-35-3 and TZP-39",
+        "note": {
+          "id": "opt-rear_unit-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-46. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B21] fin (tyres=650_55_r26_5 → rear_unit=beet_clamp → tyres=560_60_r22_5 → shaft_set=false → model=TZP-46 → shaft_set=true → extensions=false → steering_axle=true → extensions=true → shaft_set=false) · rear_unit=beet_reloader no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3 and TZP-39",
+        "note": {
+          "id": "opt-rear_unit-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-46. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B21] fin (tyres=650_55_r26_5 → rear_unit=beet_clamp → tyres=560_60_r22_5 → shaft_set=false → model=TZP-46 → shaft_set=true → extensions=false → steering_axle=true → extensions=true → shaft_set=false) · tyres=650_55_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35, TZP-35-3 and TZP-39",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-46. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B21] fin (tyres=650_55_r26_5 → rear_unit=beet_clamp → tyres=560_60_r22_5 → shaft_set=false → model=TZP-46 → shaft_set=true → extensions=false → steering_axle=true → extensions=true → shaft_set=false) · tyres=710_50_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-46. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B21] fin (tyres=650_55_r26_5 → rear_unit=beet_clamp → tyres=560_60_r22_5 → shaft_set=false → model=TZP-46 → shaft_set=true → extensions=false → steering_axle=true → extensions=true → shaft_set=false) · tyres=850_40_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-22, TZP-27, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-46. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B21] fin (tyres=650_55_r26_5 → rear_unit=beet_clamp → tyres=560_60_r22_5 → shaft_set=false → model=TZP-46 → shaft_set=true → extensions=false → steering_axle=true → extensions=true → shaft_set=false) · suspension=hydraulic no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-39",
+        "note": {
+          "id": "opt-suspension-note",
+          "text": "Only the standard suspension is offered for the ATLANT TZP-46. Other choices are available on the TZP-39: change the model in the Model step to get them.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B22] fin (model=TZP-39 → steering_axle=true → rear_unit=manure_spreader → shaft_set=false → tyres=560_60_r22_5 → shaft_set=false → tyres=560_60_r22_5 → tyres=560_60_r22_5 → rear_unit=beet_reloader → extensions=false → rear_unit=manure_spreader_discs) · tyres=710_50_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-39. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B22] fin (model=TZP-39 → steering_axle=true → rear_unit=manure_spreader → shaft_set=false → tyres=560_60_r22_5 → shaft_set=false → tyres=560_60_r22_5 → tyres=560_60_r22_5 → rear_unit=beet_reloader → extensions=false → rear_unit=manure_spreader_discs) · tyres=850_40_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-22, TZP-27, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-39. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B23] fin (steering_axle=false → steering_axle=true → model=TZP-22 → extensions=true → rear_unit=reloading_auger → tyres=650_50_r22_5 → steering_axle=true → tyres=650_50_r22_5 → tyres=650_55_r26_5) · rear_unit=manure_spreader_discs no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35, TZP-35-3 and TZP-39",
+        "note": {
+          "id": "opt-rear_unit-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-22. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B23] fin (steering_axle=false → steering_axle=true → model=TZP-22 → extensions=true → rear_unit=reloading_auger → tyres=650_50_r22_5 → steering_axle=true → tyres=650_50_r22_5 → tyres=650_55_r26_5) · rear_unit=beet_clamp no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35, TZP-35-3, TZP-39 and TZP-46",
+        "note": {
+          "id": "opt-rear_unit-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-22. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B23] fin (steering_axle=false → steering_axle=true → model=TZP-22 → extensions=true → rear_unit=reloading_auger → tyres=650_50_r22_5 → steering_axle=true → tyres=650_50_r22_5 → tyres=650_55_r26_5) · rear_unit=beet_reloader no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3 and TZP-39",
+        "note": {
+          "id": "opt-rear_unit-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-22. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B23] fin (steering_axle=false → steering_axle=true → model=TZP-22 → extensions=true → rear_unit=reloading_auger → tyres=650_50_r22_5 → steering_axle=true → tyres=650_50_r22_5 → tyres=650_55_r26_5) · tyres=650_50_r22_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35, TZP-35-3, TZP-39 and TZP-46",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-22. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B23] fin (steering_axle=false → steering_axle=true → model=TZP-22 → extensions=true → rear_unit=reloading_auger → tyres=650_50_r22_5 → steering_axle=true → tyres=650_50_r22_5 → tyres=650_55_r26_5) · tyres=650_55_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35, TZP-35-3 and TZP-39",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-22. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B23] fin (steering_axle=false → steering_axle=true → model=TZP-22 → extensions=true → rear_unit=reloading_auger → tyres=650_50_r22_5 → steering_axle=true → tyres=650_50_r22_5 → tyres=650_55_r26_5) · tyres=710_50_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-22. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B23] fin (steering_axle=false → steering_axle=true → model=TZP-22 → extensions=true → rear_unit=reloading_auger → tyres=650_50_r22_5 → steering_axle=true → tyres=650_50_r22_5 → tyres=650_55_r26_5) · suspension=hydraulic no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-39",
+        "note": {
+          "id": "opt-suspension-note",
+          "text": "Only the standard suspension is offered for the ATLANT TZP-22. Other choices are available on the TZP-39: change the model in the Model step to get them.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B24] fin (tyres=710_50_r26_5 → tyres=710_50_r26_5 → rear_unit=beet_reloader → extensions=false → steering_axle=true → shaft_set=false → steering_axle=true → rear_unit=manure_spreader → extensions=true) · rear_unit=manure_spreader_discs no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35, TZP-35-3 and TZP-39",
+        "note": {
+          "id": "opt-rear_unit-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-22. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B24] fin (tyres=710_50_r26_5 → tyres=710_50_r26_5 → rear_unit=beet_reloader → extensions=false → steering_axle=true → shaft_set=false → steering_axle=true → rear_unit=manure_spreader → extensions=true) · rear_unit=beet_clamp no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35, TZP-35-3, TZP-39 and TZP-46",
+        "note": {
+          "id": "opt-rear_unit-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-22. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B24] fin (tyres=710_50_r26_5 → tyres=710_50_r26_5 → rear_unit=beet_reloader → extensions=false → steering_axle=true → shaft_set=false → steering_axle=true → rear_unit=manure_spreader → extensions=true) · rear_unit=beet_reloader no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3 and TZP-39",
+        "note": {
+          "id": "opt-rear_unit-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-22. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B24] fin (tyres=710_50_r26_5 → tyres=710_50_r26_5 → rear_unit=beet_reloader → extensions=false → steering_axle=true → shaft_set=false → steering_axle=true → rear_unit=manure_spreader → extensions=true) · tyres=650_50_r22_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35, TZP-35-3, TZP-39 and TZP-46",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-22. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B24] fin (tyres=710_50_r26_5 → tyres=710_50_r26_5 → rear_unit=beet_reloader → extensions=false → steering_axle=true → shaft_set=false → steering_axle=true → rear_unit=manure_spreader → extensions=true) · tyres=650_55_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35, TZP-35-3 and TZP-39",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-22. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B24] fin (tyres=710_50_r26_5 → tyres=710_50_r26_5 → rear_unit=beet_reloader → extensions=false → steering_axle=true → shaft_set=false → steering_axle=true → rear_unit=manure_spreader → extensions=true) · tyres=710_50_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-22. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B24] fin (tyres=710_50_r26_5 → tyres=710_50_r26_5 → rear_unit=beet_reloader → extensions=false → steering_axle=true → shaft_set=false → steering_axle=true → rear_unit=manure_spreader → extensions=true) · suspension=hydraulic no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-39",
+        "note": {
+          "id": "opt-suspension-note",
+          "text": "Only the standard suspension is offered for the ATLANT TZP-22. Other choices are available on the TZP-39: change the model in the Model step to get them.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B26] fin (tyres=650_50_r22_5 → extensions=false → shaft_set=true → extensions=true → extensions=false → tyres=710_50_r26_5 → cover=guides → rear_unit=beet_reloader → extensions=true → rear_unit=reloading_auger → tyres=850_40_r26_5) · tyres=710_50_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-39. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B26] fin (tyres=650_50_r22_5 → extensions=false → shaft_set=true → extensions=true → extensions=false → tyres=710_50_r26_5 → cover=guides → rear_unit=beet_reloader → extensions=true → rear_unit=reloading_auger → tyres=850_40_r26_5) · tyres=850_40_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-22, TZP-27, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-39. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B27] tras tyres=850_40_r26_5 → tyres=650_50_r22_5 → tyres=560_60_r22_5 → cover=platform → cover=guides → rear_unit=beet_reloader: selección esperada",
+      "detail": {
+        "got": {
+          "model": "TZP-39",
+          "rear_unit": "beet_reloader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "560_60_r22_5",
+          "suspension": "hydraulic",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "beet_reloader",
+          "shaft_set": false,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "560_60_r22_5",
+          "suspension": "hydraulic",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "[B27] paso 5: precio = oráculo (89400)",
+      "detail": {
+        "kz": 90600,
+        "price": "€90,600",
+        "trail": [
+          "tyres=850_40_r26_5",
+          "tyres=650_50_r22_5",
+          "tyres=560_60_r22_5",
+          "cover=platform",
+          "cover=guides",
+          "rear_unit=beet_reloader",
+          "rear_unit=reloading_auger"
+        ]
+      }
+    },
+    {
+      "label": "[B27] paso 5: el desglose suma",
+      "detail": [
+        "€55,500",
+        "€21,000",
+        "€1,200",
+        "€2,200",
+        "€3,200",
+        "€7,500"
+      ]
+    },
+    {
+      "label": "[B27] fin (tyres=850_40_r26_5 → tyres=650_50_r22_5 → tyres=560_60_r22_5 → cover=platform → cover=guides → rear_unit=beet_reloader → rear_unit=reloading_auger) · tyres=710_50_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-39. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B27] fin (tyres=850_40_r26_5 → tyres=650_50_r22_5 → tyres=560_60_r22_5 → cover=platform → cover=guides → rear_unit=beet_reloader → rear_unit=reloading_auger) · tyres=850_40_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-22, TZP-27, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-39. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B28] tras model=TZP-27-3 → rear_unit=beet_clamp: selección esperada",
+      "detail": {
+        "got": {
+          "model": "TZP-27-3",
+          "rear_unit": "beet_clamp",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-27-3",
+          "rear_unit": "beet_clamp",
+          "shaft_set": false,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "[B28] paso 1: precio = oráculo (67000)",
+      "detail": {
+        "kz": 68200,
+        "price": "€68,200",
+        "trail": [
+          "model=TZP-27-3",
+          "rear_unit=beet_clamp",
+          "extensions=false",
+          "cover=none",
+          "steering_axle=true",
+          "shaft_set=false",
+          "model=TZP-46",
+          "tyres=710_50_r26_5",
+          "rear_unit=beet_reloader"
+        ]
+      }
+    },
+    {
+      "label": "[B28] paso 1: el desglose suma",
+      "detail": [
+        "€47,000",
+        "€16,000",
+        "€1,200",
+        "€1,600",
+        "€2,400"
+      ]
+    },
+    {
+      "label": "[B28] fin (model=TZP-27-3 → rear_unit=beet_clamp → extensions=false → cover=none → steering_axle=true → shaft_set=false → model=TZP-46 → tyres=710_50_r26_5 → rear_unit=beet_reloader) · rear_unit=manure_spreader_discs no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35, TZP-35-3 and TZP-39",
+        "note": {
+          "id": "opt-rear_unit-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-46. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B28] fin (model=TZP-27-3 → rear_unit=beet_clamp → extensions=false → cover=none → steering_axle=true → shaft_set=false → model=TZP-46 → tyres=710_50_r26_5 → rear_unit=beet_reloader) · rear_unit=beet_reloader no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3 and TZP-39",
+        "note": {
+          "id": "opt-rear_unit-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-46. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B28] fin (model=TZP-27-3 → rear_unit=beet_clamp → extensions=false → cover=none → steering_axle=true → shaft_set=false → model=TZP-46 → tyres=710_50_r26_5 → rear_unit=beet_reloader) · tyres=650_55_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35, TZP-35-3 and TZP-39",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-46. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B28] fin (model=TZP-27-3 → rear_unit=beet_clamp → extensions=false → cover=none → steering_axle=true → shaft_set=false → model=TZP-46 → tyres=710_50_r26_5 → rear_unit=beet_reloader) · tyres=710_50_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-46. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B28] fin (model=TZP-27-3 → rear_unit=beet_clamp → extensions=false → cover=none → steering_axle=true → shaft_set=false → model=TZP-46 → tyres=710_50_r26_5 → rear_unit=beet_reloader) · tyres=850_40_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-22, TZP-27, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-46. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B28] fin (model=TZP-27-3 → rear_unit=beet_clamp → extensions=false → cover=none → steering_axle=true → shaft_set=false → model=TZP-46 → tyres=710_50_r26_5 → rear_unit=beet_reloader) · suspension=hydraulic no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-39",
+        "note": {
+          "id": "opt-suspension-note",
+          "text": "Only the standard suspension is offered for the ATLANT TZP-46. Other choices are available on the TZP-39: change the model in the Model step to get them.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B29] fin (tyres=560_60_r22_5 → model=TZP-46 → tyres=710_50_r26_5 → rear_unit=manure_spreader_discs → tyres=650_55_r26_5 → steering_axle=true → model=TZP-22 → model=TZP-35-3 → steering_axle=true → shaft_set=true → cover=none) · rear_unit=beet_reloader no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3 and TZP-39",
+        "note": {
+          "id": "opt-rear_unit-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-35-3. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B29] fin (tyres=560_60_r22_5 → model=TZP-46 → tyres=710_50_r26_5 → rear_unit=manure_spreader_discs → tyres=650_55_r26_5 → steering_axle=true → model=TZP-22 → model=TZP-35-3 → steering_axle=true → shaft_set=true → cover=none) · suspension=hydraulic no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-39",
+        "note": {
+          "id": "opt-suspension-note",
+          "text": "Only the standard suspension is offered for the ATLANT TZP-35-3. Other choices are available on the TZP-39: change the model in the Model step to get them.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B30] fin (tyres=850_40_r26_5 → rear_unit=manure_spreader_discs → extensions=true → tyres=650_55_r26_5 → shaft_set=false → tyres=850_40_r26_5) · tyres=710_50_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-27, TZP-27-3, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-39. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B30] fin (tyres=850_40_r26_5 → rear_unit=manure_spreader_discs → extensions=true → tyres=650_55_r26_5 → shaft_set=false → tyres=850_40_r26_5) · tyres=850_40_r26_5 no disponible: explica por qué",
+      "detail": {
+        "chip": "Only on TZP-22, TZP-27, TZP-35 and TZP-35-3",
+        "note": {
+          "id": "opt-tyres-note",
+          "text": "Choices with a padlock are not offered for the ATLANT TZP-39. To get one, pick a model that has it in the Model step.",
+          "shown": false
+        },
+        "rowHidden": false
+      }
+    },
+    {
+      "label": "[B31] EXCEPCIÓN (steering_axle=true → rear_unit=reloading_auger → cover=guides → model=TZP-46 → tyres=560_60_r22_5 → suspension=leaf)",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B32] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B33] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B34] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B35] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B36] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B37] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B38] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B39] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B40] EXCEPCIÓN ()",
+      "detail": "Error: page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B41] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B42] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B43] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B44] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B45] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B46] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B47] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B48] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B49] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B50] EXCEPCIÓN ()",
+      "detail": "Error: page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B51] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B52] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B53] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B54] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B55] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B56] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B57] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B58] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B59] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B60] EXCEPCIÓN ()",
+      "detail": "Error: page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B61] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B62] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B63] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B64] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B65] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B66] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B67] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B68] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B69] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B70] EXCEPCIÓN ()",
+      "detail": "Error: page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B71] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B72] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B73] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B74] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B75] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B76] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B77] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B78] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B79] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B80] EXCEPCIÓN ()",
+      "detail": "Error: page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B81] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B82] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B83] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B84] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B85] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B86] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B87] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B88] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B89] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B90] EXCEPCIÓN ()",
+      "detail": "Error: page.goto: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B91] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B92] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B93] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B94] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B95] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B96] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B97] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B98] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
+    },
+    {
+      "label": "[B99] EXCEPCIÓN ()",
+      "detail": "Error: page.evaluate: Target page, context or browser has been closed"
     }
   ],
-  "notes": []
+  "notes": [
+    {
+      "text": "B: tiempo extra hasta que el precio animado en pantalla llega al valor final (ms, además de los ~0,5 s de espera fija)",
+      "data": {
+        "muestras": 297,
+        "nuncaLlego": 0,
+        "mediana": 3,
+        "p95": 873,
+        "max": 1177
+      }
+    },
+    {
+      "text": "B: clics reales hechos",
+      "data": 266
+    },
+    {
+      "text": "B: configuraciones distintas alcanzadas",
+      "data": 144
+    }
+  ],
+  "seed": 4242
 }

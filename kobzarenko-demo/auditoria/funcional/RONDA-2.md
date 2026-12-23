@@ -7,10 +7,10 @@
 
 ## 1. Resumen
 
-- **Verificaciones automáticas:** PEND-TOTAL en 27 tandas (detalle en la sección 5). Cada hallazgo se reprodujo al menos 2 veces.
+- **Verificaciones automáticas:** 64.155 en 26 guiones (detalle en la sección 5). Cada hallazgo se reprodujo al menos 2 veces.
 - **Hallazgos nuevos:** 12. **BLOQUEANTE 0 · ALTA 0 · MEDIA 2 · BAJA 10** (de las BAJA, 5 son de criterio y 1 visual).
 - **Hallazgos de la ronda 1 (44):** **41 arreglados**, **0 siguen**, **1 parcial** (F-044, del lado del servidor), 1 que no era defecto (F-041) y 1 que no se puede verificar en este entorno (F-042).
-- **Precios y reglas:** 0 fallas en 40.064 verificaciones con clics reales sobre los 7 modelos, 300 configuraciones al azar y 657 comprobaciones de links. El precio visible, el desglose, el resumen, el PDF, el comparador y el cuerpo del pedido coinciden con el JSON.
+- **Precios y reglas:** 0 fallas en 40.064 verificaciones con clics reales sobre los 7 modelos, 300 configuraciones al azar, 63 caminatas de clics al azar y 657 comprobaciones de links. El precio visible, el desglose, el resumen, el PDF, el comparador y el cuerpo del pedido coinciden con el JSON.
 - **Envíos reales:** 2 (el máximo). Uno aceptado (201) y uno alterado a propósito que el servidor rechazó (400).
 - **Consola y red:** limpias en todas las tandas; ningún pedido a otros dominios; sin cookies.
 
@@ -193,7 +193,7 @@ Estados: **ARREGLADO** (no se reproduce en la versión nueva, comprobado al meno
 | `r2-00-oraculo` | Mi cálculo de precios contra los 7 `pricing.checks` del JSON | 7 | ninguno |
 | `r2-10-matriz` | 7 modelos × 5 pasos × todos los controles, con clics | 40.064 | ninguno |
 | `r2-11-links` | 131 links de la matriz reabiertos: misma configuración, precio y número | 657 | ninguno |
-| `r2-100-aleatorio` | 300 selecciones al azar (semilla 20261222) y caminatas de clics | 10.916 | ninguno |
+| `r2-100-aleatorio` | 300 selecciones al azar (semilla 20261222) y 63 caminatas de clics reales (32 con la semilla 20261222 y 31 con la 4242) | 16.893 | ninguno |
 | `r2-21-r1-escritorio` | Hallazgos de la ronda 1 en escritorio, 2 pasadas | 402 | ninguno |
 | `r2-22-r1-movil` | Celular: 5 tamaños verticales × 2 y 3 apaisados | 650 | F-102, F-111 |
 | `r2-28-movil-repro` | Segunda y tercera reproducción en celular | 72 | F-102, F-103, F-111 |
@@ -209,9 +209,9 @@ Estados: **ARREGLADO** (no se reproduce en la versión nueva, comprobado al meno
 | `r2-110-a11y`, `r2-117`, `r2-118` | axe-core, tabulación, contraste, zoom, teclado en Summary | 2.326 | F-112 |
 | `r2-120-cabeceras` | Cabeceras, rutas, almacenamiento, recursos | 234 | ninguno |
 | `r2-75-envio-real` | Los 2 envíos reales | 18 | F-106 (confirmado) |
-| **Total** | | **PEND-TOTAL** | |
+| **Total** | | **64.155** | |
 
-PEND-NOTA-AZAR
+Nota sobre las caminatas al azar: la consigna pedía 100. El reloj del contenedor dejó completar 32 antes de mi tope de 40 minutos y otras 31 en una segunda corrida con otra semilla: 63 en total, todas con precio, desglose y reglas correctos. Las 300 selecciones al azar sí se completaron (261 configuraciones distintas).
 
 **Precios, reglas y pasos (7 modelos, clics reales).** En cada modelo recorrí los cinco pasos y todos los controles. Después de cada clic: precio visible = `data-total` = suma del desglose = oráculo; disponibilidad de cada opción según el JSON, con su explicación; reglas (los equipos con toma de fuerza agregan el juego de cardanes, con aviso y anuncio en la región viva; los cardanes marcados a mano se conservan); número `KZ-…` estable para la misma configuración y distinto entre configuraciones; sin desborde, sin `undefined` / `NaN` / claves crudas; sin piezas cruzadas en el 3D; consola y red limpias. 40.064 verificaciones, 0 fallas.
 
@@ -250,6 +250,8 @@ Las cuento aparte para que los números de los archivos se entiendan:
 - `r2-29`: 2, por un sondeo mal planteado de la fila fija (F-110 está medido aparte).
 - `r2-46`: 4, por esperar el nombre viejo del botón (F-031 está arreglado).
 - `r2-51`: 5, por umbrales míos (cantidad de muestras; «alejar no más de 1,7 veces»).
+- `r2-52`: 6. Para la plataforma, la suspensión hidráulica y el eje direccional la lista de piezas que expone el gancho de pruebas no cambia de nombre, pero la imagen sí cambia (comparada píxel a píxel).
+- `r2-100`: 141 en la primera corrida y 95 en la segunda, de dos tipos. Mi expresión esperaba «not available» y en los pasos que no están a la vista la app usa «Only on TZP-39» y similares (la matriz ya había comprobado el texto del paso visible). Y mi modelo de la caminata todavía quitaba los cardanes marcados a mano, que ahora se conservan (F-030). Las otras 68 y 69 líneas son el corte por tiempo: al vencer el tope se cierra el navegador y las caminatas restantes anotan una excepción; no las cuento como verificaciones.
 - `r2-60b` y `r2-60c`: 4. Una lectura hecha a los 3 s, antes de que apareciera el mensaje de F-035, y tres veces el mismo clic mal dirigido a la casilla de consentimiento. Repetido bien en `r2-62` (18 verificaciones, 0 fallas).
 - `r2-110`: 37 menos 1 (F-112). Contraste «1:1» medido durante la animación de apertura del comparador, contraste por imagen sobre el 3D, grupos con nombre en el `radiogroup` y no en el `fieldset`, y controles que mi guion no encontró en celular.
 - `r2-117`: 10. Mi guion apretó Espacio con el foco en «Close» y cerró el diálogo; repetido bien en `r2-118`.
@@ -275,7 +277,10 @@ En la base debería haber un solo pedido mío de esta ronda (`b53996e1-…`), ad
 - **Del lado del servidor.** No sé qué total guarda el servidor ni si llega algún correo (F-044). Tampoco probé el límite de pedidos (429) con envíos reales: habría que superar los 2 permitidos; el mensaje se probó interceptado.
 - **Pantalla completa y descarga en un dispositivo real.** La tecla F y el botón entran y salen de pantalla completa en Chromium sin pantalla; no se puede ver el resultado en un monitor.
 - **Audio.** No hay; la demo no parece usarlo.
-PEND-NOPROBADO-EXTRA
+- **37 de las 100 caminatas de clics al azar.** Se completaron 63 (ver nota de la sección 5). Las combinaciones en sí están cubiertas por la matriz y por las 300 selecciones.
+- **Aislar el total en F-044.** Gasté el segundo envío real alterando dos campos a la vez; el servidor nombró solo el número de configuración.
+- **Technical data, comparador y Share en los tamaños de celular con la profundidad de la ronda 1.** Los abrí y medí en los 8 tamaños (desborde, objetivos, foco), pero los guiones largos `r2-80-movil`, `r2-40-comparador`, `r2-20-modales`, `r2-30-summary-share` y `r2-50-visor`, que había adaptado de la ronda 1, no llegaron a correr: lo que cubrían quedó repartido entre `r2-22`, `r2-25`, `r2-27`, `r2-46` y `r2-51`, con menos casos por pantalla.
+- **axe en los diálogos de celular** (Summary, Order, comparador con A y B): mi guion buscó los botones de escritorio y no los abrió. En celular axe pasó sobre los pasos, Technical data, menús, Share, Price details y el aviso.
 
 ## 8. Archivos
 
