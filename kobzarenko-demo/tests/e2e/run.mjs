@@ -390,6 +390,7 @@ async function desktop(browser) {
   await page.mouse.up();
   const drag = await page.evaluate(() => ({ state: window.__kz.action.state, time: window.__kz.action.time, dur: window.__kz.action.duration }));
   check(drag.state === 'playing' && drag.time < drag.dur - 2 && drag.time - tA < 12, `arrastrar durante la secuencia no la corta ni la adelanta (${Number(tA).toFixed(1)} → ${Number(drag.time).toFixed(1)} s de ${drag.dur})`);
+  await page.evaluate(() => { window.__kz.action.stop(); window.__kz.action.play(); window.__kz.action.seek(2); });
   await page.locator('#cam-btn').click();
   await page.locator('[data-camera=inside]').click();
   await settle(page, 800);
