@@ -209,6 +209,30 @@ async function gpuRecovery(browser) {
   check(okTabs === 8, `8 pestañas abiertas: ${okTabs}/8 con el 3D vivo al traerlas al frente`);
 }
 
+/** Camión que llega tarde o utilería caída: los botones muestran "cargando" y el camión entra apenas llega. */
+async function vehicleLate(browser) {
+  const bad = [];
+  for (const mode of ['prop-down', 'truck-late']) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await ctx.route(/\/models\/barrel_/, (route) => route.abort());
+    if (mode === 'truck-late') await ctx.route(/\/models\/truck_/, async (route) => { await new Promise((r) => setTimeout(r, 12000)); return route.continue(); });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(`${BASE}/?model=F1200`);
+    await ready(page);
+    const st = () => page.evaluate(() => { const b = document.querySelector('[data-view=show_vehicle]'); return { disabled: !!b?.disabled, loading: !!b?.classList.contains('is-loading'), busy: b?.getAttribute('aria-busy'), truck: !!window.__fiboScene?.vehicleMeshes?.() }; });
+    const first = await st();
+    if (mode === 'truck-late' && !(first.disabled && first.loading && first.busy === 'true')) bad.push(`${mode}: al arrancar sin camión los botones no muestran "cargando" (${JSON.stringify(first)})`);
+    await page.waitForFunction(() => { const b = document.querySelector('[data-view=show_vehicle]'); return b && !b.disabled && !!window.__fiboScene?.vehicleMeshes?.(); }, null, { timeout: 45000 }).catch(() => {});
+    const end = await st();
+    if (!end.truck || end.disabled || end.loading) bad.push(`${mode}: el camión no quedó en escena con los botones activos (${JSON.stringify(end)})`);
+    if (errors.length) bad.push(`${mode}: errores ${errors.slice(0, 2).join(' | ')}`);
+    await ctx.close();
+  }
+  check(bad.length === 0, `camión: con utilería caída sigue apareciendo; si llega tarde, "cargando" y entra solo${bad.length ? ' — ' + bad.join(' | ') : ''}`);
+}
+
 async function noPlaceholderVehicle(browser) {
   const bad = [];
   const cases = [];
@@ -798,7 +822,7 @@ try {
   // E2E_ONLY=noSideScroll,noPageJump,mobile: corre solo esas partes (publicaciones de solo CSS)
   const only = (process.env.E2E_ONLY ?? '').split(',').filter(Boolean);
   if (only.length) {
-    const parts = { noSideScroll, noPageJump, mobile, compareFlow, desktop, resilience, gpuRecovery, lastConfig, actionSuite: (b) => actionSuite(b, { BASE, shots, check, watch, ready, settle }) };
+    const parts = { vehicleLate, noPlaceholderVehicle, noSideScroll, noPageJump, mobile, compareFlow, desktop, resilience, gpuRecovery, lastConfig, actionSuite: (b) => actionSuite(b, { BASE, shots, check, watch, ready, settle }) };
     for (const k of only) await parts[k](browser);
   } else {
   await noSideScroll(browser);
@@ -808,6 +832,7 @@ try {
   await staleChunk(browser);
   await gpuRecovery(browser);
   await noPlaceholderVehicle(browser);
+  await vehicleLate(browser);
   await desktop(browser);
   await captures(browser);
   await actionSuite(browser, { BASE, shots, check, watch, ready, settle });

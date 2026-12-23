@@ -291,3 +291,14 @@ El precio del configurador es el precio: los textos visibles no hablan de cotiza
 - Aviso "Your last configuration was restored." con "Start new" (vuelve al default, paso 1, y borra lo guardado) y ✕; se cierra solo a los 12 s. Escritorio: arriba al centro del visor; celular: sobre la barra inferior, sin tapar Order.
 - Sin almacenamiento (modo privado o bloqueado) la app funciona igual que antes, sin recuperar nada.
 - Pie (Technical data): "Your last configuration is stored only in this browser." agregado al texto de privacidad.
+
+## Camión que no aparecía en una primera carga lenta (23-dic)
+
+- Causa: los 9 GLB (camión y utilería) se bajaban juntos y uno solo caído hacía perder todos, camión incluido, sin reintento. Ahora cada GLB baja por separado con 2 reintentos; los que llegan se usan. Si el camión no llegó antes del primer frame, entra apenas llega (hasta 3 intentos más, con la cache vaciada).
+- Mientras tanto "See it in action" y "Vehicle" muestran "Loading truck…" (pulso suave, `aria-busy`) en vez de quedar grises sin explicación. Recién si los 3 intentos fallan quedan deshabilitados.
+- e2e `vehicleLate`: con un GLB de utilería caído el camión aparece igual; con el camión llegando a los 12 s, botones en "cargando" y después activos con el camión en escena.
+
+## Desvíos respecto del estándar Umbral ("Umbral – Base y estándares")
+
+- Código 3D: 281 KB gzip (el estándar dice ≤ 280; el presupuesto del proyecto es 300).
+- Tonemapping Neutral (el estándar pide AgX): pendiente de la mejora de calidad visual en curso.

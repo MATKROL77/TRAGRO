@@ -377,7 +377,8 @@
       "credits": "Credits",
       "inlet": "Conveyor inlet",
       "action": "See it in action",
-      "action_stop": "Stop"
+      "action_stop": "Stop",
+      "vehicle_loading": "Loading truck…"
     },
     "quote": {
       "honeypot_label": "Leave this field empty",

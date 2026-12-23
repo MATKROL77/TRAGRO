@@ -3833,7 +3833,8 @@
       "credits": "Credits",
       "inlet": "Conveyor inlet",
       "action": "See it in action",
-      "action_stop": "Stop"
+      "action_stop": "Stop",
+      "vehicle_loading": "Loading truck…"
     },
     "units": {
       "m": "m",

@@ -45,7 +45,8 @@ export interface SceneEvents {
   /** "See it in action": cambió el estado o la etapa de la secuencia. */
   onAction?(e: ActionEvent): void;
   /** Hay (o no) camión real para mostrar: el botón Vehicle lo refleja. */
-  onVehicleAvailable?(available: boolean): void;
+  /** 'loading' mientras el camión todavía puede llegar (primera carga lenta). */
+  onVehicleAvailable?(available: boolean | 'loading'): void;
   /** Terminó (o se cortó) "See it in action". */
   onActionEnd?(): void;
   /** El visor perdió el contexto WebGL (o se liberó la GPU con la pestaña oculta): mostrar el aviso/póster. */
@@ -365,7 +366,7 @@ export class FiboScene {
       new Promise<null>((r) => setTimeout(() => r(null), 8000)),
     ]);
     await this.rebuild(false);
-    this.events.onVehicleAvailable?.(!!this.models?.truck);
+    this.events.onVehicleAvailable?.(this.models?.truck ? true : 'loading');
     this.applyView(view, true);
     this.setCameraPreset(view.camera || 'overview', true);
     this.cameraEntry();
@@ -687,14 +688,23 @@ export class FiboScene {
       this.requestRender();
     }).catch((e: unknown) => console.warn('sky unavailable', e));
     const tex = this.lib.upgrade((n) => loadKtx(gl, n), this.settings.tier).then(() => { if (!this.disposed) this.requestRender(); }).catch((e: unknown) => console.warn('textures unavailable', e));
-    const models = loadModels(this.settings.tier).then(async (m) => {
-      if (this.disposed || gl !== this.renderer) return;
-      this.models = m;
-      this.events.onVehicleAvailable?.(!!m.truck);
-      // reconstruye el subgrafo de utilería con los modelos (espera a que termine otra reconstrucción)
-      while (this.busy) await new Promise((r) => setTimeout(r, 50));
-      await this.rebuild(false);
-    }).catch((e: unknown) => console.warn('models unavailable', e));
+    // Modelos (camión y utilería): si no llegaron antes del primer frame, entran apenas llegan. Si falta el camión
+    // se reintenta 2 veces más (cache vaciada); recién ahí los botones del vehículo quedan deshabilitados.
+    const models = (async () => {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt) { resetModels(); await new Promise((r) => setTimeout(r, 2500 * attempt)); }
+        const m = await loadModels(this.settings.tier).catch((e: unknown) => { console.warn('models unavailable', e); return null; });
+        if (this.disposed || gl !== this.renderer) return;
+        if (m && m !== this.models) {
+          this.models = m;
+          // reconstruye el subgrafo de utilería con los modelos (espera a que termine otra reconstrucción)
+          while (this.busy) await new Promise((r) => setTimeout(r, 50));
+          await this.rebuild(false);
+        }
+        if (m?.truck) { this.events.onVehicleAvailable?.(true); return; }
+      }
+      this.events.onVehicleAvailable?.(false);
+    })();
     void Promise.all([sky, tex, models]).then(() => { this.mediaReady = true; });
   }
 

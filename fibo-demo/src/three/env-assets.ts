@@ -129,14 +129,25 @@ export function loadModels(tier: Tier): Promise<Models> {
       const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
       const suffix = tier === 'low' ? '512' : '1k';
       const names = mediaFor(tier).filter((f) => f.startsWith('/models/')).map((f) => f.slice(8).replace(`_${suffix}.glb`, ''));
-      const scenes = await Promise.all(names.map((n) => loader.loadAsync(`/models/${n}_${suffix}.glb`).then((g) => g.scene)));
+      // Cada modelo por separado y con reintento: si uno falla (red lenta, primera carga en frío) los demás se usan
+      // igual; antes un solo archivo caído dejaba la escena sin camión.
+      const once = (n: string) => loader.loadAsync(`/models/${n}_${suffix}.glb`).then((g) => g.scene);
+      const retry = async (n: string): Promise<Object3D> => {
+        for (let i = 0; ; i++) {
+          try { return await once(n); } catch (e) { if (i >= 2) throw e; await new Promise((r) => setTimeout(r, 800 * (i + 1))); }
+        }
+      };
+      const settled = await Promise.allSettled(names.map(retry));
+      const ok = names.map((n, i) => [n, settled[i]] as const).filter(([, r]) => r.status === 'fulfilled') as [string, PromiseFulfilledResult<Object3D>][];
+      if (!ok.length) throw new Error('models unavailable');
+      const scenes = ok.map(([, r]) => r.value);
       // Malla del cerco y similares vienen en BLEND: recorte alfa + alpha-to-coverage (sin ordenar transparencias,
       // sin que la malla se oscurezca al superponerse a la distancia).
       for (const sc of scenes) sc.traverse((o) => {
         const m = (o as Mesh).material as MeshStandardMaterial | undefined;
         if (m && m.transparent) { m.transparent = false; m.alphaTest = 0.45; m.alphaToCoverage = true; m.depthWrite = true; }
       });
-      return Object.fromEntries(names.map((n, i) => [n, scenes[i]]));
+      return Object.fromEntries(ok.map(([n], i) => [n, scenes[i]]));
     })();
     modelsPromise.catch(() => { modelsPromise = null; });
   }

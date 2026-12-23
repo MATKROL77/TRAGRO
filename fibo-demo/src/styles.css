@@ -628,3 +628,8 @@ textarea { min-height: 88px; resize: vertical; }
 @media (max-width: 899.98px) {
   .restore-note { top: auto; bottom: calc(var(--mbar-h, 84px) + 12px); font-size: 13px; }
 }
+
+/* Camión todavía cargando: los botones del vehículo laten suave en vez de quedar grises sin explicación */
+.tb-btn.is-loading:disabled { opacity: 0.65; cursor: progress; animation: tb-loading 1.2s ease-in-out infinite; }
+@keyframes tb-loading { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .tb-btn.is-loading:disabled { animation: none; } }

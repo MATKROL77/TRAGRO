@@ -163,8 +163,14 @@ export function mountToolbar(root: HTMLElement, cfg: FiboConfig, view: ViewState
     },
     hide() { root.hidden = true; },
     /** Sin camión real (GLB que no cargó): Vehicle y See it in action quedan deshabilitados. */
-    setVehicleAvailable(ok: boolean) {
-      for (const b of [veh, actBtn]) { b.disabled = !ok; b.setAttribute('aria-disabled', String(!ok)); }
+    /** true: camión en escena; 'loading': todavía puede llegar (se nota con un pulso y "Loading truck…"); false: no hay. */
+    setVehicleAvailable(state: boolean | 'loading') {
+      const ok = state === true, loading = state === 'loading';
+      for (const b of [veh, actBtn]) {
+        b.disabled = !ok; b.setAttribute('aria-disabled', String(!ok));
+        b.classList.toggle('is-loading', loading);
+        if (loading) { b.setAttribute('aria-busy', 'true'); b.title = t(cfg, 'view.vehicle_loading'); } else { b.removeAttribute('aria-busy'); b.removeAttribute('title'); }
+      }
       if (!ok) veh.setAttribute('aria-pressed', 'false');
       else veh.setAttribute('aria-pressed', String(view.show_vehicle));
     },
