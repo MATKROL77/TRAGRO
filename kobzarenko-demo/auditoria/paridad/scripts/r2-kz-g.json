@@ -1,0 +1,19 @@
+[
+["click","label[for=opt-model-TZP-46]"],["wait",1000],["eval","({toast:[...document.querySelectorAll(\".toast-item\")].map(e=>e.innerText.replace(/\\n/g,\" | \")),live:document.querySelector('#live')?.innerText,st:__kz.state(),plan:__kz.plan().tractor})"],["shot","07d-aviso-tzp46"],
+["poll","[...document.querySelectorAll(\".toast-item\")].map(e=>e.innerText.replace(/\\n/g,\" | \"))",{"n":9,"every":1000}],
+["wait",1500],["shot","22-tzp46"],["eval","({f:__kz.frame(),col:__kz.collisions()})"],
+["click","label[for=opt-model-TZP-22]"],["wait",3500],["shot","22-tzp22"],["eval","({f:__kz.frame(),plan:__kz.plan().tractor,col:__kz.collisions(),toast:[...document.querySelectorAll(\".toast-item\")].map(e=>e.innerText.replace(/\\n/g,\" | \"))})"],
+["click","label[for=opt-model-TZP-39]"],["wait",3000],
+["eval","__kz.step(3); 1"],["wait",3000],
+["click","label[for=opt-steering_axle]"],["wait",3000],["shot","23-steering-on"],["eval","({st:__kz.state(),toast:[...document.querySelectorAll(\".toast-item\")].map(e=>e.innerText.replace(/\\n/g,\" | \")),p:__kz.pose()})"],
+["click","label[for=opt-suspension-hydraulic]"],["wait",3000],["shot","23-hydraulic"],["eval","({st:__kz.state(),toast:[...document.querySelectorAll(\".toast-item\")].map(e=>e.innerText.replace(/\\n/g,\" | \")),p:__kz.pose()})"],
+["eval","__kz.step(2); 1"],["wait",3000],
+["click","label[for=opt-cover-platform]"],["wait",3500],["shot","23-platform"],["eval","({st:__kz.state(),toast:[...document.querySelectorAll(\".toast-item\")].map(e=>e.innerText.replace(/\\n/g,\" | \")),p:__kz.pose(),f:__kz.frame()})"],
+["click","label[for=opt-extensions]"],["wait",3500],["shot","23-extensions"],
+["eval","__kz.step(0); 1"],["wait",2500],
+["click","#action-btn"],["wait",4000],
+["drag",[500,500,650,520]],["eval","({s:__kz.action.state,t:__kz.action.time,p:__kz.pose()})"],["wait",1500],["eval","({s:__kz.action.state,t:__kz.action.time,p:__kz.pose()})"],["shot","16-accion-drag"],
+["click","#action-btn"],["wait",1500],["click","#action-btn"],["wait",4000],
+["click","#cam-btn"],["wait",700],["click","[data-camera=inside]"],["wait",2500],["eval","({s:__kz.action.state,t:__kz.action.time,preset:__kz.frame().preset})"],["shot","16-accion-cam-inside"],
+["wait",5000],["eval","({s:__kz.action.state,t:__kz.action.time,preset:__kz.frame().preset})"],["shot","16-accion-cam-inside-2"]
+]

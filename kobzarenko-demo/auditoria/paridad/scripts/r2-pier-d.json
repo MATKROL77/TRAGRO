@@ -1,0 +1,14 @@
+[
+["click","role=button|Lonas fijas y barra flexible"],["wait",3000],["shot","15-punto-interes"],["text","body",700],["dump","punto"],
+["mouse",700,150],["wait",800],["key","Escape"],["wait",500],
+["click","role=button|Más|x"],["wait",800],["click","text=Cotas"],["wait",2500],["mouse",700,150],["wait",800],["shot","15b-cotas"],
+["click","role=button|Cargar en el carro"],["wait",9000],["shot","14c-carro-estudio"],["dump","carro"],
+["click","role=radio|Ruta"],["wait",9000],["shot","14b-ruta"],["text","body",500],["dump","ruta"],
+["wait",5000],["shot","14b-ruta-2"],
+["click","role=radio|Estudio"],["wait",5000],
+["click","role=radio|DF2130"],["wait",3500],["shot","07-cambio-ancho"],["text","body",900],
+["click","role=button|Resumen|x"],["wait",25000],["shot","08-resumen-vistas"],["text","[role=dialog], dialog",400],
+["click","role=button|×"],["wait",800],
+["click","role=button|Menú"],["wait",800],["click","role=menuitem|Ocultar precios"],["wait",1500],["shot","17b-sin-precios"],["text","body",1200],
+["url"],["eval","Object.fromEntries(Object.entries(localStorage).map(([k,v])=>[k,v.slice(0,120)]))"]
+]

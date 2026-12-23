@@ -1,0 +1,15 @@
+[
+["click","role=tab|Rendimiento"],["wait",1500],["shot","12-rendimiento"],["text","body",3500],["dump","rend"],
+["click","role=tab|Configurar"],["wait",800],
+["click","role=radio|Campo"],["wait",6000],["shot","14-campo"],
+["click","role=button|Cámaras"],["wait",800],["click","role=menuitem|Lateral"],["wait",3500],["shot","13b-cam-lateral-campo"],
+["click","role=button|Cámaras"],["wait",800],["click","role=menuitem|Superior"],["wait",3500],["shot","13c-cam-superior-campo"],
+["click","role=button|Cámaras"],["wait",800],["click","role=menuitem|Detalle de las lonas"],["wait",3500],["shot","13d-cam-lonas-campo"],
+["click","role=button|Cámaras"],["wait",800],["click","role=menuitem|Detalle del acople"],["wait",3500],["shot","13e-cam-acople-campo"],
+["click","role=button|Cámaras"],["wait",800],["click","role=menuitem|De frente"],["wait",3500],["shot","13f-cam-frente-campo"],
+["click","role=button|Cámaras"],["wait",800],["click","role=menuitem|General"],["wait",3500],["shot","13a-cam-general-campo"],
+["click","role=button|Molinete orbital a leva"],["wait",2500],["shot","15-punto-interes"],["mouse",600,200],
+["click","role=button|Ver cosechando"],["wait",1500],["shot","16-accion-0"],["dump","accion"],
+["poll","document.body.innerText.match(/(Ver cosechando|Detener|Volver|Cosechando|Pausar|Repetir)[^\\n]*/g)",{"n":14,"every":2500,"shot":"16-accion"}],
+["dump","accion-fin"],["text","body",600]
+]

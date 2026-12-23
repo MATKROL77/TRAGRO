@@ -1,0 +1,11 @@
+[
+["eval","({sp:Object.keys(window.__sp||{}), ls:Object.fromEntries(Object.entries(localStorage)), url:location.href})"],
+["click","role=button|Detalle del precio"],["shot","02-precio-detalle"],["text","body",2500],["key","Escape"],
+["click","role=button|Plegar la tarjeta de precio"],["shot","02b-tarjeta-plegada"],["dump","plegada"],
+["mouse",392,97],
+["click","role=button|Siguiente: Cosechadora"],["wait",3500],["shot","03-paso2"],["dump","paso2"],["text","body",4000],
+["click","role=button|Siguiente"],["wait",3500],["shot","04-paso3"],["dump","paso3"],["text","body",4500],
+["click","role=button|Siguiente"],["wait",3500],["shot","05-paso4"],["dump","paso4"],["text","body",4500],
+["click","role=button|Siguiente"],["wait",3500],["shot","06-paso5"],["dump","paso5"],["text","body",4500],
+["url"]
+]

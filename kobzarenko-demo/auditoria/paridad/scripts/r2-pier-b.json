@@ -1,0 +1,16 @@
+[
+["click","role=button|Resumen|x"],["wait",4000],["shot","08-resumen"],["dump","resumen"],["text","[role=dialog], dialog",5000],
+["eval","(()=>{const m=document.querySelector('[role=dialog], dialog');if(!m)return 'nodialog';const sc=[m,...m.querySelectorAll('*')].filter(e=>e.scrollHeight>e.clientHeight+20&&/auto|scroll/.test(getComputedStyle(e).overflowY));if(sc[0]){sc[0].scrollTop=600;return [sc[0].className,sc[0].scrollHeight,sc[0].clientHeight]}return 'noscroll'})()"],["wait",1000],["shot","08b-resumen-medio"],
+["eval","(()=>{const m=document.querySelector('[role=dialog], dialog');const sc=[m,...m.querySelectorAll('*')].filter(e=>e.scrollHeight>e.clientHeight+20&&/auto|scroll/.test(getComputedStyle(e).overflowY));if(sc[0]){sc[0].scrollTop=sc[0].scrollHeight;return 1}return 0})()"],["wait",1000],["shot","08c-resumen-fin"],["dump","resumen-fin"],
+["key","Escape"],["wait",800],
+["click","role=button|Enviar pedido"],["wait",1500],["shot","09-pedido"],["dump","pedido"],["text","[role=dialog], dialog",3000],["key","Escape"],["wait",800],
+["click","role=button|Comparar|x"],["wait",1500],["shot","10-comparar"],["text","[role=dialog], dialog",2500],["dump","comparar"],["key","Escape"],["wait",800],
+["click","role=button|Compartir"],["wait",1500],["shot","11-compartir"],["text","[role=dialog], dialog",2500],["dump","compartir"],["key","Escape"],["wait",800],
+["click","role=button|Menú"],["wait",1200],["shot","17-menu-general"],["dump","menu"],["key","Escape"],["wait",600],
+["click","role=tab|Rendimiento"],["wait",1500],["shot","12-rendimiento"],["text","body",5000],
+["click","role=tab|Configurar"],["wait",800],
+["click","role=button|Cámaras"],["wait",1200],["shot","13-camaras"],["dump","camaras"],["key","Escape"],["wait",600],
+["click","role=button|Más|x"],["wait",1200],["shot","17-mas-visor"],["dump","mas"],["key","Escape"],["wait",600],
+["click","role=button|Molinete orbital a leva"],["wait",2500],["shot","15-punto-interes"],["text","body",800],["key","Escape"],["wait",600],
+["key","?"],["wait",1200],["shot","19-atajos"],["text","[role=dialog], dialog",2500],["key","Escape"]
+]

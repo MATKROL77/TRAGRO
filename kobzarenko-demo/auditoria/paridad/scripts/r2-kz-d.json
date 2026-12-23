@@ -1,0 +1,18 @@
+[
+["eval","__kz.set({rear_unit:'reloading_auger'}); __kz.step(0); __kz.state()"],["wait",3000],
+["click","#action-btn"],
+["poll","({s:__kz.action.state,ph:__kz.action.phase,t:Math.round(__kz.action.time*10)/10,hud:document.querySelector(\"#action-hud\")?.innerText.replace(/\\n/g,\" | \"),p:__kz.pose().map(v=>Math.round(v*10)/10),f:__kz.frame().subject})",{"n":9,"every":1500,"shot":"16-auger"}],
+["until","__kz.action.state==='done'",30000],["wait",2000],["shot","16-auger-fin"],["eval","({f:__kz.frame(),hud:document.querySelector('#action-hud')?.innerText,col:__kz.collisions()})"],
+["eval","__kz.action.stop(); __kz.set({rear_unit:'beet_reloader'}); __kz.state()"],["wait",3500],
+["click","#action-btn"],
+["poll","({s:__kz.action.state,ph:__kz.action.phase,t:Math.round(__kz.action.time*10)/10,hud:document.querySelector(\"#action-hud\")?.innerText.replace(/\\n/g,\" | \"),p:__kz.pose().map(v=>Math.round(v*10)/10),f:__kz.frame().subject})",{"n":9,"every":1500,"shot":"16-beet"}],
+["until","__kz.action.state==='done'",30000],["wait",2000],["shot","16-beet-fin"],["eval","({f:__kz.frame(),hud:document.querySelector('#action-hud')?.innerText,col:__kz.collisions()})"],
+["eval","__kz.action.stop(); __kz.set({rear_unit:'manure_spreader_discs'}); __kz.state()"],["wait",3500],
+["click","#action-btn"],
+["poll","({s:__kz.action.state,ph:__kz.action.phase,t:Math.round(__kz.action.time*10)/10,hud:document.querySelector(\"#action-hud\")?.innerText.replace(/\\n/g,\" | \"),p:__kz.pose().map(v=>Math.round(v*10)/10),f:__kz.frame().subject})",{"n":9,"every":1500,"shot":"16-spreader"}],
+["until","__kz.action.state==='done'",30000],["wait",2000],["shot","16-spreader-fin"],["eval","({f:__kz.frame(),hud:document.querySelector('#action-hud')?.innerText,col:__kz.collisions()})"],
+["eval","__kz.action.stop(); __kz.set({rear_unit:'beet_clamp'}); __kz.state()"],["wait",3500],
+["eval","__kz.action.play(); 1"],["wait",1500],
+["eval","__kz.action.seek(7); 1"],["wait",2500],["shot","16-clamp-7s"],["eval","({s:__kz.action.state,ph:__kz.action.phase,t:Math.round(__kz.action.time*10)/10,hud:document.querySelector(\"#action-hud\")?.innerText.replace(/\\n/g,\" | \"),p:__kz.pose().map(v=>Math.round(v*10)/10),f:__kz.frame().subject})"],
+["eval","__kz.action.seek(14); 1"],["wait",2500],["shot","16-clamp-14s"],["eval","({s:__kz.action.state,ph:__kz.action.phase,t:Math.round(__kz.action.time*10)/10,hud:document.querySelector(\"#action-hud\")?.innerText.replace(/\\n/g,\" | \"),p:__kz.pose().map(v=>Math.round(v*10)/10),f:__kz.frame().subject})"]
+]

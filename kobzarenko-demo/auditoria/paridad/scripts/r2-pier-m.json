@@ -1,0 +1,16 @@
+[
+["shot","01-inicio"],["dump","inicio"],
+["eval","({sw:document.documentElement.scrollWidth,iw:innerWidth,canvas:(()=>{const r=document.querySelector('canvas').getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round)})(), firstOpt:(()=>{const l=document.querySelector('[role=radio]');const r=l.getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]})(), nOptVisible:[...document.querySelectorAll('[role=radio]')].filter(e=>{const r=e.getBoundingClientRect();return r.top<innerHeight-70&&r.bottom>0}).length})"],
+["eval","window.scrollTo(0,400); 1"],["wait",1200],["shot","01b-scroll-400"],["eval","({canvasTop:Math.round(document.querySelector('canvas').getBoundingClientRect().top), sy:scrollY})"],
+["eval","window.scrollTo(0,0); 1"],["wait",600],
+["tap","role=button|Siguiente"],["wait",3500],["shot","03-paso2"],
+["tap","role=button|Siguiente"],["wait",3500],["shot","04-paso3"],
+["tap","role=button|Siguiente"],["wait",3500],["shot","05-paso4"],
+["tap","role=button|Siguiente"],["wait",3500],["shot","06-paso5"],["dump","paso5"],
+["eval","window.scrollTo(0,0); 1"],["wait",600],
+["tap","role=button|Cámaras"],["wait",1200],["shot","13-camaras"],["touch",195,150],["wait",800],
+["tap","role=button|Más|x"],["wait",1200],["shot","17-mas-visor"],["touch",195,150],["wait",800],
+["tap","role=button|Menú"],["wait",1200],["shot","17-menu-general"],["touch",195,150],["wait",800],
+["tap","role=radio|Campo"],["wait",9000],["shot","14-campo"],
+["wait",5000],["shot","14-campo-2"]
+]
