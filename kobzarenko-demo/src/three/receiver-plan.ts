@@ -16,11 +16,14 @@ export interface ReceiverPlan {
   inner: { hx: number; hz: number; floorY: number; topY: number };
   /** Altura de la carga dentro de la caja al terminar (en el centro). */
   fillY: number;
-  /** Envolventes (estacionado): caja y cabina. */
+  /** Envolventes (estacionado): caja, visera del frente de la caja y cabina con espejos, escape y paragolpes. */
   boxes: Box3[];
   /** Envolvente del recorrido completo (para sombras y cámara). */
   reach: { xMin: number; xMax: number; zMin: number; zMax: number; top: number };
 }
+
+// Lo que sobresale del camión dibujado (build-receiver.ts) respecto de sus medidas base, en metros.
+const OVER = { tail: 0.2, visorUp: 0.33, visorFwd: 0.6, exhaustUp: 0.3, exhaustBack: 0.22, mirror: 0.22, bumper: 0.1, rib: 0.03 };
 
 export function receiverPlan(cfg: KzConfig, unit: RearUnit, outlet: P3, trailerHalfW: number): ReceiverPlan | null {
   if (unit !== 'reloading_auger' && unit !== 'beet_reloader') return null;
@@ -41,10 +44,14 @@ export function receiverPlan(cfg: KzConfig, unit: RearUnit, outlet: P3, trailerH
     facing = -1;
   }
   const cabNear = hx + R.cab_gap, cabFar = cabNear + R.cab_len;
-  const cab = facing > 0 ? [x + cabNear, x + cabFar] : [x - cabFar, x - cabNear];
+  // tramo en X del camión, dado en su eje (cabina hacia +X) y pasado al mundo según para dónde mira
+  const span = (a: number, b: number): [number, number] => (facing > 0 ? [x + a, x + b] : [x - b, x - a]);
+  const body = span(-hx - OVER.tail, hx + OVER.rib), visor = span(hx - R.wall, hx + OVER.visorFwd);
+  const cabX = span(cabNear - OVER.exhaustBack, cabFar + OVER.bumper), mz = hw + OVER.mirror;
   const boxes: Box3[] = [
-    { name: 'receiver:body', xMin: x - hx, xMax: x + hx, yMin: R.chassis_y - 0.3, yMax: R.body_top_y, zMin: z - hw, zMax: z + hw },
-    { name: 'receiver:cab', xMin: cab[0], xMax: cab[1], yMin: 0.3, yMax: R.cab_h, zMin: z - hw, zMax: z + hw },
+    { name: 'receiver:body', xMin: body[0], xMax: body[1], yMin: R.chassis_y - 0.3, yMax: R.body_top_y, zMin: z - hw, zMax: z + hw },
+    { name: 'receiver:visor', xMin: visor[0], xMax: visor[1], yMin: R.body_top_y, yMax: R.body_top_y + OVER.visorUp, zMin: z - hw, zMax: z + hw },
+    { name: 'receiver:cab', xMin: cabX[0], xMax: cabX[1], yMin: 0.3, yMax: R.cab_h + OVER.exhaustUp, zMin: z - mz, zMax: z + mz },
   ];
   const fromX = x - R.drive_in;
   return {
@@ -52,6 +59,6 @@ export function receiverPlan(cfg: KzConfig, unit: RearUnit, outlet: P3, trailerH
     inner: { hx: hx - R.wall, hz: hw - R.wall - 0.04, floorY: R.body_floor_y, topY: R.body_top_y },
     fillY: R.body_floor_y + (R.body_top_y - R.body_floor_y) * R.fill,
     boxes,
-    reach: { xMin: Math.min(fromX - hx, cab[0] - R.drive_in), xMax: Math.max(x + hx, cab[1]), zMin: z - hw, zMax: z + hw, top: R.body_top_y },
+    reach: { xMin: Math.min(fromX - hx - OVER.tail, cabX[0] - R.drive_in), xMax: Math.max(body[1], cabX[1]), zMin: z - mz, zMax: z + mz, top: R.body_top_y + OVER.visorUp },
   };
 }

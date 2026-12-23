@@ -368,7 +368,7 @@ async function desktop(browser) {
     await settle(page, 2500);
     const fin = await page.evaluate(() => ({ state: window.__kz.action.state, hud: document.querySelector('#action-hud .ah-main')?.textContent ?? '', f: window.__kz.frame(), col: window.__kz.collisions() }));
     const inside = fin.f && fin.f.subject[0] >= fin.f.free[0] - 2 && fin.f.subject[1] >= fin.f.free[1] - 2 && fin.f.subject[2] <= fin.f.free[2] + 2 && fin.f.subject[3] <= fin.f.free[3] + 2;
-    check(fin.state === 'done' && fin.hud.includes(CFG.ui.action.phase_done) && fin.f?.preset === 'overview' && inside && JSON.stringify(fin.col) === '[]', `fin de la secuencia con ${unit}: terminada, vista restaurada y todo dentro del área libre${inside ? '' : ' — ' + JSON.stringify(fin.f)}`);
+    check(fin.state === 'done' && fin.hud.includes(CFG.ui.action.units?.[unit]?.done ?? CFG.ui.action.phase_done) && fin.f?.preset === 'overview' && inside && JSON.stringify(fin.col) === '[]', `fin de la secuencia con ${unit}: terminada, vista restaurada y todo dentro del área libre${inside ? '' : ' — ' + JSON.stringify(fin.f)}`);
     if (unit === 'tailgate') await page.screenshot({ path: `${shots}/desktop-17-accion-fin.jpg`, quality: 82 });
     await page.evaluate(() => window.__kz.action.stop());
   }
@@ -378,6 +378,74 @@ async function desktop(browser) {
   await settle(page, 600);
   await page.keyboard.press('Escape');
   check(await page.evaluate(() => window.__kz.action.state) === 'idle', 'Escape corta la secuencia');
+
+  // La secuencia se puede mirar con libertad: arrastrar o elegir cámara no la corta ni la adelanta
+  await page.evaluate(() => window.__kz.action.play());
+  await settle(page, 2500);
+  const tA = await page.evaluate(() => window.__kz.action.time);
+  const cv = await page.locator('#viewer canvas').first().boundingBox();
+  await page.mouse.move(cv.x + cv.width * 0.5, cv.y + cv.height * 0.6);
+  await page.mouse.down();
+  await page.mouse.move(cv.x + cv.width * 0.62, cv.y + cv.height * 0.62, { steps: 6 });
+  await page.mouse.up();
+  const drag = await page.evaluate(() => ({ state: window.__kz.action.state, time: window.__kz.action.time, dur: window.__kz.action.duration }));
+  check(drag.state === 'playing' && drag.time < drag.dur - 2 && drag.time - tA < 12, `arrastrar durante la secuencia no la corta ni la adelanta (${Number(tA).toFixed(1)} → ${Number(drag.time).toFixed(1)} s de ${drag.dur})`);
+  await page.locator('#cam-btn').click();
+  await page.locator('[data-camera=inside]').click();
+  await settle(page, 800);
+  const camMid = await page.evaluate(() => ({ state: window.__kz.action.state, time: window.__kz.action.time }));
+  check(camMid.state === 'playing' && camMid.time > 0, `elegir la cámara Inside no corta la secuencia (${camMid.state}, ${Number(camMid.time).toFixed(1)} s)`);
+  await page.screenshot({ path: `${shots}/desktop-18-accion-inside.jpg`, quality: 82 });
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => { window.__kz.action.stop(); window.__kz.camera('overview'); });
+  await idle(page);
+
+  // Esparcidor: el conjunto avanza mientras esparce y vuelve al cortar
+  await page.evaluate(() => window.__kz.set({ rear_unit: 'manure_spreader_discs' }));
+  await idle(page);
+  const durS = await page.evaluate(() => { window.__kz.action.play(); return window.__kz.action.duration; });
+  await page.evaluate((s) => window.__kz.action.seek(s), durS * 0.8);
+  await settle(page, 900);
+  const trav = Number((await page.evaluate(() => window.__kz.debug()?.travel))?.[0]);
+  await page.screenshot({ path: `${shots}/desktop-19-esparcidor-avance.jpg`, quality: 82 });
+  check(trav > 5, `esparcidor: el conjunto avanza mientras esparce (${trav} m)`);
+  await page.evaluate(() => window.__kz.action.stop());
+  await settle(page, 1800);
+  const trav0 = Number((await page.evaluate(() => window.__kz.debug()?.travel))?.[0]);
+  check(trav0 === 0 && JSON.stringify(await page.evaluate(() => window.__kz.collisions())) === '[]', `esparcidor: al cortar el conjunto vuelve a su lugar (${trav0} m)`);
+  await page.evaluate(() => window.__kz.set({ rear_unit: 'tailgate', shaft_set: false }));
+  await idle(page);
+
+  // Puntos de interés
+  await page.locator('#hotspots-btn').click();
+  await settle(page, 900);
+  const hs = await page.evaluate(() => window.__kz.hotspots());
+  check(await page.locator('#hotspots .hotspot').count() === 5 && hs.length === 5 && hs.filter((q) => !q.hidden).length >= 3, `puntos de interés: cinco puntos, ${hs.filter((q) => !q.hidden).length} a la vista`);
+  const firstHs = hs.find((q) => !q.hidden)?.id;
+  await page.locator(`.hotspot[data-hotspot=${firstHs}]`).click();
+  await settle(page, 500);
+  const hsTitle = await page.locator('#hotspot-title').innerText();
+  check(await page.locator('#hotspot-card').isVisible() && hsTitle === CFG.ui.hotspots[firstHs].title, `punto de interés abre su ficha (${hsTitle})`);
+  await page.screenshot({ path: `${shots}/desktop-20-puntos.jpg`, quality: 82 });
+  await page.keyboard.press('Escape');
+  await settle(page, 300);
+  check(!(await page.locator('#hotspot-card').isVisible()), 'Esc cierra la ficha del punto');
+  await page.locator('#hotspots-btn').click();
+  await settle(page, 400);
+  check(await page.locator('#hotspots .hotspot:visible').count() === 0, 'puntos de interés apagados');
+
+  // Pestaña Productivity
+  await page.locator('#tab-productivity').click();
+  await settle(page, 400);
+  const kpi = async (k) => (await page.locator(`[data-kpi=${k}]`).innerText()).replace(/\s+/g, ' ');
+  check((await kpi('trips_hour')).includes('2.2') && /\d/.test(await kpi('t_day')), `Productivity: viajes por hora y toneladas por día (${await kpi('trips_hour')} · ${await kpi('t_day')})`);
+  await page.locator('[data-material=wheat]').click();
+  await settle(page, 300);
+  const lim = await page.locator('[data-row=limit]').getAttribute('data-limit');
+  check(lim === 'payload', `Productivity: con trigo el viaje se limita a la carga útil publicada (${lim})`);
+  await page.screenshot({ path: `${shots}/desktop-21-productivity.jpg`, quality: 82 });
+  await page.locator('#tab-configure').click();
+  await settle(page, 300);
 
   // PNG
   const [download] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), page.locator('#capture-btn').click()]);
@@ -405,7 +473,10 @@ async function desktop(browser) {
   const home = await page.request.get(BASE + '/');
   const hh = home.headers();
   check(/default-src/.test(hh['content-security-policy'] ?? '') && hh['x-frame-options'] === 'DENY' && /noindex/.test(hh['x-robots-tag'] ?? ''), 'cabeceras: CSP, X-Frame-Options y X-Robots-Tag noindex');
-  check((await page.request.get(BASE + '/no-existe')).status() === 404, 'ruta desconocida responde 404');
+  const nf = await page.request.get(BASE + '/no-existe');
+  check(nf.status() === 404 && (await nf.text()).includes('<svg'), 'ruta desconocida responde 404 con la marca');
+  check(/max-age=\d+/.test(hh['strict-transport-security'] ?? ''), 'cabecera Strict-Transport-Security');
+  check((await page.request.get(BASE + '/tex/loading-tzp-39.webp')).status() === 200, 'imagen de la pantalla de carga disponible');
 
   check(errors.length === 0, `escritorio: cero errores de consola${errors.length ? ' — ' + errors.slice(0, 4).join(' | ') : ''}`);
   await ctx.close();
@@ -474,6 +545,14 @@ async function mobile(browser) {
     }
     check(over.length === 0, `${w} px: ningún paso desborda${over.length ? ' — ' + over.join(' | ') : ''}`);
     if (w === 390) {
+      await page.locator('#cam-btn').click();
+      await settle(page, 400);
+      const camsIn = await page.evaluate(() => { const v = document.getElementById('viewer').getBoundingClientRect(); return [...document.querySelectorAll('#cam-pop [data-camera]')].filter((b) => { const r = b.getBoundingClientRect(); return r.width > 20 && r.top >= v.top - 1 && r.bottom <= v.bottom + 1 && r.left >= -1 && r.right <= window.innerWidth + 1; }).length; });
+      await page.screenshot({ path: `${shots}/celular-7-camaras.jpg`, quality: 82 });
+      check(camsIn === 7, `celular: las siete cámaras entran en la lista (${camsIn})`);
+      await page.keyboard.press('Escape');
+      await page.locator('#cam-btn').click().catch(() => {});
+      if (await page.locator('#cam-pop').isVisible()) await page.locator('#cam-btn').click();
       await page.evaluate(() => { window.__kz.step(0); window.__kz.set({ model: 'TZP-46', rear_unit: 'manure_spreader' }); });
       await idle(page);
       await settle(page, 1200);

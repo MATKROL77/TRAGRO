@@ -1,0 +1,246 @@
+{
+  "name": "29-textos",
+  "checks": 8,
+  "failed": 2,
+  "seconds": 66,
+  "fails": [
+    {
+      "label": "[p1] Summary: al desplazar, no queda texto del desglose asomando debajo de la fila fija del total",
+      "detail": [
+        {
+          "i": 0,
+          "r": [
+            {
+              "sticky": "price-total-row",
+              "sr": [
+                643,
+                682
+              ],
+              "text": "Indicative price, excl. VAT",
+              "y": 686,
+              "b": 703
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "r": [
+            {
+              "sticky": "price-total-row",
+              "sr": [
+                553,
+                592
+              ],
+              "text": "Indicative price, excl. VAT",
+              "y": 596,
+              "b": 613
+            },
+            {
+              "sticky": "price-total-row",
+              "sr": [
+                553,
+                592
+              ],
+              "text": "Indicative prices based on public listings, not a ",
+              "y": 619,
+              "b": 654
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "[p2] Summary: al desplazar, no queda texto del desglose asomando debajo de la fila fija del total",
+      "detail": [
+        {
+          "i": 0,
+          "r": [
+            {
+              "sticky": "price-total-row",
+              "sr": [
+                643,
+                682
+              ],
+              "text": "Indicative price, excl. VAT",
+              "y": 686,
+              "b": 703
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "r": [
+            {
+              "sticky": "price-total-row",
+              "sr": [
+                553,
+                592
+              ],
+              "text": "Indicative price, excl. VAT",
+              "y": 596,
+              "b": 613
+            },
+            {
+              "sticky": "price-total-row",
+              "sr": [
+                553,
+                592
+              ],
+              "text": "Indicative prices based on public listings, not a ",
+              "y": 619,
+              "b": 654
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "text": "[p1] Privacy menciona: navegador/user agent=true, idioma=false, IP=false, almacenamiento local=false"
+    },
+    {
+      "text": "[p1] Summary: fila pegajosa",
+      "data": {
+        "p0": {
+          "scTag": "DIV.modal-body",
+          "sh": 803,
+          "ch": 621,
+          "st": 0,
+          "scR": [
+            103,
+            714
+          ],
+          "sticky": [
+            {
+              "tag": "DIV.price-total-row",
+              "top": "auto",
+              "bottom": "-1px",
+              "bg": "rgb(255, 255, 255)",
+              "r": [
+                661,
+                700
+              ]
+            }
+          ]
+        },
+        "peekN": 12,
+        "peek": [
+          {
+            "i": 0,
+            "r": [
+              {
+                "sticky": "price-total-row",
+                "sr": [
+                  643,
+                  682
+                ],
+                "text": "Indicative price, excl. VAT",
+                "y": 686,
+                "b": 703
+              }
+            ]
+          },
+          {
+            "i": 1,
+            "r": [
+              {
+                "sticky": "price-total-row",
+                "sr": [
+                  553,
+                  592
+                ],
+                "text": "Indicative price, excl. VAT",
+                "y": 596,
+                "b": 613
+              },
+              {
+                "sticky": "price-total-row",
+                "sr": [
+                  553,
+                  592
+                ],
+                "text": "Indicative prices based on public listings, not a ",
+                "y": 619,
+                "b": 654
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "text": "[p2] Privacy menciona: navegador/user agent=true, idioma=false, IP=false, almacenamiento local=false"
+    },
+    {
+      "text": "[p2] Summary: fila pegajosa",
+      "data": {
+        "p0": {
+          "scTag": "DIV.modal-body",
+          "sh": 803,
+          "ch": 621,
+          "st": 0,
+          "scR": [
+            103,
+            714
+          ],
+          "sticky": [
+            {
+              "tag": "DIV.price-total-row",
+              "top": "auto",
+              "bottom": "-1px",
+              "bg": "rgb(255, 255, 255)",
+              "r": [
+                661,
+                700
+              ]
+            }
+          ]
+        },
+        "peekN": 12,
+        "peek": [
+          {
+            "i": 0,
+            "r": [
+              {
+                "sticky": "price-total-row",
+                "sr": [
+                  643,
+                  682
+                ],
+                "text": "Indicative price, excl. VAT",
+                "y": 686,
+                "b": 703
+              }
+            ]
+          },
+          {
+            "i": 1,
+            "r": [
+              {
+                "sticky": "price-total-row",
+                "sr": [
+                  553,
+                  592
+                ],
+                "text": "Indicative price, excl. VAT",
+                "y": 596,
+                "b": 613
+              },
+              {
+                "sticky": "price-total-row",
+                "sr": [
+                  553,
+                  592
+                ],
+                "text": "Indicative prices based on public listings, not a ",
+                "y": 619,
+                "b": 654
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

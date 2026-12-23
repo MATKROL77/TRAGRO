@@ -1,0 +1,651 @@
+{
+  "name": "28-movil-repro",
+  "checks": 72,
+  "failed": 26,
+  "seconds": 650,
+  "fails": [
+    {
+      "label": "[320x568 p1] aviso largo: se ven todas sus líneas (2/4)",
+      "detail": {
+        "item": {
+          "y": 62,
+          "b": 362,
+          "h": 300
+        },
+        "stage": {
+          "y": 0,
+          "b": 232
+        },
+        "vh": 568,
+        "hidden": [
+          {
+            "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+            "y": 195,
+            "b": 271,
+            "topVisible": true,
+            "bottomVisible": false
+          },
+          {
+            "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+            "y": 275,
+            "b": 350,
+            "topVisible": false,
+            "bottomVisible": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "[320x568 p1] aviso largo: arrastrando con el dedo se llega a leer el final",
+      "detail": {
+        "hid2": [
+          {
+            "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+            "y": -31,
+            "b": 26,
+            "topVisible": false,
+            "bottomVisible": false
+          },
+          {
+            "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+            "y": 170,
+            "b": 245,
+            "topVisible": true,
+            "bottomVisible": false
+          }
+        ],
+        "sy": 197,
+        "item": {
+          "y": -43,
+          "b": 257,
+          "h": 300
+        }
+      }
+    },
+    {
+      "label": "[320x568 p1] menú More: ninguna opción tapada por otro control",
+      "detail": [
+        {
+          "nm": "Credits",
+          "x": 36,
+          "r": 294,
+          "y": 222,
+          "b": 266,
+          "hit": false,
+          "topEl": "seg-btn"
+        }
+      ]
+    },
+    {
+      "label": "[320x568 p2] aviso largo: se ven todas sus líneas (2/4)",
+      "detail": {
+        "item": {
+          "y": 62,
+          "b": 362,
+          "h": 300
+        },
+        "stage": {
+          "y": 0,
+          "b": 232
+        },
+        "vh": 568,
+        "hidden": [
+          {
+            "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+            "y": 195,
+            "b": 271,
+            "topVisible": true,
+            "bottomVisible": false
+          },
+          {
+            "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+            "y": 275,
+            "b": 350,
+            "topVisible": false,
+            "bottomVisible": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "[320x568 p2] aviso largo: arrastrando con el dedo se llega a leer el final",
+      "detail": {
+        "hid2": [
+          {
+            "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+            "y": -31,
+            "b": 26,
+            "topVisible": false,
+            "bottomVisible": false
+          },
+          {
+            "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+            "y": 170,
+            "b": 245,
+            "topVisible": true,
+            "bottomVisible": false
+          }
+        ],
+        "sy": 197,
+        "item": {
+          "y": -43,
+          "b": 257,
+          "h": 300
+        }
+      }
+    },
+    {
+      "label": "[320x568 p2] menú More: ninguna opción tapada por otro control",
+      "detail": [
+        {
+          "nm": "Credits",
+          "x": 36,
+          "r": 294,
+          "y": 222,
+          "b": 266,
+          "hit": false,
+          "topEl": "seg-btn"
+        }
+      ]
+    },
+    {
+      "label": "[360x740 p1] aviso largo: se ven todas sus líneas (3/4)",
+      "detail": {
+        "item": {
+          "y": 62,
+          "b": 325,
+          "h": 263
+        },
+        "stage": {
+          "y": 0,
+          "b": 266
+        },
+        "vh": 740,
+        "hidden": [
+          {
+            "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+            "y": 256,
+            "b": 313,
+            "topVisible": false,
+            "bottomVisible": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 p1] aviso largo: arrastrando con el dedo se llega a leer el final",
+      "detail": {
+        "hid2": [
+          {
+            "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+            "y": 7,
+            "b": 64,
+            "topVisible": false,
+            "bottomVisible": false
+          }
+        ],
+        "sy": 120,
+        "item": {
+          "y": -5,
+          "b": 258,
+          "h": 263
+        }
+      }
+    },
+    {
+      "label": "[360x740 p2] aviso largo: se ven todas sus líneas (3/4)",
+      "detail": {
+        "item": {
+          "y": 62,
+          "b": 325,
+          "h": 263
+        },
+        "stage": {
+          "y": 0,
+          "b": 266
+        },
+        "vh": 740,
+        "hidden": [
+          {
+            "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+            "y": 256,
+            "b": 313,
+            "topVisible": false,
+            "bottomVisible": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 p2] aviso largo: arrastrando con el dedo se llega a leer el final",
+      "detail": {
+        "hid2": [
+          {
+            "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+            "y": 7,
+            "b": 64,
+            "topVisible": false,
+            "bottomVisible": false
+          }
+        ],
+        "sy": 120,
+        "item": {
+          "y": -5,
+          "b": 258,
+          "h": 263
+        }
+      }
+    },
+    {
+      "label": "[iPhone13 p1] aviso largo: se ven todas sus líneas (3/4)",
+      "detail": {
+        "item": {
+          "y": 62,
+          "b": 306,
+          "h": 244
+        },
+        "stage": {
+          "y": 0,
+          "b": 239
+        },
+        "vh": 664,
+        "hidden": [
+          {
+            "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+            "y": 237,
+            "b": 294,
+            "topVisible": false,
+            "bottomVisible": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "[iPhone13 p1] aviso largo: arrastrando con el dedo se llega a leer el final",
+      "detail": {
+        "hid2": [
+          {
+            "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+            "y": -1,
+            "b": 56,
+            "topVisible": false,
+            "bottomVisible": false
+          }
+        ],
+        "sy": 152,
+        "item": {
+          "y": -13,
+          "b": 231,
+          "h": 244
+        }
+      }
+    },
+    {
+      "label": "[iPhone13 p1] menú More: ninguna opción tapada por otro control",
+      "detail": [
+        {
+          "nm": "Credits",
+          "x": 61,
+          "r": 319,
+          "y": 222,
+          "b": 266,
+          "hit": false,
+          "topEl": "tb-btn tb-toggle"
+        }
+      ]
+    },
+    {
+      "label": "[iPhone13 p2] aviso largo: se ven todas sus líneas (3/4)",
+      "detail": {
+        "item": {
+          "y": 62,
+          "b": 306,
+          "h": 244
+        },
+        "stage": {
+          "y": 0,
+          "b": 239
+        },
+        "vh": 664,
+        "hidden": [
+          {
+            "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+            "y": 237,
+            "b": 294,
+            "topVisible": false,
+            "bottomVisible": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "[iPhone13 p2] aviso largo: arrastrando con el dedo se llega a leer el final",
+      "detail": {
+        "hid2": [
+          {
+            "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+            "y": -1,
+            "b": 56,
+            "topVisible": false,
+            "bottomVisible": false
+          }
+        ],
+        "sy": 152,
+        "item": {
+          "y": -13,
+          "b": 231,
+          "h": 244
+        }
+      }
+    },
+    {
+      "label": "[iPhone13 p2] menú More: ninguna opción tapada por otro control",
+      "detail": [
+        {
+          "nm": "Credits",
+          "x": 61,
+          "r": 319,
+          "y": 222,
+          "b": 266,
+          "hit": false,
+          "topEl": "tb-btn tb-toggle"
+        }
+      ]
+    },
+    {
+      "label": "[apaisado-568x320 p1] aviso largo: se ven todas sus líneas (1/4)",
+      "detail": {
+        "item": {
+          "y": 55,
+          "b": 525,
+          "h": 470
+        },
+        "stage": {
+          "y": 47,
+          "b": 320
+        },
+        "vh": 320,
+        "hidden": [
+          {
+            "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+            "y": 184,
+            "b": 279,
+            "topVisible": true,
+            "bottomVisible": false
+          },
+          {
+            "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+            "y": 283,
+            "b": 415,
+            "topVisible": false,
+            "bottomVisible": false
+          },
+          {
+            "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+            "y": 419,
+            "b": 513,
+            "topVisible": false,
+            "bottomVisible": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "[apaisado-568x320 p1] aviso largo: arrastrando con el dedo se llega a leer el final",
+      "detail": {
+        "hid2": [
+          {
+            "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+            "y": 184,
+            "b": 279,
+            "topVisible": true,
+            "bottomVisible": false
+          },
+          {
+            "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+            "y": 283,
+            "b": 415,
+            "topVisible": false,
+            "bottomVisible": false
+          },
+          {
+            "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+            "y": 419,
+            "b": 513,
+            "topVisible": false,
+            "bottomVisible": false
+          }
+        ],
+        "sy": 0,
+        "item": {
+          "y": 55,
+          "b": 525,
+          "h": 470
+        }
+      }
+    },
+    {
+      "label": "[apaisado-568x320 p1] menú More: entra a lo ancho de la pantalla (x -28–244 de 568)",
+      "detail": {
+        "x": -28,
+        "r": 244,
+        "y": 50,
+        "b": 248
+      }
+    },
+    {
+      "label": "[apaisado-568x320 p1] Technical data: la columna Status entra entera (17/18 cortadas)",
+      "detail": {
+        "sc": [
+          {
+            "tag": "TABLE",
+            "ox": "visible",
+            "sw": 282,
+            "cw": 282
+          },
+          {
+            "tag": "DIV#pane-technical",
+            "ox": "auto",
+            "sw": 314,
+            "cw": 279
+          },
+          {
+            "tag": "ASIDE#panel",
+            "ox": "visible",
+            "sw": 279,
+            "cw": 279
+          },
+          {
+            "tag": "MAIN",
+            "ox": "visible",
+            "sw": 568,
+            "cw": 568
+          }
+        ],
+        "sample": [
+          {
+            "x": 507,
+            "r": 581
+          },
+          {
+            "x": 507,
+            "r": 581
+          }
+        ],
+        "vw": 568
+      }
+    },
+    {
+      "label": "[apaisado-568x320 p2] aviso largo: se ven todas sus líneas (1/4)",
+      "detail": {
+        "item": {
+          "y": 55,
+          "b": 525,
+          "h": 470
+        },
+        "stage": {
+          "y": 47,
+          "b": 320
+        },
+        "vh": 320,
+        "hidden": [
+          {
+            "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+            "y": 184,
+            "b": 279,
+            "topVisible": true,
+            "bottomVisible": false
+          },
+          {
+            "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+            "y": 283,
+            "b": 415,
+            "topVisible": false,
+            "bottomVisible": false
+          },
+          {
+            "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+            "y": 419,
+            "b": 513,
+            "topVisible": false,
+            "bottomVisible": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "[apaisado-568x320 p2] aviso largo: arrastrando con el dedo se llega a leer el final",
+      "detail": {
+        "hid2": [
+          {
+            "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+            "y": 184,
+            "b": 279,
+            "topVisible": true,
+            "bottomVisible": false
+          },
+          {
+            "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+            "y": 283,
+            "b": 415,
+            "topVisible": false,
+            "bottomVisible": false
+          },
+          {
+            "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+            "y": 419,
+            "b": 513,
+            "topVisible": false,
+            "bottomVisible": false
+          }
+        ],
+        "sy": 0,
+        "item": {
+          "y": 55,
+          "b": 525,
+          "h": 470
+        }
+      }
+    },
+    {
+      "label": "[apaisado-568x320 p2] menú More: entra a lo ancho de la pantalla (x -28–244 de 568)",
+      "detail": {
+        "x": -28,
+        "r": 244,
+        "y": 50,
+        "b": 248
+      }
+    },
+    {
+      "label": "[apaisado-568x320 p2] Technical data: la columna Status entra entera (17/18 cortadas)",
+      "detail": {
+        "sc": [
+          {
+            "tag": "TABLE",
+            "ox": "visible",
+            "sw": 282,
+            "cw": 282
+          },
+          {
+            "tag": "DIV#pane-technical",
+            "ox": "auto",
+            "sw": 314,
+            "cw": 279
+          },
+          {
+            "tag": "ASIDE#panel",
+            "ox": "visible",
+            "sw": 279,
+            "cw": 279
+          },
+          {
+            "tag": "MAIN",
+            "ox": "visible",
+            "sw": 568,
+            "cw": 568
+          }
+        ],
+        "sample": [
+          {
+            "x": 507,
+            "r": 581
+          },
+          {
+            "x": 507,
+            "r": 581
+          }
+        ],
+        "vw": 568
+      }
+    },
+    {
+      "label": "[apaisado-740x360 p1] aviso largo: se ven todas sus líneas (3/4)",
+      "detail": {
+        "item": {
+          "y": 59,
+          "b": 322,
+          "h": 263
+        },
+        "stage": {
+          "y": 47,
+          "b": 360
+        },
+        "vh": 360,
+        "hidden": [
+          {
+            "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+            "y": 253,
+            "b": 310,
+            "topVisible": true,
+            "bottomVisible": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "[apaisado-740x360 p2] aviso largo: se ven todas sus líneas (3/4)",
+      "detail": {
+        "item": {
+          "y": 57,
+          "b": 320,
+          "h": 263
+        },
+        "stage": {
+          "y": 47,
+          "b": 360
+        },
+        "vh": 360,
+        "hidden": [
+          {
+            "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+            "y": 251,
+            "b": 308,
+            "topVisible": true,
+            "bottomVisible": false
+          }
+        ]
+      }
+    }
+  ],
+  "notes": []
+}

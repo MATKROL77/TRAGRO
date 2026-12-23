@@ -148,21 +148,19 @@
   "frame"
  ],
  "tailgate": {
-  "total": 240239,
+  "total": 36219,
   "duration": 21.3,
   "phases": [
    "opening",
    "stage1",
    "stage2",
-   "returning",
-   "done"
+   "returning"
   ],
   "mains": [
    "Opening the rear gate · 40 m³",
    "Stage 1: front wall and floor push the load · 40 m³",
    "Stage 2: front wall pushes to the rear · 40 m³",
-   "Front wall and floor return · 40 m³",
-   "Unloading complete · 40 m³"
+   "Front wall and floor return · 40 m³"
   ],
   "subs": [
    "Illustrative sequence"
@@ -170,16 +168,16 @@
   "cuts": 3,
   "cutAt": [
    [
-    5.38,
-    38
+    8.43,
+    48
    ],
    [
-    10.93,
-    49
+    14.07,
+    48
    ],
    [
-    20.85,
-    39
+    19.68,
+    40
    ]
   ],
   "lives": [
@@ -196,37 +194,32 @@
   "dbgDiff": {
    "contact": [
     "[\"apoyo:v\",\"sol:v\",\"bakes:7\"]",
-    "[\"apoyo:v\",\"sol:v\",\"bakes:19\"]",
-    "[\"apoyo:v\",\"sol:v\",\"bakes:31\"]",
-    "[\"apoyo:v\",\"sol:v\",\"bakes:45\"]",
-    "[\"apoyo:v\",\"sol:v\",\"bakes:55\"]"
+    "[\"apoyo:v\",\"sol:v\",\"bakes:18\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:27\"]",
+    "[\"apoyo:v\",\"sol:v\",\"bakes:37\"]"
    ],
    "media": [
     "[\"true\"]"
    ],
    "frames": [
     "[\"14\"]",
-    "[\"26\"]",
-    "[\"38\"]",
-    "[\"52\"]",
-    "[\"65\"]"
+    "[\"25\"]",
+    "[\"34\"]",
+    "[\"44\"]"
    ],
    "action": [
     "[\"playing\",\"stage1\",\"group:true\",\"tractor:true\"]",
     "[\"playing\",\"stage2\",\"group:true\",\"tractor:true\"]",
-    "[\"playing\",\"returning\",\"group:true\",\"tractor:true\"]",
-    "[\"done\",\"done\",\"group:true\",\"tractor:true\"]"
+    "[\"playing\",\"returning\",\"group:true\",\"tractor:true\"]"
    ],
    "render": [
     "[\"calls:63\",\"triangles:84840\"]",
     "[\"calls:57\",\"triangles:75752\"]",
-    "[\"calls:64\",\"triangles:83788\"]",
     "[\"calls:63\",\"triangles:83748\"]"
    ],
    "frame": [
     "[\"calls:63\",\"triangles:84840\"]",
     "[\"calls:57\",\"triangles:75752\"]",
-    "[\"calls:64\",\"triangles:83788\"]",
     "[\"calls:63\",\"triangles:83748\"]"
    ],
    "trailer": [
@@ -237,8 +230,7 @@
    "[\"is-on\",\"\",\"\",\"\"]",
    "[\"is-done\",\"is-on\",\"\",\"\"]",
    "[\"is-done\",\"is-done\",\"is-on\",\"\"]",
-   "[\"is-done\",\"is-done\",\"is-done\",\"is-on\"]",
-   "[\"is-done\",\"is-done\",\"is-done\",\"is-done\"]"
+   "[\"is-done\",\"is-done\",\"is-done\",\"is-on\"]"
   ]
  }
 }

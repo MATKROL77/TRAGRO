@@ -230,7 +230,7 @@ describe('secuencia de descarga', () => {
       expect(seen({ x: 17, y: 5.5, z: -19 }), tag).toEqual({ front_wall: true, floor: true, rear_unit: false, drawbar: true, running_gear: true });
       // desde atrás: la cola sí; la lanza queda tapada por la caja
       expect(seen({ x: p.rear.rearX - 14, y: 4.5, z: -2.5 }), tag).toMatchObject({ rear_unit: true, drawbar: false });
-      expect(seen({ x: p.rear.rearX - 12, y: 5, z: -9 }), tag).toMatchObject({ rear_unit: true, floor: true, running_gear: true });
+      expect(seen({ x: p.rear.rearX - 12, y: 5, z: -9 }), tag).toMatchObject({ rear_unit: true, floor: true, running_gear: true, drawbar: false });
       // del otro costado los puntos laterales pasan a ese lado
       const floor = L.find((h) => h.id === 'floor')!;
       expect(hotspotAt(p, floor, { x: 10, y: 4, z: 18 }).at.z, tag).toBeGreaterThan(0);

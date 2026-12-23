@@ -1,0 +1,3500 @@
+{
+ "320x568-p1-aviso": {
+  "m1": {
+   "item": {
+    "y": 62,
+    "b": 362,
+    "h": 300
+   },
+   "stage": {
+    "y": 0,
+    "b": 232
+   },
+   "vh": 568,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 74,
+     "b": 131,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 135,
+     "b": 191,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 195,
+     "b": 271,
+     "topVisible": true,
+     "bottomVisible": false
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 275,
+     "b": 350,
+     "topVisible": false,
+     "bottomVisible": false
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 300,
+     "ch": 300,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 300,
+     "ch": 162,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 232,
+     "ch": 232,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1415,
+     "ch": 1415,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1472,
+     "ch": 1472,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 197
+  },
+  "m2": {
+   "item": {
+    "y": -43,
+    "b": 257,
+    "h": 300
+   },
+   "stage": {
+    "y": 0,
+    "b": 232
+   },
+   "vh": 568,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": -31,
+     "b": 26,
+     "topVisible": false,
+     "bottomVisible": false
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 30,
+     "b": 86,
+     "topVisible": false,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 90,
+     "b": 166,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 170,
+     "b": 245,
+     "topVisible": true,
+     "bottomVisible": false
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 300,
+     "ch": 300,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 300,
+     "ch": 162,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 232,
+     "ch": 232,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1415,
+     "ch": 1415,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1472,
+     "ch": 1472,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 197
+  },
+  "notes": []
+ },
+ "320x568-p1-more": {
+  "rect": {
+   "x": 29,
+   "r": 301,
+   "y": 68,
+   "b": 216
+  },
+  "oy": "auto",
+  "sh": 203,
+  "ch": 146,
+  "vw": 320,
+  "vh": 568,
+  "items": [
+   {
+    "nm": "Rotate automatically",
+    "x": 36,
+    "r": 294,
+    "y": 75,
+    "b": 119,
+    "hit": true,
+    "topEl": "SPAN"
+   },
+   {
+    "nm": "Auto",
+    "x": 45,
+    "r": 104,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Low",
+    "x": 106,
+    "r": 164,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Medium",
+    "x": 166,
+    "r": 225,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "High",
+    "x": 227,
+    "r": 285,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Credits",
+    "x": 36,
+    "r": 294,
+    "y": 222,
+    "b": 266,
+    "hit": false,
+    "topEl": "seg-btn"
+   }
+  ]
+ },
+ "320x568-p1-tech": {
+  "tech": {
+   "vw": 320,
+   "pane": {
+    "x": 0,
+    "r": 320
+   },
+   "sc": [
+    {
+     "tag": "TABLE",
+     "ox": "visible",
+     "sw": 288,
+     "cw": 288
+    },
+    {
+     "tag": "DIV#pane-technical",
+     "ox": "visible",
+     "sw": 320,
+     "cw": 320
+    },
+    {
+     "tag": "ASIDE#panel",
+     "ox": "visible",
+     "sw": 320,
+     "cw": 320
+    },
+    {
+     "tag": "MAIN",
+     "ox": "visible",
+     "sw": 320,
+     "cw": 320
+    }
+   ],
+   "statusCut": 0,
+   "statusN": 18,
+   "sample": [
+    {
+     "x": 224,
+     "r": 298
+    },
+    {
+     "x": 224,
+     "r": 298
+    }
+   ]
+  },
+  "canScroll": false,
+  "after": null
+ },
+ "320x568-p2-aviso": {
+  "m1": {
+   "item": {
+    "y": 62,
+    "b": 362,
+    "h": 300
+   },
+   "stage": {
+    "y": 0,
+    "b": 232
+   },
+   "vh": 568,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 74,
+     "b": 131,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 135,
+     "b": 191,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 195,
+     "b": 271,
+     "topVisible": true,
+     "bottomVisible": false
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 275,
+     "b": 350,
+     "topVisible": false,
+     "bottomVisible": false
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 300,
+     "ch": 300,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 300,
+     "ch": 162,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 232,
+     "ch": 232,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1415,
+     "ch": 1415,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1472,
+     "ch": 1472,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 197
+  },
+  "m2": {
+   "item": {
+    "y": -43,
+    "b": 257,
+    "h": 300
+   },
+   "stage": {
+    "y": 0,
+    "b": 232
+   },
+   "vh": 568,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": -31,
+     "b": 26,
+     "topVisible": false,
+     "bottomVisible": false
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 30,
+     "b": 86,
+     "topVisible": false,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 90,
+     "b": 166,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 170,
+     "b": 245,
+     "topVisible": true,
+     "bottomVisible": false
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 300,
+     "ch": 300,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 300,
+     "ch": 162,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 232,
+     "ch": 232,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1415,
+     "ch": 1415,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1472,
+     "ch": 1472,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 197
+  },
+  "notes": []
+ },
+ "320x568-p2-more": {
+  "rect": {
+   "x": 29,
+   "r": 301,
+   "y": 68,
+   "b": 216
+  },
+  "oy": "auto",
+  "sh": 203,
+  "ch": 146,
+  "vw": 320,
+  "vh": 568,
+  "items": [
+   {
+    "nm": "Rotate automatically",
+    "x": 36,
+    "r": 294,
+    "y": 75,
+    "b": 119,
+    "hit": true,
+    "topEl": "SPAN"
+   },
+   {
+    "nm": "Auto",
+    "x": 45,
+    "r": 104,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Low",
+    "x": 106,
+    "r": 164,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Medium",
+    "x": 166,
+    "r": 225,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "High",
+    "x": 227,
+    "r": 285,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Credits",
+    "x": 36,
+    "r": 294,
+    "y": 222,
+    "b": 266,
+    "hit": false,
+    "topEl": "seg-btn"
+   }
+  ]
+ },
+ "320x568-p2-tech": {
+  "tech": {
+   "vw": 320,
+   "pane": {
+    "x": 0,
+    "r": 320
+   },
+   "sc": [
+    {
+     "tag": "TABLE",
+     "ox": "visible",
+     "sw": 288,
+     "cw": 288
+    },
+    {
+     "tag": "DIV#pane-technical",
+     "ox": "visible",
+     "sw": 320,
+     "cw": 320
+    },
+    {
+     "tag": "ASIDE#panel",
+     "ox": "visible",
+     "sw": 320,
+     "cw": 320
+    },
+    {
+     "tag": "MAIN",
+     "ox": "visible",
+     "sw": 320,
+     "cw": 320
+    }
+   ],
+   "statusCut": 0,
+   "statusN": 18,
+   "sample": [
+    {
+     "x": 224,
+     "r": 298
+    },
+    {
+     "x": 224,
+     "r": 298
+    }
+   ]
+  },
+  "canScroll": false,
+  "after": null
+ },
+ "360x740-p1-aviso": {
+  "m1": {
+   "item": {
+    "y": 62,
+    "b": 325,
+    "h": 263
+   },
+   "stage": {
+    "y": 0,
+    "b": 266
+   },
+   "vh": 740,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 74,
+     "b": 131,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 135,
+     "b": 191,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 195,
+     "b": 252,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 256,
+     "b": 313,
+     "topVisible": false,
+     "bottomVisible": false
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 263,
+     "ch": 263,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 263,
+     "ch": 196,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 266,
+     "ch": 266,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1352,
+     "ch": 1352,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1409,
+     "ch": 1409,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 120
+  },
+  "m2": {
+   "item": {
+    "y": -5,
+    "b": 258,
+    "h": 263
+   },
+   "stage": {
+    "y": 0,
+    "b": 266
+   },
+   "vh": 740,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 7,
+     "b": 64,
+     "topVisible": false,
+     "bottomVisible": false
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 68,
+     "b": 124,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 128,
+     "b": 185,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 189,
+     "b": 246,
+     "topVisible": true,
+     "bottomVisible": true
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 263,
+     "ch": 263,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 263,
+     "ch": 196,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 266,
+     "ch": 266,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1352,
+     "ch": 1352,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1409,
+     "ch": 1409,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 120
+  },
+  "notes": []
+ },
+ "360x740-p1-more": {
+  "rect": {
+   "x": 49,
+   "r": 321,
+   "y": 68,
+   "b": 250
+  },
+  "oy": "auto",
+  "sh": 203,
+  "ch": 180,
+  "vw": 360,
+  "vh": 740,
+  "items": [
+   {
+    "nm": "Rotate automatically",
+    "x": 56,
+    "r": 314,
+    "y": 75,
+    "b": 119,
+    "hit": true,
+    "topEl": "SPAN"
+   },
+   {
+    "nm": "Auto",
+    "x": 65,
+    "r": 124,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Low",
+    "x": 126,
+    "r": 184,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Medium",
+    "x": 186,
+    "r": 245,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "High",
+    "x": 247,
+    "r": 305,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Credits",
+    "x": 56,
+    "r": 314,
+    "y": 222,
+    "b": 266,
+    "hit": true,
+    "topEl": "credits-btn"
+   }
+  ]
+ },
+ "360x740-p1-tech": {
+  "tech": {
+   "vw": 360,
+   "pane": {
+    "x": 0,
+    "r": 360
+   },
+   "sc": [
+    {
+     "tag": "TABLE",
+     "ox": "visible",
+     "sw": 328,
+     "cw": 328
+    },
+    {
+     "tag": "DIV#pane-technical",
+     "ox": "visible",
+     "sw": 360,
+     "cw": 360
+    },
+    {
+     "tag": "ASIDE#panel",
+     "ox": "visible",
+     "sw": 360,
+     "cw": 360
+    },
+    {
+     "tag": "MAIN",
+     "ox": "visible",
+     "sw": 360,
+     "cw": 360
+    }
+   ],
+   "statusCut": 0,
+   "statusN": 18,
+   "sample": [
+    {
+     "x": 264,
+     "r": 338
+    },
+    {
+     "x": 264,
+     "r": 338
+    }
+   ]
+  },
+  "canScroll": false,
+  "after": null
+ },
+ "360x740-p2-aviso": {
+  "m1": {
+   "item": {
+    "y": 62,
+    "b": 325,
+    "h": 263
+   },
+   "stage": {
+    "y": 0,
+    "b": 266
+   },
+   "vh": 740,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 74,
+     "b": 131,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 135,
+     "b": 191,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 195,
+     "b": 252,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 256,
+     "b": 313,
+     "topVisible": false,
+     "bottomVisible": false
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 263,
+     "ch": 263,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 263,
+     "ch": 196,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 266,
+     "ch": 266,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1352,
+     "ch": 1352,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1409,
+     "ch": 1409,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 120
+  },
+  "m2": {
+   "item": {
+    "y": -5,
+    "b": 258,
+    "h": 263
+   },
+   "stage": {
+    "y": 0,
+    "b": 266
+   },
+   "vh": 740,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 7,
+     "b": 64,
+     "topVisible": false,
+     "bottomVisible": false
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 68,
+     "b": 124,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 128,
+     "b": 185,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 189,
+     "b": 246,
+     "topVisible": true,
+     "bottomVisible": true
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 263,
+     "ch": 263,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 263,
+     "ch": 196,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 266,
+     "ch": 266,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1352,
+     "ch": 1352,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1409,
+     "ch": 1409,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 120
+  },
+  "notes": []
+ },
+ "360x740-p2-more": {
+  "rect": {
+   "x": 49,
+   "r": 321,
+   "y": 68,
+   "b": 250
+  },
+  "oy": "auto",
+  "sh": 203,
+  "ch": 180,
+  "vw": 360,
+  "vh": 740,
+  "items": [
+   {
+    "nm": "Rotate automatically",
+    "x": 56,
+    "r": 314,
+    "y": 75,
+    "b": 119,
+    "hit": true,
+    "topEl": "SPAN"
+   },
+   {
+    "nm": "Auto",
+    "x": 65,
+    "r": 124,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Low",
+    "x": 126,
+    "r": 184,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Medium",
+    "x": 186,
+    "r": 245,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "High",
+    "x": 247,
+    "r": 305,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Credits",
+    "x": 56,
+    "r": 314,
+    "y": 222,
+    "b": 266,
+    "hit": true,
+    "topEl": "credits-btn"
+   }
+  ]
+ },
+ "360x740-p2-tech": {
+  "tech": {
+   "vw": 360,
+   "pane": {
+    "x": 0,
+    "r": 360
+   },
+   "sc": [
+    {
+     "tag": "TABLE",
+     "ox": "visible",
+     "sw": 328,
+     "cw": 328
+    },
+    {
+     "tag": "DIV#pane-technical",
+     "ox": "visible",
+     "sw": 360,
+     "cw": 360
+    },
+    {
+     "tag": "ASIDE#panel",
+     "ox": "visible",
+     "sw": 360,
+     "cw": 360
+    },
+    {
+     "tag": "MAIN",
+     "ox": "visible",
+     "sw": 360,
+     "cw": 360
+    }
+   ],
+   "statusCut": 0,
+   "statusN": 18,
+   "sample": [
+    {
+     "x": 264,
+     "r": 338
+    },
+    {
+     "x": 264,
+     "r": 338
+    }
+   ]
+  },
+  "canScroll": false,
+  "after": null
+ },
+ "iPhone13-p1-aviso": {
+  "m1": {
+   "item": {
+    "y": 62,
+    "b": 306,
+    "h": 244
+   },
+   "stage": {
+    "y": 0,
+    "b": 239
+   },
+   "vh": 664,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 74,
+     "b": 131,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 135,
+     "b": 172,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 176,
+     "b": 233,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 237,
+     "b": 294,
+     "topVisible": false,
+     "bottomVisible": false
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 244,
+     "ch": 244,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 244,
+     "ch": 169,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 239,
+     "ch": 239,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1180,
+     "ch": 1180,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1237,
+     "ch": 1237,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 152
+  },
+  "m2": {
+   "item": {
+    "y": -13,
+    "b": 231,
+    "h": 244
+   },
+   "stage": {
+    "y": 0,
+    "b": 239
+   },
+   "vh": 664,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": -1,
+     "b": 56,
+     "topVisible": false,
+     "bottomVisible": false
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 60,
+     "b": 97,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 101,
+     "b": 158,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 162,
+     "b": 219,
+     "topVisible": true,
+     "bottomVisible": true
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 244,
+     "ch": 244,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 244,
+     "ch": 169,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 239,
+     "ch": 239,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1180,
+     "ch": 1180,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1237,
+     "ch": 1237,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 152
+  },
+  "notes": []
+ },
+ "iPhone13-p1-more": {
+  "rect": {
+   "x": 54,
+   "r": 326,
+   "y": 68,
+   "b": 223
+  },
+  "oy": "auto",
+  "sh": 203,
+  "ch": 153,
+  "vw": 390,
+  "vh": 664,
+  "items": [
+   {
+    "nm": "Rotate automatically",
+    "x": 61,
+    "r": 319,
+    "y": 75,
+    "b": 119,
+    "hit": true,
+    "topEl": "SPAN"
+   },
+   {
+    "nm": "Auto",
+    "x": 70,
+    "r": 128,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Low",
+    "x": 130,
+    "r": 189,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Medium",
+    "x": 191,
+    "r": 249,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "High",
+    "x": 251,
+    "r": 310,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Credits",
+    "x": 61,
+    "r": 319,
+    "y": 222,
+    "b": 266,
+    "hit": false,
+    "topEl": "tb-btn tb-toggle"
+   }
+  ]
+ },
+ "iPhone13-p1-tech": {
+  "tech": {
+   "vw": 390,
+   "pane": {
+    "x": 0,
+    "r": 390
+   },
+   "sc": [
+    {
+     "tag": "TABLE",
+     "ox": "visible",
+     "sw": 358,
+     "cw": 358
+    },
+    {
+     "tag": "DIV#pane-technical",
+     "ox": "visible",
+     "sw": 390,
+     "cw": 390
+    },
+    {
+     "tag": "ASIDE#panel",
+     "ox": "visible",
+     "sw": 390,
+     "cw": 390
+    },
+    {
+     "tag": "MAIN",
+     "ox": "visible",
+     "sw": 390,
+     "cw": 390
+    }
+   ],
+   "statusCut": 0,
+   "statusN": 18,
+   "sample": [
+    {
+     "x": 294,
+     "r": 368
+    },
+    {
+     "x": 294,
+     "r": 368
+    }
+   ]
+  },
+  "canScroll": false,
+  "after": null
+ },
+ "iPhone13-p2-aviso": {
+  "m1": {
+   "item": {
+    "y": 62,
+    "b": 306,
+    "h": 244
+   },
+   "stage": {
+    "y": 0,
+    "b": 239
+   },
+   "vh": 664,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 74,
+     "b": 131,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 135,
+     "b": 172,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 176,
+     "b": 233,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 237,
+     "b": 294,
+     "topVisible": false,
+     "bottomVisible": false
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 244,
+     "ch": 244,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 244,
+     "ch": 169,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 239,
+     "ch": 239,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1180,
+     "ch": 1180,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1237,
+     "ch": 1237,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 152
+  },
+  "m2": {
+   "item": {
+    "y": -13,
+    "b": 231,
+    "h": 244
+   },
+   "stage": {
+    "y": 0,
+    "b": 239
+   },
+   "vh": 664,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": -1,
+     "b": 56,
+     "topVisible": false,
+     "bottomVisible": false
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 60,
+     "b": 97,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 101,
+     "b": 158,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 162,
+     "b": 219,
+     "topVisible": true,
+     "bottomVisible": true
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 244,
+     "ch": 244,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 244,
+     "ch": 169,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 239,
+     "ch": 239,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1180,
+     "ch": 1180,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1237,
+     "ch": 1237,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 152
+  },
+  "notes": []
+ },
+ "iPhone13-p2-more": {
+  "rect": {
+   "x": 54,
+   "r": 326,
+   "y": 68,
+   "b": 223
+  },
+  "oy": "auto",
+  "sh": 203,
+  "ch": 153,
+  "vw": 390,
+  "vh": 664,
+  "items": [
+   {
+    "nm": "Rotate automatically",
+    "x": 61,
+    "r": 319,
+    "y": 75,
+    "b": 119,
+    "hit": true,
+    "topEl": "SPAN"
+   },
+   {
+    "nm": "Auto",
+    "x": 70,
+    "r": 128,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Low",
+    "x": 130,
+    "r": 189,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Medium",
+    "x": 191,
+    "r": 249,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "High",
+    "x": 251,
+    "r": 310,
+    "y": 167,
+    "b": 211,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Credits",
+    "x": 61,
+    "r": 319,
+    "y": 222,
+    "b": 266,
+    "hit": false,
+    "topEl": "tb-btn tb-toggle"
+   }
+  ]
+ },
+ "iPhone13-p2-tech": {
+  "tech": {
+   "vw": 390,
+   "pane": {
+    "x": 0,
+    "r": 390
+   },
+   "sc": [
+    {
+     "tag": "TABLE",
+     "ox": "visible",
+     "sw": 358,
+     "cw": 358
+    },
+    {
+     "tag": "DIV#pane-technical",
+     "ox": "visible",
+     "sw": 390,
+     "cw": 390
+    },
+    {
+     "tag": "ASIDE#panel",
+     "ox": "visible",
+     "sw": 390,
+     "cw": 390
+    },
+    {
+     "tag": "MAIN",
+     "ox": "visible",
+     "sw": 390,
+     "cw": 390
+    }
+   ],
+   "statusCut": 0,
+   "statusN": 18,
+   "sample": [
+    {
+     "x": 294,
+     "r": 368
+    },
+    {
+     "x": 294,
+     "r": 368
+    }
+   ]
+  },
+  "canScroll": false,
+  "after": null
+ },
+ "412x915-p1-aviso": {
+  "m1": {
+   "item": {
+    "y": 62,
+    "b": 287,
+    "h": 225
+   },
+   "stage": {
+    "y": 0,
+    "b": 329
+   },
+   "vh": 915,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 74,
+     "b": 112,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 116,
+     "b": 154,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 158,
+     "b": 214,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 218,
+     "b": 275,
+     "topVisible": true,
+     "bottomVisible": true
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 225,
+     "ch": 225,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 225,
+     "ch": 225,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 329,
+     "ch": 329,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1293,
+     "ch": 1293,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1350,
+     "ch": 1350,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 112
+  },
+  "m2": {
+   "item": {
+    "y": 62,
+    "b": 287,
+    "h": 225
+   },
+   "stage": {
+    "y": 0,
+    "b": 329
+   },
+   "vh": 915,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 74,
+     "b": 112,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 116,
+     "b": 154,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 158,
+     "b": 214,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 218,
+     "b": 275,
+     "topVisible": true,
+     "bottomVisible": true
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 225,
+     "ch": 225,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 225,
+     "ch": 225,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 329,
+     "ch": 329,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1293,
+     "ch": 1293,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1350,
+     "ch": 1350,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 272
+  },
+  "notes": []
+ },
+ "412x915-p1-more": {
+  "rect": {
+   "x": 65,
+   "r": 337,
+   "y": 108,
+   "b": 313
+  },
+  "oy": "auto",
+  "sh": 203,
+  "ch": 203,
+  "vw": 412,
+  "vh": 915,
+  "items": [
+   {
+    "nm": "Rotate automatically",
+    "x": 72,
+    "r": 330,
+    "y": 115,
+    "b": 159,
+    "hit": true,
+    "topEl": "SPAN"
+   },
+   {
+    "nm": "Auto",
+    "x": 81,
+    "r": 139,
+    "y": 207,
+    "b": 251,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Low",
+    "x": 141,
+    "r": 200,
+    "y": 207,
+    "b": 251,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Medium",
+    "x": 202,
+    "r": 260,
+    "y": 207,
+    "b": 251,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "High",
+    "x": 262,
+    "r": 321,
+    "y": 207,
+    "b": 251,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Credits",
+    "x": 72,
+    "r": 330,
+    "y": 262,
+    "b": 306,
+    "hit": true,
+    "topEl": "credits-btn"
+   }
+  ]
+ },
+ "412x915-p1-tech": {
+  "tech": {
+   "vw": 412,
+   "pane": {
+    "x": 0,
+    "r": 412
+   },
+   "sc": [
+    {
+     "tag": "TABLE",
+     "ox": "visible",
+     "sw": 380,
+     "cw": 380
+    },
+    {
+     "tag": "DIV#pane-technical",
+     "ox": "visible",
+     "sw": 412,
+     "cw": 412
+    },
+    {
+     "tag": "ASIDE#panel",
+     "ox": "visible",
+     "sw": 412,
+     "cw": 412
+    },
+    {
+     "tag": "MAIN",
+     "ox": "visible",
+     "sw": 412,
+     "cw": 412
+    }
+   ],
+   "statusCut": 0,
+   "statusN": 18,
+   "sample": [
+    {
+     "x": 316,
+     "r": 390
+    },
+    {
+     "x": 316,
+     "r": 390
+    }
+   ]
+  },
+  "canScroll": false,
+  "after": null
+ },
+ "412x915-p2-aviso": {
+  "m1": {
+   "item": {
+    "y": 62,
+    "b": 287,
+    "h": 225
+   },
+   "stage": {
+    "y": 0,
+    "b": 329
+   },
+   "vh": 915,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 74,
+     "b": 112,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 116,
+     "b": 154,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 158,
+     "b": 214,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 218,
+     "b": 275,
+     "topVisible": true,
+     "bottomVisible": true
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 225,
+     "ch": 225,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 225,
+     "ch": 225,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 329,
+     "ch": 329,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1293,
+     "ch": 1293,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1350,
+     "ch": 1350,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 112
+  },
+  "m2": {
+   "item": {
+    "y": 62,
+    "b": 287,
+    "h": 225
+   },
+   "stage": {
+    "y": 0,
+    "b": 329
+   },
+   "vh": 915,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 74,
+     "b": 112,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 116,
+     "b": 154,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 158,
+     "b": 214,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 218,
+     "b": 275,
+     "topVisible": true,
+     "bottomVisible": true
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 225,
+     "ch": 225,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 225,
+     "ch": 225,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 329,
+     "ch": 329,
+     "pos": "sticky",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 1293,
+     "ch": 1293,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "visible",
+     "sh": 1350,
+     "ch": 1350,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 272
+  },
+  "notes": []
+ },
+ "412x915-p2-more": {
+  "rect": {
+   "x": 65,
+   "r": 337,
+   "y": 108,
+   "b": 313
+  },
+  "oy": "auto",
+  "sh": 203,
+  "ch": 203,
+  "vw": 412,
+  "vh": 915,
+  "items": [
+   {
+    "nm": "Rotate automatically",
+    "x": 72,
+    "r": 330,
+    "y": 115,
+    "b": 159,
+    "hit": true,
+    "topEl": "SPAN"
+   },
+   {
+    "nm": "Auto",
+    "x": 81,
+    "r": 139,
+    "y": 207,
+    "b": 251,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Low",
+    "x": 141,
+    "r": 200,
+    "y": 207,
+    "b": 251,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Medium",
+    "x": 202,
+    "r": 260,
+    "y": 207,
+    "b": 251,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "High",
+    "x": 262,
+    "r": 321,
+    "y": 207,
+    "b": 251,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Credits",
+    "x": 72,
+    "r": 330,
+    "y": 262,
+    "b": 306,
+    "hit": true,
+    "topEl": "credits-btn"
+   }
+  ]
+ },
+ "412x915-p2-tech": {
+  "tech": {
+   "vw": 412,
+   "pane": {
+    "x": 0,
+    "r": 412
+   },
+   "sc": [
+    {
+     "tag": "TABLE",
+     "ox": "visible",
+     "sw": 380,
+     "cw": 380
+    },
+    {
+     "tag": "DIV#pane-technical",
+     "ox": "visible",
+     "sw": 412,
+     "cw": 412
+    },
+    {
+     "tag": "ASIDE#panel",
+     "ox": "visible",
+     "sw": 412,
+     "cw": 412
+    },
+    {
+     "tag": "MAIN",
+     "ox": "visible",
+     "sw": 412,
+     "cw": 412
+    }
+   ],
+   "statusCut": 0,
+   "statusN": 18,
+   "sample": [
+    {
+     "x": 316,
+     "r": 390
+    },
+    {
+     "x": 316,
+     "r": 390
+    }
+   ]
+  },
+  "canScroll": false,
+  "after": null
+ },
+ "apaisado-568x320-p1-aviso": {
+  "m1": {
+   "item": {
+    "y": 55,
+    "b": 525,
+    "h": 470
+   },
+   "stage": {
+    "y": 47,
+    "b": 320
+   },
+   "vh": 320,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 67,
+     "b": 180,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 184,
+     "b": 279,
+     "topVisible": true,
+     "bottomVisible": false
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 283,
+     "b": 415,
+     "topVisible": false,
+     "bottomVisible": false
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 419,
+     "b": 513,
+     "topVisible": false,
+     "bottomVisible": false
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 470,
+     "ch": 470,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 470,
+     "ch": 203,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 273,
+     "ch": 273,
+     "pos": "relative",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 273,
+     "ch": 273,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "hidden",
+     "sh": 320,
+     "ch": 320,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 0
+  },
+  "m2": {
+   "item": {
+    "y": 55,
+    "b": 525,
+    "h": 470
+   },
+   "stage": {
+    "y": 47,
+    "b": 320
+   },
+   "vh": 320,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 67,
+     "b": 180,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 184,
+     "b": 279,
+     "topVisible": true,
+     "bottomVisible": false
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 283,
+     "b": 415,
+     "topVisible": false,
+     "bottomVisible": false
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 419,
+     "b": 513,
+     "topVisible": false,
+     "bottomVisible": false
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 470,
+     "ch": 470,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 470,
+     "ch": 203,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 273,
+     "ch": 273,
+     "pos": "relative",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 273,
+     "ch": 273,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "hidden",
+     "sh": 320,
+     "ch": 320,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 0
+  },
+  "notes": []
+ },
+ "apaisado-568x320-p1-more": {
+  "rect": {
+   "x": -28,
+   "r": 244,
+   "y": 50,
+   "b": 248
+  },
+  "oy": "auto",
+  "sh": 203,
+  "ch": 196,
+  "vw": 568,
+  "vh": 320,
+  "items": [
+   {
+    "nm": "Rotate automatically",
+    "x": -21,
+    "r": 237,
+    "y": 57,
+    "b": 101,
+    "hit": true,
+    "topEl": "SPAN"
+   },
+   {
+    "nm": "Auto",
+    "x": -12,
+    "r": 47,
+    "y": 149,
+    "b": 193,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Low",
+    "x": 49,
+    "r": 107,
+    "y": 149,
+    "b": 193,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Medium",
+    "x": 109,
+    "r": 168,
+    "y": 149,
+    "b": 193,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "High",
+    "x": 170,
+    "r": 228,
+    "y": 149,
+    "b": 193,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Credits",
+    "x": -21,
+    "r": 237,
+    "y": 204,
+    "b": 248,
+    "hit": true,
+    "topEl": "credits-btn"
+   }
+  ]
+ },
+ "apaisado-568x320-p1-tech": {
+  "tech": {
+   "vw": 568,
+   "pane": {
+    "x": 289,
+    "r": 568
+   },
+   "sc": [
+    {
+     "tag": "TABLE",
+     "ox": "visible",
+     "sw": 282,
+     "cw": 282
+    },
+    {
+     "tag": "DIV#pane-technical",
+     "ox": "auto",
+     "sw": 314,
+     "cw": 279
+    },
+    {
+     "tag": "ASIDE#panel",
+     "ox": "visible",
+     "sw": 279,
+     "cw": 279
+    },
+    {
+     "tag": "MAIN",
+     "ox": "visible",
+     "sw": 568,
+     "cw": 568
+    }
+   ],
+   "statusCut": 17,
+   "statusN": 18,
+   "sample": [
+    {
+     "x": 507,
+     "r": 581
+    },
+    {
+     "x": 507,
+     "r": 581
+    }
+   ]
+  },
+  "canScroll": true,
+  "after": {
+   "cut": 0,
+   "n": 18
+  }
+ },
+ "apaisado-568x320-p2-aviso": {
+  "m1": {
+   "item": {
+    "y": 55,
+    "b": 525,
+    "h": 470
+   },
+   "stage": {
+    "y": 47,
+    "b": 320
+   },
+   "vh": 320,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 67,
+     "b": 180,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 184,
+     "b": 279,
+     "topVisible": true,
+     "bottomVisible": false
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 283,
+     "b": 415,
+     "topVisible": false,
+     "bottomVisible": false
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 419,
+     "b": 513,
+     "topVisible": false,
+     "bottomVisible": false
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 470,
+     "ch": 470,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 470,
+     "ch": 203,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 273,
+     "ch": 273,
+     "pos": "relative",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 273,
+     "ch": 273,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "hidden",
+     "sh": 320,
+     "ch": 320,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 0
+  },
+  "m2": {
+   "item": {
+    "y": 55,
+    "b": 525,
+    "h": 470
+   },
+   "stage": {
+    "y": 47,
+    "b": 320
+   },
+   "vh": 320,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 67,
+     "b": 180,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 184,
+     "b": 279,
+     "topVisible": true,
+     "bottomVisible": false
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 283,
+     "b": 415,
+     "topVisible": false,
+     "bottomVisible": false
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 419,
+     "b": 513,
+     "topVisible": false,
+     "bottomVisible": false
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 470,
+     "ch": 470,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 470,
+     "ch": 203,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 273,
+     "ch": 273,
+     "pos": "relative",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 273,
+     "ch": 273,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "hidden",
+     "sh": 320,
+     "ch": 320,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 0
+  },
+  "notes": []
+ },
+ "apaisado-568x320-p2-more": {
+  "rect": {
+   "x": -28,
+   "r": 244,
+   "y": 50,
+   "b": 248
+  },
+  "oy": "auto",
+  "sh": 203,
+  "ch": 196,
+  "vw": 568,
+  "vh": 320,
+  "items": [
+   {
+    "nm": "Rotate automatically",
+    "x": -21,
+    "r": 237,
+    "y": 57,
+    "b": 101,
+    "hit": true,
+    "topEl": "SPAN"
+   },
+   {
+    "nm": "Auto",
+    "x": -12,
+    "r": 47,
+    "y": 149,
+    "b": 193,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Low",
+    "x": 49,
+    "r": 107,
+    "y": 149,
+    "b": 193,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Medium",
+    "x": 109,
+    "r": 168,
+    "y": 149,
+    "b": 193,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "High",
+    "x": 170,
+    "r": 228,
+    "y": 149,
+    "b": 193,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Credits",
+    "x": -21,
+    "r": 237,
+    "y": 204,
+    "b": 248,
+    "hit": true,
+    "topEl": "credits-btn"
+   }
+  ]
+ },
+ "apaisado-568x320-p2-tech": {
+  "tech": {
+   "vw": 568,
+   "pane": {
+    "x": 289,
+    "r": 568
+   },
+   "sc": [
+    {
+     "tag": "TABLE",
+     "ox": "visible",
+     "sw": 282,
+     "cw": 282
+    },
+    {
+     "tag": "DIV#pane-technical",
+     "ox": "auto",
+     "sw": 314,
+     "cw": 279
+    },
+    {
+     "tag": "ASIDE#panel",
+     "ox": "visible",
+     "sw": 279,
+     "cw": 279
+    },
+    {
+     "tag": "MAIN",
+     "ox": "visible",
+     "sw": 568,
+     "cw": 568
+    }
+   ],
+   "statusCut": 17,
+   "statusN": 18,
+   "sample": [
+    {
+     "x": 507,
+     "r": 581
+    },
+    {
+     "x": 507,
+     "r": 581
+    }
+   ]
+  },
+  "canScroll": true,
+  "after": {
+   "cut": 0,
+   "n": 18
+  }
+ },
+ "apaisado-740x360-p1-aviso": {
+  "m1": {
+   "item": {
+    "y": 59,
+    "b": 322,
+    "h": 263
+   },
+   "stage": {
+    "y": 47,
+    "b": 360
+   },
+   "vh": 360,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 71,
+     "b": 128,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 132,
+     "b": 188,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 192,
+     "b": 249,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 253,
+     "b": 310,
+     "topVisible": true,
+     "bottomVisible": false
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 263,
+     "ch": 263,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 267,
+     "ch": 243,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 313,
+     "ch": 313,
+     "pos": "relative",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 313,
+     "ch": 313,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "hidden",
+     "sh": 360,
+     "ch": 360,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 0
+  },
+  "m2": {
+   "item": {
+    "y": 35,
+    "b": 298,
+    "h": 263
+   },
+   "stage": {
+    "y": 47,
+    "b": 360
+   },
+   "vh": 360,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 47,
+     "b": 104,
+     "topVisible": false,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 108,
+     "b": 164,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 168,
+     "b": 225,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 229,
+     "b": 286,
+     "topVisible": true,
+     "bottomVisible": true
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 263,
+     "ch": 263,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 263,
+     "ch": 243,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 313,
+     "ch": 313,
+     "pos": "relative",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 313,
+     "ch": 313,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "hidden",
+     "sh": 360,
+     "ch": 360,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 0
+  },
+  "notes": []
+ },
+ "apaisado-740x360-p1-more": {
+  "rect": {
+   "x": 90,
+   "r": 362,
+   "y": 83,
+   "b": 288
+  },
+  "oy": "auto",
+  "sh": 203,
+  "ch": 203,
+  "vw": 740,
+  "vh": 360,
+  "items": [
+   {
+    "nm": "Rotate automatically",
+    "x": 97,
+    "r": 355,
+    "y": 90,
+    "b": 134,
+    "hit": true,
+    "topEl": "SPAN"
+   },
+   {
+    "nm": "Auto",
+    "x": 106,
+    "r": 165,
+    "y": 182,
+    "b": 226,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Low",
+    "x": 167,
+    "r": 225,
+    "y": 182,
+    "b": 226,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Medium",
+    "x": 227,
+    "r": 286,
+    "y": 182,
+    "b": 226,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "High",
+    "x": 288,
+    "r": 346,
+    "y": 182,
+    "b": 226,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Credits",
+    "x": 97,
+    "r": 355,
+    "y": 237,
+    "b": 281,
+    "hit": true,
+    "topEl": "credits-btn"
+   }
+  ]
+ },
+ "apaisado-740x360-p1-tech": {
+  "tech": {
+   "vw": 740,
+   "pane": {
+    "x": 430,
+    "r": 740
+   },
+   "sc": [
+    {
+     "tag": "TABLE",
+     "ox": "visible",
+     "sw": 282,
+     "cw": 282
+    },
+    {
+     "tag": "DIV#pane-technical",
+     "ox": "auto",
+     "sw": 314,
+     "cw": 310
+    },
+    {
+     "tag": "ASIDE#panel",
+     "ox": "visible",
+     "sw": 310,
+     "cw": 310
+    },
+    {
+     "tag": "MAIN",
+     "ox": "visible",
+     "sw": 740,
+     "cw": 740
+    }
+   ],
+   "statusCut": 0,
+   "statusN": 18,
+   "sample": [
+    {
+     "x": 648,
+     "r": 722
+    },
+    {
+     "x": 648,
+     "r": 722
+    }
+   ]
+  },
+  "canScroll": true,
+  "after": null
+ },
+ "apaisado-740x360-p2-aviso": {
+  "m1": {
+   "item": {
+    "y": 57,
+    "b": 320,
+    "h": 263
+   },
+   "stage": {
+    "y": 47,
+    "b": 360
+   },
+   "vh": 360,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 69,
+     "b": 126,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 130,
+     "b": 187,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 191,
+     "b": 247,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 251,
+     "b": 308,
+     "topVisible": true,
+     "bottomVisible": false
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 263,
+     "ch": 263,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 265,
+     "ch": 243,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 313,
+     "ch": 313,
+     "pos": "relative",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 313,
+     "ch": 313,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "hidden",
+     "sh": 360,
+     "ch": 360,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 0
+  },
+  "m2": {
+   "item": {
+    "y": 35,
+    "b": 298,
+    "h": 263
+   },
+   "stage": {
+    "y": 47,
+    "b": 360
+   },
+   "vh": 360,
+   "seen": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP",
+     "y": 47,
+     "b": 104,
+     "topVisible": false,
+     "bottomVisible": true
+    },
+    {
+     "text": "Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. ",
+     "y": 108,
+     "b": 164,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Hydraulic suspension is not available for the ATLANT TZP-22.",
+     "y": 168,
+     "b": 225,
+     "topVisible": true,
+     "bottomVisible": true
+    },
+    {
+     "text": "Steering axle is not available for the ATLANT TZP-22 and was",
+     "y": 229,
+     "b": 286,
+     "topVisible": true,
+     "bottomVisible": true
+    }
+   ],
+   "chain": [
+    {
+     "tag": "DIV#rule-notice.toast-item",
+     "oy": "visible",
+     "sh": 263,
+     "ch": 263,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "DIV#toast.toast",
+     "oy": "auto",
+     "sh": 263,
+     "ch": 243,
+     "pos": "absolute",
+     "mh": "calc(100% - 70px)"
+    },
+    {
+     "tag": "SECTION#viewer.viewer",
+     "oy": "hidden",
+     "sh": 313,
+     "ch": 313,
+     "pos": "relative",
+     "mh": "none"
+    },
+    {
+     "tag": "MAIN.layout",
+     "oy": "visible",
+     "sh": 313,
+     "ch": 313,
+     "pos": "static",
+     "mh": "none"
+    },
+    {
+     "tag": "BODY",
+     "oy": "hidden",
+     "sh": 360,
+     "ch": 360,
+     "pos": "static",
+     "mh": "none"
+    }
+   ],
+   "sy": 0
+  },
+  "notes": []
+ },
+ "apaisado-740x360-p2-more": {
+  "rect": {
+   "x": 90,
+   "r": 362,
+   "y": 83,
+   "b": 288
+  },
+  "oy": "auto",
+  "sh": 203,
+  "ch": 203,
+  "vw": 740,
+  "vh": 360,
+  "items": [
+   {
+    "nm": "Rotate automatically",
+    "x": 97,
+    "r": 355,
+    "y": 90,
+    "b": 134,
+    "hit": true,
+    "topEl": "SPAN"
+   },
+   {
+    "nm": "Auto",
+    "x": 106,
+    "r": 165,
+    "y": 182,
+    "b": 226,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Low",
+    "x": 167,
+    "r": 225,
+    "y": 182,
+    "b": 226,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Medium",
+    "x": 227,
+    "r": 286,
+    "y": 182,
+    "b": 226,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "High",
+    "x": 288,
+    "r": 346,
+    "y": 182,
+    "b": 226,
+    "hit": true,
+    "topEl": "seg-btn"
+   },
+   {
+    "nm": "Credits",
+    "x": 97,
+    "r": 355,
+    "y": 237,
+    "b": 281,
+    "hit": true,
+    "topEl": "credits-btn"
+   }
+  ]
+ },
+ "apaisado-740x360-p2-tech": {
+  "tech": {
+   "vw": 740,
+   "pane": {
+    "x": 430,
+    "r": 740
+   },
+   "sc": [
+    {
+     "tag": "TABLE",
+     "ox": "visible",
+     "sw": 282,
+     "cw": 282
+    },
+    {
+     "tag": "DIV#pane-technical",
+     "ox": "auto",
+     "sw": 314,
+     "cw": 310
+    },
+    {
+     "tag": "ASIDE#panel",
+     "ox": "visible",
+     "sw": 310,
+     "cw": 310
+    },
+    {
+     "tag": "MAIN",
+     "ox": "visible",
+     "sw": 740,
+     "cw": 740
+    }
+   ],
+   "statusCut": 0,
+   "statusN": 18,
+   "sample": [
+    {
+     "x": 648,
+     "r": 722
+    },
+    {
+     "x": 648,
+     "r": 722
+    }
+   ]
+  },
+  "canScroll": true,
+  "after": null
+ }
+}

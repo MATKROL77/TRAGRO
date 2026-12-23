@@ -1,0 +1,240 @@
+{
+ "#privacy-modal_p1": "Privacy\n\nThis concept demo keeps things simple.\n\nYour last configuration, the configurations you save to compare and your view preferences (graphics quality, hidden prices) are stored only in this browser.\nThe details you type in the order form are sent only when you press “Send order”, together with the configuration, and are used only to process that order.\nNo cookies, no analytics and no third-party trackers. Fonts and 3D media are served from this site.\nTo erase what is stored here, clear this site's data in your browser. “Restart configuration” resets the trailer but keeps your saved comparisons.",
+ "#credits-modal_p1": "Credits\n\nThird-party media used in this demo. The trailer and the tractor are modelled in code from public Kobzarenko data; the tractor is generic and carries no brand.\n\nSky: “Kloofendal 48d Partly Cloudy” HDRI by Greg Zaal, Poly Haven (CC0). Field: “Aerial Grass Rock” texture by Rob Tuytel, Poly Haven (CC0).\nMontserrat: The Montserrat Project Authors (SIL Open Font License 1.1).\nKobzarenko logo: property of Kobzarenko; shown in this concept demo pending their authorisation.",
+ "#shortcuts-modal_p1": "Keyboard shortcuts\n\nThey work when the focus is not in a text field.\n\n1\n–\n7\nCamera views, in the order of the Cameras menu\n←\n/\n→\nPrevious / next step (anywhere except on the 3D view)\n←\n/\n→\n/\n↑\n/\n↓\nTurn the camera, with the focus on the 3D view\n+\n/\n−\nZoom in / out, with the focus on the 3D view\nA\n/\nSpace\nPlay or stop “See it in action”\nD\nShow or hide dimensions\nT\nShow or hide the tractor\nE\nSwitch scene: field / studio\nF\nFull screen\nP\nHide or show prices\nR\nRestart configuration\n?\nThis list\nEsc\nClose a dialog or menu",
+ "sticky_p1": {
+  "p0": {
+   "scTag": "DIV.modal-body",
+   "sh": 803,
+   "ch": 621,
+   "st": 0,
+   "scR": [
+    103,
+    714
+   ],
+   "sticky": [
+    {
+     "tag": "DIV.price-total-row",
+     "top": "auto",
+     "bottom": "-1px",
+     "bg": "rgb(255, 255, 255)",
+     "r": [
+      661,
+      700
+     ]
+    }
+   ]
+  },
+  "peek": [
+   {
+    "i": 0,
+    "r": [
+     {
+      "sticky": "price-total-row",
+      "sr": [
+       643,
+       682
+      ],
+      "text": "Indicative price, excl. VAT",
+      "y": 686,
+      "b": 703
+     }
+    ]
+   },
+   {
+    "i": 1,
+    "r": [
+     {
+      "sticky": "price-total-row",
+      "sr": [
+       553,
+       592
+      ],
+      "text": "Indicative price, excl. VAT",
+      "y": 596,
+      "b": 613
+     },
+     {
+      "sticky": "price-total-row",
+      "sr": [
+       553,
+       592
+      ],
+      "text": "Indicative prices based on public listings, not a ",
+      "y": 619,
+      "b": 654
+     }
+    ]
+   },
+   {
+    "i": 2,
+    "r": [
+     {
+      "sticky": "price-total-row",
+      "sr": [
+       551,
+       590
+      ],
+      "text": "Indicative price, excl. VAT",
+      "y": 594,
+      "b": 611
+     },
+     {
+      "sticky": "price-total-row",
+      "sr": [
+       551,
+       590
+      ],
+      "text": "Indicative prices based on public listings, not a ",
+      "y": 617,
+      "b": 652
+     }
+    ]
+   },
+   {
+    "i": 3,
+    "r": [
+     {
+      "sticky": "price-total-row",
+      "sr": [
+       551,
+       590
+      ],
+      "text": "Indicative price, excl. VAT",
+      "y": 594,
+      "b": 611
+     },
+     {
+      "sticky": "price-total-row",
+      "sr": [
+       551,
+       590
+      ],
+      "text": "Indicative prices based on public listings, not a ",
+      "y": 617,
+      "b": 652
+     }
+    ]
+   }
+  ]
+ },
+ "#privacy-modal_p2": "Privacy\n\nThis concept demo keeps things simple.\n\nYour last configuration, the configurations you save to compare and your view preferences (graphics quality, hidden prices) are stored only in this browser.\nThe details you type in the order form are sent only when you press “Send order”, together with the configuration, and are used only to process that order.\nNo cookies, no analytics and no third-party trackers. Fonts and 3D media are served from this site.\nTo erase what is stored here, clear this site's data in your browser. “Restart configuration” resets the trailer but keeps your saved comparisons.",
+ "#credits-modal_p2": "Credits\n\nThird-party media used in this demo. The trailer and the tractor are modelled in code from public Kobzarenko data; the tractor is generic and carries no brand.\n\nSky: “Kloofendal 48d Partly Cloudy” HDRI by Greg Zaal, Poly Haven (CC0). Field: “Aerial Grass Rock” texture by Rob Tuytel, Poly Haven (CC0).\nMontserrat: The Montserrat Project Authors (SIL Open Font License 1.1).\nKobzarenko logo: property of Kobzarenko; shown in this concept demo pending their authorisation.",
+ "#shortcuts-modal_p2": "Keyboard shortcuts\n\nThey work when the focus is not in a text field.\n\n1\n–\n7\nCamera views, in the order of the Cameras menu\n←\n/\n→\nPrevious / next step (anywhere except on the 3D view)\n←\n/\n→\n/\n↑\n/\n↓\nTurn the camera, with the focus on the 3D view\n+\n/\n−\nZoom in / out, with the focus on the 3D view\nA\n/\nSpace\nPlay or stop “See it in action”\nD\nShow or hide dimensions\nT\nShow or hide the tractor\nE\nSwitch scene: field / studio\nF\nFull screen\nP\nHide or show prices\nR\nRestart configuration\n?\nThis list\nEsc\nClose a dialog or menu",
+ "sticky_p2": {
+  "p0": {
+   "scTag": "DIV.modal-body",
+   "sh": 803,
+   "ch": 621,
+   "st": 0,
+   "scR": [
+    103,
+    714
+   ],
+   "sticky": [
+    {
+     "tag": "DIV.price-total-row",
+     "top": "auto",
+     "bottom": "-1px",
+     "bg": "rgb(255, 255, 255)",
+     "r": [
+      661,
+      700
+     ]
+    }
+   ]
+  },
+  "peek": [
+   {
+    "i": 0,
+    "r": [
+     {
+      "sticky": "price-total-row",
+      "sr": [
+       643,
+       682
+      ],
+      "text": "Indicative price, excl. VAT",
+      "y": 686,
+      "b": 703
+     }
+    ]
+   },
+   {
+    "i": 1,
+    "r": [
+     {
+      "sticky": "price-total-row",
+      "sr": [
+       553,
+       592
+      ],
+      "text": "Indicative price, excl. VAT",
+      "y": 596,
+      "b": 613
+     },
+     {
+      "sticky": "price-total-row",
+      "sr": [
+       553,
+       592
+      ],
+      "text": "Indicative prices based on public listings, not a ",
+      "y": 619,
+      "b": 654
+     }
+    ]
+   },
+   {
+    "i": 2,
+    "r": [
+     {
+      "sticky": "price-total-row",
+      "sr": [
+       551,
+       590
+      ],
+      "text": "Indicative price, excl. VAT",
+      "y": 594,
+      "b": 611
+     },
+     {
+      "sticky": "price-total-row",
+      "sr": [
+       551,
+       590
+      ],
+      "text": "Indicative prices based on public listings, not a ",
+      "y": 617,
+      "b": 652
+     }
+    ]
+   },
+   {
+    "i": 3,
+    "r": [
+     {
+      "sticky": "price-total-row",
+      "sr": [
+       551,
+       590
+      ],
+      "text": "Indicative price, excl. VAT",
+      "y": 594,
+      "b": 611
+     },
+     {
+      "sticky": "price-total-row",
+      "sr": [
+       551,
+       590
+      ],
+      "text": "Indicative prices based on public listings, not a ",
+      "y": 617,
+      "b": 652
+     }
+    ]
+   }
+  ]
+ }
+}
