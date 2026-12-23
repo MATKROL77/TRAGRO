@@ -6,12 +6,14 @@ import type { PriceResult } from '../core/price';
 import { EMAIL_RE } from '../core/contact';
 import { money, t } from '../core/text';
 import { h } from './dom';
+import { groupedPriceLines } from './grouped-lines';
 import { CHECK_SVG, icon } from './icons';
 import { copyText } from './modal';
-import { pricesHidden } from './prices';
+import { pricesHidden, totalText } from './prices';
 
 type FieldKey = 'name' | 'company' | 'email' | 'phone' | 'country' | 'message';
-const REQUIRED: FieldKey[] = ['name', 'company', 'email', 'country'];
+// Obligatorios: nombre y email. Empresa, teléfono, país y mensaje son opcionales.
+const REQUIRED: FieldKey[] = ['name', 'email'];
 const KEYS: FieldKey[] = ['name', 'company', 'email', 'phone', 'country', 'message'];
 /** Sin respuesta del servidor en este tiempo, se corta la espera con un mensaje (no queda en "Sending…"). */
 const SEND_TIMEOUT_MS = 20000;
@@ -28,6 +30,8 @@ interface Ui {
   form: HTMLFormElement;
   done: HTMLElement;
   reset(): void;
+  /** En celular la lista del pedido va plegada arriba del formulario; en escritorio está siempre a la vista. */
+  setReviewOpen(open: boolean): void;
 }
 
 let ui: Ui | null = null;
@@ -43,6 +47,14 @@ export function openQuote(cfg: KzConfig, state: () => { sel: Selection; price: P
   const parts = [t(cfg, `models.${String(sel.model)}.label`), `${t(cfg, 'quote.number')} ${more.number}`];
   if (!pricesHidden()) parts.push(`${t(cfg, 'price.total')} ${money(cfg, price.total)}`, t(cfg, 'price.disclaimer'));
   ui.dialog.querySelector<HTMLElement>('.quote-summary')!.replaceChildren(h('b', { text: `${t(cfg, 'quote.summary_heading')}: ` }), parts.join(' · '));
+  // Lista completa de lo que se pide (base, unidad trasera, extras por grupo, incluidos de serie) con su total.
+  const hide = pricesHidden();
+  ui.dialog.querySelector<HTMLElement>('.qr-body')!.replaceChildren(
+    groupedPriceLines(cfg, price, sel),
+    h('div', { class: 'price-total-row' }, h('span', { text: t(cfg, 'price.total_label') }), h('b', { class: 'amt', 'data-key': 'total', text: totalText(cfg, price.total) })),
+    h('p', { class: hide ? 'terms' : 'disclaimer', text: t(cfg, hide ? 'price.hidden_note' : 'price.disclaimer') }),
+    h('p', { class: 'terms', text: t(cfg, 'price.base_includes') }));
+  ui.setReviewOpen(false);
   if (ui.form.dataset.sent === 'true') ui.reset();
   ui.dialog.showModal();
   ui.dialog.querySelector<HTMLInputElement>('#q-name')?.focus();
@@ -68,10 +80,21 @@ function build(cfg: KzConfig, state: () => { sel: Selection; price: PriceResult 
   const status = h('p', { class: 'quote-status', role: 'status', 'aria-live': 'polite' });
   const submit = h('button', { type: 'submit', class: 'btn btn-primary', text: Q('submit') }) as HTMLButtonElement;
   const cancel = h('button', { type: 'button', class: 'btn', value: 'cancel', text: Q('cancel') }) as HTMLButtonElement;
-  const form = h('form', { method: 'dialog', novalidate: true, class: 'quote-inner' },
+  // Revisión del pedido: la línea de siempre (modelo, número, total) y debajo la lista completa.
+  const reviewBody = h('div', { class: 'qr-body', id: 'quote-review-body' });
+  const reviewToggle = h('button', { type: 'button', class: 'link-btn qr-toggle', id: 'quote-review-toggle', 'aria-expanded': 'false', 'aria-controls': 'quote-review-body' }) as HTMLButtonElement;
+  const review = h('section', { class: 'quote-review is-collapsed', 'aria-label': Q('review_label') }, h('p', { class: 'quote-summary' }), reviewToggle, reviewBody);
+  const setReviewOpen = (open: boolean) => {
+    review.classList.toggle('is-collapsed', !open);
+    reviewToggle.setAttribute('aria-expanded', String(open));
+    reviewToggle.innerHTML = `<span>${Q(open ? 'review_hide' : 'review_show')}</span>${icon(open ? 'chevronUp' : 'chevronDown', 16)}`;
+  };
+  reviewToggle.addEventListener('click', () => setReviewOpen(review.classList.contains('is-collapsed')));
+  setReviewOpen(false);
+  const form = h('form', { method: 'dialog', novalidate: true, class: 'quote-inner quote-form' },
     h('h2', { id: 'quote-title', text: Q('dialog_title') }),
     h('p', { class: 'quote-intro', text: Q('intro') }),
-    h('p', { class: 'quote-summary' }),
+    review,
     h('div', { class: 'field-row' }, field('name', 'text', 'name'), field('company', 'text', 'organization')),
     h('div', { class: 'field-row' }, field('email', 'email', 'email'), field('phone', 'tel', 'tel')),
     field('country', 'text', 'country-name'),
@@ -198,7 +221,6 @@ function build(cfg: KzConfig, state: () => { sel: Selection; price: PriceResult 
             contact: { name: val('name'), company: val('company'), email: val('email'), phone: val('phone'), country: val('country'), message: val('message'), consent: consent.checked, website: val('website') },
             clientTotal: price.total,
             locale: navigator.language,
-            userAgent: navigator.userAgent.slice(0, 200),
           }),
         });
       } catch {
@@ -249,7 +271,7 @@ function build(cfg: KzConfig, state: () => { sel: Selection; price: PriceResult 
   }
 
   return {
-    dialog: dlg, form, done,
+    dialog: dlg, form, done, setReviewOpen,
     /** Pedido nuevo después de uno enviado: formulario limpio otra vez. */
     reset() {
       form.reset();

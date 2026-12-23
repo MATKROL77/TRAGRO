@@ -6,6 +6,9 @@ import { CONFIG_NUMBER_RE, configNumber } from '../core/config-id';
 import { computePrice, type PriceResult } from '../core/price';
 import { normalize } from '../core/rules';
 import { hasEmbeddedAssets, serveEmbedded } from './assets';
+import { ASSETS } from './assets.generated';
+import { LOGO_SVG } from './brand-logo';
+import { t } from '../core/text';
 import { EMAIL_RE } from '../core/contact';
 import { buildMime, renderQuoteEmail } from './email';
 
@@ -66,18 +69,51 @@ const CSP = [
   "frame-ancestors 'none'",
 ].join('; ');
 
-/** Agrega la protección contra marcos a toda respuesta y la CSP a los documentos HTML. */
+/** Solo HTTPS durante un año, también en subdominios (el navegador la ignora si la respuesta llegó por HTTP, como en desarrollo). */
+const HSTS = 'max-age=31536000; includeSubDomains';
+
+/** Agrega HTTPS estricto y la protección contra marcos a toda respuesta, y la CSP a los documentos HTML. */
 function secured(res: Response): Response {
   const headers = new Headers(res.headers);
   headers.set('X-Frame-Options', 'DENY');
+  headers.set('Strict-Transport-Security', HSTS);
   if ((headers.get('Content-Type') ?? '').includes('text/html')) headers.set('Content-Security-Policy', CSP);
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
+/** Montserrat de la app, si los archivos del build están embebidos (nombres con hash): la 404 usa la misma letra. */
+function brandFonts(): string {
+  let css = '';
+  for (const weight of [400, 700]) {
+    const re = new RegExp(`^/assets/montserrat-latin-${weight}-normal-[\\w-]+\\.woff2$`);
+    const path = Object.keys(ASSETS).find((p) => re.test(p));
+    if (path) css += `@font-face{font-family:Montserrat;font-weight:${weight};font-display:swap;src:url(${path}) format("woff2")}`;
+  }
+  return css;
+}
+
+const escapeText = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+/** Página 404 con el logo, la letra y los colores de la marca. Textos de ui.notfound (con respaldo si la config no cargó). */
 function notFoundPage(method: string): Response {
-  const body = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Page not found</title>'
-    + '<body style="font:16px/1.5 system-ui,sans-serif;margin:12vh auto;max-width:32rem;padding:0 1.25rem;color:#1c2a22"><h1 style="font-size:1.5rem">Page not found</h1>'
-    + '<p>This address is not part of the ATLANT TZP configurator.</p><p><a href="/" style="color:#1d5c3a">Open the configurator</a></p></body></html>';
+  const cfg = CONFIG;
+  const text = (key: string, fallback: string) => { try { return cfg ? t(cfg, `notfound.${key}`) || fallback : fallback; } catch { return fallback; } };
+  const color = (key: string, fallback: string) => { const v = cfg?.brand.colors[key]?.value; return typeof v === 'string' && /^#[0-9a-f]{3,8}$/i.test(v) ? v : fallback; };
+  const ink = color('ink', '#262626'), accent = color('accent', '#f2b800'), olive = color('olive_dark', '#3e4430');
+  const title = escapeText(text('title', 'Page not found'));
+  const css = `${brandFonts()}*{box-sizing:border-box}html{height:100%}`
+    + `body{margin:0;min-height:100%;display:grid;place-items:center;padding:24px;background:#f4f5f1;color:${ink};font:16px/1.5 Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}`
+    + `main{width:100%;max-width:30rem;padding:32px 28px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.06),0 12px 32px rgb(0 0 0/.08)}`
+    + `.logo{display:block;width:205px;max-width:70%;height:auto}.logo svg{display:block;width:100%;height:auto}`
+    + `.code{margin:28px 0 0;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${olive}}`
+    + `h1{margin:4px 0 8px;font-size:1.5rem;line-height:1.25;font-weight:700}p{margin:0 0 20px}`
+    + `a.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:${accent};color:${ink};font-weight:700;text-decoration:none}`
+    + `a.cta:focus-visible{outline:3px solid ${olive};outline-offset:2px}`;
+  const body = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${title}</title><style>${css}</style></head>`
+    + `<body><main><span class="logo" role="img" aria-label="${escapeText(cfg?.brand.name ?? 'Kobzarenko')}">${LOGO_SVG}</span>`
+    + `<p class="code">${escapeText(text('code', 'Error 404'))}</p><h1>${title}</h1>`
+    + `<p>${escapeText(text('body', 'This address is not part of the ATLANT TZP configurator.'))}</p>`
+    + `<a class="cta" href="/">${escapeText(text('cta', 'Open the configurator'))}</a></main></body></html>`;
   return new Response(method === 'HEAD' ? null : body, {
     status: 404,
     headers: {
@@ -86,7 +122,8 @@ function notFoundPage(method: string): Response {
       'X-Robots-Tag': 'noindex, nofollow',
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',
-      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+      'Strict-Transport-Security': HSTS,
+      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'",
     },
   });
 }
@@ -99,6 +136,7 @@ function json(status: number, body: unknown, extra: Record<string, string> = {})
       'Cache-Control': 'no-store',
       'X-Robots-Tag': 'noindex, nofollow',
       'X-Content-Type-Options': 'nosniff',
+      'Strict-Transport-Security': HSTS,
       ...extra,
     },
   });
@@ -117,7 +155,7 @@ function str(v: unknown, max: number): string | null {
 }
 
 /** Valida el cuerpo. Devuelve los campos con error o los datos limpios. */
-export function parseBody(body: unknown): { errors: string[]; data?: { config: Partial<Selection>; contact: Contact; clientTotal: number | null; locale: string; userAgent: string; configNumber: string | null } } {
+export function parseBody(body: unknown): { errors: string[]; data?: { config: Partial<Selection>; contact: Contact; clientTotal: number | null; locale: string; configNumber: string | null } } {
   const errors: string[] = [];
   if (!body || typeof body !== 'object' || Array.isArray(body)) return { errors: ['body'] };
   const b = body as Record<string, unknown>;
@@ -143,10 +181,10 @@ export function parseBody(body: unknown): { errors: string[]; data?: { config: P
   };
   const contact: Contact = {
     name: field('name', 120, true),
-    company: field('company', 160, true),
+    company: field('company', 160, false),
     email: field('email', 200, true),
     phone: field('phone', 40, false),
-    country: field('country', 80, true),
+    country: field('country', 80, false),
     message: field('message', 2000, false),
     consent: c.consent === true,
     website: typeof c.website === 'string' ? c.website : '',
@@ -155,14 +193,14 @@ export function parseBody(body: unknown): { errors: string[]; data?: { config: P
   if (!contact.consent) errors.push('consent');
   const clientTotal = typeof b.clientTotal === 'number' && Number.isFinite(b.clientTotal) ? Math.round(b.clientTotal) : null;
   const locale = (str(b.locale, 35) ?? '').slice(0, 35);
-  const userAgent = typeof b.userAgent === 'string' ? b.userAgent.slice(0, 200) : '';
+  // El navegador del cliente (userAgent) no se usa para nada: ni se lee ni se guarda, aunque un cliente viejo lo mande.
   // Número de configuración que vio el cliente: opcional (clientes viejos no lo mandan); si viene, tiene que tener el formato.
   let clientNumber: string | null = null;
   if (b.configNumber !== undefined && b.configNumber !== null) {
     if (typeof b.configNumber === 'string' && CONFIG_NUMBER_RE.test(b.configNumber)) clientNumber = b.configNumber;
     else errors.push('configNumber');
   }
-  return errors.length ? { errors: [...new Set(errors)] } : { errors, data: { config, contact, clientTotal, locale, userAgent, configNumber: clientNumber } };
+  return errors.length ? { errors: [...new Set(errors)] } : { errors, data: { config, contact, clientTotal, locale, configNumber: clientNumber } };
 }
 
 /** Email del pedido (multipart/alternative, ver ./email.ts). Reply-To: el cliente. */
@@ -202,7 +240,7 @@ export async function handleQuote(request: Request, env: Env, deps: Deps = defau
   const parsed = parseBody(body);
   if (!parsed.data) return json(400, { error: 'invalid', fields: parsed.errors });
   const cfg = CONFIG!;
-  const { config, contact, clientTotal, locale, userAgent } = parsed.data;
+  const { config, contact, clientTotal, locale } = parsed.data;
 
   const selection = normalize(cfg, config).selection;
   const price = computePrice(selection, cfg);
@@ -219,7 +257,7 @@ export async function handleQuote(request: Request, env: Env, deps: Deps = defau
     id, now.toISOString(), JSON.stringify(selection), JSON.stringify({ lines: price.lines, total: price.total, configNumber: number, ...(parsed.data.configNumber && parsed.data.configNumber !== number ? { clientConfigNumber: parsed.data.configNumber } : {}) }),
     clientTotal, price.total, differ ? 1 : 0,
     contact.name, contact.company, contact.email, contact.phone || null, contact.country, contact.message || null,
-    1, locale || null, userAgent || null,
+    1, locale || null, null,
   ).run();
 
   const to = env.QUOTE_EMAIL_TO?.trim();

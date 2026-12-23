@@ -13,6 +13,7 @@ El semirremolque, sus opciones, el tractor genérico y la carga son geometría p
 | `public/tex/metal_512.webp` | Corrugated Iron 03 (diffuse 2k) | Charlotte Baglioni | https://polyhaven.com/a/corrugated_iron_03 | CC0 1.0 | Reducido a 512 px, WebP q74; chapa del galpón y de los silos del fondo |
 | `public/tex/trees_{512,1k}.webp` (2 vistas laterales + cenital, fila de arriba) | Jacaranda Tree | Poly Haven | https://polyhaven.com/a/jacaranda_tree | CC0 1.0 | Vistas ortográficas renderizadas del modelo para la demo anterior del repo; `scripts/surroundings-assets.mjs` saca la imagen del GLB de esa demo sin recodificarla. Se usa en tarjetas cruzadas para los grupos de árboles del fondo |
 | `public/tex/trees_{512,1k}.webp` (fila de abajo) | Island Tree 02 | Poly Haven | https://polyhaven.com/a/island_tree_02 | CC0 1.0 | Ídem |
+| `public/tex/loading-tzp-{22,27,27-3,35,35-3,39,46}.webp` | Render propio de cada modelo (especificación estándar, sin tractor) | Demo ATLANT TZP | Captura del propio configurador: escena Studio, vista Overview, calidad alta | Propio (sin medios de terceros) | 880×495 px, WebP q80, 19–24 KB cada uno; imagen de la pantalla de carga (`index.html`, `src/main.ts`). No es foto oficial: es el modelo paramétrico de `src/three/`. Se regeneran abriendo la demo en Studio sin tractor y guardando la vista Overview de cada modelo |
 
 Peso por nivel (los que lista `media-tiers.json`): bajo 0,9 MB; medio 3,8 MB; alto 4,75 MB. Las texturas se regeneran con `node scripts/surroundings-assets.mjs --download`.
 

@@ -6,10 +6,11 @@
 import { BoxGeometry, BufferGeometry, Float32BufferAttribute, Group, IcosahedronGeometry, InstancedMesh, Matrix4, Mesh, Vector3, type MeshStandardMaterial, type Object3D, type Scene } from 'three';
 import type { KzConfig } from '../config/types';
 import type { CameraPreset } from '../config/visual';
-import { buildTimeline, hash, particleAt, pileCentreX, pileScale, poseAt, receiverFill, receiverX, shotAt, smooth, type ActionPose, type Shot, type Timeline } from './action-plan';
+import { buildTimeline, hash, particleAt, pileCentreX, pileScale, poseAt, receiverFill, receiverX, shotAt, smooth, travelAt, type ActionPose, type Shot, type Timeline } from './action-plan';
 import type { ActionApi, ActionEvent, ActionPhase, ActionState } from './action-types';
 import { GROUND_Y } from './build-field';
 import { buildReceiver } from './build-receiver';
+import * as wheels from './build-wheels';
 import type { TrailerRig } from './build-trailer';
 import { EQUIP_LAYER, type ShadowRegion } from './contact-shadow';
 import type { EnvLib } from './env-materials';
@@ -45,12 +46,20 @@ export interface ActionHost {
   setCamera(pos: Vector3, target: Vector3): void;
   /** Sujeto del plano actual (para la prueba de encuadre). */
   subject(pts: Vector3[]): void;
+  /** El usuario está moviendo la cámara ahora mismo. */
+  interacting(): boolean;
+  /** Avance del conjunto (m): el equipo queda en el origen y el suelo corre hacia atrás. `ease`: vuelve de a poco. */
+  travel(meters: number, ease?: boolean): void;
   emit(e: ActionEvent): void;
 }
 
 interface Parts {
   root: Group; load: Mesh; pile: Mesh | null; fan: Mesh | null; lumps: InstancedMesh; count: number;
   receiver: Group | null; fill: Mesh | null;
+  /** Material desparramado al pie de la pila: [ángulo, radio relativo, tamaño, giro]. */
+  scatter: InstancedMesh | null; spots: number[][];
+  /** Franja esparcida: densidad de cada vértice ya cubierto y su posición sobre el suelo. */
+  fanBase: Float32Array | null;
 }
 
 /** Tamaño de los terrones respecto de `action.lump` y cuántos hay respecto de `action.particles`, según la carga. */
@@ -58,6 +67,12 @@ const LUMPS = { silage: { size: 0.42, count: 2 }, grain: { size: 0.24, count: 2.
 /** Vistas del conjunto entero: al terminar se abren para que entre lo descargado. */
 const WHOLE_VIEWS = new Set(["overview", "side", "rear", "top"]);
 const HOME_FILL = 0.96;
+/** Metros de franja esparcida que entran en la vista de llegada. */
+const HOME_STRIP = 6;
+/** Avance máximo de la secuencia por cuadro (s): normal y mientras se arrastra la cámara. */
+const STEP_MAX = 1, STEP_DRAG = 0.08;
+/** Cuánto del largo del abanico (rear.fan_length) alcanza el material detrás de los rotores. */
+const FAN_THROW = 0.6;
 
 export class ActionSequence implements ActionApi {
   state: ActionState = 'idle';
@@ -134,11 +149,11 @@ export class ActionSequence implements ActionApi {
     h.requestRender();
   }
 
-  /** Corta la secuencia o quita la pila. reason 'camera': el usuario eligió otra vista (la cámara no vuelve). */
-  stop(reason: 'user' | 'camera' = 'user'): void {
+  /** Corta la secuencia o quita lo descargado. Si el usuario ya movió la cámara o eligió una vista, la cámara no vuelve. */
+  stop(): void {
     if (this.state === 'idle') return;
     const h = this.host;
-    const back = this.camOwned && reason !== 'camera' ? this.ret : null;
+    const back = this.camOwned ? this.ret : null;
     this.camOwned = false;
     this.clear();
     this.emit();
@@ -197,7 +212,9 @@ export class ActionSequence implements ActionApi {
     if (this.paused) return false;
     const dt = this.lastNow ? (now - this.lastNow) / 1000 : 0;
     this.lastNow = now;
-    if (dt < 1) this.t += dt; // un hueco largo (pestaña oculta) no cuenta
+    // paso acotado: un cuadro lento (o un gesto que traba la página) no se come la secuencia, y mientras el
+    // usuario mueve la cámara nunca avanza más de lo que se ve; un hueco largo (pestaña oculta) casi no cuenta
+    this.t += Math.min(dt, this.host.interacting() ? STEP_DRAG : STEP_MAX);
     this.host.rig()?.run(Math.min(dt, 0.1), this.speed());
     if (this.t >= this.tl.end) { this.finish(); return false; }
     this.apply();
@@ -213,7 +230,23 @@ export class ActionSequence implements ActionApi {
   /** Cuánto giran batidores, discos y banda: arrancan al abrir y paran al volver. */
   private speed(): number { const p = this.pose(); return p.phase === 'opening' ? p.open : p.phase === 'returning' ? p.open : p.phase === 'done' ? 0 : 1; }
 
-  private emit(reduced = false): void { this.host.emit({ state: this.state, phase: this.phase, volumeM3: this.volume, reduced }); }
+  /** Texto de ui.action por ruta, o undefined si no está (los textos por unidad son opcionales). */
+  private text(path: string[]): string | Record<string, unknown> | undefined {
+    let cur: unknown = (this.host.cfg.ui as Record<string, unknown>).action;
+    for (const k of path) cur = cur && typeof cur === 'object' ? (cur as Record<string, unknown>)[k] : undefined;
+    return cur as string | Record<string, unknown> | undefined;
+  }
+
+  private emit(reduced = false): void {
+    const unit = this.plan?.rear.unit, fillIn = (v: string) => v.replace('{volume}', String(this.volume));
+    const cap = unit && this.phase !== 'idle' ? this.text(['units', unit, this.phase]) : undefined;
+    const facts = unit && this.state !== 'idle' ? this.text(['facts', unit]) : undefined;
+    this.host.emit({
+      state: this.state, phase: this.phase, volumeM3: this.volume, reduced,
+      caption: typeof cap === 'string' ? fillIn(cap) : undefined,
+      facts: facts && typeof facts === 'object' ? Object.values(facts).filter((v): v is string => typeof v === 'string').slice(0, 3).map(fillIn) : undefined,
+    });
+  }
 
   private goHome(back: CamState): void {
     if (back.subject) this.host.subject(back.subject);
@@ -224,6 +257,8 @@ export class ActionSequence implements ActionApi {
     const had = !!this.parts;
     this.removeParts();
     this.host.rig()?.setPose(0, 0, 0);
+    // si el conjunto avanzó (esparcidores), vuelve a su lugar de a poco
+    this.host.travel(0, true);
     this.state = 'idle';
     this.phase = 'idle';
     this.t = 0;
@@ -252,8 +287,11 @@ export class ActionSequence implements ActionApi {
     const p = this.plan, b = p.body, r = p.rear, rc = p.receiver, S = this.host.cfg.visual_details.action.shots;
     const top = Math.max(b.topY, r.topY);
     if (name === 'push') {
-      // la caja entera vista desde arriba: la pared y el piso empujando
-      return { pts: this.box(b.x0, b.x1, b.floorY, b.topY, -b.halfOut, b.halfOut), c: S.push };
+      // de cerca, desde adelante y arriba, siguiendo a la pared: su espalda con los cilindros, el piso que
+      // queda al descubierto y la carga que se va hacia el fondo
+      const ps = this.pose(), A = this.host.cfg.visual_details.action;
+      const wall = b.wallX - b.travel * (ps.s1 + ps.s2) / 2;
+      return { pts: this.box(Math.max(b.x0, wall - A.push_behind), Math.min(b.x1, wall + A.push_ahead), b.floorY, b.topY, -b.halfOut, b.halfOut), c: S.push };
     }
     if (name === 'open') {
       // la cola de cerca: portón o compuerta; con vehículo receptor, también el lugar donde estaciona
@@ -285,6 +323,8 @@ export class ActionSequence implements ActionApi {
     const r = this.plan!.rear, rc = this.plan!.receiver;
     if (rc) return rc.boxes.flatMap((q) => this.box(q.xMin, q.xMax, 0, q.yMax, q.zMin, q.zMax));
     if (r.drop === 'pile') { const s = r.pile; return this.box(s.x - s.rx, s.x + s.rx, 0, s.h, s.z - s.rz, s.z + s.rz); }
+    // esparcidores: el arranque de la franja que quedó detrás del equipo
+    if (r.drop === 'fan') return this.box(r.outlet.x - HOME_STRIP, r.outlet.x, 0, 0.1, -r.fan.halfWidth * 0.45, r.fan.halfWidth * 0.45);
     return [];
   }
 
@@ -357,6 +397,7 @@ export class ActionSequence implements ActionApi {
     root.add(load);
 
     let pile: Mesh | null = null, fan: Mesh | null = null, receiver: Group | null = null, fillMesh: Mesh | null = null;
+    let fanBase: Float32Array | null = null;
     const rc = p.receiver;
     if (rc) {
       // camión receptor y la carga que se junta en su caja
@@ -381,12 +422,19 @@ export class ActionSequence implements ActionApi {
       root.add(fillMesh);
     } else if (r.drop === 'pile') {
       // pila: domo unitario (radio 1, alto 1) que se escala a la forma final
-      const rings = 10, sect = tier.tier === 'low' ? 24 : 48, pp: number[] = [0, 1, 0], uv: number[] = [0.5, 0.5], idx: number[] = [];
+      // talud irregular (lóbulos y derrumbes) y, alrededor, un faldón bajo de borde desparejo
+      const rings = 11, sect = tier.tier === 'low' ? 28 : 56, pp: number[] = [0, 0.97, 0], uv: number[] = [0.5, 0.5], idx: number[] = [];
       for (let i = 1; i <= rings; i++) for (let k = 0; k < sect; k++) {
-        const u = i / rings, a = (k / sect) * Math.PI * 2;
-        const wob = 1 + Math.sin(k * 0.9) * 0.03 * u + Math.sin(k * 0.37 + 1) * 0.04 * u, n = i < rings ? (hash(i * 31 + k, 8) - 0.5) * 0.07 : 0;
-        pp.push(Math.cos(a) * u * wob, Math.max(0, pileProfile(u) + n), Math.sin(a) * u * wob);
-        uv.push(0.5 + Math.cos(a) * u * 2.2, 0.5 + Math.sin(a) * u * 2.2);
+        const skirt = i === rings, u = skirt ? 1 : i / (rings - 1), a = (k / sect) * Math.PI * 2, ca = Math.cos(a);
+        // hacia el remolque (cos > 0) el borde queda prolijo: no se mete bajo la cola
+        const free = 1 - 0.85 * Math.max(0, ca);
+        const lobes = Math.sin(a * 3 + 1.3) * 0.075 + Math.sin(a * 5 + 0.4) * 0.05 + Math.sin(a * 9 + 2.1) * 0.025;
+        const wob = 1 + lobes * u * free + (skirt ? (0.1 + 0.16 * hash(k, 21)) * free : 0);
+        const slump = 1 - 0.13 * Math.max(0, Math.sin(a * 2 + 0.7)) * Math.sin(Math.PI * Math.min(1, u));
+        const n = (hash(i * 31 + k, 8) - 0.5) * (u < 1 ? 0.085 : 0.02);
+        const y = skirt ? 0 : u >= 1 ? 0.012 + 0.03 * hash(k, 22) : Math.max(0.01, pileProfile(u) * slump * (0.97 + 0.03 * Math.cos(a * 2)) + n);
+        pp.push(ca * u * wob, y, Math.sin(a) * u * wob);
+        uv.push(0.5 + ca * u * wob * 2.2, 0.5 + Math.sin(a) * u * wob * 2.2);
       }
       for (let k = 0; k < sect; k++) idx.push(0, 1 + ((k + 1) % sect), 1 + k);
       for (let i = 1; i < rings; i++) for (let k = 0; k < sect; k++) {
@@ -401,21 +449,20 @@ export class ActionSequence implements ActionApi {
       pile = new Mesh(pg, lib.m.load);
       pile.castShadow = sh; pile.receiveShadow = sh;
       pile.name = 'action:pile';
-      pile.position.set(r.pile.x, GROUND_Y, r.pile.z);
+      pile.position.set(r.pile.x, GROUND_Y + 0.02, r.pile.z);
       pile.layers.enable(EQUIP_LAYER);
       root.add(pile);
     } else {
-      // franja esparcida: sector que se abre detrás del equipo hasta el ancho de trabajo; más cargada cerca
-      // del equipo y en el medio, se pierde hacia los bordes y el final (alfa por vértice)
-      const nu = 20, nv = 24, fp: number[] = [], fuv: number[] = [], fc: number[] = [], fi: number[] = [];
+      // franja esparcida, fija al suelo: va desde donde cayó el primer material hasta donde llega el equipo. Cada
+      // cuadro se destapa lo que el abanico ya cubrió (alfa por vértice); el tono de cada vértice queda fijo
+      const nu = 20, nv = 44, fp: number[] = [], fuv: number[] = [], fc: number[] = [], fi: number[] = [];
+      const reach = r.fan.length * FAN_THROW, x1 = r.outlet.x - 0.3 + A.spread_travel, len = reach + A.spread_travel;
       for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
-        const u = (i / nu) * 2 - 1, v = j / nv;
-        const x = r.outlet.x - 0.3 - v * r.fan.length, z = u * (b.halfIn * 0.9 + (r.fan.halfWidth - b.halfIn * 0.9) * Math.sqrt(v));
+        const u = (i / nu) * 2 - 1, x = x1 - (j / nv) * len, z = u * r.fan.halfWidth;
         fp.push(x, GROUND_Y + 0.014, z);
         fuv.push(x / 4.5, z / 4.5);
-        const dens = (1 - smooth((Math.abs(u) - 0.5) / 0.5)) * smooth(v / 0.05) * (1 - smooth((v - 0.7) / 0.3)) * (1 - 0.25 * v);
         const tone = 0.82 + 0.3 * hash(j * 31 + i, 12);
-        fc.push(tone, tone, tone, dens);
+        fc.push(tone, tone, tone, 0);
       }
       for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const q = j * (nu + 1) + i; fi.push(q, q + nu + 1, q + 1, q + 1, q + nu + 1, q + nu + 2); }
       const fg = new BufferGeometry();
@@ -430,6 +477,9 @@ export class ActionSequence implements ActionApi {
       fan.renderOrder = -3;
       fan.userData.noAO = true;
       fan.name = 'action:fan';
+      fan.frustumCulled = false;
+      (fan.material as MeshStandardMaterial).opacity = 0.94;
+      fanBase = new Float32Array(fp);
       root.add(fan);
     }
 
@@ -445,7 +495,25 @@ export class ActionSequence implements ActionApi {
     root.add(lumps);
 
     h.scene.add(root);
-    this.parts = { root, load, pile, fan, lumps, count, receiver, fill: fillMesh };
+    // material desparramado al pie de la pila (no del lado del remolque)
+    let scatter: InstancedMesh | null = null;
+    const spots: number[][] = [];
+    if (pile) {
+      const n = tier.tier === 'low' ? 70 : 150;
+      for (let i = 0; spots.length < n && i < n * 3; i++) {
+        const a = hash(i, 31) * Math.PI * 2;
+        if (Math.cos(a) > 0.55) continue;
+        spots.push([a, 0.96 + 0.42 * hash(i, 32) ** 2, 0.7 + 1.1 * hash(i, 33), hash(i, 34) * 6.28]);
+      }
+      scatter = new InstancedMesh(lg, lib.m.load, spots.length);
+      scatter.castShadow = false; scatter.receiveShadow = sh;
+      scatter.frustumCulled = false;
+      scatter.userData.noAO = true;
+      scatter.name = 'action:scatter';
+      scatter.count = 0;
+      root.add(scatter);
+    }
+    this.parts = { root, load, pile, fan, lumps, count, receiver, fill: fillMesh, scatter, spots, fanBase };
     h.extentChanged();
   }
 
@@ -466,16 +534,47 @@ export class ActionSequence implements ActionApi {
 
     const k = pileScale(pose.unloaded);
     if (parts.pile) {
-      const s = p.rear.pile;
+      const s = p.rear.pile, cx = pileCentreX(p, k);
       parts.pile.visible = k > 0.02;
-      parts.pile.position.x = pileCentreX(p, k);
+      parts.pile.position.x = cx;
       parts.pile.scale.set(s.rx * k, Math.max(0.001, s.h * k), s.rz * k);
+      if (parts.scatter) {
+        // lo desparramado acompaña el borde de la pila y aparece de a poco
+        const sc = parts.scatter, n = Math.round(parts.spots.length * smooth((k - 0.12) / 0.5));
+        for (let i = 0; i < n; i++) {
+          const [a, rho, size, rot] = parts.spots[i];
+          this.m4.makeRotationY(rot).scale(this.v.set(size, size * 0.6, size)).setPosition(cx + Math.cos(a) * s.rx * k * rho, GROUND_Y + 0.02 * size, s.z + Math.sin(a) * s.rz * k * rho);
+          sc.setMatrixAt(i, this.m4);
+        }
+        sc.count = n;
+        sc.instanceMatrix.needsUpdate = true;
+      }
     }
-    // la franja se va cargando a medida que sale el material
-    if (parts.fan) (parts.fan.material as MeshStandardMaterial).opacity = 0.94 * smooth(pose.unloaded * 1.6);
+    // con los esparcidores el conjunto avanza: el suelo corre hacia atrás y la franja queda sobre él
+    const A = this.host.cfg.visual_details.action, d = travelAt(this.tl, p, this.t, A.spread_travel);
+    this.host.travel(d);
+    if (parts.fan && parts.fanBase) {
+      const f = p.rear.fan, base = parts.fanBase, col = parts.fan.geometry.attributes.color, reach = f.length * FAN_THROW;
+      const front = p.rear.outlet.x - 0.3 + d, hb = b.halfIn * 0.9, amount = smooth(pose.unloaded * 9);
+      for (let i = 0, n = base.length / 3; i < n; i++) {
+        // distancia detrás de los rotores: el abanico se abre hasta el ancho de trabajo y carga más cuanto más pasó
+        const sx = front - base[i * 3], az = Math.abs(base[i * 3 + 2]);
+        let a = 0;
+        if (sx > 0) {
+          const half = hb + (f.halfWidth - hb) * Math.sqrt(Math.min(1, sx / reach));
+          a = (1 - smooth((az - half * 0.5) / (half * 0.5))) * smooth(sx / 1.4) * (0.4 + 0.6 * smooth(sx / reach)) * smooth((base[i * 3] - (base[base.length - 3])) / 3.5) * amount;
+        }
+        // lo ya esparcido no se borra (al volver, la descarga no retrocede)
+        if (a > col.getW(i)) col.setW(i, a);
+      }
+      col.needsUpdate = true;
+      parts.fan.position.x = -d;
+    }
     const rc = p.receiver;
     if (rc && parts.receiver && parts.fill) {
       const x = receiverX(this.tl, p, this.t);
+      // las ruedas del camión giran mientras entra (si el modelo las ofrece sueltas)
+      wheels.spinWheels?.(parts.receiver, (x - parts.receiver.position.x) * rc.facing);
       parts.receiver.position.x = x;
       parts.fill.position.x = x;
       parts.fill.visible = pose.unloaded > 0.004;

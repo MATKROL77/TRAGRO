@@ -11,6 +11,10 @@ export interface ActionEvent {
   volumeM3: number;
   /** true si se saltó al estado final (prefers-reduced-motion). */
   reduced: boolean;
+  /** Texto de la etapa para la unidad trasera elegida, ya resuelto (ui.action.units.<unidad>.<etapa>). */
+  caption?: string;
+  /** Hasta 3 datos publicados de esa unidad (ui.action.facts.<unidad>). */
+  facts?: string[];
 }
 
 export interface ActionApi {

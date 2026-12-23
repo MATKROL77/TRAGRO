@@ -18,7 +18,7 @@
    "side_offset": 0.45,
    "look_height": 0.75,
    "fov": 60,
-   "max_reach": 6.5
+   "max_reach": 6.5, "action_inset": 1.5, "action_above": 0.8, "action_look": 0.6
   },
   "presets": {
    "overview": {
@@ -299,12 +299,15 @@
   "shots": {
    "open": { "az": -150, "el": 10, "az_portrait": -158, "el_portrait": 12, "fill": 0.92 },
    "open_receiver": { "az": -127, "el": 17, "az_portrait": -140, "el_portrait": 20, "fill": 0.95 },
-   "push": { "az": -32, "el": 50, "az_portrait": -20, "el_portrait": 54, "fill": 0.95 },
+   "push": { "az": -52, "el": 36, "az_portrait": -52, "el_portrait": 38, "fill": 0.97 },
    "drop_pile": { "az": -120, "el": 14, "az_portrait": -135, "el_portrait": 17, "fill": 0.92 },
    "drop_receiver": { "az": -146, "el": 34, "az_portrait": -155, "el_portrait": 38, "fill": 0.92 },
    "drop_fan": { "az": -152, "el": 24, "az_portrait": -168, "el_portrait": 30, "fill": 0.95 }
   },
   "dolly": 0.07,
+  "push_behind": 3.4,
+  "push_ahead": 2.4,
+  "spread_travel": 18,
   "pile_slope": 0.62,
   "pile_max_h": 2.4,
   "pile_aspect": 1.25,

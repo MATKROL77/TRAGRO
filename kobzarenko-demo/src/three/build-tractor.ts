@@ -15,7 +15,7 @@ import type { TierSettings } from './quality';
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
 /** Paño plano de cuatro puntos, con la cara hacia `out`. */
-function pane(a: Vec, b: Vec, c: Vec, d: Vec, out: Vec): BufferGeometry {
+export function pane(a: Vec, b: Vec, c: Vec, d: Vec, out: Vec): BufferGeometry {
   const g = new BufferGeometry();
   const n = new Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).cross(new Vector3(d[0] - a[0], d[1] - a[1], d[2] - a[2]));
   const q = n.dot(new Vector3(out[0], out[1], out[2])) >= 0 ? [a, b, c, d] : [a, d, c, b];
@@ -31,10 +31,10 @@ export function buildTractor(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   const kit = new Kit(lib, tier), C = lib.decals.cells, low = tier.tier === 'low';
   const R = TR.rear_tyre_d / 2, rf = TR.front_tyre_d / 2, wb = TR.wheelbase;
   const ws = wheelSegs(kit.segs);
-  kit.inst(agTyreGeometry(R, TR.rear_tyre_w, TR.rear_rim_d / 2, ws, TR.lug_count), 'tyreAg', tyrePair(0, R, TR.rear_track_z), { name: 'tractor:rear-tyres' });
-  kit.inst(rimGeometry(TR.rear_rim_d / 2, TR.rear_tyre_w * 0.8, ws, 10, { hub: 0.15, ring: 12 }), 'rimTractor', wheelPair(0, R, TR.rear_track_z), { name: 'tractor:rear-rims' });
-  kit.inst(agTyreGeometry(rf, TR.front_tyre_w, TR.front_rim_d / 2, ws, Math.round(TR.lug_count * 0.85)), 'tyreAg', tyrePair(wb, rf, TR.front_track_z), { name: 'tractor:front-tyres' });
-  kit.inst(rimGeometry(TR.front_rim_d / 2, TR.front_tyre_w * 0.8, ws, 8, { hub: 0.12, ring: 10 }), 'rimTractor', wheelPair(wb, rf, TR.front_track_z), { name: 'tractor:front-rims' });
+  kit.inst(agTyreGeometry(R, TR.rear_tyre_w, TR.rear_rim_d / 2, ws, TR.lug_count), 'tyreAg', tyrePair(0, R, TR.rear_track_z), { name: 'tractor:rear-tyres', wheelR: R * p.tractor.scale });
+  kit.inst(rimGeometry(TR.rear_rim_d / 2, TR.rear_tyre_w * 0.8, ws, 10, { hub: 0.15, ring: 12 }), 'rimTractor', wheelPair(0, R, TR.rear_track_z), { name: 'tractor:rear-rims', wheelR: R * p.tractor.scale });
+  kit.inst(agTyreGeometry(rf, TR.front_tyre_w, TR.front_rim_d / 2, ws, Math.round(TR.lug_count * 0.85)), 'tyreAg', tyrePair(wb, rf, TR.front_track_z), { name: 'tractor:front-tyres', wheelR: rf * p.tractor.scale });
+  kit.inst(rimGeometry(TR.front_rim_d / 2, TR.front_tyre_w * 0.8, ws, 8, { hub: 0.12, ring: 10 }), 'rimTractor', wheelPair(wb, rf, TR.front_track_z), { name: 'tractor:front-rims', wheelR: rf * p.tractor.scale });
 
   // ---------- Chasis, ejes y motor ----------
   const cy = TR.chassis_y, ch = TR.chassis_h, cw = TR.chassis_w;
@@ -84,15 +84,17 @@ export function buildTractor(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
     return pts;
   };
   const hw0 = TR.hood_w / 2, hw1 = hw0 - 0.05, htN = hy - hd, ybN = htN - 0.66;
-  const secs: Vec[][] = [];
-  const ns = low ? 4 : 7;
-  for (let i = 0; i <= ns; i++) {
-    const t = i / ns;
-    secs.push(hoodSec(lerp(cabX1 - 0.03, hoodX1 - 0.04, t), lerp(hw0, hw1, t * t), hy - hd * t ** 1.7, lerp(hy - 0.6, ybN, t)));
-  }
-  secs.push(hoodSec(hoodX1 + 0.03, hw1 - 0.035, htN - 0.045, ybN + 0.03));
-  secs.push(hoodSec(hoodX1 + 0.055, hw1 - 0.09, htN - 0.11, ybN + 0.08));
-  kit.add(loft(secs, { flip: true, capEnd: true }), 'tractorBody');
+  // paneles separados por juntas reales (luz de 12 mm con burlete al fondo): torpedo, tapa superior, dos tapas
+  // laterales y trompa
+  const ns = low ? 4 : 7, gap = 0.012, hx0 = cabX1 - 0.03, hxN = hoodX1 - 0.04, jA = cabX1 + 0.5, jB = hoodX1 - 0.36, jY = 0.21;
+  const hoodAt = (x: number) => { const t = Math.min(1, Math.max(0, (x - hx0) / (hxN - hx0))); return { hw: lerp(hw0, hw1, t * t), top: hy - hd * t ** 1.7, bot: lerp(hy - 0.6, ybN, t) }; };
+  const span = (xa: number, xb: number): number[] => { const k = Math.max(1, Math.ceil(((xb - xa) / (hxN - hx0)) * ns)); return Array.from({ length: k + 1 }, (_, i) => lerp(xa, xb, i / k)); };
+  const full = (x: number) => { const h = hoodAt(x); return hoodSec(x, h.hw, h.top, h.bot); };
+  kit.add(loft(span(hx0, jA - gap / 2).map(full), { flip: true }), 'tractorBody');
+  const mid = span(jA + gap / 2, jB - gap / 2);
+  kit.add(loft(mid.map((x) => { const h = hoodAt(x); return hoodSec(x, h.hw, h.top, h.top - jY + gap / 2); }), { flip: true }), 'tractorBody');
+  for (const s of [-1, 1]) kit.add(loft(mid.map((x) => { const h = hoodAt(x); return [[x, h.bot, s * h.hw], [x, h.top - jY - gap / 2, s * h.hw]] as Vec[]; }), { flip: s < 0 }), 'tractorBody');
+  kit.add(loft([...span(jB + gap / 2, hxN).map(full), hoodSec(hoodX1 + 0.03, hw1 - 0.035, htN - 0.045, ybN + 0.03), hoodSec(hoodX1 + 0.055, hw1 - 0.09, htN - 0.11, ybN + 0.08)], { flip: true, capEnd: true }), 'tractorBody');
   // parrilla con lamas sobre fondo negro y marco (sin emblema)
   const nose = hoodX1 + 0.055, gwid = 2 * hw1 - 0.24, gy = htN - 0.34, gh = 0.4;
   kit.box('rubber', 0.02, gh, gwid, nose - 0.004, gy, 0);
@@ -107,17 +109,15 @@ export function buildTractor(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
     for (const dz of [-0.07, 0.07]) {
       kit.cyl('chrome', 0.05, 0.05, 0.016, nose + 0.03, ly, s * 0.2 + dz, 'x');
       kit.cyl('lens', 0.02, 0.02, 0.012, nose + 0.042, ly, s * 0.2 + dz, 'x');
-      kit.add(new SphereGeometry(0.066, lseg, 5, 0, Math.PI * 2, 0, 0.9).rotateZ(-Math.PI / 2), 'glass', mat4(nose + 0.038 - 0.066 * Math.cos(0.9), ly, s * 0.2 + dz), { cast: false });
+      kit.add(new SphereGeometry(0.066, lseg, 5, 0, Math.PI * 2, 0, 0.9).rotateZ(-Math.PI / 2), 'lampGlass', mat4(nose + 0.038 - 0.066 * Math.cos(0.9), ly, s * 0.2 + dz), { cast: false });
     }
   }
-  // medidas del capó a lo largo: medio ancho, alto y borde inferior
-  const hoodAt = (x: number) => { const t = Math.min(1, Math.max(0, (x - cabX1 + 0.03) / (hoodX1 - 0.01 - cabX1))); return { hw: lerp(hw0, hw1, t * t), top: hy - hd * t ** 1.7, bot: lerp(hy - 0.6, ybN, t) }; };
-  // líneas de panel: dos juntas que cruzan el capó y una a lo largo de cada costado
+  // burletes al fondo de las juntas: dos que cruzan el capó y uno a lo largo de cada costado
   const seam: [Vec, Vec][] = [];
-  for (const x of [cabX1 + 0.5, hoodX1 - 0.42]) { const h = hoodAt(x), q = hoodSec(x, h.hw + 0.003, h.top + 0.003, h.bot + 0.02); for (let k = 0; k + 1 < q.length; k++) seam.push([q[k], q[k + 1]]); }
+  for (const x of [jA, jB]) { const h = hoodAt(x), q = hoodSec(x, h.hw - 0.013, h.top - 0.013, h.bot + 0.02); for (let k = 0; k + 1 < q.length; k++) seam.push([q[k], q[k + 1]]); }
   for (const s of [-1, 1]) {
-    const xa = cabX1 + 0.5, xb = hoodX1 - 0.02, ha = hoodAt(xa), hb = hoodAt(xb);
-    seam.push([[xa, ha.top - 0.21, s * (ha.hw + 0.003)], [xb, hb.top - 0.21, s * (hb.hw + 0.003)]]);
+    const ha = hoodAt(jA), hb = hoodAt(jB);
+    seam.push([[jA, ha.top - jY, s * (ha.hw - 0.013)], [jB, hb.top - jY, s * (hb.hw - 0.013)]]);
     // rejilla de ventilación de la tapa lateral: fondo, lamas inclinadas y marco
     const vx = cabX1 + TR.hood_len * 0.66, h = hoodAt(vx), vy = h.top - 0.39, vz = s * (h.hw + 0.007);
     kit.box('rubber', 0.86, 0.24, 0.008, vx, vy, s * (h.hw + 0.001));
@@ -130,7 +130,7 @@ export function buildTractor(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
     kit.cyl('steel', 0.014, 0.014, 0.012, lx + 0.02, hl.top - 0.32, s * (hl.hw + 0.016), 'z');
     kit.cyl('steel', 0.016, 0.016, 0.12, cabX1 + 0.14, hy + 0.04, s * 0.22, 'z');
   }
-  kit.struts('rubber', seam, 0.009, false, { cast: false });
+  kit.struts('rubber', seam, 0.022, false, { cast: false });
   // unión capó–cabina: collar oscuro del torpedo con la toma de aire arriba
   kit.add(loft([hoodSec(cabX1 - 0.05, hw0 + 0.018, hy + 0.016, hy - 0.62), hoodSec(cabX1 + 0.13, hw0 + 0.018, hy + 0.016, hy - 0.62)], { flip: true, capEnd: true }), 'tractorDark');
   kit.box('rubber', 0.1, 0.02, 0.5, cabX1 + 0.04, hy + 0.045, 0, 0.006);
@@ -216,7 +216,7 @@ export function buildTractor(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   const workLamp = (x: number, z: number, dir: number) => {
     kit.box('tractorDark', 0.075, 0.08, 0.16, x, wly, z, 0.016);
     kit.box('chrome', 0.008, 0.058, 0.138, x + dir * 0.038, wly, z);
-    kit.add(chamferBox(0.008, 0.064, 0.144, 0.002), 'glass', mat4(x + dir * 0.046, wly, z), { cast: false });
+    kit.add(chamferBox(0.008, 0.064, 0.144, 0.002), 'lampGlass', mat4(x + dir * 0.046, wly, z), { cast: false });
     kit.cyl('tractorDark', 0.012, 0.012, 0.03, x, wly + 0.05, z);
   };
   for (const s of [-1, 1]) for (const z of [0.3, 0.56]) {

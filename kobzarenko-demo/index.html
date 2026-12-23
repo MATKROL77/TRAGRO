@@ -32,6 +32,8 @@
       <section class="viewer" id="viewer" aria-label="%ui.view.canvas_label%">
         <div class="stage" id="stage">
           <div class="placeholder" id="placeholder">
+            <!-- Render propio del modelo por defecto; main.ts lo cambia si el enlace trae otro modelo. No bloquea el primer pintado. -->
+            <img class="load-photo" id="load-photo" src="/tex/loading-tzp-39.webp" alt="" width="880" height="495" decoding="async">
             <span class="load-logo" aria-hidden="true">%logo-svg%</span>
             <span class="load-art" id="load-art" aria-hidden="true"></span>
             <p class="placeholder-text">%ui.app.loading%</p>

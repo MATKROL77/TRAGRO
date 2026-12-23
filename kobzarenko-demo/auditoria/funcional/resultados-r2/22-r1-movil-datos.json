@@ -1,0 +1,3761 @@
+{
+ "320x568-layout": {
+  "L0": {
+   "vw": 320,
+   "vh": 568,
+   "sy": 0,
+   "docH": 1472,
+   "overflowX": 0,
+   "viewer": {
+    "y": 57,
+    "b": 289,
+    "x": 0,
+    "w": 320,
+    "h": 232,
+    "pos": "sticky",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 57,
+    "b": 289,
+    "x": 0,
+    "w": 320,
+    "h": 232,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": 0,
+    "b": 57,
+    "x": 0,
+    "w": 320,
+    "h": 57,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 289,
+    "b": 1472,
+    "x": 0,
+    "w": 320,
+    "h": 1183,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 494,
+    "b": 568,
+    "x": 0,
+    "w": 320,
+    "h": 74,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 57,
+    "b": 289,
+    "x": 0,
+    "w": 320,
+    "h": 232,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 334,
+    "b": 391,
+    "x": 0,
+    "w": 320,
+    "h": 57,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 401,
+    "b": 424,
+    "x": 16,
+    "w": 288,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 67,
+    "b": 111,
+    "x": 194,
+    "w": 116,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 1332,
+    "b": 1397,
+    "x": 0,
+    "w": 320,
+    "h": 65,
+    "pos": "static",
+    "disp": "flex"
+   }
+  },
+  "L1": {
+   "vw": 320,
+   "vh": 568,
+   "sy": 300,
+   "docH": 1472,
+   "overflowX": 0,
+   "viewer": {
+    "y": 0,
+    "b": 232,
+    "x": 0,
+    "w": 320,
+    "h": 232,
+    "pos": "sticky",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 0,
+    "b": 232,
+    "x": 0,
+    "w": 320,
+    "h": 232,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": -300,
+    "b": -243,
+    "x": 0,
+    "w": 320,
+    "h": 57,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": -11,
+    "b": 1172,
+    "x": 0,
+    "w": 320,
+    "h": 1183,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 494,
+    "b": 568,
+    "x": 0,
+    "w": 320,
+    "h": 74,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 0,
+    "b": 232,
+    "x": 0,
+    "w": 320,
+    "h": 232,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 34,
+    "b": 91,
+    "x": 0,
+    "w": 320,
+    "h": 57,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 101,
+    "b": 124,
+    "x": 16,
+    "w": 288,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 10,
+    "b": 54,
+    "x": 194,
+    "w": 116,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 1032,
+    "b": 1097,
+    "x": 0,
+    "w": 320,
+    "h": 65,
+    "pos": "static",
+    "disp": "flex"
+   }
+  },
+  "L2": {
+   "vw": 320,
+   "vh": 568,
+   "sy": 904,
+   "docH": 1472,
+   "overflowX": 0,
+   "viewer": {
+    "y": 0,
+    "b": 232,
+    "x": 0,
+    "w": 320,
+    "h": 232,
+    "pos": "sticky",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 0,
+    "b": 232,
+    "x": 0,
+    "w": 320,
+    "h": 232,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": -904,
+    "b": -847,
+    "x": 0,
+    "w": 320,
+    "h": 57,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": -615,
+    "b": 568,
+    "x": 0,
+    "w": 320,
+    "h": 1183,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 494,
+    "b": 568,
+    "x": 0,
+    "w": 320,
+    "h": 74,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 0,
+    "b": 232,
+    "x": 0,
+    "w": 320,
+    "h": 232,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": -570,
+    "b": -513,
+    "x": 0,
+    "w": 320,
+    "h": 57,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": -503,
+    "b": -480,
+    "x": 16,
+    "w": 288,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 10,
+    "b": 54,
+    "x": 194,
+    "w": 116,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 428,
+    "b": 493,
+    "x": 0,
+    "w": 320,
+    "h": 65,
+    "pos": "static",
+    "disp": "flex"
+   }
+  }
+ },
+ "320x568-libre": {
+  "free": 205,
+  "vh": 568,
+  "stageH": 232
+ },
+ "320x568-small-inicio": [],
+ "320x568-F003-p1": {
+  "toast": {
+   "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+   "x": 8,
+   "y": 62,
+   "w": 304,
+   "h": 81,
+   "xBtn": [
+    44,
+    44
+   ]
+  },
+  "overlaps": [],
+  "stageB": 232,
+  "mbarY": 494
+ },
+ "320x568-aviso-largo": {
+  "tl": [
+   {
+    "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+    "x": 8,
+    "y": 62,
+    "w": 304,
+    "h": 300,
+    "xBtn": [
+     44,
+     44
+    ]
+   }
+  ],
+  "vh": 568,
+  "stage": {
+   "y": 0,
+   "b": 232,
+   "x": 0,
+   "w": 320,
+   "h": 232,
+   "pos": "absolute",
+   "disp": "block"
+  },
+  "mbar": {
+   "y": 494,
+   "b": 568,
+   "x": 0,
+   "w": 320,
+   "h": 74,
+   "pos": "fixed",
+   "disp": "grid"
+  }
+ },
+ "320x568-F008-p1": [
+  {
+   "text": "L 9.1 m",
+   "x": 100,
+   "r": 155,
+   "y": 184,
+   "b": 206,
+   "cut": false
+  },
+  {
+   "text": "W 2.7 m",
+   "x": 161,
+   "r": 225,
+   "y": 185,
+   "b": 207,
+   "cut": false
+  },
+  {
+   "text": "H 3.49 m",
+   "x": 129,
+   "r": 198,
+   "y": 156,
+   "b": 178,
+   "cut": false
+  },
+  {
+   "text": "Body 7.1 m",
+   "x": 104,
+   "r": 183,
+   "y": 128,
+   "b": 150,
+   "cut": false
+  }
+ ],
+ "320x568-resumen": {
+  "overflowX": 0,
+  "imgs": [
+   [
+    256,
+    160,
+    880
+   ],
+   [
+    125,
+    78,
+    880
+   ],
+   [
+    125,
+    78,
+    880
+   ]
+  ],
+  "number": "KZ-WMRCE24",
+  "total": "€104,600",
+  "wide": 0,
+  "bar": "Order"
+ },
+ "320x568-small-compare": [
+  {
+   "nm": "Save current configuration her",
+   "w": 271,
+   "h": 44,
+   "off": true
+  }
+ ],
+ "320x568-F003-p2": {
+  "toast": {
+   "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+   "x": 8,
+   "y": 62,
+   "w": 304,
+   "h": 81,
+   "xBtn": [
+    44,
+    44
+   ]
+  },
+  "overlaps": [],
+  "stageB": 232,
+  "mbarY": 494
+ },
+ "320x568-F008-p2": [
+  {
+   "text": "L 9.1 m",
+   "x": 100,
+   "r": 155,
+   "y": 184,
+   "b": 206,
+   "cut": false
+  },
+  {
+   "text": "W 2.7 m",
+   "x": 161,
+   "r": 225,
+   "y": 185,
+   "b": 207,
+   "cut": false
+  },
+  {
+   "text": "H 3.49 m",
+   "x": 129,
+   "r": 198,
+   "y": 156,
+   "b": 178,
+   "cut": false
+  },
+  {
+   "text": "Body 7.1 m",
+   "x": 104,
+   "r": 183,
+   "y": 128,
+   "b": 150,
+   "cut": false
+  }
+ ],
+ "360x740-layout": {
+  "L0": {
+   "vw": 360,
+   "vh": 740,
+   "sy": 0,
+   "docH": 1409,
+   "overflowX": 0,
+   "viewer": {
+    "y": 57,
+    "b": 323,
+    "x": 0,
+    "w": 360,
+    "h": 266,
+    "pos": "sticky",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 57,
+    "b": 323,
+    "x": 0,
+    "w": 360,
+    "h": 266,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": 0,
+    "b": 57,
+    "x": 0,
+    "w": 360,
+    "h": 57,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 323,
+    "b": 1409,
+    "x": 0,
+    "w": 360,
+    "h": 1086,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 666,
+    "b": 740,
+    "x": 0,
+    "w": 360,
+    "h": 74,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 57,
+    "b": 323,
+    "x": 0,
+    "w": 360,
+    "h": 266,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 368,
+    "b": 425,
+    "x": 0,
+    "w": 360,
+    "h": 57,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 435,
+    "b": 458,
+    "x": 16,
+    "w": 328,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 67,
+    "b": 111,
+    "x": 234,
+    "w": 116,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 1269,
+    "b": 1334,
+    "x": 0,
+    "w": 360,
+    "h": 65,
+    "pos": "static",
+    "disp": "flex"
+   }
+  },
+  "L1": {
+   "vw": 360,
+   "vh": 740,
+   "sy": 300,
+   "docH": 1409,
+   "overflowX": 0,
+   "viewer": {
+    "y": 0,
+    "b": 266,
+    "x": 0,
+    "w": 360,
+    "h": 266,
+    "pos": "sticky",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 0,
+    "b": 266,
+    "x": 0,
+    "w": 360,
+    "h": 266,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": -300,
+    "b": -243,
+    "x": 0,
+    "w": 360,
+    "h": 57,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 23,
+    "b": 1109,
+    "x": 0,
+    "w": 360,
+    "h": 1086,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 666,
+    "b": 740,
+    "x": 0,
+    "w": 360,
+    "h": 74,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 0,
+    "b": 266,
+    "x": 0,
+    "w": 360,
+    "h": 266,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 68,
+    "b": 125,
+    "x": 0,
+    "w": 360,
+    "h": 57,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 135,
+    "b": 158,
+    "x": 16,
+    "w": 328,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 10,
+    "b": 54,
+    "x": 234,
+    "w": 116,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 969,
+    "b": 1034,
+    "x": 0,
+    "w": 360,
+    "h": 65,
+    "pos": "static",
+    "disp": "flex"
+   }
+  },
+  "L2": {
+   "vw": 360,
+   "vh": 740,
+   "sy": 669,
+   "docH": 1409,
+   "overflowX": 0,
+   "viewer": {
+    "y": 0,
+    "b": 266,
+    "x": 0,
+    "w": 360,
+    "h": 266,
+    "pos": "sticky",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 0,
+    "b": 266,
+    "x": 0,
+    "w": 360,
+    "h": 266,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": -669,
+    "b": -612,
+    "x": 0,
+    "w": 360,
+    "h": 57,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": -346,
+    "b": 740,
+    "x": 0,
+    "w": 360,
+    "h": 1086,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 666,
+    "b": 740,
+    "x": 0,
+    "w": 360,
+    "h": 74,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 0,
+    "b": 266,
+    "x": 0,
+    "w": 360,
+    "h": 266,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": -301,
+    "b": -244,
+    "x": 0,
+    "w": 360,
+    "h": 57,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": -234,
+    "b": -211,
+    "x": 16,
+    "w": 328,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 10,
+    "b": 54,
+    "x": 234,
+    "w": 116,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 600,
+    "b": 665,
+    "x": 0,
+    "w": 360,
+    "h": 65,
+    "pos": "static",
+    "disp": "flex"
+   }
+  }
+ },
+ "360x740-libre": {
+  "free": 343,
+  "vh": 740,
+  "stageH": 266
+ },
+ "360x740-small-inicio": [],
+ "360x740-F003-p1": {
+  "toast": {
+   "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+   "x": 8,
+   "y": 62,
+   "w": 344,
+   "h": 62,
+   "xBtn": [
+    44,
+    44
+   ]
+  },
+  "overlaps": [],
+  "stageB": 266,
+  "mbarY": 666
+ },
+ "360x740-aviso-largo": {
+  "tl": [
+   {
+    "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+    "x": 8,
+    "y": 62,
+    "w": 344,
+    "h": 263,
+    "xBtn": [
+     44,
+     44
+    ]
+   }
+  ],
+  "vh": 740,
+  "stage": {
+   "y": 0,
+   "b": 266,
+   "x": 0,
+   "w": 360,
+   "h": 266,
+   "pos": "absolute",
+   "disp": "block"
+  },
+  "mbar": {
+   "y": 666,
+   "b": 740,
+   "x": 0,
+   "w": 360,
+   "h": 74,
+   "pos": "fixed",
+   "disp": "grid"
+  }
+ },
+ "360x740-F008-p1": [
+  {
+   "text": "L 9.1 m",
+   "x": 109,
+   "r": 164,
+   "y": 205,
+   "b": 227,
+   "cut": false
+  },
+  {
+   "text": "W 2.7 m",
+   "x": 186,
+   "r": 250,
+   "y": 212,
+   "b": 234,
+   "cut": false
+  },
+  {
+   "text": "H 3.49 m",
+   "x": 147,
+   "r": 215,
+   "y": 177,
+   "b": 199,
+   "cut": false
+  },
+  {
+   "text": "Body 7.1 m",
+   "x": 115,
+   "r": 194,
+   "y": 134,
+   "b": 156,
+   "cut": false
+  }
+ ],
+ "360x740-resumen": {
+  "overflowX": 0,
+  "imgs": [
+   [
+    296,
+    185,
+    880
+   ],
+   [
+    145,
+    91,
+    880
+   ],
+   [
+    145,
+    91,
+    880
+   ]
+  ],
+  "number": "KZ-WMRCE24",
+  "total": "€104,600",
+  "wide": 0,
+  "bar": "Order"
+ },
+ "360x740-small-compare": [],
+ "360x740-F003-p2": {
+  "toast": {
+   "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+   "x": 8,
+   "y": 62,
+   "w": 344,
+   "h": 62,
+   "xBtn": [
+    44,
+    44
+   ]
+  },
+  "overlaps": [],
+  "stageB": 266,
+  "mbarY": 666
+ },
+ "360x740-F008-p2": [
+  {
+   "text": "L 9.1 m",
+   "x": 109,
+   "r": 164,
+   "y": 205,
+   "b": 227,
+   "cut": false
+  },
+  {
+   "text": "W 2.7 m",
+   "x": 186,
+   "r": 250,
+   "y": 212,
+   "b": 234,
+   "cut": false
+  },
+  {
+   "text": "H 3.49 m",
+   "x": 147,
+   "r": 215,
+   "y": 177,
+   "b": 199,
+   "cut": false
+  },
+  {
+   "text": "Body 7.1 m",
+   "x": 115,
+   "r": 194,
+   "y": 134,
+   "b": 156,
+   "cut": false
+  }
+ ],
+ "390x844-layout": {
+  "L0": {
+   "vw": 390,
+   "vh": 844,
+   "sy": 0,
+   "docH": 1342,
+   "overflowX": 0,
+   "viewer": {
+    "y": 57,
+    "b": 361,
+    "x": 0,
+    "w": 390,
+    "h": 304,
+    "pos": "sticky",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 57,
+    "b": 361,
+    "x": 0,
+    "w": 390,
+    "h": 304,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": 0,
+    "b": 57,
+    "x": 0,
+    "w": 390,
+    "h": 57,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 361,
+    "b": 1342,
+    "x": 0,
+    "w": 390,
+    "h": 981,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 770,
+    "b": 844,
+    "x": 0,
+    "w": 390,
+    "h": 74,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 57,
+    "b": 361,
+    "x": 0,
+    "w": 390,
+    "h": 304,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 406,
+    "b": 463,
+    "x": 0,
+    "w": 390,
+    "h": 57,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 473,
+    "b": 495,
+    "x": 16,
+    "w": 358,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 67,
+    "b": 111,
+    "x": 264,
+    "w": 116,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 1202,
+    "b": 1267,
+    "x": 0,
+    "w": 390,
+    "h": 65,
+    "pos": "static",
+    "disp": "flex"
+   }
+  },
+  "L1": {
+   "vw": 390,
+   "vh": 844,
+   "sy": 300,
+   "docH": 1342,
+   "overflowX": 0,
+   "viewer": {
+    "y": 0,
+    "b": 304,
+    "x": 0,
+    "w": 390,
+    "h": 304,
+    "pos": "sticky",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 0,
+    "b": 304,
+    "x": 0,
+    "w": 390,
+    "h": 304,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": -300,
+    "b": -243,
+    "x": 0,
+    "w": 390,
+    "h": 57,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 61,
+    "b": 1042,
+    "x": 0,
+    "w": 390,
+    "h": 981,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 770,
+    "b": 844,
+    "x": 0,
+    "w": 390,
+    "h": 74,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 0,
+    "b": 304,
+    "x": 0,
+    "w": 390,
+    "h": 304,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 106,
+    "b": 163,
+    "x": 0,
+    "w": 390,
+    "h": 57,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 173,
+    "b": 195,
+    "x": 16,
+    "w": 358,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 10,
+    "b": 54,
+    "x": 264,
+    "w": 116,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 902,
+    "b": 967,
+    "x": 0,
+    "w": 390,
+    "h": 65,
+    "pos": "static",
+    "disp": "flex"
+   }
+  },
+  "L2": {
+   "vw": 390,
+   "vh": 844,
+   "sy": 498,
+   "docH": 1342,
+   "overflowX": 0,
+   "viewer": {
+    "y": 0,
+    "b": 304,
+    "x": 0,
+    "w": 390,
+    "h": 304,
+    "pos": "sticky",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 0,
+    "b": 304,
+    "x": 0,
+    "w": 390,
+    "h": 304,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": -498,
+    "b": -441,
+    "x": 0,
+    "w": 390,
+    "h": 57,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": -137,
+    "b": 844,
+    "x": 0,
+    "w": 390,
+    "h": 981,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 770,
+    "b": 844,
+    "x": 0,
+    "w": 390,
+    "h": 74,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 0,
+    "b": 304,
+    "x": 0,
+    "w": 390,
+    "h": 304,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": -92,
+    "b": -35,
+    "x": 0,
+    "w": 390,
+    "h": 57,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": -25,
+    "b": -3,
+    "x": 16,
+    "w": 358,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 10,
+    "b": 54,
+    "x": 264,
+    "w": 116,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 704,
+    "b": 769,
+    "x": 0,
+    "w": 390,
+    "h": 65,
+    "pos": "static",
+    "disp": "flex"
+   }
+  }
+ },
+ "390x844-libre": {
+  "free": 409,
+  "vh": 844,
+  "stageH": 304
+ },
+ "390x844-small-inicio": [],
+ "390x844-F003-p1": {
+  "toast": {
+   "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+   "x": 8,
+   "y": 62,
+   "w": 374,
+   "h": 62,
+   "xBtn": [
+    44,
+    44
+   ]
+  },
+  "overlaps": [],
+  "stageB": 304,
+  "mbarY": 770
+ },
+ "390x844-aviso-largo": {
+  "tl": [
+   {
+    "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+    "x": 8,
+    "y": 62,
+    "w": 374,
+    "h": 244,
+    "xBtn": [
+     44,
+     44
+    ]
+   }
+  ],
+  "vh": 844,
+  "stage": {
+   "y": 0,
+   "b": 304,
+   "x": 0,
+   "w": 390,
+   "h": 304,
+   "pos": "absolute",
+   "disp": "block"
+  },
+  "mbar": {
+   "y": 770,
+   "b": 844,
+   "x": 0,
+   "w": 390,
+   "h": 74,
+   "pos": "fixed",
+   "disp": "grid"
+  }
+ },
+ "390x844-F008-p1": [
+  {
+   "text": "L 9.1 m",
+   "x": 102,
+   "r": 157,
+   "y": 219,
+   "b": 241,
+   "cut": false
+  },
+  {
+   "text": "W 2.7 m",
+   "x": 210,
+   "r": 274,
+   "y": 242,
+   "b": 264,
+   "cut": false
+  },
+  {
+   "text": "H 3.49 m",
+   "x": 163,
+   "r": 232,
+   "y": 208,
+   "b": 230,
+   "cut": false
+  },
+  {
+   "text": "Body 7.1 m",
+   "x": 119,
+   "r": 198,
+   "y": 139,
+   "b": 161,
+   "cut": false
+  }
+ ],
+ "390x844-resumen": {
+  "overflowX": 0,
+  "imgs": [
+   [
+    326,
+    204,
+    880
+   ],
+   [
+    160,
+    100,
+    880
+   ],
+   [
+    160,
+    100,
+    880
+   ]
+  ],
+  "number": "KZ-WMRCE24",
+  "total": "€104,600",
+  "wide": 0,
+  "bar": "Order"
+ },
+ "390x844-small-compare": [],
+ "390x844-F003-p2": {
+  "toast": {
+   "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+   "x": 8,
+   "y": 62,
+   "w": 374,
+   "h": 62,
+   "xBtn": [
+    44,
+    44
+   ]
+  },
+  "overlaps": [],
+  "stageB": 304,
+  "mbarY": 770
+ },
+ "390x844-F008-p2": [
+  {
+   "text": "L 9.1 m",
+   "x": 102,
+   "r": 157,
+   "y": 219,
+   "b": 241,
+   "cut": false
+  },
+  {
+   "text": "W 2.7 m",
+   "x": 210,
+   "r": 274,
+   "y": 242,
+   "b": 264,
+   "cut": false
+  },
+  {
+   "text": "H 3.49 m",
+   "x": 163,
+   "r": 232,
+   "y": 208,
+   "b": 230,
+   "cut": false
+  },
+  {
+   "text": "Body 7.1 m",
+   "x": 119,
+   "r": 198,
+   "y": 139,
+   "b": 161,
+   "cut": false
+  }
+ ],
+ "412x915-layout": {
+  "L0": {
+   "vw": 412,
+   "vh": 915,
+   "sy": 0,
+   "docH": 1350,
+   "overflowX": 0,
+   "viewer": {
+    "y": 57,
+    "b": 386,
+    "x": 0,
+    "w": 412,
+    "h": 329,
+    "pos": "sticky",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 57,
+    "b": 386,
+    "x": 0,
+    "w": 412,
+    "h": 329,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": 0,
+    "b": 57,
+    "x": 0,
+    "w": 412,
+    "h": 57,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 386,
+    "b": 1350,
+    "x": 0,
+    "w": 412,
+    "h": 963,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 841,
+    "b": 915,
+    "x": 0,
+    "w": 412,
+    "h": 74,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 57,
+    "b": 386,
+    "x": 0,
+    "w": 412,
+    "h": 329,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 431,
+    "b": 488,
+    "x": 0,
+    "w": 412,
+    "h": 57,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 498,
+    "b": 521,
+    "x": 16,
+    "w": 380,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 67,
+    "b": 111,
+    "x": 286,
+    "w": 116,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 1210,
+    "b": 1275,
+    "x": 0,
+    "w": 412,
+    "h": 65,
+    "pos": "static",
+    "disp": "flex"
+   }
+  },
+  "L1": {
+   "vw": 412,
+   "vh": 915,
+   "sy": 300,
+   "docH": 1350,
+   "overflowX": 0,
+   "viewer": {
+    "y": 0,
+    "b": 329,
+    "x": 0,
+    "w": 412,
+    "h": 329,
+    "pos": "sticky",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 0,
+    "b": 329,
+    "x": 0,
+    "w": 412,
+    "h": 329,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": -300,
+    "b": -243,
+    "x": 0,
+    "w": 412,
+    "h": 57,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 86,
+    "b": 1050,
+    "x": 0,
+    "w": 412,
+    "h": 963,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 841,
+    "b": 915,
+    "x": 0,
+    "w": 412,
+    "h": 74,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 0,
+    "b": 329,
+    "x": 0,
+    "w": 412,
+    "h": 329,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 131,
+    "b": 188,
+    "x": 0,
+    "w": 412,
+    "h": 57,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 198,
+    "b": 221,
+    "x": 16,
+    "w": 380,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 10,
+    "b": 54,
+    "x": 286,
+    "w": 116,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 910,
+    "b": 975,
+    "x": 0,
+    "w": 412,
+    "h": 65,
+    "pos": "static",
+    "disp": "flex"
+   }
+  },
+  "L2": {
+   "vw": 412,
+   "vh": 915,
+   "sy": 435,
+   "docH": 1350,
+   "overflowX": 0,
+   "viewer": {
+    "y": 0,
+    "b": 329,
+    "x": 0,
+    "w": 412,
+    "h": 329,
+    "pos": "sticky",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 0,
+    "b": 329,
+    "x": 0,
+    "w": 412,
+    "h": 329,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": -435,
+    "b": -378,
+    "x": 0,
+    "w": 412,
+    "h": 57,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": -49,
+    "b": 915,
+    "x": 0,
+    "w": 412,
+    "h": 963,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 841,
+    "b": 915,
+    "x": 0,
+    "w": 412,
+    "h": 74,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 0,
+    "b": 329,
+    "x": 0,
+    "w": 412,
+    "h": 329,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": -4,
+    "b": 53,
+    "x": 0,
+    "w": 412,
+    "h": 57,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 63,
+    "b": 86,
+    "x": 16,
+    "w": 380,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 10,
+    "b": 54,
+    "x": 286,
+    "w": 116,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 775,
+    "b": 840,
+    "x": 0,
+    "w": 412,
+    "h": 65,
+    "pos": "static",
+    "disp": "flex"
+   }
+  }
+ },
+ "412x915-libre": {
+  "free": 455,
+  "vh": 915,
+  "stageH": 329
+ },
+ "412x915-small-inicio": [],
+ "412x915-F003-p1": {
+  "toast": {
+   "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+   "x": 8,
+   "y": 62,
+   "w": 396,
+   "h": 62,
+   "xBtn": [
+    44,
+    44
+   ]
+  },
+  "overlaps": [],
+  "stageB": 329,
+  "mbarY": 841
+ },
+ "412x915-aviso-largo": {
+  "tl": [
+   {
+    "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+    "x": 8,
+    "y": 62,
+    "w": 396,
+    "h": 225,
+    "xBtn": [
+     44,
+     44
+    ]
+   }
+  ],
+  "vh": 915,
+  "stage": {
+   "y": 0,
+   "b": 329,
+   "x": 0,
+   "w": 412,
+   "h": 329,
+   "pos": "absolute",
+   "disp": "block"
+  },
+  "mbar": {
+   "y": 841,
+   "b": 915,
+   "x": 0,
+   "w": 412,
+   "h": 74,
+   "pos": "fixed",
+   "disp": "grid"
+  }
+ },
+ "412x915-F008-p1": [
+  {
+   "text": "L 9.1 m",
+   "x": 106,
+   "r": 161,
+   "y": 234,
+   "b": 256,
+   "cut": false
+  },
+  {
+   "text": "W 2.7 m",
+   "x": 226,
+   "r": 290,
+   "y": 262,
+   "b": 284,
+   "cut": false
+  },
+  {
+   "text": "H 3.49 m",
+   "x": 167,
+   "r": 235,
+   "y": 221,
+   "b": 243,
+   "cut": false
+  },
+  {
+   "text": "Body 7.1 m",
+   "x": 122,
+   "r": 201,
+   "y": 142,
+   "b": 164,
+   "cut": false
+  }
+ ],
+ "412x915-resumen": {
+  "overflowX": 0,
+  "imgs": [
+   [
+    348,
+    218,
+    880
+   ],
+   [
+    171,
+    107,
+    880
+   ],
+   [
+    171,
+    107,
+    880
+   ]
+  ],
+  "number": "KZ-WMRCE24",
+  "total": "€104,600",
+  "wide": 0,
+  "bar": "Order"
+ },
+ "412x915-small-compare": [],
+ "412x915-F003-p2": {
+  "toast": {
+   "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+   "x": 8,
+   "y": 68,
+   "w": 396,
+   "h": 62,
+   "xBtn": [
+    44,
+    44
+   ]
+  },
+  "overlaps": [],
+  "stageB": 329,
+  "mbarY": 841
+ },
+ "412x915-F008-p2": [
+  {
+   "text": "L 9.1 m",
+   "x": 106,
+   "r": 161,
+   "y": 234,
+   "b": 256,
+   "cut": false
+  },
+  {
+   "text": "W 2.7 m",
+   "x": 226,
+   "r": 290,
+   "y": 262,
+   "b": 284,
+   "cut": false
+  },
+  {
+   "text": "H 3.49 m",
+   "x": 167,
+   "r": 235,
+   "y": 221,
+   "b": 243,
+   "cut": false
+  },
+  {
+   "text": "Body 7.1 m",
+   "x": 122,
+   "r": 201,
+   "y": 142,
+   "b": 164,
+   "cut": false
+  }
+ ],
+ "iPhone13-layout": {
+  "L0": {
+   "vw": 390,
+   "vh": 664,
+   "sy": 0,
+   "docH": 1237,
+   "overflowX": 0,
+   "viewer": {
+    "y": 57,
+    "b": 296,
+    "x": 0,
+    "w": 390,
+    "h": 239,
+    "pos": "sticky",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 57,
+    "b": 296,
+    "x": 0,
+    "w": 390,
+    "h": 239,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": 0,
+    "b": 57,
+    "x": 0,
+    "w": 390,
+    "h": 57,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 296,
+    "b": 1237,
+    "x": 0,
+    "w": 390,
+    "h": 941,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 590,
+    "b": 664,
+    "x": 0,
+    "w": 390,
+    "h": 74,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 57,
+    "b": 296,
+    "x": 0,
+    "w": 390,
+    "h": 239,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 341,
+    "b": 398,
+    "x": 0,
+    "w": 390,
+    "h": 57,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 408,
+    "b": 431,
+    "x": 16,
+    "w": 358,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 67,
+    "b": 111,
+    "x": 264,
+    "w": 116,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 1097,
+    "b": 1162,
+    "x": 0,
+    "w": 390,
+    "h": 65,
+    "pos": "static",
+    "disp": "flex"
+   }
+  },
+  "L1": {
+   "vw": 390,
+   "vh": 664,
+   "sy": 300,
+   "docH": 1237,
+   "overflowX": 0,
+   "viewer": {
+    "y": 0,
+    "b": 239,
+    "x": 0,
+    "w": 390,
+    "h": 239,
+    "pos": "sticky",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 0,
+    "b": 239,
+    "x": 0,
+    "w": 390,
+    "h": 239,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": -300,
+    "b": -243,
+    "x": 0,
+    "w": 390,
+    "h": 57,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": -4,
+    "b": 937,
+    "x": 0,
+    "w": 390,
+    "h": 941,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 590,
+    "b": 664,
+    "x": 0,
+    "w": 390,
+    "h": 74,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 0,
+    "b": 239,
+    "x": 0,
+    "w": 390,
+    "h": 239,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 41,
+    "b": 98,
+    "x": 0,
+    "w": 390,
+    "h": 57,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 108,
+    "b": 131,
+    "x": 16,
+    "w": 358,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 10,
+    "b": 54,
+    "x": 264,
+    "w": 116,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 797,
+    "b": 862,
+    "x": 0,
+    "w": 390,
+    "h": 65,
+    "pos": "static",
+    "disp": "flex"
+   }
+  },
+  "L2": {
+   "vw": 390,
+   "vh": 664,
+   "sy": 573,
+   "docH": 1237,
+   "overflowX": 0,
+   "viewer": {
+    "y": 0,
+    "b": 239,
+    "x": 0,
+    "w": 390,
+    "h": 239,
+    "pos": "sticky",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 0,
+    "b": 239,
+    "x": 0,
+    "w": 390,
+    "h": 239,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": -573,
+    "b": -516,
+    "x": 0,
+    "w": 390,
+    "h": 57,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": -277,
+    "b": 664,
+    "x": 0,
+    "w": 390,
+    "h": 941,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 590,
+    "b": 664,
+    "x": 0,
+    "w": 390,
+    "h": 74,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 0,
+    "b": 239,
+    "x": 0,
+    "w": 390,
+    "h": 239,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": -232,
+    "b": -175,
+    "x": 0,
+    "w": 390,
+    "h": 57,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": -165,
+    "b": -142,
+    "x": 16,
+    "w": 358,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 10,
+    "b": 54,
+    "x": 264,
+    "w": 116,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 524,
+    "b": 589,
+    "x": 0,
+    "w": 390,
+    "h": 65,
+    "pos": "static",
+    "disp": "flex"
+   }
+  }
+ },
+ "iPhone13-libre": {
+  "free": 294,
+  "vh": 664,
+  "stageH": 239
+ },
+ "iPhone13-small-inicio": [],
+ "iPhone13-F003-p1": {
+  "toast": {
+   "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+   "x": 8,
+   "y": 62,
+   "w": 374,
+   "h": 62,
+   "xBtn": [
+    44,
+    44
+   ]
+  },
+  "overlaps": [
+   {
+    "id": "opt-rear_unit-tailgate",
+    "tapa": 9,
+    "alto": 155
+   },
+   {
+    "id": "opt-rear_unit-reloading_auger",
+    "tapa": 9,
+    "alto": 155
+   }
+  ],
+  "stageB": 239,
+  "mbarY": 590
+ },
+ "iPhone13-aviso-largo": {
+  "tl": [
+   {
+    "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+    "x": 8,
+    "y": 62,
+    "w": 374,
+    "h": 244,
+    "xBtn": [
+     44,
+     44
+    ]
+   }
+  ],
+  "vh": 664,
+  "stage": {
+   "y": 0,
+   "b": 239,
+   "x": 0,
+   "w": 390,
+   "h": 239,
+   "pos": "absolute",
+   "disp": "block"
+  },
+  "mbar": {
+   "y": 590,
+   "b": 664,
+   "x": 0,
+   "w": 390,
+   "h": 74,
+   "pos": "fixed",
+   "disp": "grid"
+  }
+ },
+ "iPhone13-F008-p1": [
+  {
+   "text": "L 9.1 m",
+   "x": 28,
+   "r": 83,
+   "y": 151,
+   "b": 173,
+   "cut": false
+  },
+  {
+   "text": "W 2.7 m",
+   "x": 137,
+   "r": 201,
+   "y": 175,
+   "b": 197,
+   "cut": false
+  },
+  {
+   "text": "H 3.49 m",
+   "x": 89,
+   "r": 157,
+   "y": 139,
+   "b": 161,
+   "cut": false
+  },
+  {
+   "text": "Body 7.1 m",
+   "x": 45,
+   "r": 124,
+   "y": 71,
+   "b": 93,
+   "cut": false
+  }
+ ],
+ "iPhone13-resumen": {
+  "overflowX": 0,
+  "imgs": [
+   [
+    326,
+    204,
+    880
+   ],
+   [
+    160,
+    100,
+    880
+   ],
+   [
+    160,
+    100,
+    880
+   ]
+  ],
+  "number": "KZ-WMRCE24",
+  "total": "€104,600",
+  "wide": 0,
+  "bar": "Order"
+ },
+ "iPhone13-small-compare": [],
+ "iPhone13-F003-p2": {
+  "toast": {
+   "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+   "x": 8,
+   "y": 62,
+   "w": 374,
+   "h": 62,
+   "xBtn": [
+    44,
+    44
+   ]
+  },
+  "overlaps": [
+   {
+    "id": "opt-rear_unit-tailgate",
+    "tapa": 9,
+    "alto": 155
+   },
+   {
+    "id": "opt-rear_unit-reloading_auger",
+    "tapa": 9,
+    "alto": 155
+   }
+  ],
+  "stageB": 239,
+  "mbarY": 590
+ },
+ "iPhone13-F008-p2": [
+  {
+   "text": "L 9.1 m",
+   "x": 28,
+   "r": 83,
+   "y": 151,
+   "b": 173,
+   "cut": false
+  },
+  {
+   "text": "W 2.7 m",
+   "x": 137,
+   "r": 201,
+   "y": 175,
+   "b": 197,
+   "cut": false
+  },
+  {
+   "text": "H 3.49 m",
+   "x": 89,
+   "r": 157,
+   "y": 139,
+   "b": 161,
+   "cut": false
+  },
+  {
+   "text": "Body 7.1 m",
+   "x": 45,
+   "r": 124,
+   "y": 71,
+   "b": 93,
+   "cut": false
+  }
+ ],
+ "apaisado-844x390-layout": {
+  "L0": {
+   "vw": 844,
+   "vh": 390,
+   "sy": 0,
+   "docH": 390,
+   "overflowX": 0,
+   "viewer": {
+    "y": 47,
+    "b": 390,
+    "x": 0,
+    "w": 490,
+    "h": 343,
+    "pos": "relative",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 47,
+    "b": 390,
+    "x": 0,
+    "w": 490,
+    "h": 343,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": 0,
+    "b": 47,
+    "x": 0,
+    "w": 844,
+    "h": 47,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 47,
+    "b": 390,
+    "x": 490,
+    "w": 354,
+    "h": 343,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 327,
+    "b": 390,
+    "x": 490,
+    "w": 354,
+    "h": 63,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 47,
+    "b": 390,
+    "x": 0,
+    "w": 490,
+    "h": 343,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 92,
+    "b": 141,
+    "x": 491,
+    "w": 353,
+    "h": 49,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 149,
+    "b": 172,
+    "x": 507,
+    "w": 321,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 57,
+    "b": 101,
+    "x": 436,
+    "w": 44,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "none"
+   }
+  },
+  "L1": {
+   "vw": 844,
+   "vh": 390,
+   "sy": 0,
+   "docH": 390,
+   "overflowX": 0,
+   "viewer": {
+    "y": 47,
+    "b": 390,
+    "x": 0,
+    "w": 490,
+    "h": 343,
+    "pos": "relative",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 47,
+    "b": 390,
+    "x": 0,
+    "w": 490,
+    "h": 343,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": 0,
+    "b": 47,
+    "x": 0,
+    "w": 844,
+    "h": 47,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 47,
+    "b": 390,
+    "x": 490,
+    "w": 354,
+    "h": 343,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 327,
+    "b": 390,
+    "x": 490,
+    "w": 354,
+    "h": 63,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 47,
+    "b": 390,
+    "x": 0,
+    "w": 490,
+    "h": 343,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 92,
+    "b": 141,
+    "x": 491,
+    "w": 353,
+    "h": 49,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 149,
+    "b": 172,
+    "x": 507,
+    "w": 321,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 57,
+    "b": 101,
+    "x": 436,
+    "w": 44,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "none"
+   }
+  },
+  "L2": {
+   "vw": 844,
+   "vh": 390,
+   "sy": 0,
+   "docH": 390,
+   "overflowX": 0,
+   "viewer": {
+    "y": 47,
+    "b": 390,
+    "x": 0,
+    "w": 490,
+    "h": 343,
+    "pos": "relative",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 47,
+    "b": 390,
+    "x": 0,
+    "w": 490,
+    "h": 343,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": 0,
+    "b": 47,
+    "x": 0,
+    "w": 844,
+    "h": 47,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 47,
+    "b": 390,
+    "x": 490,
+    "w": 354,
+    "h": 343,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 327,
+    "b": 390,
+    "x": 490,
+    "w": 354,
+    "h": 63,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 47,
+    "b": 390,
+    "x": 0,
+    "w": 490,
+    "h": 343,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 92,
+    "b": 141,
+    "x": 491,
+    "w": 353,
+    "h": 49,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 149,
+    "b": 172,
+    "x": 507,
+    "w": 321,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 57,
+    "b": 101,
+    "x": 436,
+    "w": 44,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "none"
+   }
+  }
+ },
+ "apaisado-844x390-libre": {
+  "free": -63,
+  "vh": 390,
+  "stageH": 343
+ },
+ "apaisado-844x390-small-inicio": [],
+ "apaisado-844x390-F003-p1": {
+  "toast": {
+   "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+   "x": 8,
+   "y": 55,
+   "w": 420,
+   "h": 62,
+   "xBtn": [
+    44,
+    44
+   ]
+  },
+  "overlaps": [],
+  "stageB": 390,
+  "mbarY": 327
+ },
+ "apaisado-844x390-aviso-largo": {
+  "tl": [
+   {
+    "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+    "x": 8,
+    "y": 55,
+    "w": 420,
+    "h": 206,
+    "xBtn": [
+     44,
+     44
+    ]
+   }
+  ],
+  "vh": 390,
+  "stage": {
+   "y": 47,
+   "b": 390,
+   "x": 0,
+   "w": 490,
+   "h": 343,
+   "pos": "absolute",
+   "disp": "block"
+  },
+  "mbar": {
+   "y": 327,
+   "b": 390,
+   "x": 490,
+   "w": 354,
+   "h": 63,
+   "pos": "fixed",
+   "disp": "grid"
+  }
+ },
+ "apaisado-844x390-F008-p1": [
+  {
+   "text": "L 9.1 m",
+   "x": 78,
+   "r": 133,
+   "y": 208,
+   "b": 230,
+   "cut": false
+  },
+  {
+   "text": "W 2.7 m",
+   "x": 245,
+   "r": 309,
+   "y": 249,
+   "b": 271,
+   "cut": false
+  },
+  {
+   "text": "H 3.49 m",
+   "x": 155,
+   "r": 223,
+   "y": 189,
+   "b": 211,
+   "cut": false
+  },
+  {
+   "text": "Body 7.1 m",
+   "x": 101,
+   "r": 180,
+   "y": 80,
+   "b": 102,
+   "cut": false
+  }
+ ],
+ "apaisado-844x390-resumen": {
+  "overflowX": 0,
+  "imgs": [
+   [
+    289,
+    181,
+    880
+   ],
+   [
+    142,
+    89,
+    880
+   ],
+   [
+    142,
+    89,
+    880
+   ]
+  ],
+  "number": "KZ-WMRCE24",
+  "total": "€104,600",
+  "wide": 0,
+  "bar": "Order"
+ },
+ "apaisado-844x390-small-compare": [],
+ "apaisado-740x360-layout": {
+  "L0": {
+   "vw": 740,
+   "vh": 360,
+   "sy": 0,
+   "docH": 360,
+   "overflowX": 0,
+   "viewer": {
+    "y": 47,
+    "b": 360,
+    "x": 0,
+    "w": 429,
+    "h": 313,
+    "pos": "relative",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 47,
+    "b": 360,
+    "x": 0,
+    "w": 429,
+    "h": 313,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": 0,
+    "b": 47,
+    "x": 0,
+    "w": 740,
+    "h": 47,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 47,
+    "b": 360,
+    "x": 429,
+    "w": 311,
+    "h": 313,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 297,
+    "b": 360,
+    "x": 429,
+    "w": 311,
+    "h": 63,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 47,
+    "b": 360,
+    "x": 0,
+    "w": 429,
+    "h": 313,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 92,
+    "b": 141,
+    "x": 430,
+    "w": 310,
+    "h": 49,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 149,
+    "b": 172,
+    "x": 446,
+    "w": 278,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 57,
+    "b": 101,
+    "x": 375,
+    "w": 44,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "none"
+   }
+  },
+  "L1": {
+   "vw": 740,
+   "vh": 360,
+   "sy": 0,
+   "docH": 360,
+   "overflowX": 0,
+   "viewer": {
+    "y": 47,
+    "b": 360,
+    "x": 0,
+    "w": 429,
+    "h": 313,
+    "pos": "relative",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 47,
+    "b": 360,
+    "x": 0,
+    "w": 429,
+    "h": 313,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": 0,
+    "b": 47,
+    "x": 0,
+    "w": 740,
+    "h": 47,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 47,
+    "b": 360,
+    "x": 429,
+    "w": 311,
+    "h": 313,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 297,
+    "b": 360,
+    "x": 429,
+    "w": 311,
+    "h": 63,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 47,
+    "b": 360,
+    "x": 0,
+    "w": 429,
+    "h": 313,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 92,
+    "b": 141,
+    "x": 430,
+    "w": 310,
+    "h": 49,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 149,
+    "b": 172,
+    "x": 446,
+    "w": 278,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 57,
+    "b": 101,
+    "x": 375,
+    "w": 44,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "none"
+   }
+  },
+  "L2": {
+   "vw": 740,
+   "vh": 360,
+   "sy": 0,
+   "docH": 360,
+   "overflowX": 0,
+   "viewer": {
+    "y": 47,
+    "b": 360,
+    "x": 0,
+    "w": 429,
+    "h": 313,
+    "pos": "relative",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 47,
+    "b": 360,
+    "x": 0,
+    "w": 429,
+    "h": 313,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": 0,
+    "b": 47,
+    "x": 0,
+    "w": 740,
+    "h": 47,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 47,
+    "b": 360,
+    "x": 429,
+    "w": 311,
+    "h": 313,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 297,
+    "b": 360,
+    "x": 429,
+    "w": 311,
+    "h": 63,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 47,
+    "b": 360,
+    "x": 0,
+    "w": 429,
+    "h": 313,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 92,
+    "b": 141,
+    "x": 430,
+    "w": 310,
+    "h": 49,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 149,
+    "b": 172,
+    "x": 446,
+    "w": 278,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 57,
+    "b": 101,
+    "x": 375,
+    "w": 44,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "none"
+   }
+  }
+ },
+ "apaisado-740x360-libre": {
+  "free": -63,
+  "vh": 360,
+  "stageH": 313
+ },
+ "apaisado-740x360-small-inicio": [],
+ "apaisado-740x360-F003-p1": {
+  "toast": {
+   "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+   "x": 8,
+   "y": 55,
+   "w": 359,
+   "h": 62,
+   "xBtn": [
+    44,
+    44
+   ]
+  },
+  "overlaps": [],
+  "stageB": 360,
+  "mbarY": 297
+ },
+ "apaisado-740x360-aviso-largo": {
+  "tl": [
+   {
+    "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+    "x": 8,
+    "y": 55,
+    "w": 359,
+    "h": 263,
+    "xBtn": [
+     44,
+     44
+    ]
+   }
+  ],
+  "vh": 360,
+  "stage": {
+   "y": 47,
+   "b": 360,
+   "x": 0,
+   "w": 429,
+   "h": 313,
+   "pos": "absolute",
+   "disp": "block"
+  },
+  "mbar": {
+   "y": 297,
+   "b": 360,
+   "x": 429,
+   "w": 311,
+   "h": 63,
+   "pos": "fixed",
+   "disp": "grid"
+  }
+ },
+ "apaisado-740x360-F008-p1": [
+  {
+   "text": "L 9.1 m",
+   "x": 59,
+   "r": 114,
+   "y": 188,
+   "b": 210,
+   "cut": false
+  },
+  {
+   "text": "W 2.7 m",
+   "x": 209,
+   "r": 273,
+   "y": 225,
+   "b": 247,
+   "cut": false
+  },
+  {
+   "text": "H 3.49 m",
+   "x": 128,
+   "r": 197,
+   "y": 171,
+   "b": 193,
+   "cut": false
+  },
+  {
+   "text": "Body 7.1 m",
+   "x": 78,
+   "r": 158,
+   "y": 72,
+   "b": 94,
+   "cut": false
+  }
+ ],
+ "apaisado-740x360-resumen": {
+  "overflowX": 0,
+  "imgs": [
+   [
+    246,
+    154,
+    880
+   ],
+   [
+    120,
+    75,
+    880
+   ],
+   [
+    120,
+    75,
+    880
+   ]
+  ],
+  "number": "KZ-WMRCE24",
+  "total": "€104,600",
+  "wide": 0,
+  "bar": "Order"
+ },
+ "apaisado-740x360-small-compare": [],
+ "apaisado-568x320-layout": {
+  "L0": {
+   "vw": 568,
+   "vh": 320,
+   "sy": 0,
+   "docH": 320,
+   "overflowX": 0,
+   "viewer": {
+    "y": 47,
+    "b": 320,
+    "x": 0,
+    "w": 288,
+    "h": 273,
+    "pos": "relative",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 47,
+    "b": 320,
+    "x": 0,
+    "w": 288,
+    "h": 273,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": 0,
+    "b": 47,
+    "x": 0,
+    "w": 568,
+    "h": 47,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 47,
+    "b": 320,
+    "x": 288,
+    "w": 280,
+    "h": 273,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 257,
+    "b": 320,
+    "x": 288,
+    "w": 280,
+    "h": 63,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 47,
+    "b": 320,
+    "x": 0,
+    "w": 288,
+    "h": 273,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 92,
+    "b": 141,
+    "x": 289,
+    "w": 279,
+    "h": 49,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 149,
+    "b": 172,
+    "x": 305,
+    "w": 247,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 57,
+    "b": 101,
+    "x": 234,
+    "w": 44,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "none"
+   }
+  },
+  "L1": {
+   "vw": 568,
+   "vh": 320,
+   "sy": 0,
+   "docH": 320,
+   "overflowX": 0,
+   "viewer": {
+    "y": 47,
+    "b": 320,
+    "x": 0,
+    "w": 288,
+    "h": 273,
+    "pos": "relative",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 47,
+    "b": 320,
+    "x": 0,
+    "w": 288,
+    "h": 273,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": 0,
+    "b": 47,
+    "x": 0,
+    "w": 568,
+    "h": 47,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 47,
+    "b": 320,
+    "x": 288,
+    "w": 280,
+    "h": 273,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 257,
+    "b": 320,
+    "x": 288,
+    "w": 280,
+    "h": 63,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 47,
+    "b": 320,
+    "x": 0,
+    "w": 288,
+    "h": 273,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 92,
+    "b": 141,
+    "x": 289,
+    "w": 279,
+    "h": 49,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 149,
+    "b": 172,
+    "x": 305,
+    "w": 247,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 57,
+    "b": 101,
+    "x": 234,
+    "w": 44,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "none"
+   }
+  },
+  "L2": {
+   "vw": 568,
+   "vh": 320,
+   "sy": 0,
+   "docH": 320,
+   "overflowX": 0,
+   "viewer": {
+    "y": 47,
+    "b": 320,
+    "x": 0,
+    "w": 288,
+    "h": 273,
+    "pos": "relative",
+    "disp": "block"
+   },
+   "stage": {
+    "y": 47,
+    "b": 320,
+    "x": 0,
+    "w": 288,
+    "h": 273,
+    "pos": "absolute",
+    "disp": "block"
+   },
+   "topbar": {
+    "y": 0,
+    "b": 47,
+    "x": 0,
+    "w": 568,
+    "h": 47,
+    "pos": "relative",
+    "disp": "flex"
+   },
+   "panel": {
+    "y": 47,
+    "b": 320,
+    "x": 288,
+    "w": 280,
+    "h": 273,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "mbar": {
+    "y": 257,
+    "b": 320,
+    "x": 288,
+    "w": 280,
+    "h": 63,
+    "pos": "fixed",
+    "disp": "grid"
+   },
+   "tools": {
+    "y": 47,
+    "b": 320,
+    "x": 0,
+    "w": 288,
+    "h": 273,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "pricebox": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "block"
+   },
+   "stepsNav": {
+    "y": 92,
+    "b": 141,
+    "x": 289,
+    "w": 279,
+    "h": 49,
+    "pos": "static",
+    "disp": "flex"
+   },
+   "title": {
+    "y": 149,
+    "b": 172,
+    "x": 305,
+    "w": 247,
+    "h": 23,
+    "pos": "static",
+    "disp": "block"
+   },
+   "fab": {
+    "y": 57,
+    "b": 101,
+    "x": 234,
+    "w": 44,
+    "h": 44,
+    "pos": "absolute",
+    "disp": "flex"
+   },
+   "foot": {
+    "y": 0,
+    "b": 0,
+    "x": 0,
+    "w": 0,
+    "h": 0,
+    "pos": "static",
+    "disp": "none"
+   }
+  }
+ },
+ "apaisado-568x320-libre": {
+  "free": -63,
+  "vh": 320,
+  "stageH": 273
+ },
+ "apaisado-568x320-small-inicio": [],
+ "apaisado-568x320-F003-p1": {
+  "toast": {
+   "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+   "x": 8,
+   "y": 55,
+   "w": 218,
+   "h": 100,
+   "xBtn": [
+    44,
+    44
+   ]
+  },
+  "overlaps": [],
+  "stageB": 320,
+  "mbarY": 257
+ },
+ "apaisado-568x320-aviso-largo": {
+  "tl": [
+   {
+    "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+    "x": 8,
+    "y": 55,
+    "w": 218,
+    "h": 470,
+    "xBtn": [
+     44,
+     44
+    ]
+   }
+  ],
+  "vh": 320,
+  "stage": {
+   "y": 47,
+   "b": 320,
+   "x": 0,
+   "w": 288,
+   "h": 273,
+   "pos": "absolute",
+   "disp": "block"
+  },
+  "mbar": {
+   "y": 257,
+   "b": 320,
+   "x": 288,
+   "w": 280,
+   "h": 63,
+   "pos": "fixed",
+   "disp": "grid"
+  }
+ },
+ "apaisado-568x320-F008-p1": [
+  {
+   "text": "L 9.1 m",
+   "x": 22,
+   "r": 77,
+   "y": 161,
+   "b": 183,
+   "cut": false
+  },
+  {
+   "text": "W 2.7 m",
+   "x": 123,
+   "r": 187,
+   "y": 182,
+   "b": 204,
+   "cut": false
+  },
+  {
+   "text": "H 3.49 m",
+   "x": 83,
+   "r": 151,
+   "y": 150,
+   "b": 172,
+   "cut": false
+  },
+  {
+   "text": "Body 7.1 m",
+   "x": 39,
+   "r": 118,
+   "y": 87,
+   "b": 109,
+   "cut": false
+  }
+ ],
+ "apaisado-568x320-resumen": {
+  "overflowX": 0,
+  "imgs": [
+   [
+    215,
+    134,
+    880
+   ],
+   [
+    105,
+    65,
+    880
+   ],
+   [
+    105,
+    65,
+    880
+   ]
+  ],
+  "number": "KZ-WMRCE24",
+  "total": "€104,600",
+  "wide": 0,
+  "bar": "Order"
+ },
+ "apaisado-568x320-small-compare": []
+}

@@ -1,0 +1,302 @@
+{
+  "name": "21-r1-escritorio",
+  "checks": 402,
+  "failed": 14,
+  "seconds": 928,
+  "fails": [
+    {
+      "label": "[p1] F-019: ←×6 con foco en el visor gira la cámara",
+      "detail": {
+        "d": null
+      }
+    },
+    {
+      "label": "[p1] F-019: ↑×4 gira la cámara",
+      "detail": {
+        "d": null
+      }
+    },
+    {
+      "label": "[p1] F-019: «+» acerca",
+      "detail": {
+        "antes": null,
+        "despues": null
+      }
+    },
+    {
+      "label": "[p1] F-019: «−» aleja",
+      "detail": {
+        "antes": null,
+        "despues": null
+      }
+    },
+    {
+      "label": "[p1] F-020: el zoom hacia afuera tiene tope (≤ 96 m)",
+      "detail": {
+        "d": null
+      }
+    },
+    {
+      "label": "[p1] F-037: coherente con la regla nueva (cardanes pedidos a mano se conservan)",
+      "detail": {
+        "sel": {
+          "model": "TZP-22",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 32000
+      }
+    },
+    {
+      "label": "[p1] F-025: «Skip to summary» lleva a un destino visible",
+      "detail": {
+        "hash": "",
+        "active": "summary-heading",
+        "activeVisible": true,
+        "targetVisible": false
+      }
+    },
+    {
+      "label": "[p2] F-019: ←×6 con foco en el visor gira la cámara",
+      "detail": {
+        "d": null
+      }
+    },
+    {
+      "label": "[p2] F-019: ↑×4 gira la cámara",
+      "detail": {
+        "d": null
+      }
+    },
+    {
+      "label": "[p2] F-019: «+» acerca",
+      "detail": {
+        "antes": null,
+        "despues": null
+      }
+    },
+    {
+      "label": "[p2] F-019: «−» aleja",
+      "detail": {
+        "antes": null,
+        "despues": null
+      }
+    },
+    {
+      "label": "[p2] F-020: el zoom hacia afuera tiene tope (≤ 96 m)",
+      "detail": {
+        "d": null
+      }
+    },
+    {
+      "label": "[p2] F-037: coherente con la regla nueva (cardanes pedidos a mano se conservan)",
+      "detail": {
+        "sel": {
+          "model": "TZP-22",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 32000
+      }
+    },
+    {
+      "label": "[p2] F-025: «Skip to summary» lleva a un destino visible",
+      "detail": {
+        "hash": "",
+        "active": "summary-heading",
+        "activeVisible": true,
+        "targetVisible": false
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "[p1] F-002 duración del aviso",
+      "data": {
+        "words": 61,
+        "goneMs": 23720,
+        "hover": false
+      }
+    },
+    {
+      "text": "[p1] F-002: Escape con un aviso visible",
+      "data": {
+        "antes": 1,
+        "despues": 1
+      }
+    },
+    {
+      "text": "[p1] F-030 avisos",
+      "data": {
+        "alElegirEsparcidor": [],
+        "alVolver": []
+      }
+    },
+    {
+      "text": "[p1] F-040: aviso visible al cambiar de paso",
+      "data": [
+        "Shaft set added automatically: this rear unit is driven by the tractor PTO."
+      ]
+    },
+    {
+      "text": "[p1] F-004 1024×600: se abre con",
+      "data": "#price-details-btn"
+    },
+    {
+      "text": "[p1] F-004 911×512: se abre con",
+      "data": "#mbar .bar-price"
+    },
+    {
+      "text": "[p1] F-004 1366×800: se abre con",
+      "data": "#price-details-btn"
+    },
+    {
+      "text": "[p1] F-020: distancia máxima y caja del sujeto",
+      "data": {
+        "d": null,
+        "frame": {
+          "free": [
+            0,
+            290,
+            946,
+            599
+          ],
+          "subject": [
+            272,
+            350,
+            837,
+            609
+          ],
+          "preset": null
+        }
+      }
+    },
+    {
+      "text": "[p1] zoom máximo hacia adentro",
+      "data": {
+        "d": null,
+        "collisions": 0
+      }
+    },
+    {
+      "text": "[p1] F-037: discos no disponibles en TZP-22 + shaft_set=1 en el link",
+      "data": {
+        "f37": {
+          "sel": {
+            "model": "TZP-22",
+            "rear_unit": "tailgate",
+            "shaft_set": false,
+            "extensions": false,
+            "cover": "none",
+            "tyres": "560_60_r22_5",
+            "suspension": "leaf",
+            "steering_axle": false
+          },
+          "total": 32000
+        },
+        "toasts": [
+          "This link included options that are not valid for the ATLANT TZP-22. They were set back to the standard ones."
+        ]
+      }
+    },
+    {
+      "text": "[p2] F-002 duración del aviso",
+      "data": {
+        "words": 61,
+        "goneMs": null,
+        "hover": true
+      }
+    },
+    {
+      "text": "[p2] F-002: Escape con un aviso visible",
+      "data": {
+        "antes": 1,
+        "despues": 1
+      }
+    },
+    {
+      "text": "[p2] F-030 avisos",
+      "data": {
+        "alElegirEsparcidor": [],
+        "alVolver": []
+      }
+    },
+    {
+      "text": "[p2] F-040: aviso visible al cambiar de paso",
+      "data": [
+        "Shaft set added automatically: this rear unit is driven by the tractor PTO."
+      ]
+    },
+    {
+      "text": "[p2] F-004 1024×600: se abre con",
+      "data": "#price-details-btn"
+    },
+    {
+      "text": "[p2] F-004 911×512: se abre con",
+      "data": "#mbar .bar-price"
+    },
+    {
+      "text": "[p2] F-004 1366×800: se abre con",
+      "data": "#price-details-btn"
+    },
+    {
+      "text": "[p2] F-020: distancia máxima y caja del sujeto",
+      "data": {
+        "d": null,
+        "frame": {
+          "free": [
+            0,
+            290,
+            946,
+            599
+          ],
+          "subject": [
+            272,
+            350,
+            837,
+            609
+          ],
+          "preset": null
+        }
+      }
+    },
+    {
+      "text": "[p2] zoom máximo hacia adentro",
+      "data": {
+        "d": null,
+        "collisions": 0
+      }
+    },
+    {
+      "text": "[p2] F-037: discos no disponibles en TZP-22 + shaft_set=1 en el link",
+      "data": {
+        "f37": {
+          "sel": {
+            "model": "TZP-22",
+            "rear_unit": "tailgate",
+            "shaft_set": false,
+            "extensions": false,
+            "cover": "none",
+            "tyres": "560_60_r22_5",
+            "suspension": "leaf",
+            "steering_axle": false
+          },
+          "total": 32000
+        },
+        "toasts": [
+          "This link included options that are not valid for the ATLANT TZP-22. They were set back to the standard ones."
+        ]
+      }
+    }
+  ]
+}

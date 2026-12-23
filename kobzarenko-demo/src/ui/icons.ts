@@ -36,6 +36,7 @@ const P: Record<string, string> = {
   axles2: '<path d="M14 3.5h45v6.5H14z"/><path d="M14 10H4.5"/><path d="M4.5 10v3"/><circle cx="42" cy="12" r="2.6"/><circle cx="49" cy="12" r="2.6"/>',
   axles3: '<path d="M14 3.5h45v6.5H14z"/><path d="M14 10H4.5"/><path d="M4.5 10v3"/><circle cx="38" cy="12" r="2.6"/><circle cx="45" cy="12" r="2.6"/><circle cx="52" cy="12" r="2.6"/>',
   axles4: '<path d="M14 3.5h45v6.5H14z"/><path d="M14 10H4.5"/><path d="M4.5 10v3"/><circle cx="34" cy="12" r="2.6"/><circle cx="41" cy="12" r="2.6"/><circle cx="48" cy="12" r="2.6"/><circle cx="55" cy="12" r="2.6"/>',
+  spot: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.8" fill="currentColor" stroke="none"/>',
   tractor: '<path d="M4 15V9h6l1.5-4H16v6"/><path d="M16 11h3.5a1.5 1.5 0 0 1 1.5 1.5V15"/><circle cx="8" cy="16" r="3.4"/><circle cx="18.5" cy="17.2" r="2.2"/>',
 };
 

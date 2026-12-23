@@ -1,0 +1,571 @@
+{
+ "dims": [
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-27"
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.7 m",
+    "H 3.49 m",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.7 × 3.49 m",
+   "sumModal": "9.1 × 2.7 × 3.49 m",
+   "cmp": "9.1 × 2.7 × 3.49 m",
+   "copyDim": "Length × width × height: 9.1 × 2.7 × 3.49 m",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.695,
+    "H": 3.49,
+    "est": false
+   }
+  },
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-27",
+    "tyres": "710_50_r26_5"
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.85 m (est.)",
+    "H 3.63 m (est.)",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.85 × 3.63 m (est.)",
+   "sumModal": "9.1 × 2.85 × 3.63 m (est.)",
+   "cmp": "9.1 × 2.85 × 3.63 m (est.)",
+   "copyDim": "Length × width × height: 9.1 × 2.85 × 3.63 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "9,100 × 2,845 × 3,629 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.8449999999999998,
+    "H": 3.6290000000000004,
+    "est": true
+   }
+  },
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-27",
+    "extensions": 1
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.7 m",
+    "H 3.87 m (est.)",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.7 × 3.87 m (est.)",
+   "sumModal": "9.1 × 2.7 × 3.87 m (est.)",
+   "cmp": "9.1 × 2.7 × 3.87 m (est.)",
+   "copyDim": "Length × width × height: 9.1 × 2.7 × 3.87 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "9,100 × 2,695 × 3,870 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.695,
+    "H": 3.87,
+    "est": true
+   }
+  },
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-27",
+    "tyres": "710_50_r26_5",
+    "extensions": 1
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.85 m (est.)",
+    "H 4.01 m (est.)",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.85 × 4.01 m (est.)",
+   "sumModal": "9.1 × 2.85 × 4.01 m (est.)",
+   "cmp": "9.1 × 2.85 × 4.01 m (est.)",
+   "copyDim": "Length × width × height: 9.1 × 2.85 × 4.01 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "9,100 × 2,845 × 4,009 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.8449999999999998,
+    "H": 4.009,
+    "est": true
+   }
+  },
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-22",
+    "tyres": "850_40_r26_5"
+   },
+   "labels": [
+    "L 7.63 m",
+    "W 2.99 m (est.)",
+    "H 3.6 m (est.)",
+    "Body 5.65 m"
+   ],
+   "sumStep": "7.63 × 2.99 × 3.6 m (est.)",
+   "sumModal": "7.63 × 2.99 × 3.6 m (est.)",
+   "cmp": "7.63 × 2.99 × 3.6 m (est.)",
+   "copyDim": "Length × width × height: 7.63 × 2.99 × 3.6 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "7,626 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "7,626 × 2,985 × 3,599 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 7.626,
+    "W": 2.985,
+    "H": 3.599,
+    "est": true
+   }
+  },
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-39",
+    "tyres": "650_55_r26_5",
+    "extensions": 1
+   },
+   "labels": [
+    "L 11.6 m",
+    "W 2.79 m (est.)",
+    "H 4.09 m (est.)",
+    "Body 9.6 m"
+   ],
+   "sumStep": "11.6 × 2.79 × 4.09 m (est.)",
+   "sumModal": "11.6 × 2.79 × 4.09 m (est.)",
+   "cmp": "11.6 × 2.79 × 4.09 m (est.)",
+   "copyDim": "Length × width × height: 11.6 × 2.79 × 4.09 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "11,600 × 2,695 × 3,570 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "11,600 × 2,785 × 4,094 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 11.6,
+    "W": 2.7849999999999997,
+    "H": 4.093999999999999,
+    "est": true
+   }
+  },
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-46",
+    "tyres": "650_50_r22_5",
+    "extensions": 1
+   },
+   "labels": [
+    "L 12.87 m",
+    "W 2.79 m (est.)",
+    "H 3.93 m (est.)",
+    "Body 10.8 m"
+   ],
+   "sumStep": "12.87 × 2.79 × 3.93 m (est.)",
+   "sumModal": "12.87 × 2.79 × 3.93 m (est.)",
+   "cmp": "12.87 × 2.79 × 3.93 m (est.)",
+   "copyDim": "Length × width × height: 12.87 × 2.79 × 3.93 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "12,865 × 2,695 × 3,570 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "12,865 × 2,785 × 3,928 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 12.865,
+    "W": 2.7849999999999997,
+    "H": 3.928,
+    "est": true
+   }
+  },
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-35-3",
+    "tyres": "650_55_r26_5"
+   },
+   "labels": [
+    "L 10.08 m",
+    "W 2.79 m (est.)",
+    "H 3.71 m (est.)",
+    "Body 8.1 m"
+   ],
+   "sumStep": "10.08 × 2.79 × 3.71 m (est.)",
+   "sumModal": "10.08 × 2.79 × 3.71 m (est.)",
+   "cmp": "10.08 × 2.79 × 3.71 m (est.)",
+   "copyDim": "Length × width × height: 10.08 × 2.79 × 3.71 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "10,080 × 2,695 × 3,570 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "10,080 × 2,785 × 3,714 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 10.08,
+    "W": 2.7849999999999997,
+    "H": 3.7139999999999995,
+    "est": true
+   }
+  },
+  {
+   "pass": 2,
+   "c": {
+    "model": "TZP-27"
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.7 m",
+    "H 3.49 m",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.7 × 3.49 m",
+   "sumModal": "9.1 × 2.7 × 3.49 m",
+   "cmp": "9.1 × 2.7 × 3.49 m",
+   "copyDim": "Length × width × height: 9.1 × 2.7 × 3.49 m",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.695,
+    "H": 3.49,
+    "est": false
+   }
+  },
+  {
+   "pass": 2,
+   "c": {
+    "model": "TZP-27",
+    "tyres": "710_50_r26_5"
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.85 m (est.)",
+    "H 3.63 m (est.)",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.85 × 3.63 m (est.)",
+   "sumModal": "9.1 × 2.85 × 3.63 m (est.)",
+   "cmp": "9.1 × 2.85 × 3.63 m (est.)",
+   "copyDim": "Length × width × height: 9.1 × 2.85 × 3.63 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "9,100 × 2,845 × 3,629 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.8449999999999998,
+    "H": 3.6290000000000004,
+    "est": true
+   }
+  },
+  {
+   "pass": 2,
+   "c": {
+    "model": "TZP-27",
+    "extensions": 1
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.7 m",
+    "H 3.87 m (est.)",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.7 × 3.87 m (est.)",
+   "sumModal": "9.1 × 2.7 × 3.87 m (est.)",
+   "cmp": "9.1 × 2.7 × 3.87 m (est.)",
+   "copyDim": "Length × width × height: 9.1 × 2.7 × 3.87 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "9,100 × 2,695 × 3,870 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.695,
+    "H": 3.87,
+    "est": true
+   }
+  },
+  {
+   "pass": 2,
+   "c": {
+    "model": "TZP-27",
+    "tyres": "710_50_r26_5",
+    "extensions": 1
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.85 m (est.)",
+    "H 4.01 m (est.)",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.85 × 4.01 m (est.)",
+   "sumModal": "9.1 × 2.85 × 4.01 m (est.)",
+   "cmp": "9.1 × 2.85 × 4.01 m (est.)",
+   "copyDim": "Length × width × height: 9.1 × 2.85 × 4.01 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "9,100 × 2,845 × 4,009 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.8449999999999998,
+    "H": 4.009,
+    "est": true
+   }
+  },
+  {
+   "pass": 2,
+   "c": {
+    "model": "TZP-22",
+    "tyres": "850_40_r26_5"
+   },
+   "labels": [
+    "L 7.63 m",
+    "W 2.99 m (est.)",
+    "H 3.6 m (est.)",
+    "Body 5.65 m"
+   ],
+   "sumStep": "7.63 × 2.99 × 3.6 m (est.)",
+   "sumModal": "7.63 × 2.99 × 3.6 m (est.)",
+   "cmp": "7.63 × 2.99 × 3.6 m (est.)",
+   "copyDim": "Length × width × height: 7.63 × 2.99 × 3.6 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "7,626 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "7,626 × 2,985 × 3,599 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 7.626,
+    "W": 2.985,
+    "H": 3.599,
+    "est": true
+   }
+  },
+  {
+   "pass": 2,
+   "c": {
+    "model": "TZP-39",
+    "tyres": "650_55_r26_5",
+    "extensions": 1
+   },
+   "labels": [
+    "L 11.6 m",
+    "W 2.79 m (est.)",
+    "H 4.09 m (est.)",
+    "Body 9.6 m"
+   ],
+   "sumStep": "11.6 × 2.79 × 4.09 m (est.)",
+   "sumModal": "11.6 × 2.79 × 4.09 m (est.)",
+   "cmp": "11.6 × 2.79 × 4.09 m (est.)",
+   "copyDim": "Length × width × height: 11.6 × 2.79 × 4.09 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "11,600 × 2,695 × 3,570 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "11,600 × 2,785 × 4,094 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 11.6,
+    "W": 2.7849999999999997,
+    "H": 4.093999999999999,
+    "est": true
+   }
+  },
+  {
+   "pass": 2,
+   "c": {
+    "model": "TZP-46",
+    "tyres": "650_50_r22_5",
+    "extensions": 1
+   },
+   "labels": [
+    "L 12.87 m",
+    "W 2.79 m (est.)",
+    "H 3.93 m (est.)",
+    "Body 10.8 m"
+   ],
+   "sumStep": "12.87 × 2.79 × 3.93 m (est.)",
+   "sumModal": "12.87 × 2.79 × 3.93 m (est.)",
+   "cmp": "12.87 × 2.79 × 3.93 m (est.)",
+   "copyDim": "Length × width × height: 12.87 × 2.79 × 3.93 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "12,865 × 2,695 × 3,570 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "12,865 × 2,785 × 3,928 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 12.865,
+    "W": 2.7849999999999997,
+    "H": 3.928,
+    "est": true
+   }
+  }
+ ],
+ "F002_p1": {
+  "seen": {
+   "at": 346,
+   "ts": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+     "box": [
+      390,
+      78,
+      540,
+      187
+     ],
+     "hasX": true
+    }
+   ]
+  },
+  "goneMs": 23800,
+  "words": 61,
+  "hover": false
+ }
+}

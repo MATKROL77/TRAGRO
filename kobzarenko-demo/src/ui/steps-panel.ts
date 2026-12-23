@@ -5,12 +5,15 @@ import { t } from '../core/text';
 import { buildControl, type Binding } from './controls';
 import { h } from './dom';
 import { icon } from './icons';
+import { mountProductivity } from './productivity-view';
 import { mountTech } from './tech-view';
 
 export interface StepsHandlers {
   onChange(id: string, value: OptionValue): void;
   onStep(index: number, camera: string): void;
   onQuote(opener: HTMLElement): void;
+  /** Aviso para lectores de pantalla (región viva de la página). */
+  onAnnounce?(text: string): void;
 }
 
 export function mountSteps(root: HTMLElement, cfg: KzConfig, handlers: StepsHandlers) {
@@ -21,7 +24,8 @@ export function mountSteps(root: HTMLElement, cfg: KzConfig, handlers: StepsHand
   // Pestañas
   const tabConf = h('button', { type: 'button', role: 'tab', id: 'tab-configure', 'aria-controls': 'pane-configure', 'aria-selected': 'true', class: 'tab', text: t(cfg, 'tabs.configure') }) as HTMLButtonElement;
   const tabTech = h('button', { type: 'button', role: 'tab', id: 'tab-technical', 'aria-controls': 'pane-technical', 'aria-selected': 'false', tabindex: -1, class: 'tab', text: t(cfg, 'tabs.technical') }) as HTMLButtonElement;
-  const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': t(cfg, 'app.title') }, tabConf, tabTech);
+  const tabProd = h('button', { type: 'button', role: 'tab', id: 'tab-productivity', 'aria-controls': 'pane-productivity', 'aria-selected': 'false', tabindex: -1, class: 'tab', text: t(cfg, 'tabs.productivity') }) as HTMLButtonElement;
+  const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': t(cfg, 'app.title') }, tabConf, tabTech, tabProd);
 
   // Navegación de pasos
   const nav = h('ol', { class: 'steps-nav' });
@@ -78,21 +82,28 @@ export function mountSteps(root: HTMLElement, cfg: KzConfig, handlers: StepsHand
   const paneConf = h('div', { class: 'pane', role: 'tabpanel', id: 'pane-configure', 'aria-labelledby': 'tab-configure' }, nav, scroll, foot);
   const paneTech = h('div', { class: 'pane pane-tech', role: 'tabpanel', id: 'pane-technical', 'aria-labelledby': 'tab-technical', hidden: true, tabindex: 0 });
   const tech = mountTech(paneTech, cfg);
-  root.replaceChildren(tabs, paneConf, paneTech);
+  const paneProd = h('div', { class: 'pane pane-tech pane-prod', role: 'tabpanel', id: 'pane-productivity', 'aria-labelledby': 'tab-productivity', hidden: true, tabindex: 0 });
+  const prod = mountProductivity(paneProd, cfg, (text) => handlers.onAnnounce?.(text));
+  root.replaceChildren(tabs, paneConf, paneTech, paneProd);
 
-  const selectTab = (techOn: boolean, focus = false) => {
-    tabConf.setAttribute('aria-selected', String(!techOn));
-    tabTech.setAttribute('aria-selected', String(techOn));
-    tabConf.tabIndex = techOn ? -1 : 0;
-    tabTech.tabIndex = techOn ? 0 : -1;
-    paneConf.hidden = techOn;
-    paneTech.hidden = !techOn;
-    if (focus) (techOn ? tabTech : tabConf).focus();
+  // Pestañas: Configure (0), Technical data (1), Productivity (2). Flechas, Inicio y Fin se mueven entre ellas.
+  const tabList: [HTMLButtonElement, HTMLElement][] = [[tabConf, paneConf], [tabTech, paneTech], [tabProd, paneProd]];
+  const selectTab = (index: number, focus = false) => {
+    tabList.forEach(([tab, pane], i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      pane.hidden = i !== index;
+    });
+    if (focus) tabList[index][0].focus();
+    tabList[index][0].scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
   };
-  tabConf.addEventListener('click', () => selectTab(false));
-  tabTech.addEventListener('click', () => selectTab(true));
+  tabList.forEach(([tab], i) => tab.addEventListener('click', () => selectTab(i)));
   tabs.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); selectTab(paneTech.hidden, true); }
+    const at = tabList.findIndex(([tab]) => tab.getAttribute('aria-selected') === 'true'), n = tabList.length;
+    const to = e.key === 'ArrowRight' ? (at + 1) % n : e.key === 'ArrowLeft' ? (at + n - 1) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+    if (to < 0) return;
+    e.preventDefault();
+    selectTab(to, true);
   });
 
   const listeners: ((i: number) => void)[] = [];
@@ -100,7 +111,7 @@ export function mountSteps(root: HTMLElement, cfg: KzConfig, handlers: StepsHand
     if (i < 0 || i >= steps.length) return;
     current = i;
     const s = steps[i];
-    selectTab(false);
+    selectTab(0);
     sections.forEach((sec, k) => { sec.hidden = k !== i; });
     navButtons.forEach((b, k) => {
       b.classList.toggle('is-done', k < i);
@@ -130,6 +141,7 @@ export function mountSteps(root: HTMLElement, cfg: KzConfig, handlers: StepsHand
     update(sel: Selection, noteOf: (id: string) => string = () => '') {
       for (const b of bindings) b.sync(sel, noteOf(b.opt.id));
       tech.update(sel);
+      prod.update(sel);
     },
     summaryRoot: finishExtra,
     go: (i: number) => go(i, true),

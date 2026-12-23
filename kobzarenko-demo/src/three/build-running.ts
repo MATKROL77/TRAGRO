@@ -18,8 +18,8 @@ export function buildRunning(kit: Kit, cfg: KzConfig, p: Plan): void {
   for (const a of p.axles) { wheels.push(...wheelPair(a.x, r, p.wheelZ, a.steer)); tyres.push(...tyrePair(a.x, r, p.wheelZ, a.steer)); }
   const ws = wheelSegs(kit.segs);
   kit.lib.setTyreLabel(cfg.shared.tyres[p.tyre.id]?.label ?? '');
-  kit.inst(tyreGeometry(r, w, rim, ws), 'tyre', tyres, { name: 'wheels:tyre' });
-  kit.inst(rimGeometry(rim, w * 0.84, ws), 'rim', wheels, { name: 'wheels:rim' });
+  kit.inst(tyreGeometry(r, w, rim, ws), 'tyre', tyres, { name: 'wheels:tyre', wheelR: r });
+  kit.inst(rimGeometry(rim, w * 0.84, ws), 'rim', wheels, { name: 'wheels:rim', wheelR: r });
 
   const sz = T.rail_z, beam = G.axle_beam, low = kit.tier.tier === 'low';
   const seat = r + beam / 2;

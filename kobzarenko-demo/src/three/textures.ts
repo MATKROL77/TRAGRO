@@ -276,3 +276,35 @@ export function bedTexture(size: number): Texture {
   tex.anisotropy = 8;
   return tex;
 }
+
+/** Chapa del piso de la caja: grano fino, manchas suaves de desgaste y rayones cortos casi a lo largo (mosaico). */
+export function floorPlateTexture(size: number): Texture {
+  const [c, ctx] = canvas(size);
+  const r = rng(113);
+  ctx.fillStyle = 'rgb(204,205,206)';
+  ctx.fillRect(0, 0, size, size);
+  for (let i = 0; i < 14; i++) {
+    const x = r() * size, y = r() * size, rad = size * (0.12 + r() * 0.16), v = 180 + r() * 50;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+    g.addColorStop(0, `rgba(${v},${v},${v},0.28)`); g.addColorStop(1, `rgba(${v},${v},${v},0)`);
+    ctx.fillStyle = g;
+    for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size]) ctx.fillRect(x - rad + dx, y - rad + dy, rad * 2, rad * 2);
+  }
+  const k = size / 512;
+  for (let i = 0; i < 5200 * k * k; i++) {
+    const v = r() > 0.5 ? 236 : 150;
+    ctx.fillStyle = `rgba(${v},${v},${v},${0.1 + r() * 0.22})`;
+    ctx.fillRect(r() * size, r() * size, 1 + r() * 1.2, 1 + r() * 1.2);
+  }
+  ctx.lineWidth = Math.max(1, k);
+  for (let i = 0; i < 300 * k; i++) {
+    const v = r() > 0.45 ? 244 : 128, x = r() * size, y = r() * size, len = size * (0.015 + r() * 0.07), a = (r() - 0.5) * 0.7;
+    ctx.strokeStyle = `rgba(${v},${v},${v},${0.14 + r() * 0.3})`;
+    for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size]) {
+      ctx.beginPath(); ctx.moveTo(x + dx, y + dy); ctx.lineTo(x + dx + Math.cos(a) * len, y + dy + Math.sin(a) * len); ctx.stroke();
+    }
+  }
+  const tex = finish(c, true);
+  tex.anisotropy = 16;
+  return tex;
+}

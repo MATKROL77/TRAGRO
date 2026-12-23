@@ -1,0 +1,723 @@
+{
+ "title": "ATLANT TZP Configurator",
+ "lang": "en",
+ "htmlData": {
+  "prices": "shown",
+  "boot": "ok",
+  "sceneApi": "ready",
+  "scene": "ready"
+ },
+ "kz": [
+  "set",
+  "compareCount",
+  "state",
+  "view",
+  "paintProbe",
+  "look",
+  "plan",
+  "camera",
+  "actionRunning",
+  "step",
+  "debug",
+  "pose",
+  "collisions",
+  "frame",
+  "action",
+  "number",
+  "views",
+  "rowNotes",
+  "pricesHidden",
+  "selection",
+  "total"
+ ],
+ "state": {
+  "query": "",
+  "total": 55500,
+  "step": 0
+ },
+ "sel": {
+  "model": "TZP-39",
+  "rear_unit": "tailgate",
+  "shaft_set": false,
+  "extensions": false,
+  "cover": "none",
+  "tyres": "560_60_r22_5",
+  "suspension": "leaf",
+  "steering_axle": false
+ },
+ "total": 55500,
+ "ctrls": [
+  {
+   "tag": "a",
+   "name": "Skip to options",
+   "vis": true
+  },
+  {
+   "tag": "a",
+   "id": "skip-summary",
+   "name": "Skip to summary",
+   "vis": true
+  },
+  {
+   "tag": "button",
+   "id": "share-button",
+   "type": "button",
+   "name": "Share",
+   "vis": true
+  },
+  {
+   "tag": "button",
+   "id": "menu-button",
+   "type": "button",
+   "name": "More options",
+   "vis": true
+  },
+  {
+   "tag": "button",
+   "id": "menu-restart",
+   "type": "button",
+   "name": "Restart configurationR",
+   "vis": false
+  },
+  {
+   "tag": "button",
+   "id": "menu-prices",
+   "type": "button",
+   "name": "Hide pricesP",
+   "vis": false,
+   "ds": {
+    "hidden": "false"
+   }
+  },
+  {
+   "tag": "button",
+   "id": "menu-shortcuts",
+   "type": "button",
+   "name": "Keyboard shortcuts?",
+   "vis": false
+  },
+  {
+   "tag": "button",
+   "id": "menu-credits",
+   "type": "button",
+   "name": "Credits",
+   "vis": false
+  },
+  {
+   "tag": "button",
+   "id": "menu-privacy",
+   "type": "button",
+   "name": "Privacy",
+   "vis": false
+  },
+  {
+   "tag": "canvas",
+   "role": "img",
+   "name": "3D view of the configured ATLANT semi-trailer. Use the camera buttons ",
+   "vis": true,
+   "ds": {
+    "engine": "three.js r170"
+   }
+  },
+  {
+   "tag": "a",
+   "name": "Reload",
+   "vis": false
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "Collapse price card",
+   "vis": true
+  },
+  {
+   "tag": "button",
+   "id": "price-details-btn",
+   "type": "button",
+   "name": "Price details",
+   "vis": true
+  },
+  {
+   "tag": "button",
+   "id": "save-compare-btn",
+   "type": "button",
+   "name": "Save to compare",
+   "vis": true
+  },
+  {
+   "tag": "button",
+   "id": "summary-button",
+   "type": "button",
+   "name": "Summary",
+   "vis": true
+  },
+  {
+   "tag": "button",
+   "id": "quote-button",
+   "type": "button",
+   "name": "Order",
+   "vis": true
+  },
+  {
+   "tag": "button",
+   "id": "action-btn",
+   "type": "button",
+   "name": "See it in action",
+   "vis": true,
+   "dis": "false",
+   "ds": {
+    "state": "idle"
+   }
+  },
+  {
+   "tag": "button",
+   "id": "cam-btn",
+   "type": "button",
+   "name": "Cameras",
+   "vis": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "Overview",
+   "vis": false,
+   "ds": {
+    "camera": "overview"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "Side",
+   "vis": false,
+   "ds": {
+    "camera": "side"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "Rear unit",
+   "vis": false,
+   "ds": {
+    "camera": "rear"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "Axles",
+   "vis": false,
+   "ds": {
+    "camera": "axles"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "Drawbar",
+   "vis": false,
+   "ds": {
+    "camera": "hitch"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "Top",
+   "vis": false,
+   "ds": {
+    "camera": "top"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "Inside",
+   "vis": false,
+   "ds": {
+    "camera": "inside"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "Field",
+   "vis": true,
+   "ds": {
+    "env": "site"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "Studio",
+   "vis": true,
+   "ds": {
+    "env": "studio"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "Dimensions",
+   "vis": true,
+   "ds": {
+    "view": "show_dimensions"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "Tractor",
+   "vis": true,
+   "dis": "false",
+   "ds": {
+    "view": "show_vehicle"
+   }
+  },
+  {
+   "tag": "button",
+   "id": "more-btn",
+   "type": "button",
+   "name": "More",
+   "vis": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "role": "switch",
+   "name": "Rotate automatically",
+   "vis": false,
+   "ds": {
+    "view": "auto_rotate"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "role": "radio",
+   "name": "Auto",
+   "vis": false,
+   "ds": {
+    "quality": "auto"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "role": "radio",
+   "name": "Low",
+   "vis": false,
+   "ds": {
+    "quality": "low"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "role": "radio",
+   "name": "Medium",
+   "vis": false,
+   "ds": {
+    "quality": "medium"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "role": "radio",
+   "name": "High",
+   "vis": false,
+   "ds": {
+    "quality": "high"
+   }
+  },
+  {
+   "tag": "button",
+   "id": "credits-btn",
+   "type": "button",
+   "name": "Credits",
+   "vis": false
+  },
+  {
+   "tag": "button",
+   "id": "capture-btn",
+   "type": "button",
+   "name": "Save image",
+   "vis": true
+  },
+  {
+   "tag": "button",
+   "id": "fullscreen-btn",
+   "type": "button",
+   "name": "Full screen",
+   "vis": true
+  },
+  {
+   "tag": "button",
+   "id": "compare-fab",
+   "type": "button",
+   "name": "Compare",
+   "vis": true
+  },
+  {
+   "tag": "button",
+   "id": "tab-configure",
+   "type": "button",
+   "role": "tab",
+   "name": "Configure",
+   "vis": true
+  },
+  {
+   "tag": "button",
+   "id": "tab-technical",
+   "type": "button",
+   "role": "tab",
+   "name": "Technical data",
+   "vis": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "1Model",
+   "vis": true,
+   "ds": {
+    "step": "model"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "2Rear unit",
+   "vis": true,
+   "ds": {
+    "step": "rear_unit"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "3Body",
+   "vis": true,
+   "ds": {
+    "step": "body"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "4Running gear",
+   "vis": true,
+   "ds": {
+    "step": "running_gear"
+   }
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "5Summary",
+   "vis": true,
+   "ds": {
+    "step": "finish"
+   }
+  },
+  {
+   "tag": "h2",
+   "id": "step-title",
+   "name": "Choose your ATLANT",
+   "vis": true
+  },
+  {
+   "tag": "form",
+   "id": "options",
+   "name": "ModelTwo axlesATLANT TZP-222 axles · 16.5 t · 22 m³. For 150–200 hp tr",
+   "vis": true
+  },
+  {
+   "tag": "input",
+   "id": "opt-model-TZP-22",
+   "type": "radio",
+   "name": "",
+   "vis": true
+  },
+  {
+   "tag": "input",
+   "id": "opt-model-TZP-27",
+   "type": "radio",
+   "name": "",
+   "vis": true
+  },
+  {
+   "tag": "input",
+   "id": "opt-model-TZP-35",
+   "type": "radio",
+   "name": "",
+   "vis": true
+  },
+  {
+   "tag": "input",
+   "id": "opt-model-TZP-27-3",
+   "type": "radio",
+   "name": "",
+   "vis": true
+  },
+  {
+   "tag": "input",
+   "id": "opt-model-TZP-35-3",
+   "type": "radio",
+   "name": "",
+   "vis": true
+  },
+  {
+   "tag": "input",
+   "id": "opt-model-TZP-39",
+   "type": "radio",
+   "name": "",
+   "vis": true
+  },
+  {
+   "tag": "input",
+   "id": "opt-model-TZP-46",
+   "type": "radio",
+   "name": "",
+   "vis": true
+  },
+  {
+   "tag": "input",
+   "id": "opt-rear_unit-tailgate",
+   "type": "radio",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-rear_unit-reloading_auger",
+   "type": "radio",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-rear_unit-manure_spreader",
+   "type": "radio",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-rear_unit-manure_spreader_discs",
+   "type": "radio",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-rear_unit-beet_clamp",
+   "type": "radio",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-rear_unit-beet_reloader",
+   "type": "radio",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-shaft_set",
+   "type": "checkbox",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-extensions",
+   "type": "checkbox",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-cover-none",
+   "type": "radio",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-cover-guides",
+   "type": "radio",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-cover-platform",
+   "type": "radio",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-tyres-560_60_r22_5",
+   "type": "radio",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-tyres-650_50_r22_5",
+   "type": "radio",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-tyres-650_55_r26_5",
+   "type": "radio",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-tyres-710_50_r26_5",
+   "type": "radio",
+   "name": "",
+   "vis": false,
+   "dis": true
+  },
+  {
+   "tag": "input",
+   "id": "opt-tyres-850_40_r26_5",
+   "type": "radio",
+   "name": "",
+   "vis": false,
+   "dis": true
+  },
+  {
+   "tag": "input",
+   "id": "opt-suspension-leaf",
+   "type": "radio",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-suspension-hydraulic",
+   "type": "radio",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "input",
+   "id": "opt-steering_axle",
+   "type": "checkbox",
+   "name": "",
+   "vis": false
+  },
+  {
+   "tag": "section",
+   "id": "summary",
+   "name": "Configuration summaryConfiguration no.KZ-67P8CFCDate23 December 2026Ke",
+   "vis": false
+  },
+  {
+   "tag": "button",
+   "id": "step-pdf",
+   "type": "button",
+   "name": "Download PDF",
+   "vis": false
+  },
+  {
+   "tag": "button",
+   "id": "step-copy",
+   "type": "button",
+   "name": "Copy summary",
+   "vis": false
+  },
+  {
+   "tag": "button",
+   "id": "step-prev",
+   "type": "button",
+   "name": "Previous",
+   "vis": true,
+   "dis": true
+  },
+  {
+   "tag": "button",
+   "id": "step-next",
+   "type": "button",
+   "name": "Next: Rear unit",
+   "vis": true
+  },
+  {
+   "tag": "div",
+   "id": "pane-technical",
+   "role": "tabpanel",
+   "name": "Technical dataCurrent configuration. Each value shows whether it is pu",
+   "vis": false
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "Close price details",
+   "vis": false
+  },
+  {
+   "tag": "button",
+   "id": "details-save-compare",
+   "type": "button",
+   "name": "Save to compare",
+   "vis": false
+  },
+  {
+   "tag": "button",
+   "id": "details-summary",
+   "type": "button",
+   "name": "Summary",
+   "vis": false
+  },
+  {
+   "tag": "button",
+   "id": "details-quote",
+   "type": "button",
+   "name": "Order",
+   "vis": false
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "name": "ATLANT TZP-39€55,500Indicative price, excl. VATPrice details",
+   "vis": false
+  },
+  {
+   "tag": "button",
+   "id": "bar-primary",
+   "type": "button",
+   "name": "Next",
+   "vis": false
+  }
+ ],
+ "ls": {
+  "kobzarenko-tzp-quality": "low",
+  "kobzarenko-tzp-help-seen": "1"
+ },
+ "cookies": "",
+ "meta": [
+  "<meta charset=\"utf-8\">",
+  "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+  "<meta name=\"robots\" content=\"noindex, nofollow\">",
+  "<meta name=\"description\" content=\"Build your sliding semi-trailer: seven models, one chassis for every season\">"
+ ],
+ "links": [
+  "<link rel=\"icon\" type=\"image/svg+xml\" href=\"/assets/favicon-CiCr7fRx.svg\">",
+  "<link rel=\"preload\" href=\"/assets/montserrat-latin-400-normal-CIMKXMQI.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"\">",
+  "<link rel=\"preload\" href=\"/assets/montserrat-latin-700-normal-BYRy5CoC.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"\">",
+  "<link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/assets/scene-entry-CX2mP0wp.js\">",
+  "<link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/assets/three-Ci1g78kB.js\">",
+  "<link rel=\"modulepreload\" as=\"script\" crossorigin=\"\" href=\"/assets/three-addons-CIKfhIq4.js\">"
+ ]
+}

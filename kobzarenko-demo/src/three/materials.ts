@@ -6,11 +6,11 @@ import { DecalAtlas } from './decals';
 import { addAntiTile, addDirt, addEdgeWear, addPaintGrain, addMacroVariation, addRadialFade, patchMaterial } from './patch';
 import type { LoadKind } from './plan';
 import type { TierSettings } from './quality';
-import { beltTexture, fanTexture, gridAlpha, noiseTexture, bedTexture, plateTexture, radialFade, radialShadow, scaleTexture, tyreTexture } from './textures';
+import { beltTexture, fanTexture, gridAlpha, noiseTexture, plateTexture, radialFade, radialShadow, scaleTexture, tyreTexture, floorPlateTexture } from './textures';
 
 export type MatKey =
   | 'body' | 'frame' | 'bedSteel' | 'steel' | 'chrome' | 'rubber' | 'tyre' | 'tyreAg' | 'rim' | 'rimTractor' | 'scale' | 'red' | 'amber' | 'lens'
-  | 'plate' | 'mesh' | 'grating' | 'tarp' | 'belt' | 'tractorBody' | 'tractorDark' | 'glass' | 'ptoGuard' | 'beacon' | 'load' | 'ground' | 'field'
+  | 'plate' | 'mesh' | 'grating' | 'tarp' | 'belt' | 'tractorBody' | 'tractorDark' | 'glass' | 'lampGlass' | 'ptoGuard' | 'beacon' | 'load' | 'ground' | 'field'
   | 'shadow' | 'dimLine' | 'tree' | 'fan' | 'decal' | 'sign' | 'seat';
 
 export class MaterialLib {
@@ -45,8 +45,8 @@ export class MaterialLib {
     this.tyreSize = Math.max(512, Math.min(1024, s * 2));
     const block = this.tyreMap(cfg.shared.tyres[String(cfg.defaults.tyres)]?.label ?? '');
     const ag = this.tyreMap('');
-    const bed = tex(bedTexture(Math.min(s, 512)));
-    bed.repeat.set(1 / 2.4, 1 / 2.4);
+    const bed = tex(floorPlateTexture(Math.min(s, 512)));
+    bed.repeat.set(1 / 3.3, 1 / 3.3);
     this.decals = new DecalAtlas(cfg.brand.name, () => this.onTextureUpdate());
     const atlas = this.decals.texture;
     const meshAlpha = tex(gridAlpha(Math.min(s, 512), 14, 0.2));
@@ -79,8 +79,10 @@ export class MaterialLib {
       belt: std(V.belt, 0.92, 0, { map: belt }),
       tractorBody: paint(V.tractor_body, 0.4, 0.12, 0.7, 0.16),
       tractorDark: std(V.tractor_dark, 0.55, 0.35),
-      // vidrio: deja ver el interior y refleja el cielo
-      glass: std(V.glass, 0.04, 0.55, { envMapIntensity: 2.2, transparent: true, opacity: 0.44, depthWrite: false }),
+      // vidrio tintado: refleja el cielo y deja adivinar el interior
+      glass: std(V.glass, 0.05, 0.6, { envMapIntensity: 2.4, transparent: true, opacity: 0.68, depthWrite: false }),
+      // cristal claro de faros y luces de trabajo
+      lampGlass: std('#dfe8ec', 0.04, 0.3, { envMapIntensity: 2.2, transparent: true, opacity: 0.3, depthWrite: false }),
       ptoGuard: std(V.pto_guard, 0.6, 0),
       beacon: std(V.beacon, 0.3, 0, { emissive: new Color('#5a2a02') }),
       load: std(V.load_silage, 1, 0, { map: loadMap, side: DoubleSide }),

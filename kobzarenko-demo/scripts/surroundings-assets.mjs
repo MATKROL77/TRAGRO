@@ -3,7 +3,9 @@
 //    repo (fibo-demo/public/models/surround_*.glb, imagen "trees"), sin recodificarlo.
 // 2) Texturas del campo (rastrojo, camino de tierra, chapa del galpón, paja de los rollos): difusos CC0 de
 //    Poly Haven reducidos con sharp. Con --download se bajan a .cache/polyhaven; sin él se usan los ya bajados.
-// 3) Cielo del nivel low (kd_3k.jpg): reducción del JPG 6k que ya está en public/env.
+// 3) Cielo (sky_<4k|6k|8k>.jpg): la franja de arriba (del cenit a 5° bajo el horizonte) del JPG 8k de Poly Haven
+//    "Kloofendal 48d Partly Cloudy" (CC0), a 4096, 6144 y 8192 px de ancho, sin submuestreo de color. Con --download
+//    se baja a .cache/polyhaven-sky. Lo de abajo del horizonte lo tapa el campo 3D (ver SKY_BAND en env-assets.ts).
 // Créditos y licencias: CREDITS.md.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -69,6 +71,22 @@ for (const t of TEXTURES) {
   }
 }
 
-// Cielo del nivel low: 3072 × 1536 (el de 2k se veía con bandas al ampliarlo).
-const sky = resolve(root, 'public/env/kd_6k.jpg');
-if (existsSync(sky)) out('env/kd_3k.jpg', await sharp(sky).resize(3072, 1536, { kernel: 'lanczos3' }).jpeg({ quality: 80, mozjpeg: true }).toBuffer());
+// Cielo: franja de arriba de la panorámica 8192 × 4096 (2171 filas = SKY_BAND de env-assets.ts).
+const skyDir = resolve(root, '.cache/polyhaven-sky'), sky = resolve(skyDir, 'kloofendal_48d_partly_cloudy.jpg'), SKY_ROWS = 2171;
+if (!existsSync(sky) && process.argv.includes('--download')) {
+  mkdirSync(skyDir, { recursive: true });
+  const res = await fetch('https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg', { headers: { 'user-agent': 'asset-fetcher/1.0' } });
+  if (!res.ok) throw new Error(`cielo: ${res.status}`);
+  writeFileSync(sky, Buffer.from(await res.arrayBuffer()));
+}
+if (existsSync(sky)) {
+  mkdirSync(resolve(root, 'public/env'), { recursive: true });
+  const band = await sharp(sky, { limitInputPixels: false }).extract({ left: 0, top: 0, width: 8192, height: SKY_ROWS }).toBuffer();
+  // [archivo, ancho, calidad, desenfoque]: a tamaño completo se suaviza apenas el bloque de 8 px del original
+  for (const [name, w, q, blur] of [['sky_4k', 4096, 86, 0], ['sky_6k', 6144, 86, 0], ['sky_8k', 8192, 84, 0.6]]) {
+    let im = sharp(band, { limitInputPixels: false });
+    if (blur) im = im.blur(blur);
+    if (w !== 8192) im = im.resize(w, Math.round((SKY_ROWS * w) / 8192), { kernel: 'lanczos3', fit: 'fill' });
+    out(`env/${name}.jpg`, await im.jpeg({ quality: q, mozjpeg: true, chromaSubsampling: '4:4:4' }).toBuffer());
+  }
+} else console.log(`(falta ${sky}: corré con --download)`);

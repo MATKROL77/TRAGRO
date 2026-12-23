@@ -1,0 +1,120 @@
+{
+  "name": "23-form",
+  "checks": 208,
+  "failed": 4,
+  "seconds": 261,
+  "fails": [
+    {
+      "label": "[p1] éxito: muestra el total de la configuración (€79,100)",
+      "detail": "Thank you, your order has been sent Kobzarenko will contact you shortly. ORDER REFERENCE abcd1234-TEST-0000-0000-000000000000 Configuration no. KZ-PV6C3GS What happens next Kobzarenko receives this configuration with its indicative price. A sales representative checks it and contacts you at audit@example.com with a confirmed offer. Keep the reference and the PDF: quote them if you contact Kobzarenko about this order. Copy reference Download PDF Close"
+    },
+    {
+      "label": "[p1] Tab no se escapa del diálogo"
+    },
+    {
+      "label": "[p2] éxito: muestra el total de la configuración (€79,100)",
+      "detail": "Thank you, your order has been sent Kobzarenko will contact you shortly. ORDER REFERENCE abcd1234-TEST-0000-0000-000000000000 Configuration no. KZ-PV6C3GS What happens next Kobzarenko receives this configuration with its indicative price. A sales representative checks it and contacts you at audit@example.com with a confirmed offer. Keep the reference and the PDF: quote them if you contact Kobzarenko about this order. Copy reference Download PDF Close"
+    },
+    {
+      "label": "[p2] Tab no se escapa del diálogo"
+    }
+  ],
+  "notes": [
+    {
+      "text": "[p1] teléfono «abc»: aceptado",
+      "data": null
+    },
+    {
+      "text": "[p1] teléfono «1»: aceptado",
+      "data": null
+    },
+    {
+      "text": "[p1] teléfono «+54 9 11 5555-0000»: aceptado",
+      "data": null
+    },
+    {
+      "text": "[p1] teléfono «<b>1</b>»: aceptado",
+      "data": null
+    },
+    {
+      "text": "[p1] 201 sin id",
+      "data": {
+        "status": "Our server could not save your order. Please try again in a few minutes. Your details are still in the form.",
+        "cls": "quote-status err",
+        "done": false,
+        "ref": "TEST-RETRY",
+        "errs": {},
+        "invalid": [],
+        "submit": {
+          "text": "Send order",
+          "disabled": false,
+          "vis": true,
+          "busy": null
+        },
+        "active": "BODY:Skip to options\n    Skip to su"
+      }
+    },
+    {
+      "text": "[p1] Escape durante «Sending…»",
+      "data": {
+        "open": false,
+        "status": "The server is taking too long to answer. Your order may not have been received: please send it again. Your details are still in the form."
+      }
+    },
+    {
+      "text": "[p1] clic fuera del diálogo",
+      "data": {
+        "cierra": true,
+        "conserva": true
+      }
+    },
+    {
+      "text": "[p2] teléfono «abc»: aceptado",
+      "data": null
+    },
+    {
+      "text": "[p2] teléfono «1»: aceptado",
+      "data": null
+    },
+    {
+      "text": "[p2] teléfono «+54 9 11 5555-0000»: aceptado",
+      "data": null
+    },
+    {
+      "text": "[p2] teléfono «<b>1</b>»: aceptado",
+      "data": null
+    },
+    {
+      "text": "[p2] 201 sin id",
+      "data": {
+        "status": "Our server could not save your order. Please try again in a few minutes. Your details are still in the form.",
+        "cls": "quote-status err",
+        "done": false,
+        "ref": "TEST-RETRY",
+        "errs": {},
+        "invalid": [],
+        "submit": {
+          "text": "Send order",
+          "disabled": false,
+          "vis": true,
+          "busy": null
+        },
+        "active": "BODY:Skip to options\n    Skip to su"
+      }
+    },
+    {
+      "text": "[p2] Escape durante «Sending…»",
+      "data": {
+        "open": false,
+        "status": "The server is taking too long to answer. Your order may not have been received: please send it again. Your details are still in the form."
+      }
+    },
+    {
+      "text": "[p2] clic fuera del diálogo",
+      "data": {
+        "cierra": true,
+        "conserva": true
+      }
+    }
+  ]
+}

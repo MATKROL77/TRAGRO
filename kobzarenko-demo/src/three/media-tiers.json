@@ -1,7 +1,7 @@
 {
  "_doc": "Archivos que descarga cada tier después del primer frame (servidos desde KV). scripts/budget.mjs controla los totales.",
  "low": [
-  "/env/kd_3k.jpg",
+  "/env/sky_4k.jpg",
   "/tex/stubble_512.webp",
   "/tex/track_512.webp",
   "/tex/field_512.webp",
@@ -11,7 +11,7 @@
  ],
  "medium": [
   "/env/kd_1k.hdr",
-  "/env/kd_4k.jpg",
+  "/env/sky_6k.jpg",
   "/tex/stubble_1k.webp",
   "/tex/track_1k.webp",
   "/tex/field_1k.webp",
@@ -21,7 +21,7 @@
  ],
  "high": [
   "/env/kd_1k.hdr",
-  "/env/kd_6k.jpg",
+  "/env/sky_8k.jpg",
   "/tex/stubble_1k.webp",
   "/tex/track_1k.webp",
   "/tex/field_1k.webp",

@@ -4,12 +4,14 @@ import './styles.css';
 import { CONFIG } from './config';
 import type { OptionValue, Selection } from './config/types';
 import { configNumber } from './core/config-id';
+import { hotspotTexts, type HotspotPoint } from './core/hotspots';
 import { computePrice, type PriceResult } from './core/price';
 import { chosenByHand, normalize, type Notice } from './core/rules';
 import { setStrictText, t } from './core/text';
 import { h } from './ui/dom';
 import { mountActionHud } from './ui/action-hud';
 import { mountAppMenu } from './ui/app-menu';
+import { mountHotspots } from './ui/hotspots';
 import { icon } from './ui/icons';
 import { mountNotices } from './ui/notices';
 import { pricesHidden, setPricesHidden } from './ui/prices';
@@ -23,6 +25,7 @@ import { COMPARE_KEY, browserStorage, createCompareStore } from './core/compare-
 import { clearLast, loadLast, saveLast, urlHasConfig } from './core/last-config';
 import type { ActionApi, ActionEvent } from './three/action-types';
 import MEDIA_TIERS from './three/media-tiers.json';
+import type { SceneEvents } from './three/scene';
 import type { KzScene, ViewState } from './three/scene-entry';
 
 if (import.meta.env.PROD) setStrictText(false);
@@ -160,12 +163,14 @@ function saveToCompare(opener: HTMLElement) {
 const steps = mountSteps($('panel'), CONFIG, {
   onChange: setOption,
   onStep(_i, camera) {
+    stopAction();
     view.camera = camera;
     scene?.setCameraPreset(camera);
     toolbar.setCamera(camera);
     syncBarPrimary();
   },
   onQuote: openQuote,
+  onAnnounce(text) { live.textContent = text; },
 });
 const summaryView = mountSummary(steps.summaryRoot, CONFIG, toast, { onPdf: () => void downloadPdf() });
 /** En el último paso el resumen muestra las tres vistas: se piden al entrar y cuando cambia el armado estando ahí. */
@@ -199,7 +204,7 @@ const toolbar = mountToolbar($('view-tools'), CONFIG, view, {
   onAction() { hideHelp(); action()?.toggle(); },
   onCamera(name) { view.camera = name; scene?.setCameraPreset(name); },
   onToggle(key, value) { view[key] = value; scene?.update(sel, view); },
-  onEnvironment(env) { view.environment = env; scene?.update(sel, view); },
+  onEnvironment(env) { stopAction(); view.environment = env; scene?.update(sel, view); },
   onQuality(q) {
     view.quality = q;
     try { localStorage.setItem(QUALITY_KEY, q); } catch { /* sin storage */ }
@@ -223,6 +228,7 @@ const toolbar = mountToolbar($('view-tools'), CONFIG, view, {
   },
   onCredits: openCredits,
   onFullscreen: toggleFullscreen,
+  onHotspots: (on) => setHotspots(on),
 });
 function openCredits(opener: HTMLElement) { void import('./ui/dialogs').then((d) => d.openCredits(CONFIG, opener)).catch(lazyFail); }
 function toggleFullscreen() {
@@ -233,6 +239,42 @@ document.addEventListener('fullscreenchange', () => toolbar.setFullscreen(docume
 
 // See it in action: aviso del visor + región viva propia. Escape corta la secuencia si no hay un diálogo o popover que lo use.
 const hud = mountActionHud(viewer, CONFIG);
+/** La secuencia se corta con Stop, Escape o al cambiar una opción, el paso o la escena; mover la cámara o elegir una vista no la corta. */
+function stopAction() { if (action()?.state === 'playing') action()!.stop(); }
+
+// ---------- Puntos de interés sobre el 3D ----------
+// La escena calcula dónde cae cada punto (events.onHotspots) y acá se dibujan. Apagados por defecto; no van en el link.
+interface HotspotScene { setHotspots(on: boolean): void; focusHotspot(id: string): void }
+const hotScene = (): Partial<HotspotScene> | null => scene as unknown as Partial<HotspotScene> | null;
+const hotspotsReal = () => typeof hotScene()?.setHotspots === 'function';
+const hotspots = mountHotspots(viewer, CONFIG, {
+  texts: () => hotspotTexts(CONFIG, sel),
+  onReveal(id) { hotScene()?.focusHotspot?.(id); },
+});
+let simTimer = 0;
+function setHotspots(on: boolean, announce = true) {
+  if (on && !scene) return;
+  hotspots.set(on);
+  toolbar.setHotspots(on);
+  hotScene()?.setHotspots?.(on);
+  if (on) hideHelp();
+  if (announce) live.textContent = t(CONFIG, on ? 'hotspots.shown' : 'hotspots.hidden');
+  // Solo en desarrollo, mientras la escena no trae los puntos: lista simulada sobre el recuadro de la máquina.
+  if (import.meta.env.DEV && !hotspotsReal()) {
+    clearInterval(simTimer);
+    const sim = () => {
+      const f = scene?.frameCheck();
+      if (!f) return;
+      const [x0, y0, x1, y1] = f.subject, [fx0, fy0, fx1, fy1] = f.free;
+      const at: [string, number, number][] = [['front_wall', 0.46, 0.3], ['floor', 0.62, 0.52], ['rear_unit', 0.94, 0.42], ['drawbar', 0.34, 0.7], ['running_gear', 0.74, 0.86]];
+      hotspots.update(at.map(([id, u, v]) => {
+        const x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * v;
+        return { id, x, y, hidden: action()?.state === 'playing' || x < fx0 || x > fx1 || y < fy0 || y > fy1 };
+      }));
+    };
+    if (on) { sim(); simTimer = window.setInterval(sim, 300); }
+  }
+}
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape' || e.defaultPrevented || action()?.state !== 'playing') return;
   if ((e.target as Element | null)?.closest?.('.popover') || document.querySelector('dialog[open], .popover:not([hidden])')) return;
@@ -302,6 +344,7 @@ document.addEventListener('keydown', (e) => {
     clickIn('#action-btn');
   } else if (key === 'd') clickIn('[data-view=show_dimensions]');
   else if (key === 't') clickIn('[data-view=show_vehicle]');
+  else if (key === 'h') { if (scene && (hotspotsReal() || import.meta.env.DEV)) setHotspots(!hotspots.on); else done = false; }
   else if (key === 'e') clickIn('[data-env][aria-pressed=false]');
   else if (key === 'f') { if (document.fullscreenEnabled) toggleFullscreen(); else done = false; }
   else if (key === 'p') togglePrices();
@@ -378,6 +421,7 @@ function refresh(notice = '') {
   priceCard.update(price, sel, notice);
   summaryView.update(sel, price, number(), longDate(CONFIG));
   steps.update(sel, rowNoteText);
+  hotspots.refresh();
   syncSummaryViews();
   scene?.update(sel, view);
   watchRebuild();
@@ -415,6 +459,7 @@ function noteRows(list: Notice[]) {
 }
 
 function setOption(id: string, value: OptionValue) {
+  stopAction();
   const r = normalize(CONFIG, { ...sel, [id]: value }, sel, { keep: byHand });
   sel = r.selection;
   rowNotes.delete(id);
@@ -500,7 +545,16 @@ else if (linkFixed) notices.show(t(CONFIG, 'messages.link_adjusted', { model: mo
   /** view({...}) cambia el estado de la vista; view('rear') es un atajo de camera('rear'). */
   compareCount() { return compareStore.count(); },
   state() { return { query: encodeSelection(CONFIG, sel), total: price.total, step: steps.current }; },
-  view(v: Partial<ViewState> | string) { if (typeof v === 'string') { scene?.setCameraPreset(v); return; } Object.assign(view, v); refresh(); },
+  view(v: (Partial<ViewState> & { show_hotspots?: boolean }) | string) {
+    if (typeof v === 'string') { scene?.setCameraPreset(v); return; }
+    const { show_hotspots: hot, ...rest } = v;
+    if (typeof hot === 'boolean') setHotspots(hot, false);
+    Object.assign(view, rest);
+    refresh();
+  },
+  /** Puntos de interés que la escena informó por última vez (px CSS del visor). */
+  hotspots() { return hotspots.list(); },
+  get hotspotsOn() { return hotspots.on; },
   paintProbe() { return scene?.paintProbe(); },
   look(pos: number[], target: number[]) { scene?.lookAt(pos, target); },
   plan() { return scene?.planInfo(); },
@@ -534,8 +588,17 @@ const placeholder = $('placeholder');
 const bar = $('load-bar');
 const loadText = placeholder.querySelector<HTMLElement>('.placeholder-text')!;
 const loadPct = $('load-pct');
-// Dibujo lineal de la familia del modelo elegido (2, 3 o 4 ejes), grande.
-$('load-art').innerHTML = icon(`axles${CONFIG.models.find((m) => m.id === sel.model)?.axles ?? 3}`, 46);
+// Imagen de la pantalla de carga: render propio del modelo elegido (public/tex/loading-<modelo>.webp).
+// Si no llega (sin red en la primera visita), queda el dibujo lineal de la familia (2, 3 o 4 ejes).
+const loadPhoto = $('load-photo') as HTMLImageElement;
+const lineArt = () => {
+  loadPhoto.hidden = true;
+  $('load-art').innerHTML = icon(`axles${CONFIG.models.find((m) => m.id === sel.model)?.axles ?? 3}`, 46);
+};
+const photoSrc = `/tex/loading-${String(sel.model).toLowerCase()}.webp`;
+loadPhoto.addEventListener('error', lineArt);
+if (loadPhoto.getAttribute('src') !== photoSrc) loadPhoto.src = photoSrc;
+else if (loadPhoto.complete && !loadPhoto.naturalWidth) lineArt();
 let shownPct = 0, goalPct = 0, pctTimer = 0;
 const paintPct = (pct: number) => {
   shownPct = pct;
@@ -602,7 +665,8 @@ function load3d() {
   import('./three/scene-entry')
     .then(({ mountScene }) => {
       progress(45, t(CONFIG, 'app.loading_model', { model: modelLabel() }), 94);
-      return mountScene(stage, CONFIG, sel, view, {
+      // tipo propio: la escena puede todavía no declarar onHotspots entre sus eventos
+      const sceneEvents: SceneEvents & { onHotspots(list: HotspotPoint[]): void } = {
         onFirstFrame() {
           progress(100, t(CONFIG, 'app.loading_ready'));
           placeholder.classList.add('is-hidden');
@@ -615,8 +679,10 @@ function load3d() {
         onGpuFatal() { gpuFatal(); },
         onVehicleAvailable(ok) { toolbar.setVehicleAvailable(ok); },
         onInteract: hideHelp,
-        onAction(e: ActionEvent) { toolbar.setAction(e); hud.update(e); },
-      });
+        onAction(e: ActionEvent) { toolbar.setAction(e); hud.update(e); hotspots.setBlocked(e.state === 'playing'); },
+        onHotspots(list: HotspotPoint[]) { hotspots.update(Array.isArray(list) ? list : []); },
+      };
+      return mountScene(stage, CONFIG, sel, view, sceneEvents);
     })
     .then((s) => {
       if (!s) { fallback(); return; }
@@ -625,6 +691,7 @@ function load3d() {
       for (const el of [$('view-tools'), document.getElementById('pricebox')]) if (el) insetRo.observe(el);
       scene.update(sel, view);
       document.documentElement.dataset.sceneApi = 'ready';
+      toolbar.setHotspotsAvailable(hotspotsReal() || import.meta.env.DEV);
       precacheMedia(scene.tier);
       // resumen abierto antes de que el 3D estuviera listo (paso 5 recuperado): ahora sí hay vistas
       setTimeout(syncSummaryViews, 1200);
@@ -648,6 +715,8 @@ function precacheMedia(tier: string) {
   const list = (MEDIA_TIERS as unknown as Record<string, unknown>)[tier];
   const urls = Array.isArray(list) ? list.filter((u): u is string => typeof u === 'string') : [];
   if (!urls.length) return;
+  // la imagen de la pantalla de carga del modelo abierto también queda para la próxima visita sin red
+  urls.push(photoSrc);
   void navigator.serviceWorker.ready.then((reg) => {
     const send = () => reg.active?.postMessage({ type: 'precache-media', urls });
     if ('requestIdleCallback' in window) requestIdleCallback(send, { timeout: 4000 }); else setTimeout(send, 1500);

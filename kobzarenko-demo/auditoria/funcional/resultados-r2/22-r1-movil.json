@@ -1,0 +1,918 @@
+{
+  "name": "22-r1-movil",
+  "checks": 650,
+  "failed": 28,
+  "seconds": 2143,
+  "fails": [
+    {
+      "label": "[320x568 p1] el aviso largo no ocupa más del 45 % del alto (300/568)",
+      "detail": {
+        "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+        "x": 8,
+        "y": 62,
+        "w": 304,
+        "h": 300,
+        "xBtn": [
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "label": "[320x568 p1] F-007: comparador, objetivos ≥ 44 px",
+      "detail": [
+        {
+          "nm": "Save current configuration her",
+          "w": 271,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[320x568 p1] F-007: comparador (modelos), objetivos ≥ 44 px",
+      "detail": [
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[320x568 p2] el aviso largo no ocupa más del 45 % del alto (300/568)",
+      "detail": {
+        "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+        "x": 8,
+        "y": 62,
+        "w": 304,
+        "h": 300,
+        "xBtn": [
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "label": "[320x568 p2] F-007: comparador, objetivos ≥ 44 px",
+      "detail": [
+        {
+          "nm": "Save current configuration her",
+          "w": 271,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[320x568 p2] F-007: comparador (modelos), objetivos ≥ 44 px",
+      "detail": [
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[360x740 p1] F-007: comparador (modelos), objetivos ≥ 44 px",
+      "detail": [
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[360x740 p2] F-007: comparador (modelos), objetivos ≥ 44 px",
+      "detail": [
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[390x844 p1] F-007: comparador (modelos), objetivos ≥ 44 px",
+      "detail": [
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[390x844 p2] F-007: comparador (modelos), objetivos ≥ 44 px",
+      "detail": [
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[412x915 p1] F-007: comparador (modelos), objetivos ≥ 44 px",
+      "detail": [
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[412x915 p2] F-007: comparador (modelos), objetivos ≥ 44 px",
+      "detail": [
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[iPhone13 p1] F-003: el aviso no se pone encima de las tarjetas de opción",
+      "detail": {
+        "toast": {
+          "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+          "x": 8,
+          "y": 62,
+          "w": 374,
+          "h": 62,
+          "xBtn": [
+            44,
+            44
+          ]
+        },
+        "ov": [
+          {
+            "id": "opt-rear_unit-tailgate",
+            "tapa": 9,
+            "alto": 155
+          },
+          {
+            "id": "opt-rear_unit-reloading_auger",
+            "tapa": 9,
+            "alto": 155
+          }
+        ]
+      }
+    },
+    {
+      "label": "[iPhone13 p1] F-007: comparador (modelos), objetivos ≥ 44 px",
+      "detail": [
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[iPhone13 p2] F-003: el aviso no se pone encima de las tarjetas de opción",
+      "detail": {
+        "toast": {
+          "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+          "x": 8,
+          "y": 62,
+          "w": 374,
+          "h": 62,
+          "xBtn": [
+            44,
+            44
+          ]
+        },
+        "ov": [
+          {
+            "id": "opt-rear_unit-tailgate",
+            "tapa": 9,
+            "alto": 155
+          },
+          {
+            "id": "opt-rear_unit-reloading_auger",
+            "tapa": 9,
+            "alto": 155
+          }
+        ]
+      }
+    },
+    {
+      "label": "[iPhone13 p2] F-007: comparador (modelos), objetivos ≥ 44 px",
+      "detail": [
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[apaisado-844x390 p1] debajo del visor fijo queda lugar útil para las opciones (-63 px de 390)",
+      "detail": {
+        "stage": {
+          "y": 47,
+          "b": 390,
+          "x": 0,
+          "w": 490,
+          "h": 343,
+          "pos": "absolute",
+          "disp": "block"
+        },
+        "mbar": {
+          "y": 327,
+          "b": 390,
+          "x": 490,
+          "w": 354,
+          "h": 63,
+          "pos": "fixed",
+          "disp": "grid"
+        },
+        "free": -63
+      }
+    },
+    {
+      "label": "[apaisado-844x390 p1] el aviso largo no ocupa más del 45 % del alto (206/390)",
+      "detail": {
+        "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+        "x": 8,
+        "y": 55,
+        "w": 420,
+        "h": 206,
+        "xBtn": [
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "label": "[apaisado-844x390 p1] F-007: comparador (modelos), objetivos ≥ 44 px",
+      "detail": [
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[apaisado-740x360 p1] debajo del visor fijo queda lugar útil para las opciones (-63 px de 360)",
+      "detail": {
+        "stage": {
+          "y": 47,
+          "b": 360,
+          "x": 0,
+          "w": 429,
+          "h": 313,
+          "pos": "absolute",
+          "disp": "block"
+        },
+        "mbar": {
+          "y": 297,
+          "b": 360,
+          "x": 429,
+          "w": 311,
+          "h": 63,
+          "pos": "fixed",
+          "disp": "grid"
+        },
+        "free": -63
+      }
+    },
+    {
+      "label": "[apaisado-740x360 p1] el aviso largo no ocupa más del 45 % del alto (263/360)",
+      "detail": {
+        "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+        "x": 8,
+        "y": 55,
+        "w": 359,
+        "h": 263,
+        "xBtn": [
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "label": "[apaisado-740x360 p1] F-007: comparador (modelos), objetivos ≥ 44 px",
+      "detail": [
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[apaisado-740x360 p1] Technical data: sin desborde",
+      "detail": {
+        "overflowX": 0,
+        "wide": 21,
+        "rows": 20,
+        "statusVis": 21
+      }
+    },
+    {
+      "label": "[apaisado-568x320 p1] debajo del visor fijo queda lugar útil para las opciones (-63 px de 320)",
+      "detail": {
+        "stage": {
+          "y": 47,
+          "b": 320,
+          "x": 0,
+          "w": 288,
+          "h": 273,
+          "pos": "absolute",
+          "disp": "block"
+        },
+        "mbar": {
+          "y": 257,
+          "b": 320,
+          "x": 288,
+          "w": 280,
+          "h": 63,
+          "pos": "fixed",
+          "disp": "grid"
+        },
+        "free": -63
+      }
+    },
+    {
+      "label": "[apaisado-568x320 p1] el aviso largo no ocupa más del 45 % del alto (470/320)",
+      "detail": {
+        "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+        "x": 8,
+        "y": 55,
+        "w": 218,
+        "h": 470,
+        "xBtn": [
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "label": "[apaisado-568x320 p1] menú More (calidad, giro): objetivos ≥ 44 px y dentro de la pantalla",
+      "detail": [
+        {
+          "nm": "Rotate automatically",
+          "w": 258,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Auto",
+          "w": 59,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "#credits-btn Credits",
+          "w": 258,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[apaisado-568x320 p1] F-007: comparador (modelos), objetivos ≥ 44 px",
+      "detail": [
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        },
+        {
+          "nm": "Select this model: ATLANT TZP-",
+          "w": 96,
+          "h": 44,
+          "off": true
+        }
+      ]
+    },
+    {
+      "label": "[apaisado-568x320 p1] Technical data: sin desborde",
+      "detail": {
+        "overflowX": 0,
+        "wide": 21,
+        "rows": 20,
+        "statusVis": 21
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "[320x568 p1] posición del aviso respecto del visor",
+      "data": {
+        "toast": [
+          62,
+          143
+        ],
+        "stage": [
+          0,
+          232
+        ],
+        "tools": [
+          0,
+          232
+        ],
+        "sobreElVisor": true
+      }
+    },
+    {
+      "text": "[320x568 p2] posición del aviso respecto del visor",
+      "data": {
+        "toast": [
+          62,
+          143
+        ],
+        "stage": [
+          0,
+          232
+        ],
+        "tools": [
+          0,
+          232
+        ],
+        "sobreElVisor": true
+      }
+    },
+    {
+      "text": "[360x740 p1] posición del aviso respecto del visor",
+      "data": {
+        "toast": [
+          62,
+          124
+        ],
+        "stage": [
+          0,
+          266
+        ],
+        "tools": [
+          0,
+          266
+        ],
+        "sobreElVisor": true
+      }
+    },
+    {
+      "text": "[360x740 p2] posición del aviso respecto del visor",
+      "data": {
+        "toast": [
+          62,
+          124
+        ],
+        "stage": [
+          0,
+          266
+        ],
+        "tools": [
+          0,
+          266
+        ],
+        "sobreElVisor": true
+      }
+    },
+    {
+      "text": "[390x844 p1] posición del aviso respecto del visor",
+      "data": {
+        "toast": [
+          62,
+          124
+        ],
+        "stage": [
+          0,
+          304
+        ],
+        "tools": [
+          0,
+          304
+        ],
+        "sobreElVisor": true
+      }
+    },
+    {
+      "text": "[390x844 p2] posición del aviso respecto del visor",
+      "data": {
+        "toast": [
+          62,
+          124
+        ],
+        "stage": [
+          0,
+          304
+        ],
+        "tools": [
+          0,
+          304
+        ],
+        "sobreElVisor": true
+      }
+    },
+    {
+      "text": "[412x915 p1] posición del aviso respecto del visor",
+      "data": {
+        "toast": [
+          62,
+          124
+        ],
+        "stage": [
+          0,
+          329
+        ],
+        "tools": [
+          0,
+          329
+        ],
+        "sobreElVisor": true
+      }
+    },
+    {
+      "text": "[412x915 p2] posición del aviso respecto del visor",
+      "data": {
+        "toast": [
+          68,
+          130
+        ],
+        "stage": [
+          0,
+          329
+        ],
+        "tools": [
+          0,
+          329
+        ],
+        "sobreElVisor": true
+      }
+    },
+    {
+      "text": "[iPhone13 p1] posición del aviso respecto del visor",
+      "data": {
+        "toast": [
+          62,
+          124
+        ],
+        "stage": [
+          0,
+          239
+        ],
+        "tools": [
+          0,
+          239
+        ],
+        "sobreElVisor": true
+      }
+    },
+    {
+      "text": "[iPhone13 p2] posición del aviso respecto del visor",
+      "data": {
+        "toast": [
+          62,
+          124
+        ],
+        "stage": [
+          0,
+          239
+        ],
+        "tools": [
+          0,
+          239
+        ],
+        "sobreElVisor": true
+      }
+    },
+    {
+      "text": "[apaisado-844x390 p1] posición del aviso respecto del visor",
+      "data": {
+        "toast": [
+          55,
+          117
+        ],
+        "stage": [
+          47,
+          390
+        ],
+        "tools": [
+          47,
+          390
+        ],
+        "sobreElVisor": true
+      }
+    },
+    {
+      "text": "[apaisado-740x360 p1] posición del aviso respecto del visor",
+      "data": {
+        "toast": [
+          55,
+          117
+        ],
+        "stage": [
+          47,
+          360
+        ],
+        "tools": [
+          47,
+          360
+        ],
+        "sobreElVisor": true
+      }
+    },
+    {
+      "text": "[apaisado-568x320 p1] posición del aviso respecto del visor",
+      "data": {
+        "toast": [
+          55,
+          155
+        ],
+        "stage": [
+          47,
+          320
+        ],
+        "tools": [
+          47,
+          320
+        ],
+        "sobreElVisor": true
+      }
+    }
+  ]
+}

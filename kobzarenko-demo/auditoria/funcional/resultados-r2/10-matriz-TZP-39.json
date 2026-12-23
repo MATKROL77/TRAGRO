@@ -1,0 +1,643 @@
+{
+  "name": "10-matriz-TZP-39",
+  "checks": 5962,
+  "failed": 43,
+  "seconds": 107,
+  "fails": [
+    {
+      "label": "[TZP-39] carga inicial · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-67P8CFC"
+      }
+    },
+    {
+      "label": "[TZP-39] paso Model · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-67P8CFC"
+      }
+    },
+    {
+      "label": "[TZP-39] rear_unit→reloading_auger · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-97NW82T"
+      }
+    },
+    {
+      "label": "[TZP-39] rear_unit→manure_spreader · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-PC6CXGK"
+      }
+    },
+    {
+      "label": "[TZP-39] rear_unit→manure_spreader_discs · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-Q2FJFNJ"
+      }
+    },
+    {
+      "label": "[TZP-39] rear_unit→beet_clamp · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-8Y2HPBF"
+      }
+    },
+    {
+      "label": "[TZP-39] rear_unit→beet_reloader · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-E5KKBEG"
+      }
+    },
+    {
+      "label": "[TZP-39] rear_unit→tailgate · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-67P8CFC"
+      }
+    },
+    {
+      "label": "[TZP-39] rear_unit→manure_spreader · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-PC6CXGK"
+      }
+    },
+    {
+      "label": "[TZP-39] rear_unit→tailgate · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-67P8CFC"
+      }
+    },
+    {
+      "label": "[TZP-39] shaft_set→true (portón) · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-6TWGC85"
+      }
+    },
+    {
+      "label": "[TZP-39] shaft_set→false (portón) · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-67P8CFC"
+      }
+    },
+    {
+      "label": "[TZP-39] shaft_set manual on · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-6TWGC85"
+      }
+    },
+    {
+      "label": "[TZP-39] sinfín con shaft_set ya elegido · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-97NW82T"
+      }
+    },
+    {
+      "label": "[TZP-39] clic en shaft_set forzado no lo quita · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-97NW82T"
+      }
+    },
+    {
+      "label": "[TZP-39] vuelta a portón tras sinfín · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-6TWGC85"
+      }
+    },
+    {
+      "label": "[TZP-39] shaft_set off · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-67P8CFC"
+      }
+    },
+    {
+      "label": "[TZP-39] extensions→true · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-TKEDB33"
+      }
+    },
+    {
+      "label": "[TZP-39] cover→guides · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-ECFNCME"
+      }
+    },
+    {
+      "label": "[TZP-39] cover→platform · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-BNTJHRW"
+      }
+    },
+    {
+      "label": "[TZP-39] extensions→false · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-8M5GVFX"
+      }
+    },
+    {
+      "label": "[TZP-39] cover→none · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-67P8CFC"
+      }
+    },
+    {
+      "label": "[TZP-39] cover→guides · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-TKM9J7D"
+      }
+    },
+    {
+      "label": "[TZP-39] extensions→true · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-ECFNCME"
+      }
+    },
+    {
+      "label": "[TZP-39] tyres→650_50_r22_5 · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-MV9K75Z"
+      }
+    },
+    {
+      "label": "[TZP-39] tyres→650_55_r26_5 · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-Q7FFGAN"
+      }
+    },
+    {
+      "label": "[TZP-39] tyres→710_50_r26_5 · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-Q7FFGAN"
+      }
+    },
+    {
+      "label": "[TZP-39] tyres→850_40_r26_5 · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-Q7FFGAN"
+      }
+    },
+    {
+      "label": "[TZP-39] tyres→560_60_r22_5 · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-ECFNCME"
+      }
+    },
+    {
+      "label": "[TZP-39] suspension→hydraulic · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-3TSTJJT"
+      }
+    },
+    {
+      "label": "[TZP-39] suspension→leaf · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-ECFNCME"
+      }
+    },
+    {
+      "label": "[TZP-39] suspension→hydraulic · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-3TSTJJT"
+      }
+    },
+    {
+      "label": "[TZP-39] steering_axle→true · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-7QVS3BA"
+      }
+    },
+    {
+      "label": "[TZP-39] steering_axle→false · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-3TSTJJT"
+      }
+    },
+    {
+      "label": "[TZP-39] steering_axle→true · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-7QVS3BA"
+      }
+    },
+    {
+      "label": "[TZP-39] paso Summary · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-7QVS3BA"
+      }
+    },
+    {
+      "label": "[TZP-39] máx: rear_unit=beet_reloader · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-HBVWE6B"
+      }
+    },
+    {
+      "label": "[TZP-39] máx: shaft_set · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-P477E66"
+      }
+    },
+    {
+      "label": "[TZP-39] máx: cover=platform · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-DMZ9XHP"
+      }
+    },
+    {
+      "label": "[TZP-39] máx: tyres=650_55_r26_5 · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-2C3M3WK"
+      }
+    },
+    {
+      "label": "[TZP-39] estado final tras navegar · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-2C3M3WK"
+      }
+    },
+    {
+      "label": "[TZP-39]→TZP-22 con opciones no admitidas · resumen: número KZ-… bien formado e igual a __kz.number",
+      "detail": {
+        "got": "KZ-RQZV3JM"
+      }
+    },
+    {
+      "label": "números KZ: configuraciones distintas → números distintos",
+      "detail": {
+        "total": 21,
+        "distintos": 1
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "[TZP-39] shaft_set ya elegido + sinfín: toast",
+      "data": {
+        "toast": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in the Rear unit step.",
+        "live": "Total updated: €56,700",
+        "ms": 351
+      }
+    },
+    {
+      "text": "[TZP-39] shaft_set elegido a mano antes del sinfín, al volver al portón queda",
+      "data": {
+        "shaft_set": true,
+        "toast": null
+      }
+    },
+    {
+      "text": "[TZP-39]→TZP-22 aviso por opciones perdidas (rear_unit, tyres, suspension, steering_axle)",
+      "data": {
+        "toast": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate.Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5.Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model.Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+        "live": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration. Total updated: €37,300",
+        "ms": 956
+      }
+    },
+    {
+      "text": "avisos que se superponen con el control a tocar",
+      "data": []
+    },
+    {
+      "text": "espera hasta que el precio animado llega al valor final (ms)",
+      "data": {
+        "n": 42,
+        "max": 548,
+        "med": 4
+      }
+    }
+  ],
+  "urls": [
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 55500
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=reloading_auger&shaft_set=1&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "reloading_auger",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 66200
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=manure_spreader&shaft_set=1&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 70700
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=manure_spreader_discs&shaft_set=1&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 74200
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=beet_clamp&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "beet_clamp",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 71500
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=beet_reloader&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "beet_reloader",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 76500
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?shaft_set=1&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 56700
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?extensions=1&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": true,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 57700
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?extensions=1&cover=guides&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 60900
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?extensions=1&cover=platform&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 61800
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?cover=platform&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "platform",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 59600
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?cover=guides&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 58700
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?extensions=1&cover=guides&tyres=650_50_r22_5&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_50_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 63900
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?extensions=1&cover=guides&tyres=650_55_r26_5&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 68700
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?extensions=1&cover=guides&suspension=hydraulic&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "560_60_r22_5",
+          "suspension": "hydraulic",
+          "steering_axle": false
+        },
+        "total": 68400
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?extensions=1&cover=guides&suspension=hydraulic&steering_axle=1&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "560_60_r22_5",
+          "suspension": "hydraulic",
+          "steering_axle": true
+        },
+        "total": 74900
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=beet_reloader&extensions=1&cover=guides&suspension=hydraulic&steering_axle=1&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "beet_reloader",
+          "shaft_set": false,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "560_60_r22_5",
+          "suspension": "hydraulic",
+          "steering_axle": true
+        },
+        "total": 95900
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=beet_reloader&shaft_set=1&extensions=1&cover=guides&suspension=hydraulic&steering_axle=1&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "beet_reloader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "560_60_r22_5",
+          "suspension": "hydraulic",
+          "steering_axle": true
+        },
+        "total": 97100
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=beet_reloader&shaft_set=1&extensions=1&cover=platform&suspension=hydraulic&steering_axle=1&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "beet_reloader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "560_60_r22_5",
+          "suspension": "hydraulic",
+          "steering_axle": true
+        },
+        "total": 98000
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=beet_reloader&shaft_set=1&extensions=1&cover=platform&tyres=650_55_r26_5&suspension=hydraulic&steering_axle=1&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-39",
+          "rear_unit": "beet_reloader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "650_55_r26_5",
+          "suspension": "hydraulic",
+          "steering_axle": true
+        },
+        "total": 105800
+      }
+    ],
+    [
+      "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-22&shaft_set=1&extensions=1&cover=platform&v=7963232be7",
+      {
+        "exp": {
+          "model": "TZP-22",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "total": 37300
+      }
+    ]
+  ],
+  "covered": []
+}

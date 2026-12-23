@@ -74,7 +74,11 @@ function view(cfg: KzConfig, input: QuoteEmailInput): View {
   const contact = clean(input.contact);
   const groups = groupOptions(cfg, price);
   const total = money(cfg, price.total);
-  const subject = oneLine(t(cfg, 'quote.email_subject', { model: price.model, total, company: contact.company, country: contact.country }));
+  // empresa y país son opcionales: el asunto usa lo que haya (empresa o nombre; país solo si vino)
+  const who = contact.company || contact.name;
+  const subject = oneLine(contact.country
+    ? t(cfg, 'quote.email_subject', { model: price.model, total, company: who, country: contact.country })
+    : t(cfg, 'quote.email_subject_short', { model: price.model, total, company: who }));
   return {
     subject,
     modelLabel: t(cfg, `models.${price.model}.label`),
@@ -124,10 +128,10 @@ function renderText(cfg: KzConfig, v: View, id: string): string {
     '',
     ...heading(Q('email_contact_heading')),
     ...kv(L('name'), c.name),
-    ...kv(L('company'), c.company),
+    ...(c.company ? kv(L('company'), c.company) : []),
     ...kv(L('email'), c.email),
     ...(c.phone ? kv(L('phone'), c.phone) : []),
-    ...kv(L('country'), c.country),
+    ...(c.country ? kv(L('country'), c.country) : []),
   ];
   if (c.message) {
     out.push('', `${Q('email_message')}:`);
@@ -234,10 +238,10 @@ function renderHtml(cfg: KzConfig, v: View, id: string): string {
 
   const contactRows: [string, string][] = [
     [L('name'), e(c.name)],
-    [L('company'), e(c.company)],
+    ...(c.company ? [[L('company'), e(c.company)] as [string, string]] : []),
     [L('email'), `<a class="e-link" href="mailto:${e(c.email)}" style="color:${C.brand};">${e(c.email)}</a>`],
     ...(c.phone ? [[L('phone'), e(c.phone)] as [string, string]] : []),
-    [L('country'), e(c.country)],
+    ...(c.country ? [[L('country'), e(c.country)] as [string, string]] : []),
   ];
   const message = c.message
     ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin-top:14px;"><tr>`
@@ -269,7 +273,7 @@ function renderHtml(cfg: KzConfig, v: View, id: string): string {
   const footer = `<tr><td class="e-pad e-ln e-mu" style="padding:18px 32px 24px;border-top:1px solid ${C.line};font:12px/18px ${FONT};color:${C.faint};">`
     + `${e(Q('email_reply_hint', { name: c.name }))}<br>${e(Q('email_consent_given'))}</td></tr>`;
 
-  const preheader = `${v.modelLabel} · ${v.total} · ${c.name}, ${c.company} (${c.country})`;
+  const preheader = `${v.modelLabel} · ${v.total} · ${[c.name, c.company].filter(Boolean).join(', ')}${c.country ? ` (${c.country})` : ''}`;
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">'
     + `<title>${e(v.subject)}</title><style>${DARK_CSS}</style></head>`

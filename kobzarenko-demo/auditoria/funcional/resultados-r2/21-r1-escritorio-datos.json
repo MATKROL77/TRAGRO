@@ -1,0 +1,1858 @@
+{
+ "dims": [
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-27"
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.7 m",
+    "H 3.49 m",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.7 × 3.49 m",
+   "sumModal": "9.1 × 2.7 × 3.49 m",
+   "cmp": "9.1 × 2.7 × 3.49 m",
+   "copyDim": "Length × width × height: 9.1 × 2.7 × 3.49 m",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.695,
+    "H": 3.49,
+    "est": false
+   }
+  },
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-27",
+    "tyres": "710_50_r26_5"
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.85 m (est.)",
+    "H 3.63 m (est.)",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.85 × 3.63 m (est.)",
+   "sumModal": "9.1 × 2.85 × 3.63 m (est.)",
+   "cmp": "9.1 × 2.85 × 3.63 m (est.)",
+   "copyDim": "Length × width × height: 9.1 × 2.85 × 3.63 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "9,100 × 2,845 × 3,629 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.8449999999999998,
+    "H": 3.6290000000000004,
+    "est": true
+   }
+  },
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-27",
+    "extensions": 1
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.7 m",
+    "H 3.87 m (est.)",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.7 × 3.87 m (est.)",
+   "sumModal": "9.1 × 2.7 × 3.87 m (est.)",
+   "cmp": "9.1 × 2.7 × 3.87 m (est.)",
+   "copyDim": "Length × width × height: 9.1 × 2.7 × 3.87 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "9,100 × 2,695 × 3,870 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.695,
+    "H": 3.87,
+    "est": true
+   }
+  },
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-27",
+    "tyres": "710_50_r26_5",
+    "extensions": 1
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.85 m (est.)",
+    "H 4.01 m (est.)",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.85 × 4.01 m (est.)",
+   "sumModal": "9.1 × 2.85 × 4.01 m (est.)",
+   "cmp": "9.1 × 2.85 × 4.01 m (est.)",
+   "copyDim": "Length × width × height: 9.1 × 2.85 × 4.01 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "9,100 × 2,845 × 4,009 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.8449999999999998,
+    "H": 4.009,
+    "est": true
+   }
+  },
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-22",
+    "tyres": "850_40_r26_5"
+   },
+   "labels": [
+    "L 7.63 m",
+    "W 2.99 m (est.)",
+    "H 3.6 m (est.)",
+    "Body 5.65 m"
+   ],
+   "sumStep": "7.63 × 2.99 × 3.6 m (est.)",
+   "sumModal": "7.63 × 2.99 × 3.6 m (est.)",
+   "cmp": "7.63 × 2.99 × 3.6 m (est.)",
+   "copyDim": "Length × width × height: 7.63 × 2.99 × 3.6 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "7,626 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "7,626 × 2,985 × 3,599 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 7.626,
+    "W": 2.985,
+    "H": 3.599,
+    "est": true
+   }
+  },
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-39",
+    "tyres": "650_55_r26_5",
+    "extensions": 1
+   },
+   "labels": [
+    "L 11.6 m",
+    "W 2.79 m (est.)",
+    "H 4.09 m (est.)",
+    "Body 9.6 m"
+   ],
+   "sumStep": "11.6 × 2.79 × 4.09 m (est.)",
+   "sumModal": "11.6 × 2.79 × 4.09 m (est.)",
+   "cmp": "11.6 × 2.79 × 4.09 m (est.)",
+   "copyDim": "Length × width × height: 11.6 × 2.79 × 4.09 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "11,600 × 2,695 × 3,570 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "11,600 × 2,785 × 4,094 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 11.6,
+    "W": 2.7849999999999997,
+    "H": 4.093999999999999,
+    "est": true
+   }
+  },
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-46",
+    "tyres": "650_50_r22_5",
+    "extensions": 1
+   },
+   "labels": [
+    "L 12.87 m",
+    "W 2.79 m (est.)",
+    "H 3.93 m (est.)",
+    "Body 10.8 m"
+   ],
+   "sumStep": "12.87 × 2.79 × 3.93 m (est.)",
+   "sumModal": "12.87 × 2.79 × 3.93 m (est.)",
+   "cmp": "12.87 × 2.79 × 3.93 m (est.)",
+   "copyDim": "Length × width × height: 12.87 × 2.79 × 3.93 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "12,865 × 2,695 × 3,570 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "12,865 × 2,785 × 3,928 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 12.865,
+    "W": 2.7849999999999997,
+    "H": 3.928,
+    "est": true
+   }
+  },
+  {
+   "pass": 1,
+   "c": {
+    "model": "TZP-35-3",
+    "tyres": "650_55_r26_5"
+   },
+   "labels": [
+    "L 10.08 m",
+    "W 2.79 m (est.)",
+    "H 3.71 m (est.)",
+    "Body 8.1 m"
+   ],
+   "sumStep": "10.08 × 2.79 × 3.71 m (est.)",
+   "sumModal": "10.08 × 2.79 × 3.71 m (est.)",
+   "cmp": "10.08 × 2.79 × 3.71 m (est.)",
+   "copyDim": "Length × width × height: 10.08 × 2.79 × 3.71 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "10,080 × 2,695 × 3,570 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "10,080 × 2,785 × 3,714 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 10.08,
+    "W": 2.7849999999999997,
+    "H": 3.7139999999999995,
+    "est": true
+   }
+  },
+  {
+   "pass": 2,
+   "c": {
+    "model": "TZP-27"
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.7 m",
+    "H 3.49 m",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.7 × 3.49 m",
+   "sumModal": "9.1 × 2.7 × 3.49 m",
+   "cmp": "9.1 × 2.7 × 3.49 m",
+   "copyDim": "Length × width × height: 9.1 × 2.7 × 3.49 m",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.695,
+    "H": 3.49,
+    "est": false
+   }
+  },
+  {
+   "pass": 2,
+   "c": {
+    "model": "TZP-27",
+    "tyres": "710_50_r26_5"
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.85 m (est.)",
+    "H 3.63 m (est.)",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.85 × 3.63 m (est.)",
+   "sumModal": "9.1 × 2.85 × 3.63 m (est.)",
+   "cmp": "9.1 × 2.85 × 3.63 m (est.)",
+   "copyDim": "Length × width × height: 9.1 × 2.85 × 3.63 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "9,100 × 2,845 × 3,629 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.8449999999999998,
+    "H": 3.6290000000000004,
+    "est": true
+   }
+  },
+  {
+   "pass": 2,
+   "c": {
+    "model": "TZP-27",
+    "extensions": 1
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.7 m",
+    "H 3.87 m (est.)",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.7 × 3.87 m (est.)",
+   "sumModal": "9.1 × 2.7 × 3.87 m (est.)",
+   "cmp": "9.1 × 2.7 × 3.87 m (est.)",
+   "copyDim": "Length × width × height: 9.1 × 2.7 × 3.87 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "9,100 × 2,695 × 3,870 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.695,
+    "H": 3.87,
+    "est": true
+   }
+  },
+  {
+   "pass": 2,
+   "c": {
+    "model": "TZP-27",
+    "tyres": "710_50_r26_5",
+    "extensions": 1
+   },
+   "labels": [
+    "L 9.1 m",
+    "W 2.85 m (est.)",
+    "H 4.01 m (est.)",
+    "Body 7.1 m"
+   ],
+   "sumStep": "9.1 × 2.85 × 4.01 m (est.)",
+   "sumModal": "9.1 × 2.85 × 4.01 m (est.)",
+   "cmp": "9.1 × 2.85 × 4.01 m (est.)",
+   "copyDim": "Length × width × height: 9.1 × 2.85 × 4.01 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "9,100 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "9,100 × 2,845 × 4,009 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 9.1,
+    "W": 2.8449999999999998,
+    "H": 4.009,
+    "est": true
+   }
+  },
+  {
+   "pass": 2,
+   "c": {
+    "model": "TZP-22",
+    "tyres": "850_40_r26_5"
+   },
+   "labels": [
+    "L 7.63 m",
+    "W 2.99 m (est.)",
+    "H 3.6 m (est.)",
+    "Body 5.65 m"
+   ],
+   "sumStep": "7.63 × 2.99 × 3.6 m (est.)",
+   "sumModal": "7.63 × 2.99 × 3.6 m (est.)",
+   "cmp": "7.63 × 2.99 × 3.6 m (est.)",
+   "copyDim": "Length × width × height: 7.63 × 2.99 × 3.6 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "7,626 × 2,695 × 3,490 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "7,626 × 2,985 × 3,599 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 7.626,
+    "W": 2.985,
+    "H": 3.599,
+    "est": true
+   }
+  },
+  {
+   "pass": 2,
+   "c": {
+    "model": "TZP-39",
+    "tyres": "650_55_r26_5",
+    "extensions": 1
+   },
+   "labels": [
+    "L 11.6 m",
+    "W 2.79 m (est.)",
+    "H 4.09 m (est.)",
+    "Body 9.6 m"
+   ],
+   "sumStep": "11.6 × 2.79 × 4.09 m (est.)",
+   "sumModal": "11.6 × 2.79 × 4.09 m (est.)",
+   "cmp": "11.6 × 2.79 × 4.09 m (est.)",
+   "copyDim": "Length × width × height: 11.6 × 2.79 × 4.09 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "11,600 × 2,695 × 3,570 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "11,600 × 2,785 × 4,094 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 11.6,
+    "W": 2.7849999999999997,
+    "H": 4.093999999999999,
+    "est": true
+   }
+  },
+  {
+   "pass": 2,
+   "c": {
+    "model": "TZP-46",
+    "tyres": "650_50_r22_5",
+    "extensions": 1
+   },
+   "labels": [
+    "L 12.87 m",
+    "W 2.79 m (est.)",
+    "H 3.93 m (est.)",
+    "Body 10.8 m"
+   ],
+   "sumStep": "12.87 × 2.79 × 3.93 m (est.)",
+   "sumModal": "12.87 × 2.79 × 3.93 m (est.)",
+   "cmp": "12.87 × 2.79 × 3.93 m (est.)",
+   "copyDim": "Length × width × height: 12.87 × 2.79 × 3.93 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "12,865 × 2,695 × 3,570 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "12,865 × 2,785 × 3,928 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 12.865,
+    "W": 2.7849999999999997,
+    "H": 3.928,
+    "est": true
+   }
+  },
+  {
+   "pass": 2,
+   "c": {
+    "model": "TZP-35-3",
+    "tyres": "650_55_r26_5"
+   },
+   "labels": [
+    "L 10.08 m",
+    "W 2.79 m (est.)",
+    "H 3.71 m (est.)",
+    "Body 8.1 m"
+   ],
+   "sumStep": "10.08 × 2.79 × 3.71 m (est.)",
+   "sumModal": "10.08 × 2.79 × 3.71 m (est.)",
+   "cmp": "10.08 × 2.79 × 3.71 m (est.)",
+   "copyDim": "Length × width × height: 10.08 × 2.79 × 3.71 m (est.)",
+   "tech": [
+    {
+     "row": "dims",
+     "th": "Overall length × width × height (standard trailer)",
+     "td": "10,080 × 2,695 × 3,570 mm",
+     "st": "Published"
+    },
+    {
+     "row": "dims_configured",
+     "th": "Overall length × width × height as configured",
+     "td": "10,080 × 2,785 × 3,714 mm",
+     "st": "Estimated"
+    }
+   ],
+   "oracle": {
+    "L": 10.08,
+    "W": 2.7849999999999997,
+    "H": 3.7139999999999995,
+    "est": true
+   }
+  }
+ ],
+ "F002_p1": {
+  "seen": {
+   "at": 2,
+   "ts": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+     "box": [
+      390,
+      80,
+      540,
+      187
+     ],
+     "hasX": true
+    }
+   ]
+  },
+  "goneMs": 23720,
+  "words": 61,
+  "hover": false
+ },
+ "pose_p1": {
+  "pose0": [
+   18.11,
+   6.95,
+   -24.63,
+   3.06,
+   1.43,
+   -0.53
+  ],
+  "pose1": [
+   -10.28,
+   6.95,
+   -25.62,
+   3.06,
+   1.43,
+   -0.53
+  ],
+  "pose2": [
+   -8.07,
+   18.03,
+   -21.47,
+   3.06,
+   1.43,
+   -0.53
+  ],
+  "pose3": [
+   -3.62,
+   11.38,
+   -13.09,
+   3.06,
+   1.43,
+   -0.53
+  ],
+  "pose4": [
+   -8.22,
+   18.24,
+   -21.74,
+   3.06,
+   1.43,
+   -0.53
+  ]
+ },
+ "zoom_p1": {
+  "dMax": null,
+  "frame": {
+   "free": [
+    0,
+    290,
+    946,
+    599
+   ],
+   "subject": [
+    272,
+    350,
+    837,
+    609
+   ],
+   "preset": null
+  }
+ },
+ "F021_p1": [
+  {
+   "s": "#row-suspension",
+   "visible": true,
+   "text": "Suspension Hydraulic suspension levels the load between axles. Leaf springs with reaction rods ADR (Italy). Standard Hydraulic suspension Not available for this model Only the standard suspension is offered for the ATLANT TZP-22.",
+   "disabled": [
+    "leaf:on:✓",
+    "hydraulic:off"
+   ]
+  },
+  {
+   "s": "#row-steering_axle",
+   "visible": true,
+   "text": "Steering axle Additional steering axle for tighter turns and less tyre scrub. Not available for this model",
+   "disabled": [
+    "on:off"
+   ]
+  }
+ ],
+ "F022_p1": {
+  "inv": {
+   "sel": {
+    "model": "TZP-22",
+    "rear_unit": "tailgate",
+    "shaft_set": false,
+    "extensions": true,
+    "cover": "none",
+    "tyres": "560_60_r22_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 33300,
+   "live": "This link included options that are not valid for the ATLANT TZP-22. They were set back to the standard ones.",
+   "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-22&extensions=1",
+   "notes": [
+    "Only the standard suspension is offered for the ATLANT TZP-22.",
+    "Not available for this model"
+   ]
+  },
+  "invT": [
+   {
+    "text": "This link included options that are not valid for the ATLANT TZP-22. They were set back to the standard ones.",
+    "box": [
+     390,
+     74,
+     540,
+     62
+    ],
+    "hasX": true
+   }
+  ]
+ },
+ "F024_p1": {
+  "ph": {
+   "cls": "placeholder is-hidden",
+   "display": "flex",
+   "visibility": "hidden",
+   "opacity": "0",
+   "ariaHidden": null,
+   "inert": false,
+   "hiddenAttr": false,
+   "text": "Ready",
+   "textVis": "hidden",
+   "barVis": "hidden"
+  },
+  "snap": "- region \"3D view of the configured ATLANT semi-trailer. Use the camera buttons or drag to rotate.\":\n  - img \"3D view of the configured ATLANT semi-trailer. Use the camera buttons or drag to rotate.\"\n  - region \"ATLANT TZP-22\":\n    - heading \"ATLANT TZP-22\" [level=2]\n    - status: €32,000\n    - button \"Collapse price card\" [expanded]\n    - paragraph: Indicative price, excl. VAT\n    - text: Payload 16.5 t Volume 22 m³ Tractor 150–200 hp\n    - button \"Price details\"\n    - button \"Save to compare\"\n    - button \"Summary\"\n    - button \"Order\"\n  - toolbar \"View options\":\n    - button \"See it in action\"\n    - button \"Cameras\"\n    - group \"Scene\":\n      - button \"Field\" [pressed]\n      - button \"Studio\"\n    - button \"Dimensions\"\n    - button \"Tractor\" [pressed]\n    - button \"More\"\n    - button \"Save image\"\n    - button \"Full screen\"\n  - button \"Compare\""
+ },
+ "F025_p1": {
+  "f1": "Skip to options",
+  "f2": {
+   "text": "Skip to summary",
+   "href": "#panel",
+   "box": {
+    "x": 8,
+    "y": 8,
+    "width": 159.25,
+    "height": 41.75,
+    "top": 8,
+    "right": 167.25,
+    "bottom": 49.75,
+    "left": 8
+   }
+  },
+  "f3": {
+   "hash": "",
+   "active": "summary-heading",
+   "activeVisible": true,
+   "targetVisible": false
+  },
+  "f4": "step-pdf"
+ },
+ "tab_p1": [
+  {
+   "id": "Skip to options",
+   "tag": "A",
+   "inView": true,
+   "covered": false,
+   "topIs": "skip",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    8,
+    8,
+    144,
+    42
+   ]
+  },
+  {
+   "id": "skip-summary",
+   "tag": "A",
+   "inView": true,
+   "covered": false,
+   "topIs": "skip-summary",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    8,
+    8,
+    159,
+    42
+   ]
+  },
+  {
+   "id": "share-button",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1197,
+    8,
+    89,
+    44
+   ]
+  },
+  {
+   "id": "menu-button",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": {},
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1302,
+    8,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "",
+   "tag": "CANVAS",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    0,
+    61,
+    946,
+    739
+   ]
+  },
+  {
+   "id": "",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": {},
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    321,
+    84,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "price-details-btn",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    31,
+    238,
+    106,
+    44
+   ]
+  },
+  {
+   "id": "save-compare-btn",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    153,
+    238,
+    136,
+    44
+   ]
+  },
+  {
+   "id": "summary-button",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "summary-button",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    31,
+    286,
+    109,
+    44
+   ]
+  },
+  {
+   "id": "quote-button",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "quote-button",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    148,
+    286,
+    209,
+    44
+   ]
+  },
+  {
+   "id": "action-btn",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "tb-text",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    71,
+    734,
+    149,
+    44
+   ]
+  },
+  {
+   "id": "cam-btn",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "tb-text",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    233,
+    734,
+    108,
+    44
+   ]
+  },
+  {
+   "id": "Field",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "seg-btn",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    356,
+    734,
+    57,
+    44
+   ]
+  },
+  {
+   "id": "Studio",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "seg-btn",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    415,
+    734,
+    68,
+    44
+   ]
+  },
+  {
+   "id": "Dimensions",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "tb-text",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    498,
+    734,
+    130,
+    44
+   ]
+  },
+  {
+   "id": "Tractor",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "tb-text",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    629,
+    734,
+    97,
+    44
+   ]
+  },
+  {
+   "id": "more-btn",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": {},
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    739,
+    734,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "capture-btn",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": {},
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    785,
+    734,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "fullscreen-btn",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": {},
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    831,
+    734,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "compare-fab",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    801,
+    668,
+    129,
+    48
+   ]
+  },
+  {
+   "id": "tab-configure",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "tab-configure",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    963,
+    71,
+    101,
+    44
+   ]
+  },
+  {
+   "id": "1Model",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "step-num",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    959,
+    128,
+    77,
+    56
+   ]
+  },
+  {
+   "id": "2Rear unit",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "step-num",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1038,
+    128,
+    77,
+    56
+   ]
+  },
+  {
+   "id": "3Body",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "step-num",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1118,
+    128,
+    77,
+    56
+   ]
+  },
+  {
+   "id": "4Running gear",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "step-label",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1197,
+    128,
+    77,
+    64
+   ]
+  },
+  {
+   "id": "5Summary",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "step-num",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1277,
+    128,
+    77,
+    56
+   ]
+  },
+  {
+   "id": "step-pdf",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    983,
+    647,
+    172,
+    44
+   ]
+  },
+  {
+   "id": "step-copy",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "step-copy",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1163,
+    647,
+    148,
+    44
+   ]
+  },
+  {
+   "id": "step-prev",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    963,
+    744,
+    110,
+    44
+   ]
+  },
+  {
+   "id": "step-next",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1274,
+    744,
+    76,
+    44
+   ]
+  }
+ ],
+ "F034_p1": {
+  "id": "pane-technical",
+  "outline": "solid 2px rgb(53, 94, 44)",
+  "shadow": "none",
+  "tabindex": "0"
+ },
+ "F027_p1": {
+  "sz0": {
+   "title": "21px",
+   "card": "14px",
+   "price": "30px",
+   "btn": "14px",
+   "small": "12px"
+  },
+  "sz1": {
+   "title": "42px",
+   "card": "28px",
+   "price": "60px",
+   "btn": "28px",
+   "small": "24px"
+  }
+ },
+ "F016_p1": {
+  "sh": {
+   "btn": "Copy link",
+   "toasts": [
+    "Your browser did not allow copying. The link is selected: press Ctrl+C (⌘C on Mac)."
+   ],
+   "live": "Your browser did not allow copying. The link is selected: press Ctrl+C (⌘C on Mac).",
+   "dialogText": "Share this configuration Anyone with this link opens the same configuration. Configuration no. KZ-ZM4T4W7 Copy link Send by email Your browser did not allow copying. The link is selected: press Ctrl+C (⌘C on Mac).",
+   "selected": true,
+   "focus": "share-url"
+  },
+  "sc": {
+   "btn": "Copy summary",
+   "toasts": [
+    "Your browser did not allow copying. The link is selected: press Ctrl+C (⌘C on Mac).",
+    "Your browser did not allow copying. Use Download PDF or Share instead."
+   ],
+   "live": "Your browser did not allow copying. Use Download PDF or Share instead."
+  }
+ },
+ "F002_p2": {
+  "seen": {
+   "at": 1,
+   "ts": [
+    {
+     "text": "Rear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate. Tyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5. Hydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model. Steering axle is not available for the ATLANT TZP-22 and was removed from your configuration.",
+     "box": [
+      390,
+      80,
+      540,
+      187
+     ],
+     "hasX": true
+    }
+   ]
+  },
+  "goneMs": null,
+  "words": 61,
+  "hover": true
+ },
+ "pose_p2": {
+  "pose0": [
+   18.11,
+   6.95,
+   -24.63,
+   3.06,
+   1.43,
+   -0.53
+  ],
+  "pose1": [
+   -10.28,
+   6.95,
+   -25.62,
+   3.06,
+   1.43,
+   -0.53
+  ],
+  "pose2": [
+   -8.07,
+   18.03,
+   -21.47,
+   3.06,
+   1.43,
+   -0.53
+  ],
+  "pose3": [
+   -3.62,
+   11.38,
+   -13.09,
+   3.06,
+   1.43,
+   -0.53
+  ],
+  "pose4": [
+   -8.22,
+   18.24,
+   -21.74,
+   3.06,
+   1.43,
+   -0.53
+  ]
+ },
+ "zoom_p2": {
+  "dMax": null,
+  "frame": {
+   "free": [
+    0,
+    290,
+    946,
+    599
+   ],
+   "subject": [
+    272,
+    350,
+    837,
+    609
+   ],
+   "preset": null
+  }
+ },
+ "F021_p2": [
+  {
+   "s": "#row-suspension",
+   "visible": true,
+   "text": "Suspension Hydraulic suspension levels the load between axles. Leaf springs with reaction rods ADR (Italy). Standard Hydraulic suspension Not available for this model Only the standard suspension is offered for the ATLANT TZP-22.",
+   "disabled": [
+    "leaf:on:✓",
+    "hydraulic:off"
+   ]
+  },
+  {
+   "s": "#row-steering_axle",
+   "visible": true,
+   "text": "Steering axle Additional steering axle for tighter turns and less tyre scrub. Not available for this model",
+   "disabled": [
+    "on:off"
+   ]
+  }
+ ],
+ "F022_p2": {
+  "inv": {
+   "sel": {
+    "model": "TZP-22",
+    "rear_unit": "tailgate",
+    "shaft_set": false,
+    "extensions": true,
+    "cover": "none",
+    "tyres": "560_60_r22_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 33300,
+   "live": "This link included options that are not valid for the ATLANT TZP-22. They were set back to the standard ones.",
+   "href": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-22&extensions=1",
+   "notes": [
+    "Only the standard suspension is offered for the ATLANT TZP-22.",
+    "Not available for this model"
+   ]
+  },
+  "invT": [
+   {
+    "text": "This link included options that are not valid for the ATLANT TZP-22. They were set back to the standard ones.",
+    "box": [
+     390,
+     74,
+     540,
+     62
+    ],
+    "hasX": true
+   }
+  ]
+ },
+ "F024_p2": {
+  "ph": {
+   "cls": "placeholder is-hidden",
+   "display": "flex",
+   "visibility": "hidden",
+   "opacity": "0",
+   "ariaHidden": null,
+   "inert": false,
+   "hiddenAttr": false,
+   "text": "Ready",
+   "textVis": "hidden",
+   "barVis": "hidden"
+  },
+  "snap": "- region \"3D view of the configured ATLANT semi-trailer. Use the camera buttons or drag to rotate.\":\n  - img \"3D view of the configured ATLANT semi-trailer. Use the camera buttons or drag to rotate.\"\n  - region \"ATLANT TZP-22\":\n    - heading \"ATLANT TZP-22\" [level=2]\n    - status: €32,000\n    - button \"Collapse price card\" [expanded]\n    - paragraph: Indicative price, excl. VAT\n    - text: Payload 16.5 t Volume 22 m³ Tractor 150–200 hp\n    - button \"Price details\"\n    - button \"Save to compare\"\n    - button \"Summary\"\n    - button \"Order\"\n  - toolbar \"View options\":\n    - button \"See it in action\"\n    - button \"Cameras\"\n    - group \"Scene\":\n      - button \"Field\" [pressed]\n      - button \"Studio\"\n    - button \"Dimensions\"\n    - button \"Tractor\" [pressed]\n    - button \"More\"\n    - button \"Save image\"\n    - button \"Full screen\"\n  - button \"Compare\""
+ },
+ "F025_p2": {
+  "f1": "Skip to options",
+  "f2": {
+   "text": "Skip to summary",
+   "href": "#panel",
+   "box": {
+    "x": 8,
+    "y": 8,
+    "width": 159.25,
+    "height": 41.75,
+    "top": 8,
+    "right": 167.25,
+    "bottom": 49.75,
+    "left": 8
+   }
+  },
+  "f3": {
+   "hash": "",
+   "active": "summary-heading",
+   "activeVisible": true,
+   "targetVisible": false
+  },
+  "f4": "step-pdf"
+ },
+ "tab_p2": [
+  {
+   "id": "Skip to options",
+   "tag": "A",
+   "inView": true,
+   "covered": false,
+   "topIs": "skip",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    8,
+    8,
+    144,
+    42
+   ]
+  },
+  {
+   "id": "skip-summary",
+   "tag": "A",
+   "inView": true,
+   "covered": false,
+   "topIs": "skip-summary",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    8,
+    8,
+    159,
+    42
+   ]
+  },
+  {
+   "id": "share-button",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1197,
+    8,
+    89,
+    44
+   ]
+  },
+  {
+   "id": "menu-button",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": {},
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1302,
+    8,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "",
+   "tag": "CANVAS",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    0,
+    61,
+    946,
+    739
+   ]
+  },
+  {
+   "id": "",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": {},
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    321,
+    84,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "price-details-btn",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    31,
+    238,
+    106,
+    44
+   ]
+  },
+  {
+   "id": "save-compare-btn",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    153,
+    238,
+    136,
+    44
+   ]
+  },
+  {
+   "id": "summary-button",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "summary-button",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    31,
+    286,
+    109,
+    44
+   ]
+  },
+  {
+   "id": "quote-button",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "quote-button",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    148,
+    286,
+    209,
+    44
+   ]
+  },
+  {
+   "id": "action-btn",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "tb-text",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    71,
+    734,
+    149,
+    44
+   ]
+  },
+  {
+   "id": "cam-btn",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "tb-text",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    233,
+    734,
+    108,
+    44
+   ]
+  },
+  {
+   "id": "Field",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "seg-btn",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    356,
+    734,
+    57,
+    44
+   ]
+  },
+  {
+   "id": "Studio",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "seg-btn",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    415,
+    734,
+    68,
+    44
+   ]
+  },
+  {
+   "id": "Dimensions",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "tb-text",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    498,
+    734,
+    130,
+    44
+   ]
+  },
+  {
+   "id": "Tractor",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "tb-text",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    629,
+    734,
+    97,
+    44
+   ]
+  },
+  {
+   "id": "more-btn",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": {},
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    739,
+    734,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "capture-btn",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": {},
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    785,
+    734,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "fullscreen-btn",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": {},
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    831,
+    734,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "compare-fab",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    801,
+    668,
+    129,
+    48
+   ]
+  },
+  {
+   "id": "tab-configure",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "tab-configure",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    963,
+    71,
+    101,
+    44
+   ]
+  },
+  {
+   "id": "1Model",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "step-num",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    959,
+    128,
+    77,
+    56
+   ]
+  },
+  {
+   "id": "2Rear unit",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "step-num",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1038,
+    128,
+    77,
+    56
+   ]
+  },
+  {
+   "id": "3Body",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "step-num",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1118,
+    128,
+    77,
+    56
+   ]
+  },
+  {
+   "id": "4Running gear",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "step-label",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1197,
+    128,
+    77,
+    64
+   ]
+  },
+  {
+   "id": "5Summary",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "step-num",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1277,
+    128,
+    77,
+    56
+   ]
+  },
+  {
+   "id": "step-pdf",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    983,
+    647,
+    172,
+    44
+   ]
+  },
+  {
+   "id": "step-copy",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "step-copy",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1163,
+    647,
+    148,
+    44
+   ]
+  },
+  {
+   "id": "step-prev",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    963,
+    744,
+    110,
+    44
+   ]
+  },
+  {
+   "id": "step-next",
+   "tag": "BUTTON",
+   "inView": true,
+   "covered": false,
+   "topIs": "",
+   "outline": "2px rgb(53, 94, 44)",
+   "box": [
+    1274,
+    744,
+    76,
+    44
+   ]
+  }
+ ],
+ "F034_p2": {
+  "id": "pane-technical",
+  "outline": "solid 2px rgb(53, 94, 44)",
+  "shadow": "none",
+  "tabindex": "0"
+ },
+ "F027_p2": {
+  "sz0": {
+   "title": "21px",
+   "card": "14px",
+   "price": "30px",
+   "btn": "14px",
+   "small": "12px"
+  },
+  "sz1": {
+   "title": "42px",
+   "card": "28px",
+   "price": "60px",
+   "btn": "28px",
+   "small": "24px"
+  }
+ },
+ "F016_p2": {
+  "sh": {
+   "btn": "Copy link",
+   "toasts": [
+    "Your browser did not allow copying. The link is selected: press Ctrl+C (⌘C on Mac)."
+   ],
+   "live": "Your browser did not allow copying. The link is selected: press Ctrl+C (⌘C on Mac).",
+   "dialogText": "Share this configuration Anyone with this link opens the same configuration. Configuration no. KZ-ZM4T4W7 Copy link Send by email Your browser did not allow copying. The link is selected: press Ctrl+C (⌘C on Mac).",
+   "selected": true,
+   "focus": "share-url"
+  },
+  "sc": {
+   "btn": "Copy summary",
+   "toasts": [
+    "Your browser did not allow copying. The link is selected: press Ctrl+C (⌘C on Mac).",
+    "Your browser did not allow copying. Use Download PDF or Share instead."
+   ],
+   "live": "Your browser did not allow copying. Use Download PDF or Share instead."
+  }
+ }
+}

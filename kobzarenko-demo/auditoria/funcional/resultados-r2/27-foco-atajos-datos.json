@@ -1,0 +1,471 @@
+{
+ "radioModel_p1": {
+  "foc": "opt-model-TZP-39",
+  "k": {
+   "sel": {
+    "model": "TZP-46",
+    "rear_unit": "tailgate",
+    "shaft_set": false,
+    "extensions": false,
+    "cover": "none",
+    "tyres": "560_60_r22_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 66000,
+   "step": 0,
+   "action": "idle"
+  },
+  "a1": "opt-model-TZP-46"
+ },
+ "radioRear_p1": {
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "manure_spreader",
+   "shaft_set": true,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  },
+  "total": 70700,
+  "step": 1,
+  "action": "idle"
+ },
+ "rEnRadio_p1": {
+  "k": {
+   "sel": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate",
+    "shaft_set": false,
+    "extensions": false,
+    "cover": "none",
+    "tyres": "560_60_r22_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 55500,
+   "step": 0,
+   "action": "idle"
+  },
+  "ts": [
+   "Configuration restarted: back to the base ATLANT TZP-39."
+  ]
+ },
+ "tab_Order_p1": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 9,
+   "first": "q-name"
+  },
+  "seq": "in,in,in,in,in,in,in,in,BODY,in,in,in,in",
+  "back": "in,in,in"
+ },
+ "pose_Order_p1": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "tab_Summary_p1": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 5,
+   "first": "Close"
+  },
+  "seq": "in,in,in,in,in,BODY,in,in,in",
+  "back": "in,in,BODY"
+ },
+ "pose_Summary_p1": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "tab_Price details_p1": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 4,
+   "first": "Close price details"
+  },
+  "seq": "in,in,in,BODY,in,in,in,in",
+  "back": "in,in,in"
+ },
+ "pose_Price details_p1": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "tab_Compare_p1": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 11,
+   "first": "Close"
+  },
+  "seq": "in,in,in,in,in,in,in,in,in,in,BODY,in,in,in,in",
+  "back": "in,in,in"
+ },
+ "pose_Compare_p1": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "tab_Share_p1": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 4,
+   "first": "Close"
+  },
+  "seq": "in,in,in,BODY,in,in,in,in",
+  "back": "in,in,in"
+ },
+ "pose_Share_p1": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "tab_Keyboard shortcuts_p1": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 1,
+   "first": "Close"
+  },
+  "seq": "BODY,in,BODY,in,BODY",
+  "back": "in,BODY,in"
+ },
+ "pose_Keyboard shortcuts_p1": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "tab_Credits_p1": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 1,
+   "first": "Close"
+  },
+  "seq": "BODY,in,BODY,in,BODY",
+  "back": "in,BODY,in"
+ },
+ "pose_Credits_p1": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "tab_Privacy_p1": {
+  "info": {
+   "open": true,
+   "modal": true,
+   "focusIn": true,
+   "focusables": 1,
+   "first": "Close"
+  },
+  "seq": "BODY,in,BODY,in,BODY",
+  "back": "in,BODY,in"
+ },
+ "pose_Privacy_p1": {
+  "pose0": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "poseD": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "pose1": [
+   16.56,
+   5.19,
+   -18.78,
+   4.93,
+   0.92,
+   -0.18
+  ],
+  "alAbrir": 0,
+  "alCerrar": 0
+ },
+ "focoError_p1": {
+  "onSubmit": "Send order",
+  "a1": "Send order",
+  "st": "Our server could not save your order. Please try again in a few minutes. Your details are still in the form.",
+  "a2": "BODY"
+ },
+ "vida_p1": {
+  "save": {
+   "text": "Saved as Configuration A.",
+   "ms": 3564,
+   "words": 4
+  },
+  "shaft": {
+   "text": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
+   "ms": 7117,
+   "words": 13
+  },
+  "shaftOff": {
+   "text": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in the Rear unit step.",
+   "ms": 9545,
+   "words": 22
+  }
+ },
+ "avisoViejo_p1": {
+  "tA": [
+   "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in the Rear unit step."
+  ],
+  "tB": [
+   "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in the Rear unit step."
+  ],
+  "shaft": true
+ },
+ "apilado_p1": [
+  {
+   "text": "Link copied",
+   "y": 74,
+   "b": 126
+  }
+ ],
+ "F033_1366x800_p1": [],
+ "F033_1366x768_p1": [],
+ "F033_1280x720_p1": [],
+ "F033_tab_p1": {
+  "id": "opt-model-TZP-39",
+  "y": 471,
+  "b": 576,
+  "footTop": 731,
+  "vh": 800
+ },
+ "radioModel_p2": {
+  "foc": "opt-model-TZP-39",
+  "k": {
+   "sel": {
+    "model": "TZP-46",
+    "rear_unit": "tailgate",
+    "shaft_set": false,
+    "extensions": false,
+    "cover": "none",
+    "tyres": "560_60_r22_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 66000,
+   "step": 0,
+   "action": "idle"
+  },
+  "a1": "opt-model-TZP-46"
+ },
+ "radioRear_p2": {
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "manure_spreader",
+   "shaft_set": true,
+   "extensions": false,
+   "cover": "none",
+   "tyres": "560_60_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  },
+  "total": 70700,
+  "step": 1,
+  "action": "idle"
+ },
+ "rEnRadio_p2": {
+  "k": {
+   "sel": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate",
+    "shaft_set": false,
+    "extensions": false,
+    "cover": "none",
+    "tyres": "560_60_r22_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 55500,
+   "step": 0,
+   "action": "idle"
+  },
+  "ts": [
+   "Configuration restarted: back to the base ATLANT TZP-39."
+  ]
+ }
+}

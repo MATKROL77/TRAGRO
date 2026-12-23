@@ -83,6 +83,19 @@ export function receiverFill(p: Plan, unloaded: number): number {
   return r ? r.inner.floorY + (r.fillY - r.inner.floorY) * clamp01(unloaded) : 0;
 }
 
+/**
+ * Avance del conjunto (m) con los esparcidores: arranca al empezar la descarga, va a paso constante y frena al
+ * terminar; después queda donde llegó. Con los demás equipos la descarga es con el equipo detenido.
+ */
+export function travelAt(tl: Timeline, p: Plan, t: number, distance: number): number {
+  if (p.rear.drop !== 'fan' || distance <= 0) return 0;
+  const f = clamp01((t - tl.t1) / (tl.t3 - tl.t1));
+  // rampa corta de arranque y de frenado, paso constante en el medio
+  const e = 0.12, v = 1 / (1 - e);
+  const s = f < e ? (v * f * f) / (2 * e) : f > 1 - e ? 1 - (v * (1 - f) * (1 - f)) / (2 * e) : v * (f - e / 2);
+  return distance * clamp01(s);
+}
+
 export type Shot = 'home' | 'open' | 'push' | 'drop';
 export interface ShotMix {
   from: Shot; to: Shot;

@@ -46,7 +46,7 @@ export function metricBoxUV<T extends BufferGeometry>(g: T, w: number, h: number
 
 export class Kit {
   private parts = new Map<string, { mat: MatKey; cast: boolean; receive: boolean; geoms: BufferGeometry[] }>();
-  private instanced: { geom: BufferGeometry; mat: MatKey; matrices: Matrix4[]; cast: boolean; receive: boolean; name?: string }[] = [];
+  private instanced: { geom: BufferGeometry; mat: MatKey; matrices: Matrix4[]; cast: boolean; receive: boolean; name?: string; wheelR?: number }[] = [];
   private extra: Mesh[] = [];
 
   constructor(readonly lib: MaterialLib, readonly tier: TierSettings) {}
@@ -99,9 +99,9 @@ export class Kit {
     this.add(new BoxGeometry(s, 1, s), mat, segmentMatrix(a, b), opts);
   }
 
-  inst(geom: BufferGeometry, mat: MatKey, matrices: Matrix4[], opts: PartOpts & { name?: string } = {}): void {
+  inst(geom: BufferGeometry, mat: MatKey, matrices: Matrix4[], opts: PartOpts & { name?: string; wheelR?: number } = {}): void {
     if (!matrices.length) { geom.dispose(); return; }
-    this.instanced.push({ geom, mat, matrices, cast: opts.cast ?? true, receive: opts.receive ?? true, name: opts.name });
+    this.instanced.push({ geom, mat, matrices, cast: opts.cast ?? true, receive: opts.receive ?? true, name: opts.name, wheelR: opts.wheelR });
   }
 
   /** Barras repetidas entre pares de puntos (patas, riostras, barrotes). */
@@ -125,7 +125,8 @@ export class Kit {
 
   /** Manguera o cable: tubo que pasa por los puntos (curva suave). */
   hose(mat: MatKey, pts: Vec[], r: number, opts?: PartOpts, radial = 6): void {
-    this.add(hoseGeometry(pts, r, this.tier.tier === 'low', radial), mat, undefined, opts);
+    // en el nivel alto las mangueras se ven de cerca (enganche, ejes): sección más redonda
+    this.add(hoseGeometry(pts, r, this.tier.tier === 'low', this.tier.tier === 'high' ? Math.max(radial, 10) : radial), mat, undefined, opts);
   }
 
   /** Viga de sección rectangular entre dos puntos, con alto distinto en cada extremo (lanza, brazos); el ancho es horizontal. */
@@ -204,7 +205,7 @@ export class Kit {
       mesh.matrixAutoUpdate = false;
       mesh.name = `${name}:${p.mat}`;
       // calcos y vidrios: fuera del pase de normales de la oclusión ambiental
-      if (p.mat === 'decal' || p.mat === 'glass' || p.mat === 'mesh' || p.mat === 'grating') mesh.userData.noAO = true;
+      if (p.mat === 'decal' || p.mat === 'glass' || p.mat === 'lampGlass' || p.mat === 'mesh' || p.mat === 'grating') mesh.userData.noAO = true;
       group.add(mesh);
     }
     for (const it of this.instanced) {
@@ -216,6 +217,8 @@ export class Kit {
       im.receiveShadow = it.receive && this.tier.shadows;
       im.matrixAutoUpdate = false;
       im.name = it.name ?? `${name}:${it.mat}:inst`;
+      // ruedas: guarda la pose de reposo y el radio de rodadura para `spinWheels`
+      if (it.wheelR) im.userData.wheel = { r: it.wheelR, base: it.matrices.map((m) => m.clone()), angle: 0 };
       group.add(im);
     }
     for (const m of this.extra) group.add(m);

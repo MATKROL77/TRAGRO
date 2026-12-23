@@ -1,0 +1,238 @@
+{
+ "msgs": {
+  "403": {
+   "status": "Sorry, something went wrong. Please try again later.",
+   "cls": "quote-status err",
+   "done": false,
+   "ref": "TEST-RETRY",
+   "errs": {},
+   "invalid": [],
+   "submit": {
+    "text": "Send order",
+    "disabled": false,
+    "vis": true,
+    "busy": null
+   },
+   "active": "BODY:Skip to options\n    Skip to su"
+  },
+  "429": {
+   "status": "Too many orders were sent from this connection. Please wait a minute and send it again. Your details are still in the form.",
+   "cls": "quote-status err",
+   "done": false,
+   "ref": "TEST-RETRY",
+   "errs": {},
+   "invalid": [],
+   "submit": {
+    "text": "Send order",
+    "disabled": false,
+    "vis": true,
+    "busy": null
+   },
+   "active": "BODY:Skip to options\n    Skip to su"
+  },
+  "500": {
+   "status": "Our server could not save your order. Please try again in a few minutes. Your details are still in the form.",
+   "cls": "quote-status err",
+   "done": false,
+   "ref": "TEST-RETRY",
+   "errs": {},
+   "invalid": [],
+   "submit": {
+    "text": "Send order",
+    "disabled": false,
+    "vis": true,
+    "busy": null
+   },
+   "active": "BODY:Skip to options\n    Skip to su"
+  },
+  "503": {
+   "status": "Our server could not save your order. Please try again in a few minutes. Your details are still in the form.",
+   "cls": "quote-status err",
+   "done": false,
+   "ref": "TEST-RETRY",
+   "errs": {},
+   "invalid": [],
+   "submit": {
+    "text": "Send order",
+    "disabled": false,
+    "vis": true,
+    "busy": null
+   },
+   "active": "BODY:Skip to options\n    Skip to su"
+  },
+  "vacio": {
+   "name": "This field is required.",
+   "company": "This field is required.",
+   "email": "This field is required.",
+   "country": "This field is required.",
+   "consent": "Please accept to continue."
+  },
+  "sin red": {
+   "status": "There is no connection. Check your network and send the order again. Your details are still in the form.",
+   "cls": "quote-status err",
+   "done": false,
+   "ref": "TEST-OK-0001",
+   "errs": {},
+   "invalid": [],
+   "submit": {
+    "text": "Send order",
+    "disabled": false,
+    "vis": true,
+    "busy": null
+   },
+   "active": "BODY:Skip to options\n    Skip to su"
+  },
+  "400 con campo email": {
+   "status": "Some details were not accepted. Please check the marked fields and send again.",
+   "cls": "quote-status err",
+   "done": false,
+   "ref": "TEST-RETRY",
+   "errs": {
+    "email": "Enter a valid email address."
+   },
+   "invalid": [
+    "email"
+   ],
+   "submit": {
+    "text": "Send order",
+    "disabled": false,
+    "vis": true,
+    "busy": null
+   },
+   "active": "q-email"
+  },
+  "400 sin detalle": {
+   "status": "This configuration could not be read by the server. Close this form, review the options and try again.",
+   "cls": "quote-status err",
+   "done": false,
+   "ref": "TEST-RETRY",
+   "errs": {},
+   "invalid": [],
+   "submit": {
+    "text": "Send order",
+    "disabled": false,
+    "vis": true,
+    "busy": null
+   },
+   "active": "BODY:Skip to options\n    Skip to su"
+  },
+  "200 que no es JSON": {
+   "status": "Our server could not save your order. Please try again in a few minutes. Your details are still in the form.",
+   "cls": "quote-status err",
+   "done": false,
+   "ref": "TEST-RETRY",
+   "errs": {},
+   "invalid": [],
+   "submit": {
+    "text": "Send order",
+    "disabled": false,
+    "vis": true,
+    "busy": null
+   },
+   "active": "BODY:Skip to options\n    Skip to su"
+  },
+  "200 ok:false (F-014)": {
+   "status": "Our server could not save your order. Please try again in a few minutes. Your details are still in the form.",
+   "cls": "quote-status err",
+   "done": false,
+   "ref": "TEST-RETRY",
+   "errs": {},
+   "invalid": [],
+   "submit": {
+    "text": "Send order",
+    "disabled": false,
+    "vis": true,
+    "busy": null
+   },
+   "active": "BODY:Skip to options\n    Skip to su"
+  },
+  "201 sin id": {
+   "status": "Our server could not save your order. Please try again in a few minutes. Your details are still in the form.",
+   "cls": "quote-status err",
+   "done": false,
+   "ref": "TEST-RETRY",
+   "errs": {},
+   "invalid": [],
+   "submit": {
+    "text": "Send order",
+    "disabled": false,
+    "vis": true,
+    "busy": null
+   },
+   "active": "BODY:Skip to options\n    Skip to su"
+  },
+  "sin respuesta p1": {
+   "ms": 20193,
+   "status": "The server is taking too long to answer. Your order may not have been received: please send it again. Your details are still in the form.",
+   "submit": {
+    "text": "Send order",
+    "disabled": false,
+    "vis": true,
+    "busy": null
+   }
+  },
+  "sin respuesta p2": {
+   "ms": 20176,
+   "status": "The server is taking too long to answer. Your order may not have been received: please send it again. Your details are still in the form.",
+   "submit": {
+    "text": "Send order",
+    "disabled": false,
+    "vis": true,
+    "busy": null
+   }
+  }
+ },
+ "emails": {
+  "p1": [],
+  "p2": []
+ },
+ "payload": {
+  "keys": [
+   "config",
+   "configNumber",
+   "contact",
+   "clientTotal",
+   "locale",
+   "userAgent"
+  ],
+  "contactKeys": [
+   "name",
+   "company",
+   "email",
+   "phone",
+   "country",
+   "message",
+   "consent",
+   "website"
+  ],
+  "config": {
+   "model": "TZP-39",
+   "rear_unit": "manure_spreader",
+   "shaft_set": true,
+   "extensions": true,
+   "cover": "guides",
+   "tyres": "650_50_r22_5",
+   "suspension": "leaf",
+   "steering_axle": false
+  },
+  "clientTotal": 79100,
+  "number": "KZ-PV6C3GS",
+  "locale": "en-US"
+ },
+ "exito": {
+  "doneText": "Thank you, your order has been sent Kobzarenko will contact you shortly. ORDER REFERENCE abcd1234-TEST-0000-0000-000000000000 Configuration no. KZ-PV6C3GS What happens next Kobzarenko receives this configuration with its indicative price. A sales representative checks it and contacts you at audit@example.com with a confirmed offer. Keep the reference and the PDF: quote them if you contact Kobzarenko about this order. Copy reference Download PDF Close",
+  "ref": "abcd1234-TEST-0000-0000-000000000000",
+  "next": [
+   "Kobzarenko receives this configuration with its indicative price.",
+   "A sales representative checks it and contacts you at audit@example.com with a confirmed offer.",
+   "Keep the reference and the PDF: quote them if you contact Kobzarenko about this order."
+  ],
+  "formVisible": false,
+  "editable": 0,
+  "active": "quote-done-title"
+ },
+ "pdfConfirm": {
+  "name": "kobzarenko-atlant-tzp-39-KZ-PV6C3GS.pdf",
+  "size": 341512
+ }
+}

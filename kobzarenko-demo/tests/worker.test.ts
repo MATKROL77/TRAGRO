@@ -245,3 +245,94 @@ describe('email, cabeceras y rutas inexistentes', () => {
     }
   });
 });
+
+describe('pedido: solo nombre y email son obligatorios; el navegador del cliente no se guarda', () => {
+  it('acepta un pedido sin empresa ni país y los guarda vacíos (las columnas no admiten nulos)', async () => {
+    const { env, rows } = fakeEnv();
+    const contact = { name: 'Solo Name', email: 'solo@example.com', consent: true };
+    const res = await handleQuote(req(validBody({ contact })), env, deps);
+    expect(res.status).toBe(201);
+    // columnas: sql, id, created_at, config, price, client_total, server_total, differ, name, company, email, phone, country, message, consent, locale, user_agent
+    const r = rows[0] as unknown[];
+    expect(r.slice(8, 13)).toEqual(['Solo Name', '', 'solo@example.com', null, '']);
+  });
+
+  it('nombre y email siguen siendo obligatorios', async () => {
+    const { env, rows } = fakeEnv();
+    const res = await handleQuote(req(validBody({ contact: { company: 'Only Co', country: 'DK', consent: true } })), env, deps);
+    expect(res.status).toBe(400);
+    expect(((await res.json()) as { fields: string[] }).fields.sort()).toEqual(['email', 'name']);
+    expect(rows).toHaveLength(0);
+  });
+
+  it('el userAgent que mande un cliente viejo no llega a la base', async () => {
+    const { env, rows } = fakeEnv();
+    await handleQuote(req(validBody({ userAgent: 'Mozilla/5.0 (secret build)' })), env, deps);
+    const r = rows[0] as unknown[];
+    expect(r[16]).toBeNull();
+    expect(JSON.stringify(r)).not.toContain('secret build');
+  });
+
+  it('el email sale sin huecos cuando faltan empresa y país', async () => {
+    const { buildEmail } = await import('../src/worker/index');
+    const { computePrice } = await import('../src/core/price');
+    const { normalize } = await import('../src/core/rules');
+    const selection = normalize(CONFIG, { model: 'TZP-27' }).selection;
+    const price = computePrice(selection, CONFIG);
+    const base = { id: 'x', from: 'demo@example.com', to: 'sales@example.com', date: new Date('2026-12-06T10:00:00Z'), selection, price, clientTotal: price.total };
+    const bare = buildEmail(CONFIG, { ...base, contact: { name: 'Solo Name', company: '', email: 'solo@example.com', phone: '', country: '', message: '', consent: true, website: '' } });
+    expect(bare.subject).toMatch(/· Solo Name$/);
+    expect(bare.subject).not.toMatch(/\(\)|·\s*$/);
+    expect(bare.text).not.toMatch(/^Company\b/m);
+    expect(bare.text).not.toMatch(/^Country\b/m);
+    expect(bare.text).not.toContain('()');
+    const full = buildEmail(CONFIG, { ...base, contact: { name: 'Ann', company: 'Farm Ltd', email: 'a@example.com', phone: '', country: 'Denmark', message: '', consent: true, website: '' } });
+    expect(full.subject).toMatch(/· Farm Ltd \(Denmark\)$/);
+    expect(full.text).toMatch(/^Company\s+Farm Ltd$/m);
+  });
+});
+
+describe('Worker: página 404 de marca y HTTPS estricto', () => {
+  const env = { ASSETS: { fetch: vi.fn(async () => new Response('<html lang="en"></html>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } })) } } as never;
+
+  it('la 404 lleva el logo, los textos de ui.notfound, el botón a la app y una política de contenido cerrada', async () => {
+    const r = await worker.fetch(new Request(`${ORIGIN}/no-existe`), env);
+    expect(r.status).toBe(404);
+    const html = await r.text();
+    expect(html).toContain('<svg viewBox="0 0 205 39"');
+    expect(html).toContain('aria-label="Kobzarenko"');
+    expect(html).toContain(`<h1>${CONFIG.ui.notfound && (CONFIG.ui.notfound as Record<string, string>).title}</h1>`);
+    expect(html).toContain('class="cta" href="/"');
+    expect(html).toContain('Montserrat');
+    // sin scripts ni recursos de otros sitios (la única dirección es el espacio de nombres del SVG)
+    expect(html).not.toContain('<script');
+    expect(html.replaceAll('http://www.w3.org/2000/svg', '')).not.toMatch(/https?:\/\//);
+    const csp = r.headers.get('content-security-policy') ?? '';
+    expect(csp).toContain("default-src 'none'");
+    expect(csp).toContain("font-src 'self'");
+    // HEAD: mismo estado, sin cuerpo
+    const head = await worker.fetch(new Request(`${ORIGIN}/no-existe`, { method: 'HEAD' }), env);
+    expect(head.status).toBe(404);
+    expect(await head.text()).toBe('');
+  });
+
+  it('el logo de la 404 es copia textual del SVG de la marca', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { LOGO_SVG } = await import('../src/worker/brand-logo');
+    expect(LOGO_SVG).toBe(readFileSync(new URL('../src/assets/brand/kobzarenko-logo.min.svg', import.meta.url), 'utf8').trim());
+  });
+
+  it('Strict-Transport-Security en el documento, la 404, la API y los errores', async () => {
+    const hsts = 'max-age=31536000; includeSubDomains';
+    const { env: qenv } = fakeEnv();
+    const responses = [
+      await worker.fetch(new Request(`${ORIGIN}/`), env),
+      await worker.fetch(new Request(`${ORIGIN}/robots.txt`), env),
+      await worker.fetch(new Request(`${ORIGIN}/no-existe`), env),
+      await worker.fetch(new Request(`${ORIGIN}/api/nope`), env),
+      await handleQuote(req(validBody()), qenv, deps),
+      await handleQuote(req(null, {}, 'GET'), qenv, deps),
+    ];
+    for (const r of responses) expect(r.headers.get('strict-transport-security'), `${r.status} ${r.url}`).toBe(hsts);
+  });
+});

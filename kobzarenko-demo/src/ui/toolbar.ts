@@ -17,6 +17,8 @@ export interface ToolbarHandlers {
   onCredits(opener: HTMLElement): void;
   /** "See it in action": arranca, corta o repite la secuencia de carga. */
   onAction(): void;
+  /** Puntos de interés sobre el 3D: prender o apagar. */
+  onHotspots(on: boolean): void;
 }
 
 
@@ -95,10 +97,20 @@ export function mountToolbar(root: HTMLElement, cfg: KzConfig, view: ViewState, 
   };
   const dims = toggle('show_dimensions', 'ruler', t(cfg, 'view.dimensions'));
   const veh = toggle('show_vehicle', 'tractor', t(cfg, 'view.vehicle'));
+  // Puntos de interés: botón en la barra y, cuando la barra no da (celular), interruptor en el menú "···".
+  // Los dos quedan ocultos hasta que la escena avisa que los puede calcular.
+  const hot = btn('tb-toggle tb-hot', 'spot', t(cfg, 'view.hotspots'), { 'data-view': 'show_hotspots', 'aria-pressed': 'false', id: 'hotspots-btn' });
+  hot.hidden = true;
+  hot.addEventListener('click', () => handlers.onHotspots(hot.getAttribute('aria-pressed') !== 'true'));
+  const hotSwitch = h('button', { type: 'button', class: 'pop-item pop-switch pop-hot', role: 'switch', id: 'hotspots-switch', 'aria-checked': 'false', hidden: true },
+    h('span', { class: 'pop-ico' }), h('span', { text: t(cfg, 'view.hotspots') }), h('span', { class: 'switch', 'aria-hidden': 'true' })) as HTMLButtonElement;
+  hotSwitch.firstElementChild!.innerHTML = icon('spot', 18);
+  hotSwitch.addEventListener('click', () => handlers.onHotspots(hotSwitch.getAttribute('aria-checked') !== 'true'));
 
   // Menú "···": auto-rotación y calidad
   const moreBtn = btn('tb-icon', 'more', t(cfg, 'view.more'), { 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'more-pop', id: 'more-btn' });
   const morePop = h('div', { class: 'popover pop-right', id: 'more-pop', hidden: true, role: 'group', 'aria-label': t(cfg, 'view.more') });
+  morePop.append(hotSwitch);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduced) {
     const rot = h('button', { type: 'button', class: 'pop-item pop-switch', role: 'switch', 'data-view': 'auto_rotate', 'aria-checked': String(view.auto_rotate) },
@@ -141,7 +153,7 @@ export function mountToolbar(root: HTMLElement, cfg: KzConfig, view: ViewState, 
     actBtn, h('span', { class: 'tb-sep', 'aria-hidden': 'true' }),
     h('div', { class: 'tb-anchor' }, camBtn, camPop),
     h('span', { class: 'tb-sep', 'aria-hidden': 'true' }), seg,
-    h('span', { class: 'tb-sep', 'aria-hidden': 'true' }), dims, veh,
+    h('span', { class: 'tb-sep', 'aria-hidden': 'true' }), dims, hot, veh,
     h('span', { class: 'tb-sep', 'aria-hidden': 'true' }),
     h('div', { class: 'tb-anchor' }, moreBtn, morePop), capture, full);
   root.replaceChildren(bar);
@@ -170,6 +182,13 @@ export function mountToolbar(root: HTMLElement, cfg: KzConfig, view: ViewState, 
       actBtn.innerHTML = `${icon(playing ? 'stop' : 'play', 20)}<span class="tb-text">${label}</span>`;
     },
     hide() { root.hidden = true; },
+    /** Refleja si los puntos de interés están prendidos (botón de la barra e interruptor del menú). */
+    setHotspots(on: boolean) {
+      hot.setAttribute('aria-pressed', String(on));
+      hotSwitch.setAttribute('aria-checked', String(on));
+    },
+    /** La escena puede (o no) calcular los puntos: sin eso el control no se muestra. */
+    setHotspotsAvailable(ok: boolean) { hot.hidden = !ok; hotSwitch.hidden = !ok; },
     /** Sin camión real (GLB que no cargó): Vehicle y See it in action quedan deshabilitados. */
     setVehicleAvailable(ok: boolean) {
       for (const b of [veh, actBtn]) { b.disabled = !ok; b.setAttribute('aria-disabled', String(!ok)); }

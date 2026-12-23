@@ -1,0 +1,833 @@
+{
+ "default": {
+  "kv": {
+   "number": "KZ-67P8CFC",
+   "date": "23 December 2026",
+   "model": "ATLANT TZP-39",
+   "rear_unit": "Standard tailgate",
+   "payload": "30,000 kg",
+   "volume": "40 m³",
+   "axles": "3 axles",
+   "tyres": "560/60 R22.5",
+   "tractor": "250–300 hp",
+   "dimensions": "11.6 × 2.7 × 3.57 m",
+   "total": "€55,500"
+  },
+  "imgs": [
+   {
+    "view": "overview",
+    "alt": "Overview view of the configured ATLANT TZP-39",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     376,
+     235
+    ],
+    "range": 228.66666666666669,
+    "colors": 151,
+    "len": 146739,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "146739:YuiBUZLrK86VuasE8hbGTU0YSnBNIySZatJdBGrW"
+   },
+   {
+    "view": "side",
+    "alt": "Side view of the configured ATLANT TZP-39",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     185,
+     116
+    ],
+    "range": 216.66666666666666,
+    "colors": 134,
+    "len": 128895,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "128895:NQt8saxZSxthqkX1q9hjBSqa3GkjxqyS4CLjNYly"
+   },
+   {
+    "view": "rear",
+    "alt": "Rear view of the configured ATLANT TZP-39",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     185,
+     116
+    ],
+    "range": 223,
+    "colors": 147,
+    "len": 154015,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "154015:0PbXNzZzQJDLHbvkqHCg/eI2LEb8hz8qquHh4fDN"
+   }
+  ],
+  "lines": [
+   {
+    "cls": "base",
+    "label": "ATLANT TZP-39, standard specification",
+    "amt": "€55,500"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Rear unit",
+    "amt": "No extras"
+   },
+   {
+    "cls": "inc",
+    "label": "Included: Rear unit: Standard tailgate"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Body",
+    "amt": "No extras"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Running gear",
+    "amt": "No extras"
+   },
+   {
+    "cls": "inc",
+    "label": "Included: Tyres: 560/60 R22.5 · Suspension: Leaf springs with reaction rods"
+   }
+  ],
+  "copy": "ATLANT TZP Configurator\nConfiguration no.: KZ-67P8CFC\nDate: 23 December 2026\n\nModel: ATLANT TZP-39\nRear unit: Standard tailgate\nPayload: 30,000 kg\nBody volume: 40 m³\nAxles: 3 axles\nTyres: 560/60 R22.5\nTractor power: 250–300 hp\nLength × width × height: 11.6 × 2.7 × 3.57 m\n\nOptions:\nRear unit · No extras\nBody · No extras\nRunning gear · No extras\n\nPrice:\nATLANT TZP-39, standard specification                                €55,500\nOptions subtotal                                                          €0\nIndicative total                                                     €55,500\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.",
+  "pdf": {
+   "suggested": "kobzarenko-atlant-tzp-39-KZ-67P8CFC.pdf",
+   "size": 346455,
+   "pages": "1",
+   "imgs": 5,
+   "info": "Title:           ATLANT TZP-39 · KZ-67P8CFC\nSubject:         Configuration summary\nCreator:         ATLANT TZP Configurator\nProducer:        jsPDF 4.2.1\nCreationDate:    Wed Dec 23 06:07:51 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           1\nEncrypted:       no\nPage size:       595.28 x 841.89 pts (A4)\nPage rot:        0\nFile size:       346455 bytes\nOptimized:       no\nPDF version:     1.3\n"
+  }
+ },
+ "tzp39-completa": {
+  "kv": {
+   "number": "KZ-WMRCE24",
+   "date": "23 December 2026",
+   "model": "ATLANT TZP-39",
+   "rear_unit": "Beet reloader",
+   "payload": "30,000 kg",
+   "volume": "47 m³",
+   "axles": "3 axles",
+   "tyres": "650/55 R26.5",
+   "tractor": "250–300 hp",
+   "dimensions": "11.6 × 2.79 × 4.09 m (est.)",
+   "total": "€104,600"
+  },
+  "imgs": [
+   {
+    "view": "overview",
+    "alt": "Overview view of the configured ATLANT TZP-39",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     376,
+     235
+    ],
+    "range": 225,
+    "colors": 150,
+    "len": 141539,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "141539:tJMQKi8+rnXXk58G1wnKih+sI8qUMlSjkwaNbE1D"
+   },
+   {
+    "view": "side",
+    "alt": "Side view of the configured ATLANT TZP-39",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     185,
+     116
+    ],
+    "range": 212.66666666666669,
+    "colors": 130,
+    "len": 124579,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "124579:KkU8JM0iobbAplVddyNjXglseyK9QxfFYJtS0rLI"
+   },
+   {
+    "view": "rear",
+    "alt": "Rear view of the configured ATLANT TZP-39",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     185,
+     116
+    ],
+    "range": 209.66666666666666,
+    "colors": 120,
+    "len": 147067,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "147067:jtSN/xSz4YivdzrEHzjO5OOew32quVK2EiwVFByG"
+   }
+  ],
+  "lines": [
+   {
+    "cls": "base",
+    "label": "ATLANT TZP-39, standard specification",
+    "amt": "€55,500"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Rear unit",
+    "amt": "1 extra · €21,000"
+   },
+   {
+    "cls": "option",
+    "label": "Rear unit: Beet reloader",
+    "amt": "€21,000"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Body",
+    "amt": "2 extras · €6,300"
+   },
+   {
+    "cls": "option",
+    "label": "380 mm side extensions",
+    "amt": "€2,200"
+   },
+   {
+    "cls": "option",
+    "label": "Cover system: Awning system with observation deck",
+    "amt": "€4,100"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Running gear",
+    "amt": "3 extras · €21,800"
+   },
+   {
+    "cls": "option",
+    "label": "Tyres: 650/55 R26.5",
+    "amt": "€7,800",
+    "detail": "6 × €1,300 per wheel"
+   },
+   {
+    "cls": "option",
+    "label": "Suspension: Hydraulic suspension",
+    "amt": "€7,500"
+   },
+   {
+    "cls": "option",
+    "label": "Steering axle",
+    "amt": "€6,500"
+   }
+  ],
+  "copy": "ATLANT TZP Configurator\nConfiguration no.: KZ-WMRCE24\nDate: 23 December 2026\n\nModel: ATLANT TZP-39\nRear unit: Beet reloader\nPayload: 30,000 kg\nBody volume: 47 m³\nAxles: 3 axles\nTyres: 650/55 R26.5\nTractor power: 250–300 hp\nLength × width × height: 11.6 × 2.79 × 4.09 m (est.)\n\nOptions:\nRear unit · 1 extra                                                  €21,000\n----------------------------------------------------------------------------\n  Rear unit: Beet reloader                                           €21,000\n\nBody · 2 extras                                                       €6,300\n----------------------------------------------------------------------------\n  380 mm side extensions                                              €2,200\n  Cover system: Awning system with observation deck                   €4,100\n\nRunning gear · 3 extras                                              €21,800\n----------------------------------------------------------------------------\n  Tyres: 650/55 R26.5                                                 €7,800\n    6 × €1,300 per wheel\n  Suspension: Hydraulic suspension                                    €7,500\n  Steering axle                                                       €6,500\n\nPrice:\nATLANT TZP-39, standard specification                                €55,500\nOptions subtotal                                                     €49,100\nIndicative total                                                    €104,600\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.",
+  "pdf": {
+   "suggested": "kobzarenko-atlant-tzp-39-KZ-WMRCE24.pdf",
+   "size": 334593,
+   "pages": "1",
+   "imgs": 5,
+   "info": "Title:           ATLANT TZP-39 · KZ-WMRCE24\nSubject:         Configuration summary\nCreator:         ATLANT TZP Configurator\nProducer:        jsPDF 4.2.1\nCreationDate:    Wed Dec 23 06:08:10 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           1\nEncrypted:       no\nPage size:       595.28 x 841.89 pts (A4)\nPage rot:        0\nFile size:       334593 bytes\nOptimized:       no\nPDF version:     1.3\n"
+  }
+ },
+ "tzp22-esparcidor": {
+  "kv": {
+   "number": "KZ-EYGB8QD",
+   "date": "23 December 2026",
+   "model": "ATLANT TZP-22",
+   "rear_unit": "Manure spreading unit",
+   "payload": "16,500 kg",
+   "volume": "22 m³",
+   "axles": "2 axles",
+   "tyres": "850/40 R26.5",
+   "tractor": "150–200 hp",
+   "dimensions": "7.63 × 2.99 × 3.6 m (est.)",
+   "total": "€55,900"
+  },
+  "imgs": [
+   {
+    "view": "overview",
+    "alt": "Overview view of the configured ATLANT TZP-22",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     376,
+     235
+    ],
+    "range": 232.66666666666666,
+    "colors": 155,
+    "len": 151039,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "151039:MM86juG3U3Fo3mFrNBDt1ZlwGbbfYcsUetnIKuOS"
+   },
+   {
+    "view": "side",
+    "alt": "Side view of the configured ATLANT TZP-22",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     185,
+     116
+    ],
+    "range": 230.66666666666669,
+    "colors": 150,
+    "len": 129803,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "129803:ZY2ozIpq9iQFBVLAApA76sVuAq4zWcu5cXQ6VWMb"
+   },
+   {
+    "view": "rear",
+    "alt": "Rear view of the configured ATLANT TZP-22",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     185,
+     116
+    ],
+    "range": 224.33333333333334,
+    "colors": 153,
+    "len": 150447,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "150447:e45xjfmTVeYg8crFGeSMhQcd/fv/Aqwgun4TbidZ"
+   }
+  ],
+  "lines": [
+   {
+    "cls": "base",
+    "label": "ATLANT TZP-22, standard specification",
+    "amt": "€32,000"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Rear unit",
+    "amt": "2 extras · €15,200"
+   },
+   {
+    "cls": "option",
+    "label": "Rear unit: Manure spreading unit",
+    "amt": "€14,000"
+   },
+   {
+    "cls": "option",
+    "label": "Shaft set",
+    "amt": "€1,200"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Body",
+    "amt": "1 extra · €1,900"
+   },
+   {
+    "cls": "option",
+    "label": "Cover system: Awning system with guides",
+    "amt": "€1,900"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Running gear",
+    "amt": "1 extra · €6,800"
+   },
+   {
+    "cls": "option",
+    "label": "Tyres: 850/40 R26.5",
+    "amt": "€6,800",
+    "detail": "4 × €1,700 per wheel"
+   }
+  ],
+  "copy": "ATLANT TZP Configurator\nConfiguration no.: KZ-EYGB8QD\nDate: 23 December 2026\n\nModel: ATLANT TZP-22\nRear unit: Manure spreading unit\nPayload: 16,500 kg\nBody volume: 22 m³\nAxles: 2 axles\nTyres: 850/40 R26.5\nTractor power: 150–200 hp\nLength × width × height: 7.63 × 2.99 × 3.6 m (est.)\n\nOptions:\nRear unit · 2 extras                                                 €15,200\n----------------------------------------------------------------------------\n  Rear unit: Manure spreading unit                                   €14,000\n  Shaft set                                                           €1,200\n\nBody · 1 extra                                                        €1,900\n----------------------------------------------------------------------------\n  Cover system: Awning system with guides                             €1,900\n\nRunning gear · 1 extra                                                €6,800\n----------------------------------------------------------------------------\n  Tyres: 850/40 R26.5                                                 €6,800\n    4 × €1,700 per wheel\n\nPrice:\nATLANT TZP-22, standard specification                                €32,000\nOptions subtotal                                                     €23,900\nIndicative total                                                     €55,900\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.",
+  "pdf": {
+   "suggested": "kobzarenko-atlant-tzp-22-KZ-EYGB8QD.pdf",
+   "size": 348033,
+   "pages": "1",
+   "imgs": 5,
+   "info": "Title:           ATLANT TZP-22 · KZ-EYGB8QD\nSubject:         Configuration summary\nCreator:         ATLANT TZP Configurator\nProducer:        jsPDF 4.2.1\nCreationDate:    Wed Dec 23 06:08:28 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           1\nEncrypted:       no\nPage size:       595.28 x 841.89 pts (A4)\nPage rot:        0\nFile size:       348033 bytes\nOptimized:       no\nPDF version:     1.3\n"
+  }
+ },
+ "tzp46-sinfin-supl": {
+  "kv": {
+   "number": "KZ-H7GX4B4",
+   "date": "23 December 2026",
+   "model": "ATLANT TZP-46",
+   "rear_unit": "Reloading auger",
+   "payload": "37,000 kg",
+   "volume": "55 m³",
+   "axles": "4 axles",
+   "tyres": "650/50 R22.5",
+   "tractor": "300–350 hp",
+   "dimensions": "12.87 × 2.79 × 3.93 m (est.)",
+   "total": "€83,200"
+  },
+  "imgs": [
+   {
+    "view": "overview",
+    "alt": "Overview view of the configured ATLANT TZP-46",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     376,
+     235
+    ],
+    "range": 224,
+    "colors": 152,
+    "len": 140391,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "140391:MlsqtnuqCTEVp5y21deTnwbGE5UQSayB4UsZKyOT"
+   },
+   {
+    "view": "side",
+    "alt": "Side view of the configured ATLANT TZP-46",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     185,
+     116
+    ],
+    "range": 219.33333333333331,
+    "colors": 149,
+    "len": 122995,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "122995:QKQQNgECmUSQdojavBLY9sV3Dl8VoT6gRS8km2N6"
+   },
+   {
+    "view": "rear",
+    "alt": "Rear view of the configured ATLANT TZP-46",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     185,
+     116
+    ],
+    "range": 225.33333333333334,
+    "colors": 139,
+    "len": 142695,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "142695:61RyrMk1mi6iYfapCSqOtSFNI1DgcqgedTbYVWNz"
+   }
+  ],
+  "lines": [
+   {
+    "cls": "base",
+    "label": "ATLANT TZP-46, standard specification",
+    "amt": "€66,000"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Rear unit",
+    "amt": "2 extras · €10,700"
+   },
+   {
+    "cls": "option",
+    "label": "Rear unit: Reloading auger",
+    "amt": "€9,500"
+   },
+   {
+    "cls": "option",
+    "label": "Shaft set",
+    "amt": "€1,200"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Body",
+    "amt": "1 extra · €2,500"
+   },
+   {
+    "cls": "option",
+    "label": "380 mm side extensions",
+    "amt": "€2,500"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Running gear",
+    "amt": "1 extra · €4,000"
+   },
+   {
+    "cls": "option",
+    "label": "Tyres: 650/50 R22.5",
+    "amt": "€4,000",
+    "detail": "8 × €500 per wheel"
+   }
+  ],
+  "copy": "ATLANT TZP Configurator\nConfiguration no.: KZ-H7GX4B4\nDate: 23 December 2026\n\nModel: ATLANT TZP-46\nRear unit: Reloading auger\nPayload: 37,000 kg\nBody volume: 55 m³\nAxles: 4 axles\nTyres: 650/50 R22.5\nTractor power: 300–350 hp\nLength × width × height: 12.87 × 2.79 × 3.93 m (est.)\n\nOptions:\nRear unit · 2 extras                                                 €10,700\n----------------------------------------------------------------------------\n  Rear unit: Reloading auger                                          €9,500\n  Shaft set                                                           €1,200\n\nBody · 1 extra                                                        €2,500\n----------------------------------------------------------------------------\n  380 mm side extensions                                              €2,500\n\nRunning gear · 1 extra                                                €4,000\n----------------------------------------------------------------------------\n  Tyres: 650/50 R22.5                                                 €4,000\n    8 × €500 per wheel\n\nPrice:\nATLANT TZP-46, standard specification                                €66,000\nOptions subtotal                                                     €17,200\nIndicative total                                                     €83,200\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.",
+  "pdf": {
+   "suggested": "kobzarenko-atlant-tzp-46-KZ-H7GX4B4.pdf",
+   "size": 329101,
+   "pages": "1",
+   "imgs": 5,
+   "info": "Title:           ATLANT TZP-46 · KZ-H7GX4B4\nSubject:         Configuration summary\nCreator:         ATLANT TZP Configurator\nProducer:        jsPDF 4.2.1\nCreationDate:    Wed Dec 23 06:08:45 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           1\nEncrypted:       no\nPage size:       595.28 x 841.89 pts (A4)\nPage rot:        0\nFile size:       329101 bytes\nOptimized:       no\nPDF version:     1.3\n"
+  }
+ },
+ "tzp27-3-cardan-mano": {
+  "kv": {
+   "number": "KZ-537GQWN",
+   "date": "23 December 2026",
+   "model": "ATLANT TZP-27-3",
+   "rear_unit": "Standard tailgate",
+   "payload": "29,500 kg",
+   "volume": "30 m³",
+   "axles": "3 axles",
+   "tyres": "710/50 R26.5",
+   "tractor": "220–250 hp",
+   "dimensions": "9.1 × 2.85 × 3.71 m (est.)",
+   "total": "€63,400"
+  },
+  "imgs": [
+   {
+    "view": "overview",
+    "alt": "Overview view of the configured ATLANT TZP-27-3",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     376,
+     235
+    ],
+    "range": 235,
+    "colors": 148,
+    "len": 150115,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "150115:d2jfRtoI27+e/50pzjH7zJJoB87NS8TEbZxQ8twl"
+   },
+   {
+    "view": "side",
+    "alt": "Side view of the configured ATLANT TZP-27-3",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     185,
+     116
+    ],
+    "range": 230,
+    "colors": 142,
+    "len": 130351,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "130351:thmRavYkBQVTW40kDrVitwEXGazl1Li6HdCxjI60"
+   },
+   {
+    "view": "rear",
+    "alt": "Rear view of the configured ATLANT TZP-27-3",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     185,
+     116
+    ],
+    "range": 225.66666666666666,
+    "colors": 165,
+    "len": 150775,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "150775:eRnv3+GPCm3DrqGzjRHt5oIWiW3OkY1H7wABOBkE"
+   }
+  ],
+  "lines": [
+   {
+    "cls": "base",
+    "label": "ATLANT TZP-27-3, standard specification",
+    "amt": "€47,000"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Rear unit",
+    "amt": "1 extra · €1,200"
+   },
+   {
+    "cls": "option",
+    "label": "Shaft set",
+    "amt": "€1,200"
+   },
+   {
+    "cls": "inc",
+    "label": "Included: Rear unit: Standard tailgate"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Body",
+    "amt": "No extras"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Running gear",
+    "amt": "2 extras · €15,200"
+   },
+   {
+    "cls": "option",
+    "label": "Tyres: 710/50 R26.5",
+    "amt": "€8,700",
+    "detail": "6 × €1,450 per wheel"
+   },
+   {
+    "cls": "option",
+    "label": "Steering axle",
+    "amt": "€6,500"
+   }
+  ],
+  "copy": "ATLANT TZP Configurator\nConfiguration no.: KZ-537GQWN\nDate: 23 December 2026\n\nModel: ATLANT TZP-27-3\nRear unit: Standard tailgate\nPayload: 29,500 kg\nBody volume: 30 m³\nAxles: 3 axles\nTyres: 710/50 R26.5\nTractor power: 220–250 hp\nLength × width × height: 9.1 × 2.85 × 3.71 m (est.)\n\nOptions:\nRear unit · 1 extra                                                   €1,200\n----------------------------------------------------------------------------\n  Shaft set                                                           €1,200\n\nBody · No extras\n\nRunning gear · 2 extras                                              €15,200\n----------------------------------------------------------------------------\n  Tyres: 710/50 R26.5                                                 €8,700\n    6 × €1,450 per wheel\n  Steering axle                                                       €6,500\n\nPrice:\nATLANT TZP-27-3, standard specification                              €47,000\nOptions subtotal                                                     €16,400\nIndicative total                                                     €63,400\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.",
+  "pdf": {
+   "suggested": "kobzarenko-atlant-tzp-27-3-KZ-537GQWN.pdf",
+   "size": 347929,
+   "pages": "1",
+   "imgs": 5,
+   "info": "Title:           ATLANT TZP-27-3 · KZ-537GQWN\nSubject:         Configuration summary\nCreator:         ATLANT TZP Configurator\nProducer:        jsPDF 4.2.1\nCreationDate:    Wed Dec 23 06:09:02 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           1\nEncrypted:       no\nPage size:       595.28 x 841.89 pts (A4)\nPage rot:        0\nFile size:       347929 bytes\nOptimized:       no\nPDF version:     1.3\n"
+  }
+ },
+ "tzp35-discos": {
+  "kv": {
+   "number": "KZ-A8HXR72",
+   "date": "23 December 2026",
+   "model": "ATLANT TZP-35",
+   "rear_unit": "Manure spreading unit with Grazioli discs",
+   "payload": "18,400 kg",
+   "volume": "41 m³",
+   "axles": "2 axles",
+   "tyres": "850/40 R26.5",
+   "tractor": "220–250 hp",
+   "dimensions": "10.08 × 2.99 × 4.06 m (est.)",
+   "total": "€83,500"
+  },
+  "imgs": [
+   {
+    "view": "overview",
+    "alt": "Overview view of the configured ATLANT TZP-35",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     376,
+     235
+    ],
+    "range": 233.66666666666666,
+    "colors": 154,
+    "len": 147227,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "147227:UgE0i8mWrEugjVrSzNlwoEY9KG8mTScl8CtDW7Bq"
+   },
+   {
+    "view": "side",
+    "alt": "Side view of the configured ATLANT TZP-35",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     185,
+     116
+    ],
+    "range": 219.33333333333334,
+    "colors": 143,
+    "len": 125607,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "125607:n1A1RK/rmo2+WNYspoWo1SrW7FGGSsa3GkjxrSW4"
+   },
+   {
+    "view": "rear",
+    "alt": "Rear view of the configured ATLANT TZP-35",
+    "nw": 880,
+    "nh": 550,
+    "shown": [
+     185,
+     116
+    ],
+    "range": 224.66666666666666,
+    "colors": 130,
+    "len": 146067,
+    "head": "data:image/jpeg;base64,/9j/4AA",
+    "hash": "146067:ZDGqkjBIbboDnw3865ZMyxx1Dg7LSopXb8VSW7lt"
+   }
+  ],
+  "lines": [
+   {
+    "cls": "base",
+    "label": "ATLANT TZP-35, standard specification",
+    "amt": "€46,000"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Rear unit",
+    "amt": "2 extras · €18,700"
+   },
+   {
+    "cls": "option",
+    "label": "Rear unit: Manure spreading unit with Grazioli discs",
+    "amt": "€17,500"
+   },
+   {
+    "cls": "option",
+    "label": "Shaft set",
+    "amt": "€1,200"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Body",
+    "amt": "2 extras · €5,500"
+   },
+   {
+    "cls": "option",
+    "label": "380 mm side extensions",
+    "amt": "€1,900"
+   },
+   {
+    "cls": "option",
+    "label": "Cover system: Awning system with observation deck",
+    "amt": "€3,600"
+   },
+   {
+    "cls": "grp-head",
+    "label": "Running gear",
+    "amt": "2 extras · €13,300"
+   },
+   {
+    "cls": "option",
+    "label": "Tyres: 850/40 R26.5",
+    "amt": "€6,800",
+    "detail": "4 × €1,700 per wheel"
+   },
+   {
+    "cls": "option",
+    "label": "Steering axle",
+    "amt": "€6,500"
+   }
+  ],
+  "copy": "ATLANT TZP Configurator\nConfiguration no.: KZ-A8HXR72\nDate: 23 December 2026\n\nModel: ATLANT TZP-35\nRear unit: Manure spreading unit with Grazioli discs\nPayload: 18,400 kg\nBody volume: 41 m³\nAxles: 2 axles\nTyres: 850/40 R26.5\nTractor power: 220–250 hp\nLength × width × height: 10.08 × 2.99 × 4.06 m (est.)\n\nOptions:\nRear unit · 2 extras                                                 €18,700\n----------------------------------------------------------------------------\n  Rear unit: Manure spreading unit with Grazioli discs               €17,500\n  Shaft set                                                           €1,200\n\nBody · 2 extras                                                       €5,500\n----------------------------------------------------------------------------\n  380 mm side extensions                                              €1,900\n  Cover system: Awning system with observation deck                   €3,600\n\nRunning gear · 2 extras                                              €13,300\n----------------------------------------------------------------------------\n  Tyres: 850/40 R26.5                                                 €6,800\n    4 × €1,700 per wheel\n  Steering axle                                                       €6,500\n\nPrice:\nATLANT TZP-35, standard specification                                €46,000\nOptions subtotal                                                     €37,500\nIndicative total                                                     €83,500\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.",
+  "pdf": {
+   "suggested": "kobzarenko-atlant-tzp-35-KZ-A8HXR72.pdf",
+   "size": 338912,
+   "pages": "1",
+   "imgs": 5,
+   "info": "Title:           ATLANT TZP-35 · KZ-A8HXR72\nSubject:         Configuration summary\nCreator:         ATLANT TZP Configurator\nProducer:        jsPDF 4.2.1\nCreationDate:    Wed Dec 23 06:09:19 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           1\nEncrypted:       no\nPage size:       595.28 x 841.89 pts (A4)\nPage rot:        0\nFile size:       338912 bytes\nOptimized:       no\nPDF version:     1.3\n"
+  }
+ },
+ "restart": {
+  "before": {
+   "sel": {
+    "model": "TZP-39",
+    "rear_unit": "beet_reloader",
+    "shaft_set": false,
+    "extensions": true,
+    "cover": "platform",
+    "tyres": "650_55_r26_5",
+    "suspension": "hydraulic",
+    "steering_axle": true
+   },
+   "total": 104600,
+   "step": 2,
+   "query": "?rear_unit=beet_reloader&extensions=1&cover=platform&tyres=650_55_r26_5&suspension=hydraulic&steering_axle=1",
+   "prices": "shown",
+   "number": "KZ-WMRCE24"
+  },
+  "after": {
+   "sel": {
+    "model": "TZP-39",
+    "rear_unit": "tailgate",
+    "shaft_set": false,
+    "extensions": false,
+    "cover": "none",
+    "tyres": "560_60_r22_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 55500,
+   "step": 0,
+   "query": "",
+   "prices": "shown",
+   "number": "KZ-67P8CFC"
+  },
+  "ts": [
+   {
+    "text": "Configuration restarted: back to the base ATLANT TZP-39.",
+    "buttons": [
+     "Undo",
+     "Dismiss notice"
+    ]
+   }
+  ],
+  "confirmDlg": null
+ },
+ "hide": {
+  "e0": 8,
+  "hp": {
+   "html": "hidden",
+   "label": "Show pricesP",
+   "ls": {
+    "kobzarenko-tzp-quality": "low",
+    "kobzarenko-tzp-help-seen": "1",
+    "kobzarenko-tzp:last-config": "{\"v\":1,\"query\":\"?rear_unit=beet_reloader&extensions=1&cover=platform&tyres=650_5",
+    "kobzarenko-tzp-hide-prices": "1"
+   },
+   "priceBox": "ATLANT TZP-39 Price on request PAYLOAD 30 t VOLUME 47 m³ TRACTOR 250–300 hp Price details Save to compare Summary Order",
+   "live": "Prices hidden on this device. Shared links still show them.",
+   "kzHidden": true
+  },
+  "tsH": [
+   {
+    "text": "Prices hidden on this device. Shared links still show them.",
+    "buttons": [
+     "Dismiss notice"
+    ]
+   }
+  ]
+ },
+ "arrowInRadios": {
+  "sel": {
+   "model": "TZP-39",
+   "rear_unit": "beet_reloader",
+   "shaft_set": false,
+   "extensions": true,
+   "cover": "guides",
+   "tyres": "650_55_r26_5",
+   "suspension": "hydraulic",
+   "steering_axle": true
+  },
+  "total": 103700,
+  "step": 4,
+  "query": "?rear_unit=beet_reloader&extensions=1&cover=guides&tyres=650_55_r26_5&suspension=hydraulic&steering_axle=1",
+  "prices": "shown",
+  "number": "KZ-84XZ2CY"
+ },
+ "shortcutsBehindDialog": {
+  "sumOpen": true,
+  "prices": "shown",
+  "total": 82700,
+  "step": 4,
+  "dims": "false",
+  "cam": "overview"
+ },
+ "calidad-medium": {
+  "ls": "medium",
+  "checked": [
+   "medium"
+  ],
+  "scene": "ready",
+  "col": 0,
+  "canvas": [
+   946,
+   739
+  ],
+  "dbg": "{\"ground\":[\"ground:field:v\"],\"horizon\":[\"horizon:prop:v\",\"horizon:metal:v\",\"bales:v\",\"blobs:v\",\"horizon:trees:v\",\"horizon:ridges:v\"],\"trailer\":[\"trailer:static:v\",\"cover:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:h\",\"stand:v\",\"hoses:parked:h\"],\"tractor\":[\"tractor:tractorDark"
+ },
+ "calidad-high": {
+  "ls": "high",
+  "checked": [
+   "high"
+  ],
+  "scene": "ready",
+  "col": 0,
+  "canvas": [
+   946,
+   739
+  ],
+  "dbg": "{\"ground\":[\"ground:field:v\"],\"horizon\":[\"horizon:prop:v\",\"horizon:metal:v\",\"bales:v\",\"blobs:v\",\"horizon:trees:v\",\"horizon:ridges:v\"],\"trailer\":[\"trailer:static:v\",\"cover:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:h\",\"stand:v\",\"hoses:parked:h\"],\"tractor\":[\"tractor:tractorDark"
+ },
+ "calidad-auto": {
+  "ls": "auto",
+  "checked": [
+   "auto"
+  ],
+  "scene": "ready",
+  "col": 0,
+  "canvas": [
+   946,
+   739
+  ],
+  "dbg": "{\"ground\":[\"ground:field:v\"],\"horizon\":[\"horizon:prop:v\",\"horizon:metal:v\",\"bales:v\",\"blobs:v\",\"horizon:trees:v\",\"horizon:ridges:v\"],\"trailer\":[\"trailer:static:v\",\"cover:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:h\",\"stand:v\",\"hoses:parked:h\"],\"tractor\":[\"tractor:tractorDark"
+ },
+ "calidad-low": {
+  "ls": "low",
+  "checked": [
+   "low"
+  ],
+  "scene": "ready",
+  "col": 0,
+  "canvas": [
+   946,
+   739
+  ],
+  "dbg": "{\"ground\":[\"ground:field:v\"],\"horizon\":[\"horizon:prop:v\",\"horizon:metal:v\",\"bales:v\",\"blobs:v\",\"horizon:trees:v\",\"horizon:ridges:v\"],\"trailer\":[\"trailer:static:v\",\"cover:v\",\"rear:v\",\"wall:v\",\"floor-front:v\",\"strut:chrome:v\",\"strut:chrome:h\",\"stand:v\",\"hoses:parked:h\"],\"tractor\":[\"tractor:tractorDark"
+ }
+}

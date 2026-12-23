@@ -1,0 +1,47 @@
+                                                                                                                  Sliding semi-trailer · concept demo
+
+                                                                                                       Configuration no.          KZ-WMRCE24
+ATLANT TZP-39                                                                                                        Date       23 December 2026
+Configuration summary
+
+
+
+
+KEY DATA                                                                PRICE BREAKDOWN
+
+Model                      ATLANT TZP-39                                ATLANT TZP-39, standard specification                                    €55,500
+Rear unit                  Beet reloader
+                                                                         Rear unit                                                    1 extra · €21,000
+Payload                    30,000 kg
+                                                                         Rear unit: Beet reloader                                                €21,000
+Body volume                47 m³
+                                                                         Body                                                         2 extras · €6,300
+Axles                      3 axles
+                                                                         380 mm side extensions                                                   €2,200
+Tyres                      650/55 R26.5
+                                                                         Cover system: Awning system with                                         €4,100
+Tractor power              250–300 hp
+                                                                         observation deck
+Length × width ×           11.6 × 2.79 × 4.09 m (est.)
+height                                                                   Running gear                                                3 extras · €21,800
+
+                                                                         Tyres: 650/55 R26.5                                                      €7,800
+                                                                         6 × €1,300 per wheel
+                                                                         Suspension: Hydraulic suspension                                         €7,500
+                                                                         Steering axle                                                            €6,500
+
+
+                                                                        Indicative total                                                    €104,600
+                                                                        Indicative price, excl. VAT
+                                                                        Indicative prices based on public listings, not a Kobzarenko price list. Ex works,
+                                                                        excluding VAT and freight.
+
+
+
+
+Concept demo. Specifications come from the public Kobzarenko website; prices are indicative and some dimensions are estimates.
+
+
+Open this configuration online: https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=beet_reloader&extensions=1&cover=plat
+Kobzarenko ATLANT TZP-39 · configuration KZ-WMRCE24                                                                                            Page 1 of 1
+

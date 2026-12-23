@@ -1,0 +1,43 @@
+                                                                                                                  Sliding semi-trailer · concept demo
+
+                                                                                                       Configuration no.          KZ-EYGB8QD
+ATLANT TZP-22                                                                                                        Date       23 December 2026
+Configuration summary
+
+
+
+
+KEY DATA                                                                PRICE BREAKDOWN
+
+Model                      ATLANT TZP-22                                ATLANT TZP-22, standard specification                                    €32,000
+Rear unit                  Manure spreading unit
+                                                                         Rear unit                                                   2 extras · €15,200
+Payload                    16,500 kg
+                                                                         Rear unit: Manure spreading unit                                        €14,000
+Body volume                22 m³
+                                                                         Shaft set                                                                €1,200
+Axles                      2 axles
+                                                                         Body                                                           1 extra · €1,900
+Tyres                      850/40 R26.5
+                                                                         Cover system: Awning system with guides                                  €1,900
+Tractor power              150–200 hp
+Length × width ×           7.63 × 2.99 × 3.6 m (est.)                    Running gear                                                   1 extra · €6,800
+height
+                                                                         Tyres: 850/40 R26.5                                                      €6,800
+                                                                         4 × €1,700 per wheel
+
+
+                                                                        Indicative total                                                      €55,900
+                                                                        Indicative price, excl. VAT
+                                                                        Indicative prices based on public listings, not a Kobzarenko price list. Ex works,
+                                                                        excluding VAT and freight.
+
+
+
+
+Concept demo. Specifications come from the public Kobzarenko website; prices are indicative and some dimensions are estimates.
+
+
+Open this configuration online: https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-22&rear_unit=manure_spreader&shaft
+Kobzarenko ATLANT TZP-22 · configuration KZ-EYGB8QD                                                                                            Page 1 of 1
+

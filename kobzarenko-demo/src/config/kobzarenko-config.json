@@ -1241,12 +1241,15 @@
       "included": "Included",
       "estimated": "Estimated",
       "not_available": "Not available for this model",
+      "only_on": "Only on {models}",
       "required": "Required"
     },
     "messages": {
       "shaft_set_added": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
       "shaft_set_removed": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in the Rear unit step.",
-      "only_standard": "Only the standard {option_lower} is offered for the {model}.",
+      "only_standard": "Only the standard {option_lower} is offered for the {model}. Other choices are available on the {models}: change the model in the Model step to get them.",
+      "option_only_on": "Not offered for the {model}. Available on the {models}: change the model in the Model step to add it.",
+      "locked_values_hint": "Choices with a padlock are not offered for the {model}. To get one, pick a model that has it in the Model step.",
       "link_adjusted": "This link included options that are not valid for the {model}. They were set back to the standard ones.",
       "option_unavailable_for_model": "{option} is not available for the {model} and was removed from your configuration.",
       "select_unavailable_for_model": "{value} is not available for the {model}. Switched to the standard {option_lower} of this model.",
@@ -1335,13 +1338,16 @@
       "intro": "Send this configuration and its indicative price to Kobzarenko. You will receive a confirmed offer.",
       "fields": {
         "name": "Full name",
-        "company": "Company",
+        "company": "Company (optional)",
         "email": "Email",
         "phone": "Phone (optional)",
-        "country": "Country",
+        "country": "Country (optional)",
         "message": "Message (optional)"
       },
       "consent": "I agree that Kobzarenko may contact me about this order.",
+      "review_label": "What you are ordering",
+      "review_show": "Show everything in this order",
+      "review_hide": "Hide the list",
       "submit": "Send order",
       "cancel": "Cancel",
       "sending": "Sending…",
@@ -1376,6 +1382,7 @@
       "close": "Close",
       "summary_heading": "Your configuration",
       "email_subject": "Order · {model} · {total} · {company} ({country})",
+      "email_subject_short": "Order · {model} · {total} · {company}",
       "email_contact_heading": "Contact details",
       "email_consent_given": "Consent to be contacted: yes",
       "email_totals_differ": "Note: the client total ({client}) differs from the server total ({server}).",
@@ -1432,6 +1439,7 @@
       "help": "Drag to rotate · Scroll or pinch to zoom",
       "vehicle": "Tractor",
       "dimensions": "Dimensions",
+      "hotspots": "Key features",
       "close_menu": "Close menu",
       "credits": "Credits",
       "action": "See it in action",
@@ -1455,7 +1463,81 @@
     },
     "tabs": {
       "configure": "Configure",
-      "technical": "Technical data"
+      "technical": "Technical data",
+      "productivity": "Productivity"
+    },
+    "notfound": {
+      "code": "Error 404",
+      "title": "Page not found",
+      "body": "This address is not part of the ATLANT TZP configurator.",
+      "cta": "Open the configurator"
+    },
+    "productivity": {
+      "heading": "Productivity",
+      "intro": "Estimate what this trailer can haul with your own figures. Only the volume and the payload come from Kobzarenko; everything else is what you enter here.",
+      "badge": "Estimate",
+      "trailer": "{model} · {volume} m³ · {payload} t payload",
+      "trailer_note": "Published volume and payload of the model you chose",
+      "trailer_note_ext": "Published volume with side extensions and payload of the model you chose",
+      "inputs": "Your figures",
+      "results": "Estimated result",
+      "fields": {
+        "distance_km": "Distance to the field",
+        "speed_kmh": "Average speed",
+        "load_min": "Loading time",
+        "unload_min": "Unloading time",
+        "density_kg_m3": "Material density",
+        "hours": "Working day"
+      },
+      "units": {
+        "distance_km": "{value} km",
+        "speed_kmh": "{value} km/h",
+        "load_min": "{value} min",
+        "unload_min": "{value} min",
+        "density_kg_m3": "{value} kg/m³",
+        "hours": "{value} h"
+      },
+      "hints": {
+        "distance_km": "One way, from where you load to where you unload.",
+        "speed_kmh": "Loaded and empty, field and road together."
+      },
+      "material": "Typical densities",
+      "materials": {
+        "wheat": "Wheat",
+        "maize": "Maize grain",
+        "beet": "Sugar beet",
+        "silage": "Maize silage"
+      },
+      "material_chip": "{name} · {value} kg/m³",
+      "kpi": {
+        "trips_hour": "Trips per hour",
+        "t_hour": "Tonnes per hour",
+        "m3_hour": "m³ per hour",
+        "t_day": "Tonnes per day"
+      },
+      "rows": {
+        "cycle": "Cycle time",
+        "trip": "Load per trip",
+        "limit": "What limits the load",
+        "trips_hour": "Trips per hour",
+        "per_hour": "Per hour",
+        "trips_day": "Complete trips per day",
+        "per_day": "Per working day"
+      },
+      "formats": {
+        "cycle": "{cycle} min ({load} loading + {travel} travel + {unload} unloading)",
+        "trip": "{t} t · {m3} m³",
+        "limit_volume": "The body is full at {t} t, below the {payload} t payload.",
+        "limit_payload": "The {payload} t payload is reached with the body {fill}% full.",
+        "rate": "{t} t · {m3} m³",
+        "trips_day": "{trips} in {hours} h",
+        "t": "{value} t",
+        "m3": "{value} m³"
+      },
+      "reset": "Reset to starting values",
+      "reset_done": "Figures reset to the starting values.",
+      "legend": "Estimate only. It is calculated from the figures you enter above and the published volume and payload of the selected model; it is not a performance figure from Kobzarenko. Tonnes per trip never exceed the payload. Day figures count complete trips only.",
+      "formula": "Cycle = loading + 2 × distance ÷ speed + unloading. Trips per hour = 60 ÷ cycle. Tonnes per trip = volume × density, up to the payload."
     },
     "steps": {
       "model": {
@@ -1645,6 +1727,38 @@
         "logo": "Kobzarenko logo: property of Kobzarenko; shown in this concept demo pending their authorisation."
       }
     },
+    "hotspots": {
+      "label": "Key features on the 3D view",
+      "close": "Close",
+      "shown": "Key features shown on the 3D view.",
+      "hidden": "Key features hidden.",
+      "show_in_view": "Show on the trailer",
+      "front_wall": {
+        "title": "Sliding front wall",
+        "body": "The front wall travels the full length of the body and pushes the load out through the rear, so the trailer unloads without tipping.",
+        "fact": "Sliding wall in {sliding_wall} mm steel sheet."
+      },
+      "floor": {
+        "title": "Two-part moving floor",
+        "body": "Stage 1: a hydraulic cylinder pushes the front part of the floor together with the front wall to the middle of the body. Stage 2: a second cylinder pushes the wall alone to the rear end.",
+        "fact": "Floor in {floor} mm steel sheet, sides in {sides} mm."
+      },
+      "rear_unit": {
+        "title": "Interchangeable rear unit",
+        "body": "The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season.",
+        "fact": "Fitted now: {rear_unit}."
+      },
+      "drawbar": {
+        "title": "Hydraulic drawbar",
+        "body": "Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification.",
+        "fact": "Recommended tractor: {tractor}."
+      },
+      "running_gear": {
+        "title": "Running gear",
+        "body": "{axles} axles on {tyres} tyres, with WABCO 2-circuit air brakes as standard.",
+        "fact": "Suspension: {suspension}."
+      }
+    },
     "action": {
       "button": "See it in action",
       "stop": "Stop",
@@ -1656,6 +1770,79 @@
       "phase_returning": "Front wall and floor return",
       "phase_done": "Unloading complete",
       "load": "{volume} m³",
+      "units": {
+        "tailgate": {
+          "opening": "The tailgate opens",
+          "stage1": "Stage 1: front wall and floor push the load",
+          "stage2": "Stage 2: the front wall pushes the rest out",
+          "returning": "Front wall and floor return",
+          "done": "Unloaded without tipping"
+        },
+        "reloading_auger": {
+          "opening": "A truck pulls alongside · the slide gate opens",
+          "stage1": "Stage 1: wall and floor feed the auger",
+          "stage2": "Stage 2: the auger loads the truck",
+          "returning": "Front wall and floor return",
+          "done": "Truck loaded"
+        },
+        "manure_spreader": {
+          "opening": "The slide gate opens · the beaters start",
+          "stage1": "Stage 1: spreading on the move",
+          "stage2": "Stage 2: the front wall feeds the beaters",
+          "returning": "Front wall and floor return",
+          "done": "Spreading complete"
+        },
+        "manure_spreader_discs": {
+          "opening": "The slide gate opens · the discs start",
+          "stage1": "Stage 1: spreading on the move",
+          "stage2": "Stage 2: the front wall feeds the discs",
+          "returning": "Front wall and floor return",
+          "done": "Spreading complete"
+        },
+        "beet_clamp": {
+          "opening": "The slide gate opens · the conveyor starts",
+          "stage1": "Stage 1: wall and floor feed the conveyor",
+          "stage2": "Stage 2: the conveyor builds the clamp",
+          "returning": "Front wall and floor return",
+          "done": "Clamp built"
+        },
+        "beet_reloader": {
+          "opening": "A truck backs in · the slide gate opens",
+          "stage1": "Stage 1: wall and floor feed the conveyor",
+          "stage2": "Stage 2: the conveyor loads the truck",
+          "returning": "Front wall and floor return",
+          "done": "Truck loaded"
+        }
+      },
+      "facts": {
+        "tailgate": {
+          "a": "Hydraulically opened tailgate",
+          "b": "Horizontal unloading in two stages"
+        },
+        "reloading_auger": {
+          "a": "Ø 500 mm auger",
+          "b": "4.5 m unloading height",
+          "c": "6 t/min"
+        },
+        "manure_spreader": {
+          "a": "Spreading width up to 18 m",
+          "b": "Tractor PTO 540 rpm"
+        },
+        "manure_spreader_discs": {
+          "a": "Grazioli spreading discs",
+          "b": "Driven by the tractor PTO"
+        },
+        "beet_clamp": {
+          "a": "900 mm conveyor",
+          "b": "Clamps up to 3 m high",
+          "c": "Hydraulic drive"
+        },
+        "beet_reloader": {
+          "a": "Conveyor with a 1.5 m nose",
+          "b": "Loads trucks up to 4.5 m high",
+          "c": "Hydraulic drive"
+        }
+      },
       "live_start": "Unloading sequence started: the trailer pushes out {volume} m³ in two stages.",
       "live_done": "Sequence finished: the body is empty.",
       "live_stopped": "Sequence stopped.",
@@ -1680,6 +1867,7 @@
         "action": "Play or stop “See it in action”",
         "dimensions": "Show or hide dimensions",
         "tractor": "Show or hide the tractor",
+        "hotspots": "Show or hide the key features",
         "scene": "Switch scene: field / studio",
         "fullscreen": "Full screen",
         "prices": "Hide or show prices",
@@ -1695,6 +1883,7 @@
         "action": "A / Space",
         "dimensions": "D",
         "tractor": "T",
+        "hotspots": "H",
         "scene": "E",
         "fullscreen": "F",
         "prices": "P",
@@ -1740,7 +1929,10 @@
         "side_offset": 0.45,
         "look_height": 0.75,
         "fov": 60,
-        "max_reach": 6.5
+        "max_reach": 6.5,
+        "action_inset": 1.5,
+        "action_above": 0.8,
+        "action_look": 0.6
       },
       "presets": {
         "overview": {
@@ -2034,11 +2226,11 @@
           "fill": 0.95
         },
         "push": {
-          "az": -32,
-          "el": 50,
-          "az_portrait": -20,
-          "el_portrait": 54,
-          "fill": 0.95
+          "az": -52,
+          "el": 36,
+          "az_portrait": -52,
+          "el_portrait": 38,
+          "fill": 0.97
         },
         "drop_pile": {
           "az": -120,
@@ -2063,6 +2255,9 @@
         }
       },
       "dolly": 0.07,
+      "push_behind": 3.4,
+      "push_ahead": 2.4,
+      "spread_travel": 18,
       "pile_slope": 0.62,
       "pile_max_h": 2.4,
       "pile_aspect": 1.25,

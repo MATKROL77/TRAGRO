@@ -177,6 +177,17 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
     kit.decal(s < 0 ? C.chevron : lib.decals.mirrored('chevron'), 0.19, 0.43, b.x1 + 0.039, b.floorY - T.bottom_rail_drop - 0.2, s * (b.halfOut - 0.1), 'front', 0, 'sign');
   }
   kit.scatter(chamferBox(T.rib_w, ribH, T.rib_d, 0.014), 'body', ribs);
+  // interior: juntas de las chapas de los laterales (una cada tres costillas), tira de desgaste que guía el piso móvil,
+  // guías del piso fijo por donde corre el carro y juntas de las chapas del piso
+  const seams: [Vec, Vec][] = [], zi = b.halfIn - 0.001, wallTop = (extH > 0 ? b.topY : b.rimY) - 0.01;
+  for (const s of [-1, 1]) {
+    for (let i = 2; i < n - 1; i += 3) { const x = ribX(i) + T.rib_pitch / 2; seams.push([[x, b.floorY + 0.09, s * zi], [x, wallTop, s * zi]]); }
+    if (extH > 0) seams.push([[b.x0 + 0.02, b.rimY, s * zi], [b.x1 - 0.02, b.rimY, s * zi]]);
+    kit.box('steel', len - 0.04, 0.085, 0.006, 0, b.floorY + 0.0425, s * (b.halfIn - 0.003));
+    kit.box('steel', b.midX - b.x0 - 0.02, 0.012, 0.07, (b.x0 + b.midX) / 2, b.floorY + 0.006, s * b.halfIn * 0.52, 0.003, [0, 0, 0], { cast: false });
+  }
+  for (let i = 1; b.midX - i * 1.5 > b.x0 + 0.5; i++) seams.push([[b.midX - i * 1.5, b.floorY, -b.halfIn + 0.01], [b.midX - i * 1.5, b.floorY, b.halfIn - 0.01]]);
+  kit.struts('rubber', seams, 0.007, false, { cast: false });
   kit.scatter(chamferBox(0.11, 0.17, 0.016, 0.005), 'body', lash);
   if (extH > 0) kit.scatter(chamferBox(0.07, extH, 0.05, 0.01), 'body', stakes);
 
@@ -373,6 +384,29 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
     wk.sign(chamferBox(0.035, wy1 - wy0 - 0.06, 0.03, 0.006), C.yellow, mat4(wxr - 0.004, (wy0 + wy1) / 2, s * (wzh - 0.004)));
   }
   wk.box('frame', 0.03, 0.08, 2 * wzh, wxr, wy1 - 0.04, 0);
+  // cara de carga: marco perimetral, marcos de las ventanas, nervios estampados, deflector arriba, flejes de los burletes
+  const lf = wxr - 0.015, wh = wy1 - wy0, bolt: Vec[] = [];
+  for (const s of [-1, 1]) {
+    wk.box('frame', 0.022, wh - 0.1, 0.07, lf - 0.011, (wy0 + wy1) / 2 + 0.02, s * (wzh - 0.075), 0.006);
+    const z0 = s * 0.25, z1 = s * (wzh - 0.16), zc = (z0 + z1) / 2, ww = Math.abs(z1 - z0);
+    for (const y of [winY, wy1 - 0.08]) wk.box('frame', 0.026, 0.05, ww + 0.05, lf - 0.013, y, zc, 0.006);
+    for (const z of [z0, z1]) wk.box('frame', 0.026, wy1 - 0.08 - winY, 0.05, lf - 0.013, (winY + wy1 - 0.08) / 2, z, 0.006);
+    // barrotes de la ventana
+    for (const k of [0.25, 0.5, 0.75]) wk.tube('steel', [lf - 0.008, winY, lerp(z0, z1, k)], [lf - 0.008, wy1 - 0.08, lerp(z0, z1, k)], 0.008, 5, { cast: false });
+    wk.box('steel', 0.004, wh - 0.14, 0.03, lf - 0.002, (wy0 + wy1) / 2 + 0.02, s * (wzh - 0.036));
+    for (let y = wy0 + 0.16; y < wy1 - 0.1; y += 0.3) bolt.push([lf - 0.006, y, s * (wzh - 0.036)]);
+    // detrás de la chapa: tornapuntas de la horquilla de empuje al travesaño superior (se ven por la malla)
+    wk.bar('frame', [wx + 0.015, ramY[1] + 0.1, s * 0.1], [wx + 0.015, wy1 - 0.1, s * (wzh - 0.22)], 0.06);
+  }
+  wk.box('frame', 0.022, 0.07, 2 * wzh - 0.08, lf - 0.011, wy1 - 0.035, 0, 0.006);
+  for (const y of [lerp(wy0, winY, 0.36), lerp(wy0, winY, 0.72)]) wk.prism('frame', [[lf, y - 0.07], [lf, y + 0.07], [lf - 0.028, y + 0.03], [lf - 0.028, y - 0.03]], 2 * wzh - 0.3, 0);
+  wk.prism('frame', [[lf, wy1 - 0.16], [lf, wy1], [lf - 0.12, wy1], [lf - 0.12, wy1 - 0.03]], 2 * wzh - 0.02, 0);
+  wk.box('steel', 0.004, 0.035, 2 * wzh - 0.2, lf - 0.002, wy0 + 0.075, 0);
+  for (let z = -wzh + 0.2; z < wzh - 0.15; z += 0.3) bolt.push([lf - 0.006, wy0 + 0.075, z]);
+  wk.bolts('steel', bolt, 0.011, 0.012, 'x', { cast: false });
+  // horquilla del vástago de la segunda etapa, con su perno
+  wk.box('frame', 0.07, 0.2, 0.22, b.wallX - 0.035 + 0.02, ramY[1], 0, 0.012);
+  wk.cyl('steel', 0.022, 0.022, 0.26, b.wallX + 0.0, ramY[1], 0, 'z');
   wk.box('rubber', 0.05, 0.05, 2 * wzh, wxr - 0.02, wy0 + 0.005, 0);
   for (const y of [wy0 + 0.06, lerp(wy0, wy1, 0.36), winY, wy1 - 0.05]) wk.box('frame', T.wall_t - 0.03, 0.1, 2 * wzh, wx + 0.015, y, 0, 0.012);
   for (const z of [-wzh + 0.05, -wzh * 0.34, wzh * 0.34, wzh - 0.05]) wk.box('frame', T.wall_t - 0.03, wy1 - wy0, 0.09, wx + 0.015, (wy0 + wy1) / 2, z, 0.012);
@@ -386,6 +420,13 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   const fk = new Kit(lib, tier);
   fk.boxM('bedSteel', b.wallX - b.midX, 0.03, 2 * b.halfIn - 0.02, (b.wallX + b.midX) / 2, b.floorY + 0.015, 0);
   fk.box('frame', 0.12, 0.2, 0.5, b.wallX + 0.02, b.floorY + 0.16, 0, 0.012);
+  // junta entre las dos partes: labio en cuña que barre el piso fijo, con su fleje atornillado
+  fk.prism('steel', [[b.midX - 0.07, b.floorY + 0.001], [b.midX, b.floorY + 0.001], [b.midX, b.floorY + 0.031]], 2 * b.halfIn - 0.02, 0);
+  fk.box('steel', 0.05, 0.006, 2 * b.halfIn - 0.06, b.midX + 0.05, b.floorY + 0.033, 0);
+  fk.bolts('steel', Array.from({ length: 8 }, (_, i) => [b.midX + 0.05, b.floorY + 0.036, lerp(-b.halfIn + 0.12, b.halfIn - 0.12, i / 7)] as Vec), 0.011, 0.01, 'y', { cast: false });
+  const fseams: [Vec, Vec][] = [];
+  for (let x = b.midX + 1.5; x < b.wallX - T.wall_t - 0.4; x += 1.5) fseams.push([[x, b.floorY + 0.03, -b.halfIn + 0.02], [x, b.floorY + 0.03, b.halfIn - 0.02]]);
+  fk.struts('rubber', fseams, 0.007, false, { cast: false });
   const floorFront = fk.build('floor-front');
   const rod1 = strut(lib, tier, 'chrome', T.ram_d * 0.3), rod2 = strut(lib, tier, 'chrome', T.ram_d * 0.24);
   const sk = new Kit(lib, tier);

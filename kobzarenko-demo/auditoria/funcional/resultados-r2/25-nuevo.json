@@ -1,0 +1,183 @@
+{
+  "name": "25-nuevo",
+  "checks": 453,
+  "failed": 17,
+  "seconds": 401,
+  "fails": [
+    {
+      "label": "[default] Copy summary: incluye el link",
+      "detail": "al                                                     €55,500\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+    },
+    {
+      "label": "[tzp39-completa] Copy summary: incluye el link",
+      "detail": "al                                                    €104,600\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+    },
+    {
+      "label": "[tzp39-completa] PDF: nombra «Awning system with observation deck»",
+      "detail": null
+    },
+    {
+      "label": "[tzp22-esparcidor] Copy summary: incluye el link",
+      "detail": "al                                                     €55,900\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+    },
+    {
+      "label": "[tzp46-sinfin-supl] Copy summary: incluye el link",
+      "detail": "al                                                     €83,200\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+    },
+    {
+      "label": "[tzp27-3-cardan-mano] Copy summary: incluye el link",
+      "detail": "al                                                     €63,400\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+    },
+    {
+      "label": "[tzp35-discos] Copy summary: incluye el link",
+      "detail": "al                                                     €83,500\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight."
+    },
+    {
+      "label": "[tzp35-discos] PDF: equipo trasero",
+      "detail": null
+    },
+    {
+      "label": "[tzp35-discos] PDF: nombra «Manure spreading unit with Grazioli discs»",
+      "detail": null
+    },
+    {
+      "label": "[tzp35-discos] PDF: nombra «Awning system with observation deck»",
+      "detail": null
+    },
+    {
+      "label": "Restart: se anuncia en la región viva",
+      "detail": "Total updated: €55,500"
+    },
+    {
+      "label": "Keyboard shortcuts: Tab no se escapa"
+    },
+    {
+      "label": "atajo →: paso siguiente",
+      "detail": 3
+    },
+    {
+      "label": "atajo ←: paso anterior",
+      "detail": 3
+    },
+    {
+      "label": "flecha ↓ en el grupo de radios elige la opción siguiente y no cambia de paso",
+      "detail": {
+        "sel": {
+          "model": "TZP-39",
+          "rear_unit": "beet_reloader",
+          "shaft_set": false,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_55_r26_5",
+          "suspension": "hydraulic",
+          "steering_axle": true
+        },
+        "total": 103700,
+        "step": 3,
+        "query": "?rear_unit=beet_reloader&extensions=1&cover=guides&tyres=650_55_r26_5&suspension=hydraulic&steering_axle=1",
+        "prices": "shown",
+        "number": "KZ-84XZ2CY"
+      }
+    },
+    {
+      "label": "flecha → dentro de un grupo de radios no salta de paso",
+      "detail": {
+        "sel": {
+          "model": "TZP-39",
+          "rear_unit": "beet_reloader",
+          "shaft_set": false,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_55_r26_5",
+          "suspension": "hydraulic",
+          "steering_axle": true
+        },
+        "total": 103700,
+        "step": 4,
+        "query": "?rear_unit=beet_reloader&extensions=1&cover=guides&tyres=650_55_r26_5&suspension=hydraulic&steering_axle=1",
+        "prices": "shown",
+        "number": "KZ-84XZ2CY"
+      }
+    },
+    {
+      "label": "Espacio con el foco en «Next» activa solo el botón (no arranca la secuencia)",
+      "detail": {
+        "action": "idle",
+        "step": 4
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "[default] Escape en Share abierto desde Summary",
+      "data": {
+        "sum": false,
+        "share": false,
+        "focus": "summary-button"
+      }
+    },
+    {
+      "text": "[tzp39-completa] Escape en Share abierto desde Summary",
+      "data": {
+        "sum": false,
+        "share": false,
+        "focus": "summary-button"
+      }
+    },
+    {
+      "text": "[tzp22-esparcidor] Escape en Share abierto desde Summary",
+      "data": {
+        "sum": false,
+        "share": false,
+        "focus": "summary-button"
+      }
+    },
+    {
+      "text": "[tzp46-sinfin-supl] Escape en Share abierto desde Summary",
+      "data": {
+        "sum": false,
+        "share": false,
+        "focus": "summary-button"
+      }
+    },
+    {
+      "text": "[tzp27-3-cardan-mano] Escape en Share abierto desde Summary",
+      "data": {
+        "sum": false,
+        "share": false,
+        "focus": "summary-button"
+      }
+    },
+    {
+      "text": "[tzp35-discos] Escape en Share abierto desde Summary",
+      "data": {
+        "sum": false,
+        "share": false,
+        "focus": "summary-button"
+      }
+    },
+    {
+      "text": "duración del aviso con «Undo» tras Restart (ms; null = sigue a los 40 s)",
+      "data": 8879
+    },
+    {
+      "text": "Restart sobre la configuración de serie",
+      "data": [
+        {
+          "text": "You are already on the base ATLANT TZP-39.",
+          "buttons": [
+            "Dismiss notice"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Hide prices: ¿sigue visible el botón «Price details»?",
+      "data": true
+    },
+    {
+      "text": "Hide prices: link de Share",
+      "data": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=beet_reloader&extensions=1&cover=platform&tyres=650_55_r26_5&suspension=hydraulic&steering_axle=1"
+    }
+  ]
+}

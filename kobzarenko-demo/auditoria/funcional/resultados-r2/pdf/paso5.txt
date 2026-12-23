@@ -1,0 +1,48 @@
+                                                                                                                  Sliding semi-trailer · concept demo
+
+                                                                                                       Configuration no.            KZ-A8HXR72
+ATLANT TZP-35                                                                                                        Date       23 December 2026
+Configuration summary
+
+
+
+
+KEY DATA                                                                PRICE BREAKDOWN
+
+Model                      ATLANT TZP-35                                ATLANT TZP-35, standard specification                                    €46,000
+Rear unit                  Manure spreading unit with
+                                                                         Rear unit                                                   2 extras · €18,700
+                           Grazioli discs
+                                                                         Rear unit: Manure spreading unit with Grazioli                          €17,500
+Payload                    18,400 kg                                     discs
+Body volume                41 m³
+                                                                         Shaft set                                                                €1,200
+Axles                      2 axles
+                                                                         Body                                                         2 extras · €5,500
+Tyres                      850/40 R26.5
+                                                                         380 mm side extensions                                                   €1,900
+Tractor power              220–250 hp
+Length × width ×           10.08 × 2.99 × 4.06 m (est.)                  Cover system: Awning system with                                         €3,600
+height                                                                   observation deck
+
+                                                                         Running gear                                                2 extras · €13,300
+
+                                                                         Tyres: 850/40 R26.5                                                      €6,800
+                                                                         4 × €1,700 per wheel
+                                                                         Steering axle                                                            €6,500
+
+
+                                                                        Indicative total                                                      €83,500
+                                                                        Indicative price, excl. VAT
+                                                                        Indicative prices based on public listings, not a Kobzarenko price list. Ex works,
+                                                                        excluding VAT and freight.
+
+
+
+
+Concept demo. Specifications come from the public Kobzarenko website; prices are indicative and some dimensions are estimates.
+
+
+Open this configuration online: https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?model=TZP-35&rear_unit=manure_spreader_discs
+Kobzarenko ATLANT TZP-35 · configuration KZ-A8HXR72                                                                                            Page 1 of 1
+

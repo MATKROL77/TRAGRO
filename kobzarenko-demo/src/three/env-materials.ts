@@ -70,11 +70,13 @@ export class EnvLib {
   readonly layout = { value: new Vector4(21, 2.2, 25.2, 0) };
   /** Fundido con el horizonte: centro xz, r0, r1. */
   readonly radial = { value: new Vector4(0, 0, 1300, 2550) };
+  /** Avance del equipo (m): el dibujo del suelo corre hacia atrás esa distancia (el equipo queda en el origen). */
+  readonly shift = { value: 0 };
   private readonly maps = { stubble: { value: white() as Texture }, track: { value: white() as Texture }, pasture: { value: white() as Texture } };
   private textures: Texture[] = [];
   private loaded = false;
 
-  constructor(cfg: KzConfig, tier: TierSettings) {
+  constructor(cfg: KzConfig, _tier: TierSettings) {
     const F = cfg.visual_details.field, S = cfg.visual_details.studio;
     this.layout.value.set(F.track_z, F.track_half, F.fence_z, 0);
     this.radial.value.set(0, 0, F.radius * 0.5, F.radius * 0.98);
@@ -101,7 +103,7 @@ export class EnvLib {
       // líneas de cota: grosor parejo en pantalla, de cerca y de lejos
       dim: new MeshBasicMaterial({ color: new Color(cfg.visual_details.colors.dimension_line), depthTest: false, transparent: true }),
     };
-    if (tier.antialias) (this.m.tree as MeshStandardMaterial).alphaToCoverage = true;
+    // los árboles van con recorte duro: con alpha-to-coverage el borde de las hojas salía con puntos claros
     this.patchField(this.m.field as MeshStandardMaterial);
     patchMaterial(this.m.dim, 'kz-dim', (shader) => {
       // la barra (caja de sección 1 × 1 en X y Z locales) se afina o engrosa según la distancia a la cámara
@@ -122,10 +124,11 @@ export class EnvLib {
   }
 
   private patchField(mat: MeshStandardMaterial): void {
-    const { layout, radial, maps } = this;
+    const { layout, radial, maps, shift } = this;
     patchMaterial(mat, 'kz-field', (shader) => {
       shader.uniforms.uLay = layout;
       shader.uniforms.uRadial = radial;
+      shader.uniforms.uShift = shift;
       shader.uniforms.uStubble = maps.stubble;
       shader.uniforms.uTrack = maps.track;
       shader.uniforms.uPasture = maps.pasture;
@@ -135,12 +138,13 @@ export class EnvLib {
 varying vec3 vEvWorld;
 uniform vec4 uLay;
 uniform vec4 uRadial;
+uniform float uShift;
 uniform sampler2D uStubble;
 uniform sampler2D uTrack;
 uniform sampler2D uPasture;
 ${NOISE}`).replace('#include <map_fragment>', `
   {
-    vec2 w = vEvWorld.xz;
+    vec2 w = vEvWorld.xz + vec2(uShift, 0.0);
     float evDist = length(vEvWorld - cameraPosition);
     float n1 = evFbm(vec3(w * 0.035, 0.0));
     float n2 = evFbm(vec3(w * 0.0065, 4.0));

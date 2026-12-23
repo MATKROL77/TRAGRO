@@ -16,10 +16,12 @@ import { Backdrop } from './backdrop';
 import { buildDimensions, buildGround, buildSurroundings, GROUND_Y } from './build-field';
 import { buildShaft, buildTractor } from './build-tractor';
 import { buildTrailer, type TrailerRig } from './build-trailer';
+import { spinWheels } from './build-wheels';
 import { ContactShadow, EQUIP_LAYER, type ShadowRegion } from './contact-shadow';
-import { HORIZON, loadSky, resetSky, SKY_ROT, SUN_COLOR, SUN_DIR, STUDIO_SUN_DIR, type Sky } from './env-assets';
+import { HORIZON, loadSky, resetSky, SKY_BAND, SKY_ROT, SUN_COLOR, SUN_DIR, STUDIO_SUN_DIR, type Sky } from './env-assets';
 import { EnvLib } from './env-materials';
 import { fieldLayout, type FieldLayout } from './field-plan';
+import { hotspotLayout, type Hotspot } from './hotspots';
 import { MaterialLib } from './materials';
 import type { Post } from './post';
 import { collisionBoxes, collisions, computePlan, type Plan } from './plan';
@@ -45,6 +47,8 @@ export interface SceneEvents {
   onInteract?(): void;
   /** "See it in action": cambió el estado o la etapa de la secuencia. */
   onAction?(e: ActionEvent): void;
+  /** Puntos de interés prendidos: dónde cae cada uno en el visor (px CSS) y si queda tapado. */
+  onHotspots?(list: { id: string; x: number; y: number; hidden: boolean }[]): void;
   /** Hay tractor para mostrar (siempre: está hecho en código): el botón Tractor lo refleja. */
   onVehicleAvailable?(available: boolean): void;
   /** Terminó (o se cortó) "See it in action". */
@@ -64,8 +68,8 @@ const SLOTS: Slot[] = ['ground', 'horizon', 'trailer', 'tractor', 'shaft', 'dims
 const PP_Y = 0.56;
 /** Intensidades calibradas con el tone mapping neutro (escena, no producto). */
 const LIGHT = {
-  site: { sun: 3.6, env: 1.15, hemi: 0.3, fill: 1.5, rim: 0.35, color: '#fffaf4' },
-  studio: { sun: 2.3, env: 0.58, hemi: 0.24, fill: 0.5, rim: 0.7, color: '#fffaf3' },
+  site: { sun: 3.6, env: 1.15, hemi: 0.3, fill: 2.2, rim: 0.35, color: '#fffaf4' },
+  studio: { sun: 2.3, env: 0.58, hemi: 0.24, fill: 1.3, rim: 0.7, color: '#fffaf3' },
 };
 /** Relación de aspecto por debajo de la cual el visor se trata como vertical (celular). */
 const PORTRAIT = 0.85;
@@ -165,7 +169,7 @@ export class KzScene {
     this.scene.background = bg;
     this.scene.fog = new Fog(bg, 70, 160);
     const ST = cfg.visual_details.studio;
-    this.backdrop = new Backdrop(cfg.visual_details.field.radius * 1.08, SKY_ROT, HORIZON, ST.top, ST.bottom);
+    this.backdrop = new Backdrop(cfg.visual_details.field.radius * 1.08, SKY_ROT, HORIZON, ST.top, ST.bottom, SKY_BAND);
     this.contact = new ContactShadow(cfg, GROUND_Y);
     this.layout = fieldLayout(cfg);
     this.scene.add(this.backdrop.mesh, this.contact.group);
@@ -220,6 +224,8 @@ export class KzScene {
       },
       setCamera: (pos, target) => { this.camTween = null; this.camera.position.copy(pos); this.controls.target.copy(target); },
       subject: (pts) => { this.framePts = pts.map((q) => q.clone()); },
+      interacting: () => this.interacting,
+      travel: (m, ease = false) => { this.travelGoal = m; if (!ease) this.applyTravel(m); else if (this.travel !== m) this.requestRender(); },
       emit: (e) => { this.events.onAction?.(e); if (e.state !== 'playing') { this.events.onActionEnd?.(); this.applyPendingTier(); } },
     });
   }
@@ -424,8 +430,8 @@ export class KzScene {
       if (c.z > maxZ && c.z > t.z) c.lerpVectors(t, c, Math.max(0.05, (maxZ - t.z) / (c.z - t.z)));
       // los rollos se rodean
       if (c.y < 2.4) for (const q of this.layout.bales) {
-        const dx = c.x - q.x, dz = c.z - q.z, d = Math.hypot(dx, dz);
-        if (d < 2 && d > 1e-3) { c.x = q.x + (dx / d) * 2; c.z = q.z + (dz / d) * 2; }
+        const qx = q.x - this.travel, dx = c.x - qx, dz = c.z - q.z, d = Math.hypot(dx, dz);
+        if (d < 2 && d > 1e-3) { c.x = qx + (dx / d) * 2; c.z = q.z + (dz / d) * 2; }
       }
     }
     if (free) this.keepOutside(c, t);
@@ -666,6 +672,7 @@ export class KzScene {
           const old = this.slots[slot].group;
           if (old) { this.scene.remove(old); disposeGroup(old); }
           this.slots[slot] = { group: g, key };
+          if (slot === 'horizon' && g) g.position.x = -this.travel;
           if (g) this.scene.add(g);
           // lo que apoya en el piso entra en la sombra de apoyo horneada
           if (g && (slot === 'trailer' || slot === 'tractor' || slot === 'shaft')) g.traverse((o) => o.layers.enable(EQUIP_LAYER));
@@ -736,9 +743,10 @@ export class KzScene {
     this.sun.intensity = L.sun;
     this.sun.color.set(L.color);
     this.hemi.intensity = L.hemi;
-    // relleno: enfrente de la luz principal y más bajo; contorno: desde atrás y arriba
-    const key = site ? SUN_DIR : STUDIO_SUN_DIR;
-    this.fill.position.set(-key.x, 0.2, -key.z).normalize().multiplyScalar(40);
+    // la luz principal viene del lado de atrás del equipo (la sombra cae hacia las cámaras, que miran el costado
+    // izquierdo); el relleno, sin sombra, da de lleno en ese costado; contorno: desde atrás y arriba
+    const key = site ? SUN_DIR : STUDIO_SUN_DIR, kh = Math.hypot(key.x, key.z) || 1;
+    this.fill.position.set(-0.4 * key.x / kh, 0.42, key.z > 0 ? -0.9 : 0.9).normalize().multiplyScalar(40);
     this.fill.intensity = L.fill;
     this.rim.position.set(-key.z, 0.9, key.x).normalize().multiplyScalar(40);
     this.rim.intensity = L.rim;
@@ -901,8 +909,14 @@ export class KzScene {
     const b = this.plan.body, I = this.cfg.visual_details.camera.inside, T = this.cfg.visual_details.trailer;
     const wall = b.wallX - T.wall_t;
     const x = Math.max(b.x0 + I.rear_inset, wall - I.max_reach);
-    const pos = new Vector3(x, b.floorY + Math.min(I.eye_height, b.topY - b.floorY - 0.3), -I.side_offset);
-    const target = new Vector3(x + (wall - x) * 0.8, b.floorY + I.look_height, 0);
+    let pos = new Vector3(x, b.floorY + Math.min(I.eye_height, b.topY - b.floorY - 0.3), -I.side_offset);
+    let target = new Vector3(x + (wall - x) * 0.8, b.floorY + I.look_height, 0);
+    if (this.action.state !== 'idle') {
+      // con la secuencia en marcha la caja está llena: se mira desde arriba del borde, cerca del fondo, hacia la
+      // pared que viene empujando
+      pos = new Vector3(b.x0 + I.action_inset, b.topY + I.action_above, -I.side_offset);
+      target = new Vector3(b.x0 + (b.x1 - b.x0) * I.action_look, b.floorY + I.look_height, 0);
+    }
     this.framePts = [];
     for (const y of [b.floorY + 0.1, b.rimY - 0.2]) for (const z of [-b.halfIn * 0.8, b.halfIn * 0.8]) this.framePts.push(new Vector3(wall, y, z));
     return { pos, target };
@@ -979,8 +993,8 @@ export class KzScene {
 
 
   setCameraPreset(name: string, instant = false): void {
-    // elegir una vista (o cambiar de paso) corta la secuencia de "See it in action" sin devolver la cámara
-    if (this.action.playing) this.action.stop('camera'); else this.action.releaseCamera();
+    // elegir una vista no corta "See it in action": la secuencia sigue y la cámara queda en manos del usuario
+    this.action.releaseCamera();
     // entrar o salir de la vista de adentro es un corte (no se vuela a través de las paredes)
     const cut = name === 'inside' || this.camera.fov !== this.cfg.visual_details.camera.fov;
     this.applyFov(name);
@@ -1140,6 +1154,69 @@ export class KzScene {
     }).catch(() => { this.postLoading = false; });
   }
 
+  private hotspotsOn = false;
+  private hotspotsSent = '';
+
+  /** Prende o apaga los puntos de interés: mientras están prendidos se avisa dónde cae cada uno. */
+  setHotspots(on: boolean): void {
+    this.hotspotsOn = on;
+    this.hotspotsSent = '';
+    if (on) this.emitHotspots();
+  }
+
+  /** Lleva la cámara a una vista donde ese punto se ve bien. */
+  focusHotspot(id: string): void {
+    if (!this.ready || !this.plan) return;
+    const h = hotspotLayout(this.plan).find((q) => q.id === id);
+    if (!h) return;
+    if ('preset' in h.view) { this.setCameraPreset(h.view.preset); this.events.onCameraChange?.(h.view.preset); return; }
+    this.action.releaseCamera();
+    const [x0, x1, y0, y1, z0, z1] = h.view.box, pts: Vector3[] = [];
+    for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) pts.push(new Vector3(x, y, z));
+    const cut = this.camera.fov !== this.cfg.visual_details.camera.fov;
+    this.applyFov(null);
+    this.activePreset = null;
+    this.events.onCameraChange?.(null);
+    const pose = this.framed(pts, new Vector3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), this.dirFrom(h.view.az, h.view.el), 0.9);
+    this.moveCamera(pose.pos, pose.target, cut);
+  }
+
+  /** Posición en pantalla de cada punto; solo avisa si cambió algo. */
+  private emitHotspots(): void {
+    if (!this.hotspotsOn || !this.events.onHotspots || !this.plan || !this.ready) return;
+    const w = this.stage.clientWidth, h = this.stage.clientHeight, ins = this.insets, cam = this.camera.position;
+    const busy = this.action.state === 'playing', v = new Vector3(), pad = 14;
+    const list = hotspotLayout(this.plan).map((q: Hotspot) => {
+      // los puntos de los costados van del lado de la cámara
+      const side = q.mirror && cam.z > 0 ? -1 : 1;
+      const at = v.set(q.at.x, q.at.y, q.at.z * side);
+      const facing = (cam.x - at.x) * q.normal.x + (cam.y - at.y) * q.normal.y + (cam.z - at.z) * q.normal.z * side;
+      const dist = cam.distanceTo(at);
+      at.project(this.camera);
+      const x = (at.x + 1) / 2 * w, y = (1 - at.y) / 2 * h;
+      const out = at.z > 1 || at.z < -1 || x < ins.left + pad || x > w - ins.right - pad || y < ins.top + pad || y > h - ins.bottom - pad;
+      return { id: q.id, x: Math.round(x), y: Math.round(y), hidden: busy || out || facing / (dist * Math.hypot(q.normal.x, q.normal.y, q.normal.z)) < 0.12 };
+    });
+    const key = JSON.stringify(list);
+    if (key === this.hotspotsSent) return;
+    this.hotspotsSent = key;
+    this.events.onHotspots(list);
+  }
+
+  private travel = 0;
+  private travelGoal = 0;
+
+  /** Avance del conjunto (m): el equipo no sale del origen; el suelo y el entorno corren hacia atrás y las ruedas giran. */
+  private applyTravel(m: number): void {
+    const d = m - this.travel;
+    if (!d) return;
+    this.travel = m;
+    this.env.shift.value = m;
+    const around = this.slots.horizon.group;
+    if (around) around.position.x = -m;
+    for (const s of ['trailer', 'tractor'] as const) { const g = this.slots[s].group; if (g) spinWheels(g, d); }
+  }
+
   private readonly labelSize = new Map<string, [number, number]>();
 
   /** Las etiquetas de cotas que se pisan en pantalla se separan y ninguna queda cortada ni debajo de la interfaz. */
@@ -1213,6 +1290,13 @@ export class KzScene {
       active = true;
     }
     if (this.action.tick(now)) active = true;
+    // el conjunto vuelve a su lugar después de una secuencia con avance
+    if (this.travel !== this.travelGoal) {
+      const next = this.travel + (this.travelGoal - this.travel) * (1 - Math.exp(-dt * 5));
+      this.applyTravel(Math.abs(this.travelGoal - next) < 0.02 ? this.travelGoal : next);
+      this.renderer.shadowMap.needsUpdate = true;
+      active = true;
+    }
     // el cielo y las texturas del campo aparecen con fundido
     if (this.backdrop.fade(dt)) active = true;
     if (this.env.fade(dt)) active = true;
@@ -1236,6 +1320,7 @@ export class KzScene {
     if (this.contactDirty && (!this.action.playing || now - this.contactAt > 220)) this.bakeContact(now);
     this.renderNow(!moving);
     this.frames++;
+    if (this.hotspotsOn) this.emitHotspots();
     if (!this.firstFrameDone) { this.firstFrameDone = true; this.events.onFirstFrame?.(); }
 
     if (active || this.interacting) {

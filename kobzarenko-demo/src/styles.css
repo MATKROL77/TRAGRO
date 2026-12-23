@@ -555,6 +555,7 @@ textarea { min-height: 88px; resize: vertical; }
 .action-hud { position: absolute; top: 14px; left: calc(clamp(300px, 40%, 360px) + 28px); right: 14px; z-index: 2; display: flex; justify-content: center; pointer-events: none; }
 .ah-chip { display: grid; justify-items: center; gap: 2px; max-width: 100%; padding: 8px 14px; border-radius: var(--r-lg); background: rgb(18 18 18 / 0.68); color: #fff; text-align: center; line-height: 1.3; }
 .ah-main { font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.ah-facts { font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ah-sub { font-size: 0.6875rem; opacity: 0.85; }
 .ah-bar { display: flex; gap: 3px; margin-top: 4px; }
 .ah-bar i { width: 22px; height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.3); }
@@ -829,6 +830,9 @@ dialog > .toast { top: 10px; left: 12px; right: 64px; bottom: auto; }
   .action-hud { top: 10px; left: 108px; right: 10px; justify-content: flex-start; }
   .ah-chip { max-width: 100%; min-height: 44px; align-content: center; padding: 4px 10px; gap: 1px; grid-template-columns: auto 1fr; column-gap: 8px; }
   .ah-main { grid-column: 1 / -1; font-size: 0.6875rem; line-height: 1.2; }
+  .ah-facts { display: none; }
+  /* la barra no da para un botón más: los puntos de interés se prenden desde el menú "···" */
+  .tb .tb-hot { display: none; }
   .ah-sub { font-size: 0.625rem; white-space: nowrap; }
   .ah-bar { margin-top: 0; align-self: center; }
   .ah-bar i { width: 12px; }
@@ -885,3 +889,107 @@ html[data-boot] .boot-fail { display: none; }
 @media (max-width: 479.98px) {
   .keys-list > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 8px 0; }
 }
+
+/* ---------- Puntos de interés sobre el 3D ---------- */
+.hotspots { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.hotspot { position: absolute; left: 0; top: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; cursor: pointer; pointer-events: auto; transition: opacity 0.2s ease; }
+.hs-dot { width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--c-primary); background: #fff; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85), 0 2px 8px rgb(0 0 0 / 0.35); transition: transform var(--t), background-color var(--t); }
+.hotspot:hover .hs-dot, .hotspot:focus-visible .hs-dot { transform: scale(1.2); }
+.hotspot.is-active .hs-dot { background: var(--c-accent); }
+.hotspot:focus-visible { outline: 3px solid var(--c-accent); outline-offset: -4px; }
+/* punto que no se ve (detrás de la máquina o bajo la interfaz): no se toca, pero Tab llega igual y la cámara va hasta él */
+.hotspot.is-hidden { opacity: 0; pointer-events: none; }
+.hs-card { position: absolute; z-index: 5; width: min(300px, calc(100% - 16px)); padding: 12px 14px 14px; background: var(--c-white); border: var(--line); border-radius: var(--r); box-shadow: var(--shadow-lg); animation: pop-in 160ms var(--ease); }
+.hs-card:focus { outline: none; }
+.hs-card:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+.hs-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.hs-title { margin: 6px 0 4px; font-size: 0.9375rem; line-height: 1.25; color: var(--c-primary); }
+.hs-close { margin: -6px -8px 0 0; }
+.hs-body { margin: 0; font-size: 0.8125rem; line-height: 1.45; color: var(--c-text); }
+.hs-fact { margin: 8px 0 0; padding-top: 8px; border-top: var(--line); font-size: 0.8125rem; font-weight: 700; color: var(--c-primary); }
+/* en el menú "···" el interruptor solo aparece cuando el botón de la barra no entra */
+.tb .pop-hot { display: none; }
+@container (max-width: calc(540em / 15)) { .tb .pop-hot:not([hidden]) { display: flex; } }
+@media (prefers-reduced-motion: reduce) { .hotspot, .hs-dot { transition: none; } .hs-card { animation: none; } }
+
+/* Visor angosto (celular vertical y apaisado): las 7 cámaras entran a la vista en tres columnas, sin desplazar;
+   Credits ya está en el menú general de la cabecera. */
+@container (max-width: calc(540em / 15)) {
+  .tb #cam-pop { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(348px, calc(100cqw - 20px)); min-width: 0; }
+  .tb #cam-pop .pop-item { padding: 0 6px; justify-content: center; text-align: center; white-space: nowrap; }
+  .tb #cam-pop .pop-item[aria-pressed='true']::after { display: none; }
+  .tb #cam-pop .pop-item[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--c-primary); }
+  .tb #credits-btn { display: none; }
+  .tb .pop-row { margin-top: 0; }
+}
+.chip-price.is-locked { border-radius: 8px; line-height: 1.35; overflow-wrap: normal; }
+
+/* ---------- Pedido: lista completa de lo que se pide ---------- */
+.quote-review { display: grid; gap: 8px; min-width: 0; }
+.qr-toggle { justify-self: start; margin: -4px 0; }
+.qr-body { padding: 4px 12px 12px; border: var(--line); border-radius: var(--radius); background: #fafbfb; }
+.qr-body .price-lines.grouped .grp-head { background: #eef0ea; }
+.qr-body .disclaimer { margin-top: 2px; }
+.qr-body .terms { margin: 6px 0 0; font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
+/* celular: plegada arriba del formulario */
+.quote-review.is-collapsed .qr-body { display: none; }
+/* escritorio: siempre a la vista, al lado del formulario */
+@media (min-width: 860px) and (min-height: 520.02px) {
+  dialog.quote { width: min(940px, calc(100% - 32px)); }
+  .quote-form { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  .quote-form > * { grid-column: 2; }
+  .quote-form > h2, .quote-form > .quote-intro { grid-column: 1 / -1; }
+  /* seis filas: los dos pares de campos, país, mensaje, aceptación y botones (más filas dejarían un hueco abajo) */
+  .quote-form > .quote-review { grid-column: 1; grid-row: 3 / span 6; position: sticky; top: 16px; }
+  .quote-form .qr-toggle { display: none; }
+  .quote-review.is-collapsed .qr-body { display: block; }
+}
+
+/* ---------- Pantalla de carga: render del modelo detrás del porcentaje ---------- */
+.load-photo {
+  position: absolute; inset: 0; margin: auto; width: min(96%, 860px); height: auto; max-height: 92%; object-fit: contain; pointer-events: none;
+  /* los bordes del render se funden con el fondo del visor */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+/* con la foto de fondo, el texto y la barra van abajo, arriba de la barra de herramientas, sobre una base clara */
+.placeholder:has(.load-photo:not([hidden])) { justify-content: flex-end; gap: 6px; padding-bottom: 84px; }
+.placeholder:has(.load-photo:not([hidden])) > :not(.load-photo) { position: relative; z-index: 1; }
+.placeholder:has(.load-photo:not([hidden])) :is(.load-logo, .load-art) { display: none; }
+.placeholder:has(.load-photo:not([hidden])) :is(.placeholder-text, .load-row) { padding: 4px 12px; border-radius: 999px; background: rgb(255 255 255 / 0.86); color: var(--c-text); }
+.placeholder.is-fallback .load-photo { opacity: 0.35; }
+.placeholder.is-fallback { padding-bottom: 24px; }
+
+/* ---------- Pestaña Productivity (estimación con los datos del cliente) ---------- */
+.tabs { overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; white-space: nowrap; }
+/* teléfonos angostos y apaisado (panel angosto): las tres pestañas entran sin desplazar */
+@media (max-width: 379.98px), (max-height: 520px) { .tabs { gap: 0; padding-left: 6px; padding-right: 6px; } .tab { padding: 0 7px; font-size: 0.8125rem; } }
+.pane-prod .step-title .status { margin-left: 6px; vertical-align: 3px; }
+.prod-trailer { display: grid; gap: 2px; margin: 12px 0 0; padding: 10px 12px; border: var(--line); border-radius: var(--r); background: var(--soft); font-size: 0.875rem; }
+.prod-trailer b { color: var(--c-primary); }
+.prod-trailer span { font-size: 0.75rem; color: var(--muted); }
+.prod-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.prod-kpi { display: grid; gap: 2px; padding: 10px 12px; border: var(--line-strong); border-radius: var(--r); min-width: 0; }
+.prod-kpi span { font-size: 0.6562rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.prod-kpi b { font-size: 1.25rem; line-height: 1.2; color: var(--c-primary); font-variant-numeric: tabular-nums; }
+.prod-fields { display: grid; gap: 6px; }
+.prod-field { --k: 0.5; }
+.prod-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 0.875rem; font-weight: 600; }
+.prod-out { font-weight: 700; color: var(--c-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prod-field .range { display: block; }
+.prod-hint { margin: -6px 0 4px; font-size: 0.75rem; color: var(--muted); }
+.prod-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.prod-chip { min-height: 44px; padding: 0 12px; border: var(--line-strong); border-radius: var(--r-pill); background: var(--c-white); font-size: 0.8125rem; font-weight: 600; color: var(--c-text); cursor: pointer; }
+.prod-chip[aria-pressed='true'] { border-color: var(--c-accent); background: var(--soft); color: var(--c-primary); box-shadow: inset 0 0 0 1px var(--c-accent); }
+.prod-reset { margin-top: 8px; gap: 6px; }
+.prod-results { margin: 4px 0 0; font-size: 0.8438rem; }
+.prod-results > div { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 10px; padding: 9px 6px; border-bottom: var(--line); }
+.prod-results dt { font-weight: 600; color: var(--muted); }
+.prod-results dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.prod-legend { margin: 14px 0 0; font-size: 0.75rem; line-height: 1.5; color: var(--muted); }
+.prod-formula { margin-top: 6px; }
+/* un menú abierto de la barra del visor queda por encima del botón Compare y de las fichas */
+.view-tools:has(.popover:not([hidden])) { z-index: 6; }

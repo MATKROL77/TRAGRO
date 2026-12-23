@@ -29,9 +29,24 @@ export interface Availability {
 
 export function availability(cfg: KzConfig, opt: OptionDef, sel: Selection): Availability {
   if (opt.applies_to && !opt.applies_to.includes(String(sel.model))) {
-    return { available: false, reason: 'not_available', message: t(cfg, 'badges.not_available') };
+    // dice en qué modelos sí está y qué hacer (dato del JSON: applies_to)
+    const model = t(cfg, `models.${String(sel.model)}.label`);
+    return { available: false, reason: 'not_available', message: t(cfg, 'messages.option_only_on', { model, models: modelList(cfg, opt.applies_to) }) };
   }
   return { available: true };
+}
+
+/** "TZP-22, TZP-27 and TZP-35": lista corta de modelos (por id) en el idioma de la demo. */
+export function modelList(cfg: KzConfig, ids: readonly string[]): string {
+  const known = cfg.models.map((m) => m.id).filter((id) => ids.includes(id));
+  try { return new Intl.ListFormat(cfg.pricing.locale, { style: 'long', type: 'conjunction' }).format(known); } catch { return known.join(', '); }
+}
+
+/** Modelos que ofrecen un valor de un select (todos si el JSON no lo restringe). */
+export function modelsWithValue(cfg: KzConfig, opt: OptionDef, value: OptionValue): string[] {
+  const all = opt.applies_to ?? cfg.models.map((m) => m.id);
+  const only = opt.value_applies_to?.[String(value)];
+  return only ? all.filter((id) => only.includes(id)) : [...all];
 }
 
 /** ¿El valor de un select existe en el modelo elegido (value_applies_to)? */

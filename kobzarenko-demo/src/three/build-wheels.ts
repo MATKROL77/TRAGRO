@@ -1,7 +1,7 @@
 // Ruedas: cubierta con el dibujo en relieve (tacos de geometría, nítidos en primer plano), flancos con la medida
 // moldeada, llanta de disco con bulones, tapa de maza, válvula y campana de freno. La geometría se guarda en caché
 // por medida: cambiar otra opción no la vuelve a generar.
-import { BufferGeometry, CylinderGeometry, Float32BufferAttribute, Matrix4 } from 'three';
+import { BufferGeometry, CylinderGeometry, Float32BufferAttribute, Matrix4, type InstancedMesh, type Object3D } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { mat4 } from './kit';
 
@@ -230,4 +230,26 @@ export function wheelPair(x: number, r: number, z: number, steer = 0): Matrix4[]
 /** Matrices de un par de cubiertas: sin espejar, para que el dibujo en V apunte igual de los dos lados. */
 export function tyrePair(x: number, r: number, z: number, steer = 0): Matrix4[] {
   return [mat4(x, r, z, 0, steer, 0), mat4(x, r, -z, 0, steer, 0)];
+}
+
+interface WheelData { r: number; base: Matrix4[]; angle: number }
+const _spin = new Matrix4(), _pose = new Matrix4();
+/**
+ * Gira todas las ruedas que cuelgan de `root` lo que corresponde a avanzar `meters` hacia su +X local (negativo:
+ * marcha atrás), según el radio de rodadura de cada una. Sin costo cuando `meters` es 0.
+ */
+export function spinWheels(root: Object3D, meters: number): void {
+  if (!meters) return;
+  root.traverse((o) => {
+    const w = o.userData.wheel as WheelData | undefined;
+    if (!w) return;
+    w.angle = (w.angle - meters / w.r) % (Math.PI * 2);
+    const im = o as InstancedMesh;
+    for (let i = 0; i < w.base.length; i++) {
+      // las ruedas espejadas (eje Z local invertido) giran al revés en su propio eje
+      _spin.makeRotationZ(w.base[i].elements[10] < 0 ? -w.angle : w.angle);
+      im.setMatrixAt(i, _pose.multiplyMatrices(w.base[i], _spin));
+    }
+    im.instanceMatrix.needsUpdate = true;
+  });
 }

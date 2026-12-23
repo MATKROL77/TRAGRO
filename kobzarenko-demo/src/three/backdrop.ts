@@ -1,6 +1,7 @@
 // Fondo de la escena: una cúpula que muestra el cielo fotográfico (Field) o un degradé neutro (Studio).
-// El cielo se lee directo de la imagen equirectangular (sin convertirla a cubo: mucha menos memoria de GPU),
-// aparece con fundido cuando termina de bajar y lleva un tramado fino para que no se vean bandas.
+// El cielo se lee directo de la franja de arriba de la panorámica (sin convertirla a cubo: mucha menos memoria de
+// GPU), aparece con fundido cuando termina de bajar, se pierde en la bruma cerca del horizonte y lleva un tramado
+// fino para que no se vean bandas.
 import { BackSide, Color, Mesh, ShaderMaterial, SphereGeometry, type Texture } from 'three';
 
 export class Backdrop {
@@ -8,27 +9,30 @@ export class Backdrop {
   private readonly mat: ShaderMaterial;
   private target = 0;
 
-  constructor(radius: number, skyRotation: number, horizon: string, studioTop: string, studioBottom: string) {
+  /** `band`: fracción de la altura de la panorámica (desde el cenit) que trae la textura del cielo. */
+  constructor(radius: number, skyRotation: number, horizon: string, studioTop: string, studioBottom: string, band = 1) {
     this.mat = new ShaderMaterial({
       side: BackSide, depthWrite: false, fog: false, toneMapped: false,
       uniforms: {
-        uSky: { value: null }, uSkyMix: { value: 0 }, uStudio: { value: 0 },
+        uSky: { value: null }, uSkyMix: { value: 0 }, uStudio: { value: 0 }, uBand: { value: band },
         uHorizon: { value: new Color(horizon) }, uTop: { value: new Color(studioTop) }, uBottom: { value: new Color(studioBottom) },
       },
       vertexShader: 'varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       fragmentShader: `
-uniform sampler2D uSky; uniform float uSkyMix; uniform float uStudio;
+uniform sampler2D uSky; uniform float uSkyMix; uniform float uStudio; uniform float uBand;
 uniform vec3 uHorizon; uniform vec3 uTop; uniform vec3 uBottom;
 varying vec3 vDir;
 void main() {
   vec3 d = normalize(vDir);
   vec2 uv = vec2(atan(d.z, d.x) * 0.15915494 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.31830989 + 0.5);
+  uv.y = clamp((uv.y - 1.0 + uBand) / uBand, 0.002, 0.998);
   vec3 sky = uSkyMix > 0.0 ? texture2D(uSky, uv).rgb : uHorizon;
   // mientras baja la foto: degradé del color del horizonte a un celeste apagado
   vec3 plain = mix(uHorizon, uHorizon * vec3(0.78, 0.86, 1.02), smoothstep(0.0, 0.6, d.y));
   vec3 site = mix(plain, sky, uSkyMix);
-  // bruma: debajo del horizonte la foto se funde con el color de la bruma del campo
-  site = mix(uHorizon, site, smoothstep(-0.06, 0.012, d.y));
+  // bruma: los primeros grados sobre el horizonte se pierden en el color de la bruma del campo (tapa la línea
+  // de árboles lejana de la foto, que ampliada se ve desenfocada); debajo del horizonte es solo bruma
+  site = mix(uHorizon, site, smoothstep(0.0, 0.1, d.y));
   // estudio: fondo claro que baja suave a un piso apenas más oscuro, sin línea de horizonte
   vec3 studio = mix(uBottom, uTop, smoothstep(-0.42, 0.05, d.y));
   vec3 col = mix(site, studio, uStudio);

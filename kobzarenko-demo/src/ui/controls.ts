@@ -2,7 +2,7 @@
 // animado. Todos accesibles (radio y checkbox nativos ocultos) y con objetivos ≥ 44 px.
 import type { KzConfig, OptionDef, OptionValue, Selection } from '../config/types';
 import { fromPrice, valueAmount, valueLabel } from '../core/price';
-import { availability, forcedBy, modelOf, valueAllowed, wheelCount } from '../core/rules';
+import { availability, forcedBy, modelList, modelOf, modelsWithValue, valueAllowed, wheelCount } from '../core/rules';
 import { fill, has, num, t } from '../core/text';
 import { h } from './dom';
 import { CHECK_SVG, icon } from './icons';
@@ -33,7 +33,7 @@ function makeState(cfg: KzConfig, opt: OptionDef, row: HTMLElement, note: HTMLEl
     row.classList.toggle('has-auto-note', !!auto);
     for (const c of controls) c.disabled = !av.available;
     const why = cards
-      ? t(cfg, 'messages.only_standard', { option_lower: t(cfg, `options.${opt.id}.label`).toLowerCase(), model: t(cfg, `models.${String(sel.model)}.label`) })
+      ? t(cfg, 'messages.only_standard', { option_lower: t(cfg, `options.${opt.id}.label`).toLowerCase(), model: t(cfg, `models.${String(sel.model)}.label`), models: modelList(cfg, opt.applies_to ?? []) })
       : av.message ?? '';
     setNote(note, auto ? 'info' : av.available ? '' : 'lock', auto || (av.available ? '' : why));
     return av.available;
@@ -151,11 +151,17 @@ function optionCards(cfg: KzConfig, opt: OptionDef, handlers: ControlHandlers, c
         it.label.classList.toggle('is-off', !allowed);
         it.r.checked = String(sel[opt.id]) === it.v;
         const d = valueAmount(cfg, opt, it.v, sel);
-        it.price.textContent = !allowed ? t(cfg, 'badges.not_available')
+        // bloqueada: dice en qué modelos sí está (dato del JSON)
+        it.price.textContent = !allowed ? t(cfg, 'badges.only_on', { models: modelList(cfg, modelsWithValue(cfg, opt, it.v)) })
           : d && shownDelta(cfg, d) ? `${shownDelta(cfg, d)}${perWheel ? ` · ${t(cfg, 'controls.wheels', { count: wheelCount(cfg, sel) })}` : ''}`
             : it.v === cfg.defaults[opt.id] ? t(cfg, 'controls.standard') : '';
         it.price.classList.toggle('muted', !d || !allowed || !shownDelta(cfg, d));
+        it.price.classList.toggle('is-locked', !allowed);
+        // los nombres de modelo no se parten en el guion
+        if (!allowed) it.price.replaceChildren(...(it.price.textContent ?? '').split(/(\S+-\S+)/).map((p, i) => (i % 2 ? h('span', { class: 'nb', text: p }) : p)));
       }
+      // y qué hacer: una nota en la fila cuando alguna opción quedó con candado (si no hay otra nota que mostrar)
+      if (ok && !note && items.some((it) => it.r.disabled)) setNote(c.note, 'lock', t(cfg, 'messages.locked_values_hint', { model: t(cfg, `models.${String(sel.model)}.label`) }));
     },
   };
 }
