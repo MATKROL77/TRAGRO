@@ -90,7 +90,8 @@ export function mountNotices(stack: HTMLElement, live: HTMLElement, dismissLabel
     // Dentro del visor (celular y apaisado) el aviso tiene que leerse entero: si no entra, primero se van los
     // avisos anteriores y, si sigue sin entrar y trae varias líneas, queda resumido con "Show all".
     if (stack.parentElement?.id === 'viewer') {
-      const over = () => stack.scrollHeight > stack.clientHeight + 1;
+      // por cajas de layout (offset*): la animación de entrada desplaza el aviso y agrandaría scrollHeight
+      const over = () => { const last = stack.lastElementChild as HTMLElement | null; return !!last && last.offsetTop + last.offsetHeight > stack.clientHeight + 1; };
       while (over() && stack.firstElementChild !== item) stack.firstElementChild!.remove();
       if (over() && lines.length > 1 && labels) {
         const more = h('button', { type: 'button', class: 'btn toast-action toast-more', text: labels.showAll }) as HTMLButtonElement;

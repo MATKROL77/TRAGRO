@@ -211,7 +211,7 @@ export function buildDimensions(cfg: KzConfig, p: Plan, env: EnvLib, sel: Select
   // con equipo trasero: largo y alto del conjunto, medidos sobre el dibujo (aproximados), una línea más afuera
   const z2 = zL - VD.second_offset, x2 = xW - VD.second_offset;
   if (rearX - r.rearX > 0.15) dim([r.rearX, y0, z2], [p.drawbar.eyeX, y0, z2], [0, 0, 1], 'length', p.drawbar.eyeX - r.rearX, true, 0.24);
-  if (r.topY - d.height > 0.15) dim([x2, 0, zL], [x2, r.topY, zL], [1, 0, 0], 'height', r.topY, true, 0.86);
+  if (r.topY - d.height > 0.005) dim([x2, 0, zL], [x2, r.topY, zL], [1, 0, 0], 'height', r.topY, true, 0.86);
   const lines = new InstancedMesh(new BoxGeometry(1, 1, 1), env.m.dim, bars.length);
   bars.forEach((m, i) => lines.setMatrixAt(i, m));
   lines.instanceMatrix.needsUpdate = true;

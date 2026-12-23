@@ -1068,7 +1068,10 @@ html[data-boot] .boot-fail { display: none; }
   .placeholder:has(.load-issue:not([hidden])) .load-row { display: none; }
   .load-issue { padding: 10px 12px; font-size: 0.8125rem; }
 }
+@media (max-width: 379.98px) { .placeholder:has(.load-issue:not([hidden])) .placeholder-text { display: none; } }
 @media (max-height: 520px) {
   .placeholder:has(.load-issue:not([hidden])) .placeholder-text { display: none; }
   .load-issue { grid-template-columns: minmax(0, 1fr) auto; align-items: center; text-align: left; gap: 10px; max-width: calc(100% - 16px); }
 }
+/* sin 3D la barra del visor no está: el cartel baja y no queda bajo Compare */
+.placeholder.is-fallback:has(.load-photo:not([hidden])) { padding-bottom: 20px; }

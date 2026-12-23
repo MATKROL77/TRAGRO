@@ -38,6 +38,8 @@ export interface ViewState {
   environment: 'site' | 'studio';
 }
 
+const COMPILE_MAX_MS = 12000, MEDIA_TRY_MS = 25000, MEDIA_RETRIES = 2;
+
 export interface SceneEvents {
   onTierChange?(tier: Tier, choice: QualityChoice): void;
   onFirstFrame?(): void;
@@ -49,6 +51,8 @@ export interface SceneEvents {
   onAction?(e: ActionEvent): void;
   /** Puntos de interés prendidos: dónde cae cada uno en el visor (px CSS) y si queda tapado. */
   onHotspots?(list: { id: string; x: number; y: number; hidden: boolean }[]): void;
+  /** Cielo o texturas no llegaron tras los reintentos. */
+  onMediaError?(what: 'sky' | 'textures'): void;
   /** Hay tractor para mostrar (siempre: está hecho en código): el botón Tractor lo refleja. */
   onVehicleAvailable?(available: boolean): void;
   /** Terminó (o se cortó) "See it in action". */
@@ -308,7 +312,11 @@ export class KzScene {
 
   /** compileAsync cuando hay KHR_parallel_shader_compile; si no, compile() (evita el aviso en GPUs por software). */
   private async compile(obj: Object3D, target: Scene = this.scene): Promise<void> {
-    if (this.renderer.extensions.has('KHR_parallel_shader_compile')) { await this.renderer.compileAsync(obj, this.camera, target); return; }
+    if (this.renderer.extensions.has('KHR_parallel_shader_compile')) {
+      // con tope: si el controlador nunca avisa que terminó, se sigue y los programas se compilan al dibujar
+      await Promise.race([this.renderer.compileAsync(obj, this.camera, target), new Promise<void>((r) => window.setTimeout(r, COMPILE_MAX_MS))]);
+      return;
+    }
     // Sin compilación paralela: malla por malla, cediendo el hilo cada ~30 ms (sin tareas largas).
     const list: Object3D[] = [];
     obj.traverseVisible((o) => { if ((o as Mesh).isMesh) list.push(o); });
@@ -823,22 +831,39 @@ export class KzScene {
   private loadMedia(): void {
     const gl = this.renderer;
     this.mediaReady = false;
-    const sky = loadSky(gl, this.settings.tier).then((sk) => {
-      if (this.disposed || gl !== this.renderer) return;
+    // Cada recurso: tiempo máximo por intento y reintentos; si no llega, se avisa y queda retryMedia().
+    const attempt = <T>(what: 'sky' | 'textures', run: () => Promise<T>, live: () => boolean): Promise<T | null> => {
+      const go = (n: number): Promise<T | null> => new Promise<T>((res, rej) => {
+        const timer = window.setTimeout(() => rej(new Error(`${what} timeout`)), MEDIA_TRY_MS);
+        run().then((v) => { window.clearTimeout(timer); res(v); }, (e: unknown) => { window.clearTimeout(timer); rej(e); });
+      }).catch((e: unknown) => {
+        if (!live()) return null;
+        if (n < MEDIA_RETRIES) return new Promise<T | null>((r) => window.setTimeout(() => r(live() ? go(n + 1) : null), 1200 * (n + 1)));
+        console.warn(`${what} unavailable`, e);
+        this.events.onMediaError?.(what);
+        return null;
+      });
+      return go(0);
+    };
+    const sky = attempt('sky', () => loadSky(gl, this.settings.tier), () => !this.disposed && gl === this.renderer).then((sk) => {
+      if (!sk || this.disposed || gl !== this.renderer) return;
       this.sky = sk;
       // el cielo aparece con fundido (directo con movimiento reducido)
       this.backdrop.setSky(sk.background, this.reduced.matches);
       this.applyAtmosphere();
       this.requestRender();
-    }).catch((e: unknown) => console.warn('sky unavailable', e));
+    });
     const env = this.env;
-    const tex = env.load(this.settings.tier).then(() => {
-      if (this.disposed || env !== this.env) return;
+    const tex = attempt('textures', () => env.load(this.settings.tier).then(() => true), () => !this.disposed && env === this.env).then((ok) => {
+      if (!ok || this.disposed || env !== this.env) return;
       if (this.reduced.matches) env.fadeDone();
       this.requestRender();
-    }).catch((e: unknown) => console.warn('textures unavailable', e));
+    });
     void Promise.all([sky, tex]).then(() => { this.mediaReady = true; });
   }
+
+  /** Vuelve a pedir cielo y texturas (botón Retry del aviso de escenario). */
+  retryMedia(): void { if (!this.disposed && this.ready) this.loadMedia(); }
 
   private applyView(view: ViewState, initial: boolean): void {
     const wasRotating = this.controls.autoRotate;

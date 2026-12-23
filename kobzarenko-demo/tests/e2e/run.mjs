@@ -218,6 +218,8 @@ async function desktop(browser) {
   await page.locator('.quote-status.ok').waitFor({ timeout: 15000 });
   const id = ((await page.locator('.quote-status.ok').innerText()).match(/[0-9a-f-]{36}/) ?? [])[0];
   check(!!id, `pedido enviado (id ${id})`);
+  const refTotal = await page.locator('.quote-ref-total').innerText().catch(() => '');
+  check(refTotal.includes(fmt(49700)), `la confirmación del pedido muestra el total enviado (${refTotal.replace(/\s+/g, ' ')})`);
   if (id) {
     const out = execSync(`npx wrangler d1 execute kobzarenko-tzp-demo-orders --local --json --command "SELECT server_total, client_total, totals_differ, status, config_json FROM quotes WHERE id = '${id}'"`, { cwd: root, env, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
     const row = JSON.parse(out)[0].results[0];
@@ -326,6 +328,14 @@ async function desktop(browser) {
   const labels = await page.locator('.dim-label').allInnerTexts();
   check(labels.some((l) => l.includes('11.6') || l.includes('11,6') || l.includes('11600')), `cotas visibles (${labels.join(' · ')})`);
   await page.screenshot({ path: `${shots}/desktop-12-cotas.jpg`, quality: 82 });
+  await page.evaluate(() => window.__kz.set({ rear_unit: 'beet_clamp' }));
+  await idle(page);
+  await settle(page, 900);
+  const labelsClamp = await page.locator('.dim-label').allInnerTexts();
+  const topClamp = Number((await page.evaluate(() => window.__kz.plan().rear))?.[1]);
+  check(labelsClamp.some((l) => /^H /.test(l) && l.includes(topClamp.toFixed(2))), `cotas con cinta: el alto toma el punto más alto real (${labelsClamp.join(' · ')})`);
+  await page.evaluate(() => window.__kz.set({ rear_unit: 'tailgate' }));
+  await idle(page);
   await page.locator('[data-view=show_dimensions]').click();
   await page.locator('[data-view=show_vehicle]').click();
   await settle(page, 900);
@@ -447,6 +457,16 @@ async function desktop(browser) {
   await page.screenshot({ path: `${shots}/desktop-21-productivity.jpg`, quality: 82 });
   await page.locator('#tab-configure').click();
   await settle(page, 300);
+
+  // La tecla R solo reinicia con el foco en el documento o el visor
+  await page.evaluate(() => window.__kz.set({ model: 'TZP-27' }));
+  await idle(page);
+  await page.locator('#opt-model-TZP-27').focus();
+  await page.keyboard.press('r');
+  await settle(page, 400);
+  check((await sel(page)).model === 'TZP-27', 'tecla R con el foco en una opción: no reinicia');
+  await page.evaluate(() => window.__kz.set({ model: 'TZP-39' }));
+  await idle(page);
 
   // PNG
   const [download] = await Promise.all([page.waitForEvent('download', { timeout: 15000 }), page.locator('#capture-btn').click()]);
@@ -600,6 +620,21 @@ async function resilience() {
   check(errors.filter((e) => !/WebGL/i.test(e)).length === 0, 'sin WebGL: cero errores de consola');
   await ctx.close();
   await nogl.close();
+
+  // El módulo 3D no llega: reintenta y, si no se recupera, avisa con un botón Retry (nunca una carga infinita)
+  {
+    const b2 = await chromium.launch(LAUNCH);
+    const g2 = await newPage(b2, { width: 1280, height: 800 });
+    await g2.page.route(/\/assets\/scene-entry-[^/]+\.js/, (r) => r.fulfill({ status: 404, body: 'not found' }));
+    await g2.page.goto(BASE + '/');
+    const retry = await g2.page.locator('#load-retry').waitFor({ timeout: 40000 }).then(() => true, () => false);
+    await g2.page.screenshot({ path: `${shots}/carga-fallida.jpg`, quality: 82 });
+    check(retry && await g2.page.evaluate(() => document.documentElement.dataset.scene) === 'fallback', 'módulo 3D que no carga: mensaje claro con botón Retry');
+    await g2.page.locator('label[for="opt-model-TZP-27"]').click();
+    check(await total(g2.page) === fmt(39000), 'módulo 3D que no carga: el configurador sigue funcionando');
+    await g2.ctx.close();
+    await b2.close();
+  }
 
   const browser = await chromium.launch(LAUNCH);
   const r = await newPage(browser, { width: 1280, height: 800 }, 'low', { reducedMotion: 'reduce' });
