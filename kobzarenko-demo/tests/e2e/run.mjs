@@ -504,6 +504,30 @@ async function desktop(browser) {
 }
 
 // ---------------------------------------------------------------- Todos los modelos × equipos (calidad alta)
+async function laptop(browser) {
+  console.log('\nNotebook 1280×800 y 1366×768');
+  for (const [w, hgt] of [[1280, 800], [1366, 768], [1024, 768]]) {
+    const { ctx, page, errors } = await newPage(browser, { width: w, height: hgt });
+    await page.goto(BASE + '/');
+    await ready(page);
+    await settle(page, 900);
+    const bar = await page.evaluate(() => {
+      const v = document.getElementById('viewer').getBoundingClientRect();
+      const items = [...document.querySelectorAll('.tb > *')].filter((e) => e.offsetParent && e.getBoundingClientRect().width > 0).map((e) => e.getBoundingClientRect());
+      let overlap = 0;
+      for (let i = 1; i < items.length; i++) if (items[i].left < items[i - 1].right - 1) overlap++;
+      const tb = document.querySelector('.tb').getBoundingClientRect();
+      const cut = [...document.querySelectorAll('.pcard-kpis b')].filter((e) => e.scrollWidth > e.clientWidth + 1).length;
+      return { overlap, inside: tb.left >= v.left - 1 && tb.right <= v.right + 1, cut };
+    });
+    if (w === 1280) await page.screenshot({ path: `${shots}/notebook-1280.jpg`, quality: 82 });
+    check(bar.overlap === 0 && bar.inside, `${w}×${hgt}: la barra del visor entra sin botones encimados (${JSON.stringify(bar)})`);
+    check(bar.cut === 0, `${w}×${hgt}: los datos de la tarjeta de precio se leen enteros`);
+    check(errors.length === 0, `${w}×${hgt}: cero errores de consola`);
+    await ctx.close();
+  }
+}
+
 async function gallery(browser) {
   console.log('\nGalería: modelos × equipos traseros');
   const { ctx, page, errors } = await newPage(browser, { width: 1440, height: 900 }, 'high');
@@ -624,7 +648,7 @@ async function resilience() {
   // El módulo 3D no llega: reintenta y, si no se recupera, avisa con un botón Retry (nunca una carga infinita)
   {
     const b2 = await chromium.launch(LAUNCH);
-    const g2 = await newPage(b2, { width: 1280, height: 800 });
+    const g2 = await newPage(b2, { width: 1280, height: 800 }, 'low', { serviceWorkers: 'block' });
     await g2.page.route(/\/assets\/scene-entry-[^/]+\.js/, (r) => r.fulfill({ status: 404, body: 'not found' }));
     await g2.page.goto(BASE + '/');
     const retry = await g2.page.locator('#load-retry').waitFor({ timeout: 40000 }).then(() => true, () => false);
@@ -687,11 +711,15 @@ await waitServer();
 try {
   await server();
   const browser = await chromium.launch(LAUNCH);
-  await desktop(browser);
-  await gallery(browser);
-  await mobile(browser);
+  // E2E_ONLY=laptop,resilience corre solo esas partes (para iterar); sin la variable corre todo.
+  const only = (process.env.E2E_ONLY ?? '').split(',').filter(Boolean);
+  const want = (k) => !only.length || only.includes(k);
+  if (want('desktop')) await desktop(browser);
+  if (want('laptop')) await laptop(browser);
+  if (want('gallery')) await gallery(browser);
+  if (want('mobile')) await mobile(browser);
   await browser.close();
-  await resilience();
+  if (want('resilience')) await resilience();
 } catch (e) {
   failures.push(`excepción: ${e.message}`);
   console.error(e);
