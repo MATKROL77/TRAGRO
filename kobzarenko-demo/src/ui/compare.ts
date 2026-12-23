@@ -20,6 +20,8 @@ export interface CompareDeps {
   onSelectModel(id: string): void;
   onStoreChange(): void;
   toast(msg: string): void;
+  /** Aviso largo (no una confirmación breve), con acción opcional. */
+  warn(msg: string, action?: { label: string; run(): void }): void;
 }
 
 let modal: Modal | null = null;
@@ -52,7 +54,9 @@ export async function saveCurrent(cfg: KzConfig, deps: CompareDeps, slot?: Slot)
   const thumb = await makeThumb(deps.capture());
   const e = deps.store.save(target, deps.state().sel, thumb);
   deps.onStoreChange();
-  deps.toast(t(cfg, 'compare.saved', { name: e.name }));
+  // Con el almacenamiento bloqueado o lleno queda solo en esta pestaña: se dice, no se promete "Saved".
+  if (deps.store.persistent) deps.toast(t(cfg, 'compare.saved', { name: e.name }));
+  else deps.warn(t(cfg, 'compare.saved_memory_only', { name: e.name }));
   return target;
 }
 
@@ -61,6 +65,11 @@ export function openCompare(cfg: KzConfig, deps: CompareDeps, opener: HTMLElemen
   if (opts.tab) tab = opts.tab;
   render(cfg, deps, !!opts.replace);
   modal.open(opener);
+}
+
+/** Otra pestaña cambió lo guardado: si el comparador está abierto, se vuelve a dibujar. */
+export function refreshCompare(cfg: KzConfig, deps: CompareDeps) {
+  if (modal?.dialog.open) render(cfg, deps);
 }
 
 function render(cfg: KzConfig, deps: CompareDeps, replace = false) {
@@ -187,11 +196,16 @@ function render(cfg: KzConfig, deps: CompareDeps, replace = false) {
       const sel = store.selection(slot)!;
       if (curSaved || curQuery === e.query) { deps.onLoad(sel); m.close(); return; }
       // la actual no está guardada: avisar y ofrecer guardarla antes
-      const free = store.firstFree() ?? (slot === 'A' ? 'B' : 'A');
-      const ask = h('div', { class: 'cmpx-replace', role: 'alertdialog', 'aria-label': M('load_unsaved', { name: e.name }) }, h('p', { text: M('load_unsaved', { name: e.name }) }));
-      const save = h('button', { type: 'button', class: 'btn btn-primary btn-sm', text: M('load_save_first', { slot: free }) }) as HTMLButtonElement;
+      // Con un hueco libre se ofrece guardar ahí. Con A y B ocupados no se pisa nada sin decirlo: el botón
+      // nombra la configuración que se reemplazaría y deja de ser el principal.
+      const empty = store.firstFree();
+      const free = empty ?? (slot === 'A' ? 'B' : 'A');
+      const question = empty ? M('load_unsaved', { name: e.name }) : M('load_unsaved_full', { name: e.name });
+      panel.querySelector('.cmpx-ask')?.remove();
+      const ask = h('div', { class: 'cmpx-replace cmpx-ask', role: 'alertdialog', 'aria-label': question }, h('p', { text: question }));
+      const save = h('button', { type: 'button', class: `btn ${empty ? 'btn-primary' : 'btn-ghost'} btn-sm`, 'data-load-save': free, text: empty ? M('load_save_first', { slot: free }) : M('load_replace_first', { name: saved[free]?.name ?? M('slot', { slot: free }) }) }) as HTMLButtonElement;
       save.addEventListener('click', async () => { await saveCurrent(cfg, deps, free); deps.onLoad(sel); m.close(); });
-      const anyway = h('button', { type: 'button', class: 'btn btn-ghost btn-sm', 'data-load-anyway': slot, text: M('load_anyway') }) as HTMLButtonElement;
+      const anyway = h('button', { type: 'button', class: `btn ${empty ? 'btn-ghost' : 'btn-primary'} btn-sm`, 'data-load-anyway': slot, text: M('load_anyway') }) as HTMLButtonElement;
       anyway.addEventListener('click', () => { deps.onLoad(sel); m.close(); });
       const cancel = h('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: M('cancel') }) as HTMLButtonElement;
       cancel.addEventListener('click', () => ask.remove());
@@ -209,11 +223,18 @@ function render(cfg: KzConfig, deps: CompareDeps, replace = false) {
       input.addEventListener('blur', done);
     });
     const remove = h('button', { type: 'button', class: 'link-btn', 'data-remove': slot, text: M('remove') }) as HTMLButtonElement;
-    remove.addEventListener('click', () => { store.remove(slot); deps.onStoreChange(); rerender(); });
+    remove.addEventListener('click', () => {
+      // Sin diálogo de confirmación: el aviso trae "Undo" y el foco queda en un control del comparador.
+      store.remove(slot);
+      deps.onStoreChange();
+      rerender();
+      (m.body.querySelector<HTMLElement>(`[data-save-slot="${slot}"]`) ?? m.body.querySelector<HTMLElement>('[role=tab][aria-selected=true]'))?.focus();
+      deps.warn(M('removed', { name: e.name }), { label: t(cfg, 'app.undo'), run() { store.restore(e); deps.onStoreChange(); refreshCompare(cfg, deps); } });
+    });
     const link = h('button', { type: 'button', class: 'link-btn', text: M('copy_link') }) as HTMLButtonElement;
     link.addEventListener('click', async () => {
-      await copyText(`${location.origin}${location.pathname}${e.query}`);
-      deps.toast(M('link_copied'));
+      const ok = await copyText(`${location.origin}${location.pathname}${e.query}`);
+      deps.toast(ok ? M('link_copied') : t(cfg, 'share.copy_failed_plain'));
     });
     td.append(load, h('span', { class: 'cmpx-links' }, rename, remove, link));
     actions.append(td);

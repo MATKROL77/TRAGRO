@@ -132,25 +132,58 @@ export function tyreGeometry(r: number, w: number, rim: number, segs: number): B
  * Cubierta de tractor: tacos largos en espiga (V), `lugs` por lado. El vértice de la V apunta hacia adelante arriba
  * de la rueda (el centro del taco entra primero en el piso).
  */
+/** Tira de caras entre dos hileras de puntos (sombreado liso a lo largo, canto vivo contra las tiras vecinas). */
+function strip(a: number[][], b: number[][]): BufferGeometry {
+  const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  for (let i = 0; i < a.length; i++) { pos.push(...a[i], ...b[i]); uv.push(0.5, 0.1, 0.5, 0.1); }
+  for (let i = 0; i + 1 < a.length; i++) { const q = i * 2; idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/**
+ * Cubierta agrícola: tacos en V, curvos y continuos (barridos sobre una curva), con flancos inclinados, cara de
+ * apoyo que sigue la corona y la punta que dobla sobre el hombro. El vértice de la V mira hacia adelante arriba.
+ */
 export function agTyreGeometry(r: number, w: number, rim: number, segs: number, lugs: number): BufferGeometry {
   return cached(`ag|${r.toFixed(3)}|${w.toFixed(3)}|${rim.toFixed(3)}|${segs}|${lugs}`, () => {
-    const lh = Math.min(0.06, r * 0.058), r0 = r - lh, crown = 0.03, hw = w / 2;
-    const parts = carcass(r0, w, rim, segs, crown, segs >= 24 ? 7 : 5).map((g) => { g.deleteAttribute('color'); return g; });
+    const lh = Math.min(0.058, r * 0.056), r0 = r - lh, crown = 0.03, hw = w / 2;
+    const parts = carcass(r0, w, rim, segs, crown, segs >= 38 ? 7 : 5).map((g) => { g.deleteAttribute('color'); return g; });
     const pitch = (2 * Math.PI) / lugs, arc = pitch * r;
-    const rho = (a: number) => r0 - crown * Math.min(1, (a / (hw * 0.885)) ** 2) - 0.006;
-    const steps = segs >= 24 ? 4 : 3;
+    const base = (a: number) => r0 - crown * Math.min(1, (a / (hw * 0.885)) ** 2) - 0.01;
+    const top = (a: number) => r - 0.02 * (a / hw) ** 2;
+    const n = segs >= 38 ? 7 : 5, wt = Math.min(0.062, arc * 0.2), draft = 0.42;
+    const rs = r0 - crown - (r0 - rim) * 0.1, clampA = (x: number) => Math.max(-hw * 0.99, Math.min(hw * 0.99, x));
     for (let i = 0; i < lugs; i++) for (const s of [-1, 1]) {
       const phi0 = (i + (s > 0 ? 0.5 : 0)) * pitch;
-      // eje del taco: del hombro (axial casi puro) al centro (a 45°), curva de Bézier en (arco, axial)
+      // eje del taco en (arco, axial): del hombro (casi axial) al centro (a unos 45°), curva de Bézier
       const pt = (t: number): [number, number] => {
         const k = 1 - t;
-        return [2 * k * t * arc * 0.18 + t * t * arc * 1.02, s * (k * k * hw * 0.93 + 2 * k * t * hw * 0.55 - t * t * hw * 0.05)];
+        return [2 * k * t * arc * 0.2 + t * t * arc * 1.05, s * (k * k * hw * 0.97 + 2 * k * t * hw * 0.52 - t * t * hw * 0.04)];
       };
-      for (let q = 0; q < steps; q++) {
-        const p0 = pt(q / steps), p1 = pt((q + 1) / steps);
-        const dc = p1[0] - p0[0], da = p1[1] - p0[1], len = Math.hypot(dc, da) + 0.012, am = (p0[1] + p1[1]) / 2;
-        parts.push(placeLug(lug(len, 0.075 - q * 0.006, lh + 0.006, 0.22), phi0 - (p0[0] + p1[0]) / 2 / r, rho(am), am, Math.atan2(da, -dc)));
+      const at = (c: number, a: number, rho: number): number[] => { const phi = phi0 - c / r; return [rho * Math.cos(phi), rho * Math.sin(phi), a]; };
+      const tl: number[][] = [], tr: number[][] = [], bl: number[][] = [], br: number[][] = [];
+      // arranque: el taco nace en el flanco, por debajo del hombro, y sube a la banda
+      const w0 = wt * 0.62;
+      tl.push(at(-w0, s * hw * 0.975, rs)); tr.push(at(w0, s * hw * 0.975, rs));
+      bl.push(at(-w0 - 0.012, s * hw * 0.95, rs - 0.012)); br.push(at(w0 + 0.012, s * hw * 0.95, rs - 0.012));
+      for (let q = 0; q <= n; q++) {
+        const t = q / n, [c, a] = pt(t), [c1, a1] = pt(Math.min(1, t + 0.02)), [c0, a0] = pt(Math.max(0, t - 0.02));
+        const dc = c1 - c0, da = a1 - a0, L = Math.hypot(dc, da) || 1, nc = -da / L, na = dc / L;
+        // la cara de apoyo es más ancha en el hombro y se afina hacia la punta del centro
+        const wq = wt * (1.2 - 0.45 * t) / 2, wb = wq + lh * draft, sh = q === 0 ? 0.016 : 0;
+        tl.push(at(c + nc * wq, clampA(a + na * wq), top(a) - sh)); tr.push(at(c - nc * wq, clampA(a - na * wq), top(a) - sh));
+        bl.push(at(c + nc * wb, clampA(a + na * wb), base(a + na * wb))); br.push(at(c - nc * wb, clampA(a - na * wb), base(a - na * wb)));
       }
+      // el orden de las hileras da la cara hacia afuera según el lado
+      const out = (a: number[][], b: number[][]) => strip(s > 0 ? a : b, s > 0 ? b : a);
+      parts.push(out(tr, tl), out(tl, bl), out(br, tr));
+      const e = n + 1;
+      parts.push(out([tr[e], tl[e]], [br[e], bl[e]]));
     }
     return join(parts);
   });

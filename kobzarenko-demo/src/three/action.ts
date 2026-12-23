@@ -9,7 +9,7 @@ import type { CameraPreset } from '../config/visual';
 import { buildTimeline, hash, particleAt, pileCentreX, pileScale, poseAt, receiverFill, receiverX, shotAt, smooth, type ActionPose, type Shot, type Timeline } from './action-plan';
 import type { ActionApi, ActionEvent, ActionPhase, ActionState } from './action-types';
 import { GROUND_Y } from './build-field';
-import { buildReceiver, type ReceiverRig } from './build-receiver';
+import { buildReceiver } from './build-receiver';
 import type { TrailerRig } from './build-trailer';
 import { EQUIP_LAYER, type ShadowRegion } from './contact-shadow';
 import type { EnvLib } from './env-materials';
@@ -50,7 +50,7 @@ export interface ActionHost {
 
 interface Parts {
   root: Group; load: Mesh; pile: Mesh | null; fan: Mesh | null; lumps: InstancedMesh; count: number;
-  receiver: ReceiverRig | null; fill: Mesh | null;
+  receiver: Group | null; fill: Mesh | null;
 }
 
 /** Tamaño de los terrones respecto de `action.lump` y cuántos hay respecto de `action.particles`, según la carga. */
@@ -331,15 +331,15 @@ export class ActionSequence implements ActionApi {
     load.position.y = b.floorY + 0.03;
     root.add(load);
 
-    let pile: Mesh | null = null, fan: Mesh | null = null, receiver: ReceiverRig | null = null, fillMesh: Mesh | null = null;
+    let pile: Mesh | null = null, fan: Mesh | null = null, receiver: Group | null = null, fillMesh: Mesh | null = null;
     const rc = p.receiver;
     if (rc) {
       // camión receptor y la carga que se junta en su caja
       receiver = buildReceiver(h.cfg, env, tier);
-      receiver.root.position.set(rc.fromX, 0, rc.z);
-      receiver.root.rotation.y = rc.facing < 0 ? Math.PI : 0;
-      receiver.root.traverse((o) => o.layers.enable(EQUIP_LAYER));
-      root.add(receiver.root);
+      receiver.position.set(rc.fromX, 0, rc.z);
+      receiver.rotation.y = rc.facing < 0 ? Math.PI : 0;
+      receiver.traverse((o) => o.layers.enable(EQUIP_LAYER));
+      root.add(receiver);
       const fx = 14, fz = 6, fg = new BoxGeometry(2 * rc.inner.hx, 1, 2 * rc.inner.hz, fx, 1, fz).translate(0, 0.5, 0);
       const fp = fg.attributes.position;
       for (let i = 0; i < fp.count; i++) {
@@ -380,17 +380,23 @@ export class ActionSequence implements ActionApi {
       pile.layers.enable(EQUIP_LAYER);
       root.add(pile);
     } else {
-      // franja esparcida: sector que se abre detrás del equipo hasta el ancho de trabajo
-      const nu = 16, nv = 12, fp: number[] = [], fuv: number[] = [], fi: number[] = [];
+      // franja esparcida: sector que se abre detrás del equipo hasta el ancho de trabajo; más cargada cerca
+      // del equipo y en el medio, se pierde hacia los bordes y el final (alfa por vértice)
+      const nu = 20, nv = 24, fp: number[] = [], fuv: number[] = [], fc: number[] = [], fi: number[] = [];
       for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
         const u = (i / nu) * 2 - 1, v = j / nv;
-        fp.push(r.outlet.x - 0.3 - v * r.fan.length, GROUND_Y + 0.014, u * (b.halfIn * 0.9 + (r.fan.halfWidth - b.halfIn * 0.9) * Math.sqrt(v)));
-        fuv.push(i / nu, v);
+        const x = r.outlet.x - 0.3 - v * r.fan.length, z = u * (b.halfIn * 0.9 + (r.fan.halfWidth - b.halfIn * 0.9) * Math.sqrt(v));
+        fp.push(x, GROUND_Y + 0.014, z);
+        fuv.push(x / 4.5, z / 4.5);
+        const dens = (1 - smooth((Math.abs(u) - 0.5) / 0.5)) * smooth(v / 0.05) * (1 - smooth((v - 0.7) / 0.3)) * (1 - 0.25 * v);
+        const tone = 0.82 + 0.3 * hash(j * 31 + i, 12);
+        fc.push(tone, tone, tone, dens);
       }
-      for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i; fi.push(a, a + nu + 1, a + 1, a + 1, a + nu + 1, a + nu + 2); }
+      for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const q = j * (nu + 1) + i; fi.push(q, q + nu + 1, q + 1, q + 1, q + nu + 1, q + nu + 2); }
       const fg = new BufferGeometry();
       fg.setAttribute('position', new Float32BufferAttribute(fp, 3));
       fg.setAttribute('uv', new Float32BufferAttribute(fuv, 2));
+      fg.setAttribute('color', new Float32BufferAttribute(fc, 4));
       fg.setIndex(fi);
       fg.computeVertexNormals();
       (env.m.spread as MeshStandardMaterial).color.set(V.colors.load_manure);
@@ -409,6 +415,7 @@ export class ActionSequence implements ActionApi {
     const lumps = new InstancedMesh(lg, lib.m.load, count);
     lumps.castShadow = false;
     lumps.frustumCulled = false;
+    lumps.userData.noAO = true;
     lumps.name = 'action:lumps';
     root.add(lumps);
 
@@ -440,12 +447,11 @@ export class ActionSequence implements ActionApi {
       parts.pile.scale.set(s.rx * k, Math.max(0.001, s.h * k), s.rz * k);
     }
     // la franja se va cargando a medida que sale el material
-    if (parts.fan) (parts.fan.material as MeshStandardMaterial).opacity = 0.96 * smooth(pose.unloaded * 1.6);
+    if (parts.fan) (parts.fan.material as MeshStandardMaterial).opacity = 0.94 * smooth(pose.unloaded * 1.6);
     const rc = p.receiver;
     if (rc && parts.receiver && parts.fill) {
       const x = receiverX(this.tl, p, this.t);
-      parts.receiver.root.position.x = x;
-      parts.receiver.roll((x - rc.fromX) * rc.facing);
+      parts.receiver.position.x = x;
       parts.fill.position.x = x;
       parts.fill.visible = pose.unloaded > 0.004;
       parts.fill.scale.y = Math.max(0.01, receiverFill(p, pose.unloaded) - rc.inner.floorY);

@@ -1,5 +1,6 @@
 // Pestaña "Technical data": datos de la configuración actual con su estado (publicado / estimado).
 import type { KzConfig, Selection, Status } from '../config/types';
+import { trailerDimensions } from '../core/dimensions';
 import { valueLabel } from '../core/price';
 import { availability, modelOf, optionById } from '../core/rules';
 import { num, t } from '../core/text';
@@ -44,7 +45,11 @@ export function mountTech(root: HTMLElement, cfg: KzConfig) {
       if (m.homologation) rows.push(['homologation', F('homologation', m.homologation), m.status]);
       rows.push(['volume', F('m3', { value: num(cfg, m.volume_m3) }), m.status]);
       rows.push(['volume_ext', F('m3', { value: num(cfg, m.volume_ext_m3) }), m.status]);
-      rows.push(['dims', F('dims', { l: mm(m.length_m), w: mm(m.width_m), h: mm(m.height_m) }), m.status]);
+      // Medidas totales: el dato publicado del remolque base y, si el armado lo cambia (suplementos o cubiertas),
+      // el valor estimado del armado: el mismo que muestran Summary, Copy, el comparador y la cota del 3D.
+      const d = trailerDimensions(cfg, sel);
+      rows.push(['dims', F('dims', { l: mm(d.published.l), w: mm(d.published.w), h: mm(d.published.h) }), m.status]);
+      if (d.estimated) rows.push(['dims_configured', F('dims', { l: mm(d.l), w: mm(d.w), h: mm(d.h) }), 'estimado']);
       rows.push(['body', F('dims', { l: mm(m.body.length_m), w: mm(m.body.width_m), h: mm(m.body.height_m) }), m.status]);
       rows.push(['sheet', F('sheet', { floor: sh.sheet_mm.floor, sides: sh.sheet_mm.sides, wall: sh.sheet_mm.sliding_wall, tailgate: sh.sheet_mm.tailgate }), sh.sheet_mm.status]);
       rows.push(['axles', F('axles', { count: m.axles }), m.status]);

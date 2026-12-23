@@ -27,7 +27,7 @@ export function createModal(opts: { id: string; title: string; closeLabel: strin
   const doClose = () => { if (dialog.open) dialog.close(); };
   close.addEventListener('click', doClose);
   dialog.addEventListener('click', (e) => { if (e.target === dialog) doClose(); });
-  dialog.addEventListener('close', () => { returnTo?.focus(); returnTo = null; });
+  dialog.addEventListener('close', () => { if (returnTo?.isConnected) returnTo.focus(); returnTo = null; });
   return {
     dialog, body, foot,
     open(opener) {
@@ -39,16 +39,20 @@ export function createModal(opts: { id: string; title: string; closeLabel: strin
   };
 }
 
-/** Copia texto al portapapeles (con alternativa para contextos sin Clipboard API). */
-export async function copyText(text: string): Promise<void> {
+/** Copia texto al portapapeles (con alternativa para contextos sin Clipboard API). Devuelve si se pudo copiar de verdad. */
+export async function copyText(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);
+    return true;
   } catch {
     const ta = h('textarea', { class: 'sr-only' }) as HTMLTextAreaElement;
     ta.value = text;
-    document.body.append(ta);
+    // dentro del diálogo abierto: fuera de él, un modal no deja enfocar ni seleccionar
+    (document.querySelector('dialog[open]') ?? document.body).append(ta);
     ta.select();
-    document.execCommand('copy');
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
     ta.remove();
+    return ok;
   }
 }

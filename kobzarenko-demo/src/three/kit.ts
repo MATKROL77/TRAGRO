@@ -181,12 +181,8 @@ export class Kit {
 
   /** Sector de corona en el plano XY (guardabarros): radios r0–r1, ángulos a0–a1 (rad), extruido `depth` en Z. */
   arc(mat: MatKey, cx: number, cy: number, r0: number, r1: number, a0: number, a1: number, depth: number, z = 0, opts?: PartOpts): void {
-    const sh = new Shape();
-    sh.absarc(0, 0, r1, a0, a1, false);
-    sh.absarc(0, 0, r0, a1, a0, true);
-    sh.closePath();
-    const g = new ExtrudeGeometry(sh, { depth, bevelEnabled: false, curveSegments: Math.max(6, Math.round(this.segs / 2)) });
-    g.translate(cx, cy, z - depth / 2);
+    const g = arcGeometry(r0, r1, a0, a1, depth, Math.max(8, Math.round((this.segs * Math.abs(a1 - a0)) / 2.4)));
+    g.translate(cx, cy, z);
     this.add(g, mat, undefined, opts);
   }
 
@@ -231,6 +227,40 @@ export class Kit {
 }
 
 
+
+/** Tramo de aro (guardabarros, arcos): caras curvas con normales radiales (sombreado liso), costados y tapas planos. */
+export function arcGeometry(r0: number, r1: number, a0: number, a1: number, depth: number, n: number): BufferGeometry {
+  const pos: number[] = [], nor: number[] = [], uv: number[] = [], idx: number[] = [], h = depth / 2;
+  const quad = (q: number) => idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2);
+  for (let i = 0; i < n; i++) {
+    const ta = a0 + ((a1 - a0) * i) / n, tb = a0 + ((a1 - a0) * (i + 1)) / n;
+    const ca = Math.cos(ta), sa = Math.sin(ta), cb = Math.cos(tb), sb = Math.sin(tb);
+    // cara de afuera, cara de adentro y los dos costados
+    const faces: [number[][], (c: number, s: number) => number[]][] = [
+      [[[r1 * ca, r1 * sa, h], [r1 * ca, r1 * sa, -h], [r1 * cb, r1 * sb, h], [r1 * cb, r1 * sb, -h]], (c, s2) => [c, s2, 0]],
+      [[[r0 * ca, r0 * sa, -h], [r0 * ca, r0 * sa, h], [r0 * cb, r0 * sb, -h], [r0 * cb, r0 * sb, h]], (c, s2) => [-c, -s2, 0]],
+      [[[r0 * ca, r0 * sa, h], [r1 * ca, r1 * sa, h], [r0 * cb, r0 * sb, h], [r1 * cb, r1 * sb, h]], () => [0, 0, 1]],
+      [[[r1 * ca, r1 * sa, -h], [r0 * ca, r0 * sa, -h], [r1 * cb, r1 * sb, -h], [r0 * cb, r0 * sb, -h]], () => [0, 0, -1]],
+    ];
+    for (const [v, nf] of faces) {
+      quad(pos.length / 3);
+      v.forEach((q, k) => { pos.push(q[0], q[1], q[2]); const m = k < 2 ? nf(ca, sa) : nf(cb, sb); nor.push(m[0], m[1], m[2]); uv.push((k < 2 ? ta : tb) * r1, q[2]); });
+    }
+  }
+  // tapas de las puntas
+  for (const [t, sgn] of [[a0, -1], [a1, 1]] as [number, number][]) {
+    const c = Math.cos(t), s2 = Math.sin(t), q = pos.length / 3;
+    const v = sgn < 0 ? [[r0 * c, r0 * s2, h], [r0 * c, r0 * s2, -h], [r1 * c, r1 * s2, h], [r1 * c, r1 * s2, -h]] : [[r0 * c, r0 * s2, -h], [r0 * c, r0 * s2, h], [r1 * c, r1 * s2, -h], [r1 * c, r1 * s2, h]];
+    for (const w of v) { pos.push(w[0], w[1], w[2]); nor.push(-s2 * sgn, c * sgn, 0); uv.push(0, 0); }
+    quad(q);
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new Float32BufferAttribute(nor, 3));
+  g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  return g;
+}
 
 /** Tubo que pasa por los puntos (curva suave): mangueras, cables, caños. */
 export function hoseGeometry(pts: Vec[], r: number, low = false, radial = 6): BufferGeometry {

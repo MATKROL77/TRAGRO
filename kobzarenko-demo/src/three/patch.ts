@@ -62,6 +62,18 @@ export function addDirt(mat: MeshStandardMaterial, o: { top: number; bottom: num
   });
 }
 
+/** Grano de la pintura: la rugosidad varía apenas a dos escalas (el brillo deja de ser de plástico parejo). */
+export function addPaintGrain(mat: MeshStandardMaterial, amount: number): void {
+  patchMaterial(mat, `grain-${amount}`, (shader) => {
+    worldVarying(shader);
+    shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+    {
+      float rkG = rkFbm(vRkWorld * 2.6) - 0.5 + (rkNoise(vRkWorld * 140.0) - 0.5) * 0.5;
+      roughnessFactor = clamp(roughnessFactor * (1.0 + rkG * ${amount.toFixed(3)}), 0.04, 1.0);
+    }`);
+  });
+}
+
 /** Desgaste en cantos: donde la normal cambia rápido asoma el fondo de la pintura, más mate. */
 export function addEdgeWear(mat: MeshStandardMaterial, o: { amount: number; color?: [number, number, number] }): void {
   const c = o.color ?? [0.32, 0.31, 0.3];

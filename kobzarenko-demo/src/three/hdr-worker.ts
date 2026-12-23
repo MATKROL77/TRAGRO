@@ -15,6 +15,10 @@ export interface HdrOut {
   error?: string;
 }
 
+/** Cuánto se neutraliza el piso de la foto (0–1) y hacia qué tono (apenas cálido). */
+const GROUND_MIX = 0.8;
+const GROUND_TINT = [1.03, 1.0, 0.93];
+
 self.onmessage = async (e: MessageEvent<{ url: string }>) => {
   const { url } = e.data;
   try {
@@ -28,10 +32,23 @@ self.onmessage = async (e: MessageEvent<{ url: string }>) => {
     // para que el entorno no duplique el sol ni queme los reflejos.
     const CLAMP = 30;
     const d = out.data;
-    for (let i = 0; i < d.length; i += 4) {
-      for (let k = 0; k < 3; k++) {
-        const v = DataUtils.fromHalfFloat(d[i + k]);
-        if (v > CLAMP) d[i + k] = DataUtils.toHalfFloat(CLAMP);
+    // Debajo del horizonte la foto trae tierra rojiza que tiñe de naranja lo que mira hacia abajo: el piso real de
+    // la escena es rastrojo claro, así que esa mitad se lleva a un tono casi neutro (misma luminancia).
+    const h = out.height, w = out.width, y0 = Math.floor(h * 0.5), y1 = Math.floor(h * 0.54);
+    for (let y = 0; y < h; y++) {
+      const k = y <= y0 ? 0 : y >= y1 ? GROUND_MIX : (GROUND_MIX * (y - y0)) / (y1 - y0);
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        let r = DataUtils.fromHalfFloat(d[i]), g = DataUtils.fromHalfFloat(d[i + 1]), b = DataUtils.fromHalfFloat(d[i + 2]);
+        const over = r > CLAMP || g > CLAMP || b > CLAMP;
+        if (!over && k === 0) continue;
+        if (k > 0) {
+          const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          r += (l * GROUND_TINT[0] - r) * k; g += (l * GROUND_TINT[1] - g) * k; b += (l * GROUND_TINT[2] - b) * k;
+        }
+        d[i] = DataUtils.toHalfFloat(Math.min(CLAMP, r));
+        d[i + 1] = DataUtils.toHalfFloat(Math.min(CLAMP, g));
+        d[i + 2] = DataUtils.toHalfFloat(Math.min(CLAMP, b));
       }
     }
     const msg: HdrOut = { url, data: out.data, width: out.width, height: out.height };

@@ -1194,6 +1194,9 @@
       "webgl_fallback": "Your browser cannot display the 3D view. You can still configure the trailer and order it.",
       "skip_to_options": "Skip to options",
       "skip_to_summary": "Skip to summary",
+      "noscript": "This configurator needs JavaScript. Enable it in your browser and reload the page.",
+      "boot_failed": "The configurator could not start. Check your connection and reload the page.",
+      "image_saved": "Image saved: {file}",
       "update_available": "A new version of the configurator is available.",
       "update_reload": "Reload",
       "updating_3d": "Updating 3D view…",
@@ -1242,7 +1245,9 @@
     },
     "messages": {
       "shaft_set_added": "Shaft set added automatically: this rear unit is driven by the tractor PTO.",
-      "shaft_set_removed": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in this step.",
+      "shaft_set_removed": "Shaft set removed: this rear unit does not use the tractor PTO. You can add it back in the Rear unit step.",
+      "only_standard": "Only the standard {option_lower} is offered for the {model}.",
+      "link_adjusted": "This link included options that are not valid for the {model}. They were set back to the standard ones.",
       "option_unavailable_for_model": "{option} is not available for the {model} and was removed from your configuration.",
       "select_unavailable_for_model": "{value} is not available for the {model}. Switched to the standard {option_lower} of this model.",
       "value_unavailable_for_model": "{option}: {value} is not available for the {model}. Switched to {fallback}."
@@ -1288,6 +1293,7 @@
       "total": "Indicative total",
       "copy": "Copy summary",
       "copied": "Summary copied",
+      "copy_failed": "Your browser did not allow copying. Use Download PDF or Share instead.",
       "none": "None",
       "kg_format": "{value} kg",
       "m3_format": "{value} m³",
@@ -1344,6 +1350,7 @@
       "errors": {
         "rate_limited": "Too many orders were sent from this connection. Please wait a minute and send it again. Your details are still in the form.",
         "server": "Our server could not save your order. Please try again in a few minutes. Your details are still in the form.",
+        "timeout": "The server is taking too long to answer. Your order may not have been received: please send it again. Your details are still in the form.",
         "offline": "There is no connection. Check your network and send the order again. Your details are still in the form.",
         "invalid": "Some details were not accepted. Please check the marked fields and send again.",
         "field": "Please check this field.",
@@ -1493,6 +1500,7 @@
       "button_count": "Compare · {count}",
       "save": "Save to compare",
       "saved": "Saved as {name}.",
+      "saved_memory_only": "{name} is kept only until you close this tab: this browser is blocking storage for the site, or it is full.",
       "tab_mine": "My configurations",
       "tab_models": "Pre-built models",
       "mine": {
@@ -1515,6 +1523,7 @@
         "rename": "Rename",
         "rename_label": "Name of configuration {slot}",
         "remove": "Remove",
+        "removed": "{name} removed from Compare.",
         "copy_link": "Copy link",
         "link_copied": "Link copied.",
         "save_here": "Save current configuration here",
@@ -1530,6 +1539,8 @@
         "load_unsaved": "Your current configuration is not saved. Save it before loading {name}?",
         "load_save_first": "Save current as {slot}, then load",
         "load_anyway": "Load without saving",
+        "load_unsaved_full": "Your current configuration is not saved, and A and B are both in use. Loading {name} will discard it unless you replace a saved one.",
+        "load_replace_first": "Replace {name} with current, then load",
         "memory_only": "Your browser blocks storage: saved configurations last until you close this tab.",
         "thumb_alt": "3D view of {name}"
       },
@@ -1560,6 +1571,8 @@
       "intro": "Anyone with this link opens the same configuration.",
       "copy": "Copy link",
       "copied": "Link copied",
+      "copy_failed": "Your browser did not allow copying. The link is selected: press Ctrl+C (⌘C on Mac).",
+      "copy_failed_plain": "Your browser did not allow copying. Open Share to copy the link by hand.",
       "close": "Close",
       "link_label": "Configuration link",
       "number": "Configuration no.",
@@ -1589,7 +1602,8 @@
         "homologation": "Gross weight / payload (homologation)",
         "volume": "Body volume",
         "volume_ext": "Body volume with 380 mm extensions",
-        "dims": "Overall length × width × height",
+        "dims": "Overall length × width × height (standard trailer)",
+        "dims_configured": "Overall length × width × height as configured",
         "body": "Body length × width × height",
         "sheet": "Sheet thickness",
         "axles": "Axles",
@@ -1887,8 +1901,7 @@
       "leaf_w": 0.1,
       "hanger_w": 0.09,
       "steer_deg": 7,
-      "hyd_cyl_d": 0.15,
-      "tread_repeat": 22
+      "hyd_cyl_d": 0.15
     },
     "rear": {
       "auger_incline_deg": 50,
@@ -1928,11 +1941,11 @@
       "hitch_back": 1.22,
       "cab_len": 1.8,
       "cab_w": 1.72,
-      "cab_x": 0.35,
+      "cab_x": 0.55,
       "cab_base_y": 1.42,
       "roof_y": 3.2,
       "roof_t": 0.14,
-      "hood_len": 2.75,
+      "hood_len": 2.55,
       "hood_w": 1.02,
       "hood_y": 2.12,
       "hood_drop": 0.2,
@@ -1968,13 +1981,13 @@
       "blob_opacity": 0.42
     },
     "studio": {
-      "floor": "#e3e6e4",
-      "top": "#f4f6f5",
-      "bottom": "#d3d7d5"
+      "shadow_opacity": 0.5,
+      "top": "#f2f4f3",
+      "bottom": "#dde0de"
     },
     "shadow": {
       "contact_height": 1.5,
-      "contact_opacity": 0.62,
+      "contact_opacity": 0.7,
       "contact_blur": 0.22,
       "cast_opacity": 0.5,
       "cast_blur": 0.1,

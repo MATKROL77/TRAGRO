@@ -3,6 +3,7 @@
 // dos partes (móviles), guardabarros, escalera, caja de herramientas, calzas, suplementos y lona.
 // Las partes que se mueven en "See it in action" quedan en grupos propios y se manejan con el rig.
 import { BufferGeometry, Float32BufferAttribute, Group, Mesh, SphereGeometry, TorusGeometry, type Matrix4 } from 'three';
+import { drawbarBeam, forcedSteerAt, hoodLamps, ladderAt } from './build-boxes';
 import type { KzConfig } from '../config/types';
 import { buildRear, type RearRig } from './build-rear';
 import { buildRunning } from './build-running';
@@ -58,13 +59,7 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   kit.box('frame', 0.05, T.rail_h, 2 * T.rail_z + T.rail_w, c.x0 + 0.025, (c.top + c.bottom) / 2, 0, 0.008);
 
   // ---------- Lanza: vigas que se afinan hacia el ojal, cabezal, cilindros, pie con manivela y soporte de mangueras ----------
-  const d = p.drawbar, rootY = c.bottom + T.drawbar_beam / 2 - T.drawbar_root_drop;
-  const tipX = d.eyeX - 0.3, tipY = d.eyeY + 0.09, tipZ = 0.08, dbx0 = d.rootX - 0.5;
-  const beamAt = (x: number): [number, number] => {
-    const k = Math.min(1, Math.max(0, (x - dbx0) / (tipX - dbx0)));
-    return [lerp(rootY, tipY, k), lerp(T.rail_z, tipZ, k)];
-  };
-  const dbH = (x: number) => lerp(T.drawbar_beam * 1.5, T.drawbar_beam, Math.min(1, Math.max(0, (x - dbx0) / (tipX - dbx0))));
+  const d = p.drawbar, { rootY, tipX, tipY, tipZ, dbx0, beamAt, dbH } = drawbarBeam(cfg, p);
   const slope = Math.atan2(tipY - rootY, tipX - dbx0);
   for (const s of [-1, 1]) kit.beam('frame', [dbx0, rootY, s * T.rail_z], [tipX, tipY, s * tipZ], 0.11, T.drawbar_beam * 1.5, T.drawbar_beam, 0.014);
   // chapas de cierre arriba y abajo cerca del cabezal, travesaño y cartelas de la raíz
@@ -112,8 +107,7 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   }
   if (p.forcedSteer) {
     // dirección forzada (supuesto): barra de la bola K50 del tractor al cilindro maestro, que manda a los ejes
-    const K = p.tractor.scale, ball: Vec = [d.eyeX + 0.06 * K, d.eyeY + 0.08 * K, -0.25];
-    const mx1 = d.eyeX - 0.55, [fy, fz] = beamAt(mx1), mz = -(fz + 0.17), myc = fy + 0.02;
+    const fs = forcedSteerAt(cfg, p), ball = fs.ball, mx1 = fs.mx1, mz = fs.mz, myc = fs.my;
     kit.box('steel', 0.1, 0.06, 0.08, ball[0] - 0.02, ball[1] + 0.01, ball[2], 0.012);
     kit.tube('steel', [ball[0] - 0.05, ball[1], ball[2]], [mx1 + 0.02, myc, mz], 0.016);
     kit.tube('chrome', [mx1 + 0.02, myc, mz], [mx1 - 0.22, myc, mz], 0.02);
@@ -217,9 +211,7 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   // ---------- Escalera (adelante a la izquierda), agarradera y plataforma ----------
   // Sin plataforma sube pegada al frente hasta el borde de la caja; con plataforma va por delante de ella, llega
   // al piso de rejilla por un vano de la baranda y los largueros siguen como pasamanos.
-  const deckY = b.rimY - T.platform_drop, platform = p.cover === 'platform';
-  const pdx = b.x1 + T.platform_depth, lz = -T.ladder_z, lw = T.ladder_w;
-  const lx = platform ? pdx + 0.05 : b.x1 + 0.09, ly0 = T.ladder_foot_y + p.lift, ly1 = platform ? deckY + T.platform_rail : b.topY - 0.12;
+  const { platform, deckY, pdx, x: lx, y0: ly0, y1: ly1, z: lz, w: lw } = ladderAt(cfg, p);
   for (const s of [-1, 1]) kit.box('steel', 0.045, ly1 - ly0, 0.022, lx, (ly0 + ly1) / 2, lz + s * lw / 2, 0.006);
   const rungs: Matrix4[] = [];
   for (let y = ly0 + 0.08; y < (platform ? deckY - 0.12 : ly1 - 0.05); y += T.rung_pitch) rungs.push(mat4(lx, y, lz));
@@ -248,7 +240,7 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
     kit.bar('frame', [x1, deckY - 0.04, -z], [x1, deckY - 0.04, z], 0.05);
     // baranda del frente con el vano de la escalera (lo cierra una cadena)
     const g0 = lz - lw / 2, g1 = lz + lw / 2;
-    for (const [za, zb] of [[-z, g0], [g1, z]] as [number, number][]) {
+    for (const [za, zb] of ([[-z, g0], [g1, z]] as [number, number][]).filter(([u, v]) => v - u > 0.05)) {
       for (const y of [0.55, pr]) kit.tube('steel', [x1, deckY + y, za], [x1, deckY + y, zb], 0.018);
       kit.box('steel', 0.012, 0.1, zb - za, x1, deckY + 0.06, (za + zb) / 2);
     }
@@ -289,8 +281,9 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   // Con el esparcidor de discos los discos taparían la barra: las luces pasan a la capota trasera del equipo.
   const lbx = b.x0 + 0.09, lby = p.lightBarY, lh = T.light_bar_h;
   const onHood = p.unit === 'manure_spreader_discs';
-  const lrx = onHood ? b.x0 - V.rear.spreader_depth - 0.124 : lbx - 0.054, lry = onHood ? b.floorY + 0.55 : lby;
-  const zCl = b.halfOut - (onHood ? 0.3 : 0.22), zTr = b.halfOut - (onHood ? 0.64 : 0.52);
+  const hl = hoodLamps(cfg, p);
+  const lrx = onHood ? hl.x : lbx - 0.054, lry = onHood ? hl.y : lby;
+  const zCl = onHood ? hl.zCluster : b.halfOut - 0.22, zTr = onHood ? hl.zTriangle : b.halfOut - 0.52;
   kit.box('frame', 0.1, lh, 2 * b.halfOut - 0.04, lbx, lby, 0, 0.014);
   for (const s of [-1, 1]) {
     kit.bar('frame', [lbx + 0.02, lby, s * T.rail_z], [c.x0 + 0.1, c.bottom + 0.05, s * T.rail_z], 0.05);

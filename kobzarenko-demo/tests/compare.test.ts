@@ -84,3 +84,37 @@ describe('filas del comparador', () => {
     expect(secs.find((s) => s.key === 'specs')!.rows.find((r) => r.key === 'model')!.differs).toBe(true);
   });
 });
+
+describe('almacén: deshacer, otra pestaña y almacenamiento que falla', () => {
+  it('restore vuelve a poner la configuración quitada (Undo)', () => {
+    const s = createCompareStore(CONFIG, memStorage());
+    const a = s.save('A', sel({ model: 'TZP-22' }), null, 'Mine');
+    s.remove('A');
+    expect(s.count()).toBe(0);
+    s.restore(a);
+    expect(s.list().A).toMatchObject({ name: 'Mine', query: a.query });
+  });
+
+  it('reload toma lo que guardó otra pestaña: el primer hueco libre deja de ser A y no se pisa', () => {
+    const st = memStorage();
+    const tab1 = createCompareStore(CONFIG, st);
+    const tab2 = createCompareStore(CONFIG, st);
+    tab1.save('A', sel({ model: 'TZP-22' }), null);
+    expect(tab2.firstFree()).toBe('A'); // todavía no se enteró
+    tab2.reload();
+    expect(tab2.firstFree()).toBe('B');
+    tab2.save('B', sel({ model: 'TZP-46' }), null);
+    tab1.reload();
+    expect(Object.keys(tab1.list()).sort()).toEqual(['A', 'B']);
+  });
+
+  it('si escribir falla (almacenamiento lleno o bloqueado) deja de declararse persistente', () => {
+    const st = memStorage();
+    const full = { ...st, setItem: () => { throw new Error('QuotaExceededError'); } };
+    const s = createCompareStore(CONFIG, full);
+    s.save('A', sel({ model: 'TZP-22' }), null);
+    expect(s.persistent).toBe(false);
+    expect(s.count()).toBe(1); // queda en memoria durante la sesión
+    expect(createCompareStore(CONFIG, null).persistent).toBe(false);
+  });
+});

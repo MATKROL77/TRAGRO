@@ -12,6 +12,18 @@ export function encodeSelection(cfg: KzConfig, sel: Selection): string {
   return q ? `?${q}` : '';
 }
 
+/** ¿El link pedía algo que la configuración final no tiene (valor desconocido, opción que el modelo no admite)? */
+export function linkAdjusted(cfg: KzConfig, search: string, sel: Selection): boolean {
+  const p = new URLSearchParams(search);
+  for (const o of cfg.options) {
+    const raw = p.get(o.id);
+    if (raw === null) continue;
+    const asked = o.type === 'boolean' ? String(raw === '1' || raw === 'true') : raw;
+    if (asked !== String(sel[o.id])) return true;
+  }
+  return false;
+}
+
 export function decodeSelection(cfg: KzConfig, search: string): Partial<Selection> {
   const p = new URLSearchParams(search);
   const out: Partial<Selection> = {};

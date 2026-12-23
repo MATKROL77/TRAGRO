@@ -41,7 +41,9 @@ function animated(el: HTMLElement, cfg: KzConfig) {
 
 export function mountPriceCard(host: HTMLElement, cfg: KzConfig, live: HTMLElement, handlers: PriceCardHandlers) {
   // ---- Tarjeta ----
-  const amount = h('output', { class: 'pcard-amount', id: 'price-total', 'aria-describedby': 'price-disclaimer' });
+  // aria-live apagado: el número se anima y no debe leerse a medio camino; el total final se anuncia por #live
+  // (y data-total lo tiene desde el primer instante).
+  const amount = h('output', { class: 'pcard-amount', id: 'price-total', 'aria-live': 'off', 'aria-describedby': 'price-disclaimer' });
   const collapse = h('button', { type: 'button', class: 'icon-btn pcard-collapse', 'aria-expanded': 'true', 'aria-controls': 'pcard-more', 'aria-label': t(cfg, 'price.collapse') }) as HTMLButtonElement;
   collapse.innerHTML = icon('chevronUp', 18);
   const kpi = (key: string) => {
@@ -109,8 +111,9 @@ export function mountPriceCard(host: HTMLElement, cfg: KzConfig, live: HTMLEleme
   const barAmount = h('span', { class: 'bar-amount', id: 'bar-total' });
   const barLabel = h('span', { class: 'bar-label' });
   const barDisc = h('span', { class: 'bar-disc', id: 'bar-disclaimer', text: t(cfg, 'price.disclaimer') });
-  const barPrice = h('button', { type: 'button', class: 'bar-price', 'aria-haspopup': 'dialog', 'aria-label': t(cfg, 'price.details') },
-    barLabel, barAmount, barDisc) as HTMLButtonElement;
+  // El nombre accesible sale de lo que se ve (modelo, importe y nota) más "Price details".
+  const barPrice = h('button', { type: 'button', class: 'bar-price', 'aria-haspopup': 'dialog' },
+    barLabel, barAmount, barDisc, h('span', { class: 'sr-only', text: t(cfg, 'price.details') })) as HTMLButtonElement;
   const barPrimary = h('button', { type: 'button', class: 'btn btn-primary', id: 'bar-primary' }) as HTMLButtonElement;
   const bar = h('div', { class: 'mbar', id: 'mbar' }, barPrice, barPrimary);
   document.body.append(bar);

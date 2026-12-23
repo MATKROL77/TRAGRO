@@ -2,7 +2,7 @@
 // compileAsync antes de mostrar, calidad adaptativa y presets de cámara.
 import {
   NeutralToneMapping, BoxGeometry, Color, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh,
-  MeshStandardMaterial, PCFShadowMap, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, Vector3, WebGLRenderer, type Object3D, type Texture,
+  MeshStandardMaterial, PCFShadowMap, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, Spherical, Vector3, WebGLRenderer, type Object3D, type Texture,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -63,7 +63,10 @@ const SLOTS: Slot[] = ['ground', 'horizon', 'trailer', 'tractor', 'shaft', 'dims
 /** Altura del punto principal dentro del rectángulo libre (0 = arriba). */
 const PP_Y = 0.56;
 /** Intensidades calibradas con el tone mapping neutro (escena, no producto). */
-const LIGHT = { site: { sun: 3.6, env: 1.15, hemi: 0.12, color: '#fffaf4' }, studio: { sun: 2.8, env: 0.7, hemi: 0.3, color: '#fffaf3' } };
+const LIGHT = {
+  site: { sun: 3.6, env: 1.15, hemi: 0.3, fill: 1.5, rim: 0.35, color: '#fffaf4' },
+  studio: { sun: 2.3, env: 0.58, hemi: 0.24, fill: 0.5, rim: 0.7, color: '#fffaf3' },
+};
 /** Relación de aspecto por debajo de la cual el visor se trata como vertical (celular). */
 const PORTRAIT = 0.85;
 const r2 = (n: number) => Math.round(n * 20) / 20;
@@ -91,6 +94,9 @@ export class KzScene {
   private readonly labels = new CSS2DRenderer();
   private readonly sun = new DirectionalLight(0xfff4e6, 3.4);
   private readonly hemi: HemisphereLight;
+  /** Relleno frío del lado contrario a la luz principal y contorno desde atrás (sin sombra): el lado en sombra no queda negro. */
+  private readonly fill = new DirectionalLight('#dfe8ff', 0.5);
+  private readonly rim = new DirectionalLight('#f2f6ff', 0.5);
   private lib!: MaterialLib;
   /** Materiales del entorno y del vehículo receptor (uno por nivel de calidad, como `lib`). */
   private env!: EnvLib;
@@ -167,7 +173,7 @@ export class KzScene {
     this.scene.add(this.hemi);
     this.sun.color.set(SUN_COLOR);
     this.sun.position.copy(SUN_DIR).multiplyScalar(40);
-    this.scene.add(this.sun, this.sun.target);
+    this.scene.add(this.sun, this.sun.target, this.fill, this.rim);
 
     this.createRenderer();
     this.labels.domElement.className = 'labels';
@@ -404,9 +410,12 @@ export class KzScene {
     const free = !this.action.ownsCamera && !this.camTween;
     if (free) {
       const y = this.plan.fullBox, mg = vc.target_margin, a = this.action.extent();
-      const x0 = Math.min(y.xMin, a ? a.xMin : y.xMin) - mg, x1 = y.xMax + mg, z0 = Math.min(y.zMin, a ? a.zMin : y.zMin) - mg, z1 = Math.max(y.zMax, a ? a.zMax : y.zMax) + mg;
+      // la vista elegida (encuadrada dentro del rectángulo libre) nunca se corrige: el límite solo frena el paneo
+      const hm = this.homeTarget ?? t;
+      const x0 = Math.min(y.xMin - mg, a ? a.xMin - mg : Infinity, hm.x), x1 = Math.max(y.xMax + mg, hm.x);
+      const z0 = Math.min(y.zMin - mg, a ? a.zMin - mg : Infinity, hm.z), z1 = Math.max(y.zMax + mg, a ? a.zMax + mg : -Infinity, hm.z);
       const tx = Math.min(x1, Math.max(x0, t.x)), tz = Math.min(z1, Math.max(z0, t.z));
-      const ty = Math.min(this.plan.maxHeight + 2, Math.max(0, t.y));
+      const ty = Math.min(Math.max(this.plan.maxHeight + 2, hm.y), Math.max(Math.min(0, hm.y), t.y));
       if (tx !== t.x || tz !== t.z || ty !== t.y) { c.x += tx - t.x; c.z += tz - t.z; c.y += ty - t.y; t.set(tx, ty, tz); }
     }
     if (this.view?.environment !== 'studio') {
@@ -440,7 +449,7 @@ export class KzScene {
     } else {
       boxes.push([b.x0 - m, b.x1 + m, 0, b.topY + m, hz]);
     }
-    if (this.view.show_vehicle) boxes.push([p.tractor.x - TR.rear_tyre_d / 2 - m, p.tractor.frontX + m, 0, p.tractor.height + m, p.tractor.halfW + m]);
+    if (this.view.show_vehicle) boxes.push([p.tractor.x - (TR.rear_tyre_d / 2) * p.tractor.scale - m, p.tractor.frontX + m, 0, p.tractor.height + m, p.tractor.halfW + m]);
     for (const q of boxes) {
       if (!within(c, q)) continue;
       // sale por el rayo que viene del target, hasta la cara de la caja
@@ -482,6 +491,34 @@ export class KzScene {
       pile: [p.rear.pile.x, p.rear.pile.z, p.rear.pile.rx, p.rear.pile.rz, p.rear.pile.h], tractor: [p.tractor.x, p.tractor.frontX, p.tractor.height],
       dims: [p.dims.length, p.dims.width, p.dims.height, p.dims.bodyLength], volume: [p.volume],
     };
+  }
+
+  /**
+   * Teclado: gira la cámara alrededor del punto de mira (grados; dAz > 0 hacia la derecha, dEl > 0 hacia arriba).
+   * Vale lo mismo que arrastrar: deja de haber vista activa y se respetan los límites de cámara.
+   */
+  orbit(dAzDeg: number, dElDeg: number): void { this.nudge(dAzDeg, dElDeg, 1); }
+
+  /** Teclado: acerca (f < 1) o aleja (f > 1) la cámara, dentro de los límites de zoom. */
+  dolly(f: number): void { this.nudge(0, 0, f); }
+
+  private nudge(dAzDeg: number, dElDeg: number, f: number): void {
+    if (!this.controls || !(f > 0)) return;
+    const c = this.controls, off = this.camera.position.clone().sub(c.target), sph = new Spherical().setFromVector3(off);
+    sph.theta -= (dAzDeg * Math.PI) / 180;
+    sph.phi = Math.min(c.maxPolarAngle, Math.max(c.minPolarAngle, sph.phi - (dElDeg * Math.PI) / 180));
+    sph.radius = Math.min(c.maxDistance, Math.max(c.minDistance, sph.radius * f));
+    sph.makeSafe();
+    // igual que al arrastrar: la secuencia suelta la cámara y ya no hay vista activa
+    this.action.releaseCamera();
+    this.events.onInteract?.();
+    this.camTween = null;
+    if (this.activePreset !== null) { this.activePreset = null; this.events.onCameraChange?.(null); }
+    this.camera.position.copy(c.target).add(off.setFromSpherical(sph));
+    this.camera.lookAt(c.target);
+    this.clampCamera();
+    c.update();
+    this.requestRender();
   }
 
   /** Para capturas de revisión: cámara en una posición exacta mirando a un punto. */
@@ -581,8 +618,8 @@ export class KzScene {
     switch (slot) {
       case 'ground': return [t, v.environment].join();
       case 'horizon': return t;
-      case 'trailer': return [t, trailer].join();
-      case 'tractor': return [t, r2(p.tractor.x)].join();
+      case 'trailer': return [t, trailer, p.forcedSteer].join();
+      case 'tractor': return [t, r2(p.tractor.x), p.tractor.scale].join();
       case 'shaft': return p.shaft ? [t, r2(p.tractor.x), r2(p.body.x1), r2(p.body.floorY)].join() : 'off';
       case 'dims': return v.show_dimensions ? [t, trailer].join() : 'off';
     }
@@ -600,7 +637,7 @@ export class KzScene {
       }
       case 'tractor': return buildTractor(cfg, plan, lib, settings);
       case 'shaft': return plan.shaft ? buildShaft(cfg, plan, lib, settings) : null;
-      case 'dims': return this.view.show_dimensions ? buildDimensions(cfg, plan, this.env) : null;
+      case 'dims': return this.view.show_dimensions ? buildDimensions(cfg, plan, this.env, this.sel) : null;
     }
   }
 
@@ -699,6 +736,12 @@ export class KzScene {
     this.sun.intensity = L.sun;
     this.sun.color.set(L.color);
     this.hemi.intensity = L.hemi;
+    // relleno: enfrente de la luz principal y más bajo; contorno: desde atrás y arriba
+    const key = site ? SUN_DIR : STUDIO_SUN_DIR;
+    this.fill.position.set(-key.x, 0.2, -key.z).normalize().multiplyScalar(40);
+    this.fill.intensity = L.fill;
+    this.rim.position.set(-key.z, 0.9, key.x).normalize().multiplyScalar(40);
+    this.rim.intensity = L.rim;
     this.fitShadowCamera(); // la luz principal de Studio no es el sol del cielo
   }
 
@@ -815,7 +858,7 @@ export class KzScene {
     const p = this.plan, TR = this.cfg.visual_details.tractor;
     const pts = this.boxPts(p.rearMost, p.trailerBox.xMax, p.maxHeight, p.dims.width / 2);
     pts.push(...this.rearReach());
-    if (withTractor) pts.push(...this.boxPts(p.tractor.x - TR.rear_tyre_d / 2, p.tractor.frontX, p.tractor.height, p.tractor.halfW));
+    if (withTractor) pts.push(...this.boxPts(p.tractor.x - (TR.rear_tyre_d / 2) * p.tractor.scale, p.tractor.frontX, p.tractor.height, p.tractor.halfW));
     if (this.view.show_dimensions) {
       // las cotas van por fuera de la máquina: entran en el encuadre
       const D = this.cfg.visual_details.dimensions, off = D.offset + D.tick;
@@ -890,7 +933,7 @@ export class KzScene {
     const cam = this.camera.clone();
     const fr = this.freeNdc();
     let dist = this.fitDistance(pts, target, dir) / fill;
-    for (let pass = 0; pass < 3; pass++) {
+    for (let pass = 0; pass < 6; pass++) {
       cam.position.copy(target).addScaledVector(dir, dist);
       cam.lookAt(target);
       cam.updateMatrixWorld();
@@ -948,7 +991,10 @@ export class KzScene {
     this.moveCamera(pose.pos, pose.target, instant || cut);
   }
 
+  /** Punto de mira de la última vista puesta por código: siempre es válido, aunque caiga fuera de la caja de paneo. */
+  private homeTarget: Vector3 | null = null;
   private moveCamera(pos: Vector3, target: Vector3, instant: boolean, dur = 750): void {
+    this.homeTarget = target.clone();
     if (instant || this.reduced.matches) {
       this.camTween = null;
       this.camera.position.copy(pos);

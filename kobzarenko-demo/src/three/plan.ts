@@ -4,6 +4,7 @@
 // las no publicadas: cfg.visual_details (supuestos, ver docs/kobzarenko/SUPUESTOS.md §3).
 import type { KzConfig, Model, Selection } from '../config/types';
 import { receiverPlan, type ReceiverPlan } from './receiver-plan';
+import { extraBoxes } from './build-boxes';
 
 export interface Box2 { xMin: number; xMax: number; zMin: number; zMax: number }
 export interface Box3 { name: string; xMin: number; xMax: number; yMin: number; yMax: number; zMin: number; zMax: number }
@@ -263,6 +264,7 @@ export function collisionBoxes(cfg: KzConfig, plan: Plan, withTractor = true): B
     box('tractor:chassis', t.x - k * 0.5, t.x + k * (TR.wheelbase + 0.4), k * TR.chassis_y, k * (TR.chassis_y + TR.chassis_h), -k * TR.chassis_w / 2, k * TR.chassis_w / 2);
   }
   if (p.cover === 'platform') box('platform', b.x1 + 0.005, b.x1 + T.platform_depth, b.rimY - T.platform_drop - 0.05, b.rimY - T.platform_drop + T.platform_rail, -b.halfIn, b.halfIn);
+  out.push(...extraBoxes(cfg, p, withTractor));
   return out;
 }
 

@@ -31,7 +31,10 @@ export async function brandedCapture(src: string, logoSvg: string, caption: stri
     const w = img.naturalWidth, h = img.naturalHeight;
     const c = document.createElement('canvas');
     c.width = w; c.height = h;
-    const g = c.getContext('2d')!;
+    // Imagen totalmente opaca: el render trae algunos píxeles semitransparentes (línea de árboles); se pega sobre el fondo de la escena.
+    const g = c.getContext('2d', { alpha: false })!;
+    g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--c-scene-bg').trim() || '#ffffff';
+    g.fillRect(0, 0, w, h);
     g.drawImage(img, 0, 0);
     const band = Math.round(Math.max(34, Math.min(84, h * 0.066)));
     const pad = Math.round(band * 0.42);

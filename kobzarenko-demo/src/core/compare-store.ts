@@ -33,6 +33,10 @@ export interface CompareStore {
   save(slot: Slot, sel: Selection, thumb: string | null, name?: string): SavedConfig;
   rename(slot: Slot, name: string): void;
   remove(slot: Slot): void;
+  /** Vuelve a poner una configuración quitada ("Undo"). */
+  restore(entry: SavedConfig): void;
+  /** Relee el almacenamiento (otra pestaña guardó o quitó algo). */
+  reload(): void;
   /** Selección normalizada de una configuración guardada (con el config vigente). */
   selection(slot: Slot): Selection | null;
 }
@@ -101,6 +105,17 @@ export function createCompareStore(cfg: KzConfig, storage: StorageLike | null): 
       delete next[slot];
       mem = next;
       write();
+    },
+    restore(entry) {
+      mem = { ...mem, [entry.slot]: entry };
+      write();
+    },
+    reload() {
+      if (!persistent || !storage) return;
+      try {
+        const raw = storage.getItem(COMPARE_KEY);
+        mem = raw ? sanitize(cfg, JSON.parse(raw)) : {};
+      } catch { /* se conserva lo que había en memoria */ }
     },
     selection(slot) {
       const e = mem[slot];

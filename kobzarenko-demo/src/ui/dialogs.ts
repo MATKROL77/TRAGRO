@@ -54,7 +54,8 @@ export function modelsTable(cfg: KzConfig, state: State, onSelect: (model: strin
   const actions = h('tr', { class: 'cmp-actions' }, h('th', { scope: 'row', class: 'sticky' }, h('span', { class: 'sr-only', text: C('select') })));
   for (const mo of models) {
     const b = h('button', { type: 'button', class: `btn ${mo.id === current ? 'btn-ghost' : 'btn-primary'} btn-sm`, 'data-select-model': mo.id, disabled: mo.id === current, text: mo.id === current ? C('current') : C('select') }) as HTMLButtonElement;
-    b.setAttribute('aria-label', `${C('select')}: ${t(cfg, `models.${mo.id}.label`)}`);
+    // el nombre accesible incluye lo que se ve ("Current" en la columna del modelo elegido)
+    b.setAttribute('aria-label', mo.id === current ? `${C('current')}: ${t(cfg, `models.${mo.id}.label`)}` : `${C('select')}: ${t(cfg, `models.${mo.id}.label`)}`);
     b.addEventListener('click', () => onSelect(mo.id));
     actions.append(h('td', { class: mo.id === current ? 'is-current' : null }, b));
   }
@@ -97,8 +98,8 @@ export function openSummary(cfg: KzConfig, state: State, actions: SummaryActions
     const quote = h('button', { type: 'button', class: 'btn btn-primary', id: 'summary-quote', text: t(cfg, 'quote.button') }) as HTMLButtonElement;
     copy.addEventListener('click', async () => {
       const { sel, price } = state();
-      await copyText(summaryText(cfg, buildSummary(cfg, sel, price), price, { number: actions.number(), date: actions.date(), hidePrices: pricesHidden() }));
-      toast(t(cfg, 'summary.copied'));
+      const ok = await copyText(summaryText(cfg, buildSummary(cfg, sel, price), price, { number: actions.number(), date: actions.date(), hidePrices: pricesHidden() }));
+      toast(t(cfg, ok ? 'summary.copied' : 'summary.copy_failed'));
     });
     share.addEventListener('click', () => { summary!.close(); actions.onShare(opener); });
     pdf.addEventListener('click', () => void actions.onPdf());
@@ -134,8 +135,10 @@ export function openShare(cfg: KzConfig, data: { url: string; number: string; mo
     const input = h('input', { type: 'text', id: 'share-url', readonly: true, 'aria-label': t(cfg, 'share.link_label') }) as HTMLInputElement;
     const copy = h('button', { type: 'button', class: 'btn btn-primary', id: 'share-copy', text: t(cfg, 'share.copy') }) as HTMLButtonElement;
     copy.addEventListener('click', async () => {
-      await copyText(input.value);
-      toast(t(cfg, 'share.copied'));
+      // Solo se confirma lo que el navegador copió de verdad; si no, el link queda seleccionado para copiarlo a mano.
+      const ok = await copyText(input.value);
+      if (!ok) { input.focus(); input.select(); }
+      toast(t(cfg, ok ? 'share.copied' : 'share.copy_failed'));
     });
     input.addEventListener('focus', () => input.select());
     // "Send by email": mailto con asunto y cuerpo (link + número). Es un enlace: lo abre el programa de correo del usuario.

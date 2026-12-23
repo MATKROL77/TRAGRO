@@ -4,7 +4,8 @@
 // lleva manchas de sombra en el piso, alineadas con el sol del cielo.
 import { BoxGeometry, BufferGeometry, CircleGeometry, ConeGeometry, CylinderGeometry, Float32BufferAttribute, Group, InstancedMesh, Mesh, PlaneGeometry, type Matrix4 } from 'three';
 import { CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
-import type { KzConfig } from '../config/types';
+import type { KzConfig, Selection } from '../config/types';
+import { trailerDimensions } from '../core/summary';
 import { len, t } from '../core/text';
 import { SUN_DIR } from './env-assets';
 import { Batch, between, tint, trs, type V3 } from './env-kit';
@@ -54,7 +55,8 @@ export function buildSurroundings(cfg: KzConfig, env: EnvLib): Group {
 
   // ---------- Alambrado con tranquera ----------
   const fz = L.fenceZ, f = L.fence;
-  kit.inst(tint(new BoxGeometry(0.11, 1.3, 0.11).translate(0, 0.65, 0), WOOD), 'prop', f.posts.map((x) => trs(x, y0, fz, 0, (x * 7.3) % 0.3, 0)), 'fence:posts');
+  // postes: van unidos al resto de lo pintado (una malla menos)
+  for (const x of f.posts) kit.add(tint(new BoxGeometry(0.11, 1.3, 0.11).translate(0, 0.65, 0), WOOD), 'prop', trs(x, y0, fz, 0, (x * 7.3) % 0.3, 0));
   for (const [a, b] of [[f.x0, f.gate.x0 - 0.6], [f.gate.x1 + 0.6, f.x1]]) {
     for (const h of [0.3, 0.52, 0.74, 0.96, 1.18]) kit.add(tint(new BoxGeometry(b - a, 0.026, 0.026), WIRE), 'prop', trs((a + b) / 2, y0 + h, fz));
   }
@@ -172,15 +174,17 @@ export function buildSurroundings(cfg: KzConfig, env: EnvLib): Group {
  * Cotas: barras de grosor parejo en pantalla + etiquetas HTML (CSS2D). Largo, ancho y alto del remolque (medidas
  * publicadas, sin el equipo trasero opcional) y largo de caja. Si el equipo trasero sobresale hacia atrás o hacia
  * arriba, se agregan el largo y el alto del conjunto tal como está dibujado, marcados como aproximados.
+ * Los valores de largo, ancho y alto y la marca de estimado salen de la misma función que usa el Summary
+ * (core/summary.ts): la cota nunca dice otra cosa que la ficha. Las barras siguen al remolque dibujado.
  */
-export function buildDimensions(cfg: KzConfig, p: Plan, env: EnvLib): Group {
+export function buildDimensions(cfg: KzConfig, p: Plan, env: EnvLib, sel: Selection): Group {
   const g = new Group();
   g.name = 'dims';
   const VD = cfg.visual_details.dimensions;
   const suffix = ` ${t(cfg, 'view.dimension_estimated_suffix')}`;
   const bars: Matrix4[] = [];
   const bar = (a: Vec, b: Vec) => bars.push(segmentMatrix(a, b));
-  const dim = (a: Vec, b: Vec, tickDir: Vec, key: string, value: number, estimated: boolean) => {
+  const dim = (a: Vec, b: Vec, tickDir: Vec, key: string, value: number, estimated: boolean, at = 0.5) => {
     bar(a, b);
     const tk = VD.tick / 2;
     for (const q of [a, b]) bar([q[0] - tickDir[0] * tk, q[1] - tickDir[1] * tk, q[2] - tickDir[2] * tk], [q[0] + tickDir[0] * tk, q[1] + tickDir[1] * tk, q[2] + tickDir[2] * tk]);
@@ -188,26 +192,26 @@ export function buildDimensions(cfg: KzConfig, p: Plan, env: EnvLib): Group {
     el.className = 'dim-label';
     el.textContent = t(cfg, `view.dimension_labels.${key}`, { value: len(cfg, value) }) + (estimated ? suffix : '');
     const label = new CSS2DObject(el);
-    label.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + VD.label_lift, (a[2] + b[2]) / 2);
+    label.position.set(a[0] + (b[0] - a[0]) * at, a[1] + (b[1] - a[1]) * at + VD.label_lift, a[2] + (b[2] - a[2]) * at);
     g.add(label);
   };
   const off = VD.offset, d = p.dims, b = p.body, r = p.rear;
   const rearX = p.drawbar.eyeX - d.length, zL = -(d.width / 2 + off), y0 = 0.06;
-  const est = p.ext || p.lift !== 0;
+  const pub = trailerDimensions(cfg, sel);
   // largo total (del ojal al portón de serie), del lado izquierdo
-  dim([rearX, y0, zL], [p.drawbar.eyeX, y0, zL], [0, 0, 1], 'length', d.length, false);
+  dim([rearX, y0, zL], [p.drawbar.eyeX, y0, zL], [0, 0, 1], 'length', pub.l, false);
   // ancho, detrás
   const xW = Math.min(rearX, p.rearMost) - off;
-  dim([xW, y0, -d.width / 2], [xW, y0, d.width / 2], [1, 0, 0], 'width', d.width, p.lift !== 0 || d.width !== p.model.width_m);
+  dim([xW, y0, -d.width / 2], [xW, y0, d.width / 2], [1, 0, 0], 'width', pub.w, false);
   // alto, en la esquina trasera izquierda
-  dim([xW, 0, zL], [xW, d.height, zL], [1, 0, 0], 'height', d.height, est);
+  dim([xW, 0, zL], [xW, d.height, zL], [1, 0, 0], 'height', pub.h, pub.estimated);
   // largo de la caja, sobre el borde superior izquierdo
   const yB = b.topY + off * 0.45;
   dim([b.x0, yB, -b.halfOut], [b.x1, yB, -b.halfOut], [0, 1, 0], 'body_length', d.bodyLength, false);
   // con equipo trasero: largo y alto del conjunto, medidos sobre el dibujo (aproximados), una línea más afuera
   const z2 = zL - VD.second_offset, x2 = xW - VD.second_offset;
-  if (rearX - r.rearX > 0.15) dim([r.rearX, y0, z2], [p.drawbar.eyeX, y0, z2], [0, 0, 1], 'length', p.drawbar.eyeX - r.rearX, true);
-  if (r.topY - d.height > 0.15) dim([x2, 0, zL], [x2, r.topY, zL], [1, 0, 0], 'height', r.topY, true);
+  if (rearX - r.rearX > 0.15) dim([r.rearX, y0, z2], [p.drawbar.eyeX, y0, z2], [0, 0, 1], 'length', p.drawbar.eyeX - r.rearX, true, 0.24);
+  if (r.topY - d.height > 0.15) dim([x2, 0, zL], [x2, r.topY, zL], [1, 0, 0], 'height', r.topY, true, 0.86);
   const lines = new InstancedMesh(new BoxGeometry(1, 1, 1), env.m.dim, bars.length);
   bars.forEach((m, i) => lines.setMatrixAt(i, m));
   lines.instanceMatrix.needsUpdate = true;

@@ -4,7 +4,7 @@
 // del alambrado y parcelas lejanas, todo en espacio de mundo (sin mosaico a la vista ni borrón de cerca).
 import {
   Color, DataTexture, DoubleSide, LinearFilter, LinearMipmapLinearFilter, MeshBasicMaterial, MeshStandardMaterial, MirroredRepeatWrapping, RepeatWrapping,
-  RGBAFormat, SRGBColorSpace, TextureLoader, Vector4, type Material, type Texture,
+  RGBAFormat, ShadowMaterial, SRGBColorSpace, TextureLoader, Vector4, type Material, type Texture,
 } from 'three';
 import type { KzConfig } from '../config/types';
 import { patchMaterial } from './patch';
@@ -33,28 +33,29 @@ function white(): DataTexture {
   return t;
 }
 
-/** Franja esparcida (alphaMap): u a lo ancho, v a lo largo desde el equipo; manchada, con bordes que se pierden. */
+/** Material esparcido (alphaMap que se repite): manchones y grumos; la forma de la franja la da el alfa por vértice. */
 function spreadTexture(size: number): DataTexture {
   const d = new Uint8Array(size * size * 4);
-  const h = (x: number, y: number) => { const v = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return v - Math.floor(v); };
-  const n = (x: number, y: number) => {
-    const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
-    return (h(ix, iy) * (1 - sx) + h(ix + 1, iy) * sx) * (1 - sy) + (h(ix, iy + 1) * (1 - sx) + h(ix + 1, iy + 1) * sx) * sy;
+  const h = (x: number, y: number, p: number) => { const v = Math.sin((((x % p) + p) % p) * 127.1 + (((y % p) + p) % p) * 311.7) * 43758.5453; return v - Math.floor(v); };
+  // ruido de valor periódico (período p celdas): la textura empalma al repetirse
+  const n = (u: number, v: number, p: number) => {
+    const x = u * p, y = v * p, ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+    return (h(ix, iy, p) * (1 - sx) + h(ix + 1, iy, p) * sx) * (1 - sy) + (h(ix, iy + 1, p) * (1 - sx) + h(ix + 1, iy + 1, p) * sx) * sy;
   };
   const st = (a: number, b: number, v: number) => { const k = Math.min(1, Math.max(0, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
   for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) {
-    const u = i / (size - 1), v = j / (size - 1), e = Math.abs(u * 2 - 1);
-    const cover = 0.5 * n(u * 9, v * 12) + 0.3 * n(u * 23 + 5, v * 31) + 0.2 * h(i, j);
-    // más cargado cerca del equipo y en el centro; se pierde hacia los bordes y el final
-    const dens = (1 - st(0.55, 1, e)) * st(0, 0.06, v) * (1 - st(0.62, 1, v)) * (1.15 - 0.45 * v);
-    const a = Math.min(1, st(0.25, 0.6, cover + dens * 0.55 - 0.35) * 1.1 * Math.min(1, dens * 1.6));
+    const u = i / size, v = j / size;
+    const cover = 0.22 * n(u, v, 5) + 0.28 * n(u + 0.31, v + 0.17, 13) + 0.28 * n(u, v, 37) + 0.22 * n(u, v, 96);
+    const a = 0.5 + 0.5 * st(0.4, 0.58, cover);
     const o = (j * size + i) * 4, g = Math.round(a * 255);
     d[o] = g; d[o + 1] = g; d[o + 2] = g; d[o + 3] = 255;
   }
   const t = new DataTexture(d, size, size, RGBAFormat);
+  t.wrapS = t.wrapT = RepeatWrapping;
   t.magFilter = LinearFilter;
   t.minFilter = LinearMipmapLinearFilter;
   t.generateMipmaps = true;
+  t.anisotropy = 4;
   t.needsUpdate = true;
   return t;
 }
@@ -85,8 +86,8 @@ export class EnvLib {
 
     this.m = {
       field: std('#ffffff', 1, 0, { transparent: true, depthWrite: false }),
-      // piso de estudio: disco claro que se funde con el fondo y recibe la sombra
-      studioFloor: std(S.floor, 0.86, 0, { transparent: true, depthWrite: false }),
+      // piso de estudio: solo la sombra, sobre el degradé del fondo (sin borde ni línea de horizonte)
+      studioFloor: new ShadowMaterial({ opacity: S.shadow_opacity, fog: false, depthWrite: false }),
       prop: std('#ffffff', 0.9, 0, { vertexColors: true }),
       metal: std('#aeb6b8', 0.55, 0.35),
       bale: std('#c7b27a', 1, 0),
@@ -96,13 +97,12 @@ export class EnvLib {
       // vehículo receptor: una sola pintura con color por vértice
       rv: std('#ffffff', 0.5, 0.12, { vertexColors: true }),
       // franja esparcida por los esparcidores (aparece con la descarga)
-      spread: std(cfg.visual_details.colors.load_manure, 1, 0, { alphaMap: spreadTex, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }),
+      spread: std(cfg.visual_details.colors.load_manure, 1, 0, { alphaMap: spreadTex, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }),
       // líneas de cota: grosor parejo en pantalla, de cerca y de lejos
       dim: new MeshBasicMaterial({ color: new Color(cfg.visual_details.colors.dimension_line), depthTest: false, transparent: true }),
     };
     if (tier.antialias) (this.m.tree as MeshStandardMaterial).alphaToCoverage = true;
     this.patchField(this.m.field as MeshStandardMaterial);
-    this.patchStudioFloor(this.m.studioFloor as MeshStandardMaterial, F.studio_radius);
     patchMaterial(this.m.dim, 'kz-dim', (shader) => {
       // la barra (caja de sección 1 × 1 en X y Z locales) se afina o engrosa según la distancia a la cámara
       shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
@@ -194,16 +194,6 @@ ${NOISE}`).replace('#include <map_fragment>', `
     float r = length(vEvWorld.xz - uRadial.xy) + (evFbm(vEvWorld * 0.15) - 0.5) * 10.0;
     diffuseColor.a *= 1.0 - smoothstep(uRadial.z, uRadial.w, r);
   }`);
-    });
-  }
-
-  /** Piso de estudio: se funde con el fondo hacia el borde (como el piso "infinito" del configurador de semis). */
-  private patchStudioFloor(mat: MeshStandardMaterial, radius: number): void {
-    patchMaterial(mat, 'kz-studio-floor', (shader) => {
-      shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vEvFloor;').replace('#include <begin_vertex>', '#include <begin_vertex>\n  vEvFloor = position.xz;');
-      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vEvFloor;')
-        .replace('#include <dithering_fragment>', `#include <dithering_fragment>
-  gl_FragColor.a *= 1.0 - smoothstep(${(radius * 0.36).toFixed(1)}, ${(radius * 0.97).toFixed(1)}, length(vEvFloor));`);
     });
   }
 

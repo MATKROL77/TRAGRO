@@ -1,18 +1,15 @@
 // Resumen textual de la configuración (alternativa al 3D, email y "Copy summary").
 import type { KzConfig, Selection } from '../config/types';
 import type { PriceResult } from './price';
+import { dimensionsText, trailerDimensions } from './dimensions';
 import { unitPriceOf, valueLabel } from './price';
 import { availability, modelOf, optionById, volumeOf } from './rules';
-import { fill, len, money, num, t } from './text';
+import { fill, money, num, t } from './text';
 
 export interface SummaryItem { key: string; label: string; value: string }
 
-/** Largo × ancho × alto del remolque. Con suplementos el alto no está publicado: se suma su altura (supuesto). */
-export function trailerDimensions(cfg: KzConfig, sel: Selection): { l: number; w: number; h: number; estimated: boolean } {
-  const m = modelOf(cfg, sel);
-  const ext = sel.extensions === true;
-  return { l: m.length_m, w: m.width_m, h: m.height_m + (ext ? cfg.shared.extensions_height_m.value : 0), estimated: ext };
-}
+// Las medidas salen de core/dimensions (una sola función para Summary, Copy, comparador, PDF, Technical data y 3D).
+export { trailerDimensions };
 
 /** Datos clave en filas: modelo, uso, carga, volumen, ejes, ruedas, tractor, medidas. */
 export function plantFacts(cfg: KzConfig, sel: Selection): SummaryItem[] {
@@ -26,8 +23,7 @@ export function plantFacts(cfg: KzConfig, sel: Selection): SummaryItem[] {
   add('axles', S('axles_format', { count: m.axles }));
   add('tyres', valueLabel(cfg, optionById(cfg, 'tyres')!, sel.tyres));
   add('tractor', S('hp_format', { min: m.tractor_hp[0], max: m.tractor_hp[1] }));
-  const d = trailerDimensions(cfg, sel);
-  add('dimensions', S('dimensions_format', { l: len(cfg, d.l), w: len(cfg, d.w), h: len(cfg, d.h) }) + (d.estimated ? ` ${t(cfg, 'view.dimension_estimated_suffix')}` : ''));
+  add('dimensions', dimensionsText(cfg, trailerDimensions(cfg, sel)));
   return out;
 }
 

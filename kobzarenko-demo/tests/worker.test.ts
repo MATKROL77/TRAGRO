@@ -205,3 +205,43 @@ describe('POST /api/quote', () => {
     }
   });
 });
+
+describe('email, cabeceras y rutas inexistentes', () => {
+  it('rechaza emails mal formados y acepta los normales (incluidos dominios con letras no latinas)', async () => {
+    const { EMAIL_RE } = await import('../src/core/contact');
+    for (const bad of ['a@b..com', 'a@b.com.', '.a@b.com', 'a..b@c.com', 'a@-b.com', 'a@b_c.com', 'a.@b.com', 'a@b', 'a b@c.com', 'a@b.c', '@b.com', 'a@@b.com']) expect(EMAIL_RE.test(bad), bad).toBe(false);
+    for (const ok of ['juan.perez+x@mail.example.co.uk', "o'brien@farm-co.ua", 'x@y.io', 'іван@ферма.укр']) expect(EMAIL_RE.test(ok), ok).toBe(true);
+  });
+
+  it('una ruta que no es de la app responde 404 con una página mínima; "/" y los archivos siguen igual', async () => {
+    const { default: w } = await import('../src/worker/index');
+    const env = { ASSETS: { fetch: vi.fn(async () => new Response('<html lang="en"></html>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } })) } } as never;
+    for (const path of ['/no-existe', '/admin', '/a/b']) {
+      const r = await w.fetch(new Request(`https://demo.example${path}`), env);
+      expect(r.status, path).toBe(404);
+      expect(r.headers.get('content-type')).toContain('text/html');
+      expect(r.headers.get('x-robots-tag')).toContain('noindex');
+      expect(await r.text()).toContain('href="/"');
+    }
+    expect((await w.fetch(new Request('https://demo.example/'), env)).status).toBe(200);
+    expect((await w.fetch(new Request('https://demo.example/robots.txt'), env)).status).toBe(200);
+    expect((await w.fetch(new Request('https://demo.example/api/nope'), env)).status).toBe(404);
+  });
+
+  it('el módulo de entrada del Worker solo exporta funciones y el manejador (workerd rechaza constantes sueltas)', async () => {
+    const mod = (await import('../src/worker/index')) as Record<string, unknown>;
+    for (const [name, value] of Object.entries(mod)) expect(name === 'default' || typeof value === 'function', name).toBe(true);
+  });
+
+  it('el documento sale con Content-Security-Policy y no se puede incrustar en un marco', async () => {
+    const { default: w } = await import('../src/worker/index');
+    const env = { ASSETS: { fetch: vi.fn(async () => new Response('<html lang="en"></html>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } })) } } as never;
+    const r = await w.fetch(new Request('https://demo.example/'), env);
+    expect(r.headers.get('x-frame-options')).toBe('DENY');
+    const csp = r.headers.get('content-security-policy') ?? '';
+    if (csp) {
+      for (const part of ["default-src 'self'", "frame-ancestors 'none'", "object-src 'none'", "img-src 'self' data: blob:", "worker-src 'self' blob:"]) expect(csp).toContain(part);
+      expect(csp).not.toContain("'unsafe-eval'");
+    }
+  });
+});

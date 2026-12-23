@@ -5,7 +5,7 @@ import { CONFIG } from './config';
 import type { OptionValue, Selection } from './config/types';
 import { configNumber } from './core/config-id';
 import { computePrice, type PriceResult } from './core/price';
-import { normalize, type Notice } from './core/rules';
+import { chosenByHand, normalize, type Notice } from './core/rules';
 import { setStrictText, t } from './core/text';
 import { h } from './ui/dom';
 import { mountActionHud } from './ui/action-hud';
@@ -18,8 +18,8 @@ import { mountSteps } from './ui/steps-panel';
 import { longDate } from './ui/summary-parts';
 import { mountSummary } from './ui/summary-view';
 import { mountToolbar } from './ui/toolbar';
-import { decodeSelection, encodeSelection } from './ui/url-state';
-import { browserStorage, createCompareStore } from './core/compare-store';
+import { decodeSelection, encodeSelection, linkAdjusted } from './ui/url-state';
+import { COMPARE_KEY, browserStorage, createCompareStore } from './core/compare-store';
 import { clearLast, loadLast, saveLast, urlHasConfig } from './core/last-config';
 import type { ActionApi, ActionEvent } from './three/action-types';
 import MEDIA_TIERS from './three/media-tiers.json';
@@ -46,6 +46,10 @@ const lastStorage = browserStorage();
 const lastSaved = urlHasConfig(CONFIG, location.search) ? null : loadLast(CONFIG, lastStorage, CONFIG.steps.length);
 const restored = !!lastSaved && (lastSaved.query !== '' || lastSaved.step > 0);
 let sel: Selection = restored ? lastSaved!.selection : normalize(CONFIG, decodeSelection(CONFIG, location.search)).selection;
+// El link traía algo que este modelo no admite o un valor desconocido: se avisa una vez, al cargar.
+const linkFixed = !restored && linkAdjusted(CONFIG, location.search, sel);
+// Opciones que una regla también fija pero que eligió la persona (p. ej. cardanes con el portón): no se quitan solas.
+let byHand = chosenByHand(CONFIG, sel);
 let price: PriceResult = computePrice(sel, CONFIG);
 const view: ViewState = { ...CONFIG.view_defaults, environment: 'site', quality: storedQuality() } as ViewState;
 let scene: KzScene | null = null;
@@ -134,7 +138,15 @@ const compareDeps = {
   onSelectModel(id: string) { setOption('model', id); },
   onStoreChange: () => updateCompareCount(),
   toast,
+  warn(msg: string, action?: { label: string; run(): void }) { notices.show(msg, { id: 'compare-notice', action: action && { ...action, id: 'compare-undo' } }); },
 };
+// Otra pestaña guardó o quitó una configuración: esta se entera (contador y comparador abierto) y no la pisa.
+window.addEventListener('storage', (e) => {
+  if (e.key !== null && e.key !== COMPARE_KEY) return;
+  compareStore.reload();
+  updateCompareCount();
+  void import('./ui/compare').then((c) => c.refreshCompare(CONFIG, compareDeps)).catch(() => undefined);
+});
 function openCompare(opener: HTMLElement, opts: { replace?: boolean } = {}) {
   void import('./ui/compare').then((c) => c.openCompare(CONFIG, compareDeps, opener, opts)).catch(lazyFail);
 }
@@ -197,11 +209,13 @@ const toolbar = mountToolbar($('view-tools'), CONFIG, view, {
     if (!scene) return;
     // PNG del visor sin la interfaz + franja inferior con el logo, el modelo y "Concept demo" (sin precio)
     const raw = scene.capture(), model = String(sel.model);
+    const file = `kobzarenko-tzp-${model}.png`;
     const save = (href: string) => {
-      const a = h('a', { href, download: `kobzarenko-tzp-${model}.png` });
+      const a = h('a', { href, download: file });
       document.body.append(a);
       a.click();
       a.remove();
+      notices.show(t(CONFIG, 'app.image_saved', { file }), { brief: true, id: 'image-notice' });
     };
     import('./ui/brand-image')
       .then((m) => m.brandedCapture(raw, logoSvg(), `${t(CONFIG, `models.${model}.label`)} · ${t(CONFIG, 'app.concept')}`))
@@ -269,10 +283,16 @@ document.addEventListener('keydown', (e) => {
     return;
   }
   if (key === '?') openShortcuts(menuBtn);
-  else if (e.shiftKey) done = false;
+  else if (e.shiftKey && e.key !== '+' && e.key !== '_') done = false;
   else if (key >= '1' && key <= '9') {
     const name = CONFIG.cameras[Number(key) - 1];
     if (name && scene) { view.camera = name; scene.setCameraPreset(name); toolbar.setCamera(name); } else done = false;
+  } else if (scene && el instanceof HTMLCanvasElement && el.closest('#stage') && /^(Arrow(Left|Right|Up|Down)|[+=\-_])$/.test(e.key)) {
+    // Foco en el lienzo 3D: las flechas giran la cámara y + / − acercan y alejan.
+    if (key === 'ArrowLeft' || key === 'ArrowRight') scene.orbit(key === 'ArrowRight' ? 10 : -10, 0);
+    else if (key === 'ArrowUp' || key === 'ArrowDown') scene.orbit(0, key === 'ArrowUp' ? 6 : -6);
+    else scene.dolly(key === '+' || key === '=' ? 0.88 : 1.14);
+    hideHelp();
   } else if (key === 'ArrowLeft' || key === 'ArrowRight') {
     if (el.closest(OWN_ARROWS)) return;
     const to = steps.current + (key === 'ArrowRight' ? 1 : -1);
@@ -352,6 +372,7 @@ function watchRebuild() {
   }, 1500);
 }
 function refresh(notice = '') {
+  byHand = chosenByHand(CONFIG, sel, byHand);
   price = computePrice(sel, CONFIG);
   pruneRowNotes();
   priceCard.update(price, sel, notice);
@@ -394,7 +415,7 @@ function noteRows(list: Notice[]) {
 }
 
 function setOption(id: string, value: OptionValue) {
-  const r = normalize(CONFIG, { ...sel, [id]: value }, sel);
+  const r = normalize(CONFIG, { ...sel, [id]: value }, sel, { keep: byHand });
   sel = r.selection;
   rowNotes.delete(id);
   pruneRowNotes();
@@ -422,7 +443,7 @@ function restart() {
     notices.show(t(CONFIG, 'app.restart_nothing', { model }), { brief: true, id: 'restart-notice' });
     return;
   }
-  const before = { sel, step: steps.current, notes: new Map(rowNotes) };
+  const before = { sel, step: steps.current, notes: new Map(rowNotes), byHand };
   resetToBase();
   notices.show(t(CONFIG, 'app.restart_done', { model }), {
     id: 'restart-notice', duration: 10000,
@@ -430,6 +451,7 @@ function restart() {
       label: t(CONFIG, 'app.undo'), id: 'restart-undo',
       run() {
         sel = before.sel;
+        byHand = before.byHand;
         for (const [k, v] of before.notes) rowNotes.set(k, v);
         steps.go(before.step);
         refresh();
@@ -447,14 +469,25 @@ function togglePrices() {
   notices.show(t(CONFIG, pricesHidden() ? 'app.prices_hidden_on' : 'app.prices_hidden_off'), { brief: true, id: 'prices-notice' });
 }
 
+// La app arrancó: se apaga el cartel de "no se pudo iniciar" (CSS lo muestra solo si esto no llega a correr).
+document.documentElement.dataset.boot = 'ok';
+// "Skip to summary": lleva al paso Summary (siempre visible) y deja el foco en su título.
+$('skip-summary').addEventListener('click', (e) => {
+  e.preventDefault();
+  steps.go(steps.count - 1);
+  const target = steps.summaryRoot.querySelector<HTMLElement>('h2, h3') ?? steps.summaryRoot;
+  target.tabIndex = -1;
+  target.focus();
+});
 if (restored && lastSaved!.step > 0) steps.go(lastSaved!.step);
 steps.onStepChange(() => rememberLast());
 refresh();
 if (restored) restoreNote();
+else if (linkFixed) notices.show(t(CONFIG, 'messages.link_adjusted', { model: modelLabel() }), { id: 'link-notice' });
 
 // Gancho de pruebas (e2e): aplicar selección/vista y leer estado.
 (window as unknown as { __kz: unknown }).__kz = {
-  set(input: Partial<Selection>) { sel = normalize(CONFIG, { ...sel, ...input }, sel).selection; refresh(); },
+  set(input: Partial<Selection>) { sel = normalize(CONFIG, { ...sel, ...input }, sel, { keep: byHand }).selection; refresh(); },
   /** view({...}) cambia el estado de la vista; view('rear') es un atajo de camera('rear'). */
   compareCount() { return compareStore.count(); },
   state() { return { query: encodeSelection(CONFIG, sel), total: price.total, step: steps.current }; },
@@ -545,7 +578,10 @@ function gpuFatal() {
 function fallback() {
   clearInterval(pctTimer);
   placeholder.classList.add('is-fallback');
+  // Sin 3D: el cartel se anuncia solo (región de estado) y ya no queda una barra de progreso expuesta.
+  loadText.setAttribute('role', 'status');
   loadText.textContent = t(CONFIG, 'app.webgl_fallback');
+  bar.removeAttribute('role');
   bar.hidden = true;
   loadPct.hidden = true;
   toolbar.hide();

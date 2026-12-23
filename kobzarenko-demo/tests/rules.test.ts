@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import raw from '../src/config/kobzarenko-config.json';
 import type { KzConfig } from '../src/config/types';
-import { availability, forcedBy, normalize, optionById, valueAllowed, volumeOf, wheelCount } from '../src/core/rules';
+import { availability, chosenByHand, forcedBy, normalize, optionById, valueAllowed, volumeOf, wheelCount } from '../src/core/rules';
+import { computePrice } from '../src/core/price';
+import { decodeSelection, linkAdjusted } from '../src/ui/url-state';
 
 const cfg = raw as unknown as KzConfig;
 const base = () => normalize(cfg, {}).selection;
@@ -134,3 +136,49 @@ describe('avisos de cambios automáticos', () => {
   });
 });
 
+
+describe('juego de cardanes: solo se quita lo que se agregó automáticamente', () => {
+  it('agregado por la regla: se quita al volver al portón, con aviso que no depende del paso', () => {
+    const a = normalize(cfg, { ...base(), rear_unit: 'manure_spreader' }, base());
+    expect(a.selection.shaft_set).toBe(true);
+    const keep = chosenByHand(cfg, a.selection, chosenByHand(cfg, base()));
+    expect(keep.has('shaft_set')).toBe(false);
+    const b = normalize(cfg, { ...a.selection, rear_unit: 'tailgate' }, a.selection, { keep });
+    expect(b.selection.shaft_set).toBe(false);
+    expect(b.notices.map((n) => n.message).join(' ')).not.toMatch(/in this step/i);
+  });
+
+  it('marcado a mano con el portón: sigue puesto después de pasar por un equipo con toma de fuerza y volver', () => {
+    const s0 = normalize(cfg, { ...base(), shaft_set: true }, base()).selection;
+    expect(s0.shaft_set).toBe(true);
+    let keep = chosenByHand(cfg, s0);
+    expect(keep.has('shaft_set')).toBe(true);
+    const s1 = normalize(cfg, { ...s0, rear_unit: 'manure_spreader' }, s0, { keep }).selection;
+    keep = chosenByHand(cfg, s1, keep);
+    expect(keep.has('shaft_set')).toBe(true);
+    const back = normalize(cfg, { ...s1, rear_unit: 'tailgate' }, s1, { keep });
+    expect(back.selection.shaft_set).toBe(true);
+    expect(back.notices).toHaveLength(0);
+  });
+
+  it('link con un equipo que el modelo no admite: vuelve al portón y no deja cardanes cobrados', () => {
+    const s = normalize(cfg, decodeSelection(cfg, '?model=TZP-22&rear_unit=manure_spreader_discs&shaft_set=1')).selection;
+    expect(s.rear_unit).toBe(cfg.defaults.rear_unit);
+    expect(s.shaft_set).toBe(false);
+    expect(computePrice(s, cfg).total).toBe(computePrice(normalize(cfg, { model: 'TZP-22' }).selection, cfg).total);
+    // con un equipo válido el link conserva lo que pide; con el portón, los cardanes pedidos a mano quedan
+    expect(normalize(cfg, decodeSelection(cfg, '?rear_unit=manure_spreader&shaft_set=1')).selection.shaft_set).toBe(true);
+    expect(normalize(cfg, decodeSelection(cfg, '?shaft_set=1')).selection.shaft_set).toBe(true);
+  });
+
+  it('linkAdjusted: avisa solo cuando el link pedía algo que no quedó', () => {
+    const fixed = (q: string) => linkAdjusted(cfg, q, normalize(cfg, decodeSelection(cfg, q)).selection);
+    expect(fixed('')).toBe(false);
+    expect(fixed('?model=TZP-46&extensions=1')).toBe(false);
+    expect(fixed('?rear_unit=reloading_auger&shaft_set=1&extensions=1')).toBe(false);
+    expect(fixed('?model=TZP-22&steering_axle=1&suspension=hydraulic&tyres=710_50_r26_5&rear_unit=beet_clamp&extensions=1')).toBe(true);
+    expect(fixed('?model=NOPE')).toBe(true);
+    expect(fixed('?tyres=bogus')).toBe(true);
+    expect(fixed('?utm_source=x')).toBe(false);
+  });
+});

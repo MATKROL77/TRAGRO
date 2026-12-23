@@ -183,8 +183,7 @@
   "leaf_w": 0.1,
   "hanger_w": 0.09,
   "steer_deg": 7,
-  "hyd_cyl_d": 0.15,
-  "tread_repeat": 22
+  "hyd_cyl_d": 0.15
  },
  "rear": {
   "auger_incline_deg": 50,
@@ -224,11 +223,11 @@
   "hitch_back": 1.22,
   "cab_len": 1.8,
   "cab_w": 1.72,
-  "cab_x": 0.35,
+  "cab_x": 0.55,
   "cab_base_y": 1.42,
   "roof_y": 3.2,
   "roof_t": 0.14,
-  "hood_len": 2.75,
+  "hood_len": 2.55,
   "hood_w": 1.02,
   "hood_y": 2.12,
   "hood_drop": 0.2,
@@ -264,13 +263,13 @@
   "blob_opacity": 0.42
  },
  "studio": {
-  "floor": "#e3e6e4",
-  "top": "#f4f6f5",
-  "bottom": "#d3d7d5"
+  "shadow_opacity": 0.5,
+  "top": "#f2f4f3",
+  "bottom": "#dde0de"
  },
  "shadow": {
   "contact_height": 1.5,
-  "contact_opacity": 0.62,
+  "contact_opacity": 0.7,
   "contact_blur": 0.22,
   "cast_opacity": 0.5,
   "cast_blur": 0.1,

@@ -20,11 +20,14 @@ const MAX = 4;
 
 export function mountNotices(stack: HTMLElement, live: HTMLElement, dismissLabel: string) {
   /** El aviso se ve siempre: dentro del diálogo abierto (capa superior), del visor en pantalla completa o del body. */
+  // En celular (y en pantallas bajas) va dentro del visor, que queda fijo arriba: nunca encima de las opciones.
+  const compact = matchMedia('(max-width: 899.98px), (max-height: 520px)');
   const home = () => {
     const dialogs = document.querySelectorAll<HTMLDialogElement>('dialog[open]');
-    const host = dialogs[dialogs.length - 1] ?? document.fullscreenElement ?? document.body;
+    const host = dialogs[dialogs.length - 1] ?? document.fullscreenElement ?? (compact.matches ? document.getElementById('viewer') : null) ?? document.body;
     if (stack.parentElement !== host) host.append(stack);
   };
+  compact.addEventListener('change', () => { if (stack.childElementCount) home(); });
   document.addEventListener('fullscreenchange', home);
   document.addEventListener('close', () => { if (stack.childElementCount) home(); }, true);
 
@@ -32,7 +35,8 @@ export function mountNotices(stack: HTMLElement, live: HTMLElement, dismissLabel
     const lines = (Array.isArray(text) ? text : [text]).filter(Boolean);
     const all = lines.join(' ');
     const chars = all.length;
-    const total = opts.duration ?? (opts.brief ? Math.max(3500, 2000 + chars * 50) : Math.min(16000, Math.max(6000, 3000 + chars * 70)));
+    // Un aviso que cambia el pedido se lee entero: ≥ 6 s y unos 65 ms por letra (≈ 200 palabras por minuto), hasta 24 s.
+    const total = opts.duration ?? (opts.brief ? Math.max(3500, 2000 + chars * 50) : Math.min(24000, Math.max(6000, 3000 + chars * 65)));
     let left = total, started = 0, timer = 0;
     const body = h('div', { class: 'toast-text' }, ...lines.map((l) => h('p', { text: l })));
     const x = h('button', { type: 'button', class: 'toast-x', 'aria-label': dismissLabel }) as HTMLButtonElement;
@@ -48,6 +52,8 @@ export function mountNotices(stack: HTMLElement, live: HTMLElement, dismissLabel
     const run = () => { started = performance.now(); clearTimeout(timer); timer = window.setTimeout(close, left); };
     const pause = () => { clearTimeout(timer); left = Math.max(2500, left - (performance.now() - started)); };
     x.addEventListener('click', close);
+    // Tocar el aviso (fuera de su botón de acción) también lo cierra: en celular no hace falta acertarle a la cruz.
+    item.addEventListener('click', (e) => { if (!(e.target as Element).closest('.toast-action') && !String(getSelection?.() ?? '')) close(); });
     item.addEventListener('mouseenter', pause);
     item.addEventListener('mouseleave', run);
     item.addEventListener('focusin', pause);

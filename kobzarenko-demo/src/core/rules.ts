@@ -67,11 +67,13 @@ function coerce(opt: OptionDef, raw: OptionValue | undefined, fallback: OptionVa
  * `prev` (opcional) es la selección anterior: con ella se avisa lo que cambió solo (un valor que el
  * modelo nuevo no tiene, una opción que quedó fijada por otra).
  */
-export function normalize(cfg: KzConfig, input: Partial<Selection>, prev?: Selection): { selection: Selection; notices: Notice[] } {
+export function normalize(cfg: KzConfig, input: Partial<Selection>, prev?: Selection, opts: { keep?: ReadonlySet<string> } = {}): { selection: Selection; notices: Notice[] } {
   const notices: Notice[] = [];
   const sel: Selection = {};
   for (const opt of cfg.options) sel[opt.id] = coerce(opt, input[opt.id], cfg.defaults[opt.id]);
   if (!cfg.models.some((m) => m.id === sel.model)) sel.model = cfg.defaults.model;
+  // Lo pedido, antes de corregir lo que el modelo no admite (para los links: ver reglas más abajo).
+  const asked: Selection = { ...sel };
   const modelLabel = t(cfg, `models.${String(sel.model)}.label`);
 
   for (const opt of cfg.options) {
@@ -101,12 +103,16 @@ export function normalize(cfg: KzConfig, input: Partial<Selection>, prev?: Selec
     const applies = (x: Selection) => Object.entries(r.when).every(([k, vals]) => vals.includes(String(x[k])));
     if (!applies(sel)) {
       // La regla dejó de aplicar con este cambio: lo que había fijado vuelve al estándar, con aviso (nunca queda cobrado en silencio).
+      // Solo se quita lo que la regla agregó: lo que la persona había elegido a mano antes (opts.keep) se respeta.
       if (prev && r.release_message && applies(prev)) {
         for (const [id, value] of Object.entries(r.set)) {
-          if (sel[id] !== value || value === cfg.defaults[id]) continue;
+          if (sel[id] !== value || value === cfg.defaults[id] || opts.keep?.has(id)) continue;
           sel[id] = cfg.defaults[id];
           notices.push({ optionId: id, cause: Object.keys(r.when)[0], message: t(cfg, `messages.${r.release_message}`) });
         }
+      } else if (!prev && applies(asked)) {
+        // Link con un equipo que el modelo no admite: lo que ese equipo habría fijado tampoco queda (ni cobrado).
+        for (const [id, value] of Object.entries(r.set)) if (sel[id] === value) sel[id] = cfg.defaults[id];
       }
       continue;
     }
@@ -118,4 +124,21 @@ export function normalize(cfg: KzConfig, input: Partial<Selection>, prev?: Selec
     }
   }
   return { selection: sel, notices };
+}
+
+/**
+ * Opciones que una regla fija y que hoy están puestas sin que ninguna regla las pida: las eligió la persona.
+ * Se recalcula después de cada cambio (con el conjunto anterior) y se pasa a normalize como `keep`.
+ */
+export function chosenByHand(cfg: KzConfig, sel: Selection, before: ReadonlySet<string> = new Set()): Set<string> {
+  const out = new Set<string>();
+  for (const r of cfg.rules) {
+    const applies = Object.entries(r.when).every(([k, vals]) => vals.includes(String(sel[k])));
+    for (const [id, value] of Object.entries(r.set)) {
+      if (sel[id] !== value || value === cfg.defaults[id]) continue;
+      // Sin regla activa, la eligió la persona; con regla activa, vale lo que ya se sabía.
+      if (!applies || before.has(id)) out.add(id);
+    }
+  }
+  return out;
 }

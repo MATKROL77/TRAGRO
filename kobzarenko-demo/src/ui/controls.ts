@@ -19,21 +19,23 @@ export interface Binding {
   sync(sel: Selection, note?: string): void;
 }
 
-/** Opciones que solo se muestran en los modelos que las tienen (suspensión: solo TZP-39). */
-const HIDE_WHEN_NA = new Set(['suspension']);
-
 const chip = (text: string, cls = '') => h('span', { class: `chip-price ${cls}`.trim(), text });
 
 /** Estado de disponibilidad explicado dentro de la tarjeta (sin badges sueltos). */
 function makeState(cfg: KzConfig, opt: OptionDef, row: HTMLElement, note: HTMLElement) {
   return (sel: Selection, controls: (HTMLInputElement | HTMLButtonElement)[], auto = '') => {
     const av = availability(cfg, opt, sel);
-    // La fila que solo existe en algunos modelos se deja a la vista mientras explica qué cambió sola.
-    row.hidden = HIDE_WHEN_NA.has(opt.id) && !av.available && !auto;
-    row.classList.toggle('is-disabled', !av.available);
+    // Lo que el modelo no ofrece se muestra siempre igual: a la vista, bloqueado, con candado y el motivo.
+    // En una fila de tarjetas queda elegida la de serie (el modelo la tiene) y las demás van con candado.
+    const cards = opt.type === 'select';
+    row.classList.toggle('is-disabled', !av.available && !cards);
+    row.classList.toggle('is-standard-only', !av.available && cards);
     row.classList.toggle('has-auto-note', !!auto);
     for (const c of controls) c.disabled = !av.available;
-    setNote(note, auto ? 'info' : av.available ? '' : 'lock', auto || (av.available ? '' : av.message ?? ''));
+    const why = cards
+      ? t(cfg, 'messages.only_standard', { option_lower: t(cfg, `options.${opt.id}.label`).toLowerCase(), model: t(cfg, `models.${String(sel.model)}.label`) })
+      : av.message ?? '';
+    setNote(note, auto ? 'info' : av.available ? '' : 'lock', auto || (av.available ? '' : why));
     return av.available;
   };
 }
@@ -144,7 +146,7 @@ function optionCards(cfg: KzConfig, opt: OptionDef, handlers: ControlHandlers, c
     sync(sel, note = '') {
       const ok = state(sel, [], note);
       for (const it of items) {
-        const allowed = ok && valueAllowed(cfg, opt, it.v, sel);
+        const allowed = ok ? valueAllowed(cfg, opt, it.v, sel) : it.v === String(cfg.defaults[opt.id]);
         it.r.disabled = !allowed;
         it.label.classList.toggle('is-off', !allowed);
         it.r.checked = String(sel[opt.id]) === it.v;

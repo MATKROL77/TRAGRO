@@ -29,7 +29,8 @@ void main() {
   vec3 site = mix(plain, sky, uSkyMix);
   // bruma: debajo del horizonte la foto se funde con el color de la bruma del campo
   site = mix(uHorizon, site, smoothstep(-0.06, 0.012, d.y));
-  vec3 studio = mix(uBottom, uTop, smoothstep(-0.05, 0.55, d.y));
+  // estudio: fondo claro que baja suave a un piso apenas más oscuro, sin línea de horizonte
+  vec3 studio = mix(uBottom, uTop, smoothstep(-0.42, 0.05, d.y));
   vec3 col = mix(site, studio, uStudio);
   // tramado: rompe las bandas del degradé y de la compresión
   float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);

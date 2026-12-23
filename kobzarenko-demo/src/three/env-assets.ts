@@ -1,7 +1,7 @@
 // Medios descargados después del primer frame: entorno fotográfico.
 // HDRI "Kloofendal 48d Partly Cloudy" de Poly Haven (CC0) como cielo en el infinito (el campo es 3D).
-// Las texturas del campo y de los árboles las carga materials.ts. Ver CREDITS.md.
-import { DataTexture, EquirectangularReflectionMapping, HalfFloatType, LinearFilter, LinearSRGBColorSpace, PMREMGenerator, RGBAFormat, SRGBColorSpace, TextureLoader, Vector3, type Texture, type WebGLRenderer } from 'three';
+// Las texturas del campo, de los árboles y de los galpones las carga env-materials.ts. Ver CREDITS.md.
+import { CanvasTexture, DataTexture, EquirectangularReflectionMapping, HalfFloatType, LinearFilter, LinearSRGBColorSpace, PMREMGenerator, RGBAFormat, SRGBColorSpace, TextureLoader, Vector3, type Texture, type WebGLRenderer } from 'three';
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 import type { HdrOut } from './hdr-worker';
 import type { Tier } from './quality';
@@ -50,17 +50,44 @@ function loadHdr(url: string): Promise<DataTexture> {
   });
 }
 
+/**
+ * Entorno del nivel low: la foto reducida, con la mitad de abajo (tierra rojiza) llevada a un tono casi neutro,
+ * igual que hace el worker con el HDR. Si el canvas no está disponible se usa la foto tal cual.
+ */
+function lowEnv(jpg: Texture): Texture {
+  try {
+    const w = 1024, h = 512, c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    if (!g) return jpg;
+    g.drawImage(jpg.image as CanvasImageSource, 0, 0, w, h);
+    const y0 = Math.floor(h * 0.5), img = g.getImageData(0, y0, w, h - y0), d = img.data, band = h * 0.04;
+    for (let i = 0; i < d.length; i += 4) {
+      const k = 0.8 * Math.min(1, Math.floor(i / 4 / w) / band);
+      const l = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+      d[i] += (l * 1.03 - d[i]) * k; d[i + 1] += (l - d[i + 1]) * k; d[i + 2] += (l * 0.93 - d[i + 2]) * k;
+    }
+    g.putImageData(img, 0, y0);
+    const t = new CanvasTexture(c);
+    t.colorSpace = SRGBColorSpace;
+    t.generateMipmaps = false;
+    t.minFilter = LinearFilter;
+    t.magFilter = LinearFilter;
+    return t;
+  } catch { return jpg; }
+}
+
 export interface Sky { env: Texture; background: Texture; fromHdr: boolean }
 
 let skyPromise: Promise<Sky> | null = null;
 /**
  * Entorno prefiltrado (PMREM) del HDR 1k (medium/high) o del JPG (low, para el presupuesto) y fondo:
- * JPG 2k / 4k / 6k según el tier, como fondo en el infinito (scene.ts).
+ * JPG 3k / 4k / 6k según el tier, como fondo en el infinito (backdrop.ts).
  */
 export function loadSky(gl: WebGLRenderer, tier: Tier): Promise<Sky> {
   if (!skyPromise) {
     skyPromise = (async () => {
-      const jpgUrl = tier === 'low' ? '/env/kd_2k.jpg' : tier === 'medium' ? '/env/kd_4k.jpg' : '/env/kd_6k.jpg';
+      const jpgUrl = tier === 'low' ? '/env/kd_3k.jpg' : tier === 'medium' ? '/env/kd_4k.jpg' : '/env/kd_6k.jpg';
       const [hdr, jpg] = await Promise.all([
         tier === 'low' ? Promise.resolve(null) : loadHdr('/env/kd_1k.hdr'),
         new TextureLoader().loadAsync(jpgUrl),
@@ -72,12 +99,12 @@ export function loadSky(gl: WebGLRenderer, tier: Tier): Promise<Sky> {
       jpg.minFilter = LinearFilter;
       jpg.magFilter = LinearFilter;
       jpg.needsUpdate = true;
-      const src = hdr ?? jpg;
+      const src = hdr ?? lowEnv(jpg);
       src.mapping = EquirectangularReflectionMapping;
       const pmrem = new PMREMGenerator(gl);
       const env = pmrem.fromEquirectangular(src).texture;
       pmrem.dispose();
-      hdr?.dispose();
+      if (src !== jpg) src.dispose();
       gl.initTexture(jpg);
       return { env, background: jpg, fromHdr: !!hdr };
     })();

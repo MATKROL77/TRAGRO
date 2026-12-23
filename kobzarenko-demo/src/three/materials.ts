@@ -1,9 +1,9 @@
 // Biblioteca de materiales compartidos. Colores publicados: cfg.shared.paint (RAL 6003 / RAL 7016);
 // el resto: visual_details.colors (colores de escena, supuestos).
-import { Color, DoubleSide, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector4, MeshBasicMaterial, MeshStandardMaterial, type Material, type Texture } from 'three';
+import { Color, DoubleSide, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector4, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, type Material, type Texture } from 'three';
 import type { KzConfig } from '../config/types';
 import { DecalAtlas } from './decals';
-import { addAntiTile, addDirt, addEdgeWear, addMacroVariation, addRadialFade, patchMaterial } from './patch';
+import { addAntiTile, addDirt, addEdgeWear, addPaintGrain, addMacroVariation, addRadialFade, patchMaterial } from './patch';
 import type { LoadKind } from './plan';
 import type { TierSettings } from './quality';
 import { beltTexture, fanTexture, gridAlpha, noiseTexture, bedTexture, plateTexture, radialFade, radialShadow, scaleTexture, tyreTexture } from './textures';
@@ -30,6 +30,9 @@ export class MaterialLib {
     const std = (hex: string, roughness: number, metalness = 0, extra: Partial<MeshStandardMaterial> = {}) =>
       Object.assign(new MeshStandardMaterial({ color: new Color(hex), roughness, metalness }), extra);
 
+    // pintura: con barniz (capa transparente) fuera del nivel bajo, como la chapa pintada real
+    const paint = (hex: string, roughness: number, metalness: number, clearcoat: number, clearcoatRoughness: number) =>
+      tier.tier === 'low' ? std(hex, roughness, metalness) : new MeshPhysicalMaterial({ color: new Color(hex), roughness, metalness, clearcoat, clearcoatRoughness });
     const groundMap = tex(noiseTexture(s, 31, { contrast: 0.35, speckles: 500, speckleSize: 1.5, blotches: 40 }));
     groundMap.repeat.set(24, 24);
     const groundFade = tex(radialFade(256, 0.35));
@@ -53,8 +56,8 @@ export class MaterialLib {
 
     this.m = {
       // pintura del remolque: semibrillante, con suciedad por altura y desgaste de cantos
-      body: std(P.body.screen, 0.46, 0.15),
-      frame: std(P.frame_tailgate.screen, 0.5, 0.2),
+      body: paint(P.body.screen, 0.5, 0.12, 0.32, 0.34),
+      frame: paint(P.frame_tailgate.screen, 0.52, 0.2, 0.22, 0.4),
       bedSteel: std(V.bed_steel, 0.46, 0.75, { map: bed }),
       steel: std(V.steel, 0.45, 0.7),
       chrome: std(V.chrome, 0.12, 1),
@@ -74,7 +77,7 @@ export class MaterialLib {
       grating: std(V.steel, 0.5, 0.65, { alphaMap: gratingAlpha, transparent: true, alphaTest: 0.04, depthWrite: false, side: DoubleSide }),
       tarp: std(V.tarp, 0.8, 0, { side: DoubleSide }),
       belt: std(V.belt, 0.92, 0, { map: belt }),
-      tractorBody: std(V.tractor_body, 0.38, 0.2),
+      tractorBody: paint(V.tractor_body, 0.4, 0.12, 0.7, 0.16),
       tractorDark: std(V.tractor_dark, 0.55, 0.35),
       // vidrio: deja ver el interior y refleja el cielo
       glass: std(V.glass, 0.04, 0.55, { envMapIntensity: 2.2, transparent: true, opacity: 0.44, depthWrite: false }),
@@ -93,6 +96,7 @@ export class MaterialLib {
       fan: std(V.load_manure, 1, 0, { alphaMap: tex(fanTexture(Math.min(512, s * 2))), transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }),
     };
     this.m.body.userData.paint = true;
+    for (const k of ['body', 'frame', 'tractorBody'] as const) addPaintGrain(this.m[k] as MeshStandardMaterial, 0.5);
     addDirt(this.m.body as MeshStandardMaterial, { top: 1.6, bottom: 0.3, amount: 0.34 });
     addDirt(this.m.frame as MeshStandardMaterial, { top: 1.3, bottom: 0.1, amount: 0.38 });
     addDirt(this.m.tractorBody as MeshStandardMaterial, { top: 1.5, bottom: 0.3, amount: 0.3 });

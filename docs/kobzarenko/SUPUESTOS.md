@@ -124,6 +124,7 @@ No publicadas: se dibujaron mirando las fotos de la ficha (no se guardan en el r
 - **Largo de la lanza.** Sale del largo total publicado menos el largo de la caja y 0,35 m de voladizo del portón (`trailer.rear_overhang`): el ojal queda donde cierra la cuenta. Altura del ojal 0,55 m (`trailer.hitch_height`).
 - **Posición del tren rodante.** Centro del bogie a 16 % del largo de la caja detrás de su centro (`trailer.bogie_offset_ratio`). No hay cota publicada.
 - **Cubiertas distintas de la de serie.** El remolque sube la diferencia completa de diámetro (con 650/55 R26.5, +14 cm) y el ancho total crece con el ancho de la cubierta. La ficha publica un solo alto y un solo ancho; por eso, con otra cubierta, las cotas de alto y ancho llevan la marca de estimadas.
+- **Medidas del armado (una sola cuenta).** Summary, Copy, comparador, PDF, Technical data y las cotas del 3D leen `src/core/dimensions.ts`: largo publicado; alto = alto publicado + diferencia de diámetro de la cubierta elegida + 380 mm si lleva suplementos; ancho = ancho publicado + diferencia de ancho de la cubierta. Lo que no coincide con la ficha se marca «(est.)» y en Technical data va en una fila aparte «as configured · Estimated», debajo del dato publicado del remolque de serie.
 - **Trocha.** El ancho total publicado (2,695 m) se toma como el exterior de las cubiertas de serie.
 - **Ejes direccionales.** TZP-39 (de serie): primero y último. Con la opción «steering axle» en los demás modelos: solo el último. Se dibujan girados 7° para que se distingan, con barra de acoplamiento y cilindro.
 - **Suspensión.** Ballestas de 6 hojas con barra de reacción; la hidráulica (TZP-39) con brazo, cilindro y acumulador por rueda. Formas estimadas.
@@ -137,6 +138,14 @@ No publicadas: se dibujaron mirando las fotos de la ficha (no se guardan en el r
 - **Pie de apoyo.** Telescópico, del lado izquierdo de la lanza; levantado con tractor, apoyado sin tractor.
 - **Lona.** Las opciones «guides» y «platform» se dibujan con la lona cerrada sobre arcos, dentro del alto publicado; en la secuencia se recoge hacia adelante. Con «platform» se agrega una plataforma con baranda en el frente, a 1,15 m del borde.
 - **Juego de cardanes.** Cardán con protector amarillo desde el tractor hasta una caja de mando sobre la lanza. Solo se ve con tractor.
+- **Rotulado.** Emblema y marca «KOBZARENKO» (el logo oficial, en blanco) y nombre del modelo en los dos costados (emblema adelante, marca y modelo en el riel inferior) y en el portón. La ubicación y el tamaño salen de las fotos a ojo; calcos amarillos en los puntos de amarre.
+- **Señalización.** Cinta reflectiva amarilla a los costados y roja atrás, luces laterales ámbar, faros traseros en la barra, triángulos, tableros de franjas rojas y blancas, portapatente vacío y disco «40» (las cargas de las cubiertas se publican a 40 km/h). Es un dibujo: no se afirma ninguna homologación. Con el esparcidor de discos las luces van sobre la capota trasera, porque los discos taparían la barra.
+- **Ruedas.** Cubiertas con tacos en bloque dibujados (no es el dibujo de ningún fabricante) y la medida moldeada en el flanco; llantas de 10 bulones con tapa de maza oscura. Calzas de rueda en un soporte del lado derecho.
+- **Lanza.** Vigas que se afinan hacia el ojal, pie con manivela, soporte de mangueras con 7 líneas (hidráulicas, aire y eléctrica) que llegan al tractor; sin tractor cuelgan del soporte. Cantidad y recorrido estimados.
+- **Suspensión hidráulica a la vista.** Además del brazo y el cilindro por rueda, una batería de acumuladores (uno por eje) y un bloque de nivelación detrás del bogie, a cada lado, para que la opción se distinga desde afuera. Ubicación estimada.
+- **«Steering axle» en un modelo que ya trae ejes direccionales (TZP-39).** Se dibuja como kit de dirección forzada: barra a una bola K50 del tractor, cilindro maestro y dos acumuladores sobre la lanza. Es una interpretación (ver punto 2.2); hay que confirmarla con Kobzarenko.
+- **Escalera y plataforma.** Sin plataforma la escalera sube pegada al frente hasta el borde de la caja. Con plataforma va por delante de ella, llega al piso de rejilla por un vano de la baranda (con cadena) y sus largueros siguen como pasamanos.
+- **Color de la lona.** Gris claro (`colors.tarp`), para que se distinga de la caja. No hay color publicado.
 
 **Equipos traseros** (la web tiene texto pero casi no tiene fotos; son esquemas reconocibles, no planos)
 
@@ -144,10 +153,11 @@ No publicadas: se dibujaron mirando las fotos de la ficha (no se guardan en el r
 - **Sinfín de recarga.** Tolva trasera de 0,8 m y caño de Ø 0,5 m inclinado 50°, que sube en diagonal hacia el costado izquierdo, con la boca a 4,5 m y a más de 1 m del flanco (para un camión parado al lado). El lado, el ángulo y la posición de la base son supuestos: la web no los publica (`rear.auger_side`, `rear.auger_incline_deg`, `rear.auger_base_offset`). La ficha del sinfín dice Ø 520 mm y la del TZP-27 dice Ø 500 mm; se usa 500. En la secuencia, como no se dibuja camión, el grano cae en un cordón alargado al costado, separado de las ruedas.
 - **Esparcidor.** Dos batidores horizontales de Ø 0,56 m con dientes y capota. Con discos: capota cerrada y dos discos de Ø 1,05 m debajo.
 - **Cinta remolachera.** Recta, inclinada 27°, hasta 3 m. **Cargador de remolacha:** tramo a 40° y nariz de 1,5 m hasta 4,5 m.
+- **Estructura de los equipos (estimada).** Sinfín: pórtico sobre el costado de la caja con cuna bajo el caño, tensor y cilindro de plegado. Cintas: viga reticulada bajo la banda, bastidor que sale del chasis con dos cilindros de levante y tensores desde lo alto de la caja; el cargador suma mástil y tensores para la nariz. Esparcidor: cárter de cadena lateral, cajas angulares y cardán por debajo del chasis; los discos llevan caja propia y árbol transversal.
 
 **Escena**
 
-- **Tractor.** Genérico de 250–300 hp, sin marca ni emblemas, blanco y gris oscuro; distancia entre ejes 3,0 m, ruedas traseras de 2,05 m. Es referencia de escala, no una recomendación de tractor.
+- **Tractor.** Genérico de 250–300 hp, sin marca ni emblemas, blanco y gris oscuro; distancia entre ejes 3,0 m, ruedas traseras de 2,05 m. Es referencia de escala, no una recomendación de tractor. Se dibuja en cuatro portes según la potencia recomendada publicada para cada modelo (escala 0,86 hasta 200 hp; 0,93 hasta 250; 1 hasta 300; 1,07 por encima). Cabina con interior, capó curvo, contrapesos, tres puntos, toma de fuerza y acoples: formas genéricas.
 - **Secuencia «See it in action».** Ilustrativa: el equipo no avanza y la carga forma una pila detrás (talud 0,62, alto máximo 2,4 m) con el volumen publicado del modelo. Con los esparcidores se dibuja un abanico de 15 m de largo y el ancho publicado. Tiempos: 2,4 s para abrir, 6,5 s por etapa, 5,2 s de vuelta; no son tiempos reales de descarga.
 - **Carga.** El color cambia con el equipo: silaje (portón), grano (sinfín), estiércol (esparcidores), remolacha (cintas). Solo se ve durante la secuencia.
 - **Campo.** Textura de pasto, cielo fotográfico y árboles lejanos, todos CC0 (`CREDITS.md`). No representa un lugar real.
@@ -159,3 +169,6 @@ No publicadas: se dibujaron mirando las fotos de la ficha (no se guardan en el r
 3. Los textos en inglés salen de su web en inglés, que tiene errores de traducción automática ("patches" por suplementos, "awning" por lona, "GDP" por toma de fuerza). La demo los corrige. ¿Prefieren otros términos?
 4. Botón principal: "Order". Línea bajo el precio: "Indicative price, excl. VAT". A confirmar.
 5. ¿A qué dirección tiene que llegar cada pedido? Hoy queda guardado en la base de la demo; el destino se carga como dato privado del servidor, nunca en el código.
+6. **Número de configuración (`KZ-XXXXXXX`).** Es un identificador de la demo, calculado a partir de las opciones elegidas (la misma configuración da siempre el mismo número). No es una referencia ni un número de pedido de Kobzarenko.
+7. **Opción que el modelo no ofrece.** Se muestra bloqueada con candado y el motivo; en las filas de tarjetas queda elegida la de serie (p. ej. «Leaf springs» en los modelos sin suspensión hidráulica).
+8. **Juego de cardanes elegido a mano.** Si el cliente lo marca con el portón estándar, no se quita al pasar por un equipo con toma de fuerza y volver; solo se quita el que agregó la regla (supuesto 2.3).

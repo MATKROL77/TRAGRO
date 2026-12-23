@@ -2,6 +2,7 @@
 // cinta remolachera recta y cargador de remolacha. Lo fijo va al kit del remolque; lo que se mueve (portón o
 // compuerta, cilindros, batidores, discos) queda en un grupo propio.
 import { BoxGeometry, CylinderGeometry, Group, SphereGeometry, type Matrix4 } from 'three';
+import { augerSupport, conveyorFrame, spreaderDrive } from './build-boxes';
 import type { KzConfig } from '../config/types';
 import { aim, chamferBox, Kit, mat4, metricBoxUV, strut, type Vec } from './kit';
 import type { MaterialLib } from './materials';
@@ -166,7 +167,7 @@ export function buildRear(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSe
     // caño inclinado: tramo de pie con la articulación de plegado, bridas y cabezal de descarga
     kit.tube('body', at(-0.03), at(1), D / 2, kit.segs);
     for (const k of [0.16, 0.5, 0.84]) kit.tube('frame', at(k - 0.012), at(k + 0.012), D / 2 + 0.018, kit.segs);
-    const kw = (b.halfIn + 0.02 - Math.abs(base.z)) / Math.abs(dz);
+    const au = augerSupport(p), kw = au.kw;
     // pasamuros: collar y chapa donde el caño sale por el costado de la tolva
     kit.tube('frame', at(kw - 0.035), at(kw + 0.035), D / 2 + 0.045, kit.segs);
     kit.box('frame', 0.9, 0.75, 0.05, base.x, at(kw)[1], sd * (b.halfIn + 0.035), 0.02);
@@ -178,7 +179,7 @@ export function buildRear(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSe
     kit.cyl('steel', 0.05, 0.05, 0.1, tip.x, tip.y + D * 0.5, tip.z - sd * 0.3, 'z');
     // brazo de apoyo: pórtico sobre el costado de la caja con cuna bajo el caño, y tensor desde el pórtico
     const zp = sd * (b.halfOut + 0.06), mastTop: Vec = [base.x + 0.06, b.topY + 0.75, zp];
-    const cr = at(0.5);
+    const cr = at(au.kCradle);
     for (const dx of [-0.3, 0.3]) {
       kit.beam('frame', [base.x + dx, b.floorY + 0.5, zp], [base.x + dx * 0.3, mastTop[1], zp], 0.08, 0.1, 0.08, 0.012);
       kit.box('frame', 0.12, 0.2, 0.04, base.x + dx, b.floorY + 0.5, sd * (b.halfOut + 0.02), 0.01);
@@ -186,13 +187,13 @@ export function buildRear(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSe
     kit.box('frame', 0.3, 0.1, 0.1, base.x, mastTop[1], zp, 0.015);
     kit.beam('frame', [base.x, b.topY - 0.3, zp], [base.x, cr[1] - D * 0.62, cr[2]], 0.1, 0.12, 0.1, 0.014);
     kit.box('frame', 0.34, 0.06, 0.4, cr[0], cr[1] - D * 0.56, cr[2], 0.015, [Math.atan2(dy, dz), 0, 0]);
-    const stay = at(0.8);
+    const stay = at(au.kStay);
     kit.tube('steel', mastTop, [stay[0], stay[1] + D * 0.5, stay[2]], 0.016);
     kit.tube('steel', [base.x, mastTop[1], zp], [base.x, b.topY - 0.3, -sd * (b.halfOut - 0.05)], 0.016);
     kit.box('frame', 0.2, 0.12, 0.12, base.x, b.topY - 0.3, -sd * (b.halfOut - 0.02), 0.012);
     kit.box('frame', 0.12, 0.08, 0.1, stay[0], stay[1] + D * 0.5 + 0.02, stay[2], 0.01);
     // cilindro de plegado, del pie del pórtico al caño
-    const q = at(0.3);
+    const q = at(au.kRam);
     ram(kit, [base.x - 0.22, b.floorY + 0.55, sd * (b.halfOut + 0.1)], [q[0] - 0.22, q[1] - 0.05, q[2] + sd * 0.05], 0.05, 0.62);
     kit.box('frame', 0.1, 0.14, 0.12, q[0] - 0.2, q[1] - 0.05, q[2], 0.012);
   }
@@ -234,16 +235,17 @@ export function buildRear(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSe
     // mando de los batidores: cárter de cadena a la izquierda, caja angular y árbol que viene por debajo del chasis
     const zc = -(b.halfOut + 0.06), [b0, b1] = beaters;
     kit.beam('frame', [b0[0], b0[1] - 0.2, zc], [b1[0], b1[1] + 0.2, zc], 0.09, 0.34, 0.34, 0.03);
-    kit.box('frame', 0.3, 0.3, 0.26, b0[0], yb - 0.2, zc + 0.14, 0.025);
-    kit.beam('frame', [b0[0], b0[1] - 0.15, zc], [b0[0], yb - 0.1, zc], 0.09, 0.2, 0.2, 0.02);
-    const gbx = b.x0 - 0.42, gby = yb - 0.2;
+    // la caja angular y el árbol van por debajo de la barra de luces (no la atraviesan ni cruzan el travesaño del chasis)
+    const { gbx, gby, frontX } = spreaderDrive(cfg, p);
+    kit.box('frame', 0.3, 0.3, 0.26, b0[0], gby, zc + 0.14, 0.025);
+    kit.beam('frame', [b0[0], b0[1] - 0.15, zc], [b0[0], gby + 0.1, zc], 0.09, 0.2, 0.2, 0.02);
     kit.tube('steel', [gbx, gby, zc + 0.26], [gbx, gby, 0], 0.03);
     kit.box('frame', 0.3, 0.28, 0.3, gbx, gby, 0, 0.03);
-    kit.tube('steel', [gbx + 0.15, gby, 0], [c.x0 + 1.6, c.bottom - 0.12, 0], 0.028);
-    kit.tube('ptoGuard', [gbx + 0.3, lerp(gby, c.bottom - 0.12, 0.15), 0], [c.x0 + 1.3, c.bottom - 0.12, 0], 0.06, 12);
-    for (const x of [c.x0 + 0.5, c.x0 + 1.6]) {
-      kit.box('frame', 0.1, 0.16, 0.16, x, c.bottom - 0.1, 0, 0.012);
-      for (const s of [-1, 1]) kit.bar('frame', [x, c.bottom - 0.04, s * 0.08], [x, c.bottom + 0.05, s * (T.rail_z - 0.06)], 0.04);
+    kit.tube('steel', [gbx + 0.15, gby, 0], [frontX, gby, 0], 0.028);
+    kit.tube('ptoGuard', [gbx + 0.3, gby, 0], [frontX - 0.3, gby, 0], 0.06, 12);
+    for (const x of [c.x0 + 0.5, frontX]) {
+      kit.box('frame', 0.1, 0.16, 0.16, x, gby, 0, 0.012);
+      for (const s of [-1, 1]) kit.bar('frame', [x, gby + 0.06, s * 0.06], [x, c.bottom + 0.05, s * (T.rail_z - 0.06)], 0.04);
     }
     // capota: deflector superior; con discos baja por detrás y lleva el material a los discos
     const h0: XY = [b.x0 - 0.02, b.topY + 0.02], h1: XY = [xr - 0.1, b.topY - 0.32];
@@ -274,7 +276,7 @@ export function buildRear(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSe
         // caja angular de cada disco, árbol transversal y brazos al chasis
         kit.box('frame', 0.26, 0.22, 0.26, xr, dy - 0.13, s * zd, 0.03);
         kit.cyl('steel', 0.035, 0.035, 0.06, xr, dy - 0.02, s * zd);
-        kit.beam('frame', [xr + 0.05, dy - 0.16, s * 0.42], [c.x0 + 0.12, c.bottom + 0.05, s * T.rail_z], 0.07, 0.09, 0.09, 0.012);
+        kit.beam('frame', [xr + 0.05, dy - 0.16, s * 0.42], [c.x0 + 0.12, c.bottom + 0.14, s * T.rail_z], 0.07, 0.09, 0.09, 0.012);
         kit.beam('frame', [xr + 0.08, dy - 0.16, s * zd], [b.x0 - 0.02, yb - 0.02, s * (b.halfOut - 0.12)], 0.06, 0.07, 0.07, 0.01);
       }
       kit.box('frame', 0.12, 0.12, R.disc_d * 2.1, xr, dy - 0.2, 0, 0.014);
@@ -335,12 +337,15 @@ export function buildRear(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSe
     // apoyos: bastidor que sale del chasis, cilindros de levante y tensores desde lo alto de la caja
     const at = (u: P3, v: P3, k: number, o = 0.1): Vec => [u.x + (v.x - u.x) * k, u.y + (v.y - u.y) * k - o, 0];
     const main0 = r.path[0], main1 = r.path[1];
-    const fx = b.x0 - cd - 0.25, fy = T.bumper_y + 0.12;
+    const { fx, fy, postX } = conveyorFrame(cfg, p);
     kit.box('frame', 0.12, 0.12, 2 * fz + 0.3, fx, fy, 0, 0.014);
     for (const s of [-1, 1]) {
       const zf = s * (fz + 0.08);
       // bastidor inferior: del larguero del chasis a la cruceta de los cilindros, con puntal a la tolva
-      kit.beam('frame', [c.x0 + 0.3, c.bottom + 0.06, s * T.rail_z], [fx, fy, zf], 0.08, 0.12, 0.1, 0.014);
+      // baja del larguero con un poste y pasa entre la barra de luces y el paragolpes
+      kit.box('frame', 0.1, c.bottom - fy + 0.1, 0.08, postX, (c.bottom + fy - 0.05 + 0.05) / 2, s * T.rail_z, 0.012);
+      kit.beam('frame', [postX, fy, s * T.rail_z], [fx, fy, zf], 0.08, 0.1, 0.1, 0.014);
+      kit.prism('frame', [[postX - 0.05, c.bottom], [postX - 0.26, c.bottom], [postX - 0.05, fy + 0.08]], 0.012, s * T.rail_z);
       kit.beam('frame', [fx, fy, zf], [b.x0 - cd + 0.02, st.y - 0.02, zf], 0.06, 0.08, 0.08, 0.012);
       const q = at(main0, main1, 0.34, 0.14);
       ram(kit, [fx, fy + 0.04, zf], [q[0], q[1], zf], 0.06, 0.58);

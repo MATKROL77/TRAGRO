@@ -1,6 +1,7 @@
 // Tren rodante: cubiertas y llantas (torneadas e instanciadas), ejes, ballestas con barras de reacción o
 // suspensión hidráulica, y la timonería de los ejes direccionales.
 import { SphereGeometry, type Matrix4 } from 'three';
+import { accumulatorBank } from './build-boxes';
 import type { KzConfig } from '../config/types';
 import { rimGeometry, tyreGeometry, tyrePair, wheelPair } from './build-wheels';
 import { mat4, type Kit } from './kit';
@@ -29,22 +30,21 @@ export function buildRunning(kit: Kit, cfg: KzConfig, p: Plan): void {
   if (p.hydraulic) {
     // Suspensión hidráulica: batería de acumuladores de nitrógeno (uno por eje) y bloque de nivelación, a la vista
     // detrás del bogie a cada lado, con los caños que van a los cilindros de cada eje.
-    const lastX = p.axles[p.axles.length - 1].x, bx = lastX - r - p.fender.gap - 0.42, by = p.chassis.bottom - 0.2;
+    const { bx, by, pitch, vx, x0, x1 } = accumulatorBank(cfg, p);
     for (const s of [-1, 1]) {
       const z = s * (sz + T.rail_w / 2 + 0.2);
-      kit.box(dark, 0.22 * p.axles.length + 0.12, 0.05, 0.2, bx - 0.11 * (p.axles.length - 1), p.chassis.bottom - 0.025, s * (sz + T.rail_w / 2 + 0.1), 0.01);
+      kit.box(dark, x1 - x0, 0.05, 0.2, (x0 + x1) / 2, p.chassis.bottom - 0.025, s * (sz + T.rail_w / 2 + 0.1), 0.01);
       p.axles.forEach((_, i) => {
-        const x = bx - i * 0.22;
+        const x = bx - i * pitch;
         kit.cyl('steel', 0.08, 0.08, 0.26, x, by - 0.02, z);
         kit.add(new SphereGeometry(0.08, low ? 10 : 14, low ? 6 : 8), 'steel', mat4(x, by - 0.15, z));
         kit.add(new SphereGeometry(0.08, low ? 10 : 14, low ? 6 : 8), 'steel', mat4(x, by + 0.11, z));
         kit.cyl(dark, 0.025, 0.025, 0.06, x, by - 0.25, z);
       });
-      const vx = bx - 0.22 * p.axles.length - 0.02;
-      kit.box(dark, 0.16, 0.2, 0.12, vx, by + 0.02, z, 0.015);
+      kit.box(dark, 0.12, 0.2, 0.12, vx, by + 0.02, z, 0.015);
       kit.cyl('chrome', 0.035, 0.035, 0.02, vx, by + 0.04, z + s * 0.07, 'z');
       kit.tube('steel', [vx, by - 0.27, z], [bx + 0.05, by - 0.27, z], 0.012, 5, { cast: false });
-      kit.hose('rubber', [[bx + 0.05, by - 0.27, z], [bx + 0.3, by - 0.2, z - s * 0.1], [lastX - 0.1, p.chassis.bottom - 0.06, s * (sz + 0.02)]], 0.012, { cast: false });
+      kit.hose('rubber', [[bx + 0.05, by - 0.27, z], [bx + 0.3, by - 0.2, z - s * 0.1], [p.axles[p.axles.length - 1].x - 0.1, p.chassis.bottom - 0.06, s * (sz + 0.02)]], 0.012, { cast: false });
     }
   }
   p.axles.forEach((a, ai) => {

@@ -6,6 +6,7 @@ import { CONFIG_NUMBER_RE, configNumber } from '../core/config-id';
 import { computePrice, type PriceResult } from '../core/price';
 import { normalize } from '../core/rules';
 import { hasEmbeddedAssets, serveEmbedded } from './assets';
+import { EMAIL_RE } from '../core/contact';
 import { buildMime, renderQuoteEmail } from './email';
 
 export interface Env {
@@ -46,6 +47,50 @@ const defaultDeps: Deps = {
   now: () => new Date(),
 };
 
+/**
+ * Política de contenido ajustada a lo que la app usa: scripts y fuentes propios, el CSS va inline en el HTML,
+ * imágenes en data:/blob: (capturas, miniaturas, PDF), un worker propio para el HDR, y nadie puede incrustarla en un marco.
+ */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'wasm-unsafe-eval'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self' data: blob:",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+
+/** Agrega la protección contra marcos a toda respuesta y la CSP a los documentos HTML. */
+function secured(res: Response): Response {
+  const headers = new Headers(res.headers);
+  headers.set('X-Frame-Options', 'DENY');
+  if ((headers.get('Content-Type') ?? '').includes('text/html')) headers.set('Content-Security-Policy', CSP);
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
+function notFoundPage(method: string): Response {
+  const body = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Page not found</title>'
+    + '<body style="font:16px/1.5 system-ui,sans-serif;margin:12vh auto;max-width:32rem;padding:0 1.25rem;color:#1c2a22"><h1 style="font-size:1.5rem">Page not found</h1>'
+    + '<p>This address is not part of the ATLANT TZP configurator.</p><p><a href="/" style="color:#1d5c3a">Open the configurator</a></p></body></html>';
+  return new Response(method === 'HEAD' ? null : body, {
+    status: 404,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+    },
+  });
+}
+
 function json(status: number, body: unknown, extra: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -63,7 +108,6 @@ export interface Contact {
   name: string; company: string; email: string; phone: string; country: string; message: string; consent: boolean; website: string;
 }
 
-const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 
 function str(v: unknown, max: number): string | null {
   if (v === undefined || v === null) return '';
@@ -211,7 +255,9 @@ export default {
       }
       return json(404, { error: 'not_found' });
     }
-    if (env.ASSETS && !hasEmbeddedAssets()) return env.ASSETS.fetch(request);
-    return serveEmbedded(request, env.ASSETS_KV);
+    // Rutas que no son de la app (sin extensión y distintas de "/"): 404 con una página mínima, no la app con 200.
+    if (url.pathname !== '/' && !/\.[a-z0-9]+$/i.test(url.pathname)) return notFoundPage(request.method);
+    const res = env.ASSETS && !hasEmbeddedAssets() ? await env.ASSETS.fetch(request) : await serveEmbedded(request, env.ASSETS_KV);
+    return secured(res);
   },
 } satisfies ExportedHandler<Env>;

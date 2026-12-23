@@ -1,22 +1,15 @@
 // Vehículo receptor de "See it in action": camión volcador genérico de tres ejes, sin marca ni librea reconocible.
-// Hecho en código con medidas supuestas (cfg.visual_details.receiver). Dos mallas: la carrocería entera (color por
-// vértice) y las ruedas instanciadas (giran mientras entra). Origen: centro de la caja, en el piso; +X hacia la cabina.
-import { BoxGeometry, CylinderGeometry, InstancedMesh, Matrix4, Vector3, type Group } from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+// Hecho en código con medidas supuestas (cfg.visual_details.receiver). Una sola malla con color por vértice (un
+// draw call por pase). Origen: centro de la caja, en el piso; +X hacia la cabina.
+import { BoxGeometry, CylinderGeometry, type Group } from 'three';
 import type { KzConfig } from '../config/types';
 import { Batch, between, tint, trs } from './env-kit';
 import type { EnvKey, EnvLib } from './env-materials';
 import type { TierSettings } from './quality';
 
-export interface ReceiverRig {
-  root: Group;
-  /** Gira las ruedas según lo recorrido (m). */
-  roll(distance: number): void;
-}
-
 const GLASS = '#1a2329', LAMP = '#f1efe6', RED = '#a3160f', TANK = '#9aa0a3', TYRE = '#1b1b1b', RIM = '#b4b8ba';
 
-export function buildReceiver(cfg: KzConfig, env: EnvLib, tier: TierSettings): ReceiverRig {
+export function buildReceiver(cfg: KzConfig, env: EnvLib, tier: TierSettings): Group {
   const R = cfg.visual_details.receiver;
   const kit = new Batch<EnvKey>(env.m);
   const hx = R.body_len / 2, hw = R.width / 2, w = R.width;
@@ -67,33 +60,17 @@ export function buildReceiver(cfg: KzConfig, env: EnvLib, tier: TierSettings): R
     add(t2 - t1 + R.tyre_d + 0.3, 0.06, 0.66, (t1 + t2) / 2, R.tyre_d + 0.12, s * (hw - 0.33), D);
     add(0.06, 0.14, 0.3, -hx - 0.17, 0.95, s * (hw - 0.3), RED);
   }
-  const root = kit.build('receiver', { cast: tier.shadows, receive: tier.shadows });
-
-  // ruedas: cubierta + llanta en una sola geometría; las del tándem son duales (el doble de anchas)
+  // ruedas: cubierta, llanta y maza; las del tándem son duales (el doble de anchas). Todo en la misma malla.
   const seg = tier.tier === 'low' ? 16 : 24;
-  const wheelGeom = mergeGeometries([
-    tint(new CylinderGeometry(r, r, R.tyre_w, seg).rotateX(Math.PI / 2), TYRE),
-    tint(new CylinderGeometry(r * 0.58, r * 0.58, R.tyre_w + 0.012, seg).rotateX(Math.PI / 2), RIM),
-    tint(new CylinderGeometry(r * 0.2, r * 0.2, R.tyre_w + 0.06, 8).rotateX(Math.PI / 2), D),
-  ])!;
   const spots: [number, number, number][] = [];
   for (const s of [-1, 1]) {
     spots.push([cab0 + 0.85, s * (hw - R.tyre_w / 2 - 0.02), 1]);
     for (const x of [t1, t2]) spots.push([x, s * (hw - R.tyre_w - 0.03), 2]);
   }
-  const wheels = new InstancedMesh(wheelGeom, env.m.rv, spots.length);
-  wheels.name = 'receiver:wheels';
-  wheels.castShadow = tier.shadows;
-  const m = new Matrix4(), sc = new Vector3();
-  const roll = (distance: number) => {
-    spots.forEach(([x, z, k], i) => {
-      m.makeRotationZ(-distance / r).scale(sc.set(1, 1, k)).setPosition(x, r, z);
-      wheels.setMatrixAt(i, m);
-    });
-    wheels.instanceMatrix.needsUpdate = true;
-  };
-  roll(0);
-  wheels.computeBoundingSphere();
-  root.add(wheels);
-  return { root, roll };
+  for (const [x, z, k] of spots) {
+    kit.add(tint(new CylinderGeometry(r, r, R.tyre_w * k, seg).rotateX(Math.PI / 2), TYRE), 'rv', trs(x, r, z));
+    kit.add(tint(new CylinderGeometry(r * 0.58, r * 0.58, R.tyre_w * k + 0.012, seg).rotateX(Math.PI / 2), RIM), 'rv', trs(x, r, z));
+    kit.add(tint(new CylinderGeometry(r * 0.2, r * 0.2, R.tyre_w * k + 0.06, 8).rotateX(Math.PI / 2), D), 'rv', trs(x, r, z));
+  }
+  return kit.build('receiver', { cast: tier.shadows, receive: tier.shadows });
 }

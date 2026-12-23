@@ -33,6 +33,13 @@ export function popover(trigger: HTMLButtonElement, panel: HTMLElement) {
     if (open) panel.querySelector<HTMLElement>('button')?.focus();
   });
   panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); trigger.focus(); } });
+  // Al salir con Tab (el foco pasa a otro control) el menú se cierra: no queda abierto sobre el visor.
+  const left = (e: FocusEvent) => {
+    const to = e.relatedTarget as Node | null;
+    if (to && to !== trigger && !panel.contains(to)) close();
+  };
+  panel.addEventListener('focusout', left);
+  trigger.addEventListener('focusout', left);
   document.addEventListener('kz:close-popovers', close);
   document.addEventListener('click', (e) => { if (!panel.contains(e.target as Node)) close(); });
   return close;

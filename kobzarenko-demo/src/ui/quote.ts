@@ -3,6 +3,7 @@
 // servidor (5xx) y sin conexión.
 import type { KzConfig, Selection } from '../config/types';
 import type { PriceResult } from '../core/price';
+import { EMAIL_RE } from '../core/contact';
 import { money, t } from '../core/text';
 import { h } from './dom';
 import { CHECK_SVG, icon } from './icons';
@@ -12,7 +13,8 @@ import { pricesHidden } from './prices';
 type FieldKey = 'name' | 'company' | 'email' | 'phone' | 'country' | 'message';
 const REQUIRED: FieldKey[] = ['name', 'company', 'email', 'country'];
 const KEYS: FieldKey[] = ['name', 'company', 'email', 'phone', 'country', 'message'];
-const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
+/** Sin respuesta del servidor en este tiempo, se corta la espera con un mensaje (no queda en "Sending…"). */
+const SEND_TIMEOUT_MS = 20000;
 
 export interface QuoteExtras {
   /** Número de configuración (KZ-…) que acompaña al pedido. */
@@ -183,8 +185,11 @@ function build(cfg: KzConfig, state: () => { sel: Selection; price: PriceResult 
     status.textContent = Q('sending');
     try {
       let res: Response;
+      const abort = new AbortController();
+      const timer = window.setTimeout(() => abort.abort(), SEND_TIMEOUT_MS);
       try {
         res = await fetch('/api/quote', {
+          signal: abort.signal,
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -197,12 +202,17 @@ function build(cfg: KzConfig, state: () => { sel: Selection; price: PriceResult 
           }),
         });
       } catch {
-        fail('errors.offline'); // la petición no llegó a salir o no volvió: sin conexión
+        // cortada por tiempo, o la petición no llegó a salir o no volvió (sin conexión)
+        fail(abort.signal.aborted ? 'errors.timeout' : 'errors.offline');
         return;
+      } finally {
+        clearTimeout(timer);
       }
       if (res.status === 200 || res.status === 201) {
-        const data = (await res.json().catch(() => ({}))) as { id?: string; configNumber?: string };
-        showDone(data.id ?? '', data.configNumber ?? extras.number, val('email'));
+        // Éxito solo con una referencia real: un 200 sin id (o con ok:false) es un error del servidor.
+        const data = (await res.json().catch(() => ({}))) as { id?: unknown; ok?: unknown; configNumber?: string };
+        if (typeof data.id !== 'string' || !data.id || data.ok === false) { fail('errors.server'); return; }
+        showDone(data.id, data.configNumber ?? extras.number, val('email'));
         return;
       }
       if (res.status === 429) { fail('errors.rate_limited'); return; }
