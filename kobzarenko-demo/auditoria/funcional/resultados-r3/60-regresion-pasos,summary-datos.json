@@ -1,0 +1,573 @@
+{
+ "pasos": [
+  {
+   "model": "TZP-22",
+   "exp": {
+    "model": "TZP-22",
+    "rear_unit": "tailgate",
+    "shaft_set": true,
+    "extensions": true,
+    "cover": "none",
+    "tyres": "850_40_r26_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 41300,
+   "fin": {
+    "number": "KZ-QF8YK9J",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-22",
+    "rear_unit": "Standard tailgate",
+    "payload": "16,500 kg",
+    "volume": "26 m³",
+    "axles": "2 axles",
+    "tyres": "850/40 R26.5",
+    "tractor": "150–200 hp",
+    "dimensions": "7.63 × 2.99 × 3.98 m (est.)",
+    "total": "€41,300"
+   }
+  },
+  {
+   "model": "TZP-27",
+   "exp": {
+    "model": "TZP-27",
+    "rear_unit": "manure_spreader_discs",
+    "shaft_set": true,
+    "extensions": true,
+    "cover": "guides",
+    "tyres": "710_50_r26_5",
+    "suspension": "leaf",
+    "steering_axle": true
+   },
+   "total": 74000,
+   "fin": {
+    "number": "KZ-57A72FP",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-27",
+    "rear_unit": "Manure spreading unit with Grazioli discs",
+    "payload": "18,800 kg",
+    "volume": "36 m³",
+    "axles": "2 axles",
+    "tyres": "710/50 R26.5",
+    "tractor": "220–250 hp",
+    "dimensions": "9.10 × 2.85 × 4.01 m (est.)",
+    "total": "€74,000"
+   }
+  },
+  {
+   "model": "TZP-27-3",
+   "exp": {
+    "model": "TZP-27-3",
+    "rear_unit": "tailgate",
+    "shaft_set": true,
+    "extensions": true,
+    "cover": "platform",
+    "tyres": "650_55_r26_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 60900,
+   "fin": {
+    "number": "KZ-2CTDT5J",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-27-3",
+    "rear_unit": "Standard tailgate",
+    "payload": "29,500 kg",
+    "volume": "36 m³",
+    "axles": "3 axles",
+    "tyres": "650/55 R26.5",
+    "tractor": "220–250 hp",
+    "dimensions": "9.10 × 2.79 × 4.09 m (est.)",
+    "total": "€60,900"
+   }
+  },
+  {
+   "model": "TZP-35",
+   "exp": {
+    "model": "TZP-35",
+    "rear_unit": "manure_spreader",
+    "shaft_set": true,
+    "extensions": false,
+    "cover": "guides",
+    "tyres": "650_55_r26_5",
+    "suspension": "leaf",
+    "steering_axle": true
+   },
+   "total": 75600,
+   "fin": {
+    "number": "KZ-8XC82KQ",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-35",
+    "rear_unit": "Manure spreading unit",
+    "payload": "18,400 kg",
+    "volume": "35 m³",
+    "axles": "2 axles",
+    "tyres": "650/55 R26.5",
+    "tractor": "220–250 hp",
+    "dimensions": "10.08 × 2.79 × 3.71 m (est.)",
+    "total": "€75,600"
+   }
+  },
+  {
+   "model": "TZP-35-3",
+   "exp": {
+    "model": "TZP-35-3",
+    "rear_unit": "reloading_auger",
+    "shaft_set": true,
+    "extensions": true,
+    "cover": "platform",
+    "tyres": "560_60_r22_5",
+    "suspension": "leaf",
+    "steering_axle": true
+   },
+   "total": 75200,
+   "fin": {
+    "number": "KZ-SXM4CFD",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-35-3",
+    "rear_unit": "Reloading auger",
+    "payload": "29,200 kg",
+    "volume": "41 m³",
+    "axles": "3 axles",
+    "tyres": "560/60 R22.5",
+    "tractor": "220–250 hp",
+    "dimensions": "10.08 × 2.70 × 3.95 m (est.)",
+    "total": "€75,200"
+   }
+  },
+  {
+   "model": "TZP-39",
+   "exp": {
+    "model": "TZP-39",
+    "rear_unit": "reloading_auger",
+    "shaft_set": true,
+    "extensions": false,
+    "cover": "none",
+    "tyres": "650_55_r26_5",
+    "suspension": "leaf",
+    "steering_axle": true
+   },
+   "total": 80500,
+   "fin": {
+    "number": "KZ-P6WGS4Y",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-39",
+    "rear_unit": "Reloading auger",
+    "payload": "30,000 kg",
+    "volume": "40 m³",
+    "axles": "3 axles",
+    "tyres": "650/55 R26.5",
+    "tractor": "250–300 hp",
+    "dimensions": "11.60 × 2.79 × 3.71 m (est.)",
+    "total": "€80,500"
+   }
+  },
+  {
+   "model": "TZP-46",
+   "exp": {
+    "model": "TZP-46",
+    "rear_unit": "tailgate",
+    "shaft_set": true,
+    "extensions": true,
+    "cover": "none",
+    "tyres": "560_60_r22_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 69700,
+   "fin": {
+    "number": "KZ-J79E8H3",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-46",
+    "rear_unit": "Standard tailgate",
+    "payload": "37,000 kg",
+    "volume": "55 m³",
+    "axles": "4 axles",
+    "tyres": "560/60 R22.5",
+    "tractor": "300–350 hp",
+    "dimensions": "12.87 × 2.70 × 3.95 m (est.)",
+    "total": "€69,700"
+   }
+  },
+  {
+   "model": "TZP-22",
+   "exp": {
+    "model": "TZP-22",
+    "rear_unit": "manure_spreader",
+    "shaft_set": true,
+    "extensions": false,
+    "cover": "platform",
+    "tyres": "850_40_r26_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 56800,
+   "fin": {
+    "number": "KZ-ACSR2EG",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-22",
+    "rear_unit": "Manure spreading unit",
+    "payload": "16,500 kg",
+    "volume": "22 m³",
+    "axles": "2 axles",
+    "tyres": "850/40 R26.5",
+    "tractor": "150–200 hp",
+    "dimensions": "7.63 × 2.99 × 3.60 m (est.)",
+    "total": "€56,800"
+   }
+  },
+  {
+   "model": "TZP-27",
+   "exp": {
+    "model": "TZP-27",
+    "rear_unit": "reloading_auger",
+    "shaft_set": true,
+    "extensions": true,
+    "cover": "guides",
+    "tyres": "650_55_r26_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 58900,
+   "fin": {
+    "number": "KZ-P9VQ633",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-27",
+    "rear_unit": "Reloading auger",
+    "payload": "18,800 kg",
+    "volume": "36 m³",
+    "axles": "2 axles",
+    "tyres": "650/55 R26.5",
+    "tractor": "220–250 hp",
+    "dimensions": "9.10 × 2.79 × 4.01 m (est.)",
+    "total": "€58,900"
+   }
+  },
+  {
+   "model": "TZP-27-3",
+   "exp": {
+    "model": "TZP-27-3",
+    "rear_unit": "tailgate",
+    "shaft_set": false,
+    "extensions": false,
+    "cover": "platform",
+    "tyres": "650_50_r22_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 53300,
+   "fin": {
+    "number": "KZ-GRRFVM8",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-27-3",
+    "rear_unit": "Standard tailgate",
+    "payload": "29,500 kg",
+    "volume": "30 m³",
+    "axles": "3 axles",
+    "tyres": "650/50 R22.5",
+    "tractor": "220–250 hp",
+    "dimensions": "9.10 × 2.79 × 3.55 m (est.)",
+    "total": "€53,300"
+   }
+  },
+  {
+   "model": "TZP-35",
+   "exp": {
+    "model": "TZP-35",
+    "rear_unit": "manure_spreader",
+    "shaft_set": true,
+    "extensions": true,
+    "cover": "none",
+    "tyres": "560_60_r22_5",
+    "suspension": "leaf",
+    "steering_axle": true
+   },
+   "total": 69600,
+   "fin": {
+    "number": "KZ-ZZDP8FV",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-35",
+    "rear_unit": "Manure spreading unit",
+    "payload": "18,400 kg",
+    "volume": "41 m³",
+    "axles": "2 axles",
+    "tyres": "560/60 R22.5",
+    "tractor": "220–250 hp",
+    "dimensions": "10.08 × 2.70 × 3.95 m (est.)",
+    "total": "€69,600"
+   }
+  },
+  {
+   "model": "TZP-35-3",
+   "exp": {
+    "model": "TZP-35-3",
+    "rear_unit": "reloading_auger",
+    "shaft_set": true,
+    "extensions": false,
+    "cover": "platform",
+    "tyres": "650_55_r26_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 74600,
+   "fin": {
+    "number": "KZ-2QS4KJS",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-35-3",
+    "rear_unit": "Reloading auger",
+    "payload": "29,200 kg",
+    "volume": "35 m³",
+    "axles": "3 axles",
+    "tyres": "650/55 R26.5",
+    "tractor": "220–250 hp",
+    "dimensions": "10.08 × 2.79 × 3.71 m (est.)",
+    "total": "€74,600"
+   }
+  },
+  {
+   "model": "TZP-39",
+   "exp": {
+    "model": "TZP-39",
+    "rear_unit": "beet_clamp",
+    "shaft_set": true,
+    "extensions": false,
+    "cover": "guides",
+    "tyres": "560_60_r22_5",
+    "suspension": "hydraulic",
+    "steering_axle": false
+   },
+   "total": 83400,
+   "fin": {
+    "number": "KZ-4KVDKXC",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-39",
+    "rear_unit": "Beet conveyor (clamp builder)",
+    "payload": "30,000 kg",
+    "volume": "40 m³",
+    "axles": "3 axles",
+    "tyres": "560/60 R22.5",
+    "tractor": "250–300 hp",
+    "dimensions": "11.60 × 2.70 × 3.57 m",
+    "total": "€83,400"
+   }
+  },
+  {
+   "model": "TZP-46",
+   "exp": {
+    "model": "TZP-46",
+    "rear_unit": "manure_spreader",
+    "shaft_set": true,
+    "extensions": false,
+    "cover": "guides",
+    "tyres": "650_50_r22_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 88800,
+   "fin": {
+    "number": "KZ-XZ7EXPB",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-46",
+    "rear_unit": "Manure spreading unit",
+    "payload": "37,000 kg",
+    "volume": "46 m³",
+    "axles": "4 axles",
+    "tyres": "650/50 R22.5",
+    "tractor": "300–350 hp",
+    "dimensions": "12.87 × 2.79 × 3.55 m (est.)",
+    "total": "€88,800"
+   }
+  }
+ ],
+ "summary": [
+  {
+   "model": "TZP-22",
+   "sel": {
+    "model": "TZP-22",
+    "rear_unit": "tailgate",
+    "shaft_set": false,
+    "extensions": false,
+    "cover": "guides",
+    "tyres": "560_60_r22_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 33900,
+   "kv": {
+    "number": "KZ-WXPVPT5",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-22",
+    "rear_unit": "Standard tailgate",
+    "payload": "16,500 kg",
+    "volume": "22 m³",
+    "axles": "2 axles",
+    "tyres": "560/60 R22.5",
+    "tractor": "150–200 hp",
+    "dimensions": "7.63 × 2.70 × 3.49 m",
+    "total": "€33,900"
+   }
+  },
+  {
+   "model": "TZP-27",
+   "sel": {
+    "model": "TZP-27",
+    "rear_unit": "beet_clamp",
+    "shaft_set": false,
+    "extensions": false,
+    "cover": "guides",
+    "tyres": "560_60_r22_5",
+    "suspension": "leaf",
+    "steering_axle": true
+   },
+   "total": 63900,
+   "kv": {
+    "number": "KZ-T8PTMZW",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-27",
+    "rear_unit": "Beet conveyor (clamp builder)",
+    "payload": "18,800 kg",
+    "volume": "30 m³",
+    "axles": "2 axles",
+    "tyres": "560/60 R22.5",
+    "tractor": "220–250 hp",
+    "dimensions": "9.10 × 2.70 × 3.49 m",
+    "total": "€63,900"
+   }
+  },
+  {
+   "model": "TZP-27-3",
+   "sel": {
+    "model": "TZP-27-3",
+    "rear_unit": "beet_reloader",
+    "shaft_set": true,
+    "extensions": false,
+    "cover": "guides",
+    "tyres": "650_50_r22_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 74600,
+   "kv": {
+    "number": "KZ-9XF7Z3T",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-27-3",
+    "rear_unit": "Beet reloader",
+    "payload": "29,500 kg",
+    "volume": "30 m³",
+    "axles": "3 axles",
+    "tyres": "650/50 R22.5",
+    "tractor": "220–250 hp",
+    "dimensions": "9.10 × 2.79 × 3.55 m (est.)",
+    "total": "€74,600"
+   }
+  },
+  {
+   "model": "TZP-35",
+   "sel": {
+    "model": "TZP-35",
+    "rear_unit": "tailgate",
+    "shaft_set": false,
+    "extensions": true,
+    "cover": "none",
+    "tyres": "650_50_r22_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 49900,
+   "kv": {
+    "number": "KZ-MRK68X5",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-35",
+    "rear_unit": "Standard tailgate",
+    "payload": "18,400 kg",
+    "volume": "41 m³",
+    "axles": "2 axles",
+    "tyres": "650/50 R22.5",
+    "tractor": "220–250 hp",
+    "dimensions": "10.08 × 2.79 × 3.93 m (est.)",
+    "total": "€49,900"
+   }
+  },
+  {
+   "model": "TZP-35-3",
+   "sel": {
+    "model": "TZP-35-3",
+    "rear_unit": "manure_spreader_discs",
+    "shaft_set": true,
+    "extensions": false,
+    "cover": "guides",
+    "tyres": "650_55_r26_5",
+    "suspension": "leaf",
+    "steering_axle": true
+   },
+   "total": 88200,
+   "kv": {
+    "number": "KZ-3ABYJ23",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-35-3",
+    "rear_unit": "Manure spreading unit with Grazioli discs",
+    "payload": "29,200 kg",
+    "volume": "35 m³",
+    "axles": "3 axles",
+    "tyres": "650/55 R26.5",
+    "tractor": "220–250 hp",
+    "dimensions": "10.08 × 2.79 × 3.71 m (est.)",
+    "total": "€88,200"
+   }
+  },
+  {
+   "model": "TZP-39",
+   "sel": {
+    "model": "TZP-39",
+    "rear_unit": "manure_spreader",
+    "shaft_set": true,
+    "extensions": false,
+    "cover": "guides",
+    "tyres": "560_60_r22_5",
+    "suspension": "hydraulic",
+    "steering_axle": false
+   },
+   "total": 81400,
+   "kv": {
+    "number": "KZ-74A6P3F",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-39",
+    "rear_unit": "Manure spreading unit",
+    "payload": "30,000 kg",
+    "volume": "40 m³",
+    "axles": "3 axles",
+    "tyres": "560/60 R22.5",
+    "tractor": "250–300 hp",
+    "dimensions": "11.60 × 2.70 × 3.57 m",
+    "total": "€81,400"
+   }
+  },
+  {
+   "model": "TZP-46",
+   "sel": {
+    "model": "TZP-46",
+    "rear_unit": "tailgate",
+    "shaft_set": false,
+    "extensions": false,
+    "cover": "platform",
+    "tyres": "560_60_r22_5",
+    "suspension": "leaf",
+    "steering_axle": false
+   },
+   "total": 70500,
+   "kv": {
+    "number": "KZ-4R2ASAN",
+    "date": "24 December 2026",
+    "model": "ATLANT TZP-46",
+    "rear_unit": "Standard tailgate",
+    "payload": "37,000 kg",
+    "volume": "46 m³",
+    "axles": "4 axles",
+    "tyres": "560/60 R22.5",
+    "tractor": "300–350 hp",
+    "dimensions": "12.87 × 2.70 × 3.57 m",
+    "total": "€70,500"
+   }
+  }
+ ]
+}

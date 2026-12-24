@@ -1,0 +1,128 @@
+{
+  "name": "46-comparador-carga",
+  "checks": 32,
+  "failed": 4,
+  "seconds": 151,
+  "fails": [
+    {
+      "label": "[pasada 1] el foco entra al aviso (primer botón)",
+      "detail": "Replace Configuration A with current, th"
+    },
+    {
+      "label": "[pasada 1] la configuración A que el cliente había guardado (55500) no se pierde sin avisar: el botón «Replace Configuration A with current, then load» la reemplaza",
+      "detail": {
+        "antes": 55500,
+        "ahora": 82000,
+        "texto": "Your current configuration is not saved. Save it before loading Configuration B?"
+      }
+    },
+    {
+      "label": "[pasada 2] el foco entra al aviso (primer botón)",
+      "detail": "Replace Configuration A with current, th"
+    },
+    {
+      "label": "[pasada 2] la configuración A que el cliente había guardado (55500) no se pierde sin avisar: el botón «Replace Configuration A with current, then load» la reemplaza",
+      "detail": {
+        "antes": 55500,
+        "ahora": 82000,
+        "texto": "Your current configuration is not saved. Save it before loading Configuration B?"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "[pasada 1] Escape con el aviso abierto",
+      "data": {
+        "dialogoAbierto": false,
+        "avisoAbierto": false,
+        "kz": 82000
+      }
+    },
+    {
+      "text": "[pasada 1] tras «Load without saving»",
+      "data": {
+        "dialogoAbierto": false,
+        "toast": "",
+        "focus": "compare-fab"
+      }
+    },
+    {
+      "text": "[pasada 1] «Replace Configuration A with current, then load» con A (55500) y B (55800) ocupadas y actual 82000",
+      "data": {
+        "heads": [
+          {
+            "col": "current",
+            "total": 55800
+          },
+          {
+            "col": "A",
+            "total": 82000
+          },
+          {
+            "col": "B",
+            "total": 55800
+          }
+        ],
+        "kz": 55800,
+        "toast": "",
+        "prompt": []
+      }
+    },
+    {
+      "text": "[pasada 1] «Remove»: pide confirmación / ofrece deshacer",
+      "data": {
+        "confirmacion": false,
+        "deshacer": 1,
+        "toast": "Configuration B removed from Compare.Undo",
+        "focus": "Save as B"
+      }
+    },
+    {
+      "text": "[pasada 2] Escape con el aviso abierto",
+      "data": {
+        "dialogoAbierto": false,
+        "avisoAbierto": false,
+        "kz": 82000
+      }
+    },
+    {
+      "text": "[pasada 2] tras «Load without saving»",
+      "data": {
+        "dialogoAbierto": false,
+        "toast": "",
+        "focus": "compare-fab"
+      }
+    },
+    {
+      "text": "[pasada 2] «Replace Configuration A with current, then load» con A (55500) y B (55800) ocupadas y actual 82000",
+      "data": {
+        "heads": [
+          {
+            "col": "current",
+            "total": 55800
+          },
+          {
+            "col": "A",
+            "total": 82000
+          },
+          {
+            "col": "B",
+            "total": 55800
+          }
+        ],
+        "kz": 55800,
+        "toast": "",
+        "prompt": []
+      }
+    },
+    {
+      "text": "[pasada 2] «Remove»: pide confirmación / ofrece deshacer",
+      "data": {
+        "confirmacion": false,
+        "deshacer": 1,
+        "toast": "Configuration B removed from Compare.Undo",
+        "focus": "Save as B"
+      }
+    }
+  ]
+}

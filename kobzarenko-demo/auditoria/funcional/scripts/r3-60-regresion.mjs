@@ -18,7 +18,7 @@ await sec('pasos', async () => {
   await open(page, BASE); await page.evaluate(() => { localStorage.removeItem('kobzarenko-tzp:last-config'); }); data.pasos = [];
   const steps = ['model', 'rear_unit', 'body', 'running_gear', 'finish']; const seenNum = new Map();
   for (const model of [...MODELS, ...MODELS]) {
-    await open(page, BASE); await settle(page, 300);
+    await page.evaluate(() => { localStorage.removeItem('kobzarenko-tzp:last-config'); }); await open(page, BASE); await settle(page, 300);
     const W0 = `Recorrida ${model}#${data.pasos.length}`; let exp = normalize({}); let manualShaft = false;
     const verify = async (W) => { const d = await light(page); const P = price(exp); t.ok(JSON.stringify(Object.entries(d.sel).sort()) === JSON.stringify(Object.entries(P.selection).sort()), `${W}: selección = oráculo`, { got: d.sel, exp: P.selection }); t.eq(d.kz, P.total, `${W}: total = oráculo`); t.eq(d.price, P.total, `${W}: precio en pantalla = oráculo`); t.ok(d.lines.reduce((a, b) => a + b, 0) === P.total || d.lines.length === 0, `${W}: el desglose suma el total`, d.lines); t.ok(d.col === 0 && d.scene === 'ready', `${W}: escena lista y sin choques`, { col: d.col, scene: d.scene }); const key = JSON.stringify(Object.entries(d.sel).sort()); if (seenNum.has(d.num) && seenNum.get(d.num) !== key) t.ok(false, `${W}: número de configuración repetido para otra configuración`, d.num); seenNum.set(d.num, key); return d; };
     // paso 1: clic en el modelo
@@ -61,8 +61,10 @@ await sec('summary', async () => {
   await open(page, BASE);
   for (const model of MODELS) {
     const raw = { model }; for (const o of OPTS) raw[o.id] = o.type === 'boolean' ? rnd() < 0.5 : pick(o.values).id;
-    const P = price(raw); const W = `Summary ${model} (${P.total})`;
     await page.evaluate((r) => window.__kz.set(r), raw); await settle(page, 400);
+    const selApp = await page.evaluate(() => ({ ...window.__kz.selection })); const nr = normalize(raw);
+    t.ok(JSON.stringify({ ...selApp, shaft_set: 0 }) === JSON.stringify({ ...nr, shaft_set: 0 }), `Summary ${model}: la selección de la app = la esperada (salvo cardanes pedidos sin toma de fuerza)`, { selApp, nr });
+    const P = price(selApp); const W = `Summary ${model} (${P.total})`;
     await page.click('#summary-button'); await sleep(2500);
     const s = await page.evaluate(() => { const d = document.querySelector('#summary-modal'); const num = (x) => Number((String(x).match(/[\d,]+/) || ['0'])[0].replace(/,/g, '')); return { kv: Object.fromEntries([...d.querySelectorAll('[data-key]')].map((e) => [e.dataset.key, e.innerText.trim()])), amts: [...d.querySelectorAll('.price-lines li, .price-total-row')].map((li) => ({ cls: li.className, label: li.querySelector('span')?.innerText.trim(), amt: num(li.querySelector('.amt')?.innerText || '') })), imgs: [...d.querySelectorAll('img')].map((i) => i.naturalWidth), text: d.innerText }; });
     data.summary.push({ model, sel: P.selection, total: P.total, kv: s.kv });

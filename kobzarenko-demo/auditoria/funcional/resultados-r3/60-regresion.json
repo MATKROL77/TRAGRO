@@ -1,0 +1,1956 @@
+{
+  "name": "60-regresion",
+  "checks": 437,
+  "failed": 155,
+  "seconds": 258,
+  "fails": [
+    {
+      "label": "Recorrida TZP-27#1 modelo: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "none",
+          "tyres": "850_40_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-27",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 modelo: total = oráculo",
+      "detail": {
+        "got": 48600,
+        "expected": 39000
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 modelo: precio en pantalla = oráculo",
+      "detail": {
+        "got": 48600,
+        "expected": 39000
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 modelo: el desglose suma el total",
+      "detail": [
+        39000,
+        1200,
+        1600,
+        6800
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27#1 rear_unit clic shaft_set=true: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": true,
+          "cover": "none",
+          "tyres": "850_40_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-27",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 rear_unit clic shaft_set=true: total = oráculo",
+      "detail": {
+        "got": 47400,
+        "expected": 40200
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 rear_unit clic shaft_set=true: precio en pantalla = oráculo",
+      "detail": {
+        "got": 47400,
+        "expected": 40200
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 rear_unit clic shaft_set=true: el desglose suma el total",
+      "detail": [
+        39000,
+        1600,
+        6800
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27#1 rear_unit clic shaft_set=false: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "none",
+          "tyres": "850_40_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-27",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 rear_unit clic shaft_set=false: total = oráculo",
+      "detail": {
+        "got": 48600,
+        "expected": 39000
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 rear_unit clic shaft_set=false: precio en pantalla = oráculo",
+      "detail": {
+        "got": 48600,
+        "expected": 39000
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 rear_unit clic shaft_set=false: el desglose suma el total",
+      "detail": [
+        39000,
+        1200,
+        1600,
+        6800
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27#1 rear_unit clic rear_unit=manure_spreader_discs: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "none",
+          "tyres": "850_40_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 rear_unit clic rear_unit=manure_spreader_discs: total = oráculo",
+      "detail": {
+        "got": 66100,
+        "expected": 57700
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 rear_unit clic rear_unit=manure_spreader_discs: precio en pantalla = oráculo",
+      "detail": {
+        "got": 66100,
+        "expected": 57700
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 rear_unit clic rear_unit=manure_spreader_discs: el desglose suma el total",
+      "detail": [
+        39000,
+        17500,
+        1200,
+        1600,
+        6800
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27#1 body clic cover=guides: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "850_40_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 body clic cover=guides: total = oráculo",
+      "detail": {
+        "got": 68500,
+        "expected": 60100
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 body clic cover=guides: precio en pantalla = oráculo",
+      "detail": {
+        "got": 68500,
+        "expected": 60100
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 body clic cover=guides: el desglose suma el total",
+      "detail": [
+        39000,
+        17500,
+        1200,
+        1600,
+        2400,
+        6800
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27#1 body clic extensions=true: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "850_40_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 body clic extensions=true: total = oráculo",
+      "detail": {
+        "got": 66900,
+        "expected": 61700
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 body clic extensions=true: precio en pantalla = oráculo",
+      "detail": {
+        "got": 66900,
+        "expected": 61700
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 body clic extensions=true: el desglose suma el total",
+      "detail": [
+        39000,
+        17500,
+        1200,
+        2400,
+        6800
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27#1 body clic cover=guides: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "850_40_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 body clic cover=guides: total = oráculo",
+      "detail": {
+        "got": 66900,
+        "expected": 61700
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 body clic cover=guides: precio en pantalla = oráculo",
+      "detail": {
+        "got": 66900,
+        "expected": 61700
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 body clic cover=guides: el desglose suma el total",
+      "detail": [
+        39000,
+        17500,
+        1200,
+        2400,
+        6800
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27#1 running_gear clic tyres=710_50_r26_5: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 running_gear clic tyres=710_50_r26_5: total = oráculo",
+      "detail": {
+        "got": 65900,
+        "expected": 67500
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 running_gear clic tyres=710_50_r26_5: precio en pantalla = oráculo",
+      "detail": {
+        "got": 65900,
+        "expected": 67500
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 running_gear clic tyres=710_50_r26_5: el desglose suma el total",
+      "detail": [
+        39000,
+        17500,
+        1200,
+        2400,
+        5800
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27#1 running_gear clic tyres=710_50_r26_5: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 running_gear clic tyres=710_50_r26_5: total = oráculo",
+      "detail": {
+        "got": 65900,
+        "expected": 67500
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 running_gear clic tyres=710_50_r26_5: precio en pantalla = oráculo",
+      "detail": {
+        "got": 65900,
+        "expected": 67500
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 running_gear clic tyres=710_50_r26_5: el desglose suma el total",
+      "detail": [
+        39000,
+        17500,
+        1200,
+        2400,
+        5800
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27#1 running_gear clic steering_axle=true: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 running_gear clic steering_axle=true: total = oráculo",
+      "detail": {
+        "got": 72400,
+        "expected": 74000
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 running_gear clic steering_axle=true: precio en pantalla = oráculo",
+      "detail": {
+        "got": 72400,
+        "expected": 74000
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 running_gear clic steering_axle=true: el desglose suma el total",
+      "detail": [
+        39000,
+        17500,
+        1200,
+        2400,
+        5800,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27#1 paso 5: total = oráculo (74000)",
+      "detail": {
+        "number": "KZ-BX75ZGR",
+        "date": "24 December 2026",
+        "model": "ATLANT TZP-27",
+        "rear_unit": "Manure spreading unit with Grazioli discs",
+        "payload": "18,800 kg",
+        "volume": "30 m³",
+        "axles": "2 axles",
+        "tyres": "710/50 R26.5",
+        "tractor": "220–250 hp",
+        "dimensions": "9.10 × 2.85 × 3.63 m (est.)",
+        "total": "€72,400"
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 tras Previous: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 tras Previous: total = oráculo",
+      "detail": {
+        "got": 72400,
+        "expected": 74000
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 tras Previous: precio en pantalla = oráculo",
+      "detail": {
+        "got": 72400,
+        "expected": 74000
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 tras Previous: el desglose suma el total",
+      "detail": [
+        39000,
+        17500,
+        1200,
+        2400,
+        5800,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27#1 tras recargar el link: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-27",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 tras recargar el link: total = oráculo",
+      "detail": {
+        "got": 72400,
+        "expected": 74000
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 tras recargar el link: precio en pantalla = oráculo",
+      "detail": {
+        "got": 72400,
+        "expected": 74000
+      }
+    },
+    {
+      "label": "Recorrida TZP-27#1 tras recargar el link: el desglose suma el total",
+      "detail": [
+        39000,
+        17500,
+        1200,
+        2400,
+        5800,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 modelo: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27-3",
+          "rear_unit": "manure_spreader_discs",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 modelo: total = oráculo",
+      "detail": {
+        "got": 83300,
+        "expected": 47000
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 modelo: precio en pantalla = oráculo",
+      "detail": {
+        "got": 83300,
+        "expected": 47000
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 modelo: el desglose suma el total",
+      "detail": [
+        47000,
+        17500,
+        1200,
+        2400,
+        8700,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 rear_unit clic rear_unit=reloading_auger: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27-3",
+          "rear_unit": "reloading_auger",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-27-3",
+          "rear_unit": "reloading_auger",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 rear_unit clic rear_unit=reloading_auger: total = oráculo",
+      "detail": {
+        "got": 75300,
+        "expected": 57700
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 rear_unit clic rear_unit=reloading_auger: precio en pantalla = oráculo",
+      "detail": {
+        "got": 75300,
+        "expected": 57700
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 rear_unit clic rear_unit=reloading_auger: el desglose suma el total",
+      "detail": [
+        47000,
+        9500,
+        1200,
+        2400,
+        8700,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 rear_unit clic rear_unit=tailgate: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 rear_unit clic rear_unit=tailgate: total = oráculo",
+      "detail": {
+        "got": 64600,
+        "expected": 47000
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 rear_unit clic rear_unit=tailgate: precio en pantalla = oráculo",
+      "detail": {
+        "got": 64600,
+        "expected": 47000
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 rear_unit clic rear_unit=tailgate: el desglose suma el total",
+      "detail": [
+        47000,
+        2400,
+        8700,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 rear_unit clic shaft_set=true: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 rear_unit clic shaft_set=true: total = oráculo",
+      "detail": {
+        "got": 65800,
+        "expected": 48200
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 rear_unit clic shaft_set=true: precio en pantalla = oráculo",
+      "detail": {
+        "got": 65800,
+        "expected": 48200
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 rear_unit clic shaft_set=true: el desglose suma el total",
+      "detail": [
+        47000,
+        1200,
+        2400,
+        8700,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 body clic cover=platform: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "platform",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "platform",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 body clic cover=platform: total = oráculo",
+      "detail": {
+        "got": 66700,
+        "expected": 51500
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 body clic cover=platform: precio en pantalla = oráculo",
+      "detail": {
+        "got": 66700,
+        "expected": 51500
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 body clic cover=platform: el desglose suma el total",
+      "detail": [
+        47000,
+        1200,
+        3300,
+        8700,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 body clic cover=platform: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "platform",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "platform",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 body clic cover=platform: total = oráculo",
+      "detail": {
+        "got": 66700,
+        "expected": 51500
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 body clic cover=platform: precio en pantalla = oráculo",
+      "detail": {
+        "got": 66700,
+        "expected": 51500
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 body clic cover=platform: el desglose suma el total",
+      "detail": [
+        47000,
+        1200,
+        3300,
+        8700,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 body clic extensions=true: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 body clic extensions=true: total = oráculo",
+      "detail": {
+        "got": 68300,
+        "expected": 53100
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 body clic extensions=true: precio en pantalla = oráculo",
+      "detail": {
+        "got": 68300,
+        "expected": 53100
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 body clic extensions=true: el desglose suma el total",
+      "detail": [
+        47000,
+        1200,
+        1600,
+        3300,
+        8700,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 running_gear clic steering_axle=true: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 running_gear clic steering_axle=true: total = oráculo",
+      "detail": {
+        "got": 61800,
+        "expected": 59600
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 running_gear clic steering_axle=true: precio en pantalla = oráculo",
+      "detail": {
+        "got": 61800,
+        "expected": 59600
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 running_gear clic steering_axle=true: el desglose suma el total",
+      "detail": [
+        47000,
+        1200,
+        1600,
+        3300,
+        8700
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 running_gear clic steering_axle=false: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "710_50_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 running_gear clic steering_axle=false: total = oráculo",
+      "detail": {
+        "got": 68300,
+        "expected": 53100
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 running_gear clic steering_axle=false: precio en pantalla = oráculo",
+      "detail": {
+        "got": 68300,
+        "expected": 53100
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 running_gear clic steering_axle=false: el desglose suma el total",
+      "detail": [
+        47000,
+        1200,
+        1600,
+        3300,
+        8700,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 running_gear clic tyres=650_55_r26_5: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 running_gear clic tyres=650_55_r26_5: total = oráculo",
+      "detail": {
+        "got": 67400,
+        "expected": 60900
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 running_gear clic tyres=650_55_r26_5: precio en pantalla = oráculo",
+      "detail": {
+        "got": 67400,
+        "expected": 60900
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 running_gear clic tyres=650_55_r26_5: el desglose suma el total",
+      "detail": [
+        47000,
+        1200,
+        1600,
+        3300,
+        7800,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 paso 5: total = oráculo (60900)",
+      "detail": {
+        "number": "KZ-EW3A6SH",
+        "date": "24 December 2026",
+        "model": "ATLANT TZP-27-3",
+        "rear_unit": "Standard tailgate",
+        "payload": "29,500 kg",
+        "volume": "36 m³",
+        "axles": "3 axles",
+        "tyres": "650/55 R26.5",
+        "tractor": "220–250 hp",
+        "dimensions": "9.10 × 2.79 × 4.09 m (est.)",
+        "total": "€67,400"
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 tras Previous: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 tras Previous: total = oráculo",
+      "detail": {
+        "got": 67400,
+        "expected": 60900
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 tras Previous: precio en pantalla = oráculo",
+      "detail": {
+        "got": 67400,
+        "expected": 60900
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 tras Previous: el desglose suma el total",
+      "detail": [
+        47000,
+        1200,
+        1600,
+        3300,
+        7800,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 tras recargar el link: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-27-3",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 tras recargar el link: total = oráculo",
+      "detail": {
+        "got": 67400,
+        "expected": 60900
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 tras recargar el link: precio en pantalla = oráculo",
+      "detail": {
+        "got": 67400,
+        "expected": 60900
+      }
+    },
+    {
+      "label": "Recorrida TZP-27-3#2 tras recargar el link: el desglose suma el total",
+      "detail": [
+        47000,
+        1200,
+        1600,
+        3300,
+        7800,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-35#3 modelo: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-35",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-35",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 modelo: total = oráculo",
+      "detail": {
+        "got": 64400,
+        "expected": 46000
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 modelo: precio en pantalla = oráculo",
+      "detail": {
+        "got": 64400,
+        "expected": 46000
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 modelo: el desglose suma el total",
+      "detail": [
+        46000,
+        1200,
+        1900,
+        3600,
+        5200,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-35#3 rear_unit clic shaft_set=true: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-35",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-35",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 rear_unit clic shaft_set=true: total = oráculo",
+      "detail": {
+        "got": 63200,
+        "expected": 47200
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 rear_unit clic shaft_set=true: precio en pantalla = oráculo",
+      "detail": {
+        "got": 63200,
+        "expected": 47200
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 rear_unit clic shaft_set=true: el desglose suma el total",
+      "detail": [
+        46000,
+        1900,
+        3600,
+        5200,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-35#3 rear_unit clic shaft_set=false: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-35",
+          "rear_unit": "tailgate",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-35",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 rear_unit clic shaft_set=false: total = oráculo",
+      "detail": {
+        "got": 64400,
+        "expected": 46000
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 rear_unit clic shaft_set=false: precio en pantalla = oráculo",
+      "detail": {
+        "got": 64400,
+        "expected": 46000
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 rear_unit clic shaft_set=false: el desglose suma el total",
+      "detail": [
+        46000,
+        1200,
+        1900,
+        3600,
+        5200,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-35#3 rear_unit clic rear_unit=manure_spreader: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "platform",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 rear_unit clic rear_unit=manure_spreader: total = oráculo",
+      "detail": {
+        "got": 78400,
+        "expected": 61200
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 rear_unit clic rear_unit=manure_spreader: precio en pantalla = oráculo",
+      "detail": {
+        "got": 78400,
+        "expected": 61200
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 rear_unit clic rear_unit=manure_spreader: el desglose suma el total",
+      "detail": [
+        46000,
+        14000,
+        1200,
+        1900,
+        3600,
+        5200,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-35#3 body clic extensions=true: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "platform",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 body clic extensions=true: total = oráculo",
+      "detail": {
+        "got": 76500,
+        "expected": 63100
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 body clic extensions=true: precio en pantalla = oráculo",
+      "detail": {
+        "got": 76500,
+        "expected": 63100
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 body clic extensions=true: el desglose suma el total",
+      "detail": [
+        46000,
+        14000,
+        1200,
+        3600,
+        5200,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-35#3 body clic cover=guides: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 body clic cover=guides: total = oráculo",
+      "detail": {
+        "got": 75600,
+        "expected": 65800
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 body clic cover=guides: precio en pantalla = oráculo",
+      "detail": {
+        "got": 75600,
+        "expected": 65800
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 body clic cover=guides: el desglose suma el total",
+      "detail": [
+        46000,
+        14000,
+        1200,
+        2700,
+        5200,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-35#3 body clic extensions=false: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 body clic extensions=false: total = oráculo",
+      "detail": {
+        "got": 77500,
+        "expected": 63900
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 body clic extensions=false: precio en pantalla = oráculo",
+      "detail": {
+        "got": 77500,
+        "expected": 63900
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 body clic extensions=false: el desglose suma el total",
+      "detail": [
+        46000,
+        14000,
+        1200,
+        1900,
+        2700,
+        5200,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-35#3 running_gear clic tyres=650_50_r22_5: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_50_r22_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        },
+        "exp": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "650_50_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 running_gear clic tyres=650_50_r22_5: total = oráculo",
+      "detail": {
+        "got": 74300,
+        "expected": 65900
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 running_gear clic tyres=650_50_r22_5: precio en pantalla = oráculo",
+      "detail": {
+        "got": 74300,
+        "expected": 65900
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 running_gear clic tyres=650_50_r22_5: el desglose suma el total",
+      "detail": [
+        46000,
+        14000,
+        1200,
+        1900,
+        2700,
+        2000,
+        6500
+      ]
+    },
+    {
+      "label": "Recorrida TZP-35#3 running_gear clic steering_axle=true: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_50_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "650_50_r22_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 running_gear clic steering_axle=true: total = oráculo",
+      "detail": {
+        "got": 67800,
+        "expected": 72400
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 running_gear clic steering_axle=true: precio en pantalla = oráculo",
+      "detail": {
+        "got": 67800,
+        "expected": 72400
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 running_gear clic steering_axle=true: el desglose suma el total",
+      "detail": [
+        46000,
+        14000,
+        1200,
+        1900,
+        2700,
+        2000
+      ]
+    },
+    {
+      "label": "Recorrida TZP-35#3 running_gear clic tyres=650_55_r26_5: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 running_gear clic tyres=650_55_r26_5: total = oráculo",
+      "detail": {
+        "got": 71000,
+        "expected": 75600
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 running_gear clic tyres=650_55_r26_5: precio en pantalla = oráculo",
+      "detail": {
+        "got": 71000,
+        "expected": 75600
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 running_gear clic tyres=650_55_r26_5: el desglose suma el total",
+      "detail": [
+        46000,
+        14000,
+        1200,
+        1900,
+        2700,
+        5200
+      ]
+    },
+    {
+      "label": "Recorrida TZP-35#3 paso 5: total = oráculo (75600)",
+      "detail": {
+        "number": "KZ-SR4WF43",
+        "date": "24 December 2026",
+        "model": "ATLANT TZP-35",
+        "rear_unit": "Manure spreading unit",
+        "payload": "18,400 kg",
+        "volume": "41 m³",
+        "axles": "2 axles",
+        "tyres": "650/55 R26.5",
+        "tractor": "220–250 hp",
+        "dimensions": "10.08 × 2.79 × 4.09 m (est.)",
+        "total": "€71,000"
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 tras Previous: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 tras Previous: total = oráculo",
+      "detail": {
+        "got": 71000,
+        "expected": 75600
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 tras Previous: precio en pantalla = oráculo",
+      "detail": {
+        "got": 71000,
+        "expected": 75600
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 tras Previous: el desglose suma el total",
+      "detail": [
+        46000,
+        14000,
+        1200,
+        1900,
+        2700,
+        5200
+      ]
+    },
+    {
+      "label": "Recorrida TZP-35#3 tras recargar el link: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-35",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "guides",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": true
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 tras recargar el link: total = oráculo",
+      "detail": {
+        "got": 71000,
+        "expected": 75600
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 tras recargar el link: precio en pantalla = oráculo",
+      "detail": {
+        "got": 71000,
+        "expected": 75600
+      }
+    },
+    {
+      "label": "Recorrida TZP-35#3 tras recargar el link: el desglose suma el total",
+      "detail": [
+        46000,
+        14000,
+        1200,
+        1900,
+        2700,
+        5200
+      ]
+    },
+    {
+      "label": "Recorrida TZP-35-3#4 modelo: selección = oráculo",
+      "detail": {
+        "got": {
+          "model": "TZP-35-3",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_55_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "exp": {
+          "model": "TZP-35-3",
+          "rear_unit": "tailgate",
+          "shaft_set": false,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "560_60_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        }
+      }
+    },
+    {
+      "label": "Recorrida TZP-35-3#4 modelo: total = oráculo",
+      "detail": {
+        "got": 80100,
+        "expected": 52500
+      }
+    },
+    {
+      "label": "Recorrida TZP-35-3#4 modelo: precio en pantalla = oráculo",
+      "detail": {
+        "got": 80100,
+        "expected": 52500
+      }
+    },
+    {
+      "label": "Recorrida TZP-35-3#4 modelo: el desglose suma el total",
+      "detail": [
+        52500,
+        14000,
+        1200,
+        1900,
+        2700,
+        7800
+      ]
+    },
+    {
+      "label": "pasos: el guion no pudo terminar",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('label[for=\"opt-shaft_set\"]')\u001b[22m\n\u001b[2m    - locator resolved to <label id=\"row-shaft_set\" for=\"opt-shaft_set\" class=\"check-card opt is-forced\">…</label>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, en"
+    },
+    {
+      "label": "Summary TZP-35 (59500): total",
+      "detail": {
+        "got": 58300,
+        "expected": 59500
+      }
+    },
+    {
+      "label": "Summary TZP-35 (59500): renglón «shaft_set» €1,200",
+      "detail": [
+        {
+          "cls": "base",
+          "label": "ATLANT TZP-35, standard specification",
+          "amt": 46000
+        },
+        {
+          "cls": "grp-head",
+          "label": "Rear unit",
+          "amt": 0
+        },
+        {
+          "cls": "inc",
+          "label": "Included: Rear unit: Standard tailgate",
+          "amt": 0
+        },
+        {
+          "cls": "grp-head",
+          "label": "Body",
+          "amt": 2
+        },
+        {
+          "cls": "option",
+          "label": "380 mm side extensions",
+          "amt": 1900
+        },
+        {
+          "cls": "option",
+          "label": "Cover system: Awning system with observation deck",
+          "amt": 3600
+        },
+        {
+          "cls": "grp-head",
+          "label": "Running gear",
+          "amt": 1
+        },
+        {
+          "cls": "option",
+          "label": "Tyres: 850/40 R26.5",
+          "amt": 6800
+        },
+        {
+          "cls": "price-total-row",
+          "label": "Indicative total",
+          "amt": 58300
+        }
+      ]
+    },
+    {
+      "label": "Summary TZP-35 (59500): nombra «Shaft set»",
+      "detail": "Shaft set"
+    }
+  ],
+  "notes": []
+}

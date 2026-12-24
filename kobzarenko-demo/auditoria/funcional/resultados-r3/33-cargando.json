@@ -1,0 +1,105 @@
+{
+  "name": "33-cargando",
+  "checks": 32,
+  "failed": 8,
+  "seconds": 90,
+  "fails": [
+    {
+      "label": "[1366x800 p1] la pista «Drag to rotate…» no aparece mientras todavía no hay 3D para girar",
+      "detail": [
+        {
+          "text": "Drag to rotate · Scroll or pinch to zoom",
+          "x": 335,
+          "y": 684,
+          "r": 611,
+          "b": 718
+        }
+      ]
+    },
+    {
+      "label": "[1366x800 p2] la pista «Drag to rotate…» no aparece mientras todavía no hay 3D para girar",
+      "detail": [
+        {
+          "text": "Drag to rotate · Scroll or pinch to zoom",
+          "x": 335,
+          "y": 684,
+          "r": 611,
+          "b": 718
+        }
+      ]
+    },
+    {
+      "label": "[1440x900 p1] la pista «Drag to rotate…» no aparece mientras todavía no hay 3D para girar",
+      "detail": [
+        {
+          "text": "Drag to rotate · Scroll or pinch to zoom",
+          "x": 372,
+          "y": 784,
+          "r": 648,
+          "b": 818
+        }
+      ]
+    },
+    {
+      "label": "[1440x900 p2] la pista «Drag to rotate…» no aparece mientras todavía no hay 3D para girar",
+      "detail": [
+        {
+          "text": "Drag to rotate · Scroll or pinch to zoom",
+          "x": 372,
+          "y": 784,
+          "r": 648,
+          "b": 818
+        }
+      ]
+    },
+    {
+      "label": "[1366x800-primera-visita p1] la pista «Drag to rotate…» no aparece mientras todavía no hay 3D para girar",
+      "detail": [
+        {
+          "text": "Drag to rotate · Scroll or pinch to zoom",
+          "x": 335,
+          "y": 684,
+          "r": 611,
+          "b": 718
+        }
+      ]
+    },
+    {
+      "label": "[1366x800-primera-visita p2] la pista «Drag to rotate…» no aparece mientras todavía no hay 3D para girar",
+      "detail": [
+        {
+          "text": "Drag to rotate · Scroll or pinch to zoom",
+          "x": 335,
+          "y": 684,
+          "r": 611,
+          "b": 718
+        }
+      ]
+    },
+    {
+      "label": "[390x844 p1] la pista «Drag to rotate…» no aparece mientras todavía no hay 3D para girar",
+      "detail": [
+        {
+          "text": "Drag to rotate · Scroll or pinch to zoom",
+          "x": 62,
+          "y": 255,
+          "r": 328,
+          "b": 289
+        }
+      ]
+    },
+    {
+      "label": "[390x844 p2] la pista «Drag to rotate…» no aparece mientras todavía no hay 3D para girar",
+      "detail": [
+        {
+          "text": "Drag to rotate · Scroll or pinch to zoom",
+          "x": 62,
+          "y": 255,
+          "r": 328,
+          "b": 289
+        }
+      ]
+    }
+  ],
+  "notes": []
+}

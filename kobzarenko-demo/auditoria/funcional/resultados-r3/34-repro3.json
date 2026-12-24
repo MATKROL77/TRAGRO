@@ -1,0 +1,93 @@
+{
+  "name": "34-repro3",
+  "checks": 44,
+  "failed": 10,
+  "seconds": 281,
+  "fails": [
+    {
+      "label": "Secuencia + calidad High en el menú ··· (1): la secuencia sigue",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.899799999999996
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "menu": true,
+          "toast": []
+        }
+      }
+    },
+    {
+      "label": "Secuencia + calidad High en el menú ··· (2): la secuencia sigue",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.716434000000009
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "menu": true,
+          "toast": []
+        }
+      }
+    },
+    {
+      "label": "Secuencia + Rotate automatically (1): la secuencia sigue",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.8165339999999994
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "menu": true,
+          "toast": []
+        }
+      }
+    },
+    {
+      "label": "Secuencia + Rotate automatically (2): la secuencia sigue",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.9832000000000116
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "menu": true,
+          "toast": []
+        }
+      }
+    },
+    {
+      "label": "TZP-39 + beet_reloader (1): la ficha trae el dato publicado de esa unidad",
+      "detail": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet reloader."
+    },
+    {
+      "label": "TZP-39 + beet_reloader (2): la ficha trae el dato publicado de esa unidad",
+      "detail": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet reloader."
+    },
+    {
+      "label": "TZP-27 + beet_reloader (1): la ficha trae el dato publicado de esa unidad",
+      "detail": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet reloader."
+    },
+    {
+      "label": "TZP-27 + beet_reloader (2): la ficha trae el dato publicado de esa unidad",
+      "detail": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet reloader."
+    },
+    {
+      "label": "TZP-35 + beet_clamp (1): la ficha trae el dato publicado de esa unidad",
+      "detail": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet conveyor (clamp builder)."
+    },
+    {
+      "label": "TZP-35 + beet_clamp (2): la ficha trae el dato publicado de esa unidad",
+      "detail": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet conveyor (clamp builder)."
+    }
+  ],
+  "notes": []
+}

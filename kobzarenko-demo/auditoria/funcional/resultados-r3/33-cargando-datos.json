@@ -1,0 +1,682 @@
+{
+ "1366x800-p1": {
+  "loadTxt": [
+   {
+    "text": "Loading the 3D engine…",
+    "cls": "placeholder-text",
+    "id": "",
+    "x": 373,
+    "y": 655,
+    "r": 573,
+    "b": 683,
+    "covered": null
+   },
+   {
+    "text": "27%",
+    "cls": "load-pct",
+    "id": "load-pct",
+    "x": 550,
+    "y": 693,
+    "r": 586,
+    "b": 712,
+    "covered": null
+   }
+  ],
+  "prog": [
+   {
+    "cls": "load-bar",
+    "id": "load-bar",
+    "now": "27",
+    "x": 360,
+    "y": 701,
+    "r": 540,
+    "b": 705,
+    "covered": null
+   }
+  ],
+  "pill": [
+   {
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "x": 335,
+    "y": 684,
+    "r": 611,
+    "b": 718
+   }
+  ],
+  "tb": [
+   {
+    "nm": "action-btn",
+    "dis": null
+   },
+   {
+    "nm": "cam-btn",
+    "dis": null
+   },
+   {
+    "nm": "Dimensions",
+    "dis": null
+   },
+   {
+    "nm": "Tractor",
+    "dis": null
+   },
+   {
+    "nm": "more-btn",
+    "dis": null
+   },
+   {
+    "nm": "capture-btn",
+    "dis": null
+   },
+   {
+    "nm": "fullscreen-btn",
+    "dis": null
+   }
+  ],
+  "early": {
+   "early": {
+    "camPop": true,
+    "toast": []
+   },
+   "st": {
+    "act": "idle",
+    "total": 55500
+   },
+   "pe": []
+  }
+ },
+ "1366x800-p2": {
+  "loadTxt": [
+   {
+    "text": "Loading the 3D engine…",
+    "cls": "placeholder-text",
+    "id": "",
+    "x": 373,
+    "y": 655,
+    "r": 573,
+    "b": 683,
+    "covered": null
+   },
+   {
+    "text": "27%",
+    "cls": "load-pct",
+    "id": "load-pct",
+    "x": 550,
+    "y": 693,
+    "r": 586,
+    "b": 712,
+    "covered": null
+   }
+  ],
+  "prog": [
+   {
+    "cls": "load-bar",
+    "id": "load-bar",
+    "now": "27",
+    "x": 360,
+    "y": 701,
+    "r": 540,
+    "b": 705,
+    "covered": null
+   }
+  ],
+  "pill": [
+   {
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "x": 335,
+    "y": 684,
+    "r": 611,
+    "b": 718
+   }
+  ],
+  "tb": [
+   {
+    "nm": "action-btn",
+    "dis": null
+   },
+   {
+    "nm": "cam-btn",
+    "dis": null
+   },
+   {
+    "nm": "Dimensions",
+    "dis": null
+   },
+   {
+    "nm": "Tractor",
+    "dis": null
+   },
+   {
+    "nm": "more-btn",
+    "dis": null
+   },
+   {
+    "nm": "capture-btn",
+    "dis": null
+   },
+   {
+    "nm": "fullscreen-btn",
+    "dis": null
+   }
+  ],
+  "early": {
+   "early": {
+    "camPop": true,
+    "toast": []
+   },
+   "st": {
+    "act": "idle",
+    "total": 55500
+   },
+   "pe": []
+  }
+ },
+ "1440x900-p1": {
+  "loadTxt": [
+   {
+    "text": "Loading the 3D engine…",
+    "cls": "placeholder-text",
+    "id": "",
+    "x": 410,
+    "y": 755,
+    "r": 610,
+    "b": 783,
+    "covered": null
+   },
+   {
+    "text": "27%",
+    "cls": "load-pct",
+    "id": "load-pct",
+    "x": 587,
+    "y": 793,
+    "r": 623,
+    "b": 812,
+    "covered": null
+   }
+  ],
+  "prog": [
+   {
+    "cls": "load-bar",
+    "id": "load-bar",
+    "now": "27",
+    "x": 397,
+    "y": 801,
+    "r": 577,
+    "b": 805,
+    "covered": null
+   }
+  ],
+  "pill": [
+   {
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "x": 372,
+    "y": 784,
+    "r": 648,
+    "b": 818
+   }
+  ],
+  "tb": [
+   {
+    "nm": "action-btn",
+    "dis": null
+   },
+   {
+    "nm": "cam-btn",
+    "dis": null
+   },
+   {
+    "nm": "Dimensions",
+    "dis": null
+   },
+   {
+    "nm": "Tractor",
+    "dis": null
+   },
+   {
+    "nm": "more-btn",
+    "dis": null
+   },
+   {
+    "nm": "capture-btn",
+    "dis": null
+   },
+   {
+    "nm": "fullscreen-btn",
+    "dis": null
+   }
+  ],
+  "early": {
+   "early": {
+    "camPop": true,
+    "toast": []
+   },
+   "st": {
+    "act": "idle",
+    "total": 55500
+   },
+   "pe": []
+  }
+ },
+ "1440x900-p2": {
+  "loadTxt": [
+   {
+    "text": "Loading the 3D engine…",
+    "cls": "placeholder-text",
+    "id": "",
+    "x": 410,
+    "y": 755,
+    "r": 610,
+    "b": 783,
+    "covered": null
+   },
+   {
+    "text": "27%",
+    "cls": "load-pct",
+    "id": "load-pct",
+    "x": 587,
+    "y": 793,
+    "r": 623,
+    "b": 812,
+    "covered": null
+   }
+  ],
+  "prog": [
+   {
+    "cls": "load-bar",
+    "id": "load-bar",
+    "now": "27",
+    "x": 397,
+    "y": 801,
+    "r": 577,
+    "b": 805,
+    "covered": null
+   }
+  ],
+  "pill": [
+   {
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "x": 372,
+    "y": 784,
+    "r": 648,
+    "b": 818
+   }
+  ],
+  "tb": [
+   {
+    "nm": "action-btn",
+    "dis": null
+   },
+   {
+    "nm": "cam-btn",
+    "dis": null
+   },
+   {
+    "nm": "Dimensions",
+    "dis": null
+   },
+   {
+    "nm": "Tractor",
+    "dis": null
+   },
+   {
+    "nm": "more-btn",
+    "dis": null
+   },
+   {
+    "nm": "capture-btn",
+    "dis": null
+   },
+   {
+    "nm": "fullscreen-btn",
+    "dis": null
+   }
+  ],
+  "early": {
+   "early": {
+    "camPop": true,
+    "toast": []
+   },
+   "st": {
+    "act": "idle",
+    "total": 55500
+   },
+   "pe": []
+  }
+ },
+ "1366x800-primera-visita-p1": {
+  "loadTxt": [
+   {
+    "text": "Loading the 3D engine…",
+    "cls": "placeholder-text",
+    "id": "",
+    "x": 373,
+    "y": 655,
+    "r": 573,
+    "b": 683,
+    "covered": null
+   },
+   {
+    "text": "27%",
+    "cls": "load-pct",
+    "id": "load-pct",
+    "x": 550,
+    "y": 693,
+    "r": 586,
+    "b": 712,
+    "covered": null
+   }
+  ],
+  "prog": [
+   {
+    "cls": "load-bar",
+    "id": "load-bar",
+    "now": "27",
+    "x": 360,
+    "y": 701,
+    "r": 540,
+    "b": 705,
+    "covered": null
+   }
+  ],
+  "pill": [
+   {
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "x": 335,
+    "y": 684,
+    "r": 611,
+    "b": 718
+   }
+  ],
+  "tb": [
+   {
+    "nm": "action-btn",
+    "dis": null
+   },
+   {
+    "nm": "cam-btn",
+    "dis": null
+   },
+   {
+    "nm": "Dimensions",
+    "dis": null
+   },
+   {
+    "nm": "Tractor",
+    "dis": null
+   },
+   {
+    "nm": "more-btn",
+    "dis": null
+   },
+   {
+    "nm": "capture-btn",
+    "dis": null
+   },
+   {
+    "nm": "fullscreen-btn",
+    "dis": null
+   }
+  ],
+  "early": {
+   "early": {
+    "camPop": true,
+    "toast": []
+   },
+   "st": {
+    "act": "idle",
+    "total": 55500
+   },
+   "pe": []
+  }
+ },
+ "1366x800-primera-visita-p2": {
+  "loadTxt": [
+   {
+    "text": "Loading the 3D engine…",
+    "cls": "placeholder-text",
+    "id": "",
+    "x": 373,
+    "y": 655,
+    "r": 573,
+    "b": 683,
+    "covered": null
+   },
+   {
+    "text": "27%",
+    "cls": "load-pct",
+    "id": "load-pct",
+    "x": 550,
+    "y": 693,
+    "r": 586,
+    "b": 712,
+    "covered": null
+   }
+  ],
+  "prog": [
+   {
+    "cls": "load-bar",
+    "id": "load-bar",
+    "now": "27",
+    "x": 360,
+    "y": 701,
+    "r": 540,
+    "b": 705,
+    "covered": null
+   }
+  ],
+  "pill": [
+   {
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "x": 335,
+    "y": 684,
+    "r": 611,
+    "b": 718
+   }
+  ],
+  "tb": [
+   {
+    "nm": "action-btn",
+    "dis": null
+   },
+   {
+    "nm": "cam-btn",
+    "dis": null
+   },
+   {
+    "nm": "Dimensions",
+    "dis": null
+   },
+   {
+    "nm": "Tractor",
+    "dis": null
+   },
+   {
+    "nm": "more-btn",
+    "dis": null
+   },
+   {
+    "nm": "capture-btn",
+    "dis": null
+   },
+   {
+    "nm": "fullscreen-btn",
+    "dis": null
+   }
+  ],
+  "early": {
+   "early": {
+    "camPop": true,
+    "toast": []
+   },
+   "st": {
+    "act": "idle",
+    "total": 55500
+   },
+   "pe": []
+  }
+ },
+ "390x844-p1": {
+  "loadTxt": [
+   {
+    "text": "Loading the 3D engine…",
+    "cls": "placeholder-text",
+    "id": "",
+    "x": 95,
+    "y": 216,
+    "r": 295,
+    "b": 244,
+    "covered": null
+   },
+   {
+    "text": "27%",
+    "cls": "load-pct",
+    "id": "load-pct",
+    "x": 272,
+    "y": 254,
+    "r": 308,
+    "b": 273,
+    "covered": null
+   }
+  ],
+  "prog": [
+   {
+    "cls": "load-bar",
+    "id": "load-bar",
+    "now": "27",
+    "x": 82,
+    "y": 261,
+    "r": 262,
+    "b": 265,
+    "covered": null
+   }
+  ],
+  "pill": [
+   {
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "x": 62,
+    "y": 255,
+    "r": 328,
+    "b": 289
+   }
+  ],
+  "tb": [
+   {
+    "nm": "action-btn",
+    "dis": null
+   },
+   {
+    "nm": "cam-btn",
+    "dis": null
+   },
+   {
+    "nm": "Dimensions",
+    "dis": null
+   },
+   {
+    "nm": "Tractor",
+    "dis": null
+   },
+   {
+    "nm": "more-btn",
+    "dis": null
+   },
+   {
+    "nm": "fullscreen-btn",
+    "dis": null
+   }
+  ],
+  "early": {
+   "early": {
+    "camPop": true,
+    "toast": []
+   },
+   "st": {
+    "act": "idle",
+    "total": 55500
+   },
+   "pe": []
+  }
+ },
+ "390x844-p2": {
+  "loadTxt": [
+   {
+    "text": "Loading the 3D engine…",
+    "cls": "placeholder-text",
+    "id": "",
+    "x": 95,
+    "y": 216,
+    "r": 295,
+    "b": 244,
+    "covered": null
+   },
+   {
+    "text": "27%",
+    "cls": "load-pct",
+    "id": "load-pct",
+    "x": 272,
+    "y": 254,
+    "r": 308,
+    "b": 273,
+    "covered": null
+   }
+  ],
+  "prog": [
+   {
+    "cls": "load-bar",
+    "id": "load-bar",
+    "now": "27",
+    "x": 82,
+    "y": 261,
+    "r": 262,
+    "b": 265,
+    "covered": null
+   }
+  ],
+  "pill": [
+   {
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "x": 62,
+    "y": 255,
+    "r": 328,
+    "b": 289
+   }
+  ],
+  "tb": [
+   {
+    "nm": "action-btn",
+    "dis": null
+   },
+   {
+    "nm": "cam-btn",
+    "dis": null
+   },
+   {
+    "nm": "Dimensions",
+    "dis": null
+   },
+   {
+    "nm": "Tractor",
+    "dis": null
+   },
+   {
+    "nm": "more-btn",
+    "dis": null
+   },
+   {
+    "nm": "fullscreen-btn",
+    "dis": null
+   }
+  ],
+  "early": {
+   "early": {
+    "camPop": true,
+    "toast": []
+   },
+   "st": {
+    "act": "idle",
+    "total": 55500
+   },
+   "pe": []
+  }
+ }
+}

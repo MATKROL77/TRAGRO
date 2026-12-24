@@ -1,0 +1,437 @@
+{
+ "cotas": {
+  "TZP-22|reloading_auger|0": [
+   "L 7.63 m",
+   "W 2.70 m",
+   "H 3.49 m",
+   "Body 5.65 m",
+   "L 8.11 m (est.)",
+   "H 5.08 m (est.)"
+  ],
+  "TZP-22|manure_spreader|0": [
+   "L 7.63 m",
+   "W 2.70 m",
+   "H 3.49 m",
+   "Body 5.65 m",
+   "L 8.23 m (est.)"
+  ],
+  "TZP-27|beet_reloader|0": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.49 m",
+   "Body 7.10 m",
+   "L 14.94 m (est.)",
+   "H 4.86 m (est.)"
+  ],
+  "TZP-27|beet_reloader|side": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.49 m",
+   "Body 7.10 m",
+   "L 14.94 m (est.)",
+   "H 4.86 m (est.)"
+  ],
+  "TZP-27|beet_clamp|0": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.49 m",
+   "Body 7.10 m",
+   "L 13.92 m (est.)",
+   "H 3.71 m (est.)"
+  ],
+  "TZP-27|reloading_auger|0": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.49 m",
+   "Body 7.10 m",
+   "L 9.58 m (est.)",
+   "H 5.08 m (est.)"
+  ],
+  "TZP-27|manure_spreader|0": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.49 m",
+   "Body 7.10 m",
+   "L 9.70 m (est.)"
+  ],
+  "TZP-27-3|beet_reloader|0": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 7.10 m",
+   "L 14.84 m (est.)",
+   "H 4.86 m (est.)"
+  ],
+  "TZP-27-3|beet_reloader|side": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 7.10 m",
+   "L 14.84 m (est.)",
+   "H 4.86 m (est.)"
+  ],
+  "TZP-27-3|beet_clamp|0": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 7.10 m",
+   "L 13.77 m (est.)",
+   "H 3.71 m (est.)"
+  ],
+  "TZP-27-3|reloading_auger|0": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 7.10 m",
+   "L 9.58 m (est.)",
+   "H 5.08 m (est.)"
+  ],
+  "TZP-27-3|manure_spreader|0": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 7.10 m",
+   "L 9.70 m (est.)"
+  ],
+  "TZP-35|beet_clamp|0": [
+   "L 10.08 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 8.10 m",
+   "L 14.75 m (est.)",
+   "H 3.71 m (est.)"
+  ],
+  "TZP-35|reloading_auger|0": [
+   "L 10.08 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 8.10 m",
+   "L 10.56 m (est.)",
+   "H 5.08 m (est.)"
+  ],
+  "TZP-35|manure_spreader|0": [
+   "L 10.08 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 8.10 m",
+   "L 10.68 m (est.)"
+  ],
+  "TZP-35-3|beet_clamp|0": [
+   "L 10.08 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 8.10 m",
+   "L 14.75 m (est.)",
+   "H 3.71 m (est.)"
+  ],
+  "TZP-35-3|reloading_auger|0": [
+   "L 10.08 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 8.10 m",
+   "L 10.56 m (est.)",
+   "H 5.08 m (est.)"
+  ],
+  "TZP-35-3|manure_spreader|0": [
+   "L 10.08 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 8.10 m",
+   "L 10.68 m (est.)"
+  ],
+  "TZP-39|beet_reloader|0": [
+   "L 11.60 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 9.60 m",
+   "L 17.34 m (est.)",
+   "H 4.86 m (est.)"
+  ],
+  "TZP-39|beet_reloader|side": [
+   "L 11.60 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 9.60 m",
+   "L 17.34 m (est.)",
+   "H 4.86 m (est.)"
+  ],
+  "TZP-39|beet_clamp|0": [
+   "L 11.60 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 9.60 m",
+   "L 16.27 m (est.)",
+   "H 3.71 m (est.)"
+  ],
+  "TZP-39|reloading_auger|0": [
+   "L 11.60 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 9.60 m",
+   "L 12.08 m (est.)",
+   "H 5.08 m (est.)"
+  ],
+  "TZP-39|manure_spreader|0": [
+   "L 11.60 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 9.60 m",
+   "L 12.20 m (est.)"
+  ],
+  "TZP-46|beet_clamp|0": [
+   "L 12.87 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 10.80 m",
+   "L 17.53 m (est.)",
+   "H 3.71 m (est.)"
+  ],
+  "TZP-46|reloading_auger|0": [
+   "L 12.87 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 10.80 m",
+   "L 13.35 m (est.)",
+   "H 5.08 m (est.)"
+  ],
+  "TZP-46|manure_spreader|0": [
+   "L 12.87 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 10.80 m",
+   "L 13.47 m (est.)"
+  ],
+  "TZP-27|beet_reloader|1": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.49 m",
+   "Body 7.10 m",
+   "L 14.94 m (est.)",
+   "H 4.86 m (est.)"
+  ],
+  "TZP-27-3|beet_reloader|1": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 7.10 m",
+   "L 14.84 m (est.)",
+   "H 4.86 m (est.)"
+  ],
+  "TZP-39|beet_reloader|1": [
+   "L 11.60 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 9.60 m",
+   "L 17.34 m (est.)",
+   "H 4.86 m (est.)"
+  ]
+ },
+ "step5": {
+  "btns": [
+   "tab-configure",
+   "tab-technical",
+   "tab-productivity",
+   "1\nModel",
+   "2\nRear unit",
+   "3\nBody",
+   "4\nRunning gear",
+   "5\nSummary",
+   "step-pdf",
+   "step-copy",
+   "step-prev",
+   "step-next"
+  ],
+  "kv": {
+   "number": "KZ-RMYDQNF",
+   "date": "24 December 2026",
+   "model": "ATLANT TZP-39",
+   "rear_unit": "Beet conveyor (clamp builder)",
+   "payload": "30,000 kg",
+   "volume": "40 m³",
+   "axles": "3 axles",
+   "tyres": "650/55 R26.5",
+   "tractor": "250–300 hp",
+   "dimensions": "11.60 × 2.79 × 3.71 m (est.)",
+   "total": "€86,800"
+  }
+ },
+ "clip5": "ATLANT TZP Configurator\nConfiguration no.: KZ-RMYDQNF\nDate: 24 December 2026\n\nModel: ATLANT TZP-39\nRear unit: Beet conveyor (clamp builder)\nPayload: 30,000 kg\nBody volume: 40 m³\nAxles: 3 axles\nTyres: 650/55 R26.5\nTractor power: 250–300 hp\nLength × width × height: 11.60 × 2.79 × 3.71 m (est.)\n\nOptions:\nRear unit · 1 extra                                                  €16,000\n----------------------------------------------------------------------------\n  Rear unit: Beet conveyor (clamp builder)                           €16,000\n\nBody · No extras\n\nRunning gear · 2 extras                                              €15,300\n----------------------------------------------------------------------------\n  Tyres: 650/55 R26.5                                                 €7,800\n    6 × €1,300 per wheel\n  Suspension: Hydraulic suspension                                    €7,500\n\nPrice:\nATLANT TZP-39, standard specification                                €55,500\nOptions subtotal                                                     €31,300\nIndicative total                                                     €86,800\nIndicative price, excl. VAT\nIndicative prices based on public listings, not a Kobzarenko price list. Ex works, excluding VAT and freight.\n\nConfiguration link: https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=beet_clamp&tyres=650_55_r26_5&suspension=hydraulic",
+ "medidas": {
+  "dimsCopy": "11.60 × 2.79 × 3.71 m (est.)",
+  "sm": "11.60 × 2.79 × 3.71 m (est.)",
+  "tech": [
+   "Overall length × width × height (standard trailer) 11,600 × 2,695 × 3,570 mm Published",
+   "Overall length × width × height as configured 11,600 × 2,785 × 3,714 mm Estimated",
+   "Body length × width × height 9,600 × 2,300 × 1,950 mm Published",
+   "Rear unit Beet conveyor (clamp builder) Published"
+  ],
+  "ls": [
+   "L 11.60 m",
+   "W 2.79 m (est.)",
+   "H 3.71 m (est.)",
+   "Body 9.60 m",
+   "L 15.98 m (est.)"
+  ]
+ },
+ "f110": {
+  "1024x600": [
+   {
+    "frac": 0,
+    "st": 0,
+    "max": 510,
+    "body": [
+     88,
+     509
+    ],
+    "row": [
+     470,
+     509
+    ],
+    "pos": "sticky",
+    "cols": "grid/block",
+    "below": "price-total-row",
+    "belowText": "Indicative total\n€97,500"
+   },
+   {
+    "frac": 0.5,
+    "st": 255,
+    "max": 510,
+    "body": [
+     88,
+     509
+    ],
+    "row": [
+     470,
+     509
+    ],
+    "pos": "sticky",
+    "cols": "grid/block",
+    "below": "price-total-row",
+    "belowText": "Indicative total\n€97,500"
+   },
+   {
+    "frac": 1,
+    "st": 510,
+    "max": 510,
+    "body": [
+     88,
+     509
+    ],
+    "row": [
+     351,
+     391
+    ],
+    "pos": "sticky",
+    "cols": "grid/block",
+    "below": "disclaimer",
+    "belowText": "Indicative price, excl. VAT"
+   }
+  ],
+  "1024x768": [
+   {
+    "frac": 0,
+    "st": 0,
+    "max": 342,
+    "body": [
+     88,
+     677
+    ],
+    "row": [
+     638,
+     677
+    ],
+    "pos": "sticky",
+    "cols": "grid/block",
+    "below": "price-total-row",
+    "belowText": "Indicative total\n€97,500"
+   },
+   {
+    "frac": 0.5,
+    "st": 171,
+    "max": 342,
+    "body": [
+     88,
+     677
+    ],
+    "row": [
+     638,
+     677
+    ],
+    "pos": "sticky",
+    "cols": "grid/block",
+    "below": "price-total-row",
+    "belowText": "Indicative total\n€97,500"
+   },
+   {
+    "frac": 1,
+    "st": 342,
+    "max": 342,
+    "body": [
+     88,
+     677
+    ],
+    "row": [
+     519,
+     559
+    ],
+    "pos": "sticky",
+    "cols": "grid/block",
+    "below": "disclaimer",
+    "belowText": "Indicative price, excl. VAT"
+   }
+  ],
+  "1280x720": [
+   {
+    "frac": 0,
+    "st": 0,
+    "max": 390,
+    "body": [
+     88,
+     629
+    ],
+    "row": [
+     590,
+     629
+    ],
+    "pos": "sticky",
+    "cols": "grid/block",
+    "below": "price-total-row",
+    "belowText": "Indicative total\n€97,500"
+   },
+   {
+    "frac": 0.5,
+    "st": 195,
+    "max": 390,
+    "body": [
+     88,
+     629
+    ],
+    "row": [
+     590,
+     629
+    ],
+    "pos": "sticky",
+    "cols": "grid/block",
+    "below": "price-total-row",
+    "belowText": "Indicative total\n€97,500"
+   },
+   {
+    "frac": 1,
+    "st": 390,
+    "max": 390,
+    "body": [
+     88,
+     629
+    ],
+    "row": [
+     471,
+     511
+    ],
+    "pos": "sticky",
+    "cols": "grid/block",
+    "below": "disclaimer",
+    "belowText": "Indicative price, excl. VAT"
+   }
+  ]
+ }
+}

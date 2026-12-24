@@ -1,0 +1,29 @@
+{
+  "name": "32-repro2",
+  "checks": 58,
+  "failed": 0,
+  "seconds": 259,
+  "fails": [],
+  "notes": [
+    {
+      "text": "TZP-39 + beet_clamp + 650/55 + hidráulica: medidas en cada lugar",
+      "data": {
+        "dimsCopy": "11.60 × 2.79 × 3.71 m (est.)",
+        "sm": "11.60 × 2.79 × 3.71 m (est.)",
+        "tech": [
+          "Overall length × width × height (standard trailer) 11,600 × 2,695 × 3,570 mm Published",
+          "Overall length × width × height as configured 11,600 × 2,785 × 3,714 mm Estimated",
+          "Body length × width × height 9,600 × 2,300 × 1,950 mm Published",
+          "Rear unit Beet conveyor (clamp builder) Published"
+        ],
+        "ls": [
+          "L 11.60 m",
+          "W 2.79 m (est.)",
+          "H 3.71 m (est.)",
+          "Body 9.60 m",
+          "L 15.98 m (est.)"
+        ]
+      }
+    }
+  ]
+}

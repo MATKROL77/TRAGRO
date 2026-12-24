@@ -1,0 +1,138 @@
+{
+  "name": "75-envio-real-2",
+  "checks": 13,
+  "failed": 4,
+  "seconds": 13,
+  "fails": [
+    {
+      "label": "la lista del pedido muestra el importe de «model»",
+      "detail": "Your configuration: ATLANT TZP-22 · Configuration no. KZ-YTVWH4M · Total €49,500 · Indicative price, excl. VAT\n\nShow everything in this order"
+    },
+    {
+      "label": "la lista del pedido muestra el importe de «rear_unit»",
+      "detail": "Your configuration: ATLANT TZP-22 · Configuration no. KZ-YTVWH4M · Total €49,500 · Indicative price, excl. VAT\n\nShow everything in this order"
+    },
+    {
+      "label": "la lista del pedido muestra el importe de «shaft_set»",
+      "detail": "Your configuration: ATLANT TZP-22 · Configuration no. KZ-YTVWH4M · Total €49,500 · Indicative price, excl. VAT\n\nShow everything in this order"
+    },
+    {
+      "label": "la lista del pedido muestra el importe de «tyres»",
+      "detail": "Your configuration: ATLANT TZP-22 · Configuration no. KZ-YTVWH4M · Total €49,500 · Indicative price, excl. VAT\n\nShow everything in this order"
+    }
+  ],
+  "notes": [
+    {
+      "text": "F-044: respuesta del servidor a un pedido con total alterado a 1",
+      "data": {
+        "status": 201,
+        "text": "{\"id\":\"c4d9ab99-a68c-47d6-be02-12309d5dda44\",\"configNumber\":\"KZ-YTVWH4M\",\"total\":49500}",
+        "pantalla": "Thank you, your order has been sent Kobzarenko will contact you shortly. ORDER REFERENCE c4d9ab99-a68c-47d6-be02-12309d5dda44 Configuration no. KZ-YTVWH4M Indicative total €49,500, excl. VAT What happens next Kobzarenko receives this configuration with its indicative price. A sales representative checks it and contacts you at audit@example.com with a confirmed offer. Keep the reference and the PDF: quote them if you contact Kobzarenko about this order. Copy reference Download PDF Close"
+      }
+    },
+    {
+      "text": "cuerpo enviado (sin datos personales reales)",
+      "data": {
+        "keys": [
+          "config",
+          "configNumber",
+          "contact",
+          "clientTotal"
+        ],
+        "config": {
+          "model": "TZP-22",
+          "rear_unit": "reloading_auger",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "850_40_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "clientTotal": 1,
+        "extra": {
+          "configNumber": "KZ-YTVWH4M",
+          "clientTotal": 1
+        }
+      }
+    },
+    {
+      "text": "cabeceras de la respuesta",
+      "data": {
+        "date": "Thu, 24 Dec 2026 05:10:59 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=VcCem2VbFzhjRYnOOn%2BAqMWNJNEfLK%2FENK6xD%2B0QUiflgpscCqLAt%2Ff41OV3tNq6jw8KIxZPUXGjrNHxOgrZirLpacbsa%2BxgbfMTXdVBMRygU1l3eEOA91YY5rorazmmHHisLGXUt7wvEjvaWTwYzcqpebhBg2wTVpSu1qV0k0gjPw%3D%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "server": "cloudflare",
+        "cf-ray": "a6ed1a4c9a757a9d-ORD",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "content-length": "87"
+      }
+    },
+    {
+      "text": "pantalla",
+      "data": {
+        "doneVisible": true,
+        "doneText": "Thank you, your order has been sent Kobzarenko will contact you shortly. ORDER REFERENCE c4d9ab99-a68c-47d6-be02-12309d5dda44 Configuration no. KZ-YTVWH4M Indicative total €49,500, excl. VAT What happens next Kobzarenko receives this configuration with its indicative price. A sales representative checks it and contacts you at audit@example.com with a confirmed offer. Keep the reference and the PDF: quote them if you contact Kobzarenko about this order. Copy reference Download PDF Close",
+        "ref": "c4d9ab99-a68c-47d6-be02-12309d5dda44",
+        "next": [
+          "Kobzarenko receives this configuration with its indicative price.",
+          "A sales representative checks it and contacts you at audit@example.com with a confirmed offer.",
+          "Keep the reference and the PDF: quote them if you contact Kobzarenko about this order."
+        ],
+        "formStatus": "Sending…",
+        "formVisible": false
+      }
+    }
+  ],
+  "net": [
+    {
+      "status": 201,
+      "headers": {
+        "date": "Thu, 24 Dec 2026 05:10:59 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=VcCem2VbFzhjRYnOOn%2BAqMWNJNEfLK%2FENK6xD%2B0QUiflgpscCqLAt%2Ff41OV3tNq6jw8KIxZPUXGjrNHxOgrZirLpacbsa%2BxgbfMTXdVBMRygU1l3eEOA91YY5rorazmmHHisLGXUt7wvEjvaWTwYzcqpebhBg2wTVpSu1qV0k0gjPw%3D%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "server": "cloudflare",
+        "cf-ray": "a6ed1a4c9a757a9d-ORD",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "content-length": "87"
+      },
+      "text": "{\"id\":\"c4d9ab99-a68c-47d6-be02-12309d5dda44\",\"configNumber\":\"KZ-YTVWH4M\",\"total\":49500}",
+      "sentBody": {
+        "config": {
+          "model": "TZP-22",
+          "rear_unit": "reloading_auger",
+          "shaft_set": true,
+          "extensions": false,
+          "cover": "none",
+          "tyres": "850_40_r26_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "configNumber": "KZ-YTVWH4M",
+        "contact": {
+          "name": "Audit Test",
+          "company": "AUDIT TEST",
+          "email": "audit@example.com",
+          "phone": "",
+          "country": "Argentina",
+          "message": "Auditoría funcional ronda 3, envío de prueba 2 (total alterado a 1 en el camino, a propósito). Ignorar.",
+          "consent": true,
+          "website": ""
+        },
+        "clientTotal": 1
+      },
+      "originalTotal": 49500
+    }
+  ],
+  "sent": 1
+}

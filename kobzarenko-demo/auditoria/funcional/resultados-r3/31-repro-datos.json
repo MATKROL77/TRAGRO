@@ -1041,5 +1041,519 @@
     ]
    }
   }
+ },
+ "rear": {
+  "tailgate": {
+   "h": {
+    "op": "1",
+    "x": 697,
+    "y": 500,
+    "hit": true,
+    "all": [
+     {
+      "id": "front_wall",
+      "x": 418,
+      "y": 328,
+      "hidden": true
+     },
+     {
+      "id": "floor",
+      "x": 436,
+      "y": 476,
+      "hidden": false
+     },
+     {
+      "id": "rear_unit",
+      "x": 719,
+      "y": 461,
+      "hidden": false
+     },
+     {
+      "id": "drawbar",
+      "x": 392,
+      "y": 469,
+      "hidden": true
+     },
+     {
+      "id": "running_gear",
+      "x": 494,
+      "y": 564,
+      "hidden": false
+     }
+    ]
+   },
+   "card": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate.",
+   "overview": [
+    "front_wall",
+    "floor",
+    "drawbar",
+    "running_gear"
+   ]
+  },
+  "reloading_auger": {
+   "h": {
+    "op": "1",
+    "x": 878,
+    "y": 344,
+    "hit": true,
+    "all": [
+     {
+      "id": "front_wall",
+      "x": 609,
+      "y": 229,
+      "hidden": true
+     },
+     {
+      "id": "floor",
+      "x": 626,
+      "y": 368,
+      "hidden": false
+     },
+     {
+      "id": "rear_unit",
+      "x": 900,
+      "y": 305,
+      "hidden": false
+     },
+     {
+      "id": "drawbar",
+      "x": 586,
+      "y": 358,
+      "hidden": true
+     },
+     {
+      "id": "running_gear",
+      "x": 677,
+      "y": 448,
+      "hidden": false
+     }
+    ]
+   },
+   "card": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Reloading auger.",
+   "overview": [
+    "front_wall",
+    "floor",
+    "drawbar",
+    "running_gear"
+   ]
+  },
+  "manure_spreader": {
+   "h": {
+    "op": "1",
+    "x": 701,
+    "y": 502,
+    "hit": true,
+    "all": [
+     {
+      "id": "front_wall",
+      "x": 408,
+      "y": 327,
+      "hidden": true
+     },
+     {
+      "id": "floor",
+      "x": 424,
+      "y": 471,
+      "hidden": false
+     },
+     {
+      "id": "rear_unit",
+      "x": 723,
+      "y": 463,
+      "hidden": false
+     },
+     {
+      "id": "drawbar",
+      "x": 384,
+      "y": 465,
+      "hidden": true
+     },
+     {
+      "id": "running_gear",
+      "x": 479,
+      "y": 556,
+      "hidden": false
+     }
+    ]
+   },
+   "card": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Manure spreading unit.",
+   "overview": [
+    "front_wall",
+    "floor",
+    "drawbar",
+    "running_gear"
+   ]
+  },
+  "manure_spreader_discs": {
+   "h": {
+    "op": "1",
+    "x": 705,
+    "y": 503,
+    "hit": true,
+    "all": [
+     {
+      "id": "front_wall",
+      "x": 400,
+      "y": 327,
+      "hidden": true
+     },
+     {
+      "id": "floor",
+      "x": 414,
+      "y": 467,
+      "hidden": false
+     },
+     {
+      "id": "rear_unit",
+      "x": 727,
+      "y": 464,
+      "hidden": false
+     },
+     {
+      "id": "drawbar",
+      "x": 376,
+      "y": 462,
+      "hidden": true
+     },
+     {
+      "id": "running_gear",
+      "x": 467,
+      "y": 549,
+      "hidden": false
+     }
+    ]
+   },
+   "card": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Manure spreading unit with Grazioli discs.",
+   "overview": [
+    "front_wall",
+    "floor",
+    "drawbar",
+    "running_gear"
+   ]
+  },
+  "beet_clamp": {
+   "h": {
+    "op": "1",
+    "x": 725,
+    "y": 510,
+    "hit": true,
+    "all": [
+     {
+      "id": "front_wall",
+      "x": 356,
+      "y": 332,
+      "hidden": true
+     },
+     {
+      "id": "floor",
+      "x": 363,
+      "y": 448,
+      "hidden": false
+     },
+     {
+      "id": "rear_unit",
+      "x": 747,
+      "y": 471,
+      "hidden": false
+     },
+     {
+      "id": "drawbar",
+      "x": 338,
+      "y": 446,
+      "hidden": true
+     },
+     {
+      "id": "running_gear",
+      "x": 403,
+      "y": 514,
+      "hidden": false
+     }
+    ]
+   },
+   "card": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet conveyor (clamp builder).",
+   "overview": [
+    "front_wall",
+    "floor",
+    "drawbar",
+    "running_gear"
+   ]
+  },
+  "beet_reloader": {
+   "h": {
+    "op": "1",
+    "x": 697,
+    "y": 500,
+    "hit": true,
+    "all": [
+     {
+      "id": "front_wall",
+      "x": 418,
+      "y": 328,
+      "hidden": true
+     },
+     {
+      "id": "floor",
+      "x": 436,
+      "y": 476,
+      "hidden": false
+     },
+     {
+      "id": "rear_unit",
+      "x": 719,
+      "y": 461,
+      "hidden": false
+     },
+     {
+      "id": "drawbar",
+      "x": 392,
+      "y": 469,
+      "hidden": true
+     },
+     {
+      "id": "running_gear",
+      "x": 494,
+      "y": 564,
+      "hidden": false
+     }
+    ]
+   },
+   "card": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate.",
+   "overview": [
+    "front_wall",
+    "floor",
+    "drawbar",
+    "running_gear"
+   ]
+  }
+ },
+ "movil": {
+  "320x568-p1": {
+   "hs": [
+    [
+     "floor",
+     203,
+     137
+    ],
+    [
+     "drawbar",
+     128,
+     152
+    ],
+    [
+     "running_gear",
+     225,
+     147
+    ]
+   ],
+   "ov": [
+    {
+     "a": "floor",
+     "b": "running_gear",
+     "px": "22×34",
+     "share": 39
+    }
+   ],
+   "res": {
+    "floor": "Two-part moving floor",
+    "drawbar": "Hydraulic drawbar",
+    "running_gear": "Running gear"
+   }
+  },
+  "320x568-p2": {
+   "hs": [
+    [
+     "floor",
+     203,
+     137
+    ],
+    [
+     "drawbar",
+     128,
+     152
+    ],
+    [
+     "running_gear",
+     225,
+     147
+    ]
+   ],
+   "ov": [
+    {
+     "a": "floor",
+     "b": "running_gear",
+     "px": "22×34",
+     "share": 39
+    }
+   ],
+   "res": {
+    "floor": "Two-part moving floor",
+    "drawbar": "Hydraulic drawbar",
+    "running_gear": "Running gear"
+   }
+  },
+  "568x320-p1": {
+   "hs": [
+    [
+     "front_wall",
+     91,
+     99
+    ],
+    [
+     "floor",
+     139,
+     121
+    ],
+    [
+     "drawbar",
+     79,
+     133
+    ],
+    [
+     "running_gear",
+     159,
+     130
+    ]
+   ],
+   "ov": [
+    {
+     "a": "front_wall",
+     "b": "drawbar",
+     "px": "32×10",
+     "share": 17
+    },
+    {
+     "a": "floor",
+     "b": "running_gear",
+     "px": "24×35",
+     "share": 43
+    }
+   ],
+   "res": {
+    "front_wall": "Sliding front wall",
+    "floor": "Running gear",
+    "drawbar": "Hydraulic drawbar",
+    "running_gear": "Running gear"
+   }
+  },
+  "568x320-p2": {
+   "hs": [
+    [
+     "front_wall",
+     91,
+     99
+    ],
+    [
+     "floor",
+     139,
+     121
+    ],
+    [
+     "drawbar",
+     79,
+     133
+    ],
+    [
+     "running_gear",
+     159,
+     130
+    ]
+   ],
+   "ov": [
+    {
+     "a": "front_wall",
+     "b": "drawbar",
+     "px": "32×10",
+     "share": 17
+    },
+    {
+     "a": "floor",
+     "b": "running_gear",
+     "px": "24×35",
+     "share": 43
+    }
+   ],
+   "res": {
+    "front_wall": "Sliding front wall",
+    "floor": "Running gear",
+    "drawbar": "Hydraulic drawbar",
+    "running_gear": "Running gear"
+   }
+  },
+  "390x844-p1": {
+   "hs": [
+    [
+     "front_wall",
+     184,
+     130
+    ],
+    [
+     "floor",
+     265,
+     169
+    ],
+    [
+     "drawbar",
+     161,
+     190
+    ],
+    [
+     "running_gear",
+     296,
+     184
+    ]
+   ],
+   "ov": [
+    {
+     "a": "floor",
+     "b": "running_gear",
+     "px": "13×29",
+     "share": 19
+    }
+   ],
+   "res": {
+    "front_wall": "Sliding front wall",
+    "floor": "Two-part moving floor",
+    "drawbar": "Hydraulic drawbar",
+    "running_gear": "Running gear"
+   }
+  },
+  "390x844-p2": {
+   "hs": [
+    [
+     "front_wall",
+     184,
+     130
+    ],
+    [
+     "floor",
+     265,
+     169
+    ],
+    [
+     "drawbar",
+     161,
+     190
+    ],
+    [
+     "running_gear",
+     296,
+     184
+    ]
+   ],
+   "ov": [
+    {
+     "a": "floor",
+     "b": "running_gear",
+     "px": "13×29",
+     "share": 19
+    }
+   ],
+   "res": {
+    "front_wall": "Sliding front wall",
+    "floor": "Two-part moving floor",
+    "drawbar": "Hydraulic drawbar",
+    "running_gear": "Running gear"
+   }
+  }
  }
 }

@@ -1,0 +1,178 @@
+{
+ "cortes": {
+  "abrir el menú ··· (sin elegir nada)#0": {
+   "s0": {
+    "state": "playing",
+    "time": 3.983168000000001
+   },
+   "s1": {
+    "state": "playing",
+    "time": 10.082968,
+    "menu": true,
+    "toast": []
+   }
+  },
+  "abrir el menú ··· (sin elegir nada)#1": {
+   "s0": {
+    "state": "playing",
+    "time": 3.9997800000000026
+   },
+   "s1": {
+    "state": "playing",
+    "time": 10.24958,
+    "menu": true,
+    "toast": []
+   }
+  },
+  "calidad High en el menú ···#0": {
+   "s0": {
+    "state": "playing",
+    "time": 3.899799999999996
+   },
+   "s1": {
+    "state": "idle",
+    "time": 0,
+    "menu": true,
+    "toast": []
+   }
+  },
+  "calidad High en el menú ···#1": {
+   "s0": {
+    "state": "playing",
+    "time": 3.716434000000009
+   },
+   "s1": {
+    "state": "idle",
+    "time": 0,
+    "menu": true,
+    "toast": []
+   }
+  },
+  "Rotate automatically#0": {
+   "s0": {
+    "state": "playing",
+    "time": 3.8165339999999994
+   },
+   "s1": {
+    "state": "idle",
+    "time": 0,
+    "menu": true,
+    "toast": []
+   }
+  },
+  "Rotate automatically#1": {
+   "s0": {
+    "state": "playing",
+    "time": 3.9832000000000116
+   },
+   "s1": {
+    "state": "idle",
+    "time": 0,
+    "menu": true,
+    "toast": []
+   }
+  },
+  "Save to compare#0": {
+   "s0": {
+    "state": "playing",
+    "time": 3.699834000000003
+   },
+   "s1": {
+    "state": "playing",
+    "time": 9.682934000000007,
+    "menu": false,
+    "toast": [
+     "Saved as Configuration A."
+    ]
+   }
+  },
+  "Save to compare#1": {
+   "s0": {
+    "state": "playing",
+    "time": 4.033179999999993
+   },
+   "s1": {
+    "state": "playing",
+    "time": 10.71628,
+    "menu": false,
+    "toast": [
+     "Saved as Configuration B."
+    ]
+   }
+  },
+  "Escape con el menú ··· abierto#0": {
+   "s0": {
+    "state": "playing",
+    "time": 4.016479999999982
+   },
+   "s1": {
+    "state": "playing",
+    "time": 10.982979999999978,
+    "menu": false,
+    "toast": []
+   }
+  },
+  "Escape con el menú ··· abierto#1": {
+   "s0": {
+    "state": "playing",
+    "time": 3.9998340000000026
+   },
+   "s1": {
+    "state": "playing",
+    "time": 10.999533999999983,
+    "menu": false,
+    "toast": []
+   }
+  }
+ },
+ "rear": {
+  "TZP-39|beet_reloader|1": {
+   "sel": "beet_reloader",
+   "h": {
+    "op": "1",
+    "hit": true
+   },
+   "card": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet reloader."
+  },
+  "TZP-39|beet_reloader|2": {
+   "sel": "beet_reloader",
+   "h": {
+    "op": "1",
+    "hit": true
+   },
+   "card": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet reloader."
+  },
+  "TZP-27|beet_reloader|1": {
+   "sel": "beet_reloader",
+   "h": {
+    "op": "1",
+    "hit": true
+   },
+   "card": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet reloader."
+  },
+  "TZP-27|beet_reloader|2": {
+   "sel": "beet_reloader",
+   "h": {
+    "op": "1",
+    "hit": true
+   },
+   "card": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet reloader."
+  },
+  "TZP-35|beet_clamp|1": {
+   "sel": "beet_clamp",
+   "h": {
+    "op": "1",
+    "hit": true
+   },
+   "card": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet conveyor (clamp builder)."
+  },
+  "TZP-35|beet_clamp|2": {
+   "sel": "beet_clamp",
+   "h": {
+    "op": "1",
+    "hit": true
+   },
+   "card": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet conveyor (clamp builder)."
+  }
+ }
+}

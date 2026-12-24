@@ -1,0 +1,113 @@
+{
+  "name": "75-envio-real-1",
+  "checks": 20,
+  "failed": 0,
+  "seconds": 10,
+  "fails": [],
+  "notes": [
+    {
+      "text": "cuerpo enviado (sin datos personales reales)",
+      "data": {
+        "keys": [
+          "config",
+          "configNumber",
+          "contact",
+          "clientTotal"
+        ],
+        "config": {
+          "model": "TZP-39",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_50_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "clientTotal": 79100,
+        "extra": {
+          "configNumber": "KZ-PV6C3GS",
+          "clientTotal": 79100
+        }
+      }
+    },
+    {
+      "text": "cabeceras de la respuesta",
+      "data": {
+        "date": "Thu, 24 Dec 2026 05:10:35 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=RoZ6HLzpfVJ9KqTxgoB4bdA24HjTrMWhJElxZd1xwKRLVuuk7hszT1a35M7%2FlMqP0vFAQmcfQCgM89LDDc4U5CU%2FRAV5CoI6EMuI8SqQbAiV0KiYQD8d2Pj7emkcNN83xyk7arnDzmQoPXTT1nHSSDrOvC5k1Xg8n7%2BQvxV%2FbYzA8A%3D%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "server": "cloudflare",
+        "cf-ray": "a6ed19b55b73dacc-ORD",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "content-length": "87"
+      }
+    },
+    {
+      "text": "pantalla",
+      "data": {
+        "doneVisible": true,
+        "doneText": "Thank you, your order has been sent Kobzarenko will contact you shortly. ORDER REFERENCE 4e2920a4-7799-4a47-9bea-3eff8b64c656 Configuration no. KZ-PV6C3GS Indicative total €79,100, excl. VAT What happens next Kobzarenko receives this configuration with its indicative price. A sales representative checks it and contacts you at audit@example.com with a confirmed offer. Keep the reference and the PDF: quote them if you contact Kobzarenko about this order. Copy reference Download PDF Close",
+        "ref": "4e2920a4-7799-4a47-9bea-3eff8b64c656",
+        "next": [
+          "Kobzarenko receives this configuration with its indicative price.",
+          "A sales representative checks it and contacts you at audit@example.com with a confirmed offer.",
+          "Keep the reference and the PDF: quote them if you contact Kobzarenko about this order."
+        ],
+        "formStatus": "Sending…",
+        "formVisible": false
+      }
+    }
+  ],
+  "net": [
+    {
+      "status": 201,
+      "headers": {
+        "date": "Thu, 24 Dec 2026 05:10:35 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=RoZ6HLzpfVJ9KqTxgoB4bdA24HjTrMWhJElxZd1xwKRLVuuk7hszT1a35M7%2FlMqP0vFAQmcfQCgM89LDDc4U5CU%2FRAV5CoI6EMuI8SqQbAiV0KiYQD8d2Pj7emkcNN83xyk7arnDzmQoPXTT1nHSSDrOvC5k1Xg8n7%2BQvxV%2FbYzA8A%3D%3D\"}]}",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "server": "cloudflare",
+        "cf-ray": "a6ed19b55b73dacc-ORD",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "content-length": "87"
+      },
+      "text": "{\"id\":\"4e2920a4-7799-4a47-9bea-3eff8b64c656\",\"configNumber\":\"KZ-PV6C3GS\",\"total\":79100}",
+      "sentBody": {
+        "config": {
+          "model": "TZP-39",
+          "rear_unit": "manure_spreader",
+          "shaft_set": true,
+          "extensions": true,
+          "cover": "guides",
+          "tyres": "650_50_r22_5",
+          "suspension": "leaf",
+          "steering_axle": false
+        },
+        "configNumber": "KZ-PV6C3GS",
+        "contact": {
+          "name": "Audit Test",
+          "company": "AUDIT TEST",
+          "email": "audit@example.com",
+          "phone": "",
+          "country": "Argentina",
+          "message": "Auditoría funcional ronda 3, envío de prueba 1. Ignorar.",
+          "consent": true,
+          "website": ""
+        },
+        "clientTotal": 79100
+      },
+      "originalTotal": 79100
+    }
+  ],
+  "sent": 1
+}

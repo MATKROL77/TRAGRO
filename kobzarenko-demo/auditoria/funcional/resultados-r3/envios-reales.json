@@ -1,0 +1,30 @@
+[
+ {
+  "n": "1",
+  "at": "2026-12-24T05:10:34.962Z",
+  "tamper": false,
+  "cfg": {
+   "model": "TZP-39",
+   "rear_unit": "manure_spreader",
+   "extensions": true,
+   "cover": "guides",
+   "tyres": "650_50_r22_5"
+  },
+  "total": 79100,
+  "status": 201,
+  "response": "{\"id\":\"4e2920a4-7799-4a47-9bea-3eff8b64c656\",\"configNumber\":\"KZ-PV6C3GS\",\"total\":79100}"
+ },
+ {
+  "n": "2",
+  "at": "2026-12-24T05:10:59.193Z",
+  "tamper": true,
+  "cfg": {
+   "model": "TZP-22",
+   "rear_unit": "reloading_auger",
+   "tyres": "850_40_r26_5"
+  },
+  "total": 49500,
+  "status": 201,
+  "response": "{\"id\":\"c4d9ab99-a68c-47d6-be02-12309d5dda44\",\"configNumber\":\"KZ-YTVWH4M\",\"total\":49500}"
+ }
+]

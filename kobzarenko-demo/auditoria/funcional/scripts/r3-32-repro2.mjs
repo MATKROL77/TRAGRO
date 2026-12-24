@@ -1,6 +1,6 @@
 // Ronda 3 · Reproducciones 2: cota del conjunto con beet_reloader por modelo; Copy summary del paso 5; fila fija del Summary a 1024×600; medidas en Summary/PDF/Technical data con cinta.
 import fs from 'node:fs'; import path from 'node:path';
-import { launch, newPage, open, BASE, CAP, RES, urlFor, sleep, Tally, CFG, MODELS, price, money } from './r3-lib.mjs';
+import { launch, newPage, open, BASE, CAP, RES, urlFor, sleep, Tally, CFG, MODELS, price, money, valueAllowed } from './r3-lib.mjs';
 import { settle } from './r3-verify.mjs';
 const only = process.argv[2] || 'all';
 const t = new Tally('32-repro2' + (only === 'all' ? '' : '-' + only)); const data = {};
@@ -13,6 +13,7 @@ await sec('cotas', async () => {
   const { ctx, page } = await newPage(browser, { viewport: { width: 1440, height: 900 } }); data.cotas = {};
   for (let rep = 0; rep < 2; rep++) for (const model of MODELS) for (const u of ['beet_reloader', 'beet_clamp', 'reloading_auger', 'manure_spreader']) {
     if (rep === 1 && !['beet_reloader'].includes(u)) continue;
+    if (!valueAllowed('rear_unit', u, model)) continue;
     await page.evaluate(() => { try { localStorage.removeItem('kobzarenko-tzp:last-config'); } catch {} }).catch(() => {});
     await open(page, urlFor({ model, rear_unit: u })); await settle(page, 500);
     await page.click('[data-view="show_dimensions"]'); await sleep(1500);

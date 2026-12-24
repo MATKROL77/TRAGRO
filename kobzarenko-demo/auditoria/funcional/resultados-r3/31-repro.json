@@ -1,0 +1,361 @@
+{
+  "name": "31-repro",
+  "checks": 108,
+  "failed": 31,
+  "seconds": 723,
+  "fails": [
+    {
+      "label": "Secuencia + tecla D (cotas) (1): la secuencia sigue (no figura entre lo que la corta)",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.7164000000000006
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "toast": [],
+          "live": "Sequence stopped."
+        }
+      }
+    },
+    {
+      "label": "Secuencia + tecla D (cotas) (2): la secuencia sigue (no figura entre lo que la corta)",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.9331800000000006
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "toast": [],
+          "live": "Sequence stopped."
+        }
+      }
+    },
+    {
+      "label": "Secuencia + botón Dimensions (1): la secuencia sigue (no figura entre lo que la corta)",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 4.033100000000003
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "toast": [],
+          "live": "Sequence stopped."
+        }
+      }
+    },
+    {
+      "label": "Secuencia + botón Dimensions (2): la secuencia sigue (no figura entre lo que la corta)",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.9499000000000013
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "toast": [],
+          "live": "Sequence stopped."
+        }
+      }
+    },
+    {
+      "label": "Secuencia + tecla T (tractor) (1): la secuencia sigue (no figura entre lo que la corta)",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.9497799999999983
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "toast": [],
+          "live": "Sequence stopped."
+        }
+      }
+    },
+    {
+      "label": "Secuencia + tecla T (tractor) (2): la secuencia sigue (no figura entre lo que la corta)",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.7999000000000014
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "toast": [],
+          "live": "Sequence stopped."
+        }
+      }
+    },
+    {
+      "label": "Secuencia + botón Tractor (1): la secuencia sigue (no figura entre lo que la corta)",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.849781999999992
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "toast": [],
+          "live": "Sequence stopped."
+        }
+      }
+    },
+    {
+      "label": "Secuencia + botón Tractor (2): la secuencia sigue (no figura entre lo que la corta)",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.9999000000000087
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "toast": [],
+          "live": "Sequence stopped."
+        }
+      }
+    },
+    {
+      "label": "Secuencia + calidad High en el menú ··· (1): la secuencia sigue (no figura entre lo que la corta)",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 4.0165
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "toast": [],
+          "live": "Sequence stopped."
+        }
+      }
+    },
+    {
+      "label": "Secuencia + calidad High en el menú ··· (2): la secuencia sigue (no figura entre lo que la corta)",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.849733999999997
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "toast": [],
+          "live": "Sequence stopped."
+        }
+      }
+    },
+    {
+      "label": "Secuencia + Rotate automatically (1): la secuencia sigue (no figura entre lo que la corta)",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.6830999999999765
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "toast": [],
+          "live": "Sequence stopped."
+        }
+      }
+    },
+    {
+      "label": "Secuencia + Rotate automatically (2): la secuencia sigue (no figura entre lo que la corta)",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.9664999999999995
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "toast": [],
+          "live": "Sequence stopped."
+        }
+      }
+    },
+    {
+      "label": "Secuencia + Save to compare (1): la secuencia sigue (no figura entre lo que la corta)",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.899899999999965
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "toast": [
+            "Saved as Configuration A."
+          ],
+          "live": "Sequence stopped."
+        }
+      }
+    },
+    {
+      "label": "Secuencia + Save to compare (2): la secuencia sigue (no figura entre lo que la corta)",
+      "detail": {
+        "s0": {
+          "state": "playing",
+          "time": 3.9165000000000005
+        },
+        "s1": {
+          "state": "idle",
+          "time": 0,
+          "toast": [
+            "Saved as Configuration B."
+          ],
+          "live": "Sequence stopped."
+        }
+      }
+    },
+    {
+      "label": "Vista inicial con tailgate: se ven los cinco puntos (se ven 4: falta rear_unit)",
+      "detail": [
+        "front_wall",
+        "floor",
+        "drawbar",
+        "running_gear"
+      ]
+    },
+    {
+      "label": "Punto «rear unit» con reloading_auger: la ficha trae el dato publicado de esa unidad",
+      "detail": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Reloading auger."
+    },
+    {
+      "label": "Vista inicial con reloading_auger: se ven los cinco puntos (se ven 4: falta rear_unit)",
+      "detail": [
+        "front_wall",
+        "floor",
+        "drawbar",
+        "running_gear"
+      ]
+    },
+    {
+      "label": "Punto «rear unit» con manure_spreader: la ficha trae el dato publicado de esa unidad",
+      "detail": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Manure spreading unit."
+    },
+    {
+      "label": "Vista inicial con manure_spreader: se ven los cinco puntos (se ven 4: falta rear_unit)",
+      "detail": [
+        "front_wall",
+        "floor",
+        "drawbar",
+        "running_gear"
+      ]
+    },
+    {
+      "label": "Vista inicial con manure_spreader_discs: se ven los cinco puntos (se ven 4: falta rear_unit)",
+      "detail": [
+        "front_wall",
+        "floor",
+        "drawbar",
+        "running_gear"
+      ]
+    },
+    {
+      "label": "Punto «rear unit» con beet_clamp: la ficha trae el dato publicado de esa unidad",
+      "detail": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet conveyor (clamp builder)."
+    },
+    {
+      "label": "Vista inicial con beet_clamp: se ven los cinco puntos (se ven 4: falta rear_unit)",
+      "detail": [
+        "front_wall",
+        "floor",
+        "drawbar",
+        "running_gear"
+      ]
+    },
+    {
+      "label": "Punto «rear unit» con beet_reloader: la ficha nombra «Beet reloader»",
+      "detail": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate."
+    },
+    {
+      "label": "Punto «rear unit» con beet_reloader: la ficha trae el dato publicado de esa unidad",
+      "detail": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate."
+    },
+    {
+      "label": "Vista inicial con beet_reloader: se ven los cinco puntos (se ven 4: falta rear_unit)",
+      "detail": [
+        "front_wall",
+        "floor",
+        "drawbar",
+        "running_gear"
+      ]
+    },
+    {
+      "label": "[320x568 p1] puntos: ninguno encimado con otro en más de un cuarto",
+      "detail": [
+        {
+          "a": "floor",
+          "b": "running_gear",
+          "px": "22×34",
+          "share": 39
+        }
+      ]
+    },
+    {
+      "label": "[320x568 p2] puntos: ninguno encimado con otro en más de un cuarto",
+      "detail": [
+        {
+          "a": "floor",
+          "b": "running_gear",
+          "px": "22×34",
+          "share": 39
+        }
+      ]
+    },
+    {
+      "label": "[568x320 p1] puntos: ninguno encimado con otro en más de un cuarto",
+      "detail": [
+        {
+          "a": "front_wall",
+          "b": "drawbar",
+          "px": "32×10",
+          "share": 17
+        },
+        {
+          "a": "floor",
+          "b": "running_gear",
+          "px": "24×35",
+          "share": 43
+        }
+      ]
+    },
+    {
+      "label": "[568x320 p1] punto «floor»: tocar su centro abre su propia ficha",
+      "detail": "Running gear"
+    },
+    {
+      "label": "[568x320 p2] puntos: ninguno encimado con otro en más de un cuarto",
+      "detail": [
+        {
+          "a": "front_wall",
+          "b": "drawbar",
+          "px": "32×10",
+          "share": 17
+        },
+        {
+          "a": "floor",
+          "b": "running_gear",
+          "px": "24×35",
+          "share": 43
+        }
+      ]
+    },
+    {
+      "label": "[568x320 p2] punto «floor»: tocar su centro abre su propia ficha",
+      "detail": "Running gear"
+    }
+  ],
+  "notes": []
+}
