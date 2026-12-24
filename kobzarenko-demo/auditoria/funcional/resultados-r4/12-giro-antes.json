@@ -1,0 +1,25 @@
+{
+  "name": "12-giro-antes",
+  "checks": 30,
+  "failed": 4,
+  "seconds": 240,
+  "fails": [
+    {
+      "label": "[giro encendido antes p1] Escape corta",
+      "detail": "done"
+    },
+    {
+      "label": "[giro encendido antes p2] Escape corta",
+      "detail": "done"
+    },
+    {
+      "label": "[giro encendido durante p1] Escape corta",
+      "detail": "done"
+    },
+    {
+      "label": "[giro encendido durante p2] Escape corta",
+      "detail": "done"
+    }
+  ],
+  "notes": []
+}

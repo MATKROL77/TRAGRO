@@ -1,0 +1,684 @@
+{
+  "name": "10-confirmacion-teclado,menu",
+  "checks": 95,
+  "failed": 31,
+  "seconds": 129,
+  "fails": [
+    {
+      "label": "Tecla H escribiendo en un campo (1): no cambia los puntos",
+      "detail": {
+        "n": 0,
+        "btn": "false",
+        "sw": "false",
+        "kz": false
+      }
+    },
+    {
+      "label": "Tecla H (2): prende los 5 puntos, los apaga y los vuelve a prender; el botón acompaña",
+      "detail": {
+        "a0": {
+          "n": 5,
+          "btn": "true",
+          "sw": "true",
+          "kz": true
+        },
+        "a1": {
+          "n": 0,
+          "btn": "false",
+          "sw": "false",
+          "kz": false
+        },
+        "a2": {
+          "n": 5,
+          "btn": "true",
+          "sw": "true",
+          "kz": true
+        },
+        "a3": {
+          "n": 0,
+          "btn": "false",
+          "sw": "false",
+          "kz": false
+        }
+      }
+    },
+    {
+      "label": "Tab (2): recorre los 5 puntos, uno por uno ()",
+      "detail": []
+    },
+    {
+      "label": "Enter en «front_wall» (2): abre su ficha y el foco entra en ella",
+      "detail": null
+    },
+    {
+      "label": "Escape en «front_wall» (2): cierra la ficha, el foco vuelve al punto y los puntos siguen encendidos",
+      "detail": {
+        "c2": null,
+        "back": "tab-configure",
+        "n": 0
+      }
+    },
+    {
+      "label": "Enter en «floor» (2): abre su ficha y el foco entra en ella",
+      "detail": null
+    },
+    {
+      "label": "Escape en «floor» (2): cierra la ficha, el foco vuelve al punto y los puntos siguen encendidos",
+      "detail": {
+        "c2": null,
+        "back": "tab-configure",
+        "n": 0
+      }
+    },
+    {
+      "label": "Enter en «rear_unit» (2): abre su ficha y el foco entra en ella",
+      "detail": null
+    },
+    {
+      "label": "Escape en «rear_unit» (2): cierra la ficha, el foco vuelve al punto y los puntos siguen encendidos",
+      "detail": {
+        "c2": null,
+        "back": "tab-configure",
+        "n": 0
+      }
+    },
+    {
+      "label": "Enter en «drawbar» (2): abre su ficha y el foco entra en ella",
+      "detail": null
+    },
+    {
+      "label": "Escape en «drawbar» (2): cierra la ficha, el foco vuelve al punto y los puntos siguen encendidos",
+      "detail": {
+        "c2": null,
+        "back": "tab-configure",
+        "n": 0
+      }
+    },
+    {
+      "label": "Enter en «running_gear» (2): abre su ficha y el foco entra en ella",
+      "detail": null
+    },
+    {
+      "label": "Escape en «running_gear» (2): cierra la ficha, el foco vuelve al punto y los puntos siguen encendidos",
+      "detail": {
+        "c2": null,
+        "back": "tab-configure",
+        "n": 0
+      }
+    },
+    {
+      "label": "Espacio en «floor» (2): abre su ficha",
+      "detail": null
+    },
+    {
+      "label": "Tecla H escribiendo en un campo (2): no cambia los puntos",
+      "detail": {
+        "n": 5,
+        "btn": "true",
+        "sw": "true",
+        "kz": true
+      }
+    },
+    {
+      "label": "[menú ··· 568x320 p1] todas las opciones (Key features, Rotate automatically, Auto, Low, Medium, High, Credits) reciben el toque y miden 44 px o más",
+      "detail": [
+        {
+          "t": "Key features",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Rotate automatically",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Auto",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Low",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Medium",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 5
+        },
+        {
+          "t": "High",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Credits",
+          "w": 0,
+          "h": 0,
+          "hit": false,
+          "inView": true,
+          "clip": 0
+        }
+      ]
+    },
+    {
+      "label": "[menú ··· 568x320 p1] el interruptor Key features prende y apaga los puntos",
+      "detail": {
+        "k1": "true",
+        "n1": 5,
+        "k2": "false",
+        "n2": 5
+      }
+    },
+    {
+      "label": "[menú ··· 568x320 p2] todas las opciones (Key features, Rotate automatically, Auto, Low, Medium, High, Credits) reciben el toque y miden 44 px o más",
+      "detail": [
+        {
+          "t": "Key features",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Rotate automatically",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Auto",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Low",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Medium",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 5
+        },
+        {
+          "t": "High",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Credits",
+          "w": 0,
+          "h": 0,
+          "hit": false,
+          "inView": true,
+          "clip": 0
+        }
+      ]
+    },
+    {
+      "label": "[menú ··· 568x320 p2] el interruptor Key features prende y apaga los puntos",
+      "detail": {
+        "k1": "true",
+        "n1": 5,
+        "k2": "false",
+        "n2": 5
+      }
+    },
+    {
+      "label": "[menú ··· 320x568 p1] todas las opciones (Key features, Rotate automatically, Auto, Low, Medium, High, Credits) reciben el toque y miden 44 px o más",
+      "detail": [
+        {
+          "t": "Key features",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Rotate automatically",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Auto",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Low",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Medium",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 6
+        },
+        {
+          "t": "High",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Credits",
+          "w": 0,
+          "h": 0,
+          "hit": false,
+          "inView": true,
+          "clip": 0
+        }
+      ]
+    },
+    {
+      "label": "[menú ··· 320x568 p1] el interruptor Key features prende y apaga los puntos",
+      "detail": {
+        "k1": "true",
+        "n1": 5,
+        "k2": "false",
+        "n2": 5
+      }
+    },
+    {
+      "label": "[menú ··· 320x568 p2] todas las opciones (Key features, Rotate automatically, Auto, Low, Medium, High, Credits) reciben el toque y miden 44 px o más",
+      "detail": [
+        {
+          "t": "Key features",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Rotate automatically",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Auto",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Low",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Medium",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 6
+        },
+        {
+          "t": "High",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Credits",
+          "w": 0,
+          "h": 0,
+          "hit": false,
+          "inView": true,
+          "clip": 0
+        }
+      ]
+    },
+    {
+      "label": "[menú ··· 320x568 p2] el interruptor Key features prende y apaga los puntos",
+      "detail": {
+        "k1": "true",
+        "n1": 5,
+        "k2": "false",
+        "n2": 5
+      }
+    },
+    {
+      "label": "[menú ··· 360x740 p1] todas las opciones (Key features, Rotate automatically, Auto, Low, Medium, High, Credits) reciben el toque y miden 44 px o más",
+      "detail": [
+        {
+          "t": "Key features",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Rotate automatically",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Auto",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Low",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Medium",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 6
+        },
+        {
+          "t": "High",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Credits",
+          "w": 0,
+          "h": 0,
+          "hit": false,
+          "inView": true,
+          "clip": 0
+        }
+      ]
+    },
+    {
+      "label": "[menú ··· 360x740 p1] el interruptor Key features prende y apaga los puntos",
+      "detail": {
+        "k1": "true",
+        "n1": 5,
+        "k2": "false",
+        "n2": 5
+      }
+    },
+    {
+      "label": "[menú ··· 360x740 p2] todas las opciones (Key features, Rotate automatically, Auto, Low, Medium, High, Credits) reciben el toque y miden 44 px o más",
+      "detail": [
+        {
+          "t": "Key features",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Rotate automatically",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Auto",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Low",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Medium",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 6
+        },
+        {
+          "t": "High",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Credits",
+          "w": 0,
+          "h": 0,
+          "hit": false,
+          "inView": true,
+          "clip": 0
+        }
+      ]
+    },
+    {
+      "label": "[menú ··· 360x740 p2] el interruptor Key features prende y apaga los puntos",
+      "detail": {
+        "k1": "true",
+        "n1": 5,
+        "k2": "false",
+        "n2": 5
+      }
+    },
+    {
+      "label": "[menú ··· 390x844 p1] todas las opciones (Key features, Rotate automatically, Auto, Low, Medium, High, Credits) reciben el toque y miden 44 px o más",
+      "detail": [
+        {
+          "t": "Key features",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Rotate automatically",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Auto",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Low",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Medium",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 6
+        },
+        {
+          "t": "High",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Credits",
+          "w": 0,
+          "h": 0,
+          "hit": false,
+          "inView": true,
+          "clip": 0
+        }
+      ]
+    },
+    {
+      "label": "[menú ··· 390x844 p1] el interruptor Key features prende y apaga los puntos",
+      "detail": {
+        "k1": "true",
+        "n1": 5,
+        "k2": "false",
+        "n2": 5
+      }
+    },
+    {
+      "label": "[menú ··· 390x844 p2] todas las opciones (Key features, Rotate automatically, Auto, Low, Medium, High, Credits) reciben el toque y miden 44 px o más",
+      "detail": [
+        {
+          "t": "Key features",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Rotate automatically",
+          "w": 262,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Auto",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Low",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Medium",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 6
+        },
+        {
+          "t": "High",
+          "w": 54,
+          "h": 44,
+          "hit": true,
+          "inView": true,
+          "clip": 0
+        },
+        {
+          "t": "Credits",
+          "w": 0,
+          "h": 0,
+          "hit": false,
+          "inView": true,
+          "clip": 0
+        }
+      ]
+    },
+    {
+      "label": "[menú ··· 390x844 p2] el interruptor Key features prende y apaga los puntos",
+      "detail": {
+        "k1": "true",
+        "n1": 5,
+        "k2": "false",
+        "n2": 5
+      }
+    }
+  ],
+  "notes": []
+}

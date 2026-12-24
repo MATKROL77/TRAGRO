@@ -233,6 +233,240 @@
     ],
     "act": []
    }
+  },
+  "TZP-22|celular": {
+   "p0": [
+    13.86,
+    5.45,
+    -17.36,
+    3.23,
+    1.55,
+    -0.34
+   ],
+   "pre0": "overview",
+   "act0": [
+    "overview"
+   ],
+   "hud": {
+    "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+    "main": "Stage 1: wall and floor feed the auger · 22 m³",
+    "vis": true,
+    "r": [
+     118,
+     98,
+     370,
+     122
+    ],
+    "chip": [
+     108,
+     67,
+     380,
+     140
+    ],
+    "stage": [
+     0,
+     57,
+     390,
+     361
+    ],
+    "clip": 0,
+    "fs": "10px"
+   },
+   "fin1": {
+    "state": "done",
+    "pose": [
+     14.37,
+     5.56,
+     17.64,
+     1.42,
+     0.81,
+     -3.09
+    ],
+    "preset": null,
+    "act": [],
+    "btn": "Play again"
+   },
+   "again1": {
+    "state": "playing",
+    "time": 2.6831339999999977
+   },
+   "corte1": {
+    "state": "idle",
+    "pose": [
+     13.86,
+     5.45,
+     -17.36,
+     3.23,
+     1.55,
+     -0.34
+    ],
+    "preset": "overview",
+    "act": [
+     "overview"
+    ]
+   },
+   "fin2": {
+    "state": "done",
+    "pose": [
+     14.37,
+     5.56,
+     17.64,
+     1.42,
+     0.81,
+     -3.09
+    ],
+    "preset": null,
+    "act": [],
+    "btn": "Play again"
+   },
+   "again2": {
+    "state": "playing",
+    "time": 2.4999000000000016
+   },
+   "corte2": {
+    "state": "idle",
+    "pose": [
+     13.86,
+     5.45,
+     -17.36,
+     3.23,
+     1.55,
+     -0.34
+    ],
+    "preset": "overview",
+    "act": [
+     "overview"
+    ]
+   },
+   "finEscape": {
+    "state": "done",
+    "pose": [
+     14.37,
+     5.56,
+     17.64,
+     1.42,
+     0.81,
+     -3.09
+    ],
+    "act": []
+   }
+  },
+  "TZP-46|celular": {
+   "p0": [
+    18.14,
+    6.23,
+    -21.73,
+    4.71,
+    1.31,
+    -0.24
+   ],
+   "pre0": "overview",
+   "act0": [
+    "overview"
+   ],
+   "hud": {
+    "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+    "main": "Stage 1: wall and floor feed the auger · 46 m³",
+    "vis": true,
+    "r": [
+     118,
+     98,
+     370,
+     122
+    ],
+    "chip": [
+     108,
+     67,
+     380,
+     140
+    ],
+    "stage": [
+     0,
+     57,
+     390,
+     361
+    ],
+    "clip": 0,
+    "fs": "10px"
+   },
+   "fin1": {
+    "state": "done",
+    "pose": [
+     18.13,
+     6.1,
+     20.89,
+     2.47,
+     0.36,
+     -4.18
+    ],
+    "preset": null,
+    "act": [],
+    "btn": "Play again"
+   },
+   "again1": {
+    "state": "playing",
+    "time": 2.5832000000000006
+   },
+   "corte1": {
+    "state": "idle",
+    "pose": [
+     18.14,
+     6.23,
+     -21.73,
+     4.71,
+     1.31,
+     -0.24
+    ],
+    "preset": "overview",
+    "act": [
+     "overview"
+    ]
+   },
+   "fin2": {
+    "state": "done",
+    "pose": [
+     18.13,
+     6.1,
+     20.89,
+     2.47,
+     0.36,
+     -4.18
+    ],
+    "preset": null,
+    "act": [],
+    "btn": "Play again"
+   },
+   "again2": {
+    "state": "playing",
+    "time": 2.5665000000000004
+   },
+   "corte2": {
+    "state": "idle",
+    "pose": [
+     18.14,
+     6.23,
+     -21.73,
+     4.71,
+     1.31,
+     -0.24
+    ],
+    "preset": "overview",
+    "act": [
+     "overview"
+    ]
+   },
+   "finEscape": {
+    "state": "done",
+    "pose": [
+     18.13,
+     6.1,
+     20.89,
+     2.47,
+     0.36,
+     -4.18
+    ],
+    "act": []
+   }
   }
  }
 }

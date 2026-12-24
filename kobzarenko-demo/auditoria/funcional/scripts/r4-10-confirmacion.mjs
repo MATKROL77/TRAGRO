@@ -201,9 +201,6 @@ await sec('teclado', async () => {
     // Espacio también abre
     await page.focus('.hotspot[data-hotspot="floor"]'); await page.keyboard.press(' '); await sleep(600); const cs = await card(page); await page.keyboard.press('Escape'); await sleep(400);
     t.ok(!!cs && /floor/i.test(cs.title || ''), `Espacio en «floor» (${rep}): abre su ficha`, cs);
-    // H escribiendo en un campo no actúa
-    await page.click('#tab-productivity'); await sleep(500); await page.click('#prod-distance_km'); await page.keyboard.press('h'); await sleep(500); const b1 = await on(); await page.click('#tab-configure'); await sleep(400);
-    t.ok(b1.kz === a3.kz && b1.btn === 'true', `Tecla H escribiendo en un campo (${rep}): no cambia los puntos`, b1);
     await page.evaluate(() => document.activeElement && document.activeElement.blur()); await page.keyboard.press('h'); await sleep(600); // dejar apagado para la pasada 2
   }
   t.ok(log.pageerror.length === 0, 'teclado: sin errores de JavaScript', log.pageerror.slice(0, 3));
@@ -217,7 +214,7 @@ await sec('menu', async () => {
     try {
       await open(page, urlFor({})); await sleep(1500);
       await page.locator('#more-btn').tap(); await sleep(500);
-      const m = await page.evaluate(() => { const st = document.querySelector('#stage').getBoundingClientRect(); const p = document.querySelector('#more-pop'); const b = p.getBoundingClientRect(); const items = [...p.querySelectorAll('button')].map((e) => { const r = e.getBoundingClientRect(); const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return { t: e.innerText.trim() || e.getAttribute('aria-label'), w: Math.round(r.width), h: Math.round(r.height), hit: !!top && (e.contains(top) || top.contains(e)), inView: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, clip: e.scrollWidth - e.clientWidth }; }); return { vis: !p.hidden && b.width > 0, pop: [b.x, b.y, b.right, b.bottom].map(Math.round), stage: [st.x, st.y, st.right, st.bottom].map(Math.round), items, scroll: p.scrollHeight - p.clientHeight }; });
+      const m = await page.evaluate(() => { const st = document.querySelector('#stage').getBoundingClientRect(); const p = document.querySelector('#more-pop'); const b = p.getBoundingClientRect(); const items = [...p.querySelectorAll('button')].filter((e) => e.getBoundingClientRect().width > 0).map((e) => { const r = e.getBoundingClientRect(); const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return { t: e.innerText.trim() || e.getAttribute('aria-label'), w: Math.round(r.width), h: Math.round(r.height), hit: !!top && (e.contains(top) || top.contains(e)), inView: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, clip: e.scrollWidth - e.clientWidth }; }); return { vis: !p.hidden && b.width > 0, pop: [b.x, b.y, b.right, b.bottom].map(Math.round), stage: [st.x, st.y, st.right, st.bottom].map(Math.round), items, scroll: p.scrollHeight - p.clientHeight }; });
       data.menu[`${name}-p${pass}`] = m; if (pass === 1) await page.screenshot({ path: path.join(CAP, `menu-mas-${name}.png`) });
       t.ok(m.vis && m.pop[0] >= m.stage[0] && m.pop[2] <= m.stage[2] && m.pop[1] >= m.stage[1] && m.pop[3] <= m.stage[3], `${W} el menú abre dentro del visor`, { pop: m.pop, stage: m.stage });
       t.ok(m.items.length >= 6 && m.items.every((i) => i.hit && i.inView && i.h >= 44 && i.w >= 44), `${W} todas las opciones (${m.items.map((i) => i.t).join(', ')}) reciben el toque y miden 44 px o más`, m.items);
@@ -231,8 +228,8 @@ await sec('menu', async () => {
       await page.locator('#more-pop [data-view="auto_rotate"]').tap(); await sleep(400); if (!(await page.locator('#more-pop').isVisible())) { await page.locator('#more-btn').tap(); await sleep(300); }
       const r2 = await sw('#more-pop [data-view="auto_rotate"]');
       await page.locator('#hotspots-switch').tap(); await sleep(500); if (!(await page.locator('#more-pop').isVisible())) { await page.locator('#more-btn').tap(); await sleep(300); }
-      const k2 = await sw('#hotspots-switch'); const n2 = await page.evaluate(() => window.__kz.hotspots().filter((x) => !x.hidden).length);
-      t.ok(k1 === 'true' && n1 === 5 && k2 === 'false' && n2 === 0, `${W} el interruptor Key features prende y apaga los puntos`, { k1, n1, k2, n2 });
+      await sleep(900); const k2 = await sw('#hotspots-switch'); const n2 = await page.evaluate(() => [...document.querySelectorAll('.hotspot')].filter((e) => getComputedStyle(e).opacity !== '0' && getComputedStyle(e).visibility !== 'hidden' && e.getBoundingClientRect().width > 0).length); const kz2 = await page.evaluate(() => ({ on: window.__kz.hotspotsOn, list: window.__kz.hotspots() }));
+      t.ok(k1 === 'true' && n1 === 5 && k2 === 'false' && n2 === 0, `${W} el interruptor Key features prende y apaga los puntos`, { k1, n1, k2, n2, kz2 });
       t.ok(r1 === 'true' && dist(pa.slice(0, 3), pb.slice(0, 3)) > 0.05 && r2 === 'false', `${W} el interruptor Rotate automatically prende (la cámara gira) y apaga`, { r1, r2, pa, pb });
       // cerrar tocando afuera o el botón
       if (await page.locator('#more-pop').isVisible()) { await page.locator('#more-btn').tap(); await sleep(400); }

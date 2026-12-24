@@ -1,0 +1,1237 @@
+{
+ "fin-escritorio": {
+  "s0": {
+   "s": "idle",
+   "p": [
+    15.15,
+    6.01,
+    -19.52,
+    3.18,
+    1.61,
+    -0.36
+   ],
+   "act": [
+    "overview"
+   ],
+   "btn": "See it in action",
+   "hud": false,
+   "live": "€42,700"
+  },
+  "done": {
+   "s": "done",
+   "p": [
+    15.65,
+    6.16,
+    19.99,
+    1.27,
+    0.88,
+    -3.02
+   ],
+   "act": [],
+   "btn": "Play again",
+   "hud": true,
+   "live": "€42,700 | Sequence finished: the body is empty."
+  },
+  "esc": {
+   "s": "done",
+   "p": [
+    15.65,
+    6.16,
+    19.99,
+    1.27,
+    0.88,
+    -3.02
+   ],
+   "act": [],
+   "btn": "Play again",
+   "hud": true,
+   "live": "€42,700 | Sequence finished: the body is empty."
+  },
+  "esc2": {
+   "s": "done",
+   "p": [
+    15.65,
+    6.16,
+    19.99,
+    1.27,
+    0.88,
+    -3.02
+   ],
+   "act": [],
+   "btn": "Play again",
+   "hud": true,
+   "live": "€42,700 | Sequence finished: the body is empty."
+  },
+  "cam": {
+   "s": "done",
+   "p": [
+    15.15,
+    6.01,
+    -19.52,
+    3.18,
+    1.61,
+    -0.36
+   ],
+   "act": [
+    "overview"
+   ],
+   "btn": "Play again",
+   "hud": true,
+   "live": "€42,700 | Sequence finished: the body is empty."
+  },
+  "again": {
+   "s": "playing",
+   "p": [
+    6.15,
+    16.39,
+    -12.13,
+    0.43,
+    1.89,
+    -0.53
+   ],
+   "act": [],
+   "btn": "Stop",
+   "hud": true,
+   "live": "€42,700 | Unloading sequence started: the trailer pushes out 22 m³ in two stages."
+  },
+  "stop": {
+   "s": "idle",
+   "p": [
+    15.15,
+    6.01,
+    -19.52,
+    3.18,
+    1.61,
+    -0.36
+   ],
+   "act": [
+    "overview"
+   ],
+   "btn": "See it in action",
+   "hud": false,
+   "live": "€42,700 | Sequence stopped."
+  }
+ },
+ "fin-escritorio-2": {
+  "s0": {
+   "s": "idle",
+   "p": [
+    15.15,
+    6.01,
+    -19.52,
+    3.18,
+    1.61,
+    -0.36
+   ],
+   "act": [
+    "overview"
+   ],
+   "btn": "See it in action",
+   "hud": false,
+   "live": "€42,700"
+  },
+  "done": {
+   "s": "done",
+   "p": [
+    15.65,
+    6.16,
+    19.99,
+    1.27,
+    0.88,
+    -3.02
+   ],
+   "act": [],
+   "btn": "Play again",
+   "hud": true,
+   "live": "€42,700 | Sequence finished: the body is empty."
+  },
+  "esc": {
+   "s": "done",
+   "p": [
+    15.65,
+    6.16,
+    19.99,
+    1.27,
+    0.88,
+    -3.02
+   ],
+   "act": [],
+   "btn": "Play again",
+   "hud": true,
+   "live": "€42,700 | Sequence finished: the body is empty."
+  },
+  "esc2": {
+   "s": "done",
+   "p": [
+    15.65,
+    6.16,
+    19.99,
+    1.27,
+    0.88,
+    -3.02
+   ],
+   "act": [],
+   "btn": "Play again",
+   "hud": true,
+   "live": "€42,700 | Sequence finished: the body is empty."
+  },
+  "cam": {
+   "s": "done",
+   "p": [
+    15.15,
+    6.01,
+    -19.52,
+    3.18,
+    1.61,
+    -0.36
+   ],
+   "act": [
+    "overview"
+   ],
+   "btn": "Play again",
+   "hud": true,
+   "live": "€42,700 | Sequence finished: the body is empty."
+  },
+  "again": {
+   "s": "playing",
+   "p": [
+    5,
+    18.67,
+    -13.11,
+    0.13,
+    1.82,
+    -0.69
+   ],
+   "act": [],
+   "btn": "Stop",
+   "hud": true,
+   "live": "€42,700 | Unloading sequence started: the trailer pushes out 22 m³ in two stages."
+  },
+  "stop": {
+   "s": "idle",
+   "p": [
+    15.15,
+    6.01,
+    -19.52,
+    3.18,
+    1.61,
+    -0.36
+   ],
+   "act": [
+    "overview"
+   ],
+   "btn": "See it in action",
+   "hud": false,
+   "live": "€42,700 | Sequence stopped."
+  }
+ },
+ "fin-celular": {
+  "s0": {
+   "s": "idle",
+   "p": [
+    13.86,
+    5.45,
+    -17.36,
+    3.23,
+    1.55,
+    -0.34
+   ],
+   "act": [
+    "overview"
+   ],
+   "btn": "See it in action",
+   "hud": false,
+   "live": "€42,700"
+  },
+  "done": {
+   "s": "done",
+   "p": [
+    14.37,
+    5.56,
+    17.64,
+    1.42,
+    0.81,
+    -3.09
+   ],
+   "act": [],
+   "btn": "Play again",
+   "hud": true,
+   "live": "€42,700 | Sequence finished: the body is empty."
+  },
+  "esc": {
+   "s": "done",
+   "p": [
+    14.37,
+    5.56,
+    17.64,
+    1.42,
+    0.81,
+    -3.09
+   ],
+   "act": [],
+   "btn": "Play again",
+   "hud": true,
+   "live": "€42,700 | Sequence finished: the body is empty."
+  },
+  "esc2": {
+   "s": "done",
+   "p": [
+    14.37,
+    5.56,
+    17.64,
+    1.42,
+    0.81,
+    -3.09
+   ],
+   "act": [],
+   "btn": "Play again",
+   "hud": true,
+   "live": "€42,700 | Sequence finished: the body is empty."
+  },
+  "cam": {
+   "s": "done",
+   "p": [
+    13.86,
+    5.45,
+    -17.36,
+    3.23,
+    1.55,
+    -0.34
+   ],
+   "act": [
+    "overview"
+   ],
+   "btn": "Play again",
+   "hud": true,
+   "live": "€42,700 | Sequence finished: the body is empty."
+  },
+  "again": {
+   "s": "playing",
+   "p": [
+    -5.19,
+    28.64,
+    -20.06,
+    -2.74,
+    1.12,
+    -2.07
+   ],
+   "act": [],
+   "btn": "Stop",
+   "hud": true,
+   "live": "€42,700 | Unloading sequence started: the trailer pushes out 22 m³ in two stages."
+  },
+  "stop": {
+   "s": "idle",
+   "p": [
+    13.86,
+    5.45,
+    -17.36,
+    3.23,
+    1.55,
+    -0.34
+   ],
+   "act": [
+    "overview"
+   ],
+   "btn": "See it in action",
+   "hud": false,
+   "live": "€42,700 | Sequence stopped."
+  }
+ },
+ "leyenda-320x568-tailgate-1": {
+  "state": "playing",
+  "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   300,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   310,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   320,
+   289
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-320x568-tailgate-2": {
+  "state": "playing",
+  "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   300,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   310,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   320,
+   289
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-320x568-manure_spreader-1": {
+  "state": "playing",
+  "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   300,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   310,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   320,
+   289
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-320x568-manure_spreader-2": {
+  "state": "playing",
+  "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   300,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   310,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   320,
+   289
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-320x568-beet_clamp-1": {
+  "state": "playing",
+  "text": "900 mm conveyor · Clamps up to 3 m high · Hydraulic drive",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   300,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   310,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   320,
+   289
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-320x568-beet_clamp-2": {
+  "state": "playing",
+  "text": "900 mm conveyor · Clamps up to 3 m high · Hydraulic drive",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   300,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   310,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   320,
+   289
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-320x568-reloading_auger-1": {
+  "state": "playing",
+  "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   300,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   310,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   320,
+   289
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-320x568-reloading_auger-2": {
+  "state": "playing",
+  "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   300,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   310,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   320,
+   289
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-568x320-tailgate-1": {
+  "state": "playing",
+  "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+  "vis": true,
+  "r": [
+   118,
+   88,
+   286,
+   124
+  ],
+  "chip": [
+   108,
+   57,
+   278,
+   142
+  ],
+  "stage": [
+   0,
+   47,
+   288,
+   320
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-568x320-tailgate-2": {
+  "state": "playing",
+  "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+  "vis": true,
+  "r": [
+   118,
+   88,
+   286,
+   124
+  ],
+  "chip": [
+   108,
+   57,
+   278,
+   142
+  ],
+  "stage": [
+   0,
+   47,
+   288,
+   320
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-568x320-manure_spreader-1": {
+  "state": "playing",
+  "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+  "vis": true,
+  "r": [
+   118,
+   88,
+   286,
+   112
+  ],
+  "chip": [
+   108,
+   57,
+   278,
+   130
+  ],
+  "stage": [
+   0,
+   47,
+   288,
+   320
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-568x320-manure_spreader-2": {
+  "state": "playing",
+  "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+  "vis": true,
+  "r": [
+   118,
+   88,
+   286,
+   112
+  ],
+  "chip": [
+   108,
+   57,
+   278,
+   130
+  ],
+  "stage": [
+   0,
+   47,
+   288,
+   320
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-568x320-beet_clamp-1": {
+  "state": "playing",
+  "text": "900 mm conveyor · Clamps up to 3 m high · Hydraulic drive",
+  "vis": true,
+  "r": [
+   118,
+   88,
+   286,
+   112
+  ],
+  "chip": [
+   108,
+   57,
+   278,
+   130
+  ],
+  "stage": [
+   0,
+   47,
+   288,
+   320
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-568x320-beet_clamp-2": {
+  "state": "playing",
+  "text": "900 mm conveyor · Clamps up to 3 m high · Hydraulic drive",
+  "vis": true,
+  "r": [
+   118,
+   88,
+   286,
+   112
+  ],
+  "chip": [
+   108,
+   57,
+   278,
+   130
+  ],
+  "stage": [
+   0,
+   47,
+   288,
+   320
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-568x320-reloading_auger-1": {
+  "state": "playing",
+  "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+  "vis": true,
+  "r": [
+   118,
+   88,
+   286,
+   112
+  ],
+  "chip": [
+   108,
+   57,
+   278,
+   130
+  ],
+  "stage": [
+   0,
+   47,
+   288,
+   320
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-568x320-reloading_auger-2": {
+  "state": "playing",
+  "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+  "vis": true,
+  "r": [
+   118,
+   88,
+   286,
+   112
+  ],
+  "chip": [
+   108,
+   57,
+   278,
+   130
+  ],
+  "stage": [
+   0,
+   47,
+   288,
+   320
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-390x844-tailgate-1": {
+  "state": "playing",
+  "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   370,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   380,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   390,
+   361
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-390x844-tailgate-2": {
+  "state": "playing",
+  "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   370,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   380,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   390,
+   361
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-390x844-manure_spreader-1": {
+  "state": "playing",
+  "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+  "vis": true,
+  "r": [
+   118,
+   85,
+   370,
+   109
+  ],
+  "chip": [
+   108,
+   67,
+   380,
+   127
+  ],
+  "stage": [
+   0,
+   57,
+   390,
+   361
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-390x844-manure_spreader-2": {
+  "state": "playing",
+  "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+  "vis": true,
+  "r": [
+   118,
+   85,
+   370,
+   109
+  ],
+  "chip": [
+   108,
+   67,
+   380,
+   127
+  ],
+  "stage": [
+   0,
+   57,
+   390,
+   361
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-390x844-beet_clamp-1": {
+  "state": "playing",
+  "text": "900 mm conveyor · Clamps up to 3 m high · Hydraulic drive",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   370,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   380,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   390,
+   361
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-390x844-beet_clamp-2": {
+  "state": "playing",
+  "text": "900 mm conveyor · Clamps up to 3 m high · Hydraulic drive",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   370,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   380,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   390,
+   361
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-390x844-reloading_auger-1": {
+  "state": "playing",
+  "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   370,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   380,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   390,
+   361
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-390x844-reloading_auger-2": {
+  "state": "playing",
+  "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   370,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   380,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   390,
+   361
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-360x740-tailgate-1": {
+  "state": "playing",
+  "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   340,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   350,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   360,
+   323
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-360x740-tailgate-2": {
+  "state": "playing",
+  "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   340,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   350,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   360,
+   323
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-360x740-manure_spreader-1": {
+  "state": "playing",
+  "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   340,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   350,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   360,
+   323
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-360x740-manure_spreader-2": {
+  "state": "playing",
+  "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   340,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   350,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   360,
+   323
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-360x740-beet_clamp-1": {
+  "state": "playing",
+  "text": "900 mm conveyor · Clamps up to 3 m high · Hydraulic drive",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   340,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   350,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   360,
+   323
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-360x740-beet_clamp-2": {
+  "state": "playing",
+  "text": "900 mm conveyor · Clamps up to 3 m high · Hydraulic drive",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   340,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   350,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   360,
+   323
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-360x740-reloading_auger-1": {
+  "state": "playing",
+  "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   340,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   350,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   360,
+   323
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ },
+ "leyenda-360x740-reloading_auger-2": {
+  "state": "playing",
+  "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+  "vis": true,
+  "r": [
+   118,
+   98,
+   340,
+   122
+  ],
+  "chip": [
+   108,
+   67,
+   350,
+   140
+  ],
+  "stage": [
+   0,
+   57,
+   360,
+   323
+  ],
+  "clipW": 0,
+  "clipH": 0,
+  "fs": "10px",
+  "onBtn": false,
+  "onFab": true
+ }
+}

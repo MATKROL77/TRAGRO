@@ -1,0 +1,353 @@
+{
+  "name": "14-atajos-campos",
+  "checks": 68,
+  "failed": 20,
+  "seconds": 225,
+  "fails": [
+    {
+      "label": "(1) tecla «h» escribiendo en prod-distance_km: no dispara ningún atajo — cambió: hot, hotBtn",
+      "detail": {
+        "ch": [
+          "hot",
+          "hotBtn"
+        ],
+        "antes": {
+          "hot": false,
+          "hotBtn": "false"
+        },
+        "despues": {
+          "hot": true,
+          "hotBtn": "true"
+        },
+        "v0": "15.5",
+        "v1": "15.5"
+      }
+    },
+    {
+      "label": "(1) tecla «d» escribiendo en prod-distance_km: no dispara ningún atajo — cambió: dims",
+      "detail": {
+        "ch": [
+          "dims"
+        ],
+        "antes": {
+          "dims": "false"
+        },
+        "despues": {
+          "dims": "true"
+        },
+        "v0": "15.5",
+        "v1": "15.5"
+      }
+    },
+    {
+      "label": "(1) tecla «t» escribiendo en prod-distance_km: no dispara ningún atajo — cambió: tractor",
+      "detail": {
+        "ch": [
+          "tractor"
+        ],
+        "antes": {
+          "tractor": "true"
+        },
+        "despues": {
+          "tractor": "false"
+        },
+        "v0": "15.5",
+        "v1": "15.5"
+      }
+    },
+    {
+      "label": "(1) tecla «3» escribiendo en prod-distance_km: no dispara ningún atajo — cambió: preset",
+      "detail": {
+        "ch": [
+          "preset"
+        ],
+        "antes": {
+          "preset": "overview"
+        },
+        "despues": {
+          "preset": "rear"
+        },
+        "v0": "15.5",
+        "v1": "15.5"
+      }
+    },
+    {
+      "label": "(1) tecla «a» escribiendo en prod-distance_km: no dispara ningún atajo — cambió: preset, act",
+      "detail": {
+        "ch": [
+          "preset",
+          "act"
+        ],
+        "antes": {
+          "preset": "overview",
+          "act": "idle"
+        },
+        "despues": {
+          "preset": null,
+          "act": "playing"
+        },
+        "v0": "15.5",
+        "v1": "15.5"
+      }
+    },
+    {
+      "label": "(1) tecla «h» escribiendo en prod-hours: no dispara ningún atajo — cambió: hot, hotBtn",
+      "detail": {
+        "ch": [
+          "hot",
+          "hotBtn"
+        ],
+        "antes": {
+          "hot": false,
+          "hotBtn": "false"
+        },
+        "despues": {
+          "hot": true,
+          "hotBtn": "true"
+        },
+        "v0": "10",
+        "v1": "10"
+      }
+    },
+    {
+      "label": "(1) tecla «d» escribiendo en prod-hours: no dispara ningún atajo — cambió: dims",
+      "detail": {
+        "ch": [
+          "dims"
+        ],
+        "antes": {
+          "dims": "false"
+        },
+        "despues": {
+          "dims": "true"
+        },
+        "v0": "10",
+        "v1": "10"
+      }
+    },
+    {
+      "label": "(1) tecla «t» escribiendo en prod-hours: no dispara ningún atajo — cambió: tractor",
+      "detail": {
+        "ch": [
+          "tractor"
+        ],
+        "antes": {
+          "tractor": "true"
+        },
+        "despues": {
+          "tractor": "false"
+        },
+        "v0": "10",
+        "v1": "10"
+      }
+    },
+    {
+      "label": "(1) tecla «3» escribiendo en prod-hours: no dispara ningún atajo — cambió: preset",
+      "detail": {
+        "ch": [
+          "preset"
+        ],
+        "antes": {
+          "preset": "overview"
+        },
+        "despues": {
+          "preset": "rear"
+        },
+        "v0": "10",
+        "v1": "10"
+      }
+    },
+    {
+      "label": "(1) tecla «a» escribiendo en prod-hours: no dispara ningún atajo — cambió: preset, act",
+      "detail": {
+        "ch": [
+          "preset",
+          "act"
+        ],
+        "antes": {
+          "preset": "overview",
+          "act": "idle"
+        },
+        "despues": {
+          "preset": null,
+          "act": "playing"
+        },
+        "v0": "10",
+        "v1": "10"
+      }
+    },
+    {
+      "label": "(2) tecla «h» escribiendo en prod-distance_km: no dispara ningún atajo — cambió: hot, hotBtn",
+      "detail": {
+        "ch": [
+          "hot",
+          "hotBtn"
+        ],
+        "antes": {
+          "hot": false,
+          "hotBtn": "false"
+        },
+        "despues": {
+          "hot": true,
+          "hotBtn": "true"
+        },
+        "v0": "15.5",
+        "v1": "15.5"
+      }
+    },
+    {
+      "label": "(2) tecla «d» escribiendo en prod-distance_km: no dispara ningún atajo — cambió: dims",
+      "detail": {
+        "ch": [
+          "dims"
+        ],
+        "antes": {
+          "dims": "false"
+        },
+        "despues": {
+          "dims": "true"
+        },
+        "v0": "15.5",
+        "v1": "15.5"
+      }
+    },
+    {
+      "label": "(2) tecla «t» escribiendo en prod-distance_km: no dispara ningún atajo — cambió: tractor",
+      "detail": {
+        "ch": [
+          "tractor"
+        ],
+        "antes": {
+          "tractor": "true"
+        },
+        "despues": {
+          "tractor": "false"
+        },
+        "v0": "15.5",
+        "v1": "15.5"
+      }
+    },
+    {
+      "label": "(2) tecla «3» escribiendo en prod-distance_km: no dispara ningún atajo — cambió: preset",
+      "detail": {
+        "ch": [
+          "preset"
+        ],
+        "antes": {
+          "preset": "overview"
+        },
+        "despues": {
+          "preset": "rear"
+        },
+        "v0": "15.5",
+        "v1": "15.5"
+      }
+    },
+    {
+      "label": "(2) tecla «a» escribiendo en prod-distance_km: no dispara ningún atajo — cambió: preset, act",
+      "detail": {
+        "ch": [
+          "preset",
+          "act"
+        ],
+        "antes": {
+          "preset": "overview",
+          "act": "idle"
+        },
+        "despues": {
+          "preset": null,
+          "act": "playing"
+        },
+        "v0": "15.5",
+        "v1": "15.5"
+      }
+    },
+    {
+      "label": "(2) tecla «h» escribiendo en prod-hours: no dispara ningún atajo — cambió: hot, hotBtn",
+      "detail": {
+        "ch": [
+          "hot",
+          "hotBtn"
+        ],
+        "antes": {
+          "hot": false,
+          "hotBtn": "false"
+        },
+        "despues": {
+          "hot": true,
+          "hotBtn": "true"
+        },
+        "v0": "10",
+        "v1": "10"
+      }
+    },
+    {
+      "label": "(2) tecla «d» escribiendo en prod-hours: no dispara ningún atajo — cambió: dims",
+      "detail": {
+        "ch": [
+          "dims"
+        ],
+        "antes": {
+          "dims": "false"
+        },
+        "despues": {
+          "dims": "true"
+        },
+        "v0": "10",
+        "v1": "10"
+      }
+    },
+    {
+      "label": "(2) tecla «t» escribiendo en prod-hours: no dispara ningún atajo — cambió: tractor",
+      "detail": {
+        "ch": [
+          "tractor"
+        ],
+        "antes": {
+          "tractor": "true"
+        },
+        "despues": {
+          "tractor": "false"
+        },
+        "v0": "10",
+        "v1": "10"
+      }
+    },
+    {
+      "label": "(2) tecla «3» escribiendo en prod-hours: no dispara ningún atajo — cambió: preset",
+      "detail": {
+        "ch": [
+          "preset"
+        ],
+        "antes": {
+          "preset": "overview"
+        },
+        "despues": {
+          "preset": "rear"
+        },
+        "v0": "10",
+        "v1": "10"
+      }
+    },
+    {
+      "label": "(2) tecla «a» escribiendo en prod-hours: no dispara ningún atajo — cambió: preset, act",
+      "detail": {
+        "ch": [
+          "preset",
+          "act"
+        ],
+        "antes": {
+          "preset": "overview",
+          "act": "idle"
+        },
+        "despues": {
+          "preset": null,
+          "act": "playing"
+        },
+        "v0": "10",
+        "v1": "10"
+      }
+    }
+  ],
+  "notes": []
+}

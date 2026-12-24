@@ -1,0 +1,994 @@
+{
+ "campos1": [
+  {
+   "id": "prod-distance_km",
+   "type": "range",
+   "im": null,
+   "v": "3"
+  },
+  {
+   "id": "prod-speed_kmh",
+   "type": "range",
+   "im": null,
+   "v": "20"
+  },
+  {
+   "id": "prod-load_min",
+   "type": "range",
+   "im": null,
+   "v": "6"
+  },
+  {
+   "id": "prod-unload_min",
+   "type": "range",
+   "im": null,
+   "v": "3"
+  },
+  {
+   "id": "prod-density_kg_m3",
+   "type": "range",
+   "im": null,
+   "v": "700"
+  },
+  {
+   "id": "prod-hours",
+   "type": "range",
+   "im": null,
+   "v": "10"
+  }
+ ],
+ "prod-distance_km-h-1": {
+  "ch": [
+   "hot",
+   "hotBtn"
+  ],
+  "v0": "15.5",
+  "v1": "15.5",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  },
+  "s1": {
+   "hot": true,
+   "hotBtn": "true",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  }
+ },
+ "prod-distance_km-d-1": {
+  "ch": [
+   "dims"
+  ],
+  "v0": "15.5",
+  "v1": "15.5",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "true",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  }
+ },
+ "prod-distance_km-t-1": {
+  "ch": [
+   "tractor"
+  ],
+  "v0": "15.5",
+  "v1": "15.5",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "false",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  }
+ },
+ "prod-distance_km-3-1": {
+  "ch": [
+   "preset"
+  ],
+  "v0": "15.5",
+  "v1": "15.5",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "rear",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  }
+ },
+ "prod-distance_km-a-1": {
+  "ch": [
+   "preset",
+   "act"
+  ],
+  "v0": "15.5",
+  "v1": "15.5",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": null,
+   "act": "playing",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  }
+ },
+ "prod-distance_km-r-1": {
+  "ch": [],
+  "v0": "15.5",
+  "v1": "15.5",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  }
+ },
+ "prod-distance_km-k-1": {
+  "ch": [],
+  "v0": "15.5",
+  "v1": "15.5",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  }
+ },
+ "prod-hours-h-1": {
+  "ch": [
+   "hot",
+   "hotBtn"
+  ],
+  "v0": "10",
+  "v1": "10",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  },
+  "s1": {
+   "hot": true,
+   "hotBtn": "true",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  }
+ },
+ "prod-hours-d-1": {
+  "ch": [
+   "dims"
+  ],
+  "v0": "10",
+  "v1": "10",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "true",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  }
+ },
+ "prod-hours-t-1": {
+  "ch": [
+   "tractor"
+  ],
+  "v0": "10",
+  "v1": "10",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "false",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  }
+ },
+ "prod-hours-3-1": {
+  "ch": [
+   "preset"
+  ],
+  "v0": "10",
+  "v1": "10",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "rear",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  }
+ },
+ "prod-hours-a-1": {
+  "ch": [
+   "preset",
+   "act"
+  ],
+  "v0": "10",
+  "v1": "10",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": null,
+   "act": "playing",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  }
+ },
+ "prod-hours-r-1": {
+  "ch": [],
+  "v0": "10",
+  "v1": "10",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  }
+ },
+ "prod-hours-k-1": {
+  "ch": [],
+  "v0": "10",
+  "v1": "10",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  }
+ },
+ "campos2": [
+  {
+   "id": "prod-distance_km",
+   "type": "range",
+   "im": null,
+   "v": "3"
+  },
+  {
+   "id": "prod-speed_kmh",
+   "type": "range",
+   "im": null,
+   "v": "20"
+  },
+  {
+   "id": "prod-load_min",
+   "type": "range",
+   "im": null,
+   "v": "6"
+  },
+  {
+   "id": "prod-unload_min",
+   "type": "range",
+   "im": null,
+   "v": "3"
+  },
+  {
+   "id": "prod-density_kg_m3",
+   "type": "range",
+   "im": null,
+   "v": "700"
+  },
+  {
+   "id": "prod-hours",
+   "type": "range",
+   "im": null,
+   "v": "10"
+  }
+ ],
+ "prod-distance_km-h-2": {
+  "ch": [
+   "hot",
+   "hotBtn"
+  ],
+  "v0": "15.5",
+  "v1": "15.5",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  },
+  "s1": {
+   "hot": true,
+   "hotBtn": "true",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  }
+ },
+ "prod-distance_km-d-2": {
+  "ch": [
+   "dims"
+  ],
+  "v0": "15.5",
+  "v1": "15.5",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "true",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  }
+ },
+ "prod-distance_km-t-2": {
+  "ch": [
+   "tractor"
+  ],
+  "v0": "15.5",
+  "v1": "15.5",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "false",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  }
+ },
+ "prod-distance_km-3-2": {
+  "ch": [
+   "preset"
+  ],
+  "v0": "15.5",
+  "v1": "15.5",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "rear",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  }
+ },
+ "prod-distance_km-a-2": {
+  "ch": [
+   "preset",
+   "act"
+  ],
+  "v0": "15.5",
+  "v1": "15.5",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": null,
+   "act": "playing",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  }
+ },
+ "prod-distance_km-r-2": {
+  "ch": [],
+  "v0": "15.5",
+  "v1": "15.5",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  }
+ },
+ "prod-distance_km-k-2": {
+  "ch": [],
+  "v0": "15.5",
+  "v1": "15.5",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-distance_km",
+   "toast": []
+  }
+ },
+ "prod-hours-h-2": {
+  "ch": [
+   "hot",
+   "hotBtn"
+  ],
+  "v0": "10",
+  "v1": "10",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  },
+  "s1": {
+   "hot": true,
+   "hotBtn": "true",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  }
+ },
+ "prod-hours-d-2": {
+  "ch": [
+   "dims"
+  ],
+  "v0": "10",
+  "v1": "10",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "true",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  }
+ },
+ "prod-hours-t-2": {
+  "ch": [
+   "tractor"
+  ],
+  "v0": "10",
+  "v1": "10",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "false",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  }
+ },
+ "prod-hours-3-2": {
+  "ch": [
+   "preset"
+  ],
+  "v0": "10",
+  "v1": "10",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "rear",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  }
+ },
+ "prod-hours-a-2": {
+  "ch": [
+   "preset",
+   "act"
+  ],
+  "v0": "10",
+  "v1": "10",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": null,
+   "act": "playing",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  }
+ },
+ "prod-hours-r-2": {
+  "ch": [],
+  "v0": "10",
+  "v1": "10",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  }
+ },
+ "prod-hours-k-2": {
+  "ch": [],
+  "v0": "10",
+  "v1": "10",
+  "s0": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  },
+  "s1": {
+   "hot": false,
+   "hotBtn": "false",
+   "dims": "false",
+   "tractor": "true",
+   "preset": "overview",
+   "act": "idle",
+   "total": 63900,
+   "sel": "{\"model\":\"TZP-35\",\"rear_unit\":\"manure_spreader\",\"shaft_set\":true,\"extensions\":false,\"cover\":\"guides\",\"tyres\":\"560_60_r22_5\",\"suspension\":\"leaf\",\"steering_axle\":false}",
+   "scene": "Field",
+   "focus": "prod-hours",
+   "toast": []
+  }
+ }
+}

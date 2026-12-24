@@ -1,0 +1,32 @@
+{
+  "name": "100-aleatorio-a",
+  "checks": 902,
+  "failed": 0,
+  "seconds": 77,
+  "fails": [],
+  "notes": [
+    {
+      "text": "A: tiempo extra hasta que el precio animado en pantalla llega al valor final (ms, además de los ~0,5 s de espera fija)",
+      "data": {
+        "muestras": 50,
+        "nuncaLlego": 0,
+        "mediana": 141,
+        "p95": 478,
+        "max": 575
+      }
+    },
+    {
+      "text": "A: configuraciones distintas alcanzadas",
+      "data": 49
+    },
+    {
+      "text": "A: casos en que solo difiere el juego de cardanes (pedido con equipo sin toma de fuerza)",
+      "data": 9
+    },
+    {
+      "text": "A: memoria JS usada tras 300 cambios (MB)",
+      "data": 68
+    }
+  ],
+  "seed": 20261224
+}

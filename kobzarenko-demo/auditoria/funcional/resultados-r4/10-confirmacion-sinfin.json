@@ -1,0 +1,109 @@
+{
+  "name": "10-confirmacion-sinfin",
+  "checks": 80,
+  "failed": 4,
+  "seconds": 383,
+  "fails": [
+    {
+      "label": "[sinfín TZP-22 escritorio] Escape con la secuencia terminada vuelve a la vista de partida",
+      "detail": {
+        "z": {
+          "state": "done",
+          "pose": [
+            15.65,
+            6.16,
+            19.99,
+            1.27,
+            0.88,
+            -3.02
+          ],
+          "act": []
+        },
+        "p0": [
+          15.15,
+          6.01,
+          -19.52,
+          3.18,
+          1.61,
+          -0.36
+        ]
+      }
+    },
+    {
+      "label": "[sinfín TZP-46 escritorio] Escape con la secuencia terminada vuelve a la vista de partida",
+      "detail": {
+        "z": {
+          "state": "done",
+          "pose": [
+            18.83,
+            6.48,
+            22.25,
+            2.35,
+            0.43,
+            -4.13
+          ],
+          "act": []
+        },
+        "p0": [
+          18.81,
+          6.57,
+          -22.91,
+          4.66,
+          1.38,
+          -0.26
+        ]
+      }
+    },
+    {
+      "label": "[sinfín TZP-22 celular] Escape con la secuencia terminada vuelve a la vista de partida",
+      "detail": {
+        "z": {
+          "state": "done",
+          "pose": [
+            14.37,
+            5.56,
+            17.64,
+            1.42,
+            0.81,
+            -3.09
+          ],
+          "act": []
+        },
+        "p0": [
+          13.86,
+          5.45,
+          -17.36,
+          3.23,
+          1.55,
+          -0.34
+        ]
+      }
+    },
+    {
+      "label": "[sinfín TZP-46 celular] Escape con la secuencia terminada vuelve a la vista de partida",
+      "detail": {
+        "z": {
+          "state": "done",
+          "pose": [
+            18.13,
+            6.1,
+            20.89,
+            2.47,
+            0.36,
+            -4.18
+          ],
+          "act": []
+        },
+        "p0": [
+          18.14,
+          6.23,
+          -21.73,
+          4.71,
+          1.31,
+          -0.24
+        ]
+      }
+    }
+  ],
+  "notes": []
+}
