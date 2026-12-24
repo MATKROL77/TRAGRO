@@ -378,7 +378,7 @@ async function desktop(browser) {
     await settle(page, 2500);
     const fin = await page.evaluate(() => ({ state: window.__kz.action.state, hud: document.querySelector('#action-hud .ah-main')?.textContent ?? '', f: window.__kz.frame(), col: window.__kz.collisions() }));
     const inside = fin.f && fin.f.subject[0] >= fin.f.free[0] - 2 && fin.f.subject[1] >= fin.f.free[1] - 2 && fin.f.subject[2] <= fin.f.free[2] + 2 && fin.f.subject[3] <= fin.f.free[3] + 2;
-    check(fin.state === 'done' && fin.hud.includes(CFG.ui.action.units?.[unit]?.done ?? CFG.ui.action.phase_done) && fin.f?.preset === 'overview' && inside && JSON.stringify(fin.col) === '[]', `fin de la secuencia con ${unit}: terminada, vista restaurada y todo dentro del área libre${inside ? '' : ' — ' + JSON.stringify(fin.f)}`);
+    check(fin.state === 'done' && fin.hud.includes(CFG.ui.action.units?.[unit]?.done ?? CFG.ui.action.phase_done) && fin.f?.preset === (unit === 'reloading_auger' ? null : 'overview') && inside && JSON.stringify(fin.col) === '[]', `fin de la secuencia con ${unit}: terminada, vista de llegada (con sinfín, desde el costado libre) y todo dentro del área libre${inside ? '' : ' — ' + JSON.stringify(fin.f)}`);
     if (unit === 'tailgate') await page.screenshot({ path: `${shots}/desktop-17-accion-fin.jpg`, quality: 82 });
     await page.evaluate(() => window.__kz.action.stop());
   }
@@ -443,7 +443,7 @@ async function desktop(browser) {
   await settle(page, 3000);
   const z2 = (await page.evaluate(() => window.__kz.pose()))[2];
   check(z0 * z2 > 0, `sinfín: al cortar la cámara vuelve a la vista de partida (z ${Number(z2).toFixed(1)})`);
-  await page.evaluate(() => window.__kz.set({ model: 'TZP-35-3', rear_unit: 'tailgate', shaft_set: false }));
+  await page.evaluate(() => window.__kz.set({ model: 'TZP-39', rear_unit: 'tailgate', shaft_set: false }));
   await idle(page);
 
   // Esparcidor: el conjunto avanza mientras esparce y vuelve al cortar
