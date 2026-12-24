@@ -1,0 +1,284 @@
+{
+ "f201": {
+  "tecla D (cotas)#1": {
+   "s0": {
+    "state": "playing",
+    "time": 3.6497999999999995
+   },
+   "s1": {
+    "state": "playing",
+    "time": 7.7162999999999995,
+    "live": "€55,500 | Unloading sequence started: the trailer pushes out 40 m³ in two stages."
+   },
+   "extra": {
+    "dims": {
+     "ls": [
+      "L 11.60 m",
+      "W 2.70 m",
+      "H 3.57 m",
+      "Body 9.60 m"
+     ],
+     "out": [],
+     "onHud": [],
+     "pairs": [],
+     "dbg": [
+      "Object3D:v",
+      "Object3D:v",
+      "Object3D:v",
+      "Object3D:v",
+      "dims:lines:v"
+     ]
+    }
+   }
+  },
+  "tecla D (cotas)#2": {
+   "s0": {
+    "state": "playing",
+    "time": 3.8831800000000003
+   },
+   "s1": {
+    "state": "playing",
+    "time": 7.882980000000004,
+    "live": "€55,500 | Unloading sequence started: the trailer pushes out 40 m³ in two stages."
+   },
+   "extra": {
+    "dims": {
+     "ls": [
+      "L 11.60 m",
+      "W 2.70 m",
+      "H 3.57 m",
+      "Body 9.60 m"
+     ],
+     "out": [],
+     "onHud": [],
+     "pairs": [],
+     "dbg": [
+      "Object3D:v",
+      "Object3D:v",
+      "Object3D:v",
+      "Object3D:v",
+      "dims:lines:v"
+     ]
+    }
+   }
+  },
+  "botón Dimensions#1": {
+   "s0": {
+    "state": "playing",
+    "time": 3.7664999999999997
+   },
+   "s1": {
+    "state": "playing",
+    "time": 10.3996,
+    "live": "€55,500 | Unloading sequence started: the trailer pushes out 40 m³ in two stages."
+   },
+   "extra": {
+    "dims": {
+     "ls": [
+      "L 11.60 m",
+      "W 2.70 m",
+      "H 3.57 m",
+      "Body 9.60 m"
+     ],
+     "out": [],
+     "onHud": [],
+     "pairs": [],
+     "dbg": [
+      "Object3D:v",
+      "Object3D:v",
+      "Object3D:v",
+      "Object3D:v",
+      "dims:lines:v"
+     ]
+    }
+   }
+  },
+  "botón Dimensions#2": {
+   "s0": {
+    "state": "playing",
+    "time": 3.6998000000000024
+   },
+   "s1": {
+    "state": "playing",
+    "time": 10.433000000000003,
+    "live": "€55,500 | Unloading sequence started: the trailer pushes out 40 m³ in two stages."
+   },
+   "extra": {
+    "dims": {
+     "ls": [
+      "L 11.60 m",
+      "W 2.70 m",
+      "H 3.57 m",
+      "Body 9.60 m"
+     ],
+     "out": [],
+     "onHud": [],
+     "pairs": [],
+     "dbg": [
+      "Object3D:v",
+      "Object3D:v",
+      "Object3D:v",
+      "Object3D:v",
+      "dims:lines:v"
+     ]
+    }
+   }
+  },
+  "Rotate automatically#1": {
+   "s0": {
+    "state": "playing",
+    "time": 3.783199999999997
+   },
+   "s1": {
+    "state": "playing",
+    "time": 15.89929999999999,
+    "live": "€55,500 | Unloading sequence started: the trailer pushes out 40 m³ in two stages."
+   },
+   "extra": {
+    "rot": {
+     "p0": [
+      10.79,
+      11.65,
+      -10.55,
+      2.7,
+      2.1,
+      -0.19
+     ],
+     "pa": [
+      11.16,
+      14.06,
+      -13.02,
+      0.93,
+      1.85,
+      -0.14
+     ],
+     "pb": [
+      11.82,
+      14.06,
+      -12.47,
+      0.93,
+      1.85,
+      -0.14
+     ],
+     "sw": "true",
+     "st": "playing",
+     "preset": null
+    }
+   }
+  },
+  "Rotate automatically#2": {
+   "s0": {
+    "state": "playing",
+    "time": 3.849800000000017
+   },
+   "s1": {
+    "state": "playing",
+    "time": 17.566,
+    "live": "€55,500 | Unloading sequence started: the trailer pushes out 40 m³ in two stages."
+   },
+   "extra": {
+    "rot": {
+     "p0": [
+      10.8,
+      11.67,
+      -10.58,
+      2.68,
+      2.1,
+      -0.19
+     ],
+     "pa": [
+      -12.21,
+      8.79,
+      -34.84,
+      -1.71,
+      0.21,
+      0.51
+     ],
+     "pb": [
+      -10.57,
+      8.79,
+      -35.29,
+      -1.71,
+      0.21,
+      0.51
+     ],
+     "sw": "true",
+     "st": "done",
+     "preset": null
+    }
+   }
+  },
+  "tecla T (tractor)#1": {
+   "s0": {
+    "state": "playing",
+    "time": 3.733100000000006
+   },
+   "s1": {
+    "state": "idle",
+    "time": 0,
+    "live": "€55,500 | Sequence stopped."
+   },
+   "extra": {}
+  },
+  "tecla T (tractor)#2": {
+   "s0": {
+    "state": "playing",
+    "time": 3.7331999999999828
+   },
+   "s1": {
+    "state": "idle",
+    "time": 0,
+    "live": "€55,500 | Sequence stopped."
+   },
+   "extra": {}
+  },
+  "botón Tractor#1": {
+   "s0": {
+    "state": "playing",
+    "time": 3.699799999999988
+   },
+   "s1": {
+    "state": "idle",
+    "time": 0,
+    "live": "€55,500 | Sequence stopped."
+   },
+   "extra": {}
+  },
+  "botón Tractor#2": {
+   "s0": {
+    "state": "playing",
+    "time": 3.733277999999991
+   },
+   "s1": {
+    "state": "idle",
+    "time": 0,
+    "live": "€55,500 | Sequence stopped."
+   },
+   "extra": {}
+  },
+  "calidad High#1": {
+   "s0": {
+    "state": "playing",
+    "time": 3.6831000000000054
+   },
+   "s1": {
+    "state": "idle",
+    "time": 0,
+    "live": "€55,500 | Sequence stopped."
+   },
+   "extra": {}
+  },
+  "calidad High#2": {
+   "s0": {
+    "state": "playing",
+    "time": 3.7997999999999887
+   },
+   "s1": {
+    "state": "idle",
+    "time": 0,
+    "live": "€55,500 | Sequence stopped."
+   },
+   "extra": {}
+  }
+ }
+}

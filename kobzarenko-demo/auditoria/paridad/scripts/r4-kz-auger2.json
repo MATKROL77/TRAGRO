@@ -1,0 +1,14 @@
+[
+["eval","__kz.set({rear_unit:'reloading_auger'}); __kz.step(0); __kz.state()"],["wait",3500],
+["click","#action-btn"],["eval","__kz.action.seek(0.6); ({t:__kz.action.time,ph:__kz.action.phase,p:__kz.pose().map(v=>Math.round(v*10)/10)})"],["shot","16-auger-llegada-1"],["eval","({t:__kz.action.time,ph:__kz.action.phase,p:__kz.pose().map(v=>Math.round(v*10)/10),f:__kz.frame().subject})"],
+["eval","__kz.action.seek(1.6); 1"],["shot","16-auger-llegada-2"],["eval","({t:__kz.action.time,ph:__kz.action.phase,p:__kz.pose().map(v=>Math.round(v*10)/10),f:__kz.frame().subject})"],
+["eval","__kz.action.seek(2.6); 1"],["shot","16-auger-llegada-3"],["eval","({t:__kz.action.time,ph:__kz.action.phase,p:__kz.pose().map(v=>Math.round(v*10)/10),f:__kz.frame().subject})"],
+["key","Escape"],["wait",2000],["eval","({s:__kz.action.state,pre:__kz.frame().preset})"],
+["eval","__kz.set({rear_unit:'tailgate'}); __kz.step(2); __kz.state()"],["wait",2500],
+["click","label[for=opt-cover-guides]"],["wait",2500],["key","7",3500],["shot","13g-inside-lona-guides"],["eval","({st:__kz.state(),pre:__kz.frame().preset,tier:__kz.debug().tier})"],
+["click","label[for=opt-cover-platform]"],["wait",3000],["shot","13g-inside-lona-platform"],
+["click","#action-btn"],["wait",2500],["shot","13g-inside-lona-accion"],["eval","({t:__kz.action.time,pre:__kz.frame().preset})"],["key","Escape"],["wait",1500],
+["click","#more-btn"],["wait",800],["click","role=radio|High"],["wait",6000],["key","Escape"],["wait",1500],["key","7",3500],["shot","13g-inside-lona-high"],["eval","({pre:__kz.frame().preset,tier:__kz.debug().tier})"],
+["key","1",3000],["shot","13a-overview-lona-high"],
+["click","#more-btn"],["wait",800],["click","role=radio|Auto"],["wait",2500],["key","Escape"]
+]

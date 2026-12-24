@@ -1,0 +1,17 @@
+{
+  "name": "10-confirmacion-f201",
+  "checks": 45,
+  "failed": 2,
+  "seconds": 274,
+  "fails": [
+    {
+      "label": "Rotate automatically: Stop la corta igual",
+      "detail": "playing"
+    },
+    {
+      "label": "Rotate automatically (2): la secuencia sigue mientras gira",
+      "detail": "done"
+    }
+  ],
+  "notes": []
+}

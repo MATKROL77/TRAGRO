@@ -1,0 +1,1985 @@
+{
+ "desk-0": {
+  "kz": [
+   "set",
+   "compareCount",
+   "state",
+   "view",
+   "hotspots",
+   "hotspotsOn",
+   "paintProbe",
+   "look",
+   "plan",
+   "camera",
+   "actionRunning",
+   "step",
+   "debug",
+   "pose",
+   "collisions",
+   "frame",
+   "action",
+   "number",
+   "views",
+   "rowNotes",
+   "pricesHidden",
+   "selection",
+   "total"
+  ],
+  "stage": [
+   0,
+   61,
+   1020,
+   839
+  ],
+  "canvas": [
+   0,
+   61,
+   1020,
+   839
+  ],
+  "hot": [],
+  "kzhot": [],
+  "pill": [
+   {
+    "cls": "help-pill",
+    "id": "help-pill",
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     372,
+     784,
+     276,
+     34
+    ]
+   },
+   {
+    "cls": "prod-hint",
+    "id": "prod-distance_km-hint",
+    "vis": false,
+    "text": "One way, from where you load to where you unload.",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "cls": "prod-hint",
+    "id": "prod-speed_kmh-hint",
+    "vis": false,
+    "text": "Loaded and empty, field and road together.",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "cls": "prod-hint",
+    "id": "",
+    "vis": false,
+    "text": "Typical densities",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "hud": {
+   "vis": false,
+   "html": "<div class=\"action-hud\" id=\"action-hud\" aria-hidden=\"true\" hidden=\"\"><div class=\"ah-chip\"><b class=\"ah-main\"></b><span class=\"ah-facts\" hidden=\"\"></span><span class=\"ah-sub\">Illustrative sequence</span><span class=\"ah-bar\"><i></i><i></i><i></i><i></i></span></div></div>",
+   "r": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "cams": [
+   {
+    "c": "overview",
+    "cls": "pop-item",
+    "ap": "true",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "side",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "rear",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "axles",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "hitch",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "top",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "inside",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   }
+  ],
+  "card": {
+   "vis": false,
+   "r": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "html": "<div class=\"hs-card\" id=\"hotspot-card\" role=\"group\" aria-labelledby=\"hotspot-title\" tabindex=\"-1\" hidden=\"\"><div class=\"hs-head\"><h3 class=\"hs-title\" id=\"hotspot-title\"></h3><button type=\"button\" class=\"icon-btn hs-close\" aria-label=\"Close\"><svg class=\"ico \" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"></path></svg></button></div><p"
+  },
+  "more": "<div class=\"popover pop-right\" id=\"more-pop\" hidden=\"\" role=\"group\" aria-label=\"More\"><button type=\"button\" class=\"pop-item pop-switch pop-hot\" role=\"switch\" id=\"hotspots-switch\" aria-checked=\"false\"><span class=\"pop-ico\"><svg class=\"ico \" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><circle cx=\"12\" cy=\"12\" r=\"2.8\" fill=\"currentColor\" stroke=\"none\"></circle></svg></span><span>Key features</span><span class=\"switch\" aria-hidden=\"true\"></span></button><button type=\"button\" class=\"pop-item pop-switch\" role=\"switch\" data-view=\"auto_rotate\" aria-checked=\"false\"><span class=\"pop-ico\"><svg class=\"ico \" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20 12a8 8 0 1 1-2.4-5.7\"></path><path d=\"M20 4v4h-4\"></path></svg></span><span>Rotate automatically</span><span class=\"switch\" aria-hidden=\"true\"></span></button><div class=\"pop-row\"><span class=\"pop-ico\"><svg class=\"ico \" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 16a8 8 0 1 1 16 0\"></path><path d=\"M12 16l4-5\"></path></svg></span><span id=\"quality-label\">Graphics quality</span><",
+  "frame": {
+   "free": [
+    0,
+    290,
+    1020,
+    699
+   ],
+   "subject": [
+    126,
+    313,
+    894,
+    676
+   ],
+   "preset": "overview"
+  },
+  "state": {
+   "query": "?model=TZP-22&rear_unit=reloading_auger&shaft_set=1",
+   "total": 42700,
+   "step": 0
+  },
+  "debug": {
+   "ground": [
+    "ground:field:v"
+   ],
+   "horizon": [
+    "horizon:prop:v",
+    "horizon:metal:v",
+    "bales:v",
+    "blobs:v",
+    "horizon:trees:v",
+    "horizon:ridges:v"
+   ],
+   "trailer": [
+    "trailer:static:v",
+    "rear:v",
+    "wall:v",
+    "floor-front:v",
+    "strut:chrome:v",
+    "strut:chrome:h",
+    "stand:v",
+    "hoses:parked:h"
+   ],
+   "tractor": [
+    "tractor:tractorDark:v",
+    "tractor:steel:v",
+    "tractor:chrome:v",
+    "tractor:tractorBody:v",
+    "tractor:rubber:v",
+    "tractor:steel:v",
+    "tractor:lens:v",
+    "tractor:lampGlass:v",
+    "tractor:tractorDark:v",
+    "tractor:rubber:v",
+    "tractor:glass:v",
+    "tractor:sign:v",
+    "tractor:beacon:v",
+    "tractor:seat:v",
+    "tractor:rear-tyres:v",
+    "tractor:rear-rims:v",
+    "tractor:front-tyres:v",
+    "tractor:front-rims:v"
+   ],
+   "shaft": [
+    "shaft:frame:v",
+    "shaft:steel:v",
+    "shaft:hitched:v",
+    "shaft:parked:h"
+   ],
+   "dims": [],
+   "contact": [
+    "apoyo:v",
+    "sol:v",
+    "bakes:1"
+   ],
+   "media": [
+    "true"
+   ],
+   "state": [
+    "busy:false",
+    "queued:false",
+    "paint:50533c",
+    "model:TZP-22",
+    "rear:reloading_auger"
+   ],
+   "tier": [
+    "low",
+    "shadows:false",
+    "sunCast:false",
+    "map:null",
+    "aa:true",
+    "pr:1"
+   ],
+   "frames": [
+    "5"
+   ],
+   "gpu": [
+    "lost:0",
+    "recreated:0",
+    "released:0",
+    "tier:low",
+    "contextLost:false",
+    "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   ],
+   "action": [
+    "idle",
+    "idle",
+    "group:false",
+    "tractor:true"
+   ],
+   "travel": [
+    "0.00",
+    "0.00",
+    "hotspots:false"
+   ],
+   "trailerPts": [
+    "821,556",
+    "777,545",
+    "736,534",
+    "825,473",
+    "780,465",
+    "738,458",
+    "829,388",
+    "783,383",
+    "741,379",
+    "791,561",
+    "748,549",
+    "707,539",
+    "795,477",
+    "751,468",
+    "710,460",
+    "799,390",
+    "754,385",
+    "712,381",
+    "761,566",
+    "718,554",
+    "678,543",
+    "764,480",
+    "720,471",
+    "680,463",
+    "768,392",
+    "723,387",
+    "682,382",
+    "729,571",
+    "687,558",
+    "648,547",
+    "732,484",
+    "689,475",
+    "649,467",
+    "735,394",
+    "691,389",
+    "651,384",
+    "697,576",
+    "655,563",
+    "616,551",
+    "699,487",
+    "657,478",
+    "618,470",
+    "702,397",
+    "659,391",
+    "619,386",
+    "663,581",
+    "622,568",
+    "584,556",
+    "665,491",
+    "623,482",
+    "585,473",
+    "667,399",
+    "625,393",
+    "586,388",
+    "628,587",
+    "588,573",
+    "551,561",
+    "630,495",
+    "589,486",
+    "551,476",
+    "632,401",
+    "590,395",
+    "552,390",
+    "592,593",
+    "552,579",
+    "516,566",
+    "593,500",
+    "553,489",
+    "516,480",
+    "594,404",
+    "554,398",
+    "516,392",
+    "554,599",
+    "516,584",
+    "481,571",
+    "555,504",
+    "516,493",
+    "480,484",
+    "556,406",
+    "516,400",
+    "480,394"
+   ],
+   "tractorPts": [
+    "458,618",
+    "425,603",
+    "394,589",
+    "457,545",
+    "424,533",
+    "393,521",
+    "457,469",
+    "423,460",
+    "392,452",
+    "373,632",
+    "342,616",
+    "314,601",
+    "371,556",
+    "340,543",
+    "312,531",
+    "370,477",
+    "338,468",
+    "310,459",
+    "281,647",
+    "253,630",
+    "228,613",
+    "278,568",
+    "250,553",
+    "225,541",
+    "275,486",
+    "247,476",
+    "222,466",
+    "181,663",
+    "157,644",
+    "135,627",
+    "177,581",
+    "153,565",
+    "131,551",
+    "172,495",
+    "148,484",
+    "126,474"
+   ],
+   "shadowInfo": [
+    "cast:0",
+    "recv:0",
+    "sun:50.0,59.6,16.0",
+    "cam:-5,500"
+   ],
+   "render": [
+    "calls:68",
+    "triangles:69054"
+   ],
+   "frame": [
+    "calls:68",
+    "triangles:69054"
+   ]
+  },
+  "look": null
+ },
+ "desk-hot": {
+  "kz": [
+   "set",
+   "compareCount",
+   "state",
+   "view",
+   "hotspots",
+   "hotspotsOn",
+   "paintProbe",
+   "look",
+   "plan",
+   "camera",
+   "actionRunning",
+   "step",
+   "debug",
+   "pose",
+   "collisions",
+   "frame",
+   "action",
+   "number",
+   "views",
+   "rowNotes",
+   "pricesHidden",
+   "selection",
+   "total"
+  ],
+  "stage": [
+   0,
+   61,
+   1020,
+   839
+  ],
+  "canvas": [
+   0,
+   61,
+   1020,
+   839
+  ],
+  "hot": [
+   {
+    "id": "front_wall",
+    "r": [
+     508,
+     452,
+     44,
+     44
+    ],
+    "op": "1",
+    "vis": true,
+    "al": "Sliding front wall",
+    "tab": 0,
+    "hid": false,
+    "ah": null
+   },
+   {
+    "id": "floor",
+    "r": [
+     611,
+     562,
+     44,
+     44
+    ],
+    "op": "1",
+    "vis": true,
+    "al": "Two-part moving floor",
+    "tab": 0,
+    "hid": false,
+    "ah": null
+   },
+   {
+    "id": "rear_unit",
+    "r": [
+     776,
+     460,
+     44,
+     44
+    ],
+    "op": "1",
+    "vis": true,
+    "al": "Interchangeable rear unit",
+    "tab": 0,
+    "hid": false,
+    "ah": null
+   },
+   {
+    "id": "drawbar",
+    "r": [
+     453,
+     600,
+     44,
+     44
+    ],
+    "op": "1",
+    "vis": true,
+    "al": "Hydraulic drawbar",
+    "tab": 0,
+    "hid": false,
+    "ah": null
+   },
+   {
+    "id": "running_gear",
+    "r": [
+     698,
+     594,
+     44,
+     44
+    ],
+    "op": "1",
+    "vis": true,
+    "al": "Running gear",
+    "tab": 0,
+    "hid": false,
+    "ah": null
+   }
+  ],
+  "kzhot": [
+   {
+    "id": "front_wall",
+    "x": 530,
+    "y": 413,
+    "hidden": false
+   },
+   {
+    "id": "floor",
+    "x": 633,
+    "y": 523,
+    "hidden": false
+   },
+   {
+    "id": "rear_unit",
+    "x": 798,
+    "y": 421,
+    "hidden": false
+   },
+   {
+    "id": "drawbar",
+    "x": 475,
+    "y": 561,
+    "hidden": false
+   },
+   {
+    "id": "running_gear",
+    "x": 720,
+    "y": 555,
+    "hidden": false
+   }
+  ],
+  "pill": [
+   {
+    "cls": "help-pill is-gone",
+    "id": "help-pill",
+    "vis": false,
+    "text": "",
+    "r": [
+     372,
+     784,
+     276,
+     34
+    ]
+   },
+   {
+    "cls": "prod-hint",
+    "id": "prod-distance_km-hint",
+    "vis": false,
+    "text": "One way, from where you load to where you unload.",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "cls": "prod-hint",
+    "id": "prod-speed_kmh-hint",
+    "vis": false,
+    "text": "Loaded and empty, field and road together.",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "cls": "prod-hint",
+    "id": "",
+    "vis": false,
+    "text": "Typical densities",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "hud": {
+   "vis": false,
+   "html": "<div class=\"action-hud\" id=\"action-hud\" aria-hidden=\"true\" hidden=\"\"><div class=\"ah-chip\"><b class=\"ah-main\"></b><span class=\"ah-facts\" hidden=\"\"></span><span class=\"ah-sub\">Illustrative sequence</span><span class=\"ah-bar\"><i></i><i></i><i></i><i></i></span></div></div>",
+   "r": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "cams": [
+   {
+    "c": "overview",
+    "cls": "pop-item",
+    "ap": "true",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "side",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "rear",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "axles",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "hitch",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "top",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "inside",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   }
+  ],
+  "card": {
+   "vis": false,
+   "r": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "html": "<div class=\"hs-card\" id=\"hotspot-card\" role=\"group\" aria-labelledby=\"hotspot-title\" tabindex=\"-1\" hidden=\"\"><div class=\"hs-head\"><h3 class=\"hs-title\" id=\"hotspot-title\"></h3><button type=\"button\" class=\"icon-btn hs-close\" aria-label=\"Close\"><svg class=\"ico \" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"></path></svg></button></div><p"
+  },
+  "more": "<div class=\"popover pop-right\" id=\"more-pop\" hidden=\"\" role=\"group\" aria-label=\"More\"><button type=\"button\" class=\"pop-item pop-switch pop-hot\" role=\"switch\" id=\"hotspots-switch\" aria-checked=\"true\"><span class=\"pop-ico\"><svg class=\"ico \" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><circle cx=\"12\" cy=\"12\" r=\"2.8\" fill=\"currentColor\" stroke=\"none\"></circle></svg></span><span>Key features</span><span class=\"switch\" aria-hidden=\"true\"></span></button><button type=\"button\" class=\"pop-item pop-switch\" role=\"switch\" data-view=\"auto_rotate\" aria-checked=\"false\"><span class=\"pop-ico\"><svg class=\"ico \" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20 12a8 8 0 1 1-2.4-5.7\"></path><path d=\"M20 4v4h-4\"></path></svg></span><span>Rotate automatically</span><span class=\"switch\" aria-hidden=\"true\"></span></button><div class=\"pop-row\"><span class=\"pop-ico\"><svg class=\"ico \" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 16a8 8 0 1 1 16 0\"></path><path d=\"M12 16l4-5\"></path></svg></span><span id=\"quality-label\">Graphics quality</span></",
+  "frame": {
+   "free": [
+    0,
+    290,
+    1020,
+    699
+   ],
+   "subject": [
+    126,
+    313,
+    894,
+    676
+   ],
+   "preset": "overview"
+  },
+  "state": {
+   "query": "?model=TZP-22&rear_unit=reloading_auger&shaft_set=1",
+   "total": 42700,
+   "step": 0
+  },
+  "debug": {
+   "ground": [
+    "ground:field:v"
+   ],
+   "horizon": [
+    "horizon:prop:v",
+    "horizon:metal:v",
+    "bales:v",
+    "blobs:v",
+    "horizon:trees:v",
+    "horizon:ridges:v"
+   ],
+   "trailer": [
+    "trailer:static:v",
+    "rear:v",
+    "wall:v",
+    "floor-front:v",
+    "strut:chrome:v",
+    "strut:chrome:h",
+    "stand:v",
+    "hoses:parked:h"
+   ],
+   "tractor": [
+    "tractor:tractorDark:v",
+    "tractor:steel:v",
+    "tractor:chrome:v",
+    "tractor:tractorBody:v",
+    "tractor:rubber:v",
+    "tractor:steel:v",
+    "tractor:lens:v",
+    "tractor:lampGlass:v",
+    "tractor:tractorDark:v",
+    "tractor:rubber:v",
+    "tractor:glass:v",
+    "tractor:sign:v",
+    "tractor:beacon:v",
+    "tractor:seat:v",
+    "tractor:rear-tyres:v",
+    "tractor:rear-rims:v",
+    "tractor:front-tyres:v",
+    "tractor:front-rims:v"
+   ],
+   "shaft": [
+    "shaft:frame:v",
+    "shaft:steel:v",
+    "shaft:hitched:v",
+    "shaft:parked:h"
+   ],
+   "dims": [],
+   "contact": [
+    "apoyo:v",
+    "sol:v",
+    "bakes:1"
+   ],
+   "media": [
+    "true"
+   ],
+   "state": [
+    "busy:false",
+    "queued:false",
+    "paint:50533c",
+    "model:TZP-22",
+    "rear:reloading_auger"
+   ],
+   "tier": [
+    "low",
+    "shadows:false",
+    "sunCast:false",
+    "map:null",
+    "aa:true",
+    "pr:1"
+   ],
+   "frames": [
+    "8"
+   ],
+   "gpu": [
+    "lost:0",
+    "recreated:0",
+    "released:0",
+    "tier:low",
+    "contextLost:false",
+    "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   ],
+   "action": [
+    "idle",
+    "idle",
+    "group:false",
+    "tractor:true"
+   ],
+   "travel": [
+    "0.00",
+    "0.00",
+    "hotspots:true"
+   ],
+   "trailerPts": [
+    "821,556",
+    "777,545",
+    "736,534",
+    "825,473",
+    "780,465",
+    "738,458",
+    "829,388",
+    "783,383",
+    "741,379",
+    "791,561",
+    "748,549",
+    "707,539",
+    "795,477",
+    "751,468",
+    "710,460",
+    "799,390",
+    "754,385",
+    "712,381",
+    "761,566",
+    "718,554",
+    "678,543",
+    "764,480",
+    "720,471",
+    "680,463",
+    "768,392",
+    "723,387",
+    "682,382",
+    "729,571",
+    "687,558",
+    "648,547",
+    "732,484",
+    "689,475",
+    "649,467",
+    "735,394",
+    "691,389",
+    "651,384",
+    "697,576",
+    "655,563",
+    "616,551",
+    "699,487",
+    "657,478",
+    "618,470",
+    "702,397",
+    "659,391",
+    "619,386",
+    "663,581",
+    "622,568",
+    "584,556",
+    "665,491",
+    "623,482",
+    "585,473",
+    "667,399",
+    "625,393",
+    "586,388",
+    "628,587",
+    "588,573",
+    "551,561",
+    "630,495",
+    "589,486",
+    "551,476",
+    "632,401",
+    "590,395",
+    "552,390",
+    "592,593",
+    "552,579",
+    "516,566",
+    "593,500",
+    "553,489",
+    "516,480",
+    "594,404",
+    "554,398",
+    "516,392",
+    "554,599",
+    "516,584",
+    "481,571",
+    "555,504",
+    "516,493",
+    "480,484",
+    "556,406",
+    "516,400",
+    "480,394"
+   ],
+   "tractorPts": [
+    "458,618",
+    "425,603",
+    "394,589",
+    "457,545",
+    "424,533",
+    "393,521",
+    "457,469",
+    "423,460",
+    "392,452",
+    "373,632",
+    "342,616",
+    "314,601",
+    "371,556",
+    "340,543",
+    "312,531",
+    "370,477",
+    "338,468",
+    "310,459",
+    "281,647",
+    "253,630",
+    "228,613",
+    "278,568",
+    "250,553",
+    "225,541",
+    "275,486",
+    "247,476",
+    "222,466",
+    "181,663",
+    "157,644",
+    "135,627",
+    "177,581",
+    "153,565",
+    "131,551",
+    "172,495",
+    "148,484",
+    "126,474"
+   ],
+   "shadowInfo": [
+    "cast:0",
+    "recv:0",
+    "sun:50.0,59.6,16.0",
+    "cam:-5,500"
+   ],
+   "render": [
+    "calls:68",
+    "triangles:69054"
+   ],
+   "frame": [
+    "calls:68",
+    "triangles:69054"
+   ]
+  },
+  "look": null
+ },
+ "desk-card": {
+  "vis": true,
+  "r": [
+   659,
+   477,
+   300,
+   215
+  ],
+  "html": "<div class=\"hs-card\" id=\"hotspot-card\" role=\"group\" aria-labelledby=\"hotspot-title\" tabindex=\"-1\" style=\"left: 659px; top: 416px;\"><div class=\"hs-head\"><h3 class=\"hs-title\" id=\"hotspot-title\">Two-part moving floor</h3><button type=\"button\" class=\"icon-btn hs-close\" aria-label=\"Close\"><svg class=\"ico \" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 "
+ },
+ "desk-play": {
+  "hud": {
+   "vis": true,
+   "html": "<div class=\"action-hud\" id=\"action-hud\" aria-hidden=\"true\" data-state=\"playing\"><div class=\"ah-chip\"><b class=\"ah-main\">Stage 1: wall and floor feed the auger · 22 m³</b><span class=\"ah-facts\">Ø 500 mm auger · 4.5 m unloading height · 6 t/min</span><span class=\"ah-sub\">Illustrative sequence</span><span class=\"ah-bar\"><i class=\"is-done\"></i><i class=\"is-on\"></i><i class=\"\"></i><i class=\"\"></i></span></div></div>",
+   "r": [
+    388,
+    75,
+    618,
+    76
+   ]
+  },
+  "frame": {
+   "free": [
+    0,
+    290,
+    1020,
+    699
+   ],
+   "subject": [
+    286,
+    318,
+    735,
+    672
+   ],
+   "preset": null
+  },
+  "state": {
+   "query": "?model=TZP-22&rear_unit=reloading_auger&shaft_set=1",
+   "total": 42700,
+   "step": 0
+  },
+  "cams": [
+   {
+    "c": "overview",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "side",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "rear",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "axles",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "hitch",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "top",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "inside",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   }
+  ],
+  "debug": {
+   "ground": [
+    "ground:field:v"
+   ],
+   "horizon": [
+    "horizon:prop:v",
+    "horizon:metal:v",
+    "bales:v",
+    "blobs:v",
+    "horizon:trees:v",
+    "horizon:ridges:v"
+   ],
+   "trailer": [
+    "trailer:static:v",
+    "rear:v",
+    "wall:v",
+    "floor-front:v",
+    "strut:chrome:v",
+    "strut:chrome:h",
+    "stand:v",
+    "hoses:parked:h"
+   ],
+   "tractor": [
+    "tractor:tractorDark:v",
+    "tractor:steel:v",
+    "tractor:chrome:v",
+    "tractor:tractorBody:v",
+    "tractor:rubber:v",
+    "tractor:steel:v",
+    "tractor:lens:v",
+    "tractor:lampGlass:v",
+    "tractor:tractorDark:v",
+    "tractor:rubber:v",
+    "tractor:glass:v",
+    "tractor:sign:v",
+    "tractor:beacon:v",
+    "tractor:seat:v",
+    "tractor:rear-tyres:v",
+    "tractor:rear-rims:v",
+    "tractor:front-tyres:v",
+    "tractor:front-rims:v"
+   ],
+   "shaft": [
+    "shaft:frame:v",
+    "shaft:steel:v",
+    "shaft:hitched:v",
+    "shaft:parked:h"
+   ],
+   "dims": [],
+   "contact": [
+    "apoyo:v",
+    "sol:v",
+    "bakes:19"
+   ],
+   "media": [
+    "true"
+   ],
+   "state": [
+    "busy:false",
+    "queued:false",
+    "paint:50533c",
+    "model:TZP-22",
+    "rear:reloading_auger"
+   ],
+   "tier": [
+    "low",
+    "shadows:false",
+    "sunCast:false",
+    "map:null",
+    "aa:true",
+    "pr:1"
+   ],
+   "frames": [
+    "28"
+   ],
+   "gpu": [
+    "lost:0",
+    "recreated:0",
+    "released:0",
+    "tier:low",
+    "contextLost:false",
+    "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   ],
+   "action": [
+    "playing",
+    "stage1",
+    "group:true",
+    "tractor:true"
+   ],
+   "travel": [
+    "0.00",
+    "0.00",
+    "hotspots:true"
+   ],
+   "trailerPts": [
+    "784,543",
+    "721,503",
+    "663,467",
+    "799,445",
+    "732,408",
+    "671,373",
+    "816,336",
+    "745,301",
+    "680,270",
+    "745,564",
+    "682,523",
+    "625,485",
+    "758,465",
+    "692,426",
+    "631,390",
+    "773,354",
+    "702,318",
+    "638,285",
+    "704,586",
+    "642,543",
+    "586,503",
+    "716,486",
+    "650,445",
+    "590,408",
+    "728,374",
+    "658,336",
+    "594,301",
+    "662,609",
+    "601,564",
+    "544,523",
+    "671,508",
+    "606,465",
+    "546,426",
+    "681,394",
+    "612,354",
+    "548,318",
+    "618,633",
+    "557,586",
+    "501,543",
+    "624,531",
+    "560,486",
+    "501,445",
+    "632,416",
+    "563,374",
+    "500,336",
+    "571,658",
+    "511,609",
+    "457,564",
+    "575,555",
+    "511,508",
+    "454,465",
+    "580,438",
+    "512,394",
+    "450,354",
+    "523,685",
+    "464,633",
+    "410,586",
+    "524,581",
+    "461,531",
+    "404,486",
+    "525,462",
+    "458,416",
+    "397,373",
+    "472,713",
+    "414,658",
+    "361,609",
+    "469,608",
+    "407,555",
+    "352,508",
+    "466,488",
+    "401,438",
+    "342,394",
+    "418,742",
+    "361,685",
+    "309,633",
+    "412,636",
+    "351,581",
+    "297,531",
+    "404,515",
+    "340,462",
+    "283,415"
+   ],
+   "tractorPts": [
+    "277,818",
+    "228,758",
+    "183,704",
+    "265,739",
+    "214,680",
+    "168,627",
+    "251,651",
+    "198,594",
+    "150,542",
+    "148,888",
+    "103,821",
+    "62,761",
+    "128,808",
+    "81,742",
+    "39,683",
+    "105,719",
+    "57,654",
+    "14,596",
+    "4,967",
+    "-36,892",
+    "-72,825",
+    "-27,886",
+    "-67,812",
+    "-103,745",
+    "-61,796",
+    "-102,723",
+    "-138,657",
+    "-159,1055",
+    "-192,971",
+    "-221,895",
+    "-202,975",
+    "-234,890",
+    "-263,816",
+    "-251,884",
+    "-282,800",
+    "-310,726"
+   ],
+   "shadowInfo": [
+    "cast:0",
+    "recv:0",
+    "sun:50.0,59.6,16.0",
+    "cam:-5,500"
+   ],
+   "render": [
+    "calls:86",
+    "triangles:108718"
+   ],
+   "frame": [
+    "calls:86",
+    "triangles:108718"
+   ]
+  }
+ },
+ "desk-done": {
+  "hud": {
+   "vis": true,
+   "html": "<div class=\"action-hud\" id=\"action-hud\" aria-hidden=\"true\" data-state=\"done\"><div class=\"ah-chip\"><b class=\"ah-main\">Truck loaded · 22 m³</b><span class=\"ah-facts\">Ø 500 mm auger · 4.5 m unloading height · 6 t/min</span><span class=\"ah-sub\">Illustrative sequence</span><span class=\"ah-bar\"><i class=\"is-done\"></i><i class=\"is-done\"></i><i class=\"is-done\"></i><i class=\"is-done\"></i></span></div></div>",
+   "r": [
+    388,
+    75,
+    618,
+    76
+   ]
+  },
+  "frame": {
+   "free": [
+    0,
+    290,
+    1020,
+    699
+   ],
+   "subject": [
+    149,
+    317,
+    871,
+    673
+   ],
+   "preset": null
+  },
+  "state": "done",
+  "cams": [
+   {
+    "c": "overview",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "side",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "rear",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "axles",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "hitch",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "top",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "inside",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   }
+  ],
+  "debug": {
+   "ground": [
+    "ground:field:v"
+   ],
+   "horizon": [
+    "horizon:prop:v",
+    "horizon:metal:v",
+    "bales:v",
+    "blobs:v",
+    "horizon:trees:v",
+    "horizon:ridges:v"
+   ],
+   "trailer": [
+    "trailer:static:v",
+    "rear:v",
+    "wall:v",
+    "floor-front:v",
+    "strut:chrome:v",
+    "strut:chrome:h",
+    "stand:v",
+    "hoses:parked:h"
+   ],
+   "tractor": [
+    "tractor:tractorDark:v",
+    "tractor:steel:v",
+    "tractor:chrome:v",
+    "tractor:tractorBody:v",
+    "tractor:rubber:v",
+    "tractor:steel:v",
+    "tractor:lens:v",
+    "tractor:lampGlass:v",
+    "tractor:tractorDark:v",
+    "tractor:rubber:v",
+    "tractor:glass:v",
+    "tractor:sign:v",
+    "tractor:beacon:v",
+    "tractor:seat:v",
+    "tractor:rear-tyres:v",
+    "tractor:rear-rims:v",
+    "tractor:front-tyres:v",
+    "tractor:front-rims:v"
+   ],
+   "shaft": [
+    "shaft:frame:v",
+    "shaft:steel:v",
+    "shaft:hitched:v",
+    "shaft:parked:h"
+   ],
+   "dims": [],
+   "contact": [
+    "apoyo:v",
+    "sol:v",
+    "bakes:66"
+   ],
+   "media": [
+    "true"
+   ],
+   "state": [
+    "busy:false",
+    "queued:false",
+    "paint:50533c",
+    "model:TZP-22",
+    "rear:reloading_auger"
+   ],
+   "tier": [
+    "low",
+    "shadows:false",
+    "sunCast:false",
+    "map:null",
+    "aa:true",
+    "pr:1"
+   ],
+   "frames": [
+    "79"
+   ],
+   "gpu": [
+    "lost:0",
+    "recreated:0",
+    "released:0",
+    "tier:low",
+    "contextLost:false",
+    "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   ],
+   "action": [
+    "done",
+    "done",
+    "group:true",
+    "tractor:true"
+   ],
+   "travel": [
+    "0.00",
+    "0.00",
+    "hotspots:true"
+   ],
+   "trailerPts": [
+    "282,535",
+    "242,545",
+    "199,556",
+    "279,460",
+    "238,467",
+    "195,475",
+    "276,383",
+    "235,388",
+    "191,393",
+    "309,539",
+    "270,550",
+    "227,561",
+    "307,463",
+    "267,471",
+    "224,479",
+    "305,385",
+    "264,390",
+    "220,395",
+    "338,543",
+    "299,554",
+    "257,566",
+    "336,466",
+    "297,474",
+    "254,482",
+    "334,387",
+    "294,392",
+    "250,397",
+    "368,547",
+    "329,559",
+    "288,571",
+    "366,469",
+    "327,477",
+    "285,486",
+    "364,389",
+    "325,394",
+    "282,399",
+    "398,552",
+    "360,563",
+    "319,576",
+    "397,472",
+    "358,480",
+    "317,490",
+    "395,391",
+    "356,396",
+    "314,401",
+    "429,556",
+    "392,568",
+    "352,581",
+    "428,475",
+    "391,484",
+    "350,493",
+    "427,393",
+    "389,398",
+    "348,403",
+    "462,561",
+    "425,573",
+    "386,586",
+    "461,479",
+    "424,488",
+    "384,497",
+    "461,395",
+    "423,400",
+    "382,406",
+    "495,566",
+    "460,578",
+    "421,592",
+    "495,482",
+    "459,491",
+    "420,501",
+    "495,397",
+    "458,402",
+    "418,408",
+    "530,570",
+    "495,584",
+    "457,598",
+    "530,486",
+    "495,495",
+    "456,506",
+    "530,399",
+    "495,405",
+    "456,411"
+   ],
+   "tractorPts": [
+    "613,589",
+    "583,602",
+    "550,617",
+    "614,523",
+    "584,533",
+    "551,545",
+    "615,455",
+    "585,463",
+    "551,472",
+    "691,600",
+    "663,614",
+    "632,630",
+    "693,532",
+    "665,543",
+    "634,556",
+    "695,462",
+    "666,470",
+    "635,480",
+    "774,612",
+    "749,628",
+    "721,645",
+    "777,541",
+    "751,554",
+    "723,567",
+    "780,469",
+    "754,478",
+    "726,488",
+    "863,625",
+    "841,642",
+    "817,660",
+    "867,552",
+    "845,565",
+    "821,580",
+    "871,477",
+    "849,487",
+    "825,498"
+   ],
+   "shadowInfo": [
+    "cast:0",
+    "recv:0",
+    "sun:50.0,59.6,16.0",
+    "cam:-5,500"
+   ],
+   "render": [
+    "calls:88",
+    "triangles:108194"
+   ],
+   "frame": [
+    "calls:88",
+    "triangles:108194"
+   ]
+  }
+ },
+ "cel-0": {
+  "kz": [
+   "set",
+   "compareCount",
+   "state",
+   "view",
+   "hotspots",
+   "hotspotsOn",
+   "paintProbe",
+   "look",
+   "plan",
+   "camera",
+   "actionRunning",
+   "step",
+   "debug",
+   "pose",
+   "collisions",
+   "frame",
+   "action",
+   "number",
+   "views",
+   "rowNotes",
+   "pricesHidden",
+   "selection",
+   "total"
+  ],
+  "stage": [
+   0,
+   57,
+   390,
+   304
+  ],
+  "canvas": [
+   0,
+   57,
+   390,
+   304
+  ],
+  "hot": [],
+  "kzhot": [],
+  "pill": [
+   {
+    "cls": "help-pill",
+    "id": "help-pill",
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     62,
+     255,
+     267,
+     33
+    ]
+   },
+   {
+    "cls": "prod-hint",
+    "id": "prod-distance_km-hint",
+    "vis": false,
+    "text": "One way, from where you load to where you unload.",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "cls": "prod-hint",
+    "id": "prod-speed_kmh-hint",
+    "vis": false,
+    "text": "Loaded and empty, field and road together.",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "cls": "prod-hint",
+    "id": "",
+    "vis": false,
+    "text": "Typical densities",
+    "r": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "hud": {
+   "vis": false,
+   "html": "<div class=\"action-hud\" id=\"action-hud\" aria-hidden=\"true\" hidden=\"\"><div class=\"ah-chip\"><b class=\"ah-main\"></b><span class=\"ah-facts\" hidden=\"\"></span><span class=\"ah-sub\">Illustrative sequence</span><span class=\"ah-bar\"><i></i><i></i><i></i><i></i></span></div></div>",
+   "r": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "cams": [
+   {
+    "c": "overview",
+    "cls": "pop-item",
+    "ap": "true",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "side",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "rear",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "axles",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "hitch",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "top",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   },
+   {
+    "c": "inside",
+    "cls": "pop-item",
+    "ap": "false",
+    "ac": null,
+    "cur": null
+   }
+  ],
+  "card": {
+   "vis": false,
+   "r": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "html": "<div class=\"hs-card\" id=\"hotspot-card\" role=\"group\" aria-labelledby=\"hotspot-title\" tabindex=\"-1\" hidden=\"\"><div class=\"hs-head\"><h3 class=\"hs-title\" id=\"hotspot-title\"></h3><button type=\"button\" class=\"icon-btn hs-close\" aria-label=\"Close\"><svg class=\"ico \" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"></path></svg></button></div><p"
+  },
+  "more": "<div class=\"popover pop-right\" id=\"more-pop\" hidden=\"\" role=\"group\" aria-label=\"More\"><button type=\"button\" class=\"pop-item pop-switch pop-hot\" role=\"switch\" id=\"hotspots-switch\" aria-checked=\"false\"><span class=\"pop-ico\"><svg class=\"ico \" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"></circle><circle cx=\"12\" cy=\"12\" r=\"2.8\" fill=\"currentColor\" stroke=\"none\"></circle></svg></span><span>Key features</span><span class=\"switch\" aria-hidden=\"true\"></span></button><button type=\"button\" class=\"pop-item pop-switch\" role=\"switch\" data-view=\"auto_rotate\" aria-checked=\"false\"><span class=\"pop-ico\"><svg class=\"ico \" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20 12a8 8 0 1 1-2.4-5.7\"></path><path d=\"M20 4v4h-4\"></path></svg></span><span>Rotate automatically</span><span class=\"switch\" aria-hidden=\"true\"></span></button><div class=\"pop-row\"><span class=\"pop-ico\"><svg class=\"ico \" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 16a8 8 0 1 1 16 0\"></path><path d=\"M12 16l4-5\"></path></svg></span><span id=\"quality-label\">Graphics quality</span><",
+  "frame": {
+   "free": [
+    0,
+    62,
+    390,
+    228
+   ],
+   "subject": [
+    38,
+    71,
+    352,
+    219
+   ],
+   "preset": "overview"
+  },
+  "state": {
+   "query": "?model=TZP-22&rear_unit=reloading_auger&shaft_set=1",
+   "total": 42700,
+   "step": 0
+  },
+  "debug": {
+   "ground": [
+    "ground:field:v"
+   ],
+   "horizon": [
+    "horizon:prop:v",
+    "horizon:metal:v",
+    "bales:v",
+    "blobs:v",
+    "horizon:trees:v",
+    "horizon:ridges:v"
+   ],
+   "trailer": [
+    "trailer:static:v",
+    "rear:v",
+    "wall:v",
+    "floor-front:v",
+    "strut:chrome:v",
+    "strut:chrome:h",
+    "stand:v",
+    "hoses:parked:h"
+   ],
+   "tractor": [
+    "tractor:tractorDark:v",
+    "tractor:steel:v",
+    "tractor:chrome:v",
+    "tractor:tractorBody:v",
+    "tractor:rubber:v",
+    "tractor:steel:v",
+    "tractor:lens:v",
+    "tractor:lampGlass:v",
+    "tractor:tractorDark:v",
+    "tractor:rubber:v",
+    "tractor:glass:v",
+    "tractor:sign:v",
+    "tractor:beacon:v",
+    "tractor:seat:v",
+    "tractor:rear-tyres:v",
+    "tractor:rear-rims:v",
+    "tractor:front-tyres:v",
+    "tractor:front-rims:v"
+   ],
+   "shaft": [
+    "shaft:frame:v",
+    "shaft:steel:v",
+    "shaft:hitched:v",
+    "shaft:parked:h"
+   ],
+   "dims": [],
+   "contact": [
+    "apoyo:v",
+    "sol:v",
+    "bakes:1"
+   ],
+   "media": [
+    "true"
+   ],
+   "state": [
+    "busy:false",
+    "queued:false",
+    "paint:50533c",
+    "model:TZP-22",
+    "rear:reloading_auger"
+   ],
+   "tier": [
+    "low",
+    "shadows:false",
+    "sunCast:false",
+    "map:null",
+    "aa:true",
+    "pr:1.5"
+   ],
+   "frames": [
+    "12"
+   ],
+   "gpu": [
+    "lost:0",
+    "recreated:0",
+    "released:0",
+    "tier:low",
+    "contextLost:false",
+    "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+   ],
+   "action": [
+    "idle",
+    "idle",
+    "group:false",
+    "tractor:true"
+   ],
+   "travel": [
+    "0.00",
+    "0.00",
+    "hotspots:false"
+   ],
+   "trailerPts": [
+    "321,168",
+    "303,164",
+    "286,160",
+    "323,135",
+    "304,132",
+    "287,129",
+    "325,101",
+    "306,99",
+    "288,98",
+    "309,170",
+    "291,166",
+    "275,161",
+    "311,136",
+    "293,133",
+    "276,130",
+    "313,101",
+    "294,100",
+    "277,98",
+    "297,172",
+    "279,168",
+    "263,163",
+    "299,138",
+    "281,134",
+    "264,131",
+    "300,102",
+    "282,100",
+    "265,99",
+    "285,174",
+    "267,169",
+    "251,165",
+    "286,139",
+    "268,136",
+    "252,133",
+    "288,103",
+    "269,101",
+    "253,99",
+    "272,177",
+    "254,171",
+    "239,167",
+    "273,141",
+    "255,137",
+    "239,134",
+    "274,104",
+    "256,102",
+    "240,100",
+    "258,179",
+    "241,173",
+    "226,168",
+    "259,142",
+    "242,138",
+    "226,135",
+    "260,104",
+    "243,102",
+    "227,101",
+    "244,181",
+    "228,175",
+    "212,170",
+    "245,144",
+    "228,140",
+    "213,136",
+    "246,105",
+    "229,103",
+    "213,101",
+    "230,183",
+    "213,178",
+    "199,172",
+    "230,145",
+    "214,141",
+    "199,138",
+    "231,106",
+    "214,104",
+    "199,102",
+    "214,186",
+    "199,180",
+    "184,174",
+    "215,147",
+    "199,143",
+    "184,139",
+    "215,107",
+    "199,105",
+    "184,103"
+   ],
+   "tractorPts": [
+    "175,194",
+    "161,188",
+    "149,182",
+    "175,164",
+    "161,159",
+    "149,154",
+    "174,133",
+    "161,129",
+    "148,126",
+    "140,200",
+    "127,193",
+    "116,187",
+    "139,168",
+    "127,163",
+    "115,158",
+    "138,136",
+    "126,132",
+    "114,129",
+    "101,206",
+    "90,199",
+    "81,192",
+    "100,173",
+    "89,167",
+    "79,162",
+    "98,139",
+    "88,135",
+    "78,131",
+    "59,213",
+    "50,205",
+    "42,198",
+    "57,179",
+    "48,172",
+    "40,167",
+    "55,143",
+    "46,139",
+    "38,135"
+   ],
+   "shadowInfo": [
+    "cast:0",
+    "recv:0",
+    "sun:50.0,59.6,16.0",
+    "cam:-5,500"
+   ],
+   "render": [
+    "calls:68",
+    "triangles:69054"
+   ],
+   "frame": [
+    "calls:68",
+    "triangles:69054"
+   ]
+  },
+  "look": null
+ },
+ "cel-more": "Key features\nRotate automatically\nGraphics quality\nAuto\nLow\nMedium\nHigh",
+ "cel-error": "TimeoutError: page.tap: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#more-pop #hotspots-btn')\u001b[22m\n"
+}

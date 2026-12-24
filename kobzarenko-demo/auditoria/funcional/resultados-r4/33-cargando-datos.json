@@ -1,0 +1,537 @@
+{
+ "1366x800-solo-p1": {
+  "early": {
+   "samples": 20,
+   "early": 0,
+   "load": [
+    {
+     "t": "Loading the 3D engine…",
+     "r": [
+      373,
+      655,
+      573,
+      683
+     ],
+     "covered": null
+    },
+    {
+     "t": "load-bar",
+     "r": [
+      360,
+      701,
+      540,
+      705
+     ],
+     "covered": null
+    },
+    {
+     "t": "23%",
+     "r": [
+      550,
+      693,
+      586,
+      712
+     ],
+     "covered": null
+    }
+   ]
+  },
+  "pill": {
+   "vis": true,
+   "op": "1",
+   "cls": "help-pill",
+   "text": "Drag to rotate · Scroll or pinch to zoom",
+   "r": [
+    335,
+    684,
+    611,
+    718
+   ],
+   "scene": "ready"
+  },
+  "solo": 4933
+ },
+ "390x844-solo-p1": {
+  "early": {
+   "samples": 18,
+   "early": 0,
+   "load": [
+    {
+     "t": "Loading the 3D engine…",
+     "r": [
+      95,
+      216,
+      295,
+      244
+     ],
+     "covered": null
+    },
+    {
+     "t": "load-bar",
+     "r": [
+      82,
+      261,
+      262,
+      265
+     ],
+     "covered": null
+    },
+    {
+     "t": "23%",
+     "r": [
+      272,
+      254,
+      308,
+      273
+     ],
+     "covered": null
+    }
+   ]
+  },
+  "pill": {
+   "vis": true,
+   "op": "1",
+   "cls": "help-pill",
+   "text": "Drag to rotate · Scroll or pinch to zoom",
+   "r": [
+    62,
+    255,
+    328,
+    289
+   ],
+   "scene": "ready"
+  },
+  "solo": 5013
+ },
+ "1366x800-gesto-p1": {
+  "early": {
+   "samples": 18,
+   "early": 0,
+   "load": [
+    {
+     "t": "Loading the 3D engine…",
+     "r": [
+      373,
+      655,
+      573,
+      683
+     ],
+     "covered": null
+    },
+    {
+     "t": "load-bar",
+     "r": [
+      360,
+      701,
+      540,
+      705
+     ],
+     "covered": null
+    },
+    {
+     "t": "23%",
+     "r": [
+      550,
+      693,
+      586,
+      712
+     ],
+     "covered": null
+    }
+   ]
+  },
+  "pill": {
+   "vis": true,
+   "op": "1",
+   "cls": "help-pill",
+   "text": "Drag to rotate · Scroll or pinch to zoom",
+   "r": [
+    335,
+    684,
+    611,
+    718
+   ],
+   "scene": "ready"
+  },
+  "gesto": {
+   "tOff": 264,
+   "despuesDeAparecer": 6094
+  }
+ },
+ "390x844-gesto-p1": {
+  "early": {
+   "samples": 19,
+   "early": 0,
+   "load": [
+    {
+     "t": "Loading the 3D engine…",
+     "r": [
+      95,
+      216,
+      295,
+      244
+     ],
+     "covered": null
+    },
+    {
+     "t": "load-bar",
+     "r": [
+      82,
+      261,
+      262,
+      265
+     ],
+     "covered": null
+    },
+    {
+     "t": "23%",
+     "r": [
+      272,
+      254,
+      308,
+      273
+     ],
+     "covered": null
+    }
+   ]
+  },
+  "pill": {
+   "vis": true,
+   "op": "1",
+   "cls": "help-pill",
+   "text": "Drag to rotate · Scroll or pinch to zoom",
+   "r": [
+    62,
+    255,
+    328,
+    289
+   ],
+   "scene": "ready"
+  },
+  "gesto": {
+   "tOff": 279,
+   "despuesDeAparecer": 2096
+  }
+ },
+ "1366x800-solo-p2": {
+  "early": {
+   "samples": 19,
+   "early": 0,
+   "load": [
+    {
+     "t": "Loading the 3D engine…",
+     "r": [
+      373,
+      655,
+      573,
+      683
+     ],
+     "covered": null
+    },
+    {
+     "t": "load-bar",
+     "r": [
+      360,
+      701,
+      540,
+      705
+     ],
+     "covered": null
+    },
+    {
+     "t": "23%",
+     "r": [
+      550,
+      693,
+      586,
+      712
+     ],
+     "covered": null
+    }
+   ]
+  },
+  "pill": {
+   "vis": true,
+   "op": "1",
+   "cls": "help-pill",
+   "text": "Drag to rotate · Scroll or pinch to zoom",
+   "r": [
+    335,
+    684,
+    611,
+    718
+   ],
+   "scene": "ready"
+  },
+  "solo": 5016
+ },
+ "390x844-solo-p2": {
+  "early": {
+   "samples": 19,
+   "early": 0,
+   "load": [
+    {
+     "t": "Loading the 3D engine…",
+     "r": [
+      95,
+      216,
+      295,
+      244
+     ],
+     "covered": null
+    },
+    {
+     "t": "load-bar",
+     "r": [
+      82,
+      261,
+      262,
+      265
+     ],
+     "covered": null
+    },
+    {
+     "t": "23%",
+     "r": [
+      272,
+      254,
+      308,
+      273
+     ],
+     "covered": null
+    }
+   ]
+  },
+  "pill": {
+   "vis": true,
+   "op": "1",
+   "cls": "help-pill",
+   "text": "Drag to rotate · Scroll or pinch to zoom",
+   "r": [
+    62,
+    255,
+    328,
+    289
+   ],
+   "scene": "ready"
+  },
+  "solo": 4756
+ },
+ "1366x800-gesto-p2": {
+  "early": {
+   "samples": 18,
+   "early": 0,
+   "load": [
+    {
+     "t": "Loading the 3D engine…",
+     "r": [
+      373,
+      655,
+      573,
+      683
+     ],
+     "covered": null
+    },
+    {
+     "t": "load-bar",
+     "r": [
+      360,
+      701,
+      540,
+      705
+     ],
+     "covered": null
+    },
+    {
+     "t": "23%",
+     "r": [
+      550,
+      693,
+      586,
+      712
+     ],
+     "covered": null
+    }
+   ]
+  },
+  "pill": {
+   "vis": true,
+   "op": "1",
+   "cls": "help-pill",
+   "text": "Drag to rotate · Scroll or pinch to zoom",
+   "r": [
+    335,
+    684,
+    611,
+    718
+   ],
+   "scene": "ready"
+  },
+  "gesto": {
+   "tOff": 261,
+   "despuesDeAparecer": 7017
+  }
+ },
+ "390x844-gesto-p2": {
+  "early": {
+   "samples": 18,
+   "early": 0,
+   "load": [
+    {
+     "t": "Loading the 3D engine…",
+     "r": [
+      95,
+      216,
+      295,
+      244
+     ],
+     "covered": null
+    },
+    {
+     "t": "load-bar",
+     "r": [
+      82,
+      261,
+      262,
+      265
+     ],
+     "covered": null
+    },
+    {
+     "t": "23%",
+     "r": [
+      272,
+      254,
+      308,
+      273
+     ],
+     "covered": null
+    }
+   ]
+  },
+  "pill": {
+   "vis": true,
+   "op": "1",
+   "cls": "help-pill",
+   "text": "Drag to rotate · Scroll or pinch to zoom",
+   "r": [
+    62,
+    255,
+    328,
+    289
+   ],
+   "scene": "ready"
+  },
+  "gesto": {
+   "tOff": 278,
+   "despuesDeAparecer": 3199
+  }
+ },
+ "1440x900-primera-visita-solo-p1": {
+  "early": {
+   "samples": 19,
+   "early": 0,
+   "load": [
+    {
+     "t": "Loading the 3D engine…",
+     "r": [
+      410,
+      755,
+      610,
+      783
+     ],
+     "covered": null
+    },
+    {
+     "t": "load-bar",
+     "r": [
+      397,
+      801,
+      577,
+      805
+     ],
+     "covered": null
+    },
+    {
+     "t": "23%",
+     "r": [
+      587,
+      793,
+      623,
+      812
+     ],
+     "covered": null
+    }
+   ]
+  },
+  "pill": {
+   "vis": true,
+   "op": "1",
+   "cls": "help-pill",
+   "text": "Drag to rotate · Scroll or pinch to zoom",
+   "r": [
+    372,
+    784,
+    648,
+    818
+   ],
+   "scene": "ready"
+  },
+  "solo": 5063
+ },
+ "1440x900-primera-visita-gesto-p2": {
+  "early": {
+   "samples": 19,
+   "early": 0,
+   "load": [
+    {
+     "t": "Loading the 3D engine…",
+     "r": [
+      410,
+      755,
+      610,
+      783
+     ],
+     "covered": null
+    },
+    {
+     "t": "load-bar",
+     "r": [
+      397,
+      801,
+      577,
+      805
+     ],
+     "covered": null
+    },
+    {
+     "t": "23%",
+     "r": [
+      587,
+      793,
+      623,
+      812
+     ],
+     "covered": null
+    }
+   ]
+  },
+  "pill": {
+   "vis": true,
+   "op": "1",
+   "cls": "help-pill",
+   "text": "Drag to rotate · Scroll or pinch to zoom",
+   "r": [
+    372,
+    784,
+    648,
+    818
+   ],
+   "scene": "ready"
+  },
+  "gesto": {
+   "tOff": 313,
+   "despuesDeAparecer": 5567
+  }
+ }
+}
