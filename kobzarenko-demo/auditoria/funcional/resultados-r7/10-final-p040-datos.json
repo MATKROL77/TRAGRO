@@ -1,0 +1,2464 @@
+{
+ "p040": {
+  "360x740|TZP-22|tailgate|1": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 17,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 17,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 32,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 17,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 150–200 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     255,
+     352,
+     321
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 39,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 2 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-27|tailgate|1": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 35,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 220–250 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     255,
+     352,
+     321
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 42,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 2 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-27-3|tailgate|1": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 35,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 220–250 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     255,
+     352,
+     321
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 42,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-35|tailgate|1": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 19,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 19,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 34,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 19,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 220–250 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     255,
+     352,
+     321
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 41,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 2 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-35-3|tailgate|1": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 19,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 19,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 34,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 19,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 220–250 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     255,
+     352,
+     321
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 41,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-39|tailgate|1": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 35,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-46|tailgate|1": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 35,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 300–350 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     255,
+     352,
+     321
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 42,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 4 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-39|beet_reloader|1": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 24,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Beet reloader.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-39|reloading_auger|1": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 24,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Reloading auger.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-39|beet_clamp|1": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 17,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 17,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 32,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Beet conveyor (clamp builder).",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 17,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 17,
+    "sh": 86,
+    "ch": 86,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-22|tailgate|2": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 17,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 17,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 32,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 17,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 150–200 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     255,
+     352,
+     321
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 39,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 2 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-27|tailgate|2": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 35,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 220–250 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     255,
+     352,
+     321
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 42,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 2 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-27-3|tailgate|2": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 35,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 220–250 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     255,
+     352,
+     321
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 42,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-35|tailgate|2": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 19,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 19,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 34,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 19,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 220–250 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     255,
+     352,
+     321
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 41,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 2 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-35-3|tailgate|2": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 19,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 19,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 34,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 19,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 220–250 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     255,
+     352,
+     321
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 41,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-39|tailgate|2": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 35,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-46|tailgate|2": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 35,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 20,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 300–350 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     255,
+     352,
+     321
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 42,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 4 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-39|beet_reloader|2": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 24,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Beet reloader.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-39|reloading_auger|2": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 24,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Reloading auger.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 9,
+    "sh": 86,
+    "ch": 86,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "360x740|TZP-39|beet_clamp|2": {
+   "front_wall": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 17,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 17,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     248,
+     352,
+     321
+    ],
+    "h": 73,
+    "tap": [],
+    "gap": 32,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Beet conveyor (clamp builder).",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 17,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     233,
+     352,
+     321
+    ],
+    "h": 88,
+    "tap": [],
+    "gap": 17,
+    "sh": 86,
+    "ch": 86,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "390x844|TZP-22|tailgate|1": {
+   "front_wall": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 36,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 36,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     285,
+     382,
+     359
+    ],
+    "h": 74,
+    "tap": [],
+    "gap": 51,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 36,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 150–200 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     293,
+     382,
+     359
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 59,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 2 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "390x844|TZP-27|tailgate|1": {
+   "front_wall": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 37,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 37,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     285,
+     382,
+     359
+    ],
+    "h": 74,
+    "tap": [],
+    "gap": 52,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 37,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 220–250 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     293,
+     382,
+     359
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 60,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 2 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "390x844|TZP-27-3|tailgate|1": {
+   "front_wall": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 37,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 37,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     285,
+     382,
+     359
+    ],
+    "h": 74,
+    "tap": [],
+    "gap": 52,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 37,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 220–250 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     293,
+     382,
+     359
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 60,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "390x844|TZP-35|tailgate|1": {
+   "front_wall": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 36,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 36,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     285,
+     382,
+     359
+    ],
+    "h": 74,
+    "tap": [],
+    "gap": 51,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 36,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 220–250 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     293,
+     382,
+     359
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 59,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 2 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "390x844|TZP-35-3|tailgate|1": {
+   "front_wall": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 36,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 36,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     285,
+     382,
+     359
+    ],
+    "h": 74,
+    "tap": [],
+    "gap": 51,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 36,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 220–250 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     293,
+     382,
+     359
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 59,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "390x844|TZP-39|tailgate|1": {
+   "front_wall": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 36,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 36,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     285,
+     382,
+     359
+    ],
+    "h": 74,
+    "tap": [],
+    "gap": 51,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 36,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 36,
+    "sh": 86,
+    "ch": 86,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "390x844|TZP-46|tailgate|1": {
+   "front_wall": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 37,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 37,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     285,
+     382,
+     359
+    ],
+    "h": 74,
+    "tap": [],
+    "gap": 52,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Standard tailgate.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 37,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 300–350 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     293,
+     382,
+     359
+    ],
+    "h": 66,
+    "tap": [],
+    "gap": 60,
+    "sh": 64,
+    "ch": 64,
+    "text": "Running gear 4 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "390x844|TZP-39|beet_reloader|1": {
+   "front_wall": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 26,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 26,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     285,
+     382,
+     359
+    ],
+    "h": 74,
+    "tap": [],
+    "gap": 41,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Beet reloader.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 26,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 26,
+    "sh": 86,
+    "ch": 86,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "390x844|TZP-39|reloading_auger|1": {
+   "front_wall": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 24,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 24,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     285,
+     382,
+     359
+    ],
+    "h": 74,
+    "tap": [],
+    "gap": 39,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Reloading auger.",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 24,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 24,
+    "sh": 86,
+    "ch": 86,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+    "clipped": [],
+    "out": 0
+   }
+  },
+  "390x844|TZP-39|beet_clamp|1": {
+   "front_wall": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 34,
+    "sh": 86,
+    "ch": 86,
+    "text": "Sliding front wall The front wall travels the full body length and pushes the load out the rear: no tipping. Sliding wall in 5 mm steel sheet.",
+    "clipped": [],
+    "out": 0
+   },
+   "floor": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 34,
+    "sh": 86,
+    "ch": 86,
+    "text": "Two-part moving floor Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "clipped": [],
+    "out": 0
+   },
+   "rear_unit": {
+    "r": [
+     8,
+     285,
+     382,
+     359
+    ],
+    "h": 74,
+    "tap": [],
+    "gap": 49,
+    "sh": 71,
+    "ch": 71,
+    "text": "Interchangeable rear unit One trailer, a different rear unit each season. Fitted now: Beet conveyor (clamp builder).",
+    "clipped": [],
+    "out": 0
+   },
+   "drawbar": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 34,
+    "sh": 86,
+    "ch": 86,
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+    "clipped": [],
+    "out": 0
+   },
+   "running_gear": {
+    "r": [
+     8,
+     270,
+     382,
+     359
+    ],
+    "h": 89,
+    "tap": [],
+    "gap": 34,
+    "sh": 86,
+    "ch": 86,
+    "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+    "clipped": [],
+    "out": 0
+   }
+  }
+ }
+}
