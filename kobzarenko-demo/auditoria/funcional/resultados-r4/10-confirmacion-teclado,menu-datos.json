@@ -156,150 +156,134 @@
   },
   "h2": {
    "a0": {
-    "n": 5,
-    "btn": "true",
-    "sw": "true",
-    "kz": true
+    "n": 0,
+    "btn": "false",
+    "sw": "false",
+    "kz": false
    },
    "a1": {
-    "n": 0,
-    "btn": "false",
-    "sw": "false",
-    "kz": false
-   },
-   "a2": {
     "n": 5,
     "btn": "true",
     "sw": "true",
     "kz": true
    },
-   "a3": {
+   "a2": {
     "n": 0,
     "btn": "false",
     "sw": "false",
     "kz": false
+   },
+   "a3": {
+    "n": 5,
+    "btn": "true",
+    "sw": "true",
+    "kz": true
    }
   },
   "tab2": [
-   "step-btn",
-   "step-btn",
-   "step-btn",
-   "step-btn",
-   "step-btn",
-   "opt-model-TZP-35",
-   "step-next",
-   "BODY",
-   "skip",
-   "skip-summary",
-   "share-button",
-   "menu-button",
-   "CANVAS",
-   "icon-btn pcard-collapse",
-   "price-details-btn",
-   "save-compare-btn",
-   "summary-button",
-   "quote-button",
-   "action-btn",
-   "cam-btn",
-   "seg-btn",
-   "seg-btn",
-   "tb-btn tb-toggle",
-   "hotspots-btn",
-   "tb-btn tb-toggle",
-   "more-btn",
-   "capture-btn",
-   "fullscreen-btn",
-   "compare-fab",
-   "tab-configure",
-   "step-btn",
-   "step-btn",
-   "step-btn",
-   "step-btn",
-   "step-btn",
-   "opt-model-TZP-35",
-   "step-next",
-   "BODY",
-   "skip",
-   "skip-summary",
-   "share-button",
-   "menu-button",
-   "CANVAS",
-   "icon-btn pcard-collapse",
-   "price-details-btn",
-   "save-compare-btn",
-   "summary-button",
-   "quote-button",
-   "action-btn",
-   "cam-btn",
-   "seg-btn",
-   "seg-btn",
-   "tb-btn tb-toggle",
-   "hotspots-btn",
-   "tb-btn tb-toggle",
-   "more-btn",
-   "capture-btn",
-   "fullscreen-btn",
-   "compare-fab",
-   "tab-configure",
-   "step-btn",
-   "step-btn",
-   "step-btn",
-   "step-btn",
-   "step-btn",
-   "opt-model-TZP-35",
-   "step-next",
-   "BODY",
-   "skip",
-   "skip-summary",
-   "share-button",
-   "menu-button",
-   "CANVAS",
-   "icon-btn pcard-collapse",
-   "price-details-btn",
-   "save-compare-btn",
-   "summary-button",
-   "quote-button",
-   "action-btn",
-   "cam-btn",
-   "seg-btn",
-   "seg-btn",
-   "tb-btn tb-toggle",
-   "hotspots-btn",
-   "tb-btn tb-toggle",
-   "more-btn",
-   "capture-btn",
-   "fullscreen-btn",
-   "compare-fab",
+   "rear_unit",
+   "drawbar",
+   "running_gear",
    "tab-configure"
   ],
   "front_wall#2": {
-   "c": null,
-   "exp": "false",
-   "back": "tab-configure",
+   "c": {
+    "title": "Sliding front wall",
+    "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear, so the trailer unloads without tipping. Sliding wall in 5 mm steel sheet.",
+    "r": [
+     578,
+     325,
+     878,
+     502
+    ],
+    "sh": 175,
+    "ch": 175,
+    "inner": 0,
+    "oy": "visible",
+    "focus": true
+   },
+   "exp": "true",
+   "back": "front_wall",
    "ring": true
   },
   "floor#2": {
-   "c": null,
-   "exp": "false",
-   "back": "tab-configure",
+   "c": {
+    "title": "Two-part moving floor",
+    "text": "Two-part moving floor Stage 1: a hydraulic cylinder pushes the front part of the floor together with the front wall to the middle of the body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+    "r": [
+     378,
+     426,
+     678,
+     641
+    ],
+    "sh": 213,
+    "ch": 213,
+    "inner": 0,
+    "oy": "visible",
+    "focus": true
+   },
+   "exp": "true",
+   "back": "floor",
    "ring": true
   },
   "rear_unit#2": {
-   "c": null,
-   "exp": "false",
-   "back": "tab-configure",
+   "c": {
+    "title": "Interchangeable rear unit",
+    "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate.",
+    "r": [
+     621,
+     342,
+     921,
+     500
+    ],
+    "sh": 156,
+    "ch": 156,
+    "inner": 0,
+    "oy": "visible",
+    "focus": true
+   },
+   "exp": "true",
+   "back": "rear_unit",
    "ring": true
   },
   "drawbar#2": {
-   "c": null,
-   "exp": "false",
-   "back": "tab-configure",
+   "c": {
+    "title": "Hydraulic drawbar",
+    "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 220–250 hp.",
+    "r": [
+     515,
+     506,
+     815,
+     664
+    ],
+    "sh": 156,
+    "ch": 156,
+    "inner": 0,
+    "oy": "visible",
+    "focus": true
+   },
+   "exp": "true",
+   "back": "drawbar",
    "ring": true
   },
   "running_gear#2": {
-   "c": null,
-   "exp": "false",
-   "back": "tab-configure",
+   "c": {
+    "title": "Running gear",
+    "text": "Running gear 2 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.",
+    "r": [
+     508,
+     520,
+     808,
+     624
+    ],
+    "sh": 102,
+    "ch": 102,
+    "inner": 0,
+    "oy": "visible",
+    "focus": true
+   },
+   "exp": "true",
+   "back": "running_gear",
    "ring": true
   }
  },
@@ -364,14 +348,6 @@
      "w": 54,
      "h": 44,
      "hit": true,
-     "inView": true,
-     "clip": 0
-    },
-    {
-     "t": "Credits",
-     "w": 0,
-     "h": 0,
-     "hit": false,
      "inView": true,
      "clip": 0
     }
@@ -440,14 +416,6 @@
      "hit": true,
      "inView": true,
      "clip": 0
-    },
-    {
-     "t": "Credits",
-     "w": 0,
-     "h": 0,
-     "hit": false,
-     "inView": true,
-     "clip": 0
     }
    ],
    "scroll": 0
@@ -512,14 +480,6 @@
      "w": 54,
      "h": 44,
      "hit": true,
-     "inView": true,
-     "clip": 0
-    },
-    {
-     "t": "Credits",
-     "w": 0,
-     "h": 0,
-     "hit": false,
      "inView": true,
      "clip": 0
     }
@@ -588,14 +548,6 @@
      "hit": true,
      "inView": true,
      "clip": 0
-    },
-    {
-     "t": "Credits",
-     "w": 0,
-     "h": 0,
-     "hit": false,
-     "inView": true,
-     "clip": 0
     }
    ],
    "scroll": 0
@@ -660,14 +612,6 @@
      "w": 54,
      "h": 44,
      "hit": true,
-     "inView": true,
-     "clip": 0
-    },
-    {
-     "t": "Credits",
-     "w": 0,
-     "h": 0,
-     "hit": false,
      "inView": true,
      "clip": 0
     }
@@ -736,14 +680,6 @@
      "hit": true,
      "inView": true,
      "clip": 0
-    },
-    {
-     "t": "Credits",
-     "w": 0,
-     "h": 0,
-     "hit": false,
-     "inView": true,
-     "clip": 0
     }
    ],
    "scroll": 0
@@ -810,14 +746,6 @@
      "hit": true,
      "inView": true,
      "clip": 0
-    },
-    {
-     "t": "Credits",
-     "w": 0,
-     "h": 0,
-     "hit": false,
-     "inView": true,
-     "clip": 0
     }
    ],
    "scroll": 0
@@ -882,14 +810,6 @@
      "w": 54,
      "h": 44,
      "hit": true,
-     "inView": true,
-     "clip": 0
-    },
-    {
-     "t": "Credits",
-     "w": 0,
-     "h": 0,
-     "hit": false,
      "inView": true,
      "clip": 0
     }
