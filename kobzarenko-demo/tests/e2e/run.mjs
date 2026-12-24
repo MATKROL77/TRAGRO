@@ -440,7 +440,9 @@ async function desktop(browser) {
   await page.screenshot({ path: `${shots}/desktop-22-sinfin-llegada.jpg`, quality: 82 });
   check(z0 * z1 < 0 && JSON.stringify(await page.evaluate(() => window.__kz.collisions())) === '[]', `sinfín: la llegada se ve desde el costado libre (z ${Number(z0).toFixed(1)} → ${Number(z1).toFixed(1)})`);
   // arranque sin cruce: en el primer tramo la cámara sigue del costado de partida
-  await page.evaluate(() => window.__kz.action.seek(1.5));
+  await page.evaluate(() => { window.__kz.action.stop(); });
+  await settle(page, 3000);
+  await page.evaluate(() => { window.__kz.action.play(); window.__kz.action.seek(1.5); });
   await settle(page, 2500);
   const zA = (await page.evaluate(() => window.__kz.pose()))[2];
   check(z0 * zA > 0, `sinfín: al arrancar la cámara no cruza de costado (z ${Number(zA).toFixed(1)})`);
