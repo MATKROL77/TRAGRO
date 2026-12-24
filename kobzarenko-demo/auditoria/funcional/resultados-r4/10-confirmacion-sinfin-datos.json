@@ -1,0 +1,238 @@
+{
+ "sinfin": {
+  "TZP-22|escritorio": {
+   "p0": [
+    15.15,
+    6.01,
+    -19.52,
+    3.18,
+    1.61,
+    -0.36
+   ],
+   "pre0": "overview",
+   "act0": [
+    "overview"
+   ],
+   "hud": {
+    "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+    "main": "Stage 1: wall and floor feed the auger · 22 m³",
+    "vis": true,
+    "r": [
+     538,
+     102,
+     856,
+     117
+    ],
+    "chip": [
+     524,
+     75,
+     870,
+     151
+    ],
+    "stage": [
+     0,
+     61,
+     1020,
+     900
+    ],
+    "clip": 0,
+    "fs": "12px"
+   },
+   "fin1": {
+    "state": "done",
+    "pose": [
+     15.65,
+     6.16,
+     19.99,
+     1.27,
+     0.88,
+     -3.02
+    ],
+    "preset": null,
+    "act": [],
+    "btn": "Play again"
+   },
+   "again1": {
+    "state": "playing",
+    "time": 3.4330999999999987
+   },
+   "corte1": {
+    "state": "idle",
+    "pose": [
+     15.15,
+     6.01,
+     -19.52,
+     3.18,
+     1.61,
+     -0.36
+    ],
+    "preset": "overview",
+    "act": [
+     "overview"
+    ]
+   },
+   "fin2": {
+    "state": "done",
+    "pose": [
+     15.65,
+     6.16,
+     19.99,
+     1.27,
+     0.88,
+     -3.02
+    ],
+    "preset": null,
+    "act": [],
+    "btn": "Play again"
+   },
+   "again2": {
+    "state": "playing",
+    "time": 2.9831999999999974
+   },
+   "corte2": {
+    "state": "idle",
+    "pose": [
+     15.15,
+     6.01,
+     -19.52,
+     3.18,
+     1.61,
+     -0.36
+    ],
+    "preset": "overview",
+    "act": [
+     "overview"
+    ]
+   },
+   "finEscape": {
+    "state": "done",
+    "pose": [
+     15.65,
+     6.16,
+     19.99,
+     1.27,
+     0.88,
+     -3.02
+    ],
+    "act": []
+   }
+  },
+  "TZP-46|escritorio": {
+   "p0": [
+    18.81,
+    6.57,
+    -22.91,
+    4.66,
+    1.38,
+    -0.26
+   ],
+   "pre0": "overview",
+   "act0": [
+    "overview"
+   ],
+   "hud": {
+    "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+    "main": "Stage 1: wall and floor feed the auger · 46 m³",
+    "vis": true,
+    "r": [
+     538,
+     102,
+     856,
+     117
+    ],
+    "chip": [
+     524,
+     75,
+     870,
+     151
+    ],
+    "stage": [
+     0,
+     61,
+     1020,
+     900
+    ],
+    "clip": 0,
+    "fs": "12px"
+   },
+   "fin1": {
+    "state": "done",
+    "pose": [
+     18.83,
+     6.48,
+     22.25,
+     2.35,
+     0.43,
+     -4.13
+    ],
+    "preset": null,
+    "act": [],
+    "btn": "Play again"
+   },
+   "again1": {
+    "state": "playing",
+    "time": 3.4831339999999984
+   },
+   "corte1": {
+    "state": "idle",
+    "pose": [
+     18.81,
+     6.57,
+     -22.91,
+     4.66,
+     1.38,
+     -0.26
+    ],
+    "preset": "overview",
+    "act": [
+     "overview"
+    ]
+   },
+   "fin2": {
+    "state": "done",
+    "pose": [
+     18.83,
+     6.48,
+     22.25,
+     2.35,
+     0.43,
+     -4.13
+    ],
+    "preset": null,
+    "act": [],
+    "btn": "Play again"
+   },
+   "again2": {
+    "state": "playing",
+    "time": 2.549800000000003
+   },
+   "corte2": {
+    "state": "idle",
+    "pose": [
+     18.81,
+     6.57,
+     -22.91,
+     4.66,
+     1.38,
+     -0.26
+    ],
+    "preset": "overview",
+    "act": [
+     "overview"
+    ]
+   },
+   "finEscape": {
+    "state": "done",
+    "pose": [
+     18.83,
+     6.48,
+     22.25,
+     2.35,
+     0.43,
+     -4.13
+    ],
+    "act": []
+   }
+  }
+ }
+}

@@ -140,6 +140,8 @@ export class ActionSequence implements ActionApi {
   private atHome = false;
   private ret: CamState | null = null;
   private home: CamState | null = null;
+  /** La vista de llegada quedó del otro costado (sinfín con el camión del lado de la cámara). */
+  private farHome = false;
   private readonly m4 = new Matrix4();
   private readonly m4b = new Matrix4();
   private readonly clearCache = new Map<string, number>();
@@ -177,6 +179,7 @@ export class ActionSequence implements ActionApi {
     this.clear();
     this.ret = keepRet ?? h.getCamera();
     this.home = null;
+    this.farHome = false;
     this.clearCache.clear();
     this.shotFree.clear();
     this.plan = h.plan();
@@ -412,12 +415,18 @@ export class ActionSequence implements ActionApi {
     // camión del sinfín del lado de la cámara: la llegada se mira desde el otro costado, con el acoplado adelante
     const rc = this.plan.receiver, far = !!rc && this.plan.rear.unit === 'reloading_auger' && d.z * rc.z > 0;
     if (far) az = -az;
+    this.farHome = far;
     const pose = this.host.frame(subject, az, this.clearEl(az, Math.asin(d.y) * deg), HOME_FILL);
     return (this.home = { ...ret, preset: far ? null : ret.preset, pos: pose.pos, target: pose.target, subject, free: pose.free });
   }
 
   private shotPose(name: Shot, u: number): { pose: Pose; pts: Vector3[] | undefined } {
-    if (name === 'home') { const hm = this.homeCam(); return { pose: { pos: hm.pos.clone(), target: hm.target.clone(), free: hm.free }, pts: hm.subject }; }
+    if (name === 'home') {
+      let hm = this.homeCam();
+      // la llegada del otro costado vale para el final: la partida sale de donde está la cámara, sin cruzar
+      if (this.farHome && this.t < this.tl.t4) hm = this.ret!;
+      return { pose: { pos: hm.pos.clone(), target: hm.target.clone(), free: hm.free }, pts: hm.subject };
+    }
     const { pts, c } = this.shot(name), portrait = this.host.portrait(), A = this.host.cfg.visual_details.action;
     const az = portrait ? c.az_portrait : c.az, el = portrait ? c.el_portrait : c.el;
     // el rectángulo libre de cada plano se elige una vez (no salta mientras el plano dura)

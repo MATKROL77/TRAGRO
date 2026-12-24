@@ -1,0 +1,4780 @@
+{
+ "puntos": {
+  "escritorio|TZP-22|1": {
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 602,
+     "cy": 388,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 738,
+     "cy": 534,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 943,
+     "cy": 406,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 529,
+     "cy": 584,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 846,
+     "cy": 580,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 602,
+     "y": 327,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 738,
+     "y": 473,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 943,
+     "y": 345,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 529,
+     "y": 523,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 846,
+     "y": 519,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    57,
+    313,
+    963,
+    676
+   ]
+  },
+  "escritorio|TZP-27|1": {
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 577,
+     "cy": 407,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 721,
+     "cy": 535,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 946,
+     "cy": 418,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 510,
+     "cy": 582,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 840,
+     "cy": 572,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 577,
+     "y": 346,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 721,
+     "y": 474,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 946,
+     "y": 357,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 510,
+     "y": 521,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 840,
+     "y": 511,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    57,
+    328,
+    963,
+    662
+   ]
+  },
+  "escritorio|TZP-27-3|1": {
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 577,
+     "cy": 403,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 721,
+     "cy": 531,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 946,
+     "cy": 416,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 510,
+     "cy": 584,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 840,
+     "cy": 574,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 577,
+     "y": 342,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 721,
+     "y": 470,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 946,
+     "y": 355,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 510,
+     "y": 523,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 840,
+     "y": 513,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    57,
+    325,
+    963,
+    664
+   ]
+  },
+  "escritorio|TZP-35|1": {
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 552,
+     "cy": 413,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 704,
+     "cy": 533,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 947,
+     "cy": 421,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 489,
+     "cy": 585,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 834,
+     "cy": 572,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 552,
+     "y": 352,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 704,
+     "y": 472,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 947,
+     "y": 360,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 489,
+     "y": 524,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 834,
+     "y": 511,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    57,
+    332,
+    963,
+    657
+   ]
+  },
+  "escritorio|TZP-35-3|1": {
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 552,
+     "cy": 413,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 704,
+     "cy": 533,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 947,
+     "cy": 421,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 489,
+     "cy": 585,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 834,
+     "cy": 572,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 552,
+     "y": 352,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 704,
+     "y": 472,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 947,
+     "y": 360,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 489,
+     "y": 524,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 834,
+     "y": 511,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    57,
+    332,
+    963,
+    657
+   ]
+  },
+  "escritorio|TZP-39|1": {
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 534,
+     "cy": 427,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 692,
+     "cy": 534,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 949,
+     "cy": 430,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 476,
+     "cy": 583,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 830,
+     "cy": 567,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 534,
+     "y": 366,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 692,
+     "y": 473,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 949,
+     "y": 369,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 476,
+     "y": 522,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 830,
+     "y": 506,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    57,
+    343,
+    963,
+    646
+   ]
+  },
+  "escritorio|TZP-46|1": {
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 525,
+     "cy": 437,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 685,
+     "cy": 535,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 950,
+     "cy": 436,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 468,
+     "cy": 582,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 829,
+     "cy": 563,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 525,
+     "y": 376,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 685,
+     "y": 474,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 950,
+     "y": 375,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 468,
+     "y": 521,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 829,
+     "y": 502,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    57,
+    351,
+    963,
+    638
+   ]
+  },
+  "escritorio|TZP-22|2": {
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 602,
+     "cy": 388,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 738,
+     "cy": 534,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 943,
+     "cy": 406,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 529,
+     "cy": 584,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 846,
+     "cy": 580,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 602,
+     "y": 327,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 738,
+     "y": 473,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 943,
+     "y": 345,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 529,
+     "y": 523,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 846,
+     "y": 519,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    57,
+    313,
+    963,
+    676
+   ]
+  },
+  "escritorio|TZP-27|2": {
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 577,
+     "cy": 407,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 721,
+     "cy": 535,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 946,
+     "cy": 418,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 510,
+     "cy": 582,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 840,
+     "cy": 572,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 577,
+     "y": 346,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 721,
+     "y": 474,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 946,
+     "y": 357,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 510,
+     "y": 521,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 840,
+     "y": 511,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    57,
+    328,
+    963,
+    662
+   ]
+  },
+  "escritorio|TZP-27-3|2": {
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 577,
+     "cy": 403,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 721,
+     "cy": 531,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 946,
+     "cy": 416,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 510,
+     "cy": 584,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 840,
+     "cy": 574,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 577,
+     "y": 342,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 721,
+     "y": 470,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 946,
+     "y": 355,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 510,
+     "y": 523,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 840,
+     "y": 513,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    57,
+    325,
+    963,
+    664
+   ]
+  },
+  "escritorio|TZP-35|2": {
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 552,
+     "cy": 413,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 704,
+     "cy": 533,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 947,
+     "cy": 421,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 489,
+     "cy": 585,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 834,
+     "cy": 572,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 552,
+     "y": 352,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 704,
+     "y": 472,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 947,
+     "y": 360,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 489,
+     "y": 524,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 834,
+     "y": 511,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    57,
+    332,
+    963,
+    657
+   ]
+  },
+  "escritorio|TZP-35-3|2": {
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 552,
+     "cy": 413,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 704,
+     "cy": 533,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 947,
+     "cy": 421,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 489,
+     "cy": 585,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 834,
+     "cy": 572,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 552,
+     "y": 352,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 704,
+     "y": 472,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 947,
+     "y": 360,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 489,
+     "y": 524,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 834,
+     "y": 511,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    57,
+    332,
+    963,
+    657
+   ]
+  },
+  "escritorio|TZP-39|2": {
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 534,
+     "cy": 427,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 692,
+     "cy": 534,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 949,
+     "cy": 430,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 476,
+     "cy": 583,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 830,
+     "cy": 567,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 534,
+     "y": 366,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 692,
+     "y": 473,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 949,
+     "y": 369,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 476,
+     "y": 522,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 830,
+     "y": 506,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    57,
+    343,
+    963,
+    646
+   ]
+  },
+  "escritorio|TZP-46|2": {
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 525,
+     "cy": 437,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 685,
+     "cy": 535,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 950,
+     "cy": 436,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 468,
+     "cy": 582,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 829,
+     "cy": 563,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 525,
+     "y": 376,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 685,
+     "y": 474,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 950,
+     "y": 375,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 468,
+     "y": 521,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 829,
+     "y": 502,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    57,
+    351,
+    963,
+    638
+   ]
+  },
+  "celular|TZP-22|1": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 232,
+     "cy": 137,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 280,
+     "cy": 192,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 361,
+     "cy": 145,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 204,
+     "cy": 212,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 327,
+     "cy": 211,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 232,
+     "y": 80,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 280,
+     "y": 135,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 361,
+     "y": 88,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 204,
+     "y": 155,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 327,
+     "y": 154,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    22,
+    76,
+    368,
+    214
+   ]
+  },
+  "celular|TZP-27|1": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 222,
+     "cy": 144,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 276,
+     "cy": 193,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 362,
+     "cy": 149,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 196,
+     "cy": 211,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 323,
+     "cy": 208,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 222,
+     "y": 87,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 276,
+     "y": 136,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 362,
+     "y": 92,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 196,
+     "y": 154,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 323,
+     "y": 151,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    22,
+    81,
+    368,
+    209
+   ]
+  },
+  "celular|TZP-27-3|1": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 222,
+     "cy": 143,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 276,
+     "cy": 192,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 362,
+     "cy": 148,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 196,
+     "cy": 212,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 323,
+     "cy": 209,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 222,
+     "y": 86,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 276,
+     "y": 135,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 362,
+     "y": 91,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 196,
+     "y": 155,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 323,
+     "y": 152,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    22,
+    80,
+    368,
+    210
+   ]
+  },
+  "celular|TZP-35|1": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 213,
+     "cy": 147,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 271,
+     "cy": 193,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 362,
+     "cy": 150,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 188,
+     "cy": 212,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 320,
+     "cy": 208,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 213,
+     "y": 90,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 271,
+     "y": 136,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 362,
+     "y": 93,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 188,
+     "y": 155,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 320,
+     "y": 151,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    22,
+    83,
+    368,
+    207
+   ]
+  },
+  "celular|TZP-35-3|1": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 213,
+     "cy": 147,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 271,
+     "cy": 193,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 362,
+     "cy": 150,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 188,
+     "cy": 212,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 320,
+     "cy": 208,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 213,
+     "y": 90,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 271,
+     "y": 136,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 362,
+     "y": 93,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 188,
+     "y": 155,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 320,
+     "y": 151,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    22,
+    83,
+    368,
+    207
+   ]
+  },
+  "celular|TZP-39|1": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 206,
+     "cy": 152,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 266,
+     "cy": 193,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 363,
+     "cy": 154,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 183,
+     "cy": 212,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 318,
+     "cy": 206,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 206,
+     "y": 95,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 266,
+     "y": 136,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 363,
+     "y": 97,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 183,
+     "y": 155,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 318,
+     "y": 149,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    22,
+    87,
+    368,
+    203
+   ]
+  },
+  "celular|TZP-46|1": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 202,
+     "cy": 156,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 263,
+     "cy": 193,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 363,
+     "cy": 156,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 180,
+     "cy": 211,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 318,
+     "cy": 204,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 202,
+     "y": 99,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 263,
+     "y": 136,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 363,
+     "y": 99,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 180,
+     "y": 154,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 318,
+     "y": 147,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    22,
+    90,
+    368,
+    200
+   ]
+  },
+  "celular|TZP-22|2": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 232,
+     "cy": 137,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 280,
+     "cy": 192,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 361,
+     "cy": 145,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 204,
+     "cy": 212,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 327,
+     "cy": 211,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 232,
+     "y": 80,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 280,
+     "y": 135,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 361,
+     "y": 88,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 204,
+     "y": 155,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 327,
+     "y": 154,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    22,
+    76,
+    368,
+    214
+   ]
+  },
+  "celular|TZP-27|2": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 222,
+     "cy": 144,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 276,
+     "cy": 193,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 362,
+     "cy": 149,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 196,
+     "cy": 211,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 323,
+     "cy": 208,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 222,
+     "y": 87,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 276,
+     "y": 136,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 362,
+     "y": 92,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 196,
+     "y": 154,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 323,
+     "y": 151,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    22,
+    81,
+    368,
+    209
+   ]
+  },
+  "celular|TZP-27-3|2": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 222,
+     "cy": 143,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 276,
+     "cy": 192,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 362,
+     "cy": 148,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 196,
+     "cy": 212,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 323,
+     "cy": 209,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 222,
+     "y": 86,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 276,
+     "y": 135,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 362,
+     "y": 91,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 196,
+     "y": 155,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 323,
+     "y": 152,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    22,
+    80,
+    368,
+    210
+   ]
+  },
+  "celular|TZP-35|2": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 213,
+     "cy": 147,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 271,
+     "cy": 193,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 362,
+     "cy": 150,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 188,
+     "cy": 212,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 320,
+     "cy": 208,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 213,
+     "y": 90,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 271,
+     "y": 136,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 362,
+     "y": 93,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 188,
+     "y": 155,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 320,
+     "y": 151,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    22,
+    83,
+    368,
+    207
+   ]
+  },
+  "celular|TZP-35-3|2": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 213,
+     "cy": 147,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 271,
+     "cy": 193,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 362,
+     "cy": 150,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 188,
+     "cy": 212,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 320,
+     "cy": 208,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 213,
+     "y": 90,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 271,
+     "y": 136,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 362,
+     "y": 93,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 188,
+     "y": 155,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 320,
+     "y": 151,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    22,
+    83,
+    368,
+    207
+   ]
+  },
+  "celular|TZP-39|2": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 206,
+     "cy": 152,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 266,
+     "cy": 193,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 363,
+     "cy": 154,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 183,
+     "cy": 212,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 318,
+     "cy": 206,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 206,
+     "y": 95,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 266,
+     "y": 136,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 363,
+     "y": 97,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 183,
+     "y": 155,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 318,
+     "y": 149,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    22,
+    87,
+    368,
+    203
+   ]
+  },
+  "celular|TZP-46|2": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "pts": [
+    {
+     "k": "front_wall",
+     "cx": 202,
+     "cy": 156,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "floor",
+     "cx": 263,
+     "cy": 193,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "rear_unit",
+     "cx": 363,
+     "cy": 156,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "drawbar",
+     "cx": 180,
+     "cy": 211,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    },
+    {
+     "k": "running_gear",
+     "cx": 318,
+     "cy": 204,
+     "w": 44,
+     "h": 44,
+     "op": "1",
+     "shown": true,
+     "hit": true
+    }
+   ],
+   "kz": [
+    {
+     "id": "front_wall",
+     "x": 202,
+     "y": 99,
+     "hidden": false
+    },
+    {
+     "id": "floor",
+     "x": 263,
+     "y": 136,
+     "hidden": false
+    },
+    {
+     "id": "rear_unit",
+     "x": 363,
+     "y": 99,
+     "hidden": false
+    },
+    {
+     "id": "drawbar",
+     "x": 180,
+     "y": 154,
+     "hidden": false
+    },
+    {
+     "id": "running_gear",
+     "x": 318,
+     "y": 147,
+     "hidden": false
+    }
+   ],
+   "subject": [
+    22,
+    90,
+    368,
+    200
+   ]
+  },
+  "cel|568x320|1": {
+   "hs": {
+    "stage": [
+     0,
+     47,
+     288,
+     320
+    ],
+    "pts": [
+     {
+      "k": "front_wall",
+      "cx": 109,
+      "cy": 110,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "floor",
+      "cx": 144,
+      "cy": 146,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "rear_unit",
+      "cx": 213,
+      "cy": 115,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "drawbar",
+      "cx": 97,
+      "cy": 161,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "running_gear",
+      "cx": 191,
+      "cy": 160,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     }
+    ],
+    "kz": [
+     {
+      "id": "front_wall",
+      "x": 109,
+      "y": 63,
+      "hidden": false
+     },
+     {
+      "id": "floor",
+      "x": 144,
+      "y": 99,
+      "hidden": false
+     },
+     {
+      "id": "rear_unit",
+      "x": 213,
+      "y": 68,
+      "hidden": false
+     },
+     {
+      "id": "drawbar",
+      "x": 97,
+      "y": 114,
+      "hidden": false
+     },
+     {
+      "id": "running_gear",
+      "x": 191,
+      "y": 113,
+      "hidden": false
+     }
+    ],
+    "subject": [
+     13,
+     66,
+     213,
+     133
+    ]
+   },
+   "pairs": [
+    [
+     "floor/drawbar",
+     49
+    ],
+    [
+     "floor/running_gear",
+     49
+    ],
+    [
+     "front_wall/floor",
+     50
+    ],
+    [
+     "rear_unit/running_gear",
+     50
+    ],
+    [
+     "front_wall/drawbar",
+     52
+    ],
+    [
+     "floor/rear_unit",
+     76
+    ],
+    [
+     "drawbar/running_gear",
+     94
+    ],
+    [
+     "front_wall/running_gear",
+     96
+    ],
+    [
+     "front_wall/rear_unit",
+     104
+    ],
+    [
+     "rear_unit/drawbar",
+     125
+    ]
+   ],
+   "res": {
+    "front_wall": {
+     "title": "Sliding front wall",
+     "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear, so the trailer unloads without tipping. Sliding wall in 5 mm steel sheet.",
+     "r": [
+      8,
+      165,
+      280,
+      312
+     ],
+     "sh": 145,
+     "ch": 145,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      13,
+      66,
+      213,
+      133
+     ]
+    },
+    "floor": {
+     "title": "Two-part moving floor",
+     "text": "Two-part moving floor Stage 1: a hydraulic cylinder pushes the front part of the floor together with the front wall to the middle of the body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+     "r": [
+      8,
+      132,
+      280,
+      312
+     ],
+     "sh": 179,
+     "ch": 178,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 1,
+     "subject": [
+      13,
+      66,
+      213,
+      133
+     ]
+    },
+    "rear_unit": {
+     "title": "Interchangeable rear unit",
+     "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate.",
+     "r": [
+      8,
+      181,
+      280,
+      312
+     ],
+     "sh": 129,
+     "ch": 129,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      13,
+      66,
+      213,
+      133
+     ]
+    },
+    "drawbar": {
+     "title": "Hydraulic drawbar",
+     "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+     "r": [
+      8,
+      181,
+      280,
+      312
+     ],
+     "sh": 129,
+     "ch": 129,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      13,
+      66,
+      213,
+      133
+     ]
+    },
+    "running_gear": {
+     "title": "Running gear",
+     "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+     "r": [
+      8,
+      180,
+      280,
+      312
+     ],
+     "sh": 130,
+     "ch": 130,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      13,
+      66,
+      213,
+      133
+     ]
+    }
+   }
+  },
+  "cel|568x320|2": {
+   "hs": {
+    "stage": [
+     0,
+     47,
+     288,
+     320
+    ],
+    "pts": [
+     {
+      "k": "front_wall",
+      "cx": 109,
+      "cy": 110,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "floor",
+      "cx": 144,
+      "cy": 146,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "rear_unit",
+      "cx": 213,
+      "cy": 115,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "drawbar",
+      "cx": 97,
+      "cy": 161,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "running_gear",
+      "cx": 191,
+      "cy": 160,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     }
+    ],
+    "kz": [
+     {
+      "id": "front_wall",
+      "x": 109,
+      "y": 63,
+      "hidden": false
+     },
+     {
+      "id": "floor",
+      "x": 144,
+      "y": 99,
+      "hidden": false
+     },
+     {
+      "id": "rear_unit",
+      "x": 213,
+      "y": 68,
+      "hidden": false
+     },
+     {
+      "id": "drawbar",
+      "x": 97,
+      "y": 114,
+      "hidden": false
+     },
+     {
+      "id": "running_gear",
+      "x": 191,
+      "y": 113,
+      "hidden": false
+     }
+    ],
+    "subject": [
+     13,
+     66,
+     213,
+     133
+    ]
+   },
+   "pairs": [
+    [
+     "floor/drawbar",
+     49
+    ],
+    [
+     "floor/running_gear",
+     49
+    ],
+    [
+     "front_wall/floor",
+     50
+    ],
+    [
+     "rear_unit/running_gear",
+     50
+    ],
+    [
+     "front_wall/drawbar",
+     52
+    ],
+    [
+     "floor/rear_unit",
+     76
+    ],
+    [
+     "drawbar/running_gear",
+     94
+    ],
+    [
+     "front_wall/running_gear",
+     96
+    ],
+    [
+     "front_wall/rear_unit",
+     104
+    ],
+    [
+     "rear_unit/drawbar",
+     125
+    ]
+   ],
+   "res": {
+    "front_wall": {
+     "title": "Sliding front wall",
+     "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear, so the trailer unloads without tipping. Sliding wall in 5 mm steel sheet.",
+     "r": [
+      8,
+      165,
+      280,
+      312
+     ],
+     "sh": 145,
+     "ch": 145,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      13,
+      66,
+      213,
+      133
+     ]
+    },
+    "floor": {
+     "title": "Two-part moving floor",
+     "text": "Two-part moving floor Stage 1: a hydraulic cylinder pushes the front part of the floor together with the front wall to the middle of the body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+     "r": [
+      8,
+      132,
+      280,
+      312
+     ],
+     "sh": 179,
+     "ch": 178,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 1,
+     "subject": [
+      13,
+      66,
+      213,
+      133
+     ]
+    },
+    "rear_unit": {
+     "title": "Interchangeable rear unit",
+     "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate.",
+     "r": [
+      8,
+      181,
+      280,
+      312
+     ],
+     "sh": 129,
+     "ch": 129,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      13,
+      66,
+      213,
+      133
+     ]
+    },
+    "drawbar": {
+     "title": "Hydraulic drawbar",
+     "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+     "r": [
+      8,
+      181,
+      280,
+      312
+     ],
+     "sh": 129,
+     "ch": 129,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      13,
+      66,
+      213,
+      133
+     ]
+    },
+    "running_gear": {
+     "title": "Running gear",
+     "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+     "r": [
+      8,
+      180,
+      280,
+      312
+     ],
+     "sh": 130,
+     "ch": 130,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      13,
+      66,
+      213,
+      133
+     ]
+    }
+   }
+  },
+  "cel|320x568|1": {
+   "hs": {
+    "stage": [
+     0,
+     57,
+     320,
+     289
+    ],
+    "pts": [
+     {
+      "k": "front_wall",
+      "cx": 166,
+      "cy": 128,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "floor",
+      "cx": 204,
+      "cy": 160,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "rear_unit",
+      "cx": 281,
+      "cy": 131,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "drawbar",
+      "cx": 149,
+      "cy": 176,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "running_gear",
+      "cx": 253,
+      "cy": 171,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     }
+    ],
+    "kz": [
+     {
+      "id": "front_wall",
+      "x": 166,
+      "y": 71,
+      "hidden": false
+     },
+     {
+      "id": "floor",
+      "x": 204,
+      "y": 103,
+      "hidden": false
+     },
+     {
+      "id": "rear_unit",
+      "x": 281,
+      "y": 74,
+      "hidden": false
+     },
+     {
+      "id": "drawbar",
+      "x": 149,
+      "y": 119,
+      "hidden": false
+     },
+     {
+      "id": "running_gear",
+      "x": 253,
+      "y": 114,
+      "hidden": false
+     }
+    ],
+    "subject": [
+     36,
+     67,
+     284,
+     151
+    ]
+   },
+   "pairs": [
+    [
+     "rear_unit/running_gear",
+     49
+    ],
+    [
+     "front_wall/floor",
+     50
+    ],
+    [
+     "floor/running_gear",
+     50
+    ],
+    [
+     "front_wall/drawbar",
+     51
+    ],
+    [
+     "floor/drawbar",
+     57
+    ],
+    [
+     "floor/rear_unit",
+     82
+    ],
+    [
+     "front_wall/running_gear",
+     97
+    ],
+    [
+     "drawbar/running_gear",
+     104
+    ],
+    [
+     "front_wall/rear_unit",
+     115
+    ],
+    [
+     "rear_unit/drawbar",
+     139
+    ]
+   ],
+   "res": {
+    "front_wall": {
+     "title": "Sliding front wall",
+     "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear, so the trailer unloads without tipping. Sliding wall in 5 mm steel sheet.",
+     "r": [
+      8,
+      150,
+      312,
+      281
+     ],
+     "sh": 129,
+     "ch": 129,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 1,
+     "subject": [
+      36,
+      67,
+      284,
+      151
+     ]
+    },
+    "floor": {
+     "title": "Two-part moving floor",
+     "text": "Two-part moving floor Stage 1: a hydraulic cylinder pushes the front part of the floor together with the front wall to the middle of the body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+     "r": [
+      8,
+      134,
+      312,
+      281
+     ],
+     "sh": 145,
+     "ch": 145,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 20,
+     "subject": [
+      36,
+      67,
+      284,
+      151
+     ]
+    },
+    "rear_unit": {
+     "title": "Interchangeable rear unit",
+     "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate.",
+     "r": [
+      8,
+      150,
+      312,
+      281
+     ],
+     "sh": 129,
+     "ch": 129,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 1,
+     "subject": [
+      36,
+      67,
+      284,
+      151
+     ]
+    },
+    "drawbar": {
+     "title": "Hydraulic drawbar",
+     "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+     "r": [
+      8,
+      150,
+      312,
+      281
+     ],
+     "sh": 129,
+     "ch": 129,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 1,
+     "subject": [
+      36,
+      67,
+      284,
+      151
+     ]
+    },
+    "running_gear": {
+     "title": "Running gear",
+     "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+     "r": [
+      8,
+      166,
+      312,
+      281
+     ],
+     "sh": 113,
+     "ch": 113,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      36,
+      67,
+      284,
+      151
+     ]
+    }
+   }
+  },
+  "cel|320x568|2": {
+   "hs": {
+    "stage": [
+     0,
+     57,
+     320,
+     289
+    ],
+    "pts": [
+     {
+      "k": "front_wall",
+      "cx": 166,
+      "cy": 128,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "floor",
+      "cx": 204,
+      "cy": 160,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "rear_unit",
+      "cx": 281,
+      "cy": 131,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "drawbar",
+      "cx": 149,
+      "cy": 176,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "running_gear",
+      "cx": 253,
+      "cy": 171,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     }
+    ],
+    "kz": [
+     {
+      "id": "front_wall",
+      "x": 166,
+      "y": 71,
+      "hidden": false
+     },
+     {
+      "id": "floor",
+      "x": 204,
+      "y": 103,
+      "hidden": false
+     },
+     {
+      "id": "rear_unit",
+      "x": 281,
+      "y": 74,
+      "hidden": false
+     },
+     {
+      "id": "drawbar",
+      "x": 149,
+      "y": 119,
+      "hidden": false
+     },
+     {
+      "id": "running_gear",
+      "x": 253,
+      "y": 114,
+      "hidden": false
+     }
+    ],
+    "subject": [
+     36,
+     67,
+     284,
+     151
+    ]
+   },
+   "pairs": [
+    [
+     "rear_unit/running_gear",
+     49
+    ],
+    [
+     "front_wall/floor",
+     50
+    ],
+    [
+     "floor/running_gear",
+     50
+    ],
+    [
+     "front_wall/drawbar",
+     51
+    ],
+    [
+     "floor/drawbar",
+     57
+    ],
+    [
+     "floor/rear_unit",
+     82
+    ],
+    [
+     "front_wall/running_gear",
+     97
+    ],
+    [
+     "drawbar/running_gear",
+     104
+    ],
+    [
+     "front_wall/rear_unit",
+     115
+    ],
+    [
+     "rear_unit/drawbar",
+     139
+    ]
+   ],
+   "res": {
+    "front_wall": {
+     "title": "Sliding front wall",
+     "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear, so the trailer unloads without tipping. Sliding wall in 5 mm steel sheet.",
+     "r": [
+      8,
+      150,
+      312,
+      281
+     ],
+     "sh": 129,
+     "ch": 129,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 1,
+     "subject": [
+      36,
+      67,
+      284,
+      151
+     ]
+    },
+    "floor": {
+     "title": "Two-part moving floor",
+     "text": "Two-part moving floor Stage 1: a hydraulic cylinder pushes the front part of the floor together with the front wall to the middle of the body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+     "r": [
+      8,
+      134,
+      312,
+      281
+     ],
+     "sh": 145,
+     "ch": 145,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 20,
+     "subject": [
+      36,
+      67,
+      284,
+      151
+     ]
+    },
+    "rear_unit": {
+     "title": "Interchangeable rear unit",
+     "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate.",
+     "r": [
+      8,
+      150,
+      312,
+      281
+     ],
+     "sh": 129,
+     "ch": 129,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 1,
+     "subject": [
+      36,
+      67,
+      284,
+      151
+     ]
+    },
+    "drawbar": {
+     "title": "Hydraulic drawbar",
+     "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+     "r": [
+      8,
+      150,
+      312,
+      281
+     ],
+     "sh": 129,
+     "ch": 129,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 1,
+     "subject": [
+      36,
+      67,
+      284,
+      151
+     ]
+    },
+    "running_gear": {
+     "title": "Running gear",
+     "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+     "r": [
+      8,
+      166,
+      312,
+      281
+     ],
+     "sh": 113,
+     "ch": 113,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      36,
+      67,
+      284,
+      151
+     ]
+    }
+   }
+  },
+  "cel|360x740|1": {
+   "hs": {
+    "stage": [
+     0,
+     57,
+     360,
+     323
+    ],
+    "pts": [
+     {
+      "k": "front_wall",
+      "cx": 191,
+      "cy": 136,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "floor",
+      "cx": 246,
+      "cy": 174,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "rear_unit",
+      "cx": 335,
+      "cy": 138,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "drawbar",
+      "cx": 171,
+      "cy": 191,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "running_gear",
+      "cx": 295,
+      "cy": 186,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     }
+    ],
+    "kz": [
+     {
+      "id": "front_wall",
+      "x": 191,
+      "y": 79,
+      "hidden": false
+     },
+     {
+      "id": "floor",
+      "x": 246,
+      "y": 117,
+      "hidden": false
+     },
+     {
+      "id": "rear_unit",
+      "x": 335,
+      "y": 81,
+      "hidden": false
+     },
+     {
+      "id": "drawbar",
+      "x": 171,
+      "y": 134,
+      "hidden": false
+     },
+     {
+      "id": "running_gear",
+      "x": 295,
+      "y": 129,
+      "hidden": false
+     }
+    ],
+    "subject": [
+     20,
+     72,
+     340,
+     180
+    ]
+   },
+   "pairs": [
+    [
+     "floor/running_gear",
+     50
+    ],
+    [
+     "front_wall/drawbar",
+     59
+    ],
+    [
+     "rear_unit/running_gear",
+     62
+    ],
+    [
+     "front_wall/floor",
+     67
+    ],
+    [
+     "floor/drawbar",
+     77
+    ],
+    [
+     "floor/rear_unit",
+     96
+    ],
+    [
+     "front_wall/running_gear",
+     115
+    ],
+    [
+     "drawbar/running_gear",
+     124
+    ],
+    [
+     "front_wall/rear_unit",
+     144
+    ],
+    [
+     "rear_unit/drawbar",
+     172
+    ]
+   ],
+   "res": {
+    "front_wall": {
+     "title": "Sliding front wall",
+     "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear, so the trailer unloads without tipping. Sliding wall in 5 mm steel sheet.",
+     "r": [
+      8,
+      184,
+      352,
+      315
+     ],
+     "sh": 129,
+     "ch": 129,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      20,
+      72,
+      340,
+      180
+     ]
+    },
+    "floor": {
+     "title": "Two-part moving floor",
+     "text": "Two-part moving floor Stage 1: a hydraulic cylinder pushes the front part of the floor together with the front wall to the middle of the body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+     "r": [
+      8,
+      168,
+      352,
+      315
+     ],
+     "sh": 145,
+     "ch": 145,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 11,
+     "subject": [
+      20,
+      72,
+      340,
+      180
+     ]
+    },
+    "rear_unit": {
+     "title": "Interchangeable rear unit",
+     "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate.",
+     "r": [
+      8,
+      201,
+      352,
+      315
+     ],
+     "sh": 113,
+     "ch": 113,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      20,
+      72,
+      340,
+      180
+     ]
+    },
+    "drawbar": {
+     "title": "Hydraulic drawbar",
+     "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+     "r": [
+      8,
+      201,
+      352,
+      315
+     ],
+     "sh": 113,
+     "ch": 113,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      20,
+      72,
+      340,
+      180
+     ]
+    },
+    "running_gear": {
+     "title": "Running gear",
+     "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+     "r": [
+      8,
+      201,
+      352,
+      315
+     ],
+     "sh": 113,
+     "ch": 113,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      20,
+      72,
+      340,
+      180
+     ]
+    }
+   }
+  },
+  "cel|360x740|2": {
+   "hs": {
+    "stage": [
+     0,
+     57,
+     360,
+     323
+    ],
+    "pts": [
+     {
+      "k": "front_wall",
+      "cx": 191,
+      "cy": 136,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "floor",
+      "cx": 246,
+      "cy": 174,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "rear_unit",
+      "cx": 335,
+      "cy": 138,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "drawbar",
+      "cx": 171,
+      "cy": 191,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "running_gear",
+      "cx": 295,
+      "cy": 186,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     }
+    ],
+    "kz": [
+     {
+      "id": "front_wall",
+      "x": 191,
+      "y": 79,
+      "hidden": false
+     },
+     {
+      "id": "floor",
+      "x": 246,
+      "y": 117,
+      "hidden": false
+     },
+     {
+      "id": "rear_unit",
+      "x": 335,
+      "y": 81,
+      "hidden": false
+     },
+     {
+      "id": "drawbar",
+      "x": 171,
+      "y": 134,
+      "hidden": false
+     },
+     {
+      "id": "running_gear",
+      "x": 295,
+      "y": 129,
+      "hidden": false
+     }
+    ],
+    "subject": [
+     20,
+     72,
+     340,
+     180
+    ]
+   },
+   "pairs": [
+    [
+     "floor/running_gear",
+     50
+    ],
+    [
+     "front_wall/drawbar",
+     59
+    ],
+    [
+     "rear_unit/running_gear",
+     62
+    ],
+    [
+     "front_wall/floor",
+     67
+    ],
+    [
+     "floor/drawbar",
+     77
+    ],
+    [
+     "floor/rear_unit",
+     96
+    ],
+    [
+     "front_wall/running_gear",
+     115
+    ],
+    [
+     "drawbar/running_gear",
+     124
+    ],
+    [
+     "front_wall/rear_unit",
+     144
+    ],
+    [
+     "rear_unit/drawbar",
+     172
+    ]
+   ],
+   "res": {
+    "front_wall": {
+     "title": "Sliding front wall",
+     "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear, so the trailer unloads without tipping. Sliding wall in 5 mm steel sheet.",
+     "r": [
+      8,
+      184,
+      352,
+      315
+     ],
+     "sh": 129,
+     "ch": 129,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      20,
+      72,
+      340,
+      180
+     ]
+    },
+    "floor": {
+     "title": "Two-part moving floor",
+     "text": "Two-part moving floor Stage 1: a hydraulic cylinder pushes the front part of the floor together with the front wall to the middle of the body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+     "r": [
+      8,
+      168,
+      352,
+      315
+     ],
+     "sh": 145,
+     "ch": 145,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 11,
+     "subject": [
+      20,
+      72,
+      340,
+      180
+     ]
+    },
+    "rear_unit": {
+     "title": "Interchangeable rear unit",
+     "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate.",
+     "r": [
+      8,
+      201,
+      352,
+      315
+     ],
+     "sh": 113,
+     "ch": 113,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      20,
+      72,
+      340,
+      180
+     ]
+    },
+    "drawbar": {
+     "title": "Hydraulic drawbar",
+     "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+     "r": [
+      8,
+      201,
+      352,
+      315
+     ],
+     "sh": 113,
+     "ch": 113,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      20,
+      72,
+      340,
+      180
+     ]
+    },
+    "running_gear": {
+     "title": "Running gear",
+     "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+     "r": [
+      8,
+      201,
+      352,
+      315
+     ],
+     "sh": 113,
+     "ch": 113,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      20,
+      72,
+      340,
+      180
+     ]
+    }
+   }
+  },
+  "cel|390x844|1": {
+   "hs": {
+    "stage": [
+     0,
+     57,
+     390,
+     361
+    ],
+    "pts": [
+     {
+      "k": "front_wall",
+      "cx": 206,
+      "cy": 152,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "floor",
+      "cx": 266,
+      "cy": 193,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "rear_unit",
+      "cx": 363,
+      "cy": 154,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "drawbar",
+      "cx": 183,
+      "cy": 212,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "running_gear",
+      "cx": 318,
+      "cy": 206,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     }
+    ],
+    "kz": [
+     {
+      "id": "front_wall",
+      "x": 206,
+      "y": 95,
+      "hidden": false
+     },
+     {
+      "id": "floor",
+      "x": 266,
+      "y": 136,
+      "hidden": false
+     },
+     {
+      "id": "rear_unit",
+      "x": 363,
+      "y": 97,
+      "hidden": false
+     },
+     {
+      "id": "drawbar",
+      "x": 183,
+      "y": 155,
+      "hidden": false
+     },
+     {
+      "id": "running_gear",
+      "x": 318,
+      "y": 149,
+      "hidden": false
+     }
+    ],
+    "subject": [
+     22,
+     87,
+     368,
+     203
+    ]
+   },
+   "pairs": [
+    [
+     "floor/running_gear",
+     54
+    ],
+    [
+     "front_wall/drawbar",
+     64
+    ],
+    [
+     "rear_unit/running_gear",
+     69
+    ],
+    [
+     "front_wall/floor",
+     73
+    ],
+    [
+     "floor/drawbar",
+     85
+    ],
+    [
+     "floor/rear_unit",
+     105
+    ],
+    [
+     "front_wall/running_gear",
+     124
+    ],
+    [
+     "drawbar/running_gear",
+     135
+    ],
+    [
+     "front_wall/rear_unit",
+     157
+    ],
+    [
+     "rear_unit/drawbar",
+     189
+    ]
+   ],
+   "res": {
+    "front_wall": {
+     "title": "Sliding front wall",
+     "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear, so the trailer unloads without tipping. Sliding wall in 5 mm steel sheet.",
+     "r": [
+      8,
+      222,
+      382,
+      353
+     ],
+     "sh": 129,
+     "ch": 129,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      22,
+      87,
+      368,
+      203
+     ]
+    },
+    "floor": {
+     "title": "Two-part moving floor",
+     "text": "Two-part moving floor Stage 1: a hydraulic cylinder pushes the front part of the floor together with the front wall to the middle of the body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+     "r": [
+      8,
+      206,
+      382,
+      353
+     ],
+     "sh": 145,
+     "ch": 145,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      22,
+      87,
+      368,
+      203
+     ]
+    },
+    "rear_unit": {
+     "title": "Interchangeable rear unit",
+     "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate.",
+     "r": [
+      8,
+      238,
+      382,
+      353
+     ],
+     "sh": 113,
+     "ch": 113,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      22,
+      87,
+      368,
+      203
+     ]
+    },
+    "drawbar": {
+     "title": "Hydraulic drawbar",
+     "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+     "r": [
+      8,
+      238,
+      382,
+      353
+     ],
+     "sh": 113,
+     "ch": 113,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      22,
+      87,
+      368,
+      203
+     ]
+    },
+    "running_gear": {
+     "title": "Running gear",
+     "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+     "r": [
+      8,
+      238,
+      382,
+      353
+     ],
+     "sh": 113,
+     "ch": 113,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      22,
+      87,
+      368,
+      203
+     ]
+    }
+   }
+  },
+  "cel|390x844|2": {
+   "hs": {
+    "stage": [
+     0,
+     57,
+     390,
+     361
+    ],
+    "pts": [
+     {
+      "k": "front_wall",
+      "cx": 206,
+      "cy": 152,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "floor",
+      "cx": 266,
+      "cy": 193,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "rear_unit",
+      "cx": 363,
+      "cy": 154,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "drawbar",
+      "cx": 183,
+      "cy": 212,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     },
+     {
+      "k": "running_gear",
+      "cx": 318,
+      "cy": 206,
+      "w": 44,
+      "h": 44,
+      "op": "1",
+      "shown": true,
+      "hit": true
+     }
+    ],
+    "kz": [
+     {
+      "id": "front_wall",
+      "x": 206,
+      "y": 95,
+      "hidden": false
+     },
+     {
+      "id": "floor",
+      "x": 266,
+      "y": 136,
+      "hidden": false
+     },
+     {
+      "id": "rear_unit",
+      "x": 363,
+      "y": 97,
+      "hidden": false
+     },
+     {
+      "id": "drawbar",
+      "x": 183,
+      "y": 155,
+      "hidden": false
+     },
+     {
+      "id": "running_gear",
+      "x": 318,
+      "y": 149,
+      "hidden": false
+     }
+    ],
+    "subject": [
+     22,
+     87,
+     368,
+     203
+    ]
+   },
+   "pairs": [
+    [
+     "floor/running_gear",
+     54
+    ],
+    [
+     "front_wall/drawbar",
+     64
+    ],
+    [
+     "rear_unit/running_gear",
+     69
+    ],
+    [
+     "front_wall/floor",
+     73
+    ],
+    [
+     "floor/drawbar",
+     85
+    ],
+    [
+     "floor/rear_unit",
+     105
+    ],
+    [
+     "front_wall/running_gear",
+     124
+    ],
+    [
+     "drawbar/running_gear",
+     135
+    ],
+    [
+     "front_wall/rear_unit",
+     157
+    ],
+    [
+     "rear_unit/drawbar",
+     189
+    ]
+   ],
+   "res": {
+    "front_wall": {
+     "title": "Sliding front wall",
+     "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear, so the trailer unloads without tipping. Sliding wall in 5 mm steel sheet.",
+     "r": [
+      8,
+      222,
+      382,
+      353
+     ],
+     "sh": 129,
+     "ch": 129,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      22,
+      87,
+      368,
+      203
+     ]
+    },
+    "floor": {
+     "title": "Two-part moving floor",
+     "text": "Two-part moving floor Stage 1: a hydraulic cylinder pushes the front part of the floor together with the front wall to the middle of the body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+     "r": [
+      8,
+      206,
+      382,
+      353
+     ],
+     "sh": 145,
+     "ch": 145,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      22,
+      87,
+      368,
+      203
+     ]
+    },
+    "rear_unit": {
+     "title": "Interchangeable rear unit",
+     "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate.",
+     "r": [
+      8,
+      238,
+      382,
+      353
+     ],
+     "sh": 113,
+     "ch": 113,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      22,
+      87,
+      368,
+      203
+     ]
+    },
+    "drawbar": {
+     "title": "Hydraulic drawbar",
+     "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+     "r": [
+      8,
+      238,
+      382,
+      353
+     ],
+     "sh": 113,
+     "ch": 113,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      22,
+      87,
+      368,
+      203
+     ]
+    },
+    "running_gear": {
+     "title": "Running gear",
+     "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+     "r": [
+      8,
+      238,
+      382,
+      353
+     ],
+     "sh": 113,
+     "ch": 113,
+     "inner": 0,
+     "oy": "auto",
+     "focus": true,
+     "cov": 0,
+     "subject": [
+      22,
+      87,
+      368,
+      203
+     ]
+    }
+   }
+  }
+ }
+}
