@@ -1,0 +1,14 @@
+[
+["shot","01-inicio"],["dump","inicio"],
+["click","role=button|Molinete orbital a leva",{"force":true}],["wait",3000],["shot","15-punto-molinete"],["text","body",1500],
+["dump","punto"],
+["key","Escape"],["wait",800],["mouse",600,300],["wait",800],
+["click","role=button|Ruedas de apoyo",{"force":true}],["wait",3000],["shot","15-punto-ruedas"],
+["key","Escape"],["wait",800],
+["click","role=radio|Campo"],["wait",8000],["shot","14-campo-a"],
+["drag",[500,450,650,470]],["wait",1500],["shot","14-campo-drag"],
+["wait",3000],["shot","14-campo-b"],
+["text","body",900],
+["click","role=radio|Estudio"],["wait",4000],
+["click","role=button|Resumen|x"],["wait",5000],["shot","08-resumen"],["dump","resumen"]
+]

@@ -1,0 +1,13 @@
+[
+["shot","01-inicio"],
+["eval","({sw:document.documentElement.scrollWidth,iw:innerWidth,canvas:(()=>{const r=document.querySelector('canvas').getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round)})(),radios:[...document.querySelectorAll('[role=radio]')].map(e=>{const r=e.getBoundingClientRect();return [e.innerText.slice(0,18),Math.round(r.top),Math.round(r.bottom)]}).slice(0,6)})"],
+["eval","(()=>{const b=document.querySelector('[aria-label=\"Molinete orbital a leva\"]');if(!b)return 'no';b.focus();return getComputedStyle(b).opacity})()"],
+["key","Enter",3000],["shot","15-punto"],["eval","(()=>{const c=document.querySelector('.hs-card');if(!c)return 'nocard';const r=c.getBoundingClientRect();return [Math.round(r.x),Math.round(r.y),Math.round(r.right),Math.round(r.bottom)]})()"],
+["key","Escape"],["wait",800],
+["tap","role=radio|Campo"],["wait",10000],["shot","14-campo"],
+["tap","role=button|Cámaras"],["wait",1200],["shot","13-camaras"],["touch",195,200],["wait",800],
+["tap","role=radio|Estudio"],["wait",4000],
+["tap","role=button|Siguiente"],["wait",3500],["shot","03-paso2"],
+["tap","role=button|Enviar pedido"],["wait",2500],["shot","09-pedido"],
+["eval","(()=>{const d=document.querySelector('[role=dialog],dialog');if(!d)return 'nodialog';const sc=[d,...d.querySelectorAll('*')].filter(e=>e.scrollHeight>e.clientHeight+20&&/auto|scroll/.test(getComputedStyle(e).overflowY));if(sc[0]){sc[0].scrollTop=sc[0].scrollHeight;return [sc[0].scrollHeight,sc[0].clientHeight]}return 'noscroll'})()"],["wait",800],["shot","09c-pedido-fin"]
+]

@@ -1,0 +1,16 @@
+[
+["shot","01-inicio"],
+["eval","({sw:document.documentElement.scrollWidth,iw:innerWidth,canvas:(()=>{const r=document.querySelector('canvas').getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round)})(),f:__kz.frame(),bar:[...document.querySelectorAll('#action-btn,#cam-btn,#hotspots-btn,#more-btn,#fullscreen-btn')].map(e=>{const r=e.getBoundingClientRect();return [e.id,Math.round(r.x),Math.round(r.right)]})})"],
+["click","#hotspots-btn"],["wait",2000],["click","[data-hotspot=drawbar]"],["wait",2500],["shot","15-hotspot-drawbar"],["text","#hotspot-card",600],["key","Escape"],["wait",600],
+["key","3",3000],["shot","15-hotspots-rear"],["eval","[...document.querySelectorAll('.hotspot')].map(e=>[e.dataset.hotspot,getComputedStyle(e).opacity])"],
+["click","[data-hotspot=rear_unit]"],["wait",2500],["shot","15-hotspot-rear_unit"],["text","#hotspot-card",600],["key","Escape"],["wait",600],["key","h",800],["key","1",2500],
+["click","#step-next"],["wait",3000],["shot","03-paso2"],
+["click","label[for=opt-rear_unit-manure_spreader_discs]"],["wait",1200],["shot","07-aviso"],["wait",5000],
+["click","#step-next"],["wait",3000],["shot","04-paso3"],
+["click","#step-next"],["wait",3000],["shot","05-paso4"],
+["click","#step-next"],["wait",3500],["shot","06-paso5"],
+["click","#quote-button"],["wait",1500],["shot","09-pedido"],["key","Escape"],["wait",600],
+["click","#action-btn"],["wait",4500],["shot","16-accion-a"],["wait",4500],["shot","16-accion-b"],["wait",4000],["shot","16-accion-c"],
+["until","__kz.action.state==='done'",30000],["wait",2000],["shot","16-accion-fin"],["eval","__kz.frame()"],
+["click","#summary-button"],["wait",4000],["shot","08-resumen"],["click","role=button|Copy summary"],["wait",1500],["eval","navigator.clipboard.readText().then(t=>t.slice(0,1200))"],["key","Escape"]
+]

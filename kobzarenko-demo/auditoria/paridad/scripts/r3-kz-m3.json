@@ -1,0 +1,15 @@
+[
+["tap","#more-btn"],["wait",1000],["tap","#hotspots-switch"],["wait",1500],["touch",195,40],["wait",1200],
+["tap","[data-hotspot=floor]"],["wait",2500],["shot","15b-hotspot-floor"],
+["eval","(()=>{const c=document.querySelector('#hotspot-card');const r=c.getBoundingClientRect();const cv=document.querySelector('canvas').getBoundingClientRect();return {card:[r.x,r.y,r.right,r.bottom].map(Math.round),canvas:[cv.x,cv.y,cv.right,cv.bottom].map(Math.round),subject:__kz.frame().subject,covered:[...document.querySelectorAll('.hotspot')].map(e=>{const b=e.getBoundingClientRect();const el=document.elementFromPoint(b.x+22,b.y+22);return [e.dataset.hotspot,getComputedStyle(e).opacity,!!(el&&el.closest('#hotspot-card'))]})}})()"],
+["tap","#hotspot-card button"],["wait",1000],["eval","getComputedStyle(document.querySelector('#hotspot-card')).display"],
+["tap","#more-btn"],["wait",800],["tap","#hotspots-switch"],["wait",800],["touch",195,40],["wait",800],
+["eval","__kz.set({rear_unit:'manure_spreader_discs',suspension:'hydraulic',tyres:'650_55_r26_5',steering_axle:true}); __kz.state()"],["wait",2500],
+["eval","window.scrollTo(0,300);1"],["wait",600],
+["tap","label[for=opt-model-TZP-46]"],["wait",1200],["shot","07-aviso-largo"],
+["eval","({toasts:[...document.querySelectorAll('.toast-item')].map(e=>e.innerText.replace(/\\n/g,' | ')+' @'+JSON.stringify([e.getBoundingClientRect()].map(r=>[r.x,r.y,r.right,r.bottom].map(Math.round))[0])), more:!!document.querySelector('.toast-more'), st:__kz.state()})"],
+["tap",".toast-more"],["wait",1500],["shot","07b-notice-all"],["text","dialog#notice-all",1200],["key","Escape"],["wait",800],
+["eval","window.scrollTo(0,0);1"],["wait",500],
+["tap","#action-btn"],["wait",5000],["shot","16b-accion-a"],["eval","({ph:__kz.action.phase,hud:document.querySelector('#action-hud')?.innerText})"],["key","Escape"],["wait",1000],
+["tap","#bar-total"],["wait",1500],["shot","02-precio-hoja"],["key","Escape"]
+]

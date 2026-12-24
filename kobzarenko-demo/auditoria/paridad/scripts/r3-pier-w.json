@@ -1,0 +1,16 @@
+[
+["shot","01-inicio"],
+["eval","(()=>{const b=document.querySelector('[aria-label=\"Molinete orbital a leva\"]');if(!b)return 'no';b.focus();const s=getComputedStyle(b);return [s.opacity,s.pointerEvents,s.visibility,document.activeElement===b]})()"],
+["key","Enter",3000],["shot","15-punto-teclado"],
+["eval","[...document.querySelectorAll('[role=dialog],[role=tooltip],[class*=card],[class*=popover],[class*=hotspot]')].map(e=>[e.className.toString().slice(0,60),(e.innerText||'').slice(0,160)]).filter(x=>x[1]).slice(0,12)"],
+["key","Escape"],["wait",600],
+["click","role=button|Siguiente: Cosechadora"],["wait",4000],["shot","03-paso2"],
+["click","role=button|5 Transporte"],["wait",4000],["shot","06-paso5"],
+["click","role=radio|Campo"],["wait",9000],["shot","14-campo"],
+["click","role=button|Cámaras"],["wait",800],["click","role=menuitem|Detalle de las lonas"],["wait",4000],["shot","13d-cam-lonas-campo"],
+["click","role=radio|Estudio"],["wait",4000],
+["click","role=button|Enviar pedido"],["wait",2500],["shot","09-pedido"],["key","Escape"],["wait",800],["mouse",300,500],
+["click","role=button|Resumen|x"],["wait",25000],["shot","08-resumen"],
+["click","role=button|Descargar PDF"],["wait",45000],["shot","08d-pdf"],
+["eval","[...document.querySelectorAll('button')].filter(b=>/PDF/.test(b.innerText)).map(b=>b.innerText)"]
+]

@@ -1,0 +1,22 @@
+[
+["eval","__kz.set({rear_unit:'reloading_auger',cover:'tarpaulin'}); __kz.state()"],["wait",3000],
+["eval","({sel:__kz.selection?__kz.selection():null,total:__kz.total?__kz.total():null,num:__kz.number?__kz.number():null})"],
+["click","#quote-button"],["wait",2000],["shot","09-pedido"],["text","dialog.quote",3500],
+["eval","({review:document.querySelector('.quote-review')?.innerText.replace(/\\n+/g,' | ').slice(0,900), req:[...document.querySelectorAll('dialog.quote input, dialog.quote select, dialog.quote textarea')].map(e=>[e.id,e.required,e.getAttribute('aria-required')])})"],
+["click","dialog.quote button[type=submit]"],["wait",1500],["shot","09b-pedido-validacion"],
+["eval","({invalid:[...document.querySelectorAll('dialog.quote [aria-invalid=true]')].map(e=>e.id), msgs:[...document.querySelectorAll('dialog.quote .field-error, dialog.quote [role=alert]')].map(e=>e.innerText).filter(Boolean), focus:document.activeElement?.id})"],
+["fill","#q-name","Audit Test"],["fill","#q-email","audit@example.com"],["click","label[for=q-consent]"],
+["env","API_STATUS","500"],["click","dialog.quote button[type=submit]"],["wait",2500],["shot","09e-pedido-error-500"],
+["eval","({focus:(document.activeElement?.id||document.activeElement?.className||document.activeElement?.tagName), ftext:document.activeElement?.innerText?.slice(0,200), name:document.querySelector('#q-name')?.value})"],
+["env","API_STATUS","200"],["click","dialog.quote button[type=submit]"],["wait",3000],["shot","09d-pedido-exito"],["text","dialog.quote",1500],
+["key","Escape"],["wait",1000],
+["click","#summary-button"],["wait",4500],["shot","08-resumen"],["text","#summary-modal",3500],
+["eval","(()=>{const m=document.querySelector('#summary-modal');const sc=[m,...m.querySelectorAll('*')].filter(e=>e.scrollHeight>e.clientHeight+20&&/auto|scroll/.test(getComputedStyle(e).overflowY));if(sc[0]){sc[0].scrollTop=sc[0].scrollHeight;return [sc[0].scrollHeight,sc[0].clientHeight]}return 'noscroll'})()"],["wait",1000],["shot","08c-resumen-fin"],["dump","resumen"],
+["click","#summary-pdf"],["wait",9000],
+["click","text=Copy summary"],["wait",1500],["eval","navigator.clipboard.readText().then(t=>t.slice(0,1500))"],
+["key","Escape"],["wait",800],
+["click","#menu-button"],["wait",800],["click","#menu-privacy"],["wait",1500],["shot","18-privacy"],["text","dialog[open]",2500],["key","Escape"],["wait",600],
+["click","#share-button"],["wait",1500],["shot","11-compartir"],["text","dialog[open]",800],["key","Escape"],["wait",600],
+["click","#save-compare-btn"],["wait",1200],["click","#compare-fab"],["wait",2000],["shot","10-comparar"],["key","Escape"],["wait",600],
+["click","#price-details-btn"],["wait",1200],["shot","02-precio-detalle"],["key","Escape"]
+]
