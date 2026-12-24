@@ -451,7 +451,7 @@ async function desktop(browser) {
   await page.keyboard.press('d');
   await settle(page, 3500);
   const dimZ = await page.evaluate(() => window.__kz.debug()?.dimsLayout);
-  check(Array.isArray(dimZ) && dimZ[0] === '-1', `sinfín: con el camión en escena las cotas van del costado libre (${JSON.stringify(dimZ)})`);
+  check(Array.isArray(dimZ) && dimZ[0] === '-1' && dimZ[2] === 'v', `sinfín: con el camión en escena las cotas van del costado libre (${JSON.stringify(dimZ)})`);
   await page.screenshot({ path: `${shots}/desktop-23-sinfin-cotas.jpg`, quality: 82 });
   // Escape con la secuencia terminada cierra el final y devuelve la vista de partida
   await page.evaluate(() => document.getElementById('stage')?.focus());
@@ -460,6 +460,19 @@ async function desktop(browser) {
   const z2 = (await page.evaluate(() => window.__kz.pose()))[2];
   const dimZ2 = await page.evaluate(() => window.__kz.debug()?.dimsLayout);
   check(z0 * z2 > 0 && await page.evaluate(() => window.__kz.action.state) === 'idle' && dimZ2?.[0] === '1', `sinfín: Escape en el final vuelve a la vista de partida y las cotas a su lugar (z ${Number(z2).toFixed(1)})`);
+  // las cotas se prendieron durante la secuencia: al cortar, la vista de partida se recalcula con lugar para ellas
+  const pCut = await page.evaluate(() => window.__kz.pose());
+  await page.evaluate(() => window.__kz.camera('overview'));
+  await settle(page, 2500);
+  const pRef = await page.evaluate(() => window.__kz.pose());
+  check(pCut.every((v, i) => Math.abs(v - pRef[i]) < 0.3), `sinfín: al cortar con cotas prendidas durante la secuencia, el encuadre es el de la vista con cotas (${pCut.map((v) => Number(v).toFixed(1)).join(' ')})`);
+  // desde el costado del camión las cotas no se muestran (se verían pintadas encima)
+  await page.evaluate(() => { window.__kz.action.play(); window.__kz.action.seek(13); });
+  await settle(page, 3000);
+  const dimSide = await page.evaluate(() => [window.__kz.pose()[2], window.__kz.debug()?.dimsLayout?.[2]]);
+  check(dimSide[1] === 'h', `sinfín: desde el costado del camión las cotas no se muestran (z ${Number(dimSide[0]).toFixed(1)}, ${dimSide[1]})`);
+  await page.evaluate(() => window.__kz.action.stop());
+  await settle(page, 2500);
   await page.keyboard.press('d');
   await settle(page, 1200);
   await page.evaluate(() => window.__kz.set({ model: 'TZP-39', rear_unit: 'tailgate', shaft_set: false }));
