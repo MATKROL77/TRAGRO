@@ -3,7 +3,7 @@
 - **URL auditada:** `https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?v=9ae1fd7327`
 - **Fecha:** 24-12-2026.
 - **Método:** caja negra sobre la URL pública. Chromium sin cabeza con render por software, una sola instancia a la vez. Viewport 1440×900 salvo donde se indica (390×844 y 844×390 con toque). Clics, toques y teclado reales para lo que se prueba; `__kz` solo para preparar estado y leer. No se envió el formulario de pedido. No se leyó el código de la app.
-- **Volumen:** 906 capturas nuevas y 57 hojas de contacto en `/home/user/tragro/kobzarenko-demo/auditoria/visual/capturas/r3/`. Miradas con los ojos: unas 630 capturas en 44 lecturas de imagen (hojas de contacto y primeros planos a tamaño real). Lo que no llegué a mirar está listado al final.
+- **Volumen:** unas 910 capturas nuevas y 59 hojas de contacto en `/home/user/tragro/kobzarenko-demo/auditoria/visual/capturas/r3/`. Miradas con los ojos: unas 630 capturas en 44 lecturas de imagen (hojas de contacto y primeros planos a tamaño real). Lo que no llegué a mirar está listado al final.
 - **Consola:** 0 errores en todos los lotes.
 
 Las rutas de captura de este informe son relativas a `/home/user/tragro/kobzarenko-demo/auditoria/visual/capturas/`.
@@ -38,7 +38,7 @@ Quedan **1 hallazgo MEDIA nuevo** (manchas negras bajo la lona en la cámara «I
 |---|---|---|---|---|
 | P-028 | MEDIA | La etapa de empuje se veía desde 26 m de altura | **ARREGLADO** | La etapa 1 es un primer plano desde unos 11–13 m, de adelante y arriba, en las 12 combinaciones medidas. `r3/01-seq/_sheet-A-39-tailgate.jpg`, `r3/01-seq/log.jsonl`. |
 | P-029 | MEDIA | Camión receptor hecho de cajas | **ARREGLADO** | Ver V-027. `r3/01-seq/_sheet-C-camion-39-auger.jpg`. |
-| P-030 | MEDIA | El equipo no se movía al esparcir | **ARREGLADO** | Avanza 18,00 m (valor leído del sitio) con las ruedas girando y deja la franja. `r3/05-spread/_sheet-39-spreader.jpg`. |
+| P-030 | MEDIA | El equipo no se movía al esparcir | **ARREGLADO** | Avanza 18,00 m (valor leído del sitio) mientras esparce y deja la franja. El giro de las ruedas no lo pude comprobar en imagen fija. `r3/05-spread/_sheet-39-spreader.jpg`. |
 | P-031 | MEDIA | Sin puntos de interés | **ARREGLADO** | Cinco puntos con tarjeta. Ver sección 3.11 y V-030. `r3/03-hotspots/_sheet-escritorio-cerca.jpg`, `_sheet-escritorio-tarjetas.jpg`, `_sheet-celular.jpg`. |
 | P-032 | BAJA | Cielo con bloques, árboles lejanos borrosos | **ARREGLADO** | Cielo con nubes sin bloques en las cuatro direcciones; arboleda nítida. `r3/02-product/_sheet-P8-inicial-cielo.jpg`. |
 | P-033 | BAJA | Misma leyenda para los seis equipos, sin cifras | **ARREGLADO** | Leyenda propia por equipo con cifras: «Ø 500 mm auger · 4.5 m unloading height · 6 t/min», «Spreading width up to 18 m · Tractor PTO 540 rpm», «Grazioli spreading discs · Driven by the tractor PTO», «900 mm conveyor · Clamps up to 3 m high · Hydraulic drive», «Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high». `r3/01-seq/_sheet-A-*.jpg`. |
@@ -100,8 +100,8 @@ P-034, P-038 y P-039 no son de imagen; no los evalué.
 - **Esperado:** el techo de lona liso, con los arcos a la vista.
 - **Obtenido:** sobre cada arco se ven de tres a cinco manchas negras planas e irregulares, de bordes duros, a lo ancho del techo. Son más de veinte en la imagen y ocupan el tercio superior de la toma. Parecen roturas de la lona o un error de dibujo. Desde afuera la lona se ve bien, con sus correas negras; las manchas coinciden con la posición de esas correas.
 - **Por qué MEDIA:** es una cámara propia del sitio con una opción de catálogo, y el techo es lo que domina la toma. No depende del render por software: se repite igual en calidad baja y alta y en las dos escenas.
-- **Reproducciones:** TZP-39 con «guides» y con «platform», TZP-46 con suplementos, TZP-22, TZP-27-3 (lote 02); TZP-39 y TZP-35 otra vez en «Field», «Studio» y calidad baja (lote 06); TZP-35-3 y TZP-46 en la regresión de cámaras.
-- **Capturas:** `r3/02-product/_sheet-P6-lona-cerca.jpg`, `r3/06-followups/B-39-guides-high-field__inside.png`, `r3/06-followups/B-39-guides-high-studio__inside.png`, `r3/06-followups/B-39-guides-low-field__inside.png`, `r3/04-regress/_sheet-camaras.jpg` (columna «inside», filas 3 a 6).
+- **Reproducciones:** TZP-39 con «guides» y con «platform», TZP-46 con suplementos, TZP-22 y TZP-27-3 en «Field» (lote 02); TZP-39 otra vez en «Field», en «Studio» y en calidad baja, y TZP-35 en «Studio» (lote 06); TZP-35-3 y TZP-46 en la regresión de cámaras.
+- **Capturas:** `r3/02-product/_sheet-P6-lona-cerca.jpg`, `r3/06-followups/B-39-guides-high-field__inside.png`, `r3/06-followups/B-39-guides-high-studio__inside.png`, `r3/06-followups/B-39-guides-low-field__inside.png`, `r3/06-followups/_sheet-B-otros-modelos.jpg` (TZP-35, 35-3 y 46), `r3/04-regress/_sheet-camaras.jpg` (columna «inside», filas 3 a 6).
 - **Para repetir:** `__kz.set({model:'TZP-39', cover:'guides'})` y `__kz.camera('inside')`, o `look([-3.3,4.3,-0.4],[1,2.3,0])`.
 
 ### V-019 — Con sinfín el camión todavía tapa parte del acoplado en la toma final (BAJA, criterio; parcial de la ronda 2)
@@ -145,9 +145,12 @@ P-034, P-038 y P-039 no son de imagen; no los evalué.
 - **320×568:** no repetido.
 - **El atajo con mayúscula (`Shift+H`)** no cambió el estado en dos intentos; `h` sí. Lo dejo anotado para quien audite funcionalidad.
 - **Hojas generadas y no miradas:** `r3/01-seq/_sheet-A-35-discs.jpg`, `_sheet-A-46-clamp.jpg`, `_sheet-C-camion-39-reloader.jpg`, `_sheet-D-22-spreader.jpg`, `_sheet-D-35-discs.jpg`, `_sheet-E-22-tailgate.jpg`, `_sheet-E-39-clamp.jpg`, `_sheet-E-27-reloader.jpg`; `r3/05-spread/_sheet-22-spreader.jpg`, `_sheet-35-discs.jpg` (de estas dos solo se usaron las mediciones por píxeles); `r3/06-followups/_sheet-B-lona-inside.jpg` (miré seis de sus imágenes a tamaño real).
+- **Primer clic en «Studio» recién cargada la página:** en 3 de 3 intentos el primer clic no respondió dentro de 6 s y el segundo sí (`scripts/r3/r3-10-env.mjs`, `r3-11-studio-click.mjs`). Después, «Field» y «Studio» cambiaron bien con clic real. No puedo distinguir si es lentitud del render por software; conviene probarlo una vez en una máquina real.
+- **Giro de las ruedas al avanzar** en la secuencia de esparcido: no verificado.
+- **Capturas con nombre equivocado por un error mío de selector** (el botón de escena de campo es `data-env="site"`): `r3/06-followups/B-35-platform-high-field__*` y `B-39-none-high-field__inside.png` son en realidad «Studio». En `r3/04-regress/_sheet-camaras.jpg` las filas «field» 3 y 5 se pusieron con el gancho, por eso el botón de escena aparece en «Studio» aunque la escena sea campo; es un efecto de mi método, no del sitio. Con el selector correcto el cambio de escena por clic real funciona (`r3/06-followups/_sheet-G-field-studio.jpg`).
 - En el lote de secuencia, las vistas cercanas del esparcidor a t = 12 y 17 s salieron mal apuntadas; se rehicieron bien en `r3/05-spread/` y las malas no se usaron como evidencia.
 
 ## 7. Scripts y registros
 
-- Scripts: `/home/user/tragro/kobzarenko-demo/auditoria/visual/scripts/r3/` (`r3-00-probe` a `r3-09-franja-camaras`, `lib.mjs`, `common.mjs`, `run-chain.sh`, `run-chain2.sh`).
+- Scripts: `/home/user/tragro/kobzarenko-demo/auditoria/visual/scripts/r3/` (`r3-00-probe` a `r3-11-studio-click`, `lib.mjs`, `common.mjs`, `run-chain.sh`, `run-chain2.sh`).
 - Registros: `/home/user/tragro/kobzarenko-demo/auditoria/visual/notas/r3/` y los `log.jsonl` de cada carpeta de capturas.
