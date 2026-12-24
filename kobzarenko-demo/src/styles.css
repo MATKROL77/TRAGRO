@@ -835,14 +835,14 @@ dialog > .toast { top: 10px; left: 12px; right: 64px; bottom: auto; }
   /* Durante la secuencia el cartel va en la fila de arriba, al lado de Stop, y Compare se esconde (sigue ocupando
      su lugar para no cambiar el encuadre): así no tapa la máquina. */
   .action-hud { top: 10px; left: 108px; right: 10px; justify-content: flex-start; }
-  .ah-chip { max-width: 100%; min-height: 44px; align-content: center; padding: 4px 10px; gap: 1px; grid-template-columns: auto 1fr; column-gap: 8px; }
+  .ah-chip { max-width: 100%; min-height: 44px; align-content: center; padding: 4px 10px; gap: 1px; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; }
   .ah-main { grid-column: 1 / -1; font-size: 0.6875rem; line-height: 1.2; }
   .ah-facts { grid-column: 1 / -1; font-size: 0.625rem; line-height: 1.2; }
   /* la barra no da para un botón más: los puntos de interés se prenden desde el menú "···" */
   .tb .tb-hot { display: none; }
-  .ah-sub { font-size: 0.625rem; white-space: nowrap; }
-  .ah-bar { margin-top: 0; align-self: center; }
-  .ah-bar i { width: 12px; }
+  .ah-sub { font-size: 0.625rem; line-height: 1.15; }
+  .ah-bar { margin-top: 0; align-self: center; gap: 2px; }
+  .ah-bar i { width: 10px; }
   .action-hud[data-state="done"] { left: 140px; }
   html:has(#action-hud:not([hidden])) .compare-fab { visibility: hidden; }
 }

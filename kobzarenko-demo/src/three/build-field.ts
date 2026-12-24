@@ -182,9 +182,13 @@ export function buildDimensions(cfg: KzConfig, p: Plan, env: EnvLib, sel: Select
   g.name = 'dims';
   const VD = cfg.visual_details.dimensions;
   const suffix = ` ${t(cfg, 'view.dimension_estimated_suffix')}`;
-  const bars: Matrix4[] = [];
-  const bar = (a: Vec, b: Vec) => bars.push(segmentMatrix(a, b));
-  const dim = (a: Vec, b: Vec, tickDir: Vec, key: string, value: number, estimated: boolean, at = 0.5) => {
+  // las cotas de la cola van en su propio grupo: con un camión detrás se corren (ver Scene.layoutDims)
+  const rear = new Group();
+  rear.name = 'dims:rear';
+  g.add(rear);
+  const sets = new Map<Group, Matrix4[]>([[g, []], [rear, []]]);
+  const dim = (a: Vec, b: Vec, tickDir: Vec, key: string, value: number, estimated: boolean, at = 0.5, into: Group = g) => {
+    const bars = sets.get(into)!, bar = (u: Vec, v: Vec) => bars.push(segmentMatrix(u, v));
     bar(a, b);
     const tk = VD.tick / 2;
     for (const q of [a, b]) bar([q[0] - tickDir[0] * tk, q[1] - tickDir[1] * tk, q[2] - tickDir[2] * tk], [q[0] + tickDir[0] * tk, q[1] + tickDir[1] * tk, q[2] + tickDir[2] * tk]);
@@ -193,7 +197,7 @@ export function buildDimensions(cfg: KzConfig, p: Plan, env: EnvLib, sel: Select
     el.textContent = t(cfg, `view.dimension_labels.${key}`, { value: len(cfg, value) }) + (estimated ? suffix : '');
     const label = new CSS2DObject(el);
     label.position.set(a[0] + (b[0] - a[0]) * at, a[1] + (b[1] - a[1]) * at + VD.label_lift, a[2] + (b[2] - a[2]) * at);
-    g.add(label);
+    into.add(label);
   };
   const off = VD.offset, d = p.dims, b = p.body, r = p.rear;
   const rearX = p.drawbar.eyeX - d.length, zL = -(d.width / 2 + off), y0 = 0.06;
@@ -202,23 +206,38 @@ export function buildDimensions(cfg: KzConfig, p: Plan, env: EnvLib, sel: Select
   dim([rearX, y0, zL], [p.drawbar.eyeX, y0, zL], [0, 0, 1], 'length', pub.l, false);
   // ancho, detrás
   const xW = Math.min(rearX, p.rearMost) - off;
-  dim([xW, y0, -d.width / 2], [xW, y0, d.width / 2], [1, 0, 0], 'width', pub.w, pub.wEstimated);
+  dim([xW, y0, -d.width / 2], [xW, y0, d.width / 2], [1, 0, 0], 'width', pub.w, pub.wEstimated, 0.5, rear);
   // alto, en la esquina trasera izquierda
-  dim([xW, 0, zL], [xW, d.height, zL], [1, 0, 0], 'height', pub.h, pub.hEstimated);
+  dim([xW, 0, zL], [xW, d.height, zL], [1, 0, 0], 'height', pub.h, pub.hEstimated, 0.5, rear);
   // largo de la caja, sobre el borde superior izquierdo
   const yB = b.topY + off * 0.45;
   dim([b.x0, yB, -b.halfOut], [b.x1, yB, -b.halfOut], [0, 1, 0], 'body_length', d.bodyLength, false);
   // con equipo trasero: largo y alto del conjunto, medidos sobre el dibujo (aproximados), una línea más afuera
   const z2 = zL - VD.second_offset, x2 = xW - VD.second_offset;
   if (rearX - r.rearX > 0.15) dim([r.rearX, y0, z2], [p.drawbar.eyeX, y0, z2], [0, 0, 1], 'length', p.drawbar.eyeX - r.rearX, true, 0.24);
-  if (r.topY - d.height > 0.005) dim([x2, 0, zL], [x2, r.topY, zL], [1, 0, 0], 'height', r.topY, true, 0.86);
-  const lines = new InstancedMesh(new BoxGeometry(1, 1, 1), env.m.dim, bars.length);
-  bars.forEach((m, i) => lines.setMatrixAt(i, m));
-  lines.instanceMatrix.needsUpdate = true;
-  lines.name = 'dims:lines';
-  lines.renderOrder = 10;
-  lines.frustumCulled = false;
-  lines.userData.noAO = true;
-  g.add(lines);
+  const tall = r.topY - d.height > 0.005;
+  if (tall) dim([x2, 0, zL], [x2, r.topY, zL], [1, 0, 0], 'height', r.topY, true, 0.86, rear);
+  for (const [into, bars] of sets) {
+    if (!bars.length) continue;
+    const lines = new InstancedMesh(new BoxGeometry(1, 1, 1), env.m.dim, bars.length);
+    bars.forEach((m, i) => lines.setMatrixAt(i, m));
+    lines.instanceMatrix.needsUpdate = true;
+    lines.name = 'dims:lines';
+    lines.renderOrder = 10;
+    lines.frustumCulled = false;
+    lines.userData.noAO = true;
+    into.add(lines);
+  }
+  // Durante la secuencia hay un camión donde cae la carga. Al costado (sinfín): las cotas pasan al otro costado.
+  // Detrás (cinta recargadora): las de la cola se arriman al remolque, por delante del camión.
+  const rc = p.receiver;
+  if (rc) {
+    const side = p.unit === 'reloading_auger';
+    const near = Math.max(...rc.boxes.map((q) => q.xMax));
+    g.userData.receiver = {
+      mirror: side && rc.z < 0,
+      shift: side ? 0 : Math.max(0, Math.min(rearX - 0.3, near + 0.3 + (tall ? VD.second_offset : 0)) - xW),
+    };
+  }
   return g;
 }

@@ -28,6 +28,11 @@ export interface Hotspot extends Anchor {
 export function hotspotLayout(p: Plan): Hotspot[] {
   const b = p.body, r = p.rear, half = p.dims.width / 2;
   const axles = p.axles.map((a) => a.x), bogie = (Math.min(...axles) + Math.max(...axles)) / 2;
+  // unidad trasera: en la cola, a media altura; con cinta, sobre la cinta misma (la cola queda en el aire, bajo la punta)
+  const belt = (r.unit === 'beet_clamp' || r.unit === 'beet_reloader') && r.path.length > 1;
+  const k = 0.55, rearAt: Anchor = belt
+    ? { at: { x: r.path[0].x + (r.path[1].x - r.path[0].x) * k, y: r.path[0].y + (r.path[1].y - r.path[0].y) * k + 0.22, z: 0 }, normal: { x: -0.3, y: 1, z: 0 } }
+    : { at: { x: r.rearX - 0.05, y: (b.floorY + Math.max(b.topY, r.topY)) / 2, z: 0 }, normal: { x: -1, y: 0.25, z: 0 } };
   return [
     // pared corrediza: su borde superior, en el frente de la caja; desde adentro, el medio de la pared
     { id: 'front_wall', at: { x: b.wallX - 0.1, y: b.topY + 0.05, z: 0 }, normal: { x: 0.35, y: 1, z: 0 }, mirror: false,
@@ -37,8 +42,7 @@ export function hotspotLayout(p: Plan): Hotspot[] {
     { id: 'floor', at: { x: b.x1 - (b.x1 - b.x0) * 0.3, y: b.floorY + 0.05, z: -b.halfOut }, normal: { x: 0, y: 0.2, z: -1 }, mirror: true,
       inner: { at: { x: b.wallX - (b.wallX - b.x0) * 0.2, y: b.floorY + 0.03, z: 0 }, normal: { x: 0, y: 1, z: 0 } },
       view: { preset: 'inside' } },
-    // unidad trasera: en la cola, a media altura
-    { id: 'rear_unit', at: { x: r.rearX - 0.05, y: (b.floorY + Math.max(b.topY, r.topY)) / 2, z: 0 }, normal: { x: -1, y: 0.25, z: 0 }, mirror: false,
+    { id: 'rear_unit', ...rearAt, mirror: false,
       // visto desde adelante: el canto trasero del lateral, donde se monta la unidad (del lado de la cámara)
       alt: { at: { x: Math.max(r.rearX, b.x0 - 0.05), y: b.topY - 0.3, z: -b.halfOut }, normal: { x: -0.3, y: 0.15, z: -1 } },
       view: { preset: 'rear' } },

@@ -439,10 +439,27 @@ async function desktop(browser) {
   const z1 = (await page.evaluate(() => window.__kz.pose()))[2];
   await page.screenshot({ path: `${shots}/desktop-22-sinfin-llegada.jpg`, quality: 82 });
   check(z0 * z1 < 0 && JSON.stringify(await page.evaluate(() => window.__kz.collisions())) === '[]', `sinfín: la llegada se ve desde el costado libre (z ${Number(z0).toFixed(1)} → ${Number(z1).toFixed(1)})`);
-  await page.evaluate(() => window.__kz.action.stop());
+  // arranque sin cruce: en el primer tramo la cámara sigue del costado de partida
+  await page.evaluate(() => window.__kz.action.seek(1.5));
+  await settle(page, 2500);
+  const zA = (await page.evaluate(() => window.__kz.pose()))[2];
+  check(z0 * zA > 0, `sinfín: al arrancar la cámara no cruza de costado (z ${Number(zA).toFixed(1)})`);
+  // con cotas prendidas y el camión en escena, las cotas pasan al costado libre
+  await page.evaluate(() => window.__kz.action.seek(999));
+  await page.keyboard.press('d');
+  await settle(page, 3500);
+  const dimZ = await page.evaluate(() => window.__kz.debug()?.dimsLayout);
+  check(Array.isArray(dimZ) && dimZ[0] === '-1', `sinfín: con el camión en escena las cotas van del costado libre (${JSON.stringify(dimZ)})`);
+  await page.screenshot({ path: `${shots}/desktop-23-sinfin-cotas.jpg`, quality: 82 });
+  // Escape con la secuencia terminada cierra el final y devuelve la vista de partida
+  await page.evaluate(() => document.getElementById('stage')?.focus());
+  await page.keyboard.press('Escape');
   await settle(page, 3000);
   const z2 = (await page.evaluate(() => window.__kz.pose()))[2];
-  check(z0 * z2 > 0, `sinfín: al cortar la cámara vuelve a la vista de partida (z ${Number(z2).toFixed(1)})`);
+  const dimZ2 = await page.evaluate(() => window.__kz.debug()?.dimsLayout);
+  check(z0 * z2 > 0 && await page.evaluate(() => window.__kz.action.state) === 'idle' && dimZ2?.[0] === '1', `sinfín: Escape en el final vuelve a la vista de partida y las cotas a su lugar (z ${Number(z2).toFixed(1)})`);
+  await page.keyboard.press('d');
+  await settle(page, 1200);
   await page.evaluate(() => window.__kz.set({ model: 'TZP-39', rear_unit: 'tailgate', shaft_set: false }));
   await idle(page);
 

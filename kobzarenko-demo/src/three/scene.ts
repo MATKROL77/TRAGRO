@@ -254,7 +254,7 @@ export class KzScene {
         if (!ease || this.reduced.matches) { this.travelBack = null; this.applyTravel(m); return; }
         if (this.travel !== m && !this.travelBack) { this.travelBack = { from: this.travel, to: m, start: performance.now() }; this.requestRender(); }
       },
-      emit: (e) => { this.events.onAction?.(e); if (e.state !== 'playing') { this.events.onActionEnd?.(); this.applyPendingTier(); } },
+      emit: (e) => { this.layoutDims(); this.events.onAction?.(e); if (e.state !== 'playing') { this.events.onActionEnd?.(); this.applyPendingTier(); } },
     });
   }
 
@@ -605,6 +605,8 @@ export class KzScene {
     let cast = 0, recv = 0;
     this.scene.traverse((o) => { if ((o as Mesh).isMesh) { if (o.castShadow) cast++; if (o.receiveShadow) recv++; } });
     out.frames = [String(this.frames)];
+    const dg = this.slots.dims.group;
+    out.dimsLayout = dg ? [String(dg.scale.z), String(r2(dg.getObjectByName('dims:rear')?.position.x ?? 0))] : [];
     out.gpu = this.gpuStats();
     out.action = [this.action.state, this.action.phase, `group:${!!this.scene.getObjectByName('action')}`, `tractor:${!!this.slots.tractor.group?.visible}`];
     // avance del conjunto (m) y giro acumulado de la primera rueda del remolque (rad)
@@ -691,6 +693,18 @@ export class KzScene {
     // si cambia la calidad, la reconstrucción (una sola) la hace el cambio de nivel, ya con la vista y la selección nuevas
     if (view.quality !== prevView.quality) this.setQuality(view.quality);
     else void this.rebuild(true);
+    this.requestRender();
+  }
+
+  /** Con el camión de la secuencia en escena, las cotas se acomodan para no quedar encima (ver buildDimensions). */
+  private layoutDims(): void {
+    const g = this.slots.dims.group, lay = g?.userData.receiver as { mirror: boolean; shift: number } | undefined;
+    if (!g || !lay) return;
+    const on = this.action.state !== 'idle', rear = g.getObjectByName('dims:rear');
+    const sz = on && lay.mirror ? -1 : 1, dx = on ? lay.shift : 0;
+    if (g.scale.z === sz && (!rear || rear.position.x === dx)) return;
+    g.scale.z = sz;
+    if (rear) rear.position.x = dx;
     this.requestRender();
   }
 
@@ -782,6 +796,7 @@ export class KzScene {
     set('tractor', show);
     set('shaft', show);
     set('dims', this.view.show_dimensions);
+    this.layoutDims();
     set('horizon', site);
     // sin tractor el remolque descansa sobre el pie de apoyo
     this.rig?.setHitched(show);

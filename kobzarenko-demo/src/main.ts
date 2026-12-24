@@ -244,7 +244,7 @@ function toggleFullscreen() {
 }
 document.addEventListener('fullscreenchange', () => toolbar.setFullscreen(document.fullscreenElement === viewer));
 
-// See it in action: aviso del visor + región viva propia. Escape corta la secuencia si no hay un diálogo o popover que lo use.
+// See it in action: aviso del visor + región viva propia. Escape corta la secuencia (o cierra su final) si no hay un diálogo o popover que lo use.
 const hud = mountActionHud(viewer, CONFIG);
 /** La secuencia se corta con Stop, Escape o al cambiar una opción, el paso o la escena; mover la cámara o elegir una vista no la corta. */
 function stopAction() { if (action()?.state === 'playing') action()!.stop(); }
@@ -283,7 +283,8 @@ function setHotspots(on: boolean, announce = true) {
   }
 }
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || e.defaultPrevented || action()?.state !== 'playing') return;
+  // en marcha la corta; terminada, cierra el final (lo descargado y el camión) y devuelve la vista de partida
+  if (e.key !== 'Escape' || e.defaultPrevented || !action() || action()!.state === 'idle') return;
   if ((e.target as Element | null)?.closest?.('.popover') || document.querySelector('dialog[open], .popover:not([hidden])')) return;
   action()?.stop();
 });
