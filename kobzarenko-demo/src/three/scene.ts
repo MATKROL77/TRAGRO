@@ -209,7 +209,7 @@ export class KzScene {
       shadowsDirty: () => { this.renderer.shadowMap.needsUpdate = true; this.contactDirty = true; },
       extentChanged: () => { this.fitShadowCamera(); this.contactDirty = true; },
       compile: (o) => this.compile(o),
-      getCamera: () => ({ pos: this.camera.position.clone(), target: this.controls.target.clone(), preset: this.activePreset, insets: { ...this.insets }, subject: this.framePts.map((q) => q.clone()) }),
+      getCamera: () => (this.camSig = this.frameSig(), { pos: this.camera.position.clone(), target: this.controls.target.clone(), preset: this.activePreset, insets: { ...this.insets }, subject: this.framePts.map((q) => q.clone()) }),
       flyTo: (pos, target, preset, insets) => {
         this.applyFov(preset);
         this.activePreset = preset;
@@ -222,6 +222,13 @@ export class KzScene {
         }
         this.seqDist = 0;
         this.updateLimits();
+        // al volver a una vista con nombre: si lo que se encuadra cambió durante la secuencia (se prendieron o
+        // apagaron las cotas), la pose guardada ya no sirve y se vuelve a calcular la de esa vista
+        if (preset && insets && this.camSig && this.frameSig().some((v, i) => Math.abs(v - this.camSig![i]) > 0.25)) {
+          const pose = this.presetPose(preset);
+          this.moveCamera(pose.pos, pose.target, false);
+          return;
+        }
         this.allowDistance(pos, target);
         this.moveCamera(pos.clone(), target.clone(), false);
       },
@@ -606,7 +613,7 @@ export class KzScene {
     this.scene.traverse((o) => { if ((o as Mesh).isMesh) { if (o.castShadow) cast++; if (o.receiveShadow) recv++; } });
     out.frames = [String(this.frames)];
     const dg = this.slots.dims.group;
-    out.dimsLayout = dg ? [String(dg.scale.z), String(r2(dg.getObjectByName('dims:rear')?.position.x ?? 0))] : [];
+    out.dimsLayout = dg ? [String(dg.scale.z), String(r2(dg.getObjectByName('dims:rear')?.position.x ?? 0)), dg.visible ? 'v' : 'h'] : [];
     out.gpu = this.gpuStats();
     out.action = [this.action.state, this.action.phase, `group:${!!this.scene.getObjectByName('action')}`, `tractor:${!!this.slots.tractor.group?.visible}`];
     // avance del conjunto (m) y giro acumulado de la primera rueda del remolque (rad)
@@ -697,15 +704,19 @@ export class KzScene {
   }
 
   /** Con el camión de la secuencia en escena, las cotas se acomodan para no quedar encima (ver buildDimensions). */
-  private layoutDims(): void {
-    const g = this.slots.dims.group, lay = g?.userData.receiver as { mirror: boolean; shift: number } | undefined;
+  private layoutDims(fromRender = false): void {
+    const g = this.slots.dims.group, lay = g?.userData.receiver as { mirror: boolean; shift: number; side: number } | undefined;
     if (!g || !lay) return;
     const on = this.action.state !== 'idle', rear = g.getObjectByName('dims:rear');
     const sz = on && lay.mirror ? -1 : 1, dx = on ? lay.shift : 0;
-    if (g.scale.z === sz && (!rear || rear.position.x === dx)) return;
+    // camión al costado: las cotas van del otro lado y, mirando desde el lado del camión, se verían pintadas
+    // encima de él (se dibujan sobre todo): desde ahí no se muestran
+    const show = this.view.show_dimensions && !(on && lay.side !== 0 && this.camera.position.z * lay.side > 1);
+    if (g.scale.z === sz && (!rear || rear.position.x === dx) && g.visible === show) return;
     g.scale.z = sz;
     if (rear) rear.position.x = dx;
-    this.requestRender();
+    g.visible = show;
+    if (!fromRender) this.requestRender();
   }
 
   private slotKey(slot: Slot): string {
@@ -1135,9 +1146,16 @@ export class KzScene {
   }
 
   /** Reencuadra solo si el sujeto cambió de tamaño (otro modelo, otro equipo trasero, tractor sí/no). */
+  /** Lo que decide el encuadre de una vista: largo, alto y si van las cotas. */
+  private frameSig(): number[] {
+    const p = this.plan;
+    return [p.rearMost, this.view.show_vehicle ? p.tractor.frontX : p.trailerBox.xMax, p.maxHeight, this.view.show_dimensions ? 1 : 0];
+  }
+  private camSig: number[] | null = null;
+
   private maybeReframe(animate: boolean): void {
-    const p = this.plan, show = this.view.show_vehicle;
-    const s = [p.rearMost, show ? p.tractor.frontX : p.trailerBox.xMax, p.maxHeight, this.view.show_dimensions ? 1 : 0];
+    const show = this.view.show_vehicle;
+    const s = this.frameSig();
     const prev = this.lastSubject;
     this.lastSubject = s;
     if (!prev || !animate || this.interacting || this.action.playing) return;
@@ -1399,6 +1417,7 @@ export class KzScene {
   private renderNow(withAO = true): void {
     if (this.contextLost) return;
     try {
+      this.layoutDims(true);
       this.renderer.toneMappingExposure = this.coverExposure();
       if (this.post && withAO) this.post.render();
       else this.renderer.render(this.scene, this.camera);

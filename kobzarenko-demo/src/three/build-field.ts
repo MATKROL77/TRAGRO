@@ -236,6 +236,7 @@ export function buildDimensions(cfg: KzConfig, p: Plan, env: EnvLib, sel: Select
     const near = Math.max(...rc.boxes.map((q) => q.xMax));
     g.userData.receiver = {
       mirror: side && rc.z < 0,
+      side: side ? Math.sign(rc.z) : 0,
       shift: side ? 0 : Math.max(0, Math.min(rearX - 0.3, near + 0.3 + (tall ? VD.second_offset : 0)) - xW),
     };
   }

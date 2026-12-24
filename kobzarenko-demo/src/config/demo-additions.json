@@ -632,12 +632,12 @@
       "show_in_view": "Show on the trailer",
       "front_wall": {
         "title": "Sliding front wall",
-        "body": "The front wall travels the full length of the body and pushes the load out through the rear: unloading without tipping.",
+        "body": "The front wall travels the full body length and pushes the load out the rear: no tipping.",
         "fact": "Sliding wall in {sliding_wall} mm steel sheet."
       },
       "floor": {
         "title": "Two-part moving floor",
-        "body": "Stage 1: a cylinder pushes the front floor section and the front wall to mid-body. Stage 2: a second cylinder pushes the wall alone to the rear end.",
+        "body": "Stage 1: front floor and wall move to mid-body. Stage 2: the wall alone pushes on to the rear.",
         "fact": "Floor in {floor} mm steel sheet, sides in {sides} mm."
       },
       "rear_unit": {
