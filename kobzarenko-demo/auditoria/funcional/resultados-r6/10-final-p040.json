@@ -1,0 +1,2559 @@
+{
+  "name": "10-final-p040",
+  "checks": 844,
+  "failed": 38,
+  "seconds": 310,
+  "fails": [
+    {
+      "label": "[P-040 360x740 TZP-22 tailgate «front_wall» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: running_gear 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "running_gear",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              187,
+              109,
+              231,
+              153
+            ]
+          ],
+          [
+            "floor",
+            [
+              223,
+              151,
+              267,
+              195
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              294,
+              114,
+              338,
+              158
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              164,
+              170,
+              208,
+              214
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              269,
+              172,
+              313,
+              216
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-22 tailgate «floor» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: running_gear 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "running_gear",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              187,
+              109,
+              231,
+              153
+            ]
+          ],
+          [
+            "floor",
+            [
+              223,
+              151,
+              267,
+              195
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              294,
+              114,
+              338,
+              158
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              164,
+              170,
+              208,
+              214
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              269,
+              172,
+              313,
+              216
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-22 tailgate «rear_unit» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: running_gear 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "running_gear",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              187,
+              109,
+              231,
+              153
+            ]
+          ],
+          [
+            "floor",
+            [
+              223,
+              151,
+              267,
+              195
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              294,
+              114,
+              338,
+              158
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              164,
+              170,
+              208,
+              214
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              269,
+              172,
+              313,
+              216
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-22 tailgate «drawbar» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: running_gear 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "running_gear",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              187,
+              109,
+              231,
+              153
+            ]
+          ],
+          [
+            "floor",
+            [
+              223,
+              151,
+              267,
+              195
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              294,
+              114,
+              338,
+              158
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              164,
+              170,
+              208,
+              214
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              269,
+              172,
+              313,
+              216
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_reloader «front_wall» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 4 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_reloader «floor» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 4 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_reloader «rear_unit» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 4 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_reloader «drawbar» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 4 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_reloader «running_gear» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 4 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 reloading_auger «front_wall» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 5 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 5
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              152,
+              134,
+              196,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              196,
+              164,
+              240,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              277,
+              133,
+              321,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              135,
+              180,
+              179,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              244,
+              175,
+              288,
+              219
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 reloading_auger «floor» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 5 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 5
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              152,
+              134,
+              196,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              196,
+              164,
+              240,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              277,
+              133,
+              321,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              135,
+              180,
+              179,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              244,
+              175,
+              288,
+              219
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 reloading_auger «rear_unit» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 5 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 5
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              152,
+              134,
+              196,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              196,
+              164,
+              240,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              277,
+              133,
+              321,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              135,
+              180,
+              179,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              244,
+              175,
+              288,
+              219
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 reloading_auger «drawbar» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 5 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 5
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              152,
+              134,
+              196,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              196,
+              164,
+              240,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              277,
+              133,
+              321,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              135,
+              180,
+              179,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              244,
+              175,
+              288,
+              219
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 reloading_auger «running_gear» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 5 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 5
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              152,
+              134,
+              196,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              196,
+              164,
+              240,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              277,
+              133,
+              321,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              135,
+              180,
+              179,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              244,
+              175,
+              288,
+              219
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_clamp «front_wall» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: drawbar 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_clamp «floor» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: drawbar 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_clamp «rear_unit» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: drawbar 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_clamp «drawbar» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: drawbar 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_clamp «running_gear» p1] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: drawbar 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-22 tailgate «front_wall» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: running_gear 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "running_gear",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              187,
+              109,
+              231,
+              153
+            ]
+          ],
+          [
+            "floor",
+            [
+              223,
+              151,
+              267,
+              195
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              294,
+              114,
+              338,
+              158
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              164,
+              170,
+              208,
+              214
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              269,
+              172,
+              313,
+              216
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-22 tailgate «floor» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: running_gear 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "running_gear",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              187,
+              109,
+              231,
+              153
+            ]
+          ],
+          [
+            "floor",
+            [
+              223,
+              151,
+              267,
+              195
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              294,
+              114,
+              338,
+              158
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              164,
+              170,
+              208,
+              214
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              269,
+              172,
+              313,
+              216
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-22 tailgate «rear_unit» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: running_gear 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "running_gear",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              187,
+              109,
+              231,
+              153
+            ]
+          ],
+          [
+            "floor",
+            [
+              223,
+              151,
+              267,
+              195
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              294,
+              114,
+              338,
+              158
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              164,
+              170,
+              208,
+              214
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              269,
+              172,
+              313,
+              216
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-22 tailgate «drawbar» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: running_gear 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "running_gear",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              187,
+              109,
+              231,
+              153
+            ]
+          ],
+          [
+            "floor",
+            [
+              223,
+              151,
+              267,
+              195
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              294,
+              114,
+              338,
+              158
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              164,
+              170,
+              208,
+              214
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              269,
+              172,
+              313,
+              216
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_reloader «front_wall» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 4 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_reloader «floor» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 4 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_reloader «rear_unit» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 4 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_reloader «drawbar» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 4 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_reloader «running_gear» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 4 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 reloading_auger «front_wall» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 5 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 5
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              152,
+              134,
+              196,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              196,
+              164,
+              240,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              277,
+              133,
+              321,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              135,
+              180,
+              179,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              244,
+              175,
+              288,
+              219
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 reloading_auger «floor» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 5 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 5
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              152,
+              134,
+              196,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              196,
+              164,
+              240,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              277,
+              133,
+              321,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              135,
+              180,
+              179,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              244,
+              175,
+              288,
+              219
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 reloading_auger «rear_unit» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 5 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 5
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              152,
+              134,
+              196,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              196,
+              164,
+              240,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              277,
+              133,
+              321,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              135,
+              180,
+              179,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              244,
+              175,
+              288,
+              219
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 reloading_auger «drawbar» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 5 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 5
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              152,
+              134,
+              196,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              196,
+              164,
+              240,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              277,
+              133,
+              321,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              135,
+              180,
+              179,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              244,
+              175,
+              288,
+              219
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 reloading_auger «running_gear» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -10 px) — tapa: drawbar 10 px, running_gear 5 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 5
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              152,
+              134,
+              196,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              196,
+              164,
+              240,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              277,
+              133,
+              321,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              135,
+              180,
+              179,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              244,
+              175,
+              288,
+              219
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_clamp «front_wall» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: drawbar 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_clamp «floor» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: drawbar 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_clamp «rear_unit» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: drawbar 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_clamp «drawbar» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: drawbar 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 TZP-39 beet_clamp «running_gear» p2] la ficha (101 px) no tapa el área táctil de ningún punto (separación mínima -2 px) — tapa: drawbar 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "n": 5,
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "notes": []
+}

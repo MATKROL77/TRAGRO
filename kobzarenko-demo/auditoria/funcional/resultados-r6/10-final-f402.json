@@ -1,0 +1,37 @@
+{
+  "name": "10-final-f402",
+  "checks": 30,
+  "failed": 2,
+  "seconds": 137,
+  "fails": [
+    {
+      "label": "[F-402 sinfín p1] apagar y prender Dimensions con botón en la etapa 2 no corta la secuencia",
+      "detail": {
+        "off": {
+          "s": "playing",
+          "pr": "false"
+        },
+        "on": {
+          "s": "done",
+          "pr": "true",
+          "n": 6
+        }
+      }
+    },
+    {
+      "label": "[F-402 sinfín p2] apagar y prender Dimensions con tecla D en la etapa 2 no corta la secuencia",
+      "detail": {
+        "off": {
+          "s": "playing",
+          "pr": "false"
+        },
+        "on": {
+          "s": "playing",
+          "pr": "true",
+          "n": 6
+        }
+      }
+    }
+  ],
+  "notes": []
+}

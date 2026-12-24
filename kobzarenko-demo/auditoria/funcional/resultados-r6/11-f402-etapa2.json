@@ -1,0 +1,185 @@
+{
+  "name": "11-f402-etapa2",
+  "checks": 44,
+  "failed": 8,
+  "seconds": 151,
+  "fails": [
+    {
+      "label": "[botón p1] las tres lecturas cayeron dentro de la etapa 2 (t=9.4, 13.9, 18.4 s)",
+      "detail": [
+        {
+          "s": "playing",
+          "ph": "stage2",
+          "t": 9.4,
+          "z": -12.9,
+          "n": 0,
+          "margin": null,
+          "edge": [],
+          "pr": "true",
+          "cam": ""
+        },
+        {
+          "s": "playing",
+          "ph": "stage2",
+          "t": 13.9,
+          "z": -28,
+          "n": 0,
+          "margin": null,
+          "edge": [],
+          "pr": "false",
+          "cam": ""
+        },
+        {
+          "s": "playing",
+          "ph": "returning",
+          "t": 18.4,
+          "z": 21.1,
+          "n": 6,
+          "margin": 3,
+          "edge": [
+            "H 5.08 m (est.)"
+          ],
+          "pr": "true",
+          "cam": ""
+        }
+      ]
+    },
+    {
+      "label": "[botón p1] etapa 2: volver a prender no corta y sigue sin etiquetas",
+      "detail": {
+        "s": "playing",
+        "ph": "returning",
+        "t": 18.4,
+        "z": 21.1,
+        "n": 6,
+        "margin": 3,
+        "edge": [
+          "H 5.08 m (est.)"
+        ],
+        "pr": "true",
+        "cam": ""
+      }
+    },
+    {
+      "label": "[botón p1] toma de llegada con Dimensions prendido durante la secuencia: ninguna etiqueta pegada al borde (margen mínimo 3 px, H 5.08 m (est.))",
+      "detail": {
+        "s": "done",
+        "ph": "done",
+        "t": 21.3,
+        "z": 21.1,
+        "n": 6,
+        "margin": 3,
+        "edge": [
+          "H 5.08 m (est.)"
+        ],
+        "pr": "true",
+        "cam": ""
+      }
+    },
+    {
+      "label": "[botón p2] las tres lecturas cayeron dentro de la etapa 2 (t=9.6, 13.8, 18.3 s)",
+      "detail": [
+        {
+          "s": "playing",
+          "ph": "stage2",
+          "t": 9.6,
+          "z": -13.2,
+          "n": 0,
+          "margin": null,
+          "edge": [],
+          "pr": "true",
+          "cam": ""
+        },
+        {
+          "s": "playing",
+          "ph": "stage2",
+          "t": 13.8,
+          "z": -28.1,
+          "n": 0,
+          "margin": null,
+          "edge": [],
+          "pr": "false",
+          "cam": ""
+        },
+        {
+          "s": "playing",
+          "ph": "returning",
+          "t": 18.3,
+          "z": 21.1,
+          "n": 6,
+          "margin": 3,
+          "edge": [
+            "H 5.08 m (est.)"
+          ],
+          "pr": "true",
+          "cam": ""
+        }
+      ]
+    },
+    {
+      "label": "[botón p2] etapa 2: volver a prender no corta y sigue sin etiquetas",
+      "detail": {
+        "s": "playing",
+        "ph": "returning",
+        "t": 18.3,
+        "z": 21.1,
+        "n": 6,
+        "margin": 3,
+        "edge": [
+          "H 5.08 m (est.)"
+        ],
+        "pr": "true",
+        "cam": ""
+      }
+    },
+    {
+      "label": "[botón p2] toma de llegada con Dimensions prendido durante la secuencia: ninguna etiqueta pegada al borde (margen mínimo 3 px, H 5.08 m (est.))",
+      "detail": {
+        "s": "done",
+        "ph": "done",
+        "t": 21.3,
+        "z": 21.1,
+        "n": 6,
+        "margin": 3,
+        "edge": [
+          "H 5.08 m (est.)"
+        ],
+        "pr": "true",
+        "cam": ""
+      }
+    },
+    {
+      "label": "[tecla D p1] toma de llegada con Dimensions prendido durante la secuencia: ninguna etiqueta pegada al borde (margen mínimo 3 px, H 5.08 m (est.))",
+      "detail": {
+        "s": "done",
+        "ph": "done",
+        "t": 21.3,
+        "z": 21.1,
+        "n": 6,
+        "margin": 3,
+        "edge": [
+          "H 5.08 m (est.)"
+        ],
+        "pr": "true",
+        "cam": ""
+      }
+    },
+    {
+      "label": "[tecla D p2] toma de llegada con Dimensions prendido durante la secuencia: ninguna etiqueta pegada al borde (margen mínimo 3 px, H 5.08 m (est.))",
+      "detail": {
+        "s": "done",
+        "ph": "done",
+        "t": 21.3,
+        "z": 21.1,
+        "n": 6,
+        "margin": 3,
+        "edge": [
+          "H 5.08 m (est.)"
+        ],
+        "pr": "true",
+        "cam": ""
+      }
+    }
+  ],
+  "notes": []
+}
