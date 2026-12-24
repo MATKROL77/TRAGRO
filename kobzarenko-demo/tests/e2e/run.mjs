@@ -431,7 +431,7 @@ async function desktop(browser) {
   await page.locator('#hotspots-btn').click();
   await settle(page, 900);
   const hs = await page.evaluate(() => window.__kz.hotspots());
-  check(await page.locator('#hotspots .hotspot').count() === 5 && hs.length === 5 && hs.filter((q) => !q.hidden).length >= 3, `puntos de interés: cinco puntos, ${hs.filter((q) => !q.hidden).length} a la vista`);
+  check(await page.locator('#hotspots .hotspot').count() === 5 && hs.length === 5 && hs.filter((q) => !q.hidden).length === 5, `puntos de interés: cinco puntos, ${hs.filter((q) => !q.hidden).length} a la vista`);
   const firstHs = hs.find((q) => !q.hidden)?.id;
   await page.locator(`.hotspot[data-hotspot=${firstHs}]`).click();
   await settle(page, 500);
@@ -623,7 +623,26 @@ async function mobile(browser) {
       await page.locator('#action-btn').click();
       await settle(page, 2500);
       await page.screenshot({ path: `${shots}/celular-6-accion.jpg`, quality: 82 });
+      const hudFacts = await page.evaluate(() => { const e = document.querySelector('#action-hud .ah-facts'); return e && e.getBoundingClientRect().height > 0 ? e.textContent : ''; });
+      check(/\d/.test(hudFacts), `celular: la leyenda de la secuencia muestra las cifras (${hudFacts})`);
       await page.evaluate(() => window.__kz.action.stop());
+      await idle(page);
+      // Puntos de interés en celular: la ficha va al pie del visor y deja la máquina a la vista
+      await page.evaluate(() => window.__kz.camera('overview'));
+      await settle(page, 1500);
+      await page.locator('#more-btn').click();
+      await page.locator('.pop-hot').click();
+      await page.keyboard.press('Escape');
+      await settle(page, 900);
+      await page.locator('.hotspot[data-hotspot=front_wall]').click();
+      await settle(page, 500);
+      const hc = await page.evaluate(() => { const c = document.getElementById('hotspot-card'), q = c.getBoundingClientRect(), v = document.getElementById('viewer').getBoundingClientRect(), f = window.__kz.frame().subject; return { top: q.top - v.top, inside: q.bottom <= v.bottom + 1 && q.left >= v.left && q.right <= v.right, scroll: c.scrollHeight > c.clientHeight + 1, mid: (f[1] + f[3]) / 2 }; });
+      await page.screenshot({ path: `${shots}/celular-8-punto.jpg`, quality: 82 });
+      check(hc.inside && !hc.scroll && hc.top > hc.mid, `celular: la ficha del punto queda al pie del visor, entera, y no tapa la máquina (${JSON.stringify(hc)})`);
+      await page.keyboard.press('Escape');
+      await page.locator('#more-btn').click();
+      await page.locator('.pop-hot').click();
+      await page.keyboard.press('Escape');
     }
     check(errors.length === 0, `${w} px: cero errores de consola${errors.length ? ' — ' + errors.slice(0, 3).join(' | ') : ''}`);
     await ctx.close();
