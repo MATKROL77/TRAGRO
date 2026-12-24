@@ -580,6 +580,22 @@ async function laptop(browser) {
     check(errors.length === 0, `${w}×${hgt}: cero errores de consola`);
     await ctx.close();
   }
+  // Celular apaisado: la ayuda de gestos queda arriba, sin pisar botones ni el equipo
+  {
+    const { ctx, page, errors } = await newPage(browser, { width: 568, height: 320 });
+    await page.goto(BASE + '/');
+    await ready(page);
+    await settle(page, 600);
+    const pill = await page.evaluate(() => {
+      const p = document.querySelector('.help-pill'), r = p.getBoundingClientRect(), v = document.getElementById('viewer').getBoundingClientRect();
+      const hit = [...document.querySelectorAll('.tb-action, .compare-fab, .tb')].filter((e) => e.offsetParent).some((e) => { const q = e.getBoundingClientRect(); return q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; });
+      return { h: Math.round(r.height), bottom: Math.round(r.bottom - v.top), top: window.__kz.frame().subject[1], hit, shown: !p.classList.contains('is-gone') };
+    });
+    await page.screenshot({ path: `${shots}/apaisado-568.jpg`, quality: 82 });
+    check(pill.shown && pill.h <= 60 && !pill.hit && pill.bottom <= pill.top + 2, `568×320: la ayuda de gestos queda arriba del equipo y no pisa botones (${JSON.stringify(pill)})`);
+    check(errors.length === 0, '568×320: cero errores de consola');
+    await ctx.close();
+  }
 }
 
 async function gallery(browser) {
