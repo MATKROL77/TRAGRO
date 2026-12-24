@@ -40,6 +40,8 @@ export interface ActionHost {
   getCamera(): CamState;
   /** Vuela a una pose; `preset` es el nombre de la vista que queda activa (null: ninguna). `insets`: rectángulo libre con el que se guardó la pose (solo al volver). */
   flyTo(pos: Vector3, target: Vector3, preset: string | null, insets?: Insets): void;
+  /** Pose y sujeto actuales de una vista con nombre. */
+  returnView(preset: string): { pos: Vector3; target: Vector3; subject: Vector3[]; insets: Insets };
   /**
    * Pose de cámara que encuadra esos puntos desde un azimut y una elevación. `free`: rectángulo libre a usar; sin él
    * elige, entre las alternativas de la interfaz, el que deja el sujeto más grande (con `loose`, más chico: para un
@@ -257,6 +259,17 @@ export class ActionSequence implements ActionApi {
   }
 
   /** El usuario movió la cámara o eligió una vista: la secuencia deja de manejarla (y no la devuelve al terminar). */
+  /** Cambió lo que entra en cuadro (las cotas) con la secuencia en curso: la vista de partida y la de llegada se recalculan. */
+  viewChanged(): void {
+    const ret = this.ret;
+    if (this.state === 'idle' || !ret?.preset || !WHOLE_VIEWS.has(ret.preset)) return;
+    const v = this.host.returnView(ret.preset);
+    this.ret = { ...ret, pos: v.pos, target: v.target, subject: v.subject, insets: v.insets };
+    this.home = null;
+    this.farHome = false;
+    this.host.requestRender();
+  }
+
   releaseCamera(): void { this.camOwned = false; this.atHome = false; }
 
   /** Se reconstruyó el remolque (cambio de calidad): las mallas de la secuencia se rehacen con los materiales nuevos. */

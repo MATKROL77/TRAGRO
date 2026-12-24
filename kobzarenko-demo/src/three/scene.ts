@@ -210,6 +210,17 @@ export class KzScene {
       extentChanged: () => { this.fitShadowCamera(); this.contactDirty = true; },
       compile: (o) => this.compile(o),
       getCamera: () => (this.camSig = this.frameSig(), { pos: this.camera.position.clone(), target: this.controls.target.clone(), preset: this.activePreset, insets: { ...this.insets }, subject: this.framePts.map((q) => q.clone()) }),
+      returnView: (preset) => {
+        // la vista con nombre tal como se encuadra ahora (con o sin cotas), sin tocar lo que la secuencia tiene en cuadro
+        const keep = this.framePts, keepFree = this.frameFree, ins = this.insets;
+        const pose = this.presetPose(preset);
+        const subject = this.framePts.map((q) => q.clone()), insets = { ...this.insets };
+        this.framePts = keep; this.frameFree = keepFree;
+        // el rectángulo libre que eligió esa vista vale para la vuelta; la secuencia sigue con el suyo
+        if (!sameInsets(insets, ins)) { this.insets = ins; this.resize(); }
+        this.camSig = this.frameSig();
+        return { pos: pose.pos, target: pose.target, subject, insets };
+      },
       flyTo: (pos, target, preset, insets) => {
         this.applyFov(preset);
         this.activePreset = preset;
@@ -696,6 +707,8 @@ export class KzScene {
     view = { ...view };
     this.view = view;
     this.plan = computePlan(this.cfg, sel);
+    // cotas prendidas o apagadas con la secuencia en curso: la vista de partida y la de llegada se vuelven a encuadrar
+    if (prevView && view.show_dimensions !== prevView.show_dimensions) this.action.viewChanged();
     this.applyView(view, false);
     // si cambia la calidad, la reconstrucción (una sola) la hace el cambio de nivel, ya con la vista y la selección nuevas
     if (view.quality !== prevView.quality) this.setQuality(view.quality);

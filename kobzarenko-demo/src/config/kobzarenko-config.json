@@ -1755,7 +1755,7 @@
       },
       "rear_unit": {
         "title": "Interchangeable rear unit",
-        "body": "The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season.",
+        "body": "One trailer, a different rear unit each season.",
         "fact": "Fitted now: {rear_unit}."
       },
       "drawbar": {

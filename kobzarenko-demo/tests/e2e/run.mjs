@@ -466,6 +466,19 @@ async function desktop(browser) {
   await settle(page, 2500);
   const pRef = await page.evaluate(() => window.__kz.pose());
   check(pCut.every((v, i) => Math.abs(v - pRef[i]) < 0.3), `sinfín: al cortar con cotas prendidas durante la secuencia, el encuadre es el de la vista con cotas (${pCut.map((v) => Number(v).toFixed(1)).join(' ')})`);
+  // cotas prendidas con la secuencia en marcha: la toma de llegada les deja lugar
+  await page.keyboard.press('d');
+  await settle(page, 1500);
+  await page.evaluate(() => { window.__kz.action.play(); window.__kz.action.seek(3); });
+  await settle(page, 1200);
+  await page.keyboard.press('d');
+  await settle(page, 2500);
+  await page.evaluate(() => window.__kz.action.seek(999));
+  await settle(page, 4000);
+  const edge = await page.evaluate(() => { const v = document.getElementById('viewer').getBoundingClientRect(); const r = [...document.querySelectorAll('.dim-label')].filter((e) => e.offsetParent).map((e) => e.getBoundingClientRect()); return r.length ? Math.round(Math.min(...r.map((q) => Math.min(q.left - v.left, v.right - q.right)))) : -1; });
+  check(edge >= 20, `sinfín: con cotas prendidas durante la secuencia, la llegada les deja lugar (etiqueta más cercana al borde a ${edge} px)`);
+  await page.evaluate(() => window.__kz.action.stop());
+  await settle(page, 2500);
   // desde el costado del camión las cotas no se muestran (se verían pintadas encima)
   await page.evaluate(() => { window.__kz.action.play(); window.__kz.action.seek(13); });
   await settle(page, 3000);
@@ -591,6 +604,30 @@ async function laptop(browser) {
     check(bar.overlap === 0 && bar.inside, `${w}×${hgt}: la barra del visor entra sin botones encimados (${JSON.stringify(bar)})`);
     check(bar.cut === 0, `${w}×${hgt}: los datos de la tarjeta de precio se leen enteros`);
     check(errors.length === 0, `${w}×${hgt}: cero errores de consola`);
+    await ctx.close();
+  }
+  // Celular de 360 px: ninguna ficha tapa el área táctil de un punto a la vista
+  {
+    const { ctx, page, errors } = await newPage(browser, { width: 360, height: 740 });
+    await page.goto(BASE + '/?model=TZP-22&rear_unit=reloading_auger');
+    await ready(page);
+    await settle(page, 900);
+    await page.evaluate(() => { if (!window.__kz.hotspotsOn) document.querySelector('.pop-hot')?.click(); });
+    await settle(page, 1200);
+    let worst = 99, scroll = 0, shown = 5;
+    for (const id of ['front_wall', 'floor', 'rear_unit', 'drawbar', 'running_gear']) {
+      await page.evaluate((i) => document.querySelector(`[data-hotspot=${i}]`)?.click(), id);
+      await settle(page, 350);
+      const r = await page.evaluate(() => {
+        const c = document.getElementById('hotspot-card'), q = c.getBoundingClientRect(), v = document.getElementById('viewer').getBoundingClientRect();
+        const vis = window.__kz.hotspots().filter((p) => !p.hidden);
+        return [Math.min(...vis.map((p) => q.top - (p.y + v.top + 22))), c.scrollHeight > c.clientHeight + 1 ? 1 : 0, vis.length];
+      });
+      worst = Math.min(worst, r[0]); scroll += r[1]; shown = Math.min(shown, r[2]);
+    }
+    await page.screenshot({ path: `${shots}/celular-360-ficha.jpg`, quality: 82 });
+    check(worst >= 0 && scroll === 0 && shown === 5, `360×740: las fichas no tapan el área táctil de ningún punto (margen mínimo ${Math.round(worst)} px, ${shown} puntos a la vista)`);
+    check(errors.length === 0, '360×740: cero errores de consola');
     await ctx.close();
   }
   // Celular apaisado: la ayuda de gestos queda arriba, sin pisar botones ni el equipo
