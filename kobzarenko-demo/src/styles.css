@@ -1050,6 +1050,9 @@ html[data-boot] .boot-fail { display: none; }
     .tb .tb-action { position: absolute; box-shadow: var(--shadow-lg); width: 44px; }
     .tb-action + .tb-sep { display: none; }
     .viewer > .toast { left: 60px; }
+    /* el botón de la secuencia es solo el ícono: la leyenda usa el resto del ancho y no baja hasta los puntos */
+    .action-hud, .action-hud[data-state="done"] { left: 62px; }
+    .ah-chip { max-width: 100%; padding: 4px 10px; }
   }
   @container (max-width: 350px) {
     .tb #fullscreen-btn { display: none; }

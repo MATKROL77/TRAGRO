@@ -20,7 +20,7 @@ import { spinWheels } from './build-wheels';
 import { ContactShadow, EQUIP_LAYER, type ShadowRegion } from './contact-shadow';
 import { HORIZON, loadSky, resetSky, SKY_BAND, SKY_ROT, SUN_COLOR, SUN_DIR, STUDIO_SUN_DIR, type Sky } from './env-assets';
 import { EnvLib } from './env-materials';
-import { fieldLayout, type FieldLayout } from './field-plan';
+import { cameraMaxZAt, fencePull, fieldLayout, type FieldLayout } from './field-plan';
 import { hotspotAt, hotspotLayout } from './hotspots';
 import { MaterialLib } from './materials';
 import type { Post } from './post';
@@ -66,6 +66,8 @@ export interface SceneEvents {
 }
 
 type Slot = 'ground' | 'horizon' | 'trailer' | 'tractor' | 'shaft' | 'dims';
+/** Aire mínimo entre una etiqueta de cota y el borde del visor (px). */
+const LABEL_EDGE = 8;
 const SLOTS: Slot[] = ['ground', 'horizon', 'trailer', 'tractor', 'shaft', 'dims'];
 
 /** Altura del punto principal dentro del rectángulo libre (0 = arriba). */
@@ -267,6 +269,7 @@ export class KzScene {
       setCamera: (pos, target) => { this.camTween = null; this.allowDistance(pos, target); this.camera.position.copy(pos); this.controls.target.copy(target); },
       subject: (pts, free) => { this.framePts = pts.map((q) => q.clone()); this.frameFree = free ? this.seqRect(free) : null; },
       interacting: () => this.interacting,
+      cameraMaxZ: (y) => cameraMaxZAt(this.layout, y),
       tractor: () => !!this.slots.tractor.group?.visible,
       travel: (m, ease = false) => {
         if (!ease || this.reduced.matches) { this.travelBack = null; this.applyTravel(m); return; }
@@ -487,9 +490,9 @@ export class KzScene {
       if (tx !== t.x || tz !== t.z || ty !== t.y) { c.x += tx - t.x; c.z += tz - t.z; c.y += ty - t.y; t.set(tx, ty, tz); }
     }
     if (this.view?.environment !== 'studio') {
-      // el alambrado no se cruza: la cámara se acerca por el mismo rayo
-      const maxZ = this.layout.cameraMaxZ;
-      if (c.z > maxZ && c.z > t.z) c.lerpVectors(t, c, Math.max(0.05, (maxZ - t.z) / (c.z - t.z)));
+      // el alambrado no queda a la vista por delante: la cámara se acerca por el mismo rayo
+      const pull = fencePull(this.layout, c, t);
+      if (pull < 1) c.lerpVectors(t, c, pull);
       // los rollos se rodean
       if (c.y < 2.4) for (const q of this.layout.bales) {
         const qx = q.x - this.travel, dx = c.x - qx, dz = c.z - q.z, d = Math.hypot(dx, dz);
@@ -1376,7 +1379,9 @@ export class KzScene {
   private spreadLabels(): void {
     const dims = this.slots.dims.group;
     if (!dims) return;
-    const w = this.stage.clientWidth, h = this.stage.clientHeight, ins = this.insets, pad = 3;
+    const w = this.stage.clientWidth, h = this.stage.clientHeight, pad = 3;
+    // con la secuencia en escena, la franja de su leyenda tampoco se pisa
+    const ins = this.action.state === 'idle' ? this.insets : this.seqRect(this.insets);
     const v = new Vector3();
     const items: { el: HTMLElement; x: number; y: number; hw: number; hh: number }[] = [];
     dims.traverse((o) => {
@@ -1390,7 +1395,7 @@ export class KzScene {
     });
     if (items.length < 1) return;
     // el rectángulo útil es el libre de interfaz, salvo que no alcance
-    const x0 = ins.left, x1 = Math.max(ins.left + 120, w - ins.right), y0 = ins.top, y1 = Math.max(ins.top + 60, h - ins.bottom);
+    const edge = LABEL_EDGE - pad, x0 = Math.max(ins.left, edge), x1 = Math.max(x0 + 120, w - Math.max(ins.right, edge)), y0 = ins.top, y1 = Math.max(ins.top + 60, h - ins.bottom);
     const clamp = (it: (typeof items)[number]) => {
       it.x = Math.min(Math.max(it.x, x0 + it.hw), Math.max(x0 + it.hw, x1 - it.hw));
       it.y = Math.min(Math.max(it.y, y0 + it.hh), Math.max(y0 + it.hh, y1 - it.hh));

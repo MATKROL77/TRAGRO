@@ -15,7 +15,8 @@ const { chromium } = require('playwright');
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const shots = resolve(root, 'auditoria/capturas');
 mkdirSync(shots, { recursive: true });
-const PORT = 8799;
+// E2E_PORT: para correr partes a la vez en copias separadas de la carpeta
+const PORT = Number(process.env.E2E_PORT) || 8799;
 const BASE = `http://127.0.0.1:${PORT}`;
 const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' };
 const failures = [];
@@ -584,6 +585,26 @@ async function desktop(browser) {
 }
 
 // ---------------------------------------------------------------- Todos los modelos × equipos (calidad alta)
+/** Espera a que la cámara y las etiquetas queden quietas y mide las cotas a la vista contra el borde del visor y la leyenda. */
+async function arrival(page) {
+  let prev = '';
+  for (let i = 0, same = 0; i < 60 && same < 2; i++) {
+    await settle(page, 300);
+    const now = await page.evaluate(() => window.__kz.pose().map((x) => x.toFixed(2)).join() + [...document.querySelectorAll('.dim-label')].map((e) => e.style.transform).join());
+    same = now === prev ? same + 1 : 0;
+    prev = now;
+  }
+  return page.evaluate(() => {
+    const v = document.getElementById('stage').getBoundingClientRect(), c = document.querySelector('.ah-chip').getBoundingClientRect(), f = window.__kz.frame();
+    const q = [...document.querySelectorAll('.dim-label')].filter((e) => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0).map((e) => e.getBoundingClientRect());
+    return {
+      n: q.length, margin: Math.round(Math.min(...q.map((r) => Math.min(r.left - v.left, v.right - r.right, r.top - v.top, v.bottom - r.bottom)))),
+      onChip: q.filter((r) => r.left < c.right && r.right > c.left && r.top < c.bottom && r.bottom > c.top).length,
+      inside: f.subject[0] >= f.free[0] - 2 && f.subject[2] <= f.free[2] + 2 && f.subject[1] >= f.free[1] - 2 && f.subject[3] <= f.free[3] + 2,
+    };
+  });
+}
+
 async function laptop(browser) {
   console.log('\nNotebook 1280×800 y 1366×768');
   for (const [w, hgt] of [[1280, 800], [1366, 768], [1024, 768]]) {
@@ -604,6 +625,21 @@ async function laptop(browser) {
     check(bar.overlap === 0 && bar.inside, `${w}×${hgt}: la barra del visor entra sin botones encimados (${JSON.stringify(bar)})`);
     check(bar.cut === 0, `${w}×${hgt}: los datos de la tarjeta de precio se leen enteros`);
     check(errors.length === 0, `${w}×${hgt}: cero errores de consola`);
+    await ctx.close();
+  }
+  // F-601: llegada del sinfín con cotas en los modelos largos: ninguna etiqueta pegada al borde y la cámara donde se calculó
+  for (const [model, cam] of [['TZP-46', 'overview'], ['TZP-39', 'overview'], ['TZP-46', 'side']]) {
+    const { ctx, page, errors } = await newPage(browser, { width: 1280, height: 800 });
+    await page.goto(`${BASE}/?model=${model}&rear_unit=reloading_auger`);
+    await ready(page);
+    await page.evaluate((c) => document.querySelector(`[data-camera="${c}"]`)?.click(), cam);
+    await page.evaluate(() => document.querySelector('[data-view="show_dimensions"]')?.click());
+    await settle(page, 1500);
+    await page.evaluate(() => { window.__kz.action.play(); window.__kz.action.seek(999); });
+    const r = await arrival(page);
+    if (model === 'TZP-46' && cam === 'overview') await page.screenshot({ path: `${shots}/notebook-1280-tzp46-llegada.jpg`, quality: 82 });
+    check(r.n === 6 && r.margin >= 24 && r.inside, `1280×800 ${model} sinfín desde ${cam}: las 6 cotas de la llegada con aire al borde (${JSON.stringify(r)})`);
+    check(errors.length === 0, `1280×800 ${model} llegada: cero errores de consola`);
     await ctx.close();
   }
   // Celular de 360 px: ninguna ficha tapa el área táctil de un punto a la vista
@@ -643,6 +679,24 @@ async function laptop(browser) {
     });
     await page.screenshot({ path: `${shots}/apaisado-568.jpg`, quality: 82 });
     check(pill.shown && pill.h <= 60 && !pill.hit && pill.bottom <= pill.top + 2, `568×320: la ayuda de gestos queda arriba del equipo y no pisa botones (${JSON.stringify(pill)})`);
+    // la leyenda final no tapa los puntos ni las cotas
+    await page.evaluate(() => { if (!window.__kz.hotspotsOn) document.querySelector('.pop-hot')?.click(); });
+    for (const [model, unit] of [['TZP-35', 'tailgate'], ['TZP-27', 'beet_reloader'], ['TZP-22', 'reloading_auger']]) {
+      await page.evaluate(([m, u]) => window.__kz.set({ ...window.__kz.selection, model: m, rear_unit: u }), [model, unit]);
+      await idle(page);
+      await settle(page, 900);
+      await page.evaluate(() => { window.__kz.action.play(); window.__kz.action.seek(999); });
+      await arrival(page);
+      const dots = await page.evaluate(() => {
+        const c = document.querySelector('.ah-chip').getBoundingClientRect(), v = document.getElementById('viewer').getBoundingClientRect();
+        const vis = window.__kz.hotspots().filter((p) => !p.hidden);
+        return { n: vis.length, hit: vis.filter((p) => p.x + v.left + 12 > c.left && p.x + v.left - 12 < c.right && p.y + v.top - 12 < c.bottom).length };
+      });
+      await page.evaluate(() => document.querySelector('[data-view="show_dimensions"]')?.click());
+      const lab = await arrival(page);
+      await page.evaluate(() => document.querySelector('[data-view="show_dimensions"]')?.click());
+      check(dots.n === 5 && dots.hit === 0 && lab.n > 0 && lab.onChip === 0, `568×320 ${model} ${unit}: la leyenda final no tapa puntos ni cotas (${JSON.stringify({ ...dots, cotas: lab.n, encima: lab.onChip })})`);
+    }
     check(errors.length === 0, '568×320: cero errores de consola');
     await ctx.close();
   }

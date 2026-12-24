@@ -48,6 +48,8 @@ export interface ActionHost {
    * primer plano, así entra más de la máquina alrededor) y lo devuelve en la pose.
    */
   frame(pts: Vector3[], azDeg: number, elDeg: number, fill: number, free?: Insets, loose?: boolean): Pose;
+  /** Hasta dónde puede ir la cámara hacia +Z a esa altura (el alambrado del campo). */
+  cameraMaxZ(y: number): number;
   /** Pone la cámara en una pose exacta (plano de la secuencia). */
   setCamera(pos: Vector3, target: Vector3): void;
   /** Sujeto del plano actual y el rectángulo libre en el que se encuadró (para la prueba de encuadre). */
@@ -118,6 +120,8 @@ function pileDome(a: number, u: number): [number, number, number] {
 /** Vistas del conjunto entero: al terminar se abren para que entre lo descargado. */
 const WHOLE_VIEWS = new Set(["overview", "side", "rear", "top"]);
 const HOME_FILL = 0.94;
+/** Para no quedar detrás del alambrado, la vista de llegada sube de a 2° hasta esta elevación y después gira. */
+const HOME_MAX_EL = 18, HOME_STEPS = 40;
 /** Metros de franja esparcida (de largo y de semiancho como mucho) que entran en la vista de llegada y en el plano de la descarga. */
 const HOME_STRIP = { len: 9, half: 6.5 };
 const DROP_STRIP = { len: 5.5, half: 4.5 };
@@ -429,7 +433,14 @@ export class ActionSequence implements ActionApi {
     const rc = this.plan.receiver, far = !!rc && this.plan.rear.unit === 'reloading_auger' && d.z * rc.z > 0;
     if (far) az = -az;
     this.farHome = far;
-    const pose = this.host.frame(subject, az, this.clearEl(az, Math.asin(d.y) * deg), HOME_FILL);
+    let el = this.clearEl(az, Math.asin(d.y) * deg), pose = this.host.frame(subject, az, el, HOME_FILL);
+    // los conjuntos largos pedirían la cámara muy atrás del alambrado y el límite la acercaría, sin lugar para las cotas
+    // ni para lo descargado: la toma sube (el camión se sigue viendo detrás) y, si no alcanza, gira hacia la punta
+    const turn = Math.abs(az) > 90 ? 1 : -1;
+    for (let n = 0; n < HOME_STEPS && az > 0 && pose.pos.z > this.host.cameraMaxZ(pose.pos.y) - 0.1; n++) {
+      if (el < HOME_MAX_EL) el += 2; else az += turn * 2;
+      pose = this.host.frame(subject, az, el, HOME_FILL);
+    }
     return (this.home = { ...ret, preset: far ? null : ret.preset, pos: pose.pos, target: pose.target, subject, free: pose.free });
   }
 

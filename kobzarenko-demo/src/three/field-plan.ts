@@ -46,6 +46,25 @@ export function horizonLayout(cfg: KzConfig): TreeSpot[] {
   return out;
 }
 
+/**
+ * Hasta dónde llega la cámara hacia el alambrado según su altura: a la altura de los ojos no lo cruza; desde arriba
+ * puede pasarlo unos metros, siempre que quede casi debajo de ella (más de 45° hacia abajo: fuera de cuadro).
+ */
+export const FENCE_FREE_Y = 2.4, FENCE_SLOPE = 0.85;
+export function cameraMaxZAt(L: { cameraMaxZ: number }, y: number): number {
+  return L.cameraMaxZ + Math.max(0, y - FENCE_FREE_Y) * FENCE_SLOPE;
+}
+
+/** Si la cámara se pasa de ese límite, qué fracción de la distancia al punto de mira le queda (se acerca por el mismo rayo). */
+export function fencePull(L: { cameraMaxZ: number }, c: { y: number; z: number }, t: { y: number; z: number }): number {
+  if (c.z <= t.z || c.z <= cameraMaxZAt(L, c.y)) return 1;
+  const dz = c.z - t.z, dy = c.y - t.y;
+  // cruce del rayo con el límite inclinado; si ahí la cámara ya está baja, vale el límite recto
+  const s = (L.cameraMaxZ + (t.y - FENCE_FREE_Y) * FENCE_SLOPE - t.z) / (dz - dy * FENCE_SLOPE);
+  const k = Number.isFinite(s) && t.y + dy * s >= FENCE_FREE_Y ? s : (L.cameraMaxZ - t.z) / dz;
+  return Math.min(1, Math.max(0.05, k));
+}
+
 export function fieldLayout(cfg: KzConfig): FieldLayout {
   const F = cfg.visual_details.field, r = rng(7719);
   const trackZ = F.track_z, fenceZ = F.fence_z;

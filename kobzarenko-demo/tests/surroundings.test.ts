@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import raw from '../src/config/kobzarenko-config.json';
 import type { KzConfig } from '../src/config/types';
-import { fieldLayout, horizonLayout } from '../src/three/field-plan';
+import { cameraMaxZAt, fencePull, fieldLayout, horizonLayout } from '../src/three/field-plan';
 import { collisionBoxes, computePlan } from '../src/three/plan';
 import { statSync } from 'node:fs';
 import tiers from '../src/three/media-tiers.json';
@@ -55,6 +55,23 @@ describe('entorno', () => {
     // la tranquera está sobre la línea del alambrado y los postes no caen dentro de ella
     expect(L.fence.gate.x1).toBeGreaterThan(L.fence.gate.x0);
     for (const x of L.fence.posts) expect(x <= L.fence.gate.x0 + 1e-6 || x >= L.fence.gate.x1 - 1e-6).toBe(true);
+  });
+
+  it('la cámara baja no cruza el alambrado; alta puede pasarlo solo si le queda casi debajo', () => {
+    const L = fieldLayout(cfg), t = { y: 1, z: -3 };
+    expect(cameraMaxZAt(L, 1.6)).toBe(L.cameraMaxZ);
+    for (const y of [3, 5, 8, 15, 40]) {
+      const past = cameraMaxZAt(L, y) - L.fenceZ;
+      // más de 45° hacia abajo (alambrado de 1,3 m): fuera de cuadro
+      if (past > 0) expect(Math.atan2(y - 1.3, past)).toBeGreaterThan(Math.PI / 4);
+    }
+    for (const c of [{ y: 1.5, z: 60 }, { y: 4, z: 40 }, { y: 7.7, z: 60 }, { y: 30, z: 90 }, { y: 7.7, z: 27.3 }, { y: 7, z: -40 }]) {
+      const k = fencePull(L, c, t), q = { y: t.y + (c.y - t.y) * k, z: t.z + (c.z - t.z) * k };
+      expect(q.z).toBeLessThanOrEqual(cameraMaxZAt(L, q.y) + 1e-6);
+      expect(fencePull(L, q, t)).toBeCloseTo(1, 6);
+    }
+    // la llegada del TZP-46 con cotas a 1280×800 no se acerca (F-601)
+    expect(fencePull(L, { y: 7.7, z: 27.3 }, t)).toBe(1);
   });
 
   it('el camino y el alambrado quedan fuera del equipo, la pila y el vehículo receptor en todos los modelos y equipos', () => {
