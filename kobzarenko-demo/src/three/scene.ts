@@ -675,8 +675,12 @@ export class KzScene {
 
   update(sel: Selection, view: ViewState): void {
     if (this.disposed) return;
-    // "See it in action": cualquier cambio corta la secuencia; la pila se quita si cambia la configuración o la calidad
-    if (this.sel) this.action.sceneChanged(JSON.stringify(sel) !== JSON.stringify(this.sel) || view.quality !== this.view.quality);
+    // "See it in action": se corta cuando cambia lo que se está mostrando (configuración, calidad, escena o tractor);
+    // prender cotas, puntos o el giro automático no la corta. La pila se quita si cambia la configuración o la calidad.
+    if (this.sel) {
+      const changed = JSON.stringify(sel) !== JSON.stringify(this.sel) || view.quality !== this.view.quality;
+      if (changed || view.environment !== this.view.environment || view.show_vehicle !== this.view.show_vehicle) this.action.sceneChanged(changed);
+    }
     if (this.busy) { this.queued = { sel, view }; return; }
     this.sel = sel;
     const prevView = this.view;
@@ -869,6 +873,8 @@ export class KzScene {
     const wasRotating = this.controls.autoRotate;
     this.controls.autoRotate = view.auto_rotate && !this.reduced.matches;
     if (wasRotating && !this.controls.autoRotate) this.releaseTime = performance.now();
+    // el giro automático prendido durante la secuencia toma la cámara, igual que un arrastre
+    if (!wasRotating && this.controls.autoRotate) this.action.releaseCamera();
     if (!initial) this.applyVisibility();
   }
 
@@ -1277,7 +1283,7 @@ export class KzScene {
   private emitHotspots(): void {
     if (!this.hotspotsOn || !this.events.onHotspots || !this.plan || !this.ready) return;
     const w = this.stage.clientWidth, h = this.stage.clientHeight, ins = this.insets, cam = this.camera.position;
-    const busy = this.action.state === 'playing', v = new Vector3(), pad = 14;
+    const busy = this.action.state === 'playing', v = new Vector3(), pad = 10;
     const tractor = !!this.slots.tractor.group?.visible;
     const list = hotspotLayout(this.plan).map((q) => {
       const r = hotspotAt(this.plan, q, cam, tractor);
@@ -1286,6 +1292,18 @@ export class KzScene {
       const out = v.z > 1 || v.z < -1 || x < ins.left + pad || x > w - ins.right - pad || y < ins.top + pad || y > h - ins.bottom - pad;
       return { id: q.id, x: Math.round(x), y: Math.round(y), hidden: busy || out || r.hidden };
     });
+    // dos puntos a la vista nunca quedan encimados: se separan sobre la línea que los une hasta poder tocarlos
+    const vis = list.filter((q) => !q.hidden), gap = 50;
+    for (let pass = 0; pass < 3; pass++) for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) {
+      const a = vis[i], b = vis[j];
+      let dx = b.x - a.x, dy = b.y - a.y;
+      const d = Math.hypot(dx, dy);
+      if (d >= gap) continue;
+      if (d < 0.5) { dx = 1; dy = 0; } else { dx /= d; dy /= d; }
+      const k = (gap - d) / 2;
+      a.x = Math.round(a.x - dx * k); a.y = Math.round(a.y - dy * k);
+      b.x = Math.round(b.x + dx * k); b.y = Math.round(b.y + dy * k);
+    }
     const key = JSON.stringify(list);
     if (key === this.hotspotsSent) return;
     this.hotspotsSent = key;

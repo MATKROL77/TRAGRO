@@ -172,6 +172,8 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .help-pill { position: absolute; left: 50%; bottom: 82px; transform: translateX(-50%); z-index: 2; margin: 0; padding: 8px 14px; border-radius: var(--r-pill); background: rgb(18 18 18 / 0.62); color: #fff; font-size: 0.7812rem; font-weight: 600; white-space: nowrap; pointer-events: none; transition: opacity 0.4s ease; }
+/* la pista de cómo girar aparece cuando ya hay algo para girar (no encima de la barra de carga) */
+html:not([data-scene='ready']) .help-pill { visibility: hidden; }
 .help-pill.is-gone { opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s 0.4s; }
 .compare-fab { position: absolute; right: 16px; bottom: 16px; z-index: 4; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 0; border-radius: var(--r-pill); background: var(--c-primary); color: var(--c-white); font-weight: 700; font-size: 0.875rem; box-shadow: var(--shadow-lg); cursor: pointer; transition: background-color var(--t), transform var(--t); }
 .compare-fab:hover { background: var(--c-green-dark); transform: translateY(-1px); }

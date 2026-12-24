@@ -408,7 +408,42 @@ async function desktop(browser) {
   check(camMid.state === 'playing' && camMid.time > 0, `elegir la cámara Inside no corta la secuencia (${camMid.state}, ${Number(camMid.time).toFixed(1)} s)`);
   await page.screenshot({ path: `${shots}/desktop-18-accion-inside.jpg`, quality: 82 });
   await page.keyboard.press('Escape');
+  // Cotas y giro automático no cortan la secuencia; ocultar el tractor sí (cambia lo que se muestra)
+  await page.evaluate(() => { window.__kz.action.stop(); window.__kz.action.play(); window.__kz.action.seek(3); });
+  await page.locator('[data-view=show_dimensions]').click();
+  await settle(page, 500);
+  const afterDims = await page.evaluate(() => window.__kz.action.state);
+  await page.locator('[data-view=show_dimensions]').click();
+  await page.locator('#more-btn').click();
+  await page.locator('[data-view=auto_rotate]').click();
+  await settle(page, 400);
+  const afterRot = await page.evaluate(() => window.__kz.action.state);
+  await page.locator('[data-view=auto_rotate]').click();
+  await page.keyboard.press('Escape');
+  check(afterDims === 'playing' && afterRot === 'playing', `prender cotas o el giro automático no corta la secuencia (${afterDims}, ${afterRot})`);
+  await page.locator('[data-view=show_vehicle]').click();
+  await settle(page, 500);
+  check(await page.evaluate(() => window.__kz.action.state) === 'idle', 'ocultar el tractor corta la secuencia');
+  await page.locator('[data-view=show_vehicle]').click();
+  await idle(page);
   await page.evaluate(() => { window.__kz.action.stop(); window.__kz.camera('overview'); });
+  await idle(page);
+
+  // Sinfín: en la llegada el acoplado queda adelante del camión (la cámara pasa al otro costado) y al cortar vuelve
+  await page.evaluate(() => window.__kz.set({ model: 'TZP-22', rear_unit: 'reloading_auger' }));
+  await idle(page);
+  await settle(page, 1200);
+  const z0 = (await page.evaluate(() => window.__kz.pose()))[2];
+  await page.evaluate(() => { window.__kz.action.play(); window.__kz.action.seek(999); });
+  await settle(page, 3500);
+  const z1 = (await page.evaluate(() => window.__kz.pose()))[2];
+  await page.screenshot({ path: `${shots}/desktop-22-sinfin-llegada.jpg`, quality: 82 });
+  check(z0 * z1 < 0 && JSON.stringify(await page.evaluate(() => window.__kz.collisions())) === '[]', `sinfín: la llegada se ve desde el costado libre (z ${Number(z0).toFixed(1)} → ${Number(z1).toFixed(1)})`);
+  await page.evaluate(() => window.__kz.action.stop());
+  await settle(page, 3000);
+  const z2 = (await page.evaluate(() => window.__kz.pose()))[2];
+  check(z0 * z2 > 0, `sinfín: al cortar la cámara vuelve a la vista de partida (z ${Number(z2).toFixed(1)})`);
+  await page.evaluate(() => window.__kz.set({ model: 'TZP-35-3', rear_unit: 'tailgate', shaft_set: false }));
   await idle(page);
 
   // Esparcidor: el conjunto avanza mientras esparce y vuelve al cortar
@@ -634,6 +669,8 @@ async function mobile(browser) {
       await page.locator('.pop-hot').click();
       await page.keyboard.press('Escape');
       await settle(page, 900);
+      const hm = await page.evaluate(() => { const v = window.__kz.hotspots().filter((q) => !q.hidden); let m = 1e9; for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++) m = Math.min(m, Math.hypot(v[i].x - v[j].x, v[i].y - v[j].y)); return [v.length, Math.round(m)]; });
+      check(hm[0] === 5 && hm[1] >= 44, `celular: los cinco puntos a la vista y sin encimarse (${hm[0]} puntos, ${hm[1]} px entre los más cercanos)`);
       await page.locator('.hotspot[data-hotspot=front_wall]').click();
       await settle(page, 500);
       const hc = await page.evaluate(() => { const c = document.getElementById('hotspot-card'), q = c.getBoundingClientRect(), v = document.getElementById('viewer').getBoundingClientRect(), f = window.__kz.frame().subject; return { top: q.top - v.top, inside: q.bottom <= v.bottom + 1 && q.left >= v.left && q.right <= v.right, scroll: c.scrollHeight > c.clientHeight + 1, mid: (f[1] + f[3]) / 2 }; });

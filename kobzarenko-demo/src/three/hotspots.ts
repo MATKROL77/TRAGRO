@@ -33,8 +33,8 @@ export function hotspotLayout(p: Plan): Hotspot[] {
     { id: 'front_wall', at: { x: b.wallX - 0.1, y: b.topY + 0.05, z: 0 }, normal: { x: 0.35, y: 1, z: 0 }, mirror: false,
       inner: { at: { x: b.wallX - 0.25, y: b.floorY + (b.topY - b.floorY) * 0.55, z: 0 }, normal: { x: -1, y: 0, z: 0 } },
       view: { az: -38, el: 34, box: [b.x1 - 3.6, b.x1 + 0.2, b.floorY, b.topY, -b.halfOut, b.halfOut] } },
-    // piso móvil: sobre el larguero inferior, a media caja; por la boca de la caja, el piso mismo
-    { id: 'floor', at: { x: (b.x0 + b.x1) / 2 + 0.6, y: b.floorY + 0.05, z: -b.halfOut }, normal: { x: 0, y: 0.2, z: -1 }, mirror: true,
+    // piso móvil: sobre el larguero inferior, en el tercio delantero (lejos del tren rodante); por la boca de la caja, el piso mismo
+    { id: 'floor', at: { x: b.x1 - (b.x1 - b.x0) * 0.3, y: b.floorY + 0.05, z: -b.halfOut }, normal: { x: 0, y: 0.2, z: -1 }, mirror: true,
       inner: { at: { x: b.wallX - (b.wallX - b.x0) * 0.2, y: b.floorY + 0.03, z: 0 }, normal: { x: 0, y: 1, z: 0 } },
       view: { preset: 'inside' } },
     // unidad trasera: en la cola, a media altura

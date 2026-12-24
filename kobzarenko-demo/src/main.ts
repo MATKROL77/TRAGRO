@@ -371,7 +371,8 @@ const hideHelp = () => {
 try { if (sessionStorage.getItem(HELP_KEY)) help.hidden = true; } catch { /* sin storage */ }
 for (const ev of ['pointerdown', 'wheel', 'keydown'] as const) viewer.addEventListener(ev, hideHelp, { once: true, passive: true });
 document.addEventListener('kz:close-popovers', hideHelp);
-setTimeout(hideHelp, 6000);
+// la pista se va sola a los 6 s de tener la escena lista (no mientras carga: ahí está oculta)
+const helpTimeout = () => setTimeout(hideHelp, 6000);
 
 // Encuadre sobre el rectángulo libre: cada elemento flotante recorta el lado que menos área quita.
 /** Rectángulo libre del visor. `cardSide` fuerza de qué lado se esquiva la tarjeta de precio (arriba o a la izquierda). */
@@ -731,6 +732,7 @@ function load3d() {
           progress(100, t(CONFIG, 'app.loading_ready'));
           placeholder.classList.add('is-hidden');
           document.documentElement.dataset.scene = 'ready';
+          helpTimeout();
         },
         // cielo o texturas que no llegaron después de los reintentos de la escena: aviso con "Retry"
         onMediaError() {

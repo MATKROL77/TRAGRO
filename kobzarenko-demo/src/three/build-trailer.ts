@@ -361,8 +361,8 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
     const tk = new Kit(lib, tier), straps: [Vec, Vec][] = [];
     for (let i = 0; i <= na; i++) {
       const x = -Lt * (1 - i / na);
-      for (let k = 0; k < 8; k++) { const z0 = lerp(-half, half, k / 8), z1 = lerp(-half, half, (k + 1) / 8); straps.push([[x, arcY(z0) + 0.03, z0], [x, arcY(z1) + 0.03, z1]]); }
-      for (const s of [-1, 1]) straps.push([[x, arcY(s * half) + 0.03, s * half], [x, b.topY - 0.085, s * (b.halfOut + 0.016)]]);
+      for (let k = 0; k < 8; k++) { const z0 = lerp(-half, half, k / 8), z1 = lerp(-half, half, (k + 1) / 8); straps.push([[x, arcY(z0) + 0.046, z0], [x, arcY(z1) + 0.046, z1]]); }
+      for (const s of [-1, 1]) straps.push([[x, arcY(s * half) + 0.046, s * half], [x, b.topY - 0.085, s * (b.halfOut + 0.016)]]);
     }
     for (const [u, v] of straps) tk.beam('rubber', u, v, 0.05, 0.008, 0.008, 0, { cast: false });
     tarp.add(tk.build('cover:straps'));

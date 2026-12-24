@@ -408,9 +408,12 @@ export class ActionSequence implements ActionApi {
     if (!extra.length) return (this.home = ret);
     const d = ret.pos.clone().sub(ret.target).normalize(), deg = 180 / Math.PI;
     const subject = [...ret.subject!.map((q) => q.clone()), ...extra];
-    const az = Math.atan2(d.z, d.x) * deg;
+    let az = Math.atan2(d.z, d.x) * deg;
+    // camión del sinfín del lado de la cámara: la llegada se mira desde el otro costado, con el acoplado adelante
+    const rc = this.plan.receiver, far = !!rc && this.plan.rear.unit === 'reloading_auger' && d.z * rc.z > 0;
+    if (far) az = -az;
     const pose = this.host.frame(subject, az, this.clearEl(az, Math.asin(d.y) * deg), HOME_FILL);
-    return (this.home = { ...ret, pos: pose.pos, target: pose.target, subject, free: pose.free });
+    return (this.home = { ...ret, preset: far ? null : ret.preset, pos: pose.pos, target: pose.target, subject, free: pose.free });
   }
 
   private shotPose(name: Shot, u: number): { pose: Pose; pts: Vector3[] | undefined } {
@@ -714,7 +717,7 @@ export class ActionSequence implements ActionApi {
     const A = this.host.cfg.visual_details.action, d = travelAt(this.tl, p, this.t, A.spread_travel);
     this.host.travel(d);
     if (parts.fan && parts.fanBase) {
-      const f = p.rear.fan, base = parts.fanBase, col = parts.fan.geometry.attributes.color, reach = fanReach(p);
+      const base = parts.fanBase, col = parts.fan.geometry.attributes.color, reach = fanReach(p);
       const front = p.rear.outlet.x - 0.3 + d, amount = smooth(pose.unloaded * 9), tail = base[base.length - 3];
       for (let i = 0, n = base.length / 3; i < n; i++) {
         // distancia detrás de los rotores: se abre hasta el ancho de trabajo y de ahí queda una franja pareja,
@@ -722,8 +725,13 @@ export class ActionSequence implements ActionApi {
         const sx = front - base[i * 3], az = Math.abs(base[i * 3 + 2]);
         let a = 0;
         if (sx > 0) {
-          const half = fanHalfAt(p, sx), edge = Math.min(half * 0.3, f.halfWidth * 0.1);
-          a = (1 - smooth((az - (half - edge)) / edge)) * smooth(sx / 1.2) * (0.35 + 0.65 * smooth(sx / reach)) * smooth((base[i * 3] - tail) / 3) * amount;
+          // bordes irregulares: el semiancho y el arranque varían de a tramos (ruido suave, fijo al suelo), el borde
+          // se desvanece en un cuarto del ancho y el centro queda más cargado que los costados
+          const wave = (v: number, seed: number) => { const q = Math.floor(v), fr = smooth(v - q); return hash(q, seed) * (1 - fr) + hash(q + 1, seed) * fr; };
+          const bx = base[i * 3], bz = base[i * 3 + 2];
+          const half = fanHalfAt(p, sx) * (0.88 + 0.14 * wave(bx / 2.3 + (bz > 0 ? 40 : 0), 5)), edge = Math.max(0.4, half * 0.26);
+          const start = tail + 3.2 * wave(bz / 1.9, 9), dense = 1 - 0.3 * Math.min(1, az / half) ** 2;
+          a = (1 - smooth((az - (half - edge)) / edge)) * smooth(sx / 1.2) * (0.35 + 0.65 * smooth(sx / reach)) * smooth((bx - start) / 2.5) * dense * amount;
         }
         // lo ya esparcido no se borra (al volver, la descarga no retrocede)
         if (a > col.getW(i)) col.setW(i, a);
