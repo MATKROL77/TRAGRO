@@ -99,6 +99,9 @@ export const SERVICE_DECK = { rise: 0.18, minWalk: 1.0, wrap: 0.55 };
  * por encima. Si la altura elegida es menor, se dibuja la mínima que cumple; precio, resumen y JSON siguen con la
  * elegida (supuesto, ver NOTAS.md).
  */
+/** Silo de FS con cinta de 6 m: del otro lado de la planta (x, z en m). Buscado contra choques y recorrido del tornillo. */
+export const FS_SILO_6M = { x: -2.4, z: -3.4 };
+
 export const TRUCK_RAIL_TOP = 0.045 + 0.95 + 0.4;
 export function drawnOutletY(cfg: FiboConfig, length: number, inletY: number, chosen: number): number {
   const need = TRUCK_RAIL_TOP + 0.1, head = 0.41, frame = cfg.visual_details.conveyor.frame_depth + 0.01, cross = 2.06 / 2 + 0.05;
@@ -196,6 +199,10 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
   // Silo
   const siloKey = String(sel.silo_size);
   const silo = { x: L.silo.x, z: L.silo.z, variant: P.cement_silo.variants[siloKey], key: siloKey };
+  // V-001 (decisión de Matías, 24-dic): con cinta de 6 m el carril queda tan cerca que el silo lo invadía. En FS el
+  // silo pasa al otro lado de la planta, detrás de la plataforma de servicio (supuesto de layout, ver NOTAS.md):
+  // ahí no pisa tolvas, mezclador, plataforma ni escalera, y el tornillo llega libre a la tapa del mezclador.
+  if (family === 'FS' && Number(sel.conveyor_length) <= 6) { silo.x = FS_SILO_6M.x; silo.z = FS_SILO_6M.z; }
 
   // Kiosco
   const kiosk = { x: endX + L.kiosk.dx_from_conveyor_end, z: L.kiosk.z };
@@ -403,9 +410,9 @@ export function collisionBoxes(cfg: FiboConfig, sel: Selection, plan: Plan): Box
   add('silo-cuerpo', sx - R, sx + R, coneTop, sv.roof_y + P.cement_silo.roof_railing_height.value, sz - R, sz + R);
   // Huella completa del silo (patas, escalera con jaula y caño de carga con su acople) contra el carril con
   // cordón + margen: solo se prueban entre sí (V-001), así el silo se aparta en X sin alterar el resto.
-  // V-016/V-017: con cinta de 6 m en F/FS correr el silo lo deja sobre las tolvas y el gabinete; ahí queda la posición
-  // anterior (V-001 abierto solo para ese caso, ver NOTAS.md).
-  if (!(plan.family !== 'FP' && Number(sel.conveyor_length) <= 6)) {
+  // V-016/V-017: con cinta de 6 m en F correr el silo lo deja sobre las tolvas y el gabinete, y del otro lado el tornillo
+  // cruza tolvas o plataforma: queda la posición anterior (V-001 abierto solo para F con 6 m, ver NOTAS.md).
+  if (!(plan.family === 'F' && Number(sel.conveyor_length) <= 6)) {
     const L = siloLadder(cfg, plan), F = fillPipe(cfg, plan);
     const xs: number[] = [sx - R, sx + R], zs: number[] = [sz - R, sz + R];
     const rc = L.lr + L.cageOut + L.cageR + 0.05;

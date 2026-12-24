@@ -309,4 +309,7 @@ El precio del configurador es el precio: los textos visibles no hablan de cotiza
 - V-014: la "chapita naranja" es la tapa amarilla del acople de carga del silo (con cadena), vista de canto: pieza real, se deja.
 - V-015: alambres del cerco 2D en antracita, como los postes (el galvanizado reflejaba el suelo y se leía marrón).
 - V-018: etiquetas de los pasos sin corte a mitad de palabra; en 380 px o menos, medio punto más chicas.
-- V-001 con cinta de 6 m en F/FS: sin solución limpia en el lugar actual. Para sacar el silo del carril con margen tiene que ir a x ≈ 2,2 o menos, y ahí las patas pisan las tolvas (FS: también el mezclador) y el tornillo pasa sobre la tolva. Resolverlo bien es llevar el silo al otro lado de la planta: decisión de layout que queda para Matías.
+- V-001 con cinta de 6 m (decisión de Matías, 24-dic: "pasalo al otro lado de la planta"):
+  - **FS1200 / FS1800:** el silo pasa al otro lado, detrás de la plataforma de servicio, en x −2,4 / z −3,4 (`FS_SILO_6M` en `plan.ts`; supuesto de layout). Buscado en grilla contra todas las piezas y el recorrido del tornillo: no pisa tolvas, mezclador, plataforma ni escalera, y el tornillo llega libre a la tapa (test con silo 30/57, con y sin todos los opcionales).
+  - **F1200 / F1800 / F2200:** no hay lugar del otro lado. La planta F tiene tolvas a ambos lados, la plataforma de servicio enfrente del carril y el carril adelante: en toda la grilla del lado −X el tornillo cruza una tolva o pasa por la plataforma a 1,1 m del piso (a la altura de la cabeza). Queda en el lugar anterior, con 0,28 m dentro del carril. Opciones para Matías: aceptarlo así, o que fibo diga dónde va el silo en una F con cinta de 6 m.
+  - No publicado: queda listo en la rama para que Matías lo vea.

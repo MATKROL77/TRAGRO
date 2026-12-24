@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { CONFIG } from '../src/config';
 import { normalize } from '../src/core/rules';
-import { collisionBoxes, computePlan } from '../src/three/plan';
+import { collisionBoxes, collisions, computePlan } from '../src/three/plan';
+import { screwAxis } from '../src/three/pipes';
 import { dustFilterSpot } from '../src/three/scene-constants';
 
 const MODELS = CONFIG.models.map((m) => m.id);
@@ -20,7 +21,7 @@ describe('hallazgos visuales ronda 1', () => {
     for (const { label, sel, plan } of combos()) {
       const b = collisionBoxes(CONFIG, sel, plan);
       const huella = b.find((x) => x.name === 'silo-huella');
-      if (plan.family !== 'FP' && Number(sel.conveyor_length) <= 6) { expect(huella, label).toBeUndefined(); continue; }
+      if (plan.family === 'F' && Number(sel.conveyor_length) <= 6) { expect(huella, label).toBeUndefined(); continue; }
       if (!huella) throw new Error(label);
       const carril = b.find((x) => x.name === 'carril')!;
       expect(huella.xMax, label).toBeLessThanOrEqual(carril.xMin - 0.44);
@@ -48,8 +49,26 @@ describe('F-001: mini mix que se cae por el largo', () => {
 });
 
 describe('V-016/V-017: F/FS con cinta de 6 m', () => {
-  it('el silo queda en la posición anterior a V-001 (no detrás de las tolvas sobre el gabinete)', () => {
-    for (const model of ['F1200', 'F1800', 'F2200', 'FS1200', 'FS1800']) for (const silo of ['30', '57']) {
+  it('FS: silo del otro lado de la planta, sin choques y con el tornillo libre de tolvas, plataforma y escalera', () => {
+    for (const model of ['FS1200', 'FS1800']) for (const silo of ['30', '57']) for (const extras of [false, true]) {
+      const sel = normalize(CONFIG, { model, silo_size: silo, conveyor_length: 6, discharge_height: 1.4, ...(extras ? { generator: true, big_bag_silo: true, additive_pumps: 4, recycled_water_pump: true, ph_neutraliser: true, extra_water_storage: true, telescopic_chute: true } : {}) }).selection;
+      const plan = computePlan(CONFIG, sel);
+      const label = `${model} ${silo}${extras ? ' + todo' : ''}`;
+      expect(plan.silo.x, label).toBeLessThan(0);
+      const boxes = collisionBoxes(CONFIG, sel, plan);
+      expect(collisions(boxes), label).toEqual([]);
+      const sc = screwAxis(CONFIG, plan), a = sc.seg.a, c = sc.seg.b, r = sc.seg.r + 0.08;
+      for (const q of boxes.filter((x) => /^(tolvas|plataforma|escalera|modulo|kiosco)/.test(x.name))) {
+        for (let t = 0.04; t <= 0.96; t += 0.02) {
+          const X = a[0] + (c[0] - a[0]) * t, Y = a[1] + (c[1] - a[1]) * t, Z = a[2] + (c[2] - a[2]) * t;
+          const inside = X > q.xMin - r && X < q.xMax + r && Z > q.zMin - r && Z < q.zMax + r && Y - r < q.yMax && Y + r > q.yMin;
+          expect(inside, `${label}: tornillo sobre ${q.name}`).toBe(false);
+        }
+      }
+    }
+  });
+  it('F: el silo queda en la posición anterior a V-001 (no detrás de las tolvas sobre el gabinete)', () => {
+    for (const model of ['F1200', 'F1800', 'F2200']) for (const silo of ['30', '57']) {
       const s6 = normalize(CONFIG, { model, silo_size: silo, conveyor_length: 6 }).selection;
       const s8 = normalize(CONFIG, { model, silo_size: silo, conveyor_length: 8 }).selection;
       const p6 = computePlan(CONFIG, s6), p8 = computePlan(CONFIG, s8);
