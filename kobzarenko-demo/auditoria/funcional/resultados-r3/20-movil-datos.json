@@ -1,0 +1,5584 @@
+{
+ "320x568-p1-aviso": {
+  "item": {
+   "x": 8,
+   "r": 312,
+   "y": 62,
+   "b": 153
+  },
+  "stage": {
+   "y": 0,
+   "b": 232
+  },
+  "vw": 320,
+  "vh": 568,
+  "text": "4 choices were adjusted automatically.",
+  "els": [
+   {
+    "cls": "",
+    "tag": "P",
+    "text": "4 choices were adjusted automatically.",
+    "y": 74,
+    "b": 93,
+    "vis": [
+     true,
+     true
+    ]
+   },
+   {
+    "cls": "btn toast-action toa",
+    "tag": "BUTTON",
+    "text": "Show all",
+    "y": 105,
+    "b": 149,
+    "vis": [
+     true,
+     true
+    ]
+   }
+  ],
+  "more": {
+   "text": "Show all",
+   "w": 92,
+   "h": 44,
+   "y": 105,
+   "b": 149
+  },
+  "clip": false
+ },
+ "320x568-p1-showall": {
+  "text": "What changed in your configuration\nRear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate.\nTyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5.\nHydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model.\nSteering axle is not available for the ATLANT TZP-22 and was removed from your configuration.\nGot it",
+  "rect": [
+   18,
+   16,
+   302,
+   552
+  ],
+  "vw": 320,
+  "vh": 568,
+  "scroll": {
+   "sh": 464,
+   "ch": 381,
+   "tab": "0"
+  },
+  "focus": "BUTTON.icon-btn modal-close",
+  "label": "notice-all-title"
+ },
+ "320x568-p1-barra": {
+  "stage": [
+   0,
+   57,
+   320,
+   289
+  ],
+  "btns": [
+   {
+    "nm": "See it in action",
+    "x": 10,
+    "r": 159,
+    "y": 67,
+    "b": 111,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Cameras",
+    "x": 19,
+    "r": 63,
+    "y": 228,
+    "b": 272,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Field",
+    "x": 65,
+    "r": 110,
+    "y": 228,
+    "b": 272,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Studio",
+    "x": 112,
+    "r": 167,
+    "y": 228,
+    "b": 272,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Dimensions",
+    "x": 169,
+    "r": 213,
+    "y": 228,
+    "b": 272,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Tractor",
+    "x": 213,
+    "r": 257,
+    "y": 228,
+    "b": 272,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "More",
+    "x": 257,
+    "r": 301,
+    "y": 228,
+    "b": 272,
+    "hit": true,
+    "cut": false
+   }
+  ],
+  "vw": 320,
+  "vh": 568
+ },
+ "320x568-p1-cam": {
+  "rect": {
+   "x": 10,
+   "r": 310,
+   "y": 63,
+   "b": 213
+  },
+  "stage": {
+   "x": 0,
+   "r": 320,
+   "y": 57,
+   "b": 289
+  },
+  "oy": "auto",
+  "sh": 148,
+  "ch": 148,
+  "vw": 320,
+  "vh": 568,
+  "items": [
+   {
+    "nm": "Overview",
+    "id": "",
+    "dc": "overview",
+    "x": 17,
+    "r": 111,
+    "y": 70,
+    "b": 114,
+    "w": 94,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Side",
+    "id": "",
+    "dc": "side",
+    "x": 113,
+    "r": 207,
+    "y": 70,
+    "b": 114,
+    "w": 94,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Rear unit",
+    "id": "",
+    "dc": "rear",
+    "x": 209,
+    "r": 303,
+    "y": 70,
+    "b": 114,
+    "w": 94,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Axles",
+    "id": "",
+    "dc": "axles",
+    "x": 17,
+    "r": 111,
+    "y": 116,
+    "b": 160,
+    "w": 94,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Drawbar",
+    "id": "",
+    "dc": "hitch",
+    "x": 113,
+    "r": 207,
+    "y": 116,
+    "b": 160,
+    "w": 94,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Top",
+    "id": "",
+    "dc": "top",
+    "x": 209,
+    "r": 303,
+    "y": 116,
+    "b": 160,
+    "w": 94,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Inside",
+    "id": "",
+    "dc": "inside",
+    "x": 17,
+    "r": 111,
+    "y": 162,
+    "b": 206,
+    "w": 94,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   }
+  ]
+ },
+ "320x568-p1-more": {
+  "rect": {
+   "x": 24,
+   "r": 296,
+   "y": 61,
+   "b": 213
+  },
+  "stage": {
+   "x": 0,
+   "r": 320,
+   "y": 57,
+   "b": 289
+  },
+  "oy": "auto",
+  "sh": 150,
+  "ch": 150,
+  "vw": 320,
+  "vh": 568,
+  "items": [
+   {
+    "nm": "Key features",
+    "id": "hotspots-switch",
+    "dc": null,
+    "x": 29,
+    "r": 291,
+    "y": 66,
+    "b": 110,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "hotspots-switch",
+    "cut": false
+   },
+   {
+    "nm": "Rotate automatically",
+    "id": "",
+    "dc": null,
+    "x": 29,
+    "r": 291,
+    "y": 112,
+    "b": 156,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "SPAN",
+    "cut": false
+   },
+   {
+    "nm": "Auto",
+    "id": "",
+    "dc": null,
+    "x": 66,
+    "r": 120,
+    "y": 161,
+    "b": 205,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Low",
+    "id": "",
+    "dc": null,
+    "x": 122,
+    "r": 176,
+    "y": 161,
+    "b": 205,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Medium",
+    "id": "",
+    "dc": null,
+    "x": 178,
+    "r": 232,
+    "y": 161,
+    "b": 205,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": true
+   },
+   {
+    "nm": "High",
+    "id": "",
+    "dc": null,
+    "x": 234,
+    "r": 288,
+    "y": 161,
+    "b": 205,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   }
+  ]
+ },
+ "320x568-p1-hsbtn": {
+  "inPop": false,
+  "shown": false,
+  "other": [
+   "hotspots-switch"
+  ]
+ },
+ "320x568-p1-hotspots": [
+  {
+   "k": "front_wall",
+   "x": 157,
+   "y": 107,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "floor",
+   "x": 195,
+   "y": 140,
+   "w": 44,
+   "shown": true,
+   "hit": false,
+   "topEl": "hotspot"
+  },
+  {
+   "k": "rear_unit",
+   "x": 226,
+   "y": 119,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "drawbar",
+   "x": 140,
+   "y": 152,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "running_gear",
+   "x": 213,
+   "y": 151,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  }
+ ],
+ "320x568-p1-tech": {
+  "vw": 320,
+  "statusCut": 0,
+  "statusN": 18,
+  "sc": [],
+  "docOverflow": 0
+ },
+ "320x568-p1-prod": {
+  "out": [],
+  "ins": [
+   {
+    "id": "prod-distance_km",
+    "w": 288,
+    "h": 44
+   },
+   {
+    "id": "prod-speed_kmh",
+    "w": 288,
+    "h": 44
+   },
+   {
+    "id": "prod-load_min",
+    "w": 288,
+    "h": 44
+   },
+   {
+    "id": "prod-unload_min",
+    "w": 288,
+    "h": 44
+   },
+   {
+    "id": "prod-density_kg_m3",
+    "w": 288,
+    "h": 44
+   },
+   {
+    "id": "prod-hours",
+    "w": 288,
+    "h": 44
+   }
+  ],
+  "docOverflow": 0,
+  "shown": true
+ },
+ "320x568-p2-aviso": {
+  "item": {
+   "x": 8,
+   "r": 312,
+   "y": 62,
+   "b": 153
+  },
+  "stage": {
+   "y": 0,
+   "b": 232
+  },
+  "vw": 320,
+  "vh": 568,
+  "text": "4 choices were adjusted automatically.",
+  "els": [
+   {
+    "cls": "",
+    "tag": "P",
+    "text": "4 choices were adjusted automatically.",
+    "y": 74,
+    "b": 93,
+    "vis": [
+     true,
+     true
+    ]
+   },
+   {
+    "cls": "btn toast-action toa",
+    "tag": "BUTTON",
+    "text": "Show all",
+    "y": 105,
+    "b": 149,
+    "vis": [
+     true,
+     true
+    ]
+   }
+  ],
+  "more": {
+   "text": "Show all",
+   "w": 92,
+   "h": 44,
+   "y": 105,
+   "b": 149
+  },
+  "clip": false
+ },
+ "320x568-p2-showall": {
+  "text": "What changed in your configuration\nRear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate.\nTyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5.\nHydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model.\nSteering axle is not available for the ATLANT TZP-22 and was removed from your configuration.\nGot it",
+  "rect": [
+   18,
+   16,
+   302,
+   552
+  ],
+  "vw": 320,
+  "vh": 568,
+  "scroll": {
+   "sh": 464,
+   "ch": 381,
+   "tab": "0"
+  },
+  "focus": "BUTTON.icon-btn modal-close",
+  "label": "notice-all-title"
+ },
+ "320x568-p2-barra": {
+  "stage": [
+   0,
+   57,
+   320,
+   289
+  ],
+  "btns": [
+   {
+    "nm": "See it in action",
+    "x": 10,
+    "r": 159,
+    "y": 67,
+    "b": 111,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Cameras",
+    "x": 19,
+    "r": 63,
+    "y": 228,
+    "b": 272,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Field",
+    "x": 65,
+    "r": 110,
+    "y": 228,
+    "b": 272,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Studio",
+    "x": 112,
+    "r": 167,
+    "y": 228,
+    "b": 272,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Dimensions",
+    "x": 169,
+    "r": 213,
+    "y": 228,
+    "b": 272,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Tractor",
+    "x": 213,
+    "r": 257,
+    "y": 228,
+    "b": 272,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "More",
+    "x": 257,
+    "r": 301,
+    "y": 228,
+    "b": 272,
+    "hit": true,
+    "cut": false
+   }
+  ],
+  "vw": 320,
+  "vh": 568
+ },
+ "320x568-p2-cam": {
+  "rect": {
+   "x": 10,
+   "r": 310,
+   "y": 63,
+   "b": 213
+  },
+  "stage": {
+   "x": 0,
+   "r": 320,
+   "y": 57,
+   "b": 289
+  },
+  "oy": "auto",
+  "sh": 148,
+  "ch": 148,
+  "vw": 320,
+  "vh": 568,
+  "items": [
+   {
+    "nm": "Overview",
+    "id": "",
+    "dc": "overview",
+    "x": 17,
+    "r": 111,
+    "y": 70,
+    "b": 114,
+    "w": 94,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Side",
+    "id": "",
+    "dc": "side",
+    "x": 113,
+    "r": 207,
+    "y": 70,
+    "b": 114,
+    "w": 94,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Rear unit",
+    "id": "",
+    "dc": "rear",
+    "x": 209,
+    "r": 303,
+    "y": 70,
+    "b": 114,
+    "w": 94,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Axles",
+    "id": "",
+    "dc": "axles",
+    "x": 17,
+    "r": 111,
+    "y": 116,
+    "b": 160,
+    "w": 94,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Drawbar",
+    "id": "",
+    "dc": "hitch",
+    "x": 113,
+    "r": 207,
+    "y": 116,
+    "b": 160,
+    "w": 94,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Top",
+    "id": "",
+    "dc": "top",
+    "x": 209,
+    "r": 303,
+    "y": 116,
+    "b": 160,
+    "w": 94,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Inside",
+    "id": "",
+    "dc": "inside",
+    "x": 17,
+    "r": 111,
+    "y": 162,
+    "b": 206,
+    "w": 94,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   }
+  ]
+ },
+ "320x568-p2-more": {
+  "rect": {
+   "x": 24,
+   "r": 296,
+   "y": 61,
+   "b": 213
+  },
+  "stage": {
+   "x": 0,
+   "r": 320,
+   "y": 57,
+   "b": 289
+  },
+  "oy": "auto",
+  "sh": 150,
+  "ch": 150,
+  "vw": 320,
+  "vh": 568,
+  "items": [
+   {
+    "nm": "Key features",
+    "id": "hotspots-switch",
+    "dc": null,
+    "x": 29,
+    "r": 291,
+    "y": 66,
+    "b": 110,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "hotspots-switch",
+    "cut": false
+   },
+   {
+    "nm": "Rotate automatically",
+    "id": "",
+    "dc": null,
+    "x": 29,
+    "r": 291,
+    "y": 112,
+    "b": 156,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "SPAN",
+    "cut": false
+   },
+   {
+    "nm": "Auto",
+    "id": "",
+    "dc": null,
+    "x": 66,
+    "r": 120,
+    "y": 161,
+    "b": 205,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Low",
+    "id": "",
+    "dc": null,
+    "x": 122,
+    "r": 176,
+    "y": 161,
+    "b": 205,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Medium",
+    "id": "",
+    "dc": null,
+    "x": 178,
+    "r": 232,
+    "y": 161,
+    "b": 205,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": true
+   },
+   {
+    "nm": "High",
+    "id": "",
+    "dc": null,
+    "x": 234,
+    "r": 288,
+    "y": 161,
+    "b": 205,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   }
+  ]
+ },
+ "320x568-p2-hsbtn": {
+  "inPop": false,
+  "shown": false,
+  "other": [
+   "hotspots-switch"
+  ]
+ },
+ "320x568-p2-hotspots": [
+  {
+   "k": "front_wall",
+   "x": 157,
+   "y": 107,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "floor",
+   "x": 195,
+   "y": 140,
+   "w": 44,
+   "shown": true,
+   "hit": false,
+   "topEl": "hotspot"
+  },
+  {
+   "k": "rear_unit",
+   "x": 226,
+   "y": 119,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "drawbar",
+   "x": 140,
+   "y": 152,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "running_gear",
+   "x": 213,
+   "y": 151,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  }
+ ],
+ "320x568-p2-tech": {
+  "vw": 320,
+  "statusCut": 0,
+  "statusN": 18,
+  "sc": [],
+  "docOverflow": 0
+ },
+ "320x568-p2-prod": {
+  "out": [],
+  "ins": [
+   {
+    "id": "prod-distance_km",
+    "w": 288,
+    "h": 44
+   },
+   {
+    "id": "prod-speed_kmh",
+    "w": 288,
+    "h": 44
+   },
+   {
+    "id": "prod-load_min",
+    "w": 288,
+    "h": 44
+   },
+   {
+    "id": "prod-unload_min",
+    "w": 288,
+    "h": 44
+   },
+   {
+    "id": "prod-density_kg_m3",
+    "w": 288,
+    "h": 44
+   },
+   {
+    "id": "prod-hours",
+    "w": 288,
+    "h": 44
+   }
+  ],
+  "docOverflow": 0,
+  "shown": true
+ },
+ "390x844-p1-aviso": {
+  "item": {
+   "x": 8,
+   "r": 382,
+   "y": 62,
+   "b": 124
+  },
+  "stage": {
+   "y": 0,
+   "b": 304
+  },
+  "vw": 390,
+  "vh": 844,
+  "text": "4 choices were adjusted automatically.",
+  "els": [
+   {
+    "cls": "",
+    "tag": "P",
+    "text": "4 choices were adjusted automatically.",
+    "y": 74,
+    "b": 112,
+    "vis": [
+     true,
+     true
+    ]
+   },
+   {
+    "cls": "btn toast-action toa",
+    "tag": "BUTTON",
+    "text": "Show all",
+    "y": 71,
+    "b": 115,
+    "vis": [
+     true,
+     true
+    ]
+   }
+  ],
+  "more": {
+   "text": "Show all",
+   "w": 92,
+   "h": 44,
+   "y": 71,
+   "b": 115
+  },
+  "clip": false
+ },
+ "390x844-p1-showall": {
+  "text": "What changed in your configuration\nRear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate.\nTyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5.\nHydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model.\nSteering axle is not available for the ATLANT TZP-22 and was removed from your configuration.\nGot it",
+  "rect": [
+   18,
+   145,
+   372,
+   699
+  ],
+  "vw": 390,
+  "vh": 844,
+  "scroll": null,
+  "focus": "BUTTON.icon-btn modal-close",
+  "label": "notice-all-title"
+ },
+ "390x844-p1-barra": {
+  "stage": [
+   0,
+   57,
+   390,
+   361
+  ],
+  "btns": [
+   {
+    "nm": "See it in action",
+    "x": 10,
+    "r": 159,
+    "y": 67,
+    "b": 111,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Cameras",
+    "x": 20,
+    "r": 64,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Field",
+    "x": 71,
+    "r": 120,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Studio",
+    "x": 122,
+    "r": 182,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Dimensions",
+    "x": 189,
+    "r": 233,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Tractor",
+    "x": 233,
+    "r": 277,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "More",
+    "x": 282,
+    "r": 326,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Full screen",
+    "x": 326,
+    "r": 370,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   }
+  ],
+  "vw": 390,
+  "vh": 844
+ },
+ "390x844-p1-cam": {
+  "rect": {
+   "x": 21,
+   "r": 369,
+   "y": 135,
+   "b": 285
+  },
+  "stage": {
+   "x": 0,
+   "r": 390,
+   "y": 57,
+   "b": 361
+  },
+  "oy": "auto",
+  "sh": 148,
+  "ch": 148,
+  "vw": 390,
+  "vh": 844,
+  "items": [
+   {
+    "nm": "Overview",
+    "id": "",
+    "dc": "overview",
+    "x": 28,
+    "r": 138,
+    "y": 142,
+    "b": 186,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Side",
+    "id": "",
+    "dc": "side",
+    "x": 140,
+    "r": 250,
+    "y": 142,
+    "b": 186,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Rear unit",
+    "id": "",
+    "dc": "rear",
+    "x": 252,
+    "r": 362,
+    "y": 142,
+    "b": 186,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Axles",
+    "id": "",
+    "dc": "axles",
+    "x": 28,
+    "r": 138,
+    "y": 188,
+    "b": 232,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Drawbar",
+    "id": "",
+    "dc": "hitch",
+    "x": 140,
+    "r": 250,
+    "y": 188,
+    "b": 232,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Top",
+    "id": "",
+    "dc": "top",
+    "x": 252,
+    "r": 362,
+    "y": 188,
+    "b": 232,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Inside",
+    "id": "",
+    "dc": "inside",
+    "x": 28,
+    "r": 138,
+    "y": 234,
+    "b": 278,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   }
+  ]
+ },
+ "390x844-p1-more": {
+  "rect": {
+   "x": 59,
+   "r": 331,
+   "y": 133,
+   "b": 285
+  },
+  "stage": {
+   "x": 0,
+   "r": 390,
+   "y": 57,
+   "b": 361
+  },
+  "oy": "auto",
+  "sh": 150,
+  "ch": 150,
+  "vw": 390,
+  "vh": 844,
+  "items": [
+   {
+    "nm": "Key features",
+    "id": "hotspots-switch",
+    "dc": null,
+    "x": 64,
+    "r": 326,
+    "y": 138,
+    "b": 182,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "hotspots-switch",
+    "cut": false
+   },
+   {
+    "nm": "Rotate automatically",
+    "id": "",
+    "dc": null,
+    "x": 64,
+    "r": 326,
+    "y": 184,
+    "b": 228,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "SPAN",
+    "cut": false
+   },
+   {
+    "nm": "Auto",
+    "id": "",
+    "dc": null,
+    "x": 101,
+    "r": 155,
+    "y": 233,
+    "b": 277,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Low",
+    "id": "",
+    "dc": null,
+    "x": 157,
+    "r": 211,
+    "y": 233,
+    "b": 277,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Medium",
+    "id": "",
+    "dc": null,
+    "x": 213,
+    "r": 267,
+    "y": 233,
+    "b": 277,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": true
+   },
+   {
+    "nm": "High",
+    "id": "",
+    "dc": null,
+    "x": 269,
+    "r": 323,
+    "y": 233,
+    "b": 277,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   }
+  ]
+ },
+ "390x844-p1-hsbtn": {
+  "inPop": false,
+  "shown": false,
+  "other": [
+   "hotspots-switch"
+  ]
+ },
+ "390x844-p1-hotspots": [
+  {
+   "k": "front_wall",
+   "x": 210,
+   "y": 115,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "floor",
+   "x": 272,
+   "y": 170,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "rear_unit",
+   "x": 319,
+   "y": 137,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "drawbar",
+   "x": 182,
+   "y": 190,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "running_gear",
+   "x": 302,
+   "y": 188,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  }
+ ],
+ "390x844-p1-tech": {
+  "vw": 390,
+  "statusCut": 0,
+  "statusN": 18,
+  "sc": [],
+  "docOverflow": 0
+ },
+ "390x844-p1-prod": {
+  "out": [],
+  "ins": [
+   {
+    "id": "prod-distance_km",
+    "w": 358,
+    "h": 44
+   },
+   {
+    "id": "prod-speed_kmh",
+    "w": 358,
+    "h": 44
+   },
+   {
+    "id": "prod-load_min",
+    "w": 358,
+    "h": 44
+   },
+   {
+    "id": "prod-unload_min",
+    "w": 358,
+    "h": 44
+   },
+   {
+    "id": "prod-density_kg_m3",
+    "w": 358,
+    "h": 44
+   },
+   {
+    "id": "prod-hours",
+    "w": 358,
+    "h": 44
+   }
+  ],
+  "docOverflow": 0,
+  "shown": true
+ },
+ "390x844-p2-aviso": {
+  "item": {
+   "x": 8,
+   "r": 382,
+   "y": 62,
+   "b": 124
+  },
+  "stage": {
+   "y": 0,
+   "b": 304
+  },
+  "vw": 390,
+  "vh": 844,
+  "text": "4 choices were adjusted automatically.",
+  "els": [
+   {
+    "cls": "",
+    "tag": "P",
+    "text": "4 choices were adjusted automatically.",
+    "y": 74,
+    "b": 112,
+    "vis": [
+     true,
+     true
+    ]
+   },
+   {
+    "cls": "btn toast-action toa",
+    "tag": "BUTTON",
+    "text": "Show all",
+    "y": 71,
+    "b": 115,
+    "vis": [
+     true,
+     true
+    ]
+   }
+  ],
+  "more": {
+   "text": "Show all",
+   "w": 92,
+   "h": 44,
+   "y": 71,
+   "b": 115
+  },
+  "clip": false
+ },
+ "390x844-p2-showall": {
+  "text": "What changed in your configuration\nRear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate.\nTyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5.\nHydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model.\nSteering axle is not available for the ATLANT TZP-22 and was removed from your configuration.\nGot it",
+  "rect": [
+   18,
+   145,
+   372,
+   699
+  ],
+  "vw": 390,
+  "vh": 844,
+  "scroll": null,
+  "focus": "BUTTON.icon-btn modal-close",
+  "label": "notice-all-title"
+ },
+ "390x844-p2-barra": {
+  "stage": [
+   0,
+   57,
+   390,
+   361
+  ],
+  "btns": [
+   {
+    "nm": "See it in action",
+    "x": 10,
+    "r": 159,
+    "y": 67,
+    "b": 111,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Cameras",
+    "x": 20,
+    "r": 64,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Field",
+    "x": 71,
+    "r": 120,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Studio",
+    "x": 122,
+    "r": 182,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Dimensions",
+    "x": 189,
+    "r": 233,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Tractor",
+    "x": 233,
+    "r": 277,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "More",
+    "x": 282,
+    "r": 326,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Full screen",
+    "x": 326,
+    "r": 370,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   }
+  ],
+  "vw": 390,
+  "vh": 844
+ },
+ "390x844-p2-cam": {
+  "rect": {
+   "x": 21,
+   "r": 369,
+   "y": 135,
+   "b": 285
+  },
+  "stage": {
+   "x": 0,
+   "r": 390,
+   "y": 57,
+   "b": 361
+  },
+  "oy": "auto",
+  "sh": 148,
+  "ch": 148,
+  "vw": 390,
+  "vh": 844,
+  "items": [
+   {
+    "nm": "Overview",
+    "id": "",
+    "dc": "overview",
+    "x": 28,
+    "r": 138,
+    "y": 142,
+    "b": 186,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Side",
+    "id": "",
+    "dc": "side",
+    "x": 140,
+    "r": 250,
+    "y": 142,
+    "b": 186,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Rear unit",
+    "id": "",
+    "dc": "rear",
+    "x": 252,
+    "r": 362,
+    "y": 142,
+    "b": 186,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Axles",
+    "id": "",
+    "dc": "axles",
+    "x": 28,
+    "r": 138,
+    "y": 188,
+    "b": 232,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Drawbar",
+    "id": "",
+    "dc": "hitch",
+    "x": 140,
+    "r": 250,
+    "y": 188,
+    "b": 232,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Top",
+    "id": "",
+    "dc": "top",
+    "x": 252,
+    "r": 362,
+    "y": 188,
+    "b": 232,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Inside",
+    "id": "",
+    "dc": "inside",
+    "x": 28,
+    "r": 138,
+    "y": 234,
+    "b": 278,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   }
+  ]
+ },
+ "390x844-p2-more": {
+  "rect": {
+   "x": 59,
+   "r": 331,
+   "y": 133,
+   "b": 285
+  },
+  "stage": {
+   "x": 0,
+   "r": 390,
+   "y": 57,
+   "b": 361
+  },
+  "oy": "auto",
+  "sh": 150,
+  "ch": 150,
+  "vw": 390,
+  "vh": 844,
+  "items": [
+   {
+    "nm": "Key features",
+    "id": "hotspots-switch",
+    "dc": null,
+    "x": 64,
+    "r": 326,
+    "y": 138,
+    "b": 182,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "hotspots-switch",
+    "cut": false
+   },
+   {
+    "nm": "Rotate automatically",
+    "id": "",
+    "dc": null,
+    "x": 64,
+    "r": 326,
+    "y": 184,
+    "b": 228,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "SPAN",
+    "cut": false
+   },
+   {
+    "nm": "Auto",
+    "id": "",
+    "dc": null,
+    "x": 101,
+    "r": 155,
+    "y": 233,
+    "b": 277,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Low",
+    "id": "",
+    "dc": null,
+    "x": 157,
+    "r": 211,
+    "y": 233,
+    "b": 277,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Medium",
+    "id": "",
+    "dc": null,
+    "x": 213,
+    "r": 267,
+    "y": 233,
+    "b": 277,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": true
+   },
+   {
+    "nm": "High",
+    "id": "",
+    "dc": null,
+    "x": 269,
+    "r": 323,
+    "y": 233,
+    "b": 277,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   }
+  ]
+ },
+ "390x844-p2-hsbtn": {
+  "inPop": false,
+  "shown": false,
+  "other": [
+   "hotspots-switch"
+  ]
+ },
+ "390x844-p2-hotspots": [
+  {
+   "k": "front_wall",
+   "x": 210,
+   "y": 115,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "floor",
+   "x": 272,
+   "y": 170,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "rear_unit",
+   "x": 319,
+   "y": 137,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "drawbar",
+   "x": 182,
+   "y": 190,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "running_gear",
+   "x": 302,
+   "y": 188,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  }
+ ],
+ "390x844-p2-tech": {
+  "vw": 390,
+  "statusCut": 0,
+  "statusN": 18,
+  "sc": [],
+  "docOverflow": 0
+ },
+ "390x844-p2-prod": {
+  "out": [],
+  "ins": [
+   {
+    "id": "prod-distance_km",
+    "w": 358,
+    "h": 44
+   },
+   {
+    "id": "prod-speed_kmh",
+    "w": 358,
+    "h": 44
+   },
+   {
+    "id": "prod-load_min",
+    "w": 358,
+    "h": 44
+   },
+   {
+    "id": "prod-unload_min",
+    "w": 358,
+    "h": 44
+   },
+   {
+    "id": "prod-density_kg_m3",
+    "w": 358,
+    "h": 44
+   },
+   {
+    "id": "prod-hours",
+    "w": 358,
+    "h": 44
+   }
+  ],
+  "docOverflow": 0,
+  "shown": true
+ },
+ "568x320-p1-aviso": {
+  "item": {
+   "x": 60,
+   "r": 226,
+   "y": 55,
+   "b": 184
+  },
+  "stage": {
+   "y": 47,
+   "b": 320
+  },
+  "vw": 568,
+  "vh": 320,
+  "text": "4 choices were adjusted automatically.",
+  "els": [
+   {
+    "cls": "",
+    "tag": "P",
+    "text": "4 choices were adjusted automatically.",
+    "y": 67,
+    "b": 124,
+    "vis": [
+     true,
+     true
+    ]
+   },
+   {
+    "cls": "btn toast-action toa",
+    "tag": "BUTTON",
+    "text": "Show all",
+    "y": 136,
+    "b": 180,
+    "vis": [
+     true,
+     true
+    ]
+   }
+  ],
+  "more": {
+   "text": "Show all",
+   "w": 92,
+   "h": 44,
+   "y": 136,
+   "b": 180
+  },
+  "clip": false
+ },
+ "568x320-p1-showall": {
+  "text": "What changed in your configuration\nRear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate.\nTyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5.\nHydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model.\nSteering axle is not available for the ATLANT TZP-22 and was removed from your configuration.\nGot it",
+  "rect": [
+   18,
+   16,
+   550,
+   304
+  ],
+  "vw": 568,
+  "vh": 320,
+  "scroll": {
+   "sh": 312,
+   "ch": 153,
+   "tab": "0"
+  },
+  "focus": "BUTTON.icon-btn modal-close",
+  "label": "notice-all-title"
+ },
+ "568x320-p1-barra": {
+  "stage": [
+   0,
+   47,
+   288,
+   320
+  ],
+  "btns": [
+   {
+    "nm": "See it in action",
+    "x": 10,
+    "r": 54,
+    "y": 57,
+    "b": 101,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Cameras",
+    "x": 8,
+    "r": 52,
+    "y": 260,
+    "b": 304,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Field",
+    "x": 54,
+    "r": 98,
+    "y": 260,
+    "b": 304,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Studio",
+    "x": 100,
+    "r": 150,
+    "y": 260,
+    "b": 304,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Dimensions",
+    "x": 152,
+    "r": 196,
+    "y": 260,
+    "b": 304,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Tractor",
+    "x": 196,
+    "r": 240,
+    "y": 260,
+    "b": 304,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "More",
+    "x": 240,
+    "r": 284,
+    "y": 260,
+    "b": 304,
+    "hit": true,
+    "cut": false
+   }
+  ],
+  "vw": 568,
+  "vh": 320
+ },
+ "568x320-p1-cam": {
+  "rect": {
+   "x": 10,
+   "r": 278,
+   "y": 96,
+   "b": 246
+  },
+  "stage": {
+   "x": 0,
+   "r": 288,
+   "y": 47,
+   "b": 320
+  },
+  "oy": "auto",
+  "sh": 148,
+  "ch": 148,
+  "vw": 568,
+  "vh": 320,
+  "items": [
+   {
+    "nm": "Overview",
+    "id": "",
+    "dc": "overview",
+    "x": 17,
+    "r": 100,
+    "y": 103,
+    "b": 147,
+    "w": 83,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Side",
+    "id": "",
+    "dc": "side",
+    "x": 102,
+    "r": 186,
+    "y": 103,
+    "b": 147,
+    "w": 83,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Rear unit",
+    "id": "",
+    "dc": "rear",
+    "x": 188,
+    "r": 271,
+    "y": 103,
+    "b": 147,
+    "w": 83,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Axles",
+    "id": "",
+    "dc": "axles",
+    "x": 17,
+    "r": 100,
+    "y": 149,
+    "b": 193,
+    "w": 83,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Drawbar",
+    "id": "",
+    "dc": "hitch",
+    "x": 102,
+    "r": 186,
+    "y": 149,
+    "b": 193,
+    "w": 83,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Top",
+    "id": "",
+    "dc": "top",
+    "x": 188,
+    "r": 271,
+    "y": 149,
+    "b": 193,
+    "w": 83,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Inside",
+    "id": "",
+    "dc": "inside",
+    "x": 17,
+    "r": 100,
+    "y": 195,
+    "b": 239,
+    "w": 83,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   }
+  ]
+ },
+ "568x320-p1-more": {
+  "rect": {
+   "x": 8,
+   "r": 280,
+   "y": 94,
+   "b": 246
+  },
+  "stage": {
+   "x": 0,
+   "r": 288,
+   "y": 47,
+   "b": 320
+  },
+  "oy": "auto",
+  "sh": 150,
+  "ch": 150,
+  "vw": 568,
+  "vh": 320,
+  "items": [
+   {
+    "nm": "Key features",
+    "id": "hotspots-switch",
+    "dc": null,
+    "x": 13,
+    "r": 275,
+    "y": 99,
+    "b": 143,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "hotspots-switch",
+    "cut": false
+   },
+   {
+    "nm": "Rotate automatically",
+    "id": "",
+    "dc": null,
+    "x": 13,
+    "r": 275,
+    "y": 145,
+    "b": 189,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "SPAN",
+    "cut": false
+   },
+   {
+    "nm": "Auto",
+    "id": "",
+    "dc": null,
+    "x": 50,
+    "r": 104,
+    "y": 194,
+    "b": 238,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Low",
+    "id": "",
+    "dc": null,
+    "x": 106,
+    "r": 160,
+    "y": 194,
+    "b": 238,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Medium",
+    "id": "",
+    "dc": null,
+    "x": 162,
+    "r": 216,
+    "y": 194,
+    "b": 238,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": true
+   },
+   {
+    "nm": "High",
+    "id": "",
+    "dc": null,
+    "x": 218,
+    "r": 272,
+    "y": 194,
+    "b": 238,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   }
+  ]
+ },
+ "568x320-p1-hsbtn": {
+  "inPop": false,
+  "shown": false,
+  "other": [
+   "hotspots-switch"
+  ]
+ },
+ "568x320-p1-hotspots": [
+  {
+   "k": "front_wall",
+   "x": 108,
+   "y": 90,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "floor",
+   "x": 145,
+   "y": 122,
+   "w": 44,
+   "shown": true,
+   "hit": false,
+   "topEl": "hotspot"
+  },
+  {
+   "k": "rear_unit",
+   "x": 177,
+   "y": 101,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "drawbar",
+   "x": 91,
+   "y": 134,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "running_gear",
+   "x": 164,
+   "y": 133,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  }
+ ],
+ "568x320-p1-tech": {
+  "vw": 568,
+  "statusCut": 0,
+  "statusN": 18,
+  "sc": [],
+  "docOverflow": 0
+ },
+ "568x320-p1-prod": {
+  "out": [],
+  "ins": [
+   {
+    "id": "prod-distance_km",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-speed_kmh",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-load_min",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-unload_min",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-density_kg_m3",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-hours",
+    "w": 255,
+    "h": 44
+   }
+  ],
+  "docOverflow": 0,
+  "shown": true
+ },
+ "568x320-p2-aviso": {
+  "item": {
+   "x": 60,
+   "r": 226,
+   "y": 55,
+   "b": 184
+  },
+  "stage": {
+   "y": 47,
+   "b": 320
+  },
+  "vw": 568,
+  "vh": 320,
+  "text": "4 choices were adjusted automatically.",
+  "els": [
+   {
+    "cls": "",
+    "tag": "P",
+    "text": "4 choices were adjusted automatically.",
+    "y": 67,
+    "b": 124,
+    "vis": [
+     true,
+     true
+    ]
+   },
+   {
+    "cls": "btn toast-action toa",
+    "tag": "BUTTON",
+    "text": "Show all",
+    "y": 136,
+    "b": 180,
+    "vis": [
+     true,
+     true
+    ]
+   }
+  ],
+  "more": {
+   "text": "Show all",
+   "w": 92,
+   "h": 44,
+   "y": 136,
+   "b": 180
+  },
+  "clip": false
+ },
+ "568x320-p2-showall": {
+  "text": "What changed in your configuration\nRear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate.\nTyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5.\nHydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model.\nSteering axle is not available for the ATLANT TZP-22 and was removed from your configuration.\nGot it",
+  "rect": [
+   18,
+   16,
+   550,
+   304
+  ],
+  "vw": 568,
+  "vh": 320,
+  "scroll": {
+   "sh": 312,
+   "ch": 153,
+   "tab": "0"
+  },
+  "focus": "BUTTON.icon-btn modal-close",
+  "label": "notice-all-title"
+ },
+ "568x320-p2-barra": {
+  "stage": [
+   0,
+   47,
+   288,
+   320
+  ],
+  "btns": [
+   {
+    "nm": "See it in action",
+    "x": 10,
+    "r": 54,
+    "y": 57,
+    "b": 101,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Cameras",
+    "x": 8,
+    "r": 52,
+    "y": 260,
+    "b": 304,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Field",
+    "x": 54,
+    "r": 98,
+    "y": 260,
+    "b": 304,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Studio",
+    "x": 100,
+    "r": 150,
+    "y": 260,
+    "b": 304,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Dimensions",
+    "x": 152,
+    "r": 196,
+    "y": 260,
+    "b": 304,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Tractor",
+    "x": 196,
+    "r": 240,
+    "y": 260,
+    "b": 304,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "More",
+    "x": 240,
+    "r": 284,
+    "y": 260,
+    "b": 304,
+    "hit": true,
+    "cut": false
+   }
+  ],
+  "vw": 568,
+  "vh": 320
+ },
+ "568x320-p2-cam": {
+  "rect": {
+   "x": 10,
+   "r": 278,
+   "y": 96,
+   "b": 246
+  },
+  "stage": {
+   "x": 0,
+   "r": 288,
+   "y": 47,
+   "b": 320
+  },
+  "oy": "auto",
+  "sh": 148,
+  "ch": 148,
+  "vw": 568,
+  "vh": 320,
+  "items": [
+   {
+    "nm": "Overview",
+    "id": "",
+    "dc": "overview",
+    "x": 17,
+    "r": 100,
+    "y": 103,
+    "b": 147,
+    "w": 83,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Side",
+    "id": "",
+    "dc": "side",
+    "x": 102,
+    "r": 186,
+    "y": 103,
+    "b": 147,
+    "w": 83,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Rear unit",
+    "id": "",
+    "dc": "rear",
+    "x": 188,
+    "r": 271,
+    "y": 103,
+    "b": 147,
+    "w": 83,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Axles",
+    "id": "",
+    "dc": "axles",
+    "x": 17,
+    "r": 100,
+    "y": 149,
+    "b": 193,
+    "w": 83,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Drawbar",
+    "id": "",
+    "dc": "hitch",
+    "x": 102,
+    "r": 186,
+    "y": 149,
+    "b": 193,
+    "w": 83,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Top",
+    "id": "",
+    "dc": "top",
+    "x": 188,
+    "r": 271,
+    "y": 149,
+    "b": 193,
+    "w": 83,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Inside",
+    "id": "",
+    "dc": "inside",
+    "x": 17,
+    "r": 100,
+    "y": 195,
+    "b": 239,
+    "w": 83,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   }
+  ]
+ },
+ "568x320-p2-more": {
+  "rect": {
+   "x": 8,
+   "r": 280,
+   "y": 94,
+   "b": 246
+  },
+  "stage": {
+   "x": 0,
+   "r": 288,
+   "y": 47,
+   "b": 320
+  },
+  "oy": "auto",
+  "sh": 150,
+  "ch": 150,
+  "vw": 568,
+  "vh": 320,
+  "items": [
+   {
+    "nm": "Key features",
+    "id": "hotspots-switch",
+    "dc": null,
+    "x": 13,
+    "r": 275,
+    "y": 99,
+    "b": 143,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "hotspots-switch",
+    "cut": false
+   },
+   {
+    "nm": "Rotate automatically",
+    "id": "",
+    "dc": null,
+    "x": 13,
+    "r": 275,
+    "y": 145,
+    "b": 189,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "SPAN",
+    "cut": false
+   },
+   {
+    "nm": "Auto",
+    "id": "",
+    "dc": null,
+    "x": 50,
+    "r": 104,
+    "y": 194,
+    "b": 238,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Low",
+    "id": "",
+    "dc": null,
+    "x": 106,
+    "r": 160,
+    "y": 194,
+    "b": 238,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Medium",
+    "id": "",
+    "dc": null,
+    "x": 162,
+    "r": 216,
+    "y": 194,
+    "b": 238,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": true
+   },
+   {
+    "nm": "High",
+    "id": "",
+    "dc": null,
+    "x": 218,
+    "r": 272,
+    "y": 194,
+    "b": 238,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   }
+  ]
+ },
+ "568x320-p2-hsbtn": {
+  "inPop": false,
+  "shown": false,
+  "other": [
+   "hotspots-switch"
+  ]
+ },
+ "568x320-p2-hotspots": [
+  {
+   "k": "front_wall",
+   "x": 108,
+   "y": 90,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "floor",
+   "x": 145,
+   "y": 122,
+   "w": 44,
+   "shown": true,
+   "hit": false,
+   "topEl": "hotspot"
+  },
+  {
+   "k": "rear_unit",
+   "x": 177,
+   "y": 101,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "drawbar",
+   "x": 91,
+   "y": 134,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "running_gear",
+   "x": 164,
+   "y": 133,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  }
+ ],
+ "568x320-p2-tech": {
+  "vw": 568,
+  "statusCut": 0,
+  "statusN": 18,
+  "sc": [],
+  "docOverflow": 0
+ },
+ "568x320-p2-prod": {
+  "out": [],
+  "ins": [
+   {
+    "id": "prod-distance_km",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-speed_kmh",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-load_min",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-unload_min",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-density_kg_m3",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-hours",
+    "w": 255,
+    "h": 44
+   }
+  ],
+  "docOverflow": 0,
+  "shown": true
+ },
+ "640x360-p1-aviso": {
+  "item": {
+   "x": 60,
+   "r": 298,
+   "y": 55,
+   "b": 165
+  },
+  "stage": {
+   "y": 47,
+   "b": 360
+  },
+  "vw": 640,
+  "vh": 360,
+  "text": "4 choices were adjusted automatically.",
+  "els": [
+   {
+    "cls": "",
+    "tag": "P",
+    "text": "4 choices were adjusted automatically.",
+    "y": 67,
+    "b": 105,
+    "vis": [
+     true,
+     true
+    ]
+   },
+   {
+    "cls": "btn toast-action toa",
+    "tag": "BUTTON",
+    "text": "Show all",
+    "y": 117,
+    "b": 161,
+    "vis": [
+     true,
+     true
+    ]
+   }
+  ],
+  "more": {
+   "text": "Show all",
+   "w": 92,
+   "h": 44,
+   "y": 117,
+   "b": 161
+  },
+  "clip": false
+ },
+ "640x360-p1-showall": {
+  "text": "What changed in your configuration\nRear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate.\nTyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5.\nHydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model.\nSteering axle is not available for the ATLANT TZP-22 and was removed from your configuration.\nGot it",
+  "rect": [
+   40,
+   16,
+   600,
+   344
+  ],
+  "vw": 640,
+  "vh": 360,
+  "scroll": {
+   "sh": 312,
+   "ch": 193,
+   "tab": "0"
+  },
+  "focus": "BUTTON.icon-btn modal-close",
+  "label": "notice-all-title"
+ },
+ "640x360-p1-barra": {
+  "stage": [
+   0,
+   47,
+   360,
+   360
+  ],
+  "btns": [
+   {
+    "nm": "See it in action",
+    "x": 10,
+    "r": 54,
+    "y": 57,
+    "b": 101,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Cameras",
+    "x": 13,
+    "r": 57,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Field",
+    "x": 59,
+    "r": 108,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Studio",
+    "x": 110,
+    "r": 169,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Dimensions",
+    "x": 171,
+    "r": 215,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Tractor",
+    "x": 215,
+    "r": 259,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "More",
+    "x": 259,
+    "r": 303,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Full screen",
+    "x": 303,
+    "r": 347,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   }
+  ],
+  "vw": 640,
+  "vh": 360
+ },
+ "640x360-p1-cam": {
+  "rect": {
+   "x": 10,
+   "r": 350,
+   "y": 136,
+   "b": 286
+  },
+  "stage": {
+   "x": 0,
+   "r": 360,
+   "y": 47,
+   "b": 360
+  },
+  "oy": "auto",
+  "sh": 148,
+  "ch": 148,
+  "vw": 640,
+  "vh": 360,
+  "items": [
+   {
+    "nm": "Overview",
+    "id": "",
+    "dc": "overview",
+    "x": 17,
+    "r": 124,
+    "y": 143,
+    "b": 187,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Side",
+    "id": "",
+    "dc": "side",
+    "x": 126,
+    "r": 234,
+    "y": 143,
+    "b": 187,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Rear unit",
+    "id": "",
+    "dc": "rear",
+    "x": 236,
+    "r": 343,
+    "y": 143,
+    "b": 187,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Axles",
+    "id": "",
+    "dc": "axles",
+    "x": 17,
+    "r": 124,
+    "y": 189,
+    "b": 233,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Drawbar",
+    "id": "",
+    "dc": "hitch",
+    "x": 126,
+    "r": 234,
+    "y": 189,
+    "b": 233,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Top",
+    "id": "",
+    "dc": "top",
+    "x": 236,
+    "r": 343,
+    "y": 189,
+    "b": 233,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Inside",
+    "id": "",
+    "dc": "inside",
+    "x": 17,
+    "r": 124,
+    "y": 235,
+    "b": 279,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   }
+  ]
+ },
+ "640x360-p1-more": {
+  "rect": {
+   "x": 44,
+   "r": 316,
+   "y": 134,
+   "b": 286
+  },
+  "stage": {
+   "x": 0,
+   "r": 360,
+   "y": 47,
+   "b": 360
+  },
+  "oy": "auto",
+  "sh": 150,
+  "ch": 150,
+  "vw": 640,
+  "vh": 360,
+  "items": [
+   {
+    "nm": "Key features",
+    "id": "hotspots-switch",
+    "dc": null,
+    "x": 49,
+    "r": 311,
+    "y": 139,
+    "b": 183,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "hotspots-switch",
+    "cut": false
+   },
+   {
+    "nm": "Rotate automatically",
+    "id": "",
+    "dc": null,
+    "x": 49,
+    "r": 311,
+    "y": 185,
+    "b": 229,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "SPAN",
+    "cut": false
+   },
+   {
+    "nm": "Auto",
+    "id": "",
+    "dc": null,
+    "x": 86,
+    "r": 140,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Low",
+    "id": "",
+    "dc": null,
+    "x": 142,
+    "r": 196,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Medium",
+    "id": "",
+    "dc": null,
+    "x": 198,
+    "r": 252,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": true
+   },
+   {
+    "nm": "High",
+    "id": "",
+    "dc": null,
+    "x": 254,
+    "r": 308,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   }
+  ]
+ },
+ "640x360-p1-hsbtn": {
+  "inPop": false,
+  "shown": false,
+  "other": [
+   "hotspots-switch"
+  ]
+ },
+ "640x360-p1-hotspots": [
+  {
+   "k": "front_wall",
+   "x": 151,
+   "y": 98,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "floor",
+   "x": 199,
+   "y": 140,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "rear_unit",
+   "x": 240,
+   "y": 114,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "drawbar",
+   "x": 129,
+   "y": 155,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "running_gear",
+   "x": 224,
+   "y": 154,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  }
+ ],
+ "640x360-p1-tech": {
+  "vw": 640,
+  "statusCut": 0,
+  "statusN": 18,
+  "sc": [],
+  "docOverflow": 0
+ },
+ "640x360-p1-prod": {
+  "out": [],
+  "ins": [
+   {
+    "id": "prod-distance_km",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-speed_kmh",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-load_min",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-unload_min",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-density_kg_m3",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-hours",
+    "w": 255,
+    "h": 44
+   }
+  ],
+  "docOverflow": 0,
+  "shown": true
+ },
+ "640x360-p2-aviso": {
+  "item": {
+   "x": 60,
+   "r": 298,
+   "y": 55,
+   "b": 165
+  },
+  "stage": {
+   "y": 47,
+   "b": 360
+  },
+  "vw": 640,
+  "vh": 360,
+  "text": "4 choices were adjusted automatically.",
+  "els": [
+   {
+    "cls": "",
+    "tag": "P",
+    "text": "4 choices were adjusted automatically.",
+    "y": 67,
+    "b": 105,
+    "vis": [
+     true,
+     true
+    ]
+   },
+   {
+    "cls": "btn toast-action toa",
+    "tag": "BUTTON",
+    "text": "Show all",
+    "y": 117,
+    "b": 161,
+    "vis": [
+     true,
+     true
+    ]
+   }
+  ],
+  "more": {
+   "text": "Show all",
+   "w": 92,
+   "h": 44,
+   "y": 117,
+   "b": 161
+  },
+  "clip": false
+ },
+ "640x360-p2-showall": {
+  "text": "What changed in your configuration\nRear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate.\nTyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5.\nHydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model.\nSteering axle is not available for the ATLANT TZP-22 and was removed from your configuration.\nGot it",
+  "rect": [
+   40,
+   16,
+   600,
+   344
+  ],
+  "vw": 640,
+  "vh": 360,
+  "scroll": {
+   "sh": 312,
+   "ch": 193,
+   "tab": "0"
+  },
+  "focus": "BUTTON.icon-btn modal-close",
+  "label": "notice-all-title"
+ },
+ "640x360-p2-barra": {
+  "stage": [
+   0,
+   47,
+   360,
+   360
+  ],
+  "btns": [
+   {
+    "nm": "See it in action",
+    "x": 10,
+    "r": 54,
+    "y": 57,
+    "b": 101,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Cameras",
+    "x": 13,
+    "r": 57,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Field",
+    "x": 59,
+    "r": 108,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Studio",
+    "x": 110,
+    "r": 169,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Dimensions",
+    "x": 171,
+    "r": 215,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Tractor",
+    "x": 215,
+    "r": 259,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "More",
+    "x": 259,
+    "r": 303,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Full screen",
+    "x": 303,
+    "r": 347,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   }
+  ],
+  "vw": 640,
+  "vh": 360
+ },
+ "640x360-p2-cam": {
+  "rect": {
+   "x": 10,
+   "r": 350,
+   "y": 136,
+   "b": 286
+  },
+  "stage": {
+   "x": 0,
+   "r": 360,
+   "y": 47,
+   "b": 360
+  },
+  "oy": "auto",
+  "sh": 148,
+  "ch": 148,
+  "vw": 640,
+  "vh": 360,
+  "items": [
+   {
+    "nm": "Overview",
+    "id": "",
+    "dc": "overview",
+    "x": 17,
+    "r": 124,
+    "y": 143,
+    "b": 187,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Side",
+    "id": "",
+    "dc": "side",
+    "x": 126,
+    "r": 234,
+    "y": 143,
+    "b": 187,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Rear unit",
+    "id": "",
+    "dc": "rear",
+    "x": 236,
+    "r": 343,
+    "y": 143,
+    "b": 187,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Axles",
+    "id": "",
+    "dc": "axles",
+    "x": 17,
+    "r": 124,
+    "y": 189,
+    "b": 233,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Drawbar",
+    "id": "",
+    "dc": "hitch",
+    "x": 126,
+    "r": 234,
+    "y": 189,
+    "b": 233,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Top",
+    "id": "",
+    "dc": "top",
+    "x": 236,
+    "r": 343,
+    "y": 189,
+    "b": 233,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Inside",
+    "id": "",
+    "dc": "inside",
+    "x": 17,
+    "r": 124,
+    "y": 235,
+    "b": 279,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   }
+  ]
+ },
+ "640x360-p2-more": {
+  "rect": {
+   "x": 44,
+   "r": 316,
+   "y": 134,
+   "b": 286
+  },
+  "stage": {
+   "x": 0,
+   "r": 360,
+   "y": 47,
+   "b": 360
+  },
+  "oy": "auto",
+  "sh": 150,
+  "ch": 150,
+  "vw": 640,
+  "vh": 360,
+  "items": [
+   {
+    "nm": "Key features",
+    "id": "hotspots-switch",
+    "dc": null,
+    "x": 49,
+    "r": 311,
+    "y": 139,
+    "b": 183,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "hotspots-switch",
+    "cut": false
+   },
+   {
+    "nm": "Rotate automatically",
+    "id": "",
+    "dc": null,
+    "x": 49,
+    "r": 311,
+    "y": 185,
+    "b": 229,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "SPAN",
+    "cut": false
+   },
+   {
+    "nm": "Auto",
+    "id": "",
+    "dc": null,
+    "x": 86,
+    "r": 140,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Low",
+    "id": "",
+    "dc": null,
+    "x": 142,
+    "r": 196,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Medium",
+    "id": "",
+    "dc": null,
+    "x": 198,
+    "r": 252,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": true
+   },
+   {
+    "nm": "High",
+    "id": "",
+    "dc": null,
+    "x": 254,
+    "r": 308,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   }
+  ]
+ },
+ "640x360-p2-hsbtn": {
+  "inPop": false,
+  "shown": false,
+  "other": [
+   "hotspots-switch"
+  ]
+ },
+ "640x360-p2-hotspots": [
+  {
+   "k": "front_wall",
+   "x": 151,
+   "y": 98,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "floor",
+   "x": 199,
+   "y": 140,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "rear_unit",
+   "x": 240,
+   "y": 114,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "drawbar",
+   "x": 129,
+   "y": 155,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "running_gear",
+   "x": 224,
+   "y": 154,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  }
+ ],
+ "640x360-p2-tech": {
+  "vw": 640,
+  "statusCut": 0,
+  "statusN": 18,
+  "sc": [],
+  "docOverflow": 0
+ },
+ "640x360-p2-prod": {
+  "out": [],
+  "ins": [
+   {
+    "id": "prod-distance_km",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-speed_kmh",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-load_min",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-unload_min",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-density_kg_m3",
+    "w": 255,
+    "h": 44
+   },
+   {
+    "id": "prod-hours",
+    "w": 255,
+    "h": 44
+   }
+  ],
+  "docOverflow": 0,
+  "shown": true
+ },
+ "360x740-p1-aviso": {
+  "item": {
+   "x": 8,
+   "r": 352,
+   "y": 62,
+   "b": 172
+  },
+  "stage": {
+   "y": 0,
+   "b": 266
+  },
+  "vw": 360,
+  "vh": 740,
+  "text": "4 choices were adjusted automatically.",
+  "els": [
+   {
+    "cls": "",
+    "tag": "P",
+    "text": "4 choices were adjusted automatically.",
+    "y": 74,
+    "b": 112,
+    "vis": [
+     true,
+     true
+    ]
+   },
+   {
+    "cls": "btn toast-action toa",
+    "tag": "BUTTON",
+    "text": "Show all",
+    "y": 71,
+    "b": 115,
+    "vis": [
+     true,
+     true
+    ]
+   }
+  ],
+  "more": {
+   "text": "Show all",
+   "w": 92,
+   "h": 44,
+   "y": 71,
+   "b": 115
+  },
+  "clip": false
+ },
+ "360x740-p1-showall": {
+  "text": "What changed in your configuration\nRear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate.\nTyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5.\nHydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model.\nSteering axle is not available for the ATLANT TZP-22 and was removed from your configuration.\nGot it",
+  "rect": [
+   18,
+   82,
+   342,
+   658
+  ],
+  "vw": 360,
+  "vh": 740,
+  "scroll": null,
+  "focus": "BUTTON.icon-btn modal-close",
+  "label": "notice-all-title"
+ },
+ "360x740-p1-barra": {
+  "stage": [
+   0,
+   57,
+   360,
+   323
+  ],
+  "btns": [
+   {
+    "nm": "See it in action",
+    "x": 10,
+    "r": 159,
+    "y": 67,
+    "b": 111,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Cameras",
+    "x": 39,
+    "r": 83,
+    "y": 262,
+    "b": 306,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Field",
+    "x": 85,
+    "r": 130,
+    "y": 262,
+    "b": 306,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Studio",
+    "x": 132,
+    "r": 187,
+    "y": 262,
+    "b": 306,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Dimensions",
+    "x": 189,
+    "r": 233,
+    "y": 262,
+    "b": 306,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Tractor",
+    "x": 233,
+    "r": 277,
+    "y": 262,
+    "b": 306,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "More",
+    "x": 277,
+    "r": 321,
+    "y": 262,
+    "b": 306,
+    "hit": true,
+    "cut": false
+   }
+  ],
+  "vw": 360,
+  "vh": 740
+ },
+ "360x740-p1-cam": {
+  "rect": {
+   "x": 10,
+   "r": 350,
+   "y": 97,
+   "b": 247
+  },
+  "stage": {
+   "x": 0,
+   "r": 360,
+   "y": 57,
+   "b": 323
+  },
+  "oy": "auto",
+  "sh": 148,
+  "ch": 148,
+  "vw": 360,
+  "vh": 740,
+  "items": [
+   {
+    "nm": "Overview",
+    "id": "",
+    "dc": "overview",
+    "x": 17,
+    "r": 124,
+    "y": 104,
+    "b": 148,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Side",
+    "id": "",
+    "dc": "side",
+    "x": 126,
+    "r": 234,
+    "y": 104,
+    "b": 148,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Rear unit",
+    "id": "",
+    "dc": "rear",
+    "x": 236,
+    "r": 343,
+    "y": 104,
+    "b": 148,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Axles",
+    "id": "",
+    "dc": "axles",
+    "x": 17,
+    "r": 124,
+    "y": 150,
+    "b": 194,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Drawbar",
+    "id": "",
+    "dc": "hitch",
+    "x": 126,
+    "r": 234,
+    "y": 150,
+    "b": 194,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Top",
+    "id": "",
+    "dc": "top",
+    "x": 236,
+    "r": 343,
+    "y": 150,
+    "b": 194,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Inside",
+    "id": "",
+    "dc": "inside",
+    "x": 17,
+    "r": 124,
+    "y": 196,
+    "b": 240,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   }
+  ]
+ },
+ "360x740-p1-more": {
+  "rect": {
+   "x": 44,
+   "r": 316,
+   "y": 95,
+   "b": 247
+  },
+  "stage": {
+   "x": 0,
+   "r": 360,
+   "y": 57,
+   "b": 323
+  },
+  "oy": "auto",
+  "sh": 150,
+  "ch": 150,
+  "vw": 360,
+  "vh": 740,
+  "items": [
+   {
+    "nm": "Key features",
+    "id": "hotspots-switch",
+    "dc": null,
+    "x": 49,
+    "r": 311,
+    "y": 100,
+    "b": 144,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "hotspots-switch",
+    "cut": false
+   },
+   {
+    "nm": "Rotate automatically",
+    "id": "",
+    "dc": null,
+    "x": 49,
+    "r": 311,
+    "y": 146,
+    "b": 190,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "SPAN",
+    "cut": false
+   },
+   {
+    "nm": "Auto",
+    "id": "",
+    "dc": null,
+    "x": 86,
+    "r": 140,
+    "y": 195,
+    "b": 239,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Low",
+    "id": "",
+    "dc": null,
+    "x": 142,
+    "r": 196,
+    "y": 195,
+    "b": 239,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Medium",
+    "id": "",
+    "dc": null,
+    "x": 198,
+    "r": 252,
+    "y": 195,
+    "b": 239,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": true
+   },
+   {
+    "nm": "High",
+    "id": "",
+    "dc": null,
+    "x": 254,
+    "r": 308,
+    "y": 195,
+    "b": 239,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   }
+  ]
+ },
+ "360x740-p1-hsbtn": {
+  "inPop": false,
+  "shown": false,
+  "other": [
+   "hotspots-switch"
+  ]
+ },
+ "360x740-p1-hotspots": [
+  {
+   "k": "front_wall",
+   "x": 187,
+   "y": 109,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "floor",
+   "x": 238,
+   "y": 153,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "rear_unit",
+   "x": 277,
+   "y": 126,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "drawbar",
+   "x": 164,
+   "y": 170,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "running_gear",
+   "x": 263,
+   "y": 169,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  }
+ ],
+ "360x740-p1-tech": {
+  "vw": 360,
+  "statusCut": 0,
+  "statusN": 18,
+  "sc": [],
+  "docOverflow": 0
+ },
+ "360x740-p1-prod": {
+  "out": [],
+  "ins": [
+   {
+    "id": "prod-distance_km",
+    "w": 328,
+    "h": 44
+   },
+   {
+    "id": "prod-speed_kmh",
+    "w": 328,
+    "h": 44
+   },
+   {
+    "id": "prod-load_min",
+    "w": 328,
+    "h": 44
+   },
+   {
+    "id": "prod-unload_min",
+    "w": 328,
+    "h": 44
+   },
+   {
+    "id": "prod-density_kg_m3",
+    "w": 328,
+    "h": 44
+   },
+   {
+    "id": "prod-hours",
+    "w": 328,
+    "h": 44
+   }
+  ],
+  "docOverflow": 0,
+  "shown": true
+ },
+ "360x740-p2-aviso": {
+  "item": {
+   "x": 8,
+   "r": 352,
+   "y": 62,
+   "b": 172
+  },
+  "stage": {
+   "y": 0,
+   "b": 266
+  },
+  "vw": 360,
+  "vh": 740,
+  "text": "4 choices were adjusted automatically.",
+  "els": [
+   {
+    "cls": "",
+    "tag": "P",
+    "text": "4 choices were adjusted automatically.",
+    "y": 74,
+    "b": 112,
+    "vis": [
+     true,
+     true
+    ]
+   },
+   {
+    "cls": "btn toast-action toa",
+    "tag": "BUTTON",
+    "text": "Show all",
+    "y": 71,
+    "b": 115,
+    "vis": [
+     true,
+     true
+    ]
+   }
+  ],
+  "more": {
+   "text": "Show all",
+   "w": 92,
+   "h": 44,
+   "y": 71,
+   "b": 115
+  },
+  "clip": false
+ },
+ "360x740-p2-showall": {
+  "text": "What changed in your configuration\nRear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate.\nTyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5.\nHydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model.\nSteering axle is not available for the ATLANT TZP-22 and was removed from your configuration.\nGot it",
+  "rect": [
+   18,
+   82,
+   342,
+   658
+  ],
+  "vw": 360,
+  "vh": 740,
+  "scroll": null,
+  "focus": "BUTTON.icon-btn modal-close",
+  "label": "notice-all-title"
+ },
+ "360x740-p2-barra": {
+  "stage": [
+   0,
+   57,
+   360,
+   323
+  ],
+  "btns": [
+   {
+    "nm": "See it in action",
+    "x": 10,
+    "r": 159,
+    "y": 67,
+    "b": 111,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Cameras",
+    "x": 39,
+    "r": 83,
+    "y": 262,
+    "b": 306,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Field",
+    "x": 85,
+    "r": 130,
+    "y": 262,
+    "b": 306,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Studio",
+    "x": 132,
+    "r": 187,
+    "y": 262,
+    "b": 306,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Dimensions",
+    "x": 189,
+    "r": 233,
+    "y": 262,
+    "b": 306,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Tractor",
+    "x": 233,
+    "r": 277,
+    "y": 262,
+    "b": 306,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "More",
+    "x": 277,
+    "r": 321,
+    "y": 262,
+    "b": 306,
+    "hit": true,
+    "cut": false
+   }
+  ],
+  "vw": 360,
+  "vh": 740
+ },
+ "360x740-p2-cam": {
+  "rect": {
+   "x": 10,
+   "r": 350,
+   "y": 97,
+   "b": 247
+  },
+  "stage": {
+   "x": 0,
+   "r": 360,
+   "y": 57,
+   "b": 323
+  },
+  "oy": "auto",
+  "sh": 148,
+  "ch": 148,
+  "vw": 360,
+  "vh": 740,
+  "items": [
+   {
+    "nm": "Overview",
+    "id": "",
+    "dc": "overview",
+    "x": 17,
+    "r": 124,
+    "y": 104,
+    "b": 148,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Side",
+    "id": "",
+    "dc": "side",
+    "x": 126,
+    "r": 234,
+    "y": 104,
+    "b": 148,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Rear unit",
+    "id": "",
+    "dc": "rear",
+    "x": 236,
+    "r": 343,
+    "y": 104,
+    "b": 148,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Axles",
+    "id": "",
+    "dc": "axles",
+    "x": 17,
+    "r": 124,
+    "y": 150,
+    "b": 194,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Drawbar",
+    "id": "",
+    "dc": "hitch",
+    "x": 126,
+    "r": 234,
+    "y": 150,
+    "b": 194,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Top",
+    "id": "",
+    "dc": "top",
+    "x": 236,
+    "r": 343,
+    "y": 150,
+    "b": 194,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Inside",
+    "id": "",
+    "dc": "inside",
+    "x": 17,
+    "r": 124,
+    "y": 196,
+    "b": 240,
+    "w": 107,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   }
+  ]
+ },
+ "360x740-p2-more": {
+  "rect": {
+   "x": 44,
+   "r": 316,
+   "y": 95,
+   "b": 247
+  },
+  "stage": {
+   "x": 0,
+   "r": 360,
+   "y": 57,
+   "b": 323
+  },
+  "oy": "auto",
+  "sh": 150,
+  "ch": 150,
+  "vw": 360,
+  "vh": 740,
+  "items": [
+   {
+    "nm": "Key features",
+    "id": "hotspots-switch",
+    "dc": null,
+    "x": 49,
+    "r": 311,
+    "y": 100,
+    "b": 144,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "hotspots-switch",
+    "cut": false
+   },
+   {
+    "nm": "Rotate automatically",
+    "id": "",
+    "dc": null,
+    "x": 49,
+    "r": 311,
+    "y": 146,
+    "b": 190,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "SPAN",
+    "cut": false
+   },
+   {
+    "nm": "Auto",
+    "id": "",
+    "dc": null,
+    "x": 86,
+    "r": 140,
+    "y": 195,
+    "b": 239,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Low",
+    "id": "",
+    "dc": null,
+    "x": 142,
+    "r": 196,
+    "y": 195,
+    "b": 239,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Medium",
+    "id": "",
+    "dc": null,
+    "x": 198,
+    "r": 252,
+    "y": 195,
+    "b": 239,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": true
+   },
+   {
+    "nm": "High",
+    "id": "",
+    "dc": null,
+    "x": 254,
+    "r": 308,
+    "y": 195,
+    "b": 239,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   }
+  ]
+ },
+ "360x740-p2-hsbtn": {
+  "inPop": false,
+  "shown": false,
+  "other": [
+   "hotspots-switch"
+  ]
+ },
+ "360x740-p2-hotspots": [
+  {
+   "k": "front_wall",
+   "x": 187,
+   "y": 109,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "floor",
+   "x": 238,
+   "y": 153,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "rear_unit",
+   "x": 277,
+   "y": 126,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "drawbar",
+   "x": 164,
+   "y": 170,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "running_gear",
+   "x": 263,
+   "y": 169,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  }
+ ],
+ "360x740-p2-tech": {
+  "vw": 360,
+  "statusCut": 0,
+  "statusN": 18,
+  "sc": [],
+  "docOverflow": 0
+ },
+ "360x740-p2-prod": {
+  "out": [],
+  "ins": [
+   {
+    "id": "prod-distance_km",
+    "w": 328,
+    "h": 44
+   },
+   {
+    "id": "prod-speed_kmh",
+    "w": 328,
+    "h": 44
+   },
+   {
+    "id": "prod-load_min",
+    "w": 328,
+    "h": 44
+   },
+   {
+    "id": "prod-unload_min",
+    "w": 328,
+    "h": 44
+   },
+   {
+    "id": "prod-density_kg_m3",
+    "w": 328,
+    "h": 44
+   },
+   {
+    "id": "prod-hours",
+    "w": 328,
+    "h": 44
+   }
+  ],
+  "docOverflow": 0,
+  "shown": true
+ },
+ "740x360-p1-aviso": {
+  "item": {
+   "x": 8,
+   "r": 367,
+   "y": 55,
+   "b": 117
+  },
+  "stage": {
+   "y": 47,
+   "b": 360
+  },
+  "vw": 740,
+  "vh": 360,
+  "text": "4 choices were adjusted automatically.",
+  "els": [
+   {
+    "cls": "",
+    "tag": "P",
+    "text": "4 choices were adjusted automatically.",
+    "y": 67,
+    "b": 105,
+    "vis": [
+     true,
+     true
+    ]
+   },
+   {
+    "cls": "btn toast-action toa",
+    "tag": "BUTTON",
+    "text": "Show all",
+    "y": 64,
+    "b": 108,
+    "vis": [
+     true,
+     true
+    ]
+   }
+  ],
+  "more": {
+   "text": "Show all",
+   "w": 92,
+   "h": 44,
+   "y": 64,
+   "b": 108
+  },
+  "clip": false
+ },
+ "740x360-p1-showall": {
+  "text": "What changed in your configuration\nRear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate.\nTyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5.\nHydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model.\nSteering axle is not available for the ATLANT TZP-22 and was removed from your configuration.\nGot it",
+  "rect": [
+   90,
+   16,
+   650,
+   344
+  ],
+  "vw": 740,
+  "vh": 360,
+  "scroll": {
+   "sh": 312,
+   "ch": 193,
+   "tab": "0"
+  },
+  "focus": "BUTTON.icon-btn modal-close",
+  "label": "notice-all-title"
+ },
+ "740x360-p1-barra": {
+  "stage": [
+   0,
+   47,
+   429,
+   360
+  ],
+  "btns": [
+   {
+    "nm": "See it in action",
+    "x": 23,
+    "r": 67,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Cameras",
+    "x": 72,
+    "r": 116,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Field",
+    "x": 118,
+    "r": 167,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Studio",
+    "x": 169,
+    "r": 228,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Dimensions",
+    "x": 230,
+    "r": 274,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Tractor",
+    "x": 274,
+    "r": 318,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "More",
+    "x": 318,
+    "r": 362,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Full screen",
+    "x": 362,
+    "r": 406,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   }
+  ],
+  "vw": 740,
+  "vh": 360
+ },
+ "740x360-p1-cam": {
+  "rect": {
+   "x": 41,
+   "r": 389,
+   "y": 136,
+   "b": 286
+  },
+  "stage": {
+   "x": 0,
+   "r": 429,
+   "y": 47,
+   "b": 360
+  },
+  "oy": "auto",
+  "sh": 148,
+  "ch": 148,
+  "vw": 740,
+  "vh": 360,
+  "items": [
+   {
+    "nm": "Overview",
+    "id": "",
+    "dc": "overview",
+    "x": 48,
+    "r": 158,
+    "y": 143,
+    "b": 187,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Side",
+    "id": "",
+    "dc": "side",
+    "x": 160,
+    "r": 270,
+    "y": 143,
+    "b": 187,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Rear unit",
+    "id": "",
+    "dc": "rear",
+    "x": 272,
+    "r": 382,
+    "y": 143,
+    "b": 187,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Axles",
+    "id": "",
+    "dc": "axles",
+    "x": 48,
+    "r": 158,
+    "y": 189,
+    "b": 233,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Drawbar",
+    "id": "",
+    "dc": "hitch",
+    "x": 160,
+    "r": 270,
+    "y": 189,
+    "b": 233,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Top",
+    "id": "",
+    "dc": "top",
+    "x": 272,
+    "r": 382,
+    "y": 189,
+    "b": 233,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Inside",
+    "id": "",
+    "dc": "inside",
+    "x": 48,
+    "r": 158,
+    "y": 235,
+    "b": 279,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   }
+  ]
+ },
+ "740x360-p1-more": {
+  "rect": {
+   "x": 79,
+   "r": 351,
+   "y": 134,
+   "b": 286
+  },
+  "stage": {
+   "x": 0,
+   "r": 429,
+   "y": 47,
+   "b": 360
+  },
+  "oy": "auto",
+  "sh": 150,
+  "ch": 150,
+  "vw": 740,
+  "vh": 360,
+  "items": [
+   {
+    "nm": "Key features",
+    "id": "hotspots-switch",
+    "dc": null,
+    "x": 84,
+    "r": 346,
+    "y": 139,
+    "b": 183,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "hotspots-switch",
+    "cut": false
+   },
+   {
+    "nm": "Rotate automatically",
+    "id": "",
+    "dc": null,
+    "x": 84,
+    "r": 346,
+    "y": 185,
+    "b": 229,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "SPAN",
+    "cut": false
+   },
+   {
+    "nm": "Auto",
+    "id": "",
+    "dc": null,
+    "x": 121,
+    "r": 175,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Low",
+    "id": "",
+    "dc": null,
+    "x": 177,
+    "r": 231,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Medium",
+    "id": "",
+    "dc": null,
+    "x": 233,
+    "r": 287,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": true
+   },
+   {
+    "nm": "High",
+    "id": "",
+    "dc": null,
+    "x": 289,
+    "r": 343,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   }
+  ]
+ },
+ "740x360-p1-hsbtn": {
+  "inPop": false,
+  "shown": false,
+  "other": [
+   "hotspots-switch"
+  ]
+ },
+ "740x360-p1-hotspots": [
+  {
+   "k": "front_wall",
+   "x": 194,
+   "y": 85,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "floor",
+   "x": 254,
+   "y": 136,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "rear_unit",
+   "x": 299,
+   "y": 105,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "drawbar",
+   "x": 168,
+   "y": 155,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "running_gear",
+   "x": 282,
+   "y": 154,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  }
+ ],
+ "740x360-p1-tech": {
+  "vw": 740,
+  "statusCut": 0,
+  "statusN": 18,
+  "sc": [],
+  "docOverflow": 0
+ },
+ "740x360-p1-prod": {
+  "out": [],
+  "ins": [
+   {
+    "id": "prod-distance_km",
+    "w": 278,
+    "h": 44
+   },
+   {
+    "id": "prod-speed_kmh",
+    "w": 278,
+    "h": 44
+   },
+   {
+    "id": "prod-load_min",
+    "w": 278,
+    "h": 44
+   },
+   {
+    "id": "prod-unload_min",
+    "w": 278,
+    "h": 44
+   },
+   {
+    "id": "prod-density_kg_m3",
+    "w": 278,
+    "h": 44
+   },
+   {
+    "id": "prod-hours",
+    "w": 278,
+    "h": 44
+   }
+  ],
+  "docOverflow": 0,
+  "shown": true
+ },
+ "740x360-p2-aviso": {
+  "item": {
+   "x": 8,
+   "r": 367,
+   "y": 55,
+   "b": 117
+  },
+  "stage": {
+   "y": 47,
+   "b": 360
+  },
+  "vw": 740,
+  "vh": 360,
+  "text": "4 choices were adjusted automatically.",
+  "els": [
+   {
+    "cls": "",
+    "tag": "P",
+    "text": "4 choices were adjusted automatically.",
+    "y": 67,
+    "b": 105,
+    "vis": [
+     true,
+     true
+    ]
+   },
+   {
+    "cls": "btn toast-action toa",
+    "tag": "BUTTON",
+    "text": "Show all",
+    "y": 64,
+    "b": 108,
+    "vis": [
+     true,
+     true
+    ]
+   }
+  ],
+  "more": {
+   "text": "Show all",
+   "w": 92,
+   "h": 44,
+   "y": 64,
+   "b": 108
+  },
+  "clip": false
+ },
+ "740x360-p2-showall": {
+  "text": "What changed in your configuration\nRear unit: Beet reloader is not available for the ATLANT TZP-22. Switched to Standard tailgate.\nTyres: 650/55 R26.5 is not available for the ATLANT TZP-22. Switched to 560/60 R22.5.\nHydraulic suspension is not available for the ATLANT TZP-22. Switched to the standard suspension of this model.\nSteering axle is not available for the ATLANT TZP-22 and was removed from your configuration.\nGot it",
+  "rect": [
+   90,
+   16,
+   650,
+   344
+  ],
+  "vw": 740,
+  "vh": 360,
+  "scroll": {
+   "sh": 312,
+   "ch": 193,
+   "tab": "0"
+  },
+  "focus": "BUTTON.icon-btn modal-close",
+  "label": "notice-all-title"
+ },
+ "740x360-p2-barra": {
+  "stage": [
+   0,
+   47,
+   429,
+   360
+  ],
+  "btns": [
+   {
+    "nm": "See it in action",
+    "x": 23,
+    "r": 67,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Cameras",
+    "x": 72,
+    "r": 116,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Field",
+    "x": 118,
+    "r": 167,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Studio",
+    "x": 169,
+    "r": 228,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Dimensions",
+    "x": 230,
+    "r": 274,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Tractor",
+    "x": 274,
+    "r": 318,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "More",
+    "x": 318,
+    "r": 362,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   },
+   {
+    "nm": "Full screen",
+    "x": 362,
+    "r": 406,
+    "y": 300,
+    "b": 344,
+    "hit": true,
+    "cut": false
+   }
+  ],
+  "vw": 740,
+  "vh": 360
+ },
+ "740x360-p2-cam": {
+  "rect": {
+   "x": 41,
+   "r": 389,
+   "y": 136,
+   "b": 286
+  },
+  "stage": {
+   "x": 0,
+   "r": 429,
+   "y": 47,
+   "b": 360
+  },
+  "oy": "auto",
+  "sh": 148,
+  "ch": 148,
+  "vw": 740,
+  "vh": 360,
+  "items": [
+   {
+    "nm": "Overview",
+    "id": "",
+    "dc": "overview",
+    "x": 48,
+    "r": 158,
+    "y": 143,
+    "b": 187,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Side",
+    "id": "",
+    "dc": "side",
+    "x": 160,
+    "r": 270,
+    "y": 143,
+    "b": 187,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Rear unit",
+    "id": "",
+    "dc": "rear",
+    "x": 272,
+    "r": 382,
+    "y": 143,
+    "b": 187,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Axles",
+    "id": "",
+    "dc": "axles",
+    "x": 48,
+    "r": 158,
+    "y": 189,
+    "b": 233,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Drawbar",
+    "id": "",
+    "dc": "hitch",
+    "x": 160,
+    "r": 270,
+    "y": 189,
+    "b": 233,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Top",
+    "id": "",
+    "dc": "top",
+    "x": 272,
+    "r": 382,
+    "y": 189,
+    "b": 233,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   },
+   {
+    "nm": "Inside",
+    "id": "",
+    "dc": "inside",
+    "x": 48,
+    "r": 158,
+    "y": 235,
+    "b": 279,
+    "w": 110,
+    "h": 44,
+    "hit": true,
+    "topEl": "pop-item",
+    "cut": false
+   }
+  ]
+ },
+ "740x360-p2-more": {
+  "rect": {
+   "x": 79,
+   "r": 351,
+   "y": 134,
+   "b": 286
+  },
+  "stage": {
+   "x": 0,
+   "r": 429,
+   "y": 47,
+   "b": 360
+  },
+  "oy": "auto",
+  "sh": 150,
+  "ch": 150,
+  "vw": 740,
+  "vh": 360,
+  "items": [
+   {
+    "nm": "Key features",
+    "id": "hotspots-switch",
+    "dc": null,
+    "x": 84,
+    "r": 346,
+    "y": 139,
+    "b": 183,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "hotspots-switch",
+    "cut": false
+   },
+   {
+    "nm": "Rotate automatically",
+    "id": "",
+    "dc": null,
+    "x": 84,
+    "r": 346,
+    "y": 185,
+    "b": 229,
+    "w": 262,
+    "h": 44,
+    "hit": true,
+    "topEl": "SPAN",
+    "cut": false
+   },
+   {
+    "nm": "Auto",
+    "id": "",
+    "dc": null,
+    "x": 121,
+    "r": 175,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Low",
+    "id": "",
+    "dc": null,
+    "x": 177,
+    "r": 231,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   },
+   {
+    "nm": "Medium",
+    "id": "",
+    "dc": null,
+    "x": 233,
+    "r": 287,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": true
+   },
+   {
+    "nm": "High",
+    "id": "",
+    "dc": null,
+    "x": 289,
+    "r": 343,
+    "y": 234,
+    "b": 278,
+    "w": 54,
+    "h": 44,
+    "hit": true,
+    "topEl": "seg-btn",
+    "cut": false
+   }
+  ]
+ },
+ "740x360-p2-hsbtn": {
+  "inPop": false,
+  "shown": false,
+  "other": [
+   "hotspots-switch"
+  ]
+ },
+ "740x360-p2-hotspots": [
+  {
+   "k": "front_wall",
+   "x": 194,
+   "y": 85,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "floor",
+   "x": 254,
+   "y": 136,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "rear_unit",
+   "x": 299,
+   "y": 105,
+   "w": 44,
+   "shown": false,
+   "hit": false,
+   "topEl": "CANVAS"
+  },
+  {
+   "k": "drawbar",
+   "x": 168,
+   "y": 155,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  },
+  {
+   "k": "running_gear",
+   "x": 282,
+   "y": 154,
+   "w": 44,
+   "shown": true,
+   "hit": true,
+   "topEl": "hs-dot"
+  }
+ ],
+ "740x360-p2-tech": {
+  "vw": 740,
+  "statusCut": 0,
+  "statusN": 18,
+  "sc": [],
+  "docOverflow": 0
+ },
+ "740x360-p2-prod": {
+  "out": [],
+  "ins": [
+   {
+    "id": "prod-distance_km",
+    "w": 278,
+    "h": 44
+   },
+   {
+    "id": "prod-speed_kmh",
+    "w": 278,
+    "h": 44
+   },
+   {
+    "id": "prod-load_min",
+    "w": 278,
+    "h": 44
+   },
+   {
+    "id": "prod-unload_min",
+    "w": 278,
+    "h": 44
+   },
+   {
+    "id": "prod-density_kg_m3",
+    "w": 278,
+    "h": 44
+   },
+   {
+    "id": "prod-hours",
+    "w": 278,
+    "h": 44
+   }
+  ],
+  "docOverflow": 0,
+  "shown": true
+ }
+}

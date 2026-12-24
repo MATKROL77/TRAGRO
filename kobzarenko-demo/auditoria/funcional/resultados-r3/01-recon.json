@@ -1,0 +1,614 @@
+{
+ "readyMs": 3856,
+ "kz": [
+  "set",
+  "compareCount",
+  "state",
+  "view",
+  "hotspots",
+  "hotspotsOn",
+  "paintProbe",
+  "look",
+  "plan",
+  "camera",
+  "actionRunning",
+  "step",
+  "debug",
+  "pose",
+  "collisions",
+  "frame",
+  "action",
+  "number",
+  "views",
+  "rowNotes",
+  "pricesHidden",
+  "selection",
+  "total"
+ ],
+ "action": [
+  "play",
+  "stop",
+  "seek",
+  "state",
+  "phase",
+  "time",
+  "duration"
+ ],
+ "state": {
+  "query": "?rear_unit=beet_clamp",
+  "total": 71500,
+  "step": 0
+ },
+ "toolbar": [
+  {
+   "id": "",
+   "cls": "icon-btn pcard-collapse",
+   "text": "",
+   "aria": "Collapse price card",
+   "dv": null,
+   "r": [
+    321,
+    84,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "price-details-btn",
+   "cls": "link-btn",
+   "text": "Price details",
+   "aria": null,
+   "dv": null,
+   "r": [
+    31,
+    238,
+    106,
+    44
+   ]
+  },
+  {
+   "id": "save-compare-btn",
+   "cls": "link-btn",
+   "text": "Save to compare",
+   "aria": null,
+   "dv": null,
+   "r": [
+    153,
+    238,
+    136,
+    44
+   ]
+  },
+  {
+   "id": "summary-button",
+   "cls": "btn btn-ghost",
+   "text": "Summary",
+   "aria": null,
+   "dv": null,
+   "r": [
+    31,
+    286,
+    109,
+    44
+   ]
+  },
+  {
+   "id": "quote-button",
+   "cls": "btn btn-primary",
+   "text": "Order",
+   "aria": null,
+   "dv": null,
+   "r": [
+    148,
+    286,
+    209,
+    44
+   ]
+  },
+  {
+   "id": "action-btn",
+   "cls": "tb-btn tb-action",
+   "text": "See it in action",
+   "aria": "See it in action",
+   "dv": null,
+   "r": [
+    117,
+    734,
+    149,
+    44
+   ]
+  },
+  {
+   "id": "cam-btn",
+   "cls": "tb-btn ",
+   "text": "Cameras",
+   "aria": "Cameras",
+   "dv": null,
+   "r": [
+    279,
+    734,
+    108,
+    44
+   ]
+  },
+  {
+   "id": "",
+   "cls": "seg-btn",
+   "text": "Field",
+   "aria": null,
+   "dv": null,
+   "r": [
+    403,
+    734,
+    57,
+    44
+   ]
+  },
+  {
+   "id": "",
+   "cls": "seg-btn",
+   "text": "Studio",
+   "aria": null,
+   "dv": null,
+   "r": [
+    461,
+    734,
+    68,
+    44
+   ]
+  },
+  {
+   "id": "",
+   "cls": "tb-btn tb-toggle",
+   "text": "Dimensions",
+   "aria": "Dimensions",
+   "dv": "show_dimensions",
+   "r": [
+    544,
+    734,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "hotspots-btn",
+   "cls": "tb-btn tb-toggle tb-hot",
+   "text": "Key features",
+   "aria": "Key features",
+   "dv": "show_hotspots",
+   "r": [
+    590,
+    734,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "",
+   "cls": "tb-btn tb-toggle",
+   "text": "Tractor",
+   "aria": "Tractor",
+   "dv": "show_vehicle",
+   "r": [
+    636,
+    734,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "more-btn",
+   "cls": "tb-btn tb-icon",
+   "text": "More",
+   "aria": "More",
+   "dv": null,
+   "r": [
+    693,
+    734,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "capture-btn",
+   "cls": "tb-btn tb-icon",
+   "text": "Save image",
+   "aria": "Save image",
+   "dv": null,
+   "r": [
+    739,
+    734,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "fullscreen-btn",
+   "cls": "tb-btn tb-icon",
+   "text": "Full screen",
+   "aria": "Full screen",
+   "dv": null,
+   "r": [
+    785,
+    734,
+    44,
+    44
+   ]
+  },
+  {
+   "id": "compare-fab",
+   "cls": "compare-fab",
+   "text": "Compare",
+   "aria": null,
+   "dv": null,
+   "r": [
+    801,
+    668,
+    129,
+    48
+   ]
+  }
+ ],
+ "tabs": [
+  {
+   "id": "tab-configure",
+   "text": "Configure",
+   "sel": "true"
+  },
+  {
+   "id": "tab-technical",
+   "text": "Technical data",
+   "sel": "false"
+  },
+  {
+   "id": "tab-productivity",
+   "text": "Productivity",
+   "sel": "false"
+  }
+ ],
+ "dims": [
+  "L 11.60 m",
+  "W 2.70 m",
+  "H 3.57 m",
+  "Body 9.60 m",
+  "L 16.27 m (est.)",
+  "H 3.71 m (est.)"
+ ],
+ "hotspotsFn": "[]",
+ "hotspots": [
+  {
+   "k": "front_wall",
+   "tag": "BUTTON",
+   "aria": "Sliding front wall",
+   "text": "",
+   "r": [
+    352,
+    426,
+    44,
+    44
+   ],
+   "vis": "visible/grid"
+  },
+  {
+   "k": "floor",
+   "tag": "BUTTON",
+   "aria": "Two-part moving floor",
+   "text": "",
+   "r": [
+    502,
+    493,
+    44,
+    44
+   ],
+   "vis": "visible/grid"
+  },
+  {
+   "k": "rear_unit",
+   "tag": "BUTTON",
+   "aria": "Interchangeable rear unit",
+   "text": "",
+   "r": [
+    743,
+    425,
+    44,
+    44
+   ],
+   "vis": "visible/grid"
+  },
+  {
+   "k": "drawbar",
+   "tag": "BUTTON",
+   "aria": "Hydraulic drawbar",
+   "text": "",
+   "r": [
+    313,
+    531,
+    44,
+    44
+   ],
+   "vis": "visible/grid"
+  },
+  {
+   "k": "running_gear",
+   "tag": "BUTTON",
+   "aria": "Running gear",
+   "text": "",
+   "r": [
+    565,
+    518,
+    44,
+    44
+   ],
+   "vis": "visible/grid"
+  }
+ ],
+ "productivity": {
+  "id": "pane-productivity",
+  "text": "Productivity Estimate\n\nEstimate what this trailer can haul with your own figures. Only the volume and the payload come from Kobzarenko; everything else is what you enter here.\n\nATLANT TZP-39 · 40 m³ · 30 t payload\nPublished volume and payload of the model you chose\n\nTRIPS PER HOUR\n2.2\nTONNES PER HOUR\n62.2 t\nM³ PER HOUR\n88.9 m³\nTONNES PER DAY\n616 t\nYour figures\nDistance to the field\n3 km\n\nOne way, from where you load to where you unload.\n\nAverage speed\n20 km/h\n\nLoaded and empty, field and road together.\n\nLoading time\n6 min\nUnloading time\n3 min\nMaterial density\n700 kg/m³\n\nTypical densities\n\nWheat · 770 kg/m³\nMaize grain · 720 kg/m³\nSugar beet · 680 kg/m³\nMaize silage · 400 kg/m³\nWorking day\n10 h\nReset to starting values\nEstimated result\nCycle time\n27 min (6 loading + 18 travel + 3 unloading)\nLoad per trip\n28 t · 40 m³\nWhat limits the load\nThe body is full at 28 t, below the 30 t payload.\nTrips per hour\n2.2\nPer hour\n62.2 t · 88.9 m³\nComplete trips per day\n22 in 10 h\nPer working day\n616 t · 880 m³\n\nEstimate only. It is calculated from the figures you enter above and the published volume and payload of the selected model; it is not a performance figure from Kobzarenko. Tonnes per trip never exceed the payload. Day figures count complete trips only.\n\nCycle = loading + 2 × distance ÷ speed + unloading. Trips per hour = 60 ÷ cycle. Tonnes per trip = volume × density, up to the payload.",
+  "inputs": [
+   {
+    "tag": "INPUT",
+    "id": "prod-distance_km",
+    "type": "range",
+    "name": "",
+    "val": "3",
+    "min": "0.5",
+    "max": "30",
+    "step": "0.5",
+    "label": "Distance to the field"
+   },
+   {
+    "tag": "INPUT",
+    "id": "prod-speed_kmh",
+    "type": "range",
+    "name": "",
+    "val": "20",
+    "min": "5",
+    "max": "40",
+    "step": "1",
+    "label": "Average speed"
+   },
+   {
+    "tag": "INPUT",
+    "id": "prod-load_min",
+    "type": "range",
+    "name": "",
+    "val": "6",
+    "min": "1",
+    "max": "30",
+    "step": "1",
+    "label": "Loading time"
+   },
+   {
+    "tag": "INPUT",
+    "id": "prod-unload_min",
+    "type": "range",
+    "name": "",
+    "val": "3",
+    "min": "1",
+    "max": "20",
+    "step": "1",
+    "label": "Unloading time"
+   },
+   {
+    "tag": "INPUT",
+    "id": "prod-density_kg_m3",
+    "type": "range",
+    "name": "",
+    "val": "700",
+    "min": "200",
+    "max": "1200",
+    "step": "10",
+    "label": "Material density"
+   },
+   {
+    "tag": "BUTTON",
+    "id": "",
+    "type": "button",
+    "name": "",
+    "val": "",
+    "label": "Wheat · 770 kg/m³"
+   },
+   {
+    "tag": "BUTTON",
+    "id": "",
+    "type": "button",
+    "name": "",
+    "val": "",
+    "label": "Maize grain · 720 kg/m³"
+   },
+   {
+    "tag": "BUTTON",
+    "id": "",
+    "type": "button",
+    "name": "",
+    "val": "",
+    "label": "Sugar beet · 680 kg/m³"
+   },
+   {
+    "tag": "BUTTON",
+    "id": "",
+    "type": "button",
+    "name": "",
+    "val": "",
+    "label": "Maize silage · 400 kg/m³"
+   },
+   {
+    "tag": "INPUT",
+    "id": "prod-hours",
+    "type": "range",
+    "name": "",
+    "val": "10",
+    "min": "4",
+    "max": "16",
+    "step": "1",
+    "label": "Working day"
+   },
+   {
+    "tag": "BUTTON",
+    "id": "prod-reset",
+    "type": "button",
+    "name": "",
+    "val": "",
+    "label": "Reset to starting values"
+   }
+  ]
+ },
+ "quote": {
+  "review": "Your configuration: ATLANT TZP-39 · Configuration no. KZ-8Y2HPBF · Total €71,500 · Indicative price, excl. VAT\n\nATLANT TZP-39, standard specification\n€55,500\nRear unit\n1 extra · €16,000\nRear unit: Beet conveyor (clamp builder)\n€16,000\nBody\nNo extras\nRunning gear\nNo extras\nIncluded: Tyres: 560/60 R22.5 · Suspension: Leaf springs with reaction rods\nIndicative total\n€71,500\n\nIndicative price, excl. VAT\n\nIncludes hydraulic tailgate, sliding front wall, hydraulic drawbar, WABCO air brakes, ladder, fenders and tool box.",
+  "fields": [
+   {
+    "id": "q-name",
+    "type": "text",
+    "req": true,
+    "ariaReq": "true",
+    "label": "Full name",
+    "max": 200
+   },
+   {
+    "id": "q-company",
+    "type": "text",
+    "req": false,
+    "ariaReq": null,
+    "label": "Company (optional)",
+    "max": 200
+   },
+   {
+    "id": "q-email",
+    "type": "email",
+    "req": true,
+    "ariaReq": "true",
+    "label": "Email",
+    "max": 200
+   },
+   {
+    "id": "q-phone",
+    "type": "tel",
+    "req": false,
+    "ariaReq": null,
+    "label": "Phone (optional)",
+    "max": 40
+   },
+   {
+    "id": "q-country",
+    "type": "text",
+    "req": false,
+    "ariaReq": null,
+    "label": "Country (optional)",
+    "max": 200
+   },
+   {
+    "id": "q-message",
+    "type": "textarea",
+    "req": false,
+    "ariaReq": null,
+    "label": "Message (optional)",
+    "max": 2000
+   },
+   {
+    "id": "q-website",
+    "type": "text",
+    "req": false,
+    "ariaReq": null,
+    "label": "Leave this field empty",
+    "max": -1
+   },
+   {
+    "id": "q-consent",
+    "type": "checkbox",
+    "req": true,
+    "ariaReq": "true",
+    "label": "I agree that Kobzarenko may contact me about this ",
+    "max": -1
+   }
+  ],
+  "buttons": [
+   "Show everything in this order",
+   "Cancel",
+   "Send order",
+   "Copy reference",
+   "Download PDF",
+   "Close"
+  ],
+  "head": "Order"
+ },
+ "menu": [
+  {
+   "id": "menu-restart",
+   "text": "Restart configuration\nR"
+  },
+  {
+   "id": "menu-prices",
+   "text": "Hide prices\nP"
+  },
+  {
+   "id": "menu-shortcuts",
+   "text": "Keyboard shortcuts\n?"
+  },
+  {
+   "id": "menu-credits",
+   "text": "Credits"
+  },
+  {
+   "id": "menu-privacy",
+   "text": "Privacy"
+  }
+ ],
+ "privacy": "Privacy\n\nThis concept demo keeps things simple.\n\nYour last configuration, the configurations you save to compare and your view preferences (graphics quality, hidden prices) are stored only in this browser. The browser also keeps a copy of the app itself so it opens faster and works offline.\nNothing is sent until you press “Send order”. Then the site sends and stores: your name and e-mail; your company, phone, country and message if you filled them in; your consent; the configuration with its number and indicative total; and the date and time. They are used only to process that order.\nNo browser or device identifier and no language setting is sent or stored. Your network address is used only to limit repeated submissions and is not stored with the order.\nNo cookies, no analytics and no third-party trackers. Fonts and 3D media are served from this site.\nTo erase what is stored here, clear this site's data in your browser. “Restart configuration” resets the trailer but keeps your saved comparisons.",
+ "shortcuts": "Keyboard shortcuts | They work when the focus is not in a text field. | 1 | – | 7 | Camera views, in the order of the Cameras menu | ← | / | → | Previous / next step (anywhere except on the 3D view) | ← | / | → | / | ↑ | / | ↓ | Turn the camera, with the focus on the 3D view | + | / | − | Zoom in / out, with the focus on the 3D view | A | / | Space | Play or stop “See it in action” | D | Show or hide dimensions | T | Show or hide the tractor | H | Show or hide the key features | E | Switch scene: field / studio | F | Full screen | P | Hide or show prices | R | Restart configuration (only when no button, option or tab has the focus) | ? | This list | Esc | Close a dialog or menu",
+ "summary": {
+  "kv": {
+   "number": "KZ-8Y2HPBF",
+   "date": "24 December 2026",
+   "model": "ATLANT TZP-39",
+   "rear_unit": "Beet conveyor (clamp builder)",
+   "payload": "30,000 kg",
+   "volume": "40 m³",
+   "axles": "3 axles",
+   "tyres": "560/60 R22.5",
+   "tractor": "250–300 hp",
+   "dimensions": "11.60 × 2.70 × 3.57 m",
+   "total": "€71,500"
+  },
+  "bodyTab": "0",
+  "bodyRole": "region",
+  "bodyLabel": "summary-modal-title",
+  "focus": "icon-btn modal-close",
+  "btns": [
+   "",
+   "summary-copy",
+   "summary-share",
+   "summary-pdf",
+   "summary-quote"
+  ]
+ },
+ "ls": [
+  "kobzarenko-tzp-quality",
+  "kobzarenko-tzp-help-seen",
+  "kobzarenko-tzp:last-config"
+ ],
+ "console": [
+  {
+   "type": "warning",
+   "text": "[.WebGL-0xfdc00381600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "url": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=beet_clamp"
+  },
+  {
+   "type": "warning",
+   "text": "[.WebGL-0xfdc00381600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "url": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=beet_clamp"
+  },
+  {
+   "type": "warning",
+   "text": "[.WebGL-0xfdc00381600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "url": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=beet_clamp"
+  },
+  {
+   "type": "warning",
+   "text": "[.WebGL-0xfdc00381600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+   "url": "https://kobzarenko-tzp-demo.matiascolimodio.workers.dev/?rear_unit=beet_clamp"
+  }
+ ],
+ "bad": [],
+ "third": []
+}

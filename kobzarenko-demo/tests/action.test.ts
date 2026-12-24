@@ -218,7 +218,7 @@ describe('secuencia de descarga', () => {
       const p = computePlan(cfg, { ...cfg.defaults, model: m.id, rear_unit: unit });
       const L = hotspotLayout(p), tag = `${m.id} ${unit}`;
       expect(L.map((h) => h.id)).toEqual([...HOTSPOT_IDS]);
-      for (const h of L) for (const a of [h.at, ...(h.inner ? [h.inner.at] : [])]) {
+      for (const h of L) for (const a of [h.at, ...(h.inner ? [h.inner.at] : []), ...(h.alt ? [h.alt.at] : [])]) {
         expect(a.x, tag).toBeGreaterThan(p.rear.rearX - 0.2);
         expect(a.x, tag).toBeLessThan(p.drawbar.eyeX);
         expect(a.y, tag).toBeGreaterThan(0);
@@ -226,8 +226,14 @@ describe('secuencia de descarga', () => {
         expect(Math.abs(a.z), tag).toBeLessThanOrEqual(p.dims.width / 2 + 0.01);
       }
       const seen = (cam: { x: number; y: number; z: number }) => Object.fromEntries(L.map((h) => [h.id, !hotspotAt(p, h, cam).hidden]));
-      // tres cuartos desde adelante a la izquierda: todo menos la cola
-      expect(seen({ x: 17, y: 5.5, z: -19 }), tag).toEqual({ front_wall: true, floor: true, rear_unit: false, drawbar: true, running_gear: true });
+      // tres cuartos desde adelante, de un lado y del otro: los cinco (la unidad trasera, por su canto lateral)
+      expect(seen({ x: 17, y: 5.5, z: -19 }), tag).toEqual({ front_wall: true, floor: true, rear_unit: true, drawbar: true, running_gear: true });
+      expect(seen({ x: 17, y: 5.5, z: 19 }), tag).toEqual({ front_wall: true, floor: true, rear_unit: true, drawbar: true, running_gear: true });
+      const rear = L.find((h) => h.id === 'rear_unit')!;
+      expect(hotspotAt(p, rear, { x: 17, y: 5.5, z: -19 }).at.z, tag).toBeLessThan(0);
+      expect(hotspotAt(p, rear, { x: 17, y: 5.5, z: 19 }).at.z, tag).toBeGreaterThan(0);
+      // de frente no se ve la cola por ningún lado
+      expect(seen({ x: p.drawbar.eyeX + 20, y: 3, z: 0 }), tag).toMatchObject({ rear_unit: false });
       // desde atrás: la cola sí; la lanza queda tapada por la caja
       expect(seen({ x: p.rear.rearX - 14, y: 4.5, z: -2.5 }), tag).toMatchObject({ rear_unit: true, drawbar: false });
       expect(seen({ x: p.rear.rearX - 12, y: 5, z: -9 }), tag).toMatchObject({ rear_unit: true, floor: true, running_gear: true, drawbar: false });

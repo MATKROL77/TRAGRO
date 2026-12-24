@@ -1,0 +1,1184 @@
+{
+  "name": "40-barra-cotas",
+  "checks": 705,
+  "failed": 44,
+  "seconds": 425,
+  "fails": [
+    {
+      "label": "Barra 1280×800 en reposo: ningún texto de botón cortado",
+      "detail": [
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1280×800 con cotas y puntos encendidos: ningún texto de botón cortado",
+      "detail": [
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1280×800 con la secuencia en marcha: ningún texto de botón cortado",
+      "detail": [
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1280×800 con la secuencia terminada («Play again»): ningún texto de botón cortado",
+      "detail": [
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1280×800 con la tarjeta de precio plegada: ningún texto de botón cortado",
+      "detail": [
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1366×768 en reposo: ningún texto de botón cortado",
+      "detail": [
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1366×768 con cotas y puntos encendidos: ningún texto de botón cortado",
+      "detail": [
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1366×768 con la secuencia en marcha: ningún texto de botón cortado",
+      "detail": [
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1366×768 con la secuencia terminada («Play again»): ningún texto de botón cortado",
+      "detail": [
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1366×768 con la tarjeta de precio plegada: ningún texto de botón cortado",
+      "detail": [
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1024×768 en reposo: ningún texto de botón cortado",
+      "detail": [
+        [
+          "action-btn",
+          "See it in action"
+        ],
+        [
+          "cam-btn",
+          "Cameras"
+        ],
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1024×768 con cotas y puntos encendidos: ningún texto de botón cortado",
+      "detail": [
+        [
+          "action-btn",
+          "See it in action"
+        ],
+        [
+          "cam-btn",
+          "Cameras"
+        ],
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1024×768 con la secuencia en marcha: ningún texto de botón cortado",
+      "detail": [
+        [
+          "action-btn",
+          "Stop"
+        ],
+        [
+          "cam-btn",
+          "Cameras"
+        ],
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1024×768 con la secuencia terminada («Play again»): ningún texto de botón cortado",
+      "detail": [
+        [
+          "action-btn",
+          "Stop"
+        ],
+        [
+          "cam-btn",
+          "Cameras"
+        ],
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1024×768 con la tarjeta de precio plegada: ningún texto de botón cortado",
+      "detail": [
+        [
+          "action-btn",
+          "See it in action"
+        ],
+        [
+          "cam-btn",
+          "Cameras"
+        ],
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1440×900 en reposo: ningún texto de botón cortado",
+      "detail": [
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1440×900 con cotas y puntos encendidos: ningún texto de botón cortado",
+      "detail": [
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1440×900 con la secuencia en marcha: ningún texto de botón cortado",
+      "detail": [
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1440×900 con la secuencia terminada («Play again»): ningún texto de botón cortado",
+      "detail": [
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1440×900 con la tarjeta de precio plegada: ningún texto de botón cortado",
+      "detail": [
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1920×1080 en reposo: ningún texto de botón cortado",
+      "detail": [
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1920×1080 con cotas y puntos encendidos: ningún texto de botón cortado",
+      "detail": [
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1920×1080 con la secuencia en marcha: ningún texto de botón cortado",
+      "detail": [
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1920×1080 con la secuencia terminada («Play again»): ningún texto de botón cortado",
+      "detail": [
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1920×1080 con la tarjeta de precio plegada: ningún texto de botón cortado",
+      "detail": [
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1100×700 en reposo: ningún texto de botón cortado",
+      "detail": [
+        [
+          "action-btn",
+          "See it in action"
+        ],
+        [
+          "cam-btn",
+          "Cameras"
+        ],
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1100×700 con cotas y puntos encendidos: ningún texto de botón cortado",
+      "detail": [
+        [
+          "action-btn",
+          "See it in action"
+        ],
+        [
+          "cam-btn",
+          "Cameras"
+        ],
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1100×700 con la secuencia en marcha: ningún texto de botón cortado",
+      "detail": [
+        [
+          "action-btn",
+          "Stop"
+        ],
+        [
+          "cam-btn",
+          "Cameras"
+        ],
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1100×700 con la secuencia terminada («Play again»): ningún texto de botón cortado",
+      "detail": [
+        [
+          "action-btn",
+          "Stop"
+        ],
+        [
+          "cam-btn",
+          "Cameras"
+        ],
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 1100×700 con la tarjeta de precio plegada: ningún texto de botón cortado",
+      "detail": [
+        [
+          "action-btn",
+          "See it in action"
+        ],
+        [
+          "cam-btn",
+          "Cameras"
+        ],
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 900×700 en reposo: ningún botón de la barra fuera del visor",
+      "detail": [
+        {
+          "nm": "fullscreen-btn",
+          "text": "Full screen",
+          "x": 518,
+          "y": 634,
+          "r": 562,
+          "b": 678,
+          "hit": true,
+          "topEl": "[object SVGAnimatedString]",
+          "cut": false,
+          "lab": [
+            {
+              "t": "Full screen",
+              "cut": true,
+              "ell": "clip"
+            }
+          ],
+          "inPop": false
+        }
+      ]
+    },
+    {
+      "label": "Barra 900×700 en reposo: ningún texto de botón cortado",
+      "detail": [
+        [
+          "action-btn",
+          "See it in action"
+        ],
+        [
+          "cam-btn",
+          "Cameras"
+        ],
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 900×700 con cotas y puntos encendidos: ningún botón de la barra fuera del visor",
+      "detail": [
+        {
+          "nm": "fullscreen-btn",
+          "text": "Full screen",
+          "x": 518,
+          "y": 634,
+          "r": 562,
+          "b": 678,
+          "hit": true,
+          "topEl": "[object SVGAnimatedString]",
+          "cut": false,
+          "lab": [
+            {
+              "t": "Full screen",
+              "cut": true,
+              "ell": "clip"
+            }
+          ],
+          "inPop": false
+        }
+      ]
+    },
+    {
+      "label": "Barra 900×700 con cotas y puntos encendidos: ningún texto de botón cortado",
+      "detail": [
+        [
+          "action-btn",
+          "See it in action"
+        ],
+        [
+          "cam-btn",
+          "Cameras"
+        ],
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 900×700 con la secuencia en marcha: ningún botón de la barra fuera del visor",
+      "detail": [
+        {
+          "nm": "fullscreen-btn",
+          "text": "Full screen",
+          "x": 518,
+          "y": 634,
+          "r": 562,
+          "b": 678,
+          "hit": true,
+          "topEl": "[object SVGAnimatedString]",
+          "cut": false,
+          "lab": [
+            {
+              "t": "Full screen",
+              "cut": true,
+              "ell": "clip"
+            }
+          ],
+          "inPop": false
+        }
+      ]
+    },
+    {
+      "label": "Barra 900×700 con la secuencia en marcha: ningún texto de botón cortado",
+      "detail": [
+        [
+          "action-btn",
+          "Stop"
+        ],
+        [
+          "cam-btn",
+          "Cameras"
+        ],
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 900×700 con la secuencia terminada («Play again»): ningún botón de la barra fuera del visor",
+      "detail": [
+        {
+          "nm": "fullscreen-btn",
+          "text": "Full screen",
+          "x": 518,
+          "y": 634,
+          "r": 562,
+          "b": 678,
+          "hit": true,
+          "topEl": "[object SVGAnimatedString]",
+          "cut": false,
+          "lab": [
+            {
+              "t": "Full screen",
+              "cut": true,
+              "ell": "clip"
+            }
+          ],
+          "inPop": false
+        }
+      ]
+    },
+    {
+      "label": "Barra 900×700 con la secuencia terminada («Play again»): ningún texto de botón cortado",
+      "detail": [
+        [
+          "action-btn",
+          "Stop"
+        ],
+        [
+          "cam-btn",
+          "Cameras"
+        ],
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Barra 900×700 con la tarjeta de precio plegada: ningún botón de la barra fuera del visor",
+      "detail": [
+        {
+          "nm": "fullscreen-btn",
+          "text": "Full screen",
+          "x": 518,
+          "y": 634,
+          "r": 562,
+          "b": 678,
+          "hit": true,
+          "topEl": "[object SVGAnimatedString]",
+          "cut": false,
+          "lab": [
+            {
+              "t": "Full screen",
+              "cut": true,
+              "ell": "clip"
+            }
+          ],
+          "inPop": false
+        }
+      ]
+    },
+    {
+      "label": "Barra 900×700 con la tarjeta de precio plegada: ningún texto de botón cortado",
+      "detail": [
+        [
+          "action-btn",
+          "See it in action"
+        ],
+        [
+          "cam-btn",
+          "Cameras"
+        ],
+        [
+          "Dimensions",
+          "Dimensions"
+        ],
+        [
+          "hotspots-btn",
+          "Key features"
+        ],
+        [
+          "Tractor",
+          "Tractor"
+        ],
+        [
+          "more-btn",
+          "More"
+        ],
+        [
+          "capture-btn",
+          "Save image"
+        ],
+        [
+          "fullscreen-btn",
+          "Full screen"
+        ]
+      ]
+    },
+    {
+      "label": "Cotas TZP-35 560_60_r22_5 +ext beet_reloader: el equipo que sobresale tiene su cota de conjunto",
+      "detail": {
+        "L2": [],
+        "H2": []
+      }
+    },
+    {
+      "label": "Cotas TZP-35 710_50_r26_5 +ext beet_reloader: el equipo que sobresale tiene su cota de conjunto",
+      "detail": {
+        "L2": [],
+        "H2": []
+      }
+    },
+    {
+      "label": "Cotas TZP-35-3 650_50_r22_5 +ext beet_reloader: el equipo que sobresale tiene su cota de conjunto",
+      "detail": {
+        "L2": [],
+        "H2": []
+      }
+    },
+    {
+      "label": "Cotas TZP-35-3 850_40_r26_5 +ext beet_reloader: el equipo que sobresale tiene su cota de conjunto",
+      "detail": {
+        "L2": [],
+        "H2": []
+      }
+    }
+  ],
+  "notes": [
+    {
+      "text": "TZP-39 + beet_clamp: el Summary da las medidas del remolque (11.60 × 2.70 × 3.57 m) y no las del conjunto con cinta (L 16.27 / H 3.71 est.) que sí muestra el 3D",
+      "data": {
+        "sm": "11.60 × 2.70 × 3.57 m",
+        "tech": [
+          "Overall length × width × height (standard trailer) 11,600 × 2,695 × 3,570 mm Published",
+          "Body length × width × height 9,600 × 2,300 × 1,950 mm Published",
+          "Rear unit Beet conveyor (clamp builder) Published"
+        ]
+      }
+    }
+  ]
+}

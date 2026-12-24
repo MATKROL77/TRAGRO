@@ -1,0 +1,347 @@
+{
+ "readyMs": 11648,
+ "reqs": [
+  {
+   "url": "/?v=9ae1fd7327",
+   "type": "document",
+   "status": 200,
+   "size": null,
+   "at": 346
+  },
+  {
+   "url": "/assets/montserrat-latin-400-normal-CIMKXMQI.woff2",
+   "type": "font",
+   "status": 200,
+   "size": 18792,
+   "at": 399
+  },
+  {
+   "url": "/assets/montserrat-latin-600-normal-CjtsKS3e.woff2",
+   "type": "font",
+   "status": 200,
+   "size": 18684,
+   "at": 535
+  },
+  {
+   "url": "/assets/montserrat-latin-700-normal-BYRy5CoC.woff2",
+   "type": "font",
+   "status": 200,
+   "size": 18844,
+   "at": 676
+  },
+  {
+   "url": "/assets/index-D19hdkjs.js",
+   "type": "script",
+   "status": 200,
+   "size": null,
+   "at": 696
+  },
+  {
+   "url": "/tex/loading-tzp-39.webp",
+   "type": "image",
+   "status": 200,
+   "size": 19286,
+   "at": 776
+  },
+  {
+   "url": "/assets/scene-entry-BBrUXF9l.js",
+   "type": "script",
+   "status": 200,
+   "size": null,
+   "at": 785
+  },
+  {
+   "url": "/assets/three-addons-BSDw7F9T.js",
+   "type": "script",
+   "status": 200,
+   "size": null,
+   "at": 813
+  },
+  {
+   "url": "/assets/three-BYEQQ9BT.js",
+   "type": "script",
+   "status": 200,
+   "size": null,
+   "at": 829
+  },
+  {
+   "url": "/assets/montserrat-latin-800-normal-Cp9CdP19.woff2",
+   "type": "font",
+   "status": 200,
+   "size": 19036,
+   "at": 1556
+  },
+  {
+   "url": "/tex/track_512.webp",
+   "type": "image",
+   "status": 200,
+   "size": 51280,
+   "at": 4509
+  },
+  {
+   "url": "/env/sky_4k.jpg",
+   "type": "image",
+   "status": 200,
+   "size": 407137,
+   "at": 4514
+  },
+  {
+   "url": "/tex/field_512.webp",
+   "type": "image",
+   "status": 200,
+   "size": 42964,
+   "at": 5583
+  },
+  {
+   "url": "/tex/stubble_512.webp",
+   "type": "image",
+   "status": 200,
+   "size": 71702,
+   "at": 5584
+  },
+  {
+   "url": "/tex/trees_512.webp",
+   "type": "image",
+   "status": 200,
+   "size": 116220,
+   "at": 5585
+  },
+  {
+   "url": "/tex/metal_512.webp",
+   "type": "image",
+   "status": 200,
+   "size": 4650,
+   "at": 5585
+  },
+  {
+   "url": "/tex/straw_512.webp",
+   "type": "image",
+   "status": 200,
+   "size": 31554,
+   "at": 5585
+  }
+ ],
+ "early": [
+  {
+   "at": 975,
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€55,500",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  },
+  {
+   "at": 1754,
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€55,500",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  },
+  {
+   "at": 6132,
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€55,500",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  },
+  {
+   "at": 6535,
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€55,500",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  },
+  {
+   "at": 6798,
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€55,500",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  },
+  {
+   "at": 7068,
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€55,500",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  },
+  {
+   "at": 7337,
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€55,500",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  },
+  {
+   "at": 7606,
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€55,500",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  },
+  {
+   "at": 7873,
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€55,500",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  },
+  {
+   "at": 8126,
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€55,500",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  },
+  {
+   "at": 8379,
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€55,500",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  },
+  {
+   "at": 8632,
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€55,500",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  }
+ ],
+ "final": {
+  "scene": "ready",
+  "kz": true,
+  "issue": null,
+  "retry": false,
+  "media": null,
+  "mediaBtns": [],
+  "bootFail": null,
+  "loader": null,
+  "loaderImg": [],
+  "busy": null,
+  "price": "€55,500",
+  "focus": "BODY",
+  "roleIssue": "alert"
+ },
+ "high": [
+  "/tex/field_1k.webp",
+  "/tex/track_1k.webp",
+  "/tex/stubble_1k.webp",
+  "/tex/trees_1k.webp",
+  "/assets/three-post-_FrZ3J5n.js",
+  "/assets/post-COC8_j9K.js"
+ ],
+ "studio": [
+  "/tex/field_1k.webp",
+  "/tex/track_1k.webp",
+  "/tex/stubble_1k.webp",
+  "/tex/trees_1k.webp",
+  "/assets/three-post-_FrZ3J5n.js",
+  "/assets/post-COC8_j9K.js"
+ ]
+}

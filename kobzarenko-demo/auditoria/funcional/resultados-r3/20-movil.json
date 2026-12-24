@@ -1,0 +1,129 @@
+{
+  "name": "20-movil",
+  "checks": 548,
+  "failed": 24,
+  "seconds": 411,
+  "fails": [
+    {
+      "label": "[320x568 p1] aviso largo: excepción",
+      "detail": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'open')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:51)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "label": "[320x568 p1] menú More: ningún texto cortado",
+      "detail": [
+        "Medium"
+      ]
+    },
+    {
+      "label": "[320x568 p2] aviso largo: excepción",
+      "detail": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'open')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:51)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "label": "[320x568 p2] menú More: ningún texto cortado",
+      "detail": [
+        "Medium"
+      ]
+    },
+    {
+      "label": "[390x844 p1] aviso largo: excepción",
+      "detail": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'open')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:51)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "label": "[390x844 p1] menú More: ningún texto cortado",
+      "detail": [
+        "Medium"
+      ]
+    },
+    {
+      "label": "[390x844 p2] aviso largo: excepción",
+      "detail": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'open')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:51)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "label": "[390x844 p2] menú More: ningún texto cortado",
+      "detail": [
+        "Medium"
+      ]
+    },
+    {
+      "label": "[568x320 p1] aviso largo: excepción",
+      "detail": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'open')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:51)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "label": "[568x320 p1] menú More: ningún texto cortado",
+      "detail": [
+        "Medium"
+      ]
+    },
+    {
+      "label": "[568x320 p2] aviso largo: excepción",
+      "detail": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'open')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:51)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "label": "[568x320 p2] menú More: ningún texto cortado",
+      "detail": [
+        "Medium"
+      ]
+    },
+    {
+      "label": "[640x360 p1] aviso largo: excepción",
+      "detail": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'open')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:51)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "label": "[640x360 p1] menú More: ningún texto cortado",
+      "detail": [
+        "Medium"
+      ]
+    },
+    {
+      "label": "[640x360 p2] aviso largo: excepción",
+      "detail": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'open')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:51)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "label": "[640x360 p2] menú More: ningún texto cortado",
+      "detail": [
+        "Medium"
+      ]
+    },
+    {
+      "label": "[360x740 p1] aviso largo: excepción",
+      "detail": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'open')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:51)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "label": "[360x740 p1] menú More: ningún texto cortado",
+      "detail": [
+        "Medium"
+      ]
+    },
+    {
+      "label": "[360x740 p2] aviso largo: excepción",
+      "detail": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'open')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:51)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "label": "[360x740 p2] menú More: ningún texto cortado",
+      "detail": [
+        "Medium"
+      ]
+    },
+    {
+      "label": "[740x360 p1] aviso largo: excepción",
+      "detail": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'open')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:51)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "label": "[740x360 p1] menú More: ningún texto cortado",
+      "detail": [
+        "Medium"
+      ]
+    },
+    {
+      "label": "[740x360 p2] aviso largo: excepción",
+      "detail": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'open')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:51)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "label": "[740x360 p2] menú More: ningún texto cortado",
+      "detail": [
+        "Medium"
+      ]
+    }
+  ],
+  "notes": []
+}

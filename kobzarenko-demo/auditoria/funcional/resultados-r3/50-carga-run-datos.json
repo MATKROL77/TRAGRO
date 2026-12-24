@@ -1,0 +1,1040 @@
+{
+ "modulo3d-0": {
+  "hits": [
+   "/assets/scene-entry-BBrUXF9l.js"
+  ],
+  "nHits": 3,
+  "tl": [
+   {
+    "at": 0,
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 4.9,
+    "scene": "fallback",
+    "kz": true,
+    "issue": "The 3D view could not be loaded. Check your connection and try again. Your configuration is kept. Retry",
+    "retry": true,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   }
+  ],
+  "retryFalla": {
+   "tl2": [
+    {
+     "at": 0,
+     "kz": true,
+     "issue": null,
+     "retry": false,
+     "media": null,
+     "mediaBtns": [],
+     "bootFail": null,
+     "loader": null,
+     "loaderImg": [],
+     "busy": null,
+     "price": "€56,700",
+     "focus": "BODY",
+     "roleIssue": "alert"
+    },
+    {
+     "at": 4.4,
+     "scene": "fallback",
+     "kz": true,
+     "issue": "The 3D view could not be loaded. Check your connection and try again. Your configuration is kept. Retry",
+     "retry": true,
+     "media": null,
+     "mediaBtns": [],
+     "bootFail": null,
+     "loader": null,
+     "loaderImg": [],
+     "busy": null,
+     "price": "€56,700",
+     "focus": "BODY",
+     "roleIssue": "alert"
+    }
+   ],
+   "sA": {
+    "scene": "fallback",
+    "kz": true,
+    "issue": "The 3D view could not be loaded. Check your connection and try again. Your configuration is kept. Retry",
+    "retry": true,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   }
+  },
+  "retryOk": {
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€56,700",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  }
+ },
+ "modulo3d-1": {
+  "hits": [
+   "/assets/scene-entry-BBrUXF9l.js"
+  ],
+  "nHits": 3,
+  "tl": [
+   {
+    "at": 0,
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 4.9,
+    "scene": "fallback",
+    "kz": true,
+    "issue": "The 3D view could not be loaded. Check your connection and try again. Your configuration is kept. Retry",
+    "retry": true,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   }
+  ],
+  "retryFalla": {
+   "tl2": [
+    {
+     "at": 0,
+     "kz": true,
+     "issue": null,
+     "retry": false,
+     "media": null,
+     "mediaBtns": [],
+     "bootFail": null,
+     "loader": null,
+     "loaderImg": [],
+     "busy": null,
+     "price": "€56,700",
+     "focus": "BODY",
+     "roleIssue": "alert"
+    },
+    {
+     "at": 4.4,
+     "scene": "fallback",
+     "kz": true,
+     "issue": "The 3D view could not be loaded. Check your connection and try again. Your configuration is kept. Retry",
+     "retry": true,
+     "media": null,
+     "mediaBtns": [],
+     "bootFail": null,
+     "loader": null,
+     "loaderImg": [],
+     "busy": null,
+     "price": "€56,700",
+     "focus": "BODY",
+     "roleIssue": "alert"
+    }
+   ],
+   "sA": {
+    "scene": "fallback",
+    "kz": true,
+    "issue": "The 3D view could not be loaded. Check your connection and try again. Your configuration is kept. Retry",
+    "retry": true,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   }
+  },
+  "retryOk": {
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€56,700",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  }
+ },
+ "three-0": {
+  "hits": [
+   "/assets/three-BYEQQ9BT.js"
+  ],
+  "nHits": 4,
+  "tl": [
+   {
+    "at": 0,
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 4.8,
+    "scene": "fallback",
+    "kz": true,
+    "issue": "The 3D view could not be loaded. Check your connection and try again. Your configuration is kept. Retry",
+    "retry": true,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   }
+  ],
+  "retryFalla": {
+   "tl2": [
+    {
+     "at": 0,
+     "kz": true,
+     "issue": null,
+     "retry": false,
+     "media": null,
+     "mediaBtns": [],
+     "bootFail": null,
+     "loader": null,
+     "loaderImg": [],
+     "busy": null,
+     "price": "€56,700",
+     "focus": "BODY",
+     "roleIssue": "alert"
+    },
+    {
+     "at": 4.4,
+     "scene": "fallback",
+     "kz": true,
+     "issue": "The 3D view could not be loaded. Check your connection and try again. Your configuration is kept. Retry",
+     "retry": true,
+     "media": null,
+     "mediaBtns": [],
+     "bootFail": null,
+     "loader": null,
+     "loaderImg": [],
+     "busy": null,
+     "price": "€56,700",
+     "focus": "BODY",
+     "roleIssue": "alert"
+    }
+   ],
+   "sA": {
+    "scene": "fallback",
+    "kz": true,
+    "issue": "The 3D view could not be loaded. Check your connection and try again. Your configuration is kept. Retry",
+    "retry": true,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   }
+  },
+  "retryOk": {
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€56,700",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  }
+ },
+ "three-1": {
+  "hits": [
+   "/assets/three-BYEQQ9BT.js"
+  ],
+  "nHits": 4,
+  "tl": [
+   {
+    "at": 0,
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 4.9,
+    "scene": "fallback",
+    "kz": true,
+    "issue": "The 3D view could not be loaded. Check your connection and try again. Your configuration is kept. Retry",
+    "retry": true,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   }
+  ],
+  "retryFalla": {
+   "tl2": [
+    {
+     "at": 0,
+     "kz": true,
+     "issue": null,
+     "retry": false,
+     "media": null,
+     "mediaBtns": [],
+     "bootFail": null,
+     "loader": null,
+     "loaderImg": [],
+     "busy": null,
+     "price": "€56,700",
+     "focus": "BODY",
+     "roleIssue": "alert"
+    },
+    {
+     "at": 4.4,
+     "scene": "fallback",
+     "kz": true,
+     "issue": "The 3D view could not be loaded. Check your connection and try again. Your configuration is kept. Retry",
+     "retry": true,
+     "media": null,
+     "mediaBtns": [],
+     "bootFail": null,
+     "loader": null,
+     "loaderImg": [],
+     "busy": null,
+     "price": "€56,700",
+     "focus": "BODY",
+     "roleIssue": "alert"
+    }
+   ],
+   "sA": {
+    "scene": "fallback",
+    "kz": true,
+    "issue": "The 3D view could not be loaded. Check your connection and try again. Your configuration is kept. Retry",
+    "retry": true,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   }
+  },
+  "retryOk": {
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€56,700",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  }
+ },
+ "cielo-0": {
+  "hits": [
+   "/env/sky_4k.jpg"
+  ],
+  "nHits": 3,
+  "tl": [
+   {
+    "at": 0,
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 3.8,
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 8.3,
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": "Part of the scenery could not be loaded. Retry",
+    "mediaBtns": [
+     "Retry",
+     "Dismiss notice"
+    ],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert",
+    "roleMedia": null
+   }
+  ],
+  "retryFalla": {
+   "sA": {
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": "Part of the scenery could not be loaded. Retry",
+    "mediaBtns": [
+     "Retry",
+     "Dismiss notice"
+    ],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€46,000",
+    "focus": "BODY",
+    "roleIssue": "alert",
+    "roleMedia": null
+   },
+   "newHits": 3
+  },
+  "retryOk": {
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€46,000",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  }
+ },
+ "cielo-1": {
+  "hits": [
+   "/env/sky_4k.jpg"
+  ],
+  "nHits": 3,
+  "tl": [
+   {
+    "at": 0,
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 3.6,
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 8,
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": "Part of the scenery could not be loaded. Retry",
+    "mediaBtns": [
+     "Retry",
+     "Dismiss notice"
+    ],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert",
+    "roleMedia": null
+   }
+  ],
+  "retryFalla": {
+   "sA": {
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": "Part of the scenery could not be loaded. Retry",
+    "mediaBtns": [
+     "Retry",
+     "Dismiss notice"
+    ],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€46,000",
+    "focus": "BODY",
+    "roleIssue": "alert",
+    "roleMedia": null
+   },
+   "newHits": 3
+  },
+  "retryOk": {
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€46,000",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  }
+ },
+ "texturas-0": {
+  "hits": [
+   "/tex/stubble_512.webp",
+   "/tex/track_512.webp",
+   "/tex/field_512.webp",
+   "/tex/trees_512.webp",
+   "/tex/straw_512.webp",
+   "/tex/metal_512.webp"
+  ],
+  "nHits": 18,
+  "tl": [
+   {
+    "at": 0,
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 4.1,
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 7.9,
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": "Part of the scenery could not be loaded. Retry",
+    "mediaBtns": [
+     "Retry",
+     "Dismiss notice"
+    ],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert",
+    "roleMedia": null
+   }
+  ],
+  "retryFalla": {
+   "sA": {
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": "Part of the scenery could not be loaded. Retry",
+    "mediaBtns": [
+     "Retry",
+     "Dismiss notice"
+    ],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€46,000",
+    "focus": "BODY",
+    "roleIssue": "alert",
+    "roleMedia": null
+   },
+   "newHits": 18
+  },
+  "retryOk": {
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€46,000",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  }
+ },
+ "texturas-1": {
+  "hits": [
+   "/tex/stubble_512.webp",
+   "/tex/track_512.webp",
+   "/tex/field_512.webp",
+   "/tex/trees_512.webp",
+   "/tex/straw_512.webp",
+   "/tex/metal_512.webp"
+  ],
+  "nHits": 18,
+  "tl": [
+   {
+    "at": 0,
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 3.6,
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 7.5,
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": "Part of the scenery could not be loaded. Retry",
+    "mediaBtns": [
+     "Retry",
+     "Dismiss notice"
+    ],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert",
+    "roleMedia": null
+   }
+  ],
+  "retryFalla": {
+   "sA": {
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": "Part of the scenery could not be loaded. Retry",
+    "mediaBtns": [
+     "Retry",
+     "Dismiss notice"
+    ],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€46,000",
+    "focus": "BODY",
+    "roleIssue": "alert",
+    "roleMedia": null
+   },
+   "newHits": 18
+  },
+  "retryOk": {
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€46,000",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  }
+ },
+ "cielo+texturas-0": {
+  "hits": [
+   "/env/sky_4k.jpg",
+   "/tex/stubble_512.webp",
+   "/tex/track_512.webp",
+   "/tex/field_512.webp",
+   "/tex/trees_512.webp",
+   "/tex/straw_512.webp",
+   "/tex/metal_512.webp"
+  ],
+  "nHits": 21,
+  "tl": [
+   {
+    "at": 0,
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 3.5,
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 7.5,
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": "Part of the scenery could not be loaded. Retry",
+    "mediaBtns": [
+     "Retry",
+     "Dismiss notice"
+    ],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert",
+    "roleMedia": null
+   }
+  ],
+  "retryFalla": {
+   "sA": {
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": "Part of the scenery could not be loaded. Retry",
+    "mediaBtns": [
+     "Retry",
+     "Dismiss notice"
+    ],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€46,000",
+    "focus": "BODY",
+    "roleIssue": "alert",
+    "roleMedia": null
+   },
+   "newHits": 21
+  },
+  "retryOk": {
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€46,000",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  }
+ },
+ "cielo+texturas-1": {
+  "hits": [
+   "/env/sky_4k.jpg",
+   "/tex/stubble_512.webp",
+   "/tex/track_512.webp",
+   "/tex/field_512.webp",
+   "/tex/trees_512.webp",
+   "/tex/straw_512.webp",
+   "/tex/metal_512.webp"
+  ],
+  "nHits": 21,
+  "tl": [
+   {
+    "at": 0,
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 3.8,
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": null,
+    "mediaBtns": [],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert"
+   },
+   {
+    "at": 7.9,
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": "Part of the scenery could not be loaded. Retry",
+    "mediaBtns": [
+     "Retry",
+     "Dismiss notice"
+    ],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€56,700",
+    "focus": "BODY",
+    "roleIssue": "alert",
+    "roleMedia": null
+   }
+  ],
+  "retryFalla": {
+   "sA": {
+    "scene": "ready",
+    "kz": true,
+    "issue": null,
+    "retry": false,
+    "media": "Part of the scenery could not be loaded. Retry",
+    "mediaBtns": [
+     "Retry",
+     "Dismiss notice"
+    ],
+    "bootFail": null,
+    "loader": null,
+    "loaderImg": [],
+    "busy": null,
+    "price": "€46,000",
+    "focus": "BODY",
+    "roleIssue": "alert",
+    "roleMedia": null
+   },
+   "newHits": 21
+  },
+  "retryOk": {
+   "scene": "ready",
+   "kz": true,
+   "issue": null,
+   "retry": false,
+   "media": null,
+   "mediaBtns": [],
+   "bootFail": null,
+   "loader": null,
+   "loaderImg": [],
+   "busy": null,
+   "price": "€46,000",
+   "focus": "BODY",
+   "roleIssue": "alert"
+  }
+ },
+ "normal-TZP-39": {
+  "imgs": [
+   {
+    "src": "loading-tzp-39.webp",
+    "alt": "",
+    "w": 880,
+    "bw": 860,
+    "inStage": true
+   }
+  ],
+  "text": "Loading the 3D engine… 27% ATLANT TZP-39 €55,500 Indicative price, excl. VAT PAYLOAD 30 t VOLUME 40 m³ TRACTOR 250–300 hp Price details Save to compare Summary Order Drag to rotate · Scroll or pinch t"
+ },
+ "normal-TZP-22": {
+  "imgs": [
+   {
+    "src": "loading-tzp-22.webp",
+    "alt": "",
+    "w": 880,
+    "bw": 860,
+    "inStage": true
+   }
+  ],
+  "text": "Loading the 3D engine… 27% ATLANT TZP-22 €32,000 Indicative price, excl. VAT PAYLOAD 16.5 t VOLUME 22 m³ TRACTOR 150–200 hp Price details Save to compare Summary Order Drag to rotate · Scroll or pinch"
+ }
+}

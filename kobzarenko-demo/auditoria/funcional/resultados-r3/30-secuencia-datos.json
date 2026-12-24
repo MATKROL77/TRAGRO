@@ -1,0 +1,6319 @@
+{
+ "p027": {
+  "drag0": {
+   "a0": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 4.083134,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     10.79,
+     11.63,
+     -10.53,
+     2.71,
+     2.1,
+     -0.19
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 12340.800000000047
+   },
+   "a1": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 7.5963340000000015,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     14.83,
+     13.51,
+     -0.48,
+     2.46,
+     2.07,
+     -0.19
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 23902
+   },
+   "a2": {
+    "state": "playing",
+    "phase": "stage2",
+    "time": 9.779534000000004,
+    "duration": 21.3,
+    "hud": "Stage 2: the front wall pushes the rest out · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     14.73,
+     13.61,
+     0.25,
+     2.46,
+     2.07,
+     -0.19
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 26074.300000000047
+   },
+   "wall": 13.7335,
+   "adv": 5.696400000000003
+  },
+  "drag1": {
+   "a0": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 4.2332000000000045,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     10.8,
+     11.71,
+     -10.62,
+     2.66,
+     2.09,
+     -0.19
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 33607.30000000005
+   },
+   "a1": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 7.746400000000003,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     14.87,
+     13.6,
+     -0.48,
+     2.4,
+     2.07,
+     -0.19
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 45278.69999999995
+   },
+   "a2": {
+    "state": "playing",
+    "phase": "stage2",
+    "time": 9.996400000000005,
+    "duration": 21.3,
+    "hud": "Stage 2: the front wall pushes the rest out · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     14.78,
+     13.69,
+     0.25,
+     2.4,
+     2.07,
+     -0.19
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 47536
+   },
+   "wall": 13.928699999999953,
+   "adv": 5.7632
+  },
+  "drag2": {
+   "a0": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 4.249799999999996,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     10.8,
+     11.71,
+     -10.63,
+     2.65,
+     2.09,
+     -0.19
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 53305.10000000009
+   },
+   "a1": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 7.746499999999996,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     14.87,
+     13.6,
+     -0.48,
+     2.4,
+     2.07,
+     -0.19
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 65012.30000000005
+   },
+   "a2": {
+    "state": "playing",
+    "phase": "stage2",
+    "time": 9.963100000000003,
+    "duration": 21.3,
+    "hud": "Stage 2: the front wall pushes the rest out · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     14.78,
+     13.69,
+     0.25,
+     2.4,
+     2.07,
+     -0.19
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 67275.90000000014
+   },
+   "wall": 13.970800000000047,
+   "adv": 5.7133000000000065
+  },
+  "menú Cameras → Inside": {
+   "s0": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 3.4998999999999945,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     10.73,
+     11.35,
+     -10.2,
+     2.91,
+     2.12,
+     -0.19
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 72328.30000000005
+   },
+   "s1": {
+    "state": "playing",
+    "phase": "stage2",
+    "time": 11.7996,
+    "duration": 21.3,
+    "hud": "Stage 2: the front wall pushes the rest out · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     -3.3,
+     4.27,
+     -0.45,
+     0.96,
+     2.27,
+     0
+    ],
+    "preset": "inside",
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 80509.40000000014
+   }
+  },
+  "tecla 3": {
+   "s0": {
+    "state": "playing",
+    "phase": "stage2",
+    "time": 15.216100000000003,
+    "duration": 21.3,
+    "hud": "Stage 2: the front wall pushes the rest out · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     -3.3,
+     4.27,
+     -0.45,
+     0.96,
+     2.27,
+     0
+    ],
+    "preset": "inside",
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 83882.5
+   },
+   "s1": {
+    "state": "playing",
+    "phase": "returning",
+    "time": 17.5826,
+    "duration": 21.3,
+    "hud": "Front wall and floor return · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     -17.35,
+     5.42,
+     -10.24,
+     3.54,
+     -0.15,
+     1.83
+    ],
+    "preset": "rear",
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 86295.90000000014
+   }
+  },
+  "menú Cameras → Top": {
+   "s0": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 3.233134000000006,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     6.45,
+     11.84,
+     -10.14,
+     3.02,
+     1.88,
+     0.06
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 91383.80000000005
+   },
+   "s1": {
+    "state": "playing",
+    "phase": "stage2",
+    "time": 11.182834,
+    "duration": 21.3,
+    "hud": "Stage 2: the front wall pushes the rest out · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     -7.28,
+     28.57,
+     -19.46,
+     2.93,
+     0.72,
+     -0.26
+    ],
+    "preset": "top",
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 99343
+   }
+  },
+  "rueda del mouse": {
+   "s0": {
+    "state": "playing",
+    "phase": "stage2",
+    "time": 13.482733999999994,
+    "duration": 21.3,
+    "hud": "Stage 2: the front wall pushes the rest out · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     -7.28,
+     28.57,
+     -19.46,
+     2.93,
+     0.72,
+     -0.26
+    ],
+    "preset": "top",
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 101613.69999999995
+   },
+   "s1": {
+    "state": "playing",
+    "phase": "returning",
+    "time": 17.399234,
+    "duration": 21.3,
+    "hud": "Front wall and floor return · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     -6.77,
+     27.17,
+     -18.5,
+     2.93,
+     0.72,
+     -0.26
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 105533.69999999995
+   }
+  },
+  "flechas con foco en el 3D": {
+   "s0": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 3.1664999999999996,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     4.38,
+     12.02,
+     -10.16,
+     3.05,
+     1.76,
+     0.18
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 110395.69999999995
+   },
+   "s1": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 7.999600000000006,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     11.09,
+     13.45,
+     -12.64,
+     1.34,
+     1.95,
+     -0.17
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 115270.6000000001
+   }
+  },
+  "Dimensions (D)": {
+   "s0": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 8.349600000000006,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     11.1,
+     13.59,
+     -12.8,
+     1.23,
+     1.94,
+     -0.17
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 115615.19999999995
+   },
+   "s1": {
+    "state": "idle",
+    "phase": "idle",
+    "time": 0,
+    "duration": 21.3,
+    "hud": null,
+    "btn": "See it in action",
+    "pose": [
+     9.28,
+     21.12,
+     -18.2,
+     4,
+     1.46,
+     -0.58
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 118909.19999999995
+   }
+  },
+  "Key features (H)": {
+   "s0": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 3.1998340000000027,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     5.45,
+     11.94,
+     -10.15,
+     3.03,
+     1.82,
+     0.12
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 122746.69999999995
+   },
+   "s1": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 5.983033999999999,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     10.95,
+     12.54,
+     -11.58,
+     2.04,
+     2.03,
+     -0.18
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 125559.19999999995
+   }
+  },
+  "corta: botón Stop": {
+   "s0": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 2.733212,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     -11.72,
+     8.38,
+     -10.52,
+     3.1,
+     0.82,
+     1.12
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 130852.30000000005
+   },
+   "s1": {
+    "state": "idle",
+    "phase": "idle",
+    "time": 0,
+    "duration": 21.3,
+    "hud": null,
+    "btn": "See it in action",
+    "pose": [
+     9.28,
+     21.12,
+     -18.2,
+     4,
+     1.46,
+     -0.58
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 136096
+   }
+  },
+  "corta: Escape": {
+   "s0": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 2.7331999999999828,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     -11.72,
+     8.38,
+     -10.52,
+     3.1,
+     0.82,
+     1.12
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 140252.90000000014
+   },
+   "s1": {
+    "state": "idle",
+    "phase": "idle",
+    "time": 0,
+    "duration": 21.3,
+    "hud": null,
+    "btn": "See it in action",
+    "pose": [
+     9.28,
+     21.12,
+     -18.2,
+     4,
+     1.46,
+     -0.58
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 142368.69999999995
+   }
+  },
+  "corta: cambiar de escena (Studio)": {
+   "s0": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 2.7332000000000116,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     -11.72,
+     8.38,
+     -10.52,
+     3.1,
+     0.82,
+     1.12
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 146529.6000000001
+   },
+   "s1": {
+    "state": "idle",
+    "phase": "idle",
+    "time": 0,
+    "duration": 21.3,
+    "hud": null,
+    "btn": "See it in action",
+    "pose": [
+     9.28,
+     21.12,
+     -18.2,
+     4,
+     1.46,
+     -0.58
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 151708.69999999995
+   }
+  },
+  "corta: cambiar de paso": {
+   "s0": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 2.6165,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     -15.13,
+     6.48,
+     -10.62,
+     3.1,
+     0.62,
+     1.32
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 155499.5
+   },
+   "s1": {
+    "state": "idle",
+    "phase": "idle",
+    "time": 0,
+    "duration": 21.3,
+    "hud": null,
+    "btn": "See it in action",
+    "pose": [
+     3.58,
+     3.47,
+     -25.82,
+     3.58,
+     1.21,
+     -0.04
+    ],
+    "preset": "side",
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 159031.90000000014
+   }
+  },
+  "corta: cambiar una opción": {
+   "s0": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 2.5831000000000053,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     -15.91,
+     6.03,
+     -10.64,
+     3.1,
+     0.58,
+     1.36
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 162816.19999999995
+   },
+   "s1": {
+    "state": "idle",
+    "phase": "idle",
+    "time": 0,
+    "duration": 21.3,
+    "hud": null,
+    "btn": "See it in action",
+    "pose": [
+     3.58,
+     3.66,
+     -25.82,
+     3.58,
+     1.4,
+     -0.03
+    ],
+    "preset": "side",
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 166540.40000000014
+   }
+  },
+  "corta: tecla A": {
+   "s0": {
+    "state": "playing",
+    "phase": "stage1",
+    "time": 2.616599999999977,
+    "duration": 21.3,
+    "hud": "Stage 1: front wall and floor push the load · 47 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "btn": "Stop",
+    "pose": [
+     -16.14,
+     7.03,
+     -11.39,
+     3.14,
+     0.8,
+     1.27
+    ],
+    "preset": null,
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 170286
+   },
+   "s1": {
+    "state": "idle",
+    "phase": "idle",
+    "time": 0,
+    "duration": 21.3,
+    "hud": null,
+    "btn": "See it in action",
+    "pose": [
+     3.58,
+     3.66,
+     -25.82,
+     3.58,
+     1.4,
+     -0.03
+    ],
+    "preset": "side",
+    "free": [
+     0,
+     290,
+     1020,
+     699
+    ],
+    "wall": 172365.40000000014
+   }
+  },
+  "girando": {
+   "n": 9,
+   "last": {
+    "at": 67.782,
+    "state": "done",
+    "time": 21.3,
+    "phase": "done",
+    "hud": "Unloaded without tipping · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence"
+   },
+   "phases": [
+    "opening",
+    "stage1",
+    "stage2",
+    "returning",
+    "done"
+   ],
+   "huds": [
+    "The tailgate opens · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "Stage 2: the front wall pushes the rest out · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "Front wall and floor return · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "Unloaded without tipping · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence"
+   ]
+  }
+ },
+ "unidades": {
+  "tailgate": {
+   "duration": 21.3,
+   "huds": [
+    "The tailgate opens · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "Stage 1: front wall and floor push the load · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "Stage 2: the front wall pushes the rest out · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "Front wall and floor return · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence",
+    "Unloaded without tipping · 40 m³ Hydraulically opened tailgate · Horizontal unloading in two stages Illustrative sequence"
+   ],
+   "phases": [
+    "opening",
+    "stage1",
+    "stage2",
+    "returning",
+    "done"
+   ],
+   "end": "done",
+   "secs": 21.945,
+   "d0keys": [
+    "ground",
+    "horizon",
+    "trailer",
+    "tractor",
+    "shaft",
+    "dims",
+    "contact",
+    "media",
+    "state",
+    "tier",
+    "frames",
+    "gpu",
+    "action",
+    "travel",
+    "trailerPts",
+    "tractorPts",
+    "shadowInfo",
+    "render",
+    "frame"
+   ],
+   "dbgFirst": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:h",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:3"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:tailgate"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "10"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "playing",
+     "opening",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "0.00",
+     "0.00",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "887,562",
+     "867,532",
+     "848,504",
+     "898,484",
+     "877,456",
+     "857,431",
+     "910,400",
+     "887,376",
+     "867,354",
+     "820,563",
+     "803,533",
+     "787,505",
+     "830,485",
+     "811,457",
+     "795,432",
+     "839,402",
+     "820,377",
+     "803,355",
+     "753,565",
+     "739,534",
+     "726,506",
+     "761,486",
+     "746,458",
+     "732,433",
+     "768,403",
+     "753,378",
+     "738,356",
+     "686,566",
+     "675,536",
+     "665,508",
+     "692,488",
+     "680,460",
+     "669,434",
+     "697,404",
+     "685,379",
+     "673,357",
+     "619,568",
+     "611,537",
+     "603,509",
+     "622,489",
+     "613,461",
+     "606,435",
+     "625,405",
+     "616,380",
+     "608,358",
+     "551,570",
+     "546,538",
+     "541,510",
+     "552,490",
+     "547,462",
+     "542,437",
+     "553,406",
+     "548,382",
+     "543,359",
+     "483,571",
+     "481,540",
+     "479,511",
+     "482,492",
+     "480,464",
+     "478,438",
+     "481,408",
+     "479,383",
+     "477,360",
+     "414,573",
+     "416,541",
+     "417,513",
+     "412,493",
+     "413,465",
+     "414,439",
+     "408,409",
+     "410,384",
+     "412,361",
+     "346,574",
+     "350,543",
+     "354,514",
+     "341,495",
+     "346,466",
+     "350,440",
+     "335,410",
+     "341,385",
+     "345,362"
+    ],
+    "tractorPts": [
+     "236,584",
+     "246,550",
+     "256,518",
+     "228,509",
+     "239,477",
+     "249,449",
+     "220,429",
+     "231,401",
+     "242,375",
+     "132,587",
+     "148,552",
+     "162,520",
+     "121,511",
+     "138,479",
+     "153,450",
+     "110,431",
+     "127,403",
+     "143,377",
+     "27,589",
+     "49,554",
+     "68,522",
+     "13,513",
+     "36,481",
+     "56,452",
+     "-1,433",
+     "22,404",
+     "44,379",
+     "-78,591",
+     "-51,556",
+     "-27,524",
+     "-95,516",
+     "-67,483",
+     "-41,454",
+     "-113,435",
+     "-83,406",
+     "-56,380"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:0",
+     "sun:49.7,59.6,18.2",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:68",
+     "triangles:90832"
+    ],
+    "frame": [
+     "calls:68",
+     "triangles:90832"
+    ]
+   },
+   "dbgMid": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:h",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:23"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:tailgate"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "30"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "playing",
+     "stage1",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "0.00",
+     "0.00",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "831,492",
+     "778,461",
+     "728,432",
+     "844,416",
+     "789,387",
+     "737,359",
+     "859,334",
+     "800,306",
+     "746,281",
+     "783,517",
+     "731,484",
+     "682,454",
+     "795,440",
+     "740,409",
+     "688,380",
+     "808,356",
+     "750,327",
+     "696,300",
+     "733,543",
+     "681,509",
+     "632,477",
+     "743,465",
+     "688,433",
+     "637,402",
+     "754,380",
+     "696,349",
+     "643,321",
+     "681,571",
+     "629,535",
+     "580,501",
+     "688,492",
+     "634,457",
+     "583,425",
+     "697,406",
+     "640,373",
+     "587,342",
+     "624,601",
+     "573,562",
+     "526,527",
+     "630,521",
+     "576,484",
+     "526,450",
+     "636,433",
+     "579,398",
+     "527,366",
+     "565,632",
+     "514,592",
+     "468,554",
+     "568,551",
+     "515,512",
+     "466,476",
+     "571,462",
+     "515,424",
+     "464,390",
+     "502,666",
+     "452,622",
+     "406,582",
+     "501,584",
+     "449,542",
+     "402,503",
+     "501,493",
+     "446,453",
+     "396,416",
+     "434,702",
+     "386,655",
+     "341,613",
+     "430,619",
+     "380,574",
+     "333,532",
+     "426,526",
+     "373,483",
+     "324,444",
+     "362,740",
+     "315,690",
+     "272,645",
+     "354,656",
+     "305,608",
+     "260,564",
+     "345,562",
+     "294,516",
+     "248,474"
+    ],
+    "tractorPts": [
+     "242,816",
+     "194,756",
+     "151,701",
+     "227,736",
+     "178,677",
+     "134,624",
+     "211,647",
+     "160,589",
+     "115,538",
+     "111,885",
+     "68,819",
+     "29,759",
+     "88,805",
+     "44,739",
+     "4,680",
+     "63,714",
+     "17,650",
+     "-23,592",
+     "-35,963",
+     "-73,889",
+     "-107,822",
+     "-68,882",
+     "-106,808",
+     "-140,742",
+     "-106,791",
+     "-144,718",
+     "-178,653",
+     "-200,1052",
+     "-231,968",
+     "-258,893",
+     "-246,971",
+     "-276,886",
+     "-302,812",
+     "-299,879",
+     "-327,795",
+     "-352,721"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:0",
+     "sun:49.7,59.6,18.2",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:69",
+     "triangles:92572"
+    ],
+    "frame": [
+     "calls:69",
+     "triangles:92572"
+    ]
+   },
+   "dbgLast": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:h",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:53"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:tailgate"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "60"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "playing",
+     "returning",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "0.00",
+     "0.00",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "700,509",
+     "673,502",
+     "647,496",
+     "702,456",
+     "674,451",
+     "648,446",
+     "703,402",
+     "676,398",
+     "649,395",
+     "667,513",
+     "641,506",
+     "615,500",
+     "669,459",
+     "642,454",
+     "616,449",
+     "670,404",
+     "643,401",
+     "617,397",
+     "633,517",
+     "607,510",
+     "582,504",
+     "634,462",
+     "608,457",
+     "583,452",
+     "635,407",
+     "608,403",
+     "583,399",
+     "598,522",
+     "572,515",
+     "548,508",
+     "599,466",
+     "573,460",
+     "548,455",
+     "599,409",
+     "573,405",
+     "548,401",
+     "561,526",
+     "536,519",
+     "512,512",
+     "562,470",
+     "536,464",
+     "512,458",
+     "562,412",
+     "537,408",
+     "512,404",
+     "523,531",
+     "499,523",
+     "476,516",
+     "523,473",
+     "499,467",
+     "475,462",
+     "524,415",
+     "499,410",
+     "475,406",
+     "484,536",
+     "460,528",
+     "438,521",
+     "484,477",
+     "460,471",
+     "437,465",
+     "483,417",
+     "459,413",
+     "436,409",
+     "443,541",
+     "420,533",
+     "398,525",
+     "442,481",
+     "419,475",
+     "397,469",
+     "442,420",
+     "418,416",
+     "396,411",
+     "400,547",
+     "378,538",
+     "358,530",
+     "399,486",
+     "377,479",
+     "356,472",
+     "398,423",
+     "376,418",
+     "355,414"
+    ],
+    "tractorPts": [
+     "331,560",
+     "309,550",
+     "288,541",
+     "330,501",
+     "307,492",
+     "287,485",
+     "328,440",
+     "306,434",
+     "285,428",
+     "261,569",
+     "240,559",
+     "221,549",
+     "258,508",
+     "238,499",
+     "219,491",
+     "256,445",
+     "235,439",
+     "216,433",
+     "185,579",
+     "167,568",
+     "150,557",
+     "182,516",
+     "164,506",
+     "147,498",
+     "179,451",
+     "160,444",
+     "143,438",
+     "105,589",
+     "89,577",
+     "74,566",
+     "101,524",
+     "85,514",
+     "70,505",
+     "96,457",
+     "81,450",
+     "66,443"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:0",
+     "sun:49.7,59.6,18.2",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:70",
+     "triangles:92052"
+    ],
+    "frame": [
+     "calls:70",
+     "triangles:92052"
+    ]
+   }
+  },
+  "reloading_auger": {
+   "duration": 21.3,
+   "huds": [
+    "A truck pulls up alongside · the slide gate opens · 40 m³ Ø 500 mm auger · 4.5 m unloading height · 6 t/min Illustrative sequence",
+    "Stage 1: wall and floor feed the auger · 40 m³ Ø 500 mm auger · 4.5 m unloading height · 6 t/min Illustrative sequence",
+    "Stage 2: the auger loads the truck · 40 m³ Ø 500 mm auger · 4.5 m unloading height · 6 t/min Illustrative sequence",
+    "Front wall and floor return · 40 m³ Ø 500 mm auger · 4.5 m unloading height · 6 t/min Illustrative sequence",
+    "Truck loaded · 40 m³ Ø 500 mm auger · 4.5 m unloading height · 6 t/min Illustrative sequence"
+   ],
+   "phases": [
+    "opening",
+    "stage1",
+    "stage2",
+    "returning",
+    "done"
+   ],
+   "end": "done",
+   "secs": 20.679,
+   "d0keys": [
+    "ground",
+    "horizon",
+    "trailer",
+    "tractor",
+    "shaft",
+    "dims",
+    "contact",
+    "media",
+    "state",
+    "tier",
+    "frames",
+    "gpu",
+    "action",
+    "travel",
+    "trailerPts",
+    "tractorPts",
+    "shadowInfo",
+    "render",
+    "frame"
+   ],
+   "dbgFirst": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:h",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [
+     "shaft:frame:v",
+     "shaft:steel:v",
+     "shaft:hitched:v",
+     "shaft:parked:h"
+    ],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:4"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:reloading_auger"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "11"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "playing",
+     "opening",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "0.00",
+     "0.00",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "594,527",
+     "599,503",
+     "603,479",
+     "596,488",
+     "601,464",
+     "606,440",
+     "599,447",
+     "604,423",
+     "608,400",
+     "556,523",
+     "561,498",
+     "566,475",
+     "557,484",
+     "563,459",
+     "568,436",
+     "558,442",
+     "564,418",
+     "569,395",
+     "518,518",
+     "524,494",
+     "530,471",
+     "518,479",
+     "524,455",
+     "530,432",
+     "518,438",
+     "525,414",
+     "531,391",
+     "480,514",
+     "487,490",
+     "494,467",
+     "479,475",
+     "486,451",
+     "493,428",
+     "478,433",
+     "486,410",
+     "493,387",
+     "442,509",
+     "450,486",
+     "458,463",
+     "441,470",
+     "449,447",
+     "456,424",
+     "439,429",
+     "447,406",
+     "455,383",
+     "405,505",
+     "414,481",
+     "422,459",
+     "402,466",
+     "411,443",
+     "420,420",
+     "399,425",
+     "409,402",
+     "417,379",
+     "368,501",
+     "378,477",
+     "386,455",
+     "365,462",
+     "374,438",
+     "383,416",
+     "361,421",
+     "370,398",
+     "380,376",
+     "332,496",
+     "342,473",
+     "351,451",
+     "327,457",
+     "337,434",
+     "347,412",
+     "322,416",
+     "333,394",
+     "343,372",
+     "295,492",
+     "306,469",
+     "316,447",
+     "290,453",
+     "301,430",
+     "311,408",
+     "284,412",
+     "295,389",
+     "306,368"
+    ],
+    "tractorPts": [
+     "240,490",
+     "253,465",
+     "265,441",
+     "234,456",
+     "247,432",
+     "260,408",
+     "228,421",
+     "241,397",
+     "254,374",
+     "190,484",
+     "204,459",
+     "217,436",
+     "183,450",
+     "197,426",
+     "210,403",
+     "175,416",
+     "190,391",
+     "204,368",
+     "140,478",
+     "155,454",
+     "169,430",
+     "132,445",
+     "147,420",
+     "161,397",
+     "123,410",
+     "138,386",
+     "153,363",
+     "90,472",
+     "106,448",
+     "121,425",
+     "81,439",
+     "97,415",
+     "113,392",
+     "71,404",
+     "88,380",
+     "104,358"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:0",
+     "sun:49.8,59.6,15.6",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:89",
+     "triangles:120322"
+    ],
+    "frame": [
+     "calls:89",
+     "triangles:120322"
+    ]
+   },
+   "dbgMid": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:v",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [
+     "shaft:frame:v",
+     "shaft:steel:v",
+     "shaft:hitched:v",
+     "shaft:parked:h"
+    ],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:26"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:reloading_auger"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "33"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "playing",
+     "stage2",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "0.00",
+     "0.00",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "778,525",
+     "758,486",
+     "738,450",
+     "790,469",
+     "768,431",
+     "748,394",
+     "803,409",
+     "780,370",
+     "758,334",
+     "724,535",
+     "705,496",
+     "686,459",
+     "733,479",
+     "713,440",
+     "694,403",
+     "744,419",
+     "722,380",
+     "702,343",
+     "668,545",
+     "651,505",
+     "634,468",
+     "675,489",
+     "657,450",
+     "639,412",
+     "683,429",
+     "664,389",
+     "645,352",
+     "612,555",
+     "596,515",
+     "581,477",
+     "617,500",
+     "600,459",
+     "584,421",
+     "622,439",
+     "604,399",
+     "587,361",
+     "555,565",
+     "540,524",
+     "527,486",
+     "557,510",
+     "542,469",
+     "527,431",
+     "559,450",
+     "543,409",
+     "528,370",
+     "497,576",
+     "484,534",
+     "472,495",
+     "497,521",
+     "483,479",
+     "470,440",
+     "496,460",
+     "482,419",
+     "468,380",
+     "438,587",
+     "427,545",
+     "416,505",
+     "435,532",
+     "423,489",
+     "412,450",
+     "431,471",
+     "419,429",
+     "408,389",
+     "379,597",
+     "369,555",
+     "360,515",
+     "372,543",
+     "363,500",
+     "353,459",
+     "366,482",
+     "355,439",
+     "346,399",
+     "318,609",
+     "310,565",
+     "303,524",
+     "309,554",
+     "301,510",
+     "293,469",
+     "299,493",
+     "291,449",
+     "283,409"
+    ],
+    "tractorPts": [
+     "226,632",
+     "220,584",
+     "215,539",
+     "214,586",
+     "209,537",
+     "204,492",
+     "201,535",
+     "196,486",
+     "191,441",
+     "136,649",
+     "133,600",
+     "131,554",
+     "120,602",
+     "118,553",
+     "116,506",
+     "103,551",
+     "102,502",
+     "100,455",
+     "44,666",
+     "45,615",
+     "45,568",
+     "25,619",
+     "26,568",
+     "27,521",
+     "3,569",
+     "5,518",
+     "7,470",
+     "-50,683",
+     "-46,631",
+     "-43,583",
+     "-74,637",
+     "-69,585",
+     "-65,536",
+     "-100,586",
+     "-94,534",
+     "-89,485"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:0",
+     "sun:49.8,59.6,15.6",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:89",
+     "triangles:120374"
+    ],
+    "frame": [
+     "calls:89",
+     "triangles:120374"
+    ]
+   },
+   "dbgLast": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:h",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [
+     "shaft:frame:v",
+     "shaft:steel:v",
+     "shaft:hitched:v",
+     "shaft:parked:h"
+    ],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:55"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:reloading_auger"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "63"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "done",
+     "done",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "0.00",
+     "0.00",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "731,529",
+     "702,522",
+     "675,515",
+     "733,470",
+     "704,465",
+     "677,459",
+     "735,410",
+     "706,406",
+     "678,402",
+     "696,534",
+     "668,527",
+     "641,520",
+     "698,474",
+     "670,468",
+     "643,463",
+     "700,413",
+     "671,408",
+     "644,405",
+     "660,539",
+     "633,532",
+     "606,524",
+     "662,478",
+     "634,472",
+     "607,466",
+     "663,415",
+     "635,411",
+     "608,407",
+     "623,544",
+     "596,536",
+     "570,529",
+     "624,482",
+     "596,476",
+     "571,470",
+     "625,418",
+     "597,414",
+     "571,410",
+     "584,550",
+     "557,542",
+     "532,534",
+     "585,486",
+     "558,480",
+     "533,474",
+     "585,421",
+     "558,417",
+     "533,412",
+     "543,555",
+     "518,547",
+     "493,539",
+     "544,491",
+     "518,484",
+     "493,477",
+     "544,424",
+     "518,420",
+     "493,415",
+     "501,561",
+     "476,552",
+     "453,544",
+     "501,495",
+     "476,488",
+     "452,481",
+     "501,428",
+     "476,423",
+     "452,418",
+     "457,567",
+     "433,558",
+     "411,549",
+     "457,500",
+     "432,493",
+     "410,486",
+     "456,431",
+     "432,426",
+     "409,421",
+     "412,574",
+     "388,564",
+     "367,555",
+     "411,505",
+     "387,497",
+     "365,490",
+     "410,434",
+     "386,429",
+     "364,424"
+    ],
+    "tractorPts": [
+     "341,589",
+     "317,577",
+     "296,567",
+     "339,527",
+     "316,518",
+     "294,509",
+     "337,465",
+     "314,458",
+     "292,451",
+     "267,599",
+     "246,587",
+     "226,576",
+     "265,536",
+     "244,526",
+     "224,517",
+     "263,471",
+     "241,464",
+     "221,456",
+     "189,610",
+     "170,597",
+     "153,585",
+     "186,545",
+     "167,534",
+     "149,524",
+     "183,478",
+     "164,470",
+     "146,462",
+     "106,622",
+     "90,608",
+     "75,595",
+     "102,554",
+     "86,543",
+     "70,533",
+     "98,485",
+     "81,477",
+     "66,469"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:0",
+     "sun:49.8,59.6,15.6",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:89",
+     "triangles:119466"
+    ],
+    "frame": [
+     "calls:89",
+     "triangles:119466"
+    ]
+   }
+  },
+  "manure_spreader": {
+   "duration": 21.3,
+   "huds": [
+    "The slide gate opens · the beaters start · 40 m³ Spreading width up to 18 m · Tractor PTO 540 rpm Illustrative sequence",
+    "Stage 1: spreading on the move · 40 m³ Spreading width up to 18 m · Tractor PTO 540 rpm Illustrative sequence",
+    "Stage 2: the front wall feeds the beaters · 40 m³ Spreading width up to 18 m · Tractor PTO 540 rpm Illustrative sequence",
+    "Front wall and floor return · 40 m³ Spreading width up to 18 m · Tractor PTO 540 rpm Illustrative sequence",
+    "Spreading complete · 40 m³ Spreading width up to 18 m · Tractor PTO 540 rpm Illustrative sequence"
+   ],
+   "phases": [
+    "opening",
+    "stage1",
+    "stage2",
+    "returning",
+    "done"
+   ],
+   "end": "done",
+   "secs": 20.938,
+   "d0keys": [
+    "ground",
+    "horizon",
+    "trailer",
+    "tractor",
+    "shaft",
+    "dims",
+    "contact",
+    "media",
+    "state",
+    "tier",
+    "frames",
+    "gpu",
+    "action",
+    "travel",
+    "trailerPts",
+    "tractorPts",
+    "shadowInfo",
+    "render",
+    "frame"
+   ],
+   "dbgFirst": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:h",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [
+     "shaft:frame:v",
+     "shaft:steel:v",
+     "shaft:hitched:v",
+     "shaft:parked:h"
+    ],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:4"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:manure_spreader"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "11"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "playing",
+     "opening",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "0.00",
+     "0.00",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "729,674",
+     "807,652",
+     "879,632",
+     "735,535",
+     "815,519",
+     "888,505",
+     "741,389",
+     "823,380",
+     "897,372",
+     "650,643",
+     "727,624",
+     "797,606",
+     "653,513",
+     "732,499",
+     "804,487",
+     "657,376",
+     "737,369",
+     "810,362",
+     "581,615",
+     "656,599",
+     "725,584",
+     "582,493",
+     "659,482",
+     "730,471",
+     "584,366",
+     "662,359",
+     "734,353",
+     "520,592",
+     "593,577",
+     "661,563",
+     "520,477",
+     "595,466",
+     "664,456",
+     "521,356",
+     "597,351",
+     "667,346",
+     "466,570",
+     "538,557",
+     "604,545",
+     "465,462",
+     "538,452",
+     "605,444",
+     "465,348",
+     "539,343",
+     "607,339",
+     "418,551",
+     "488,540",
+     "552,529",
+     "417,448",
+     "487,440",
+     "553,432",
+     "415,341",
+     "487,336",
+     "554,332",
+     "375,534",
+     "442,524",
+     "505,514",
+     "373,436",
+     "441,429",
+     "505,422",
+     "370,334",
+     "440,330",
+     "505,327",
+     "336,519",
+     "402,509",
+     "463,500",
+     "333,425",
+     "400,419",
+     "462,412",
+     "330,329",
+     "398,325",
+     "461,321",
+     "301,505",
+     "364,496",
+     "424,488",
+     "297,416",
+     "362,410",
+     "423,404",
+     "294,323",
+     "360,320",
+     "421,317"
+    ],
+    "tractorPts": [
+     "249,492",
+     "315,484",
+     "377,476",
+     "245,413",
+     "312,407",
+     "375,401",
+     "241,331",
+     "309,328",
+     "373,324",
+     "210,477",
+     "273,469",
+     "333,462",
+     "206,402",
+     "270,396",
+     "331,391",
+     "202,325",
+     "267,322",
+     "329,318",
+     "175,463",
+     "236,456",
+     "294,449",
+     "171,392",
+     "233,387",
+     "292,382",
+     "167,319",
+     "229,316",
+     "289,313",
+     "144,450",
+     "203,444",
+     "259,438",
+     "140,383",
+     "199,378",
+     "256,374",
+     "135,313",
+     "196,311",
+     "253,308"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:0",
+     "sun:53.6,59.6,18.2",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:75",
+     "triangles:96010"
+    ],
+    "frame": [
+     "calls:75",
+     "triangles:96010"
+    ]
+   },
+   "dbgMid": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:v",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [
+     "shaft:frame:v",
+     "shaft:steel:v",
+     "shaft:hitched:v",
+     "shaft:parked:h"
+    ],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:26"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:manure_spreader"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "33"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "playing",
+     "stage2",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "9.92",
+     "-3.38",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "841,484",
+     "789,454",
+     "740,426",
+     "855,409",
+     "800,381",
+     "749,354",
+     "870,329",
+     "812,302",
+     "759,277",
+     "792,509",
+     "740,478",
+     "692,448",
+     "804,434",
+     "750,404",
+     "699,376",
+     "817,352",
+     "760,323",
+     "707,297",
+     "741,537",
+     "689,503",
+     "641,472",
+     "751,460",
+     "697,428",
+     "646,398",
+     "762,377",
+     "705,346",
+     "652,318",
+     "686,566",
+     "635,530",
+     "587,497",
+     "694,488",
+     "640,454",
+     "590,422",
+     "702,403",
+     "646,371",
+     "594,341",
+     "628,596",
+     "577,559",
+     "530,524",
+     "633,518",
+     "580,481",
+     "531,448",
+     "639,431",
+     "583,397",
+     "532,365",
+     "565,629",
+     "516,589",
+     "470,552",
+     "568,549",
+     "516,510",
+     "468,475",
+     "571,461",
+     "516,424",
+     "466,390",
+     "499,664",
+     "451,621",
+     "406,582",
+     "499,583",
+     "448,542",
+     "401,503",
+     "498,494",
+     "445,454",
+     "396,418",
+     "429,701",
+     "381,656",
+     "337,614",
+     "424,619",
+     "375,575",
+     "329,534",
+     "420,528",
+     "368,486",
+     "320,447",
+     "353,741",
+     "307,692",
+     "265,647",
+     "344,658",
+     "297,611",
+     "253,567",
+     "335,566",
+     "285,520",
+     "240,478"
+    ],
+    "tractorPts": [
+     "234,816",
+     "187,757",
+     "145,703",
+     "219,737",
+     "171,679",
+     "127,627",
+     "202,650",
+     "153,593",
+     "108,542",
+     "104,885",
+     "62,819",
+     "23,760",
+     "81,806",
+     "38,740",
+     "-1,682",
+     "55,716",
+     "11,653",
+     "-29,596",
+     "-41,962",
+     "-78,889",
+     "-111,823",
+     "-74,882",
+     "-111,809",
+     "-145,744",
+     "-111,792",
+     "-148,720",
+     "-182,656",
+     "-204,1049",
+     "-234,966",
+     "-261,892",
+     "-250,969",
+     "-279,886",
+     "-305,813",
+     "-302,879",
+     "-329,796",
+     "-354,723"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:0",
+     "sun:53.6,59.6,18.2",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:75",
+     "triangles:95478"
+    ],
+    "frame": [
+     "calls:75",
+     "triangles:95478"
+    ]
+   },
+   "dbgLast": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:h",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [
+     "shaft:frame:v",
+     "shaft:steel:v",
+     "shaft:hitched:v",
+     "shaft:parked:h"
+    ],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:55"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:manure_spreader"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "63"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "done",
+     "done",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "18.00",
+     "-3.81",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "646,508",
+     "623,502",
+     "602,496",
+     "647,461",
+     "624,456",
+     "602,452",
+     "648,413",
+     "625,409",
+     "603,406",
+     "615,511",
+     "592,506",
+     "571,500",
+     "615,464",
+     "593,459",
+     "571,454",
+     "616,415",
+     "593,412",
+     "571,408",
+     "582,515",
+     "560,509",
+     "539,504",
+     "582,467",
+     "560,462",
+     "539,457",
+     "583,418",
+     "560,414",
+     "539,410",
+     "548,520",
+     "526,513",
+     "506,507",
+     "548,470",
+     "526,465",
+     "506,460",
+     "548,420",
+     "526,416",
+     "506,413",
+     "513,524",
+     "492,517",
+     "472,511",
+     "513,474",
+     "491,469",
+     "471,463",
+     "513,423",
+     "491,419",
+     "471,415",
+     "476,528",
+     "456,522",
+     "436,515",
+     "476,477",
+     "455,472",
+     "436,467",
+     "476,426",
+     "455,422",
+     "435,418",
+     "439,533",
+     "419,526",
+     "400,519",
+     "438,481",
+     "418,475",
+     "399,470",
+     "438,428",
+     "418,424",
+     "399,420",
+     "400,538",
+     "381,530",
+     "363,523",
+     "399,485",
+     "380,479",
+     "362,473",
+     "398,431",
+     "379,427",
+     "360,423",
+     "359,542",
+     "341,535",
+     "324,528",
+     "358,489",
+     "340,483",
+     "322,477",
+     "357,434",
+     "338,430",
+     "321,425"
+    ],
+    "tractorPts": [
+     "298,554",
+     "279,546",
+     "262,537",
+     "296,502",
+     "278,495",
+     "260,488",
+     "295,449",
+     "276,444",
+     "258,438",
+     "235,562",
+     "218,553",
+     "202,544",
+     "233,509",
+     "216,501",
+     "200,494",
+     "231,454",
+     "214,448",
+     "198,443",
+     "169,570",
+     "154,560",
+     "139,551",
+     "166,515",
+     "151,507",
+     "137,500",
+     "164,459",
+     "148,453",
+     "134,447",
+     "99,579",
+     "86,569",
+     "73,559",
+     "96,522",
+     "82,514",
+     "70,506",
+     "92,465",
+     "79,458",
+     "66,452"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:0",
+     "sun:53.6,59.6,18.2",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:75",
+     "triangles:94918"
+    ],
+    "frame": [
+     "calls:75",
+     "triangles:94918"
+    ]
+   }
+  },
+  "manure_spreader_discs": {
+   "duration": 21.3,
+   "huds": [
+    "The slide gate opens · the discs start · 40 m³ Grazioli spreading discs · Driven by the tractor PTO Illustrative sequence",
+    "Stage 1: spreading on the move · 40 m³ Grazioli spreading discs · Driven by the tractor PTO Illustrative sequence",
+    "Stage 2: the front wall feeds the discs · 40 m³ Grazioli spreading discs · Driven by the tractor PTO Illustrative sequence",
+    "Front wall and floor return · 40 m³ Grazioli spreading discs · Driven by the tractor PTO Illustrative sequence",
+    "Spreading complete · 40 m³ Grazioli spreading discs · Driven by the tractor PTO Illustrative sequence"
+   ],
+   "phases": [
+    "opening",
+    "stage1",
+    "stage2",
+    "returning",
+    "done"
+   ],
+   "end": "done",
+   "secs": 20.939,
+   "d0keys": [
+    "ground",
+    "horizon",
+    "trailer",
+    "tractor",
+    "shaft",
+    "dims",
+    "contact",
+    "media",
+    "state",
+    "tier",
+    "frames",
+    "gpu",
+    "action",
+    "travel",
+    "trailerPts",
+    "tractorPts",
+    "shadowInfo",
+    "render",
+    "frame"
+   ],
+   "dbgFirst": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:h",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [
+     "shaft:frame:v",
+     "shaft:steel:v",
+     "shaft:hitched:v",
+     "shaft:parked:h"
+    ],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:4"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:manure_spreader_discs"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "11"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "playing",
+     "opening",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "0.00",
+     "0.00",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "720,668",
+     "800,648",
+     "873,629",
+     "725,529",
+     "807,515",
+     "881,502",
+     "730,384",
+     "814,376",
+     "890,370",
+     "640,636",
+     "718,619",
+     "790,603",
+     "643,507",
+     "723,495",
+     "796,484",
+     "646,372",
+     "727,366",
+     "802,360",
+     "571,609",
+     "647,594",
+     "717,580",
+     "572,488",
+     "649,478",
+     "721,468",
+     "573,362",
+     "652,357",
+     "725,352",
+     "510,586",
+     "584,572",
+     "652,560",
+     "510,472",
+     "585,463",
+     "655,454",
+     "510,354",
+     "587,349",
+     "657,345",
+     "457,565",
+     "528,553",
+     "595,542",
+     "456,458",
+     "529,449",
+     "596,442",
+     "455,347",
+     "529,342",
+     "598,338",
+     "410,546",
+     "479,536",
+     "543,526",
+     "408,445",
+     "478,438",
+     "544,431",
+     "406,340",
+     "478,336",
+     "544,333",
+     "368,530",
+     "434,520",
+     "497,511",
+     "365,433",
+     "433,427",
+     "497,421",
+     "363,334",
+     "432,331",
+     "497,328",
+     "329,515",
+     "394,506",
+     "455,498",
+     "327,423",
+     "392,417",
+     "454,412",
+     "324,329",
+     "391,326",
+     "453,323",
+     "295,501",
+     "358,493",
+     "417,486",
+     "292,414",
+     "356,409",
+     "416,404",
+     "289,324",
+     "353,321",
+     "414,319"
+    ],
+    "tractorPts": [
+     "247,490",
+     "312,482",
+     "373,475",
+     "243,412",
+     "309,407",
+     "371,402",
+     "240,333",
+     "306,330",
+     "369,327",
+     "211,475",
+     "273,468",
+     "332,462",
+     "207,402",
+     "270,397",
+     "330,393",
+     "203,327",
+     "267,324",
+     "328,322",
+     "179,462",
+     "239,456",
+     "296,450",
+     "175,393",
+     "235,389",
+     "293,385",
+     "171,322",
+     "232,319",
+     "291,317",
+     "150,450",
+     "208,445",
+     "262,440",
+     "146,385",
+     "204,381",
+     "260,377",
+     "142,317",
+     "201,315",
+     "257,313"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:0",
+     "sun:53.4,59.6,18.2",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:79",
+     "triangles:97286"
+    ],
+    "frame": [
+     "calls:79",
+     "triangles:97286"
+    ]
+   },
+   "dbgMid": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:v",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [
+     "shaft:frame:v",
+     "shaft:steel:v",
+     "shaft:hitched:v",
+     "shaft:parked:h"
+    ],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:26"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:manure_spreader_discs"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "33"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "playing",
+     "stage2",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "10.07",
+     "-3.63",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "864,478",
+     "813,448",
+     "765,420",
+     "878,405",
+     "824,376",
+     "774,349",
+     "894,325",
+     "837,298",
+     "785,273",
+     "812,504",
+     "761,472",
+     "714,442",
+     "824,430",
+     "771,399",
+     "722,370",
+     "838,348",
+     "782,320",
+     "730,293",
+     "757,531",
+     "707,498",
+     "660,466",
+     "768,456",
+     "715,423",
+     "666,393",
+     "779,373",
+     "724,343",
+     "672,314",
+     "699,560",
+     "649,525",
+     "603,491",
+     "707,484",
+     "655,449",
+     "607,417",
+     "716,400",
+     "662,367",
+     "611,337",
+     "637,591",
+     "588,553",
+     "543,518",
+     "643,513",
+     "592,477",
+     "544,443",
+     "649,428",
+     "595,393",
+     "546,361",
+     "571,624",
+     "523,583",
+     "479,546",
+     "574,545",
+     "524,506",
+     "478,470",
+     "577,458",
+     "525,421",
+     "476,386",
+     "501,659",
+     "454,616",
+     "412,576",
+     "500,579",
+     "452,537",
+     "407,498",
+     "500,491",
+     "449,450",
+     "402,414",
+     "426,696",
+     "381,650",
+     "340,607",
+     "422,615",
+     "375,570",
+     "332,529",
+     "417,525",
+     "368,482",
+     "323,443",
+     "346,736",
+     "303,687",
+     "263,641",
+     "337,654",
+     "292,606",
+     "251,562",
+     "327,563",
+     "280,517",
+     "238,474"
+    ],
+    "tractorPts": [
+     "225,808",
+     "182,748",
+     "143,694",
+     "210,730",
+     "166,671",
+     "126,618",
+     "194,643",
+     "148,586",
+     "107,535",
+     "96,873",
+     "57,807",
+     "22,748",
+     "73,794",
+     "33,729",
+     "-2,671",
+     "47,706",
+     "7,643",
+     "-29,586",
+     "-48,945",
+     "-81,872",
+     "-111,806",
+     "-81,866",
+     "-114,793",
+     "-144,729",
+     "-118,777",
+     "-151,706",
+     "-180,642",
+     "-209,1026",
+     "-235,944",
+     "-258,871",
+     "-254,947",
+     "-279,865",
+     "-301,793",
+     "-306,858",
+     "-328,777",
+     "-349,705"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:0",
+     "sun:53.4,59.6,18.2",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:79",
+     "triangles:96754"
+    ],
+    "frame": [
+     "calls:79",
+     "triangles:96754"
+    ]
+   },
+   "dbgLast": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:h",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [
+     "shaft:frame:v",
+     "shaft:steel:v",
+     "shaft:hitched:v",
+     "shaft:parked:h"
+    ],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:55"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:manure_spreader_discs"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "63"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "done",
+     "done",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "18.00",
+     "-3.81",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "659,506",
+     "636,501",
+     "614,495",
+     "660,460",
+     "637,455",
+     "614,451",
+     "661,412",
+     "637,409",
+     "615,406",
+     "626,510",
+     "603,505",
+     "581,499",
+     "627,463",
+     "604,458",
+     "582,454",
+     "627,415",
+     "604,411",
+     "582,408",
+     "592,515",
+     "569,509",
+     "548,503",
+     "592,466",
+     "570,461",
+     "549,457",
+     "593,417",
+     "570,414",
+     "549,410",
+     "556,519",
+     "535,513",
+     "514,507",
+     "557,470",
+     "535,465",
+     "514,460",
+     "557,420",
+     "535,416",
+     "514,413",
+     "520,523",
+     "499,517",
+     "479,511",
+     "520,473",
+     "499,468",
+     "478,463",
+     "520,423",
+     "498,419",
+     "478,415",
+     "482,528",
+     "461,521",
+     "442,515",
+     "482,477",
+     "461,472",
+     "441,467",
+     "481,426",
+     "461,422",
+     "441,418",
+     "443,533",
+     "423,526",
+     "404,519",
+     "442,481",
+     "422,475",
+     "403,470",
+     "441,429",
+     "421,424",
+     "402,420",
+     "402,538",
+     "383,531",
+     "365,524",
+     "401,485",
+     "382,479",
+     "363,474",
+     "400,432",
+     "381,427",
+     "362,423",
+     "359,543",
+     "341,535",
+     "324,528",
+     "358,489",
+     "340,483",
+     "322,477",
+     "357,435",
+     "338,430",
+     "321,426"
+    ],
+    "tractorPts": [
+     "298,555",
+     "279,546",
+     "262,538",
+     "296,503",
+     "278,495",
+     "260,489",
+     "295,450",
+     "276,444",
+     "258,439",
+     "235,562",
+     "218,553",
+     "202,545",
+     "233,509",
+     "216,501",
+     "200,494",
+     "231,455",
+     "214,449",
+     "198,443",
+     "169,571",
+     "154,561",
+     "139,552",
+     "166,516",
+     "151,508",
+     "137,500",
+     "164,460",
+     "148,454",
+     "134,448",
+     "99,579",
+     "86,569",
+     "73,559",
+     "96,523",
+     "82,514",
+     "70,507",
+     "92,465",
+     "79,459",
+     "66,453"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:0",
+     "sun:53.4,59.6,18.2",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:79",
+     "triangles:96194"
+    ],
+    "frame": [
+     "calls:79",
+     "triangles:96194"
+    ]
+   }
+  },
+  "beet_clamp": {
+   "duration": 21.3,
+   "huds": [
+    "The slide gate opens · the conveyor starts · 40 m³ 900 mm conveyor · Clamps up to 3 m high · Hydraulic drive Illustrative sequence",
+    "Stage 1: wall and floor feed the conveyor · 40 m³ 900 mm conveyor · Clamps up to 3 m high · Hydraulic drive Illustrative sequence",
+    "Stage 2: the conveyor builds the clamp · 40 m³ 900 mm conveyor · Clamps up to 3 m high · Hydraulic drive Illustrative sequence",
+    "Front wall and floor return · 40 m³ 900 mm conveyor · Clamps up to 3 m high · Hydraulic drive Illustrative sequence",
+    "Clamp built · 40 m³ 900 mm conveyor · Clamps up to 3 m high · Hydraulic drive Illustrative sequence"
+   ],
+   "phases": [
+    "opening",
+    "stage1",
+    "stage2",
+    "returning",
+    "done"
+   ],
+   "end": "done",
+   "secs": 22.235,
+   "d0keys": [
+    "ground",
+    "horizon",
+    "trailer",
+    "tractor",
+    "shaft",
+    "dims",
+    "contact",
+    "media",
+    "state",
+    "tier",
+    "frames",
+    "gpu",
+    "action",
+    "travel",
+    "trailerPts",
+    "tractorPts",
+    "shadowInfo",
+    "render",
+    "frame"
+   ],
+   "dbgFirst": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:h",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:3"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:beet_clamp"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "10"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "playing",
+     "opening",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "0.00",
+     "0.00",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "1034,540",
+     "1005,514",
+     "978,490",
+     "1049,462",
+     "1018,438",
+     "990,416",
+     "1065,379",
+     "1033,358",
+     "1003,339",
+     "947,545",
+     "921,518",
+     "898,494",
+     "960,466",
+     "933,442",
+     "908,420",
+     "973,382",
+     "945,361",
+     "919,342",
+     "859,550",
+     "837,522",
+     "816,498",
+     "869,470",
+     "846,446",
+     "825,424",
+     "880,386",
+     "855,365",
+     "833,345",
+     "769,554",
+     "751,527",
+     "734,502",
+     "777,475",
+     "757,450",
+     "740,427",
+     "785,390",
+     "765,368",
+     "746,349",
+     "678,559",
+     "663,531",
+     "650,506",
+     "683,479",
+     "668,454",
+     "654,431",
+     "688,394",
+     "672,372",
+     "658,352",
+     "586,564",
+     "575,536",
+     "565,510",
+     "588,483",
+     "577,458",
+     "567,435",
+     "590,398",
+     "579,375",
+     "568,355",
+     "492,569",
+     "485,541",
+     "479,514",
+     "491,488",
+     "484,462",
+     "478,438",
+     "491,402",
+     "484,379",
+     "477,358",
+     "396,574",
+     "394,545",
+     "392,518",
+     "393,493",
+     "391,466",
+     "389,442",
+     "389,406",
+     "387,383",
+     "385,362",
+     "299,580",
+     "301,550",
+     "303,523",
+     "293,497",
+     "295,471",
+     "297,446",
+     "286,410",
+     "289,386",
+     "291,365"
+    ],
+    "tractorPts": [
+     "193,593",
+     "201,560",
+     "207,530",
+     "185,520",
+     "193,490",
+     "200,463",
+     "176,444",
+     "184,416",
+     "192,392",
+     "92,598",
+     "104,565",
+     "115,534",
+     "80,525",
+     "94,494",
+     "106,467",
+     "68,448",
+     "82,420",
+     "95,396",
+     "-12,604",
+     "6,570",
+     "22,539",
+     "-26,530",
+     "-7,499",
+     "10,471",
+     "-41,453",
+     "-21,425",
+     "-3,399",
+     "-116,609",
+     "-94,575",
+     "-73,544",
+     "-134,536",
+     "-109,504",
+     "-87,475",
+     "-152,457",
+     "-126,429",
+     "-103,403"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:1",
+     "sun:49.3,59.6,18.2",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:67",
+     "triangles:93198"
+    ],
+    "frame": [
+     "calls:67",
+     "triangles:93198"
+    ]
+   },
+   "dbgMid": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:h",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:23"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:beet_clamp"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "30"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "playing",
+     "stage1",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "0.00",
+     "0.00",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "983,410",
+     "930,385",
+     "881,361",
+     "1002,333",
+     "947,309",
+     "895,287",
+     "1023,250",
+     "965,228",
+     "910,207",
+     "925,441",
+     "872,413",
+     "823,388",
+     "943,362",
+     "887,336",
+     "835,312",
+     "962,277",
+     "903,253",
+     "849,230",
+     "863,474",
+     "810,444",
+     "761,417",
+     "878,393",
+     "823,366",
+     "771,340",
+     "895,306",
+     "837,280",
+     "782,256",
+     "796,509",
+     "743,477",
+     "694,448",
+     "809,427",
+     "753,397",
+     "702,369",
+     "823,337",
+     "765,309",
+     "711,283",
+     "723,548",
+     "671,513",
+     "623,481",
+     "733,464",
+     "678,431",
+     "628,401",
+     "744,372",
+     "686,341",
+     "633,313",
+     "644,589",
+     "592,552",
+     "545,517",
+     "650,504",
+     "596,468",
+     "547,435",
+     "658,410",
+     "601,376",
+     "548,345",
+     "557,635",
+     "507,594",
+     "461,557",
+     "560,548",
+     "507,509",
+     "459,473",
+     "563,451",
+     "507,414",
+     "456,380",
+     "463,685",
+     "414,640",
+     "370,599",
+     "460,596",
+     "409,553",
+     "363,513",
+     "457,497",
+     "404,456",
+     "355,419",
+     "359,740",
+     "313,691",
+     "270,646",
+     "350,650",
+     "302,602",
+     "257,558",
+     "341,548",
+     "290,503",
+     "243,461"
+    ],
+    "tractorPts": [
+     "240,815",
+     "193,756",
+     "150,702",
+     "225,736",
+     "176,677",
+     "132,624",
+     "209,647",
+     "159,590",
+     "113,539",
+     "110,884",
+     "67,818",
+     "28,759",
+     "87,804",
+     "43,739",
+     "3,680",
+     "62,714",
+     "16,650",
+     "-24,593",
+     "-36,962",
+     "-73,888",
+     "-107,821",
+     "-69,881",
+     "-106,808",
+     "-140,742",
+     "-106,790",
+     "-144,718",
+     "-177,653",
+     "-199,1049",
+     "-230,966",
+     "-257,892",
+     "-245,969",
+     "-275,885",
+     "-301,811",
+     "-297,877",
+     "-325,794",
+     "-350,721"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:1",
+     "sun:49.3,59.6,18.2",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:69",
+     "triangles:128658"
+    ],
+    "frame": [
+     "calls:69",
+     "triangles:128658"
+    ]
+   },
+   "dbgLast": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:h",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:53"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:beet_clamp"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "60"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "playing",
+     "returning",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "0.00",
+     "0.00",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "801,500",
+     "773,494",
+     "747,488",
+     "803,447",
+     "775,442",
+     "748,438",
+     "805,393",
+     "777,390",
+     "750,387",
+     "758,505",
+     "731,499",
+     "705,493",
+     "760,451",
+     "732,446",
+     "706,442",
+     "762,396",
+     "734,393",
+     "708,390",
+     "713,511",
+     "687,504",
+     "661,498",
+     "715,456",
+     "688,451",
+     "662,446",
+     "717,399",
+     "689,396",
+     "664,393",
+     "666,517",
+     "640,510",
+     "616,504",
+     "668,460",
+     "641,455",
+     "616,450",
+     "669,403",
+     "643,399",
+     "617,396",
+     "617,523",
+     "592,516",
+     "568,509",
+     "618,465",
+     "593,460",
+     "568,455",
+     "619,406",
+     "593,402",
+     "569,399",
+     "565,530",
+     "541,522",
+     "518,515",
+     "566,470",
+     "541,465",
+     "518,459",
+     "566,410",
+     "541,406",
+     "518,402",
+     "511,537",
+     "487,529",
+     "465,522",
+     "511,476",
+     "487,470",
+     "465,464",
+     "511,414",
+     "487,409",
+     "464,405",
+     "453,544",
+     "431,536",
+     "410,528",
+     "453,481",
+     "430,475",
+     "409,469",
+     "452,418",
+     "429,413",
+     "408,409",
+     "393,552",
+     "371,543",
+     "351,535",
+     "392,487",
+     "370,481",
+     "350,474",
+     "390,422",
+     "369,417",
+     "348,413"
+    ],
+    "tractorPts": [
+     "325,565",
+     "304,555",
+     "283,546",
+     "323,507",
+     "302,499",
+     "282,491",
+     "322,448",
+     "300,442",
+     "280,436",
+     "256,574",
+     "236,564",
+     "218,554",
+     "253,514",
+     "234,506",
+     "215,498",
+     "251,453",
+     "231,447",
+     "213,441",
+     "182,584",
+     "164,572",
+     "148,562",
+     "179,522",
+     "161,513",
+     "145,504",
+     "176,459",
+     "158,452",
+     "142,446",
+     "104,594",
+     "88,582",
+     "74,571",
+     "100,530",
+     "84,521",
+     "70,511",
+     "96,465",
+     "80,458",
+     "66,451"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:1",
+     "sun:49.3,59.6,18.2",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:69",
+     "triangles:121618"
+    ],
+    "frame": [
+     "calls:69",
+     "triangles:121618"
+    ]
+   }
+  },
+  "beet_reloader": {
+   "duration": 21.3,
+   "huds": [
+    "A truck pulls up behind · the slide gate opens · 40 m³ Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high · Hydraulic drive Illustrative sequence",
+    "Stage 1: wall and floor feed the conveyor · 40 m³ Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high · Hydraulic drive Illustrative sequence",
+    "Stage 2: the conveyor loads the truck · 40 m³ Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high · Hydraulic drive Illustrative sequence",
+    "Front wall and floor return · 40 m³ Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high · Hydraulic drive Illustrative sequence",
+    "Truck loaded · 40 m³ Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high · Hydraulic drive Illustrative sequence"
+   ],
+   "phases": [
+    "opening",
+    "stage1",
+    "stage2",
+    "returning",
+    "done"
+   ],
+   "end": "done",
+   "secs": 20.823,
+   "d0keys": [
+    "ground",
+    "horizon",
+    "trailer",
+    "tractor",
+    "shaft",
+    "dims",
+    "contact",
+    "media",
+    "state",
+    "tier",
+    "frames",
+    "gpu",
+    "action",
+    "travel",
+    "trailerPts",
+    "tractorPts",
+    "shadowInfo",
+    "render",
+    "frame"
+   ],
+   "dbgFirst": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:h",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:4"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:beet_reloader"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "11"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "playing",
+     "opening",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "0.00",
+     "0.00",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "582,551",
+     "594,541",
+     "606,532",
+     "582,504",
+     "595,496",
+     "607,488",
+     "583,457",
+     "596,450",
+     "608,443",
+     "532,544",
+     "545,535",
+     "557,526",
+     "532,499",
+     "545,490",
+     "558,483",
+     "532,452",
+     "545,445",
+     "558,438",
+     "483,538",
+     "497,529",
+     "511,521",
+     "483,493",
+     "497,485",
+     "511,478",
+     "482,447",
+     "497,440",
+     "511,433",
+     "436,532",
+     "451,523",
+     "465,515",
+     "435,487",
+     "450,480",
+     "465,473",
+     "435,442",
+     "450,435",
+     "465,429",
+     "391,526",
+     "406,518",
+     "421,510",
+     "389,482",
+     "405,475",
+     "421,468",
+     "388,438",
+     "404,431",
+     "420,425",
+     "346,520",
+     "363,512",
+     "379,504",
+     "345,477",
+     "362,470",
+     "378,463",
+     "343,433",
+     "360,427",
+     "376,421",
+     "304,515",
+     "321,507",
+     "337,499",
+     "302,472",
+     "319,465",
+     "336,458",
+     "300,429",
+     "317,423",
+     "334,417",
+     "262,509",
+     "280,502",
+     "297,494",
+     "260,467",
+     "278,461",
+     "295,454",
+     "257,425",
+     "276,419",
+     "293,413",
+     "222,504",
+     "240,497",
+     "258,490",
+     "219,463",
+     "238,456",
+     "256,450",
+     "216,420",
+     "235,415",
+     "253,409"
+    ],
+    "tractorPts": [
+     "181,502",
+     "202,494",
+     "221,487",
+     "178,467",
+     "199,459",
+     "219,453",
+     "176,431",
+     "197,424",
+     "217,418",
+     "145,497",
+     "166,489",
+     "186,482",
+     "142,462",
+     "163,455",
+     "184,449",
+     "139,427",
+     "161,421",
+     "181,415",
+     "110,493",
+     "132,485",
+     "152,478",
+     "107,458",
+     "129,451",
+     "150,445",
+     "104,423",
+     "126,417",
+     "147,411",
+     "76,488",
+     "98,481",
+     "119,474",
+     "73,454",
+     "95,447",
+     "116,441",
+     "69,419",
+     "92,414",
+     "113,408"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:1",
+     "sun:48.8,59.6,18.2",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:86",
+     "triangles:130114"
+    ],
+    "frame": [
+     "calls:86",
+     "triangles:130114"
+    ]
+   },
+   "dbgMid": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:v",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:25"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:beet_reloader"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "32"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "playing",
+     "stage2",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "0.00",
+     "0.00",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "968,565",
+     "947,531",
+     "927,499",
+     "985,500",
+     "962,467",
+     "941,437",
+     "1003,431",
+     "979,400",
+     "956,370",
+     "882,570",
+     "863,536",
+     "846,504",
+     "896,506",
+     "876,472",
+     "858,441",
+     "911,436",
+     "890,404",
+     "870,375",
+     "795,576",
+     "779,541",
+     "764,509",
+     "805,511",
+     "789,478",
+     "773,446",
+     "817,442",
+     "799,409",
+     "783,379",
+     "707,581",
+     "694,546",
+     "682,514",
+     "714,517",
+     "701,483",
+     "688,451",
+     "722,447",
+     "708,414",
+     "695,384",
+     "617,587",
+     "608,552",
+     "599,519",
+     "621,522",
+     "611,488",
+     "602,456",
+     "626,452",
+     "615,419",
+     "605,389",
+     "527,593",
+     "521,557",
+     "515,524",
+     "528,528",
+     "521,493",
+     "515,461",
+     "528,458",
+     "522,424",
+     "515,393",
+     "436,599",
+     "433,563",
+     "430,529",
+     "433,534",
+     "430,499",
+     "427,466",
+     "430,463",
+     "427,429",
+     "424,398",
+     "343,605",
+     "344,568",
+     "344,534",
+     "337,540",
+     "337,504",
+     "338,471",
+     "330,469",
+     "331,435",
+     "331,403",
+     "250,611",
+     "253,574",
+     "257,539",
+     "240,546",
+     "244,509",
+     "248,476",
+     "229,475",
+     "234,440",
+     "238,408"
+    ],
+    "tractorPts": [
+     "155,624",
+     "163,583",
+     "170,545",
+     "143,568",
+     "151,528",
+     "159,491",
+     "130,507",
+     "139,469",
+     "148,433",
+     "65,630",
+     "76,589",
+     "86,550",
+     "50,574",
+     "62,533",
+     "73,496",
+     "34,513",
+     "47,474",
+     "59,438",
+     "-27,636",
+     "-12,594",
+     "2,555",
+     "-45,579",
+     "-29,538",
+     "-14,501",
+     "-64,519",
+     "-47,479",
+     "-31,443",
+     "-119,642",
+     "-100,600",
+     "-83,561",
+     "-141,585",
+     "-120,544",
+     "-102,506",
+     "-164,525",
+     "-142,484",
+     "-122,447"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:1",
+     "sun:48.8,59.6,18.2",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:80",
+     "triangles:134998"
+    ],
+    "frame": [
+     "calls:80",
+     "triangles:134998"
+    ]
+   },
+   "dbgLast": {
+    "ground": [
+     "ground:field:v"
+    ],
+    "horizon": [
+     "horizon:prop:v",
+     "horizon:metal:v",
+     "bales:v",
+     "blobs:v",
+     "horizon:trees:v",
+     "horizon:ridges:v"
+    ],
+    "trailer": [
+     "trailer:static:v",
+     "rear:v",
+     "wall:v",
+     "floor-front:v",
+     "strut:chrome:v",
+     "strut:chrome:v",
+     "stand:v",
+     "hoses:parked:h"
+    ],
+    "tractor": [
+     "tractor:tractorDark:v",
+     "tractor:steel:v",
+     "tractor:chrome:v",
+     "tractor:tractorBody:v",
+     "tractor:rubber:v",
+     "tractor:steel:v",
+     "tractor:lens:v",
+     "tractor:lampGlass:v",
+     "tractor:tractorDark:v",
+     "tractor:rubber:v",
+     "tractor:glass:v",
+     "tractor:sign:v",
+     "tractor:beacon:v",
+     "tractor:seat:v",
+     "tractor:rear-tyres:v",
+     "tractor:rear-rims:v",
+     "tractor:front-tyres:v",
+     "tractor:front-rims:v"
+    ],
+    "shaft": [],
+    "dims": [],
+    "contact": [
+     "apoyo:v",
+     "sol:v",
+     "bakes:40"
+    ],
+    "media": [
+     "true"
+    ],
+    "state": [
+     "busy:false",
+     "queued:false",
+     "paint:50533c",
+     "model:TZP-39",
+     "rear:beet_reloader"
+    ],
+    "tier": [
+     "low",
+     "shadows:false",
+     "sunCast:false",
+     "map:null",
+     "aa:true",
+     "pr:1"
+    ],
+    "frames": [
+     "47"
+    ],
+    "gpu": [
+     "lost:0",
+     "recreated:0",
+     "released:0",
+     "tier:low",
+     "contextLost:false",
+     "gpu:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ],
+    "action": [
+     "playing",
+     "returning",
+     "group:true",
+     "tractor:true"
+    ],
+    "travel": [
+     "0.00",
+     "0.00",
+     "hotspots:false"
+    ],
+    "trailerPts": [
+     "754,568",
+     "751,552",
+     "749,537",
+     "758,512",
+     "755,498",
+     "752,484",
+     "762,454",
+     "759,441",
+     "756,429",
+     "686,565",
+     "686,549",
+     "685,535",
+     "689,509",
+     "688,495",
+     "688,482",
+     "692,452",
+     "691,439",
+     "690,427",
+     "619,562",
+     "621,547",
+     "622,532",
+     "621,507",
+     "622,493",
+     "624,479",
+     "622,449",
+     "624,437",
+     "625,425",
+     "553,559",
+     "556,544",
+     "560,530",
+     "553,504",
+     "557,490",
+     "560,477",
+     "554,447",
+     "558,435",
+     "561,423",
+     "487,556",
+     "493,541",
+     "498,527",
+     "487,501",
+     "492,488",
+     "498,475",
+     "486,445",
+     "492,433",
+     "497,421",
+     "422,554",
+     "430,539",
+     "437,525",
+     "421,499",
+     "428,485",
+     "436,473",
+     "420,443",
+     "427,431",
+     "434,419",
+     "358,551",
+     "367,536",
+     "376,522",
+     "356,496",
+     "365,483",
+     "374,470",
+     "353,440",
+     "363,428",
+     "372,417",
+     "295,548",
+     "306,533",
+     "316,520",
+     "291,494",
+     "303,481",
+     "313,468",
+     "288,438",
+     "300,426",
+     "311,415",
+     "232,545",
+     "245,531",
+     "257,517",
+     "228,492",
+     "241,478",
+     "253,466",
+     "223,436",
+     "237,424",
+     "250,413"
+    ],
+    "tractorPts": [
+     "169,547",
+     "185,531",
+     "199,517",
+     "164,501",
+     "180,486",
+     "196,473",
+     "160,453",
+     "176,440",
+     "192,428",
+     "111,545",
+     "128,529",
+     "145,514",
+     "106,498",
+     "123,484",
+     "140,471",
+     "100,451",
+     "118,438",
+     "136,426",
+     "53,542",
+     "73,527",
+     "91,512",
+     "47,496",
+     "67,482",
+     "85,469",
+     "41,449",
+     "61,436",
+     "80,424",
+     "-3,540",
+     "17,524",
+     "37,510",
+     "-10,494",
+     "11,480",
+     "31,467",
+     "-17,447",
+     "5,434",
+     "25,422"
+    ],
+    "shadowInfo": [
+     "cast:0",
+     "recv:1",
+     "sun:48.8,59.6,18.2",
+     "cam:-5,500"
+    ],
+    "render": [
+     "calls:88",
+     "triangles:129358"
+    ],
+    "frame": [
+     "calls:88",
+     "triangles:129358"
+    ]
+   }
+  }
+ },
+ "hotspots": {
+  "list": [
+   {
+    "k": "front_wall",
+    "aria": "Sliding front wall",
+    "x": 512,
+    "y": 405,
+    "w": 44,
+    "shown": true,
+    "op": "1",
+    "hit": true,
+    "exp": "false",
+    "tab": 0
+   },
+   {
+    "k": "floor",
+    "aria": "Two-part moving floor",
+    "x": 725,
+    "y": 506,
+    "w": 44,
+    "shown": true,
+    "op": "1",
+    "hit": true,
+    "exp": "false",
+    "tab": 0
+   },
+   {
+    "k": "rear_unit",
+    "aria": "Interchangeable rear unit",
+    "x": 888,
+    "y": 435,
+    "w": 44,
+    "shown": false,
+    "op": "0",
+    "hit": false,
+    "exp": "false",
+    "tab": 0
+   },
+   {
+    "k": "drawbar",
+    "aria": "Hydraulic drawbar",
+    "x": 454,
+    "y": 561,
+    "w": 44,
+    "shown": true,
+    "op": "1",
+    "hit": true,
+    "exp": "false",
+    "tab": 0
+   },
+   {
+    "k": "running_gear",
+    "aria": "Running gear",
+    "x": 808,
+    "y": 545,
+    "w": 44,
+    "shown": true,
+    "op": "1",
+    "hit": true,
+    "exp": "false",
+    "tab": 0
+   }
+  ],
+  "kz": [
+   {
+    "id": "front_wall",
+    "x": 534,
+    "y": 366,
+    "hidden": false
+   },
+   {
+    "id": "floor",
+    "x": 747,
+    "y": 467,
+    "hidden": false
+   },
+   {
+    "id": "rear_unit",
+    "x": 910,
+    "y": 396,
+    "hidden": true
+   },
+   {
+    "id": "drawbar",
+    "x": 476,
+    "y": 522,
+    "hidden": false
+   },
+   {
+    "id": "running_gear",
+    "x": 830,
+    "y": 506,
+    "hidden": false
+   }
+  ],
+  "front_wall": {
+   "text": "Sliding front wall\n\nThe front wall travels the full length of the body and pushes the load out through the rear, so the trailer unloads without tipping.\n\nSliding wall in 5 mm steel sheet.",
+   "rect": [
+    560,
+    339,
+    860,
+    516
+   ],
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "role": "group",
+   "label": "hotspot-title",
+   "focus": "hotspot-card",
+   "btns": [
+    "Close"
+   ]
+  },
+  "floor": {
+   "text": "Two-part moving floor\n\nStage 1: a hydraulic cylinder pushes the front part of the floor together with the front wall to the middle of the body. Stage 2: a second cylinder pushes the wall alone to the rear end.\n\nFloor in 5 mm steel sheet, sides in 3 mm.",
+   "rect": [
+    421,
+    421,
+    721,
+    636
+   ],
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "role": "group",
+   "label": "hotspot-title",
+   "focus": "hotspot-card",
+   "btns": [
+    "Close"
+   ]
+  },
+  "drawbar": {
+   "text": "Hydraulic drawbar\n\nHydraulic drawbar with a mechanical drawbar support, both part of the standard specification.\n\nRecommended tractor: 250–300 hp.",
+   "rect": [
+    502,
+    504,
+    802,
+    662
+   ],
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "role": "group",
+   "label": "hotspot-title",
+   "focus": "hotspot-card",
+   "btns": [
+    "Close"
+   ]
+  },
+  "running_gear": {
+   "text": "Running gear\n\n3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard.\n\nSuspension: Leaf springs with reaction rods.",
+   "rect": [
+    504,
+    488,
+    804,
+    646
+   ],
+   "stage": [
+    0,
+    61,
+    1020,
+    900
+   ],
+   "role": "group",
+   "label": "hotspot-title",
+   "focus": "hotspot-card",
+   "btns": [
+    "Close"
+   ]
+  },
+  "rear_discs": "Sliding front wallThe front wall travels the full length of the body and pushes the load out through the rear, so the trailer unloads without tipping.Sliding wall in 5 mm steel sheet.",
+  "cam-side": [
+   {
+    "k": "front_wall",
+    "shown": false,
+    "inside": true,
+    "x": 418,
+    "y": 448
+   },
+   {
+    "k": "floor",
+    "shown": true,
+    "inside": true,
+    "x": 607,
+    "y": 544
+   },
+   {
+    "k": "rear_unit",
+    "shown": false,
+    "inside": true,
+    "x": 929,
+    "y": 496
+   },
+   {
+    "k": "drawbar",
+    "shown": false,
+    "inside": true,
+    "x": 362,
+    "y": 574
+   },
+   {
+    "k": "running_gear",
+    "shown": true,
+    "inside": true,
+    "x": 713,
+    "y": 590
+   }
+  ],
+  "cam-rear": [
+   {
+    "k": "front_wall",
+    "shown": false,
+    "inside": true,
+    "x": 360,
+    "y": 365
+   },
+   {
+    "k": "floor",
+    "shown": true,
+    "inside": true,
+    "x": 390,
+    "y": 502
+   },
+   {
+    "k": "rear_unit",
+    "shown": true,
+    "inside": true,
+    "x": 722,
+    "y": 508
+   },
+   {
+    "k": "drawbar",
+    "shown": false,
+    "inside": true,
+    "x": 339,
+    "y": 492
+   },
+   {
+    "k": "running_gear",
+    "shown": true,
+    "inside": true,
+    "x": 447,
+    "y": 583
+   }
+  ],
+  "cam-axles": [
+   {
+    "k": "front_wall",
+    "shown": false,
+    "inside": false,
+    "x": -135,
+    "y": 245
+   },
+   {
+    "k": "floor",
+    "shown": true,
+    "inside": true,
+    "x": 194,
+    "y": 456
+   },
+   {
+    "k": "rear_unit",
+    "shown": false,
+    "inside": false,
+    "x": 1154,
+    "y": 327
+   },
+   {
+    "k": "drawbar",
+    "shown": false,
+    "inside": false,
+    "x": -233,
+    "y": 534
+   },
+   {
+    "k": "running_gear",
+    "shown": true,
+    "inside": true,
+    "x": 463,
+    "y": 583
+   }
+  ],
+  "cam-drawbar": [
+   {
+    "k": "front_wall",
+    "shown": true,
+    "inside": true,
+    "x": 490,
+    "y": 413
+   },
+   {
+    "k": "floor",
+    "shown": true,
+    "inside": true,
+    "x": 695,
+    "y": 510
+   },
+   {
+    "k": "rear_unit",
+    "shown": false,
+    "inside": true,
+    "x": 891,
+    "y": 438
+   },
+   {
+    "k": "drawbar",
+    "shown": true,
+    "inside": true,
+    "x": 435,
+    "y": 562
+   },
+   {
+    "k": "running_gear",
+    "shown": true,
+    "inside": true,
+    "x": 777,
+    "y": 546
+   }
+  ],
+  "cam-top": [
+   {
+    "k": "front_wall",
+    "shown": true,
+    "inside": true,
+    "x": 426,
+    "y": 480
+   },
+   {
+    "k": "floor",
+    "shown": true,
+    "inside": true,
+    "x": 527,
+    "y": 588
+   },
+   {
+    "k": "rear_unit",
+    "shown": true,
+    "inside": true,
+    "x": 800,
+    "y": 635
+   },
+   {
+    "k": "drawbar",
+    "shown": true,
+    "inside": true,
+    "x": 387,
+    "y": 504
+   },
+   {
+    "k": "running_gear",
+    "shown": true,
+    "inside": true,
+    "x": 597,
+    "y": 641
+   }
+  ],
+  "cam-inside": [
+   {
+    "k": "front_wall",
+    "shown": true,
+    "inside": true,
+    "x": 477,
+    "y": 503
+   },
+   {
+    "k": "floor",
+    "shown": true,
+    "inside": true,
+    "x": 494,
+    "y": 674
+   },
+   {
+    "k": "rear_unit",
+    "shown": false,
+    "inside": true,
+    "x": 344,
+    "y": 361
+   },
+   {
+    "k": "drawbar",
+    "shown": false,
+    "inside": true,
+    "x": 468,
+    "y": 654
+   },
+   {
+    "k": "running_gear",
+    "shown": false,
+    "inside": false,
+    "x": -458,
+    "y": 2875
+   }
+  ],
+  "cam-overview": [
+   {
+    "k": "front_wall",
+    "shown": true,
+    "inside": true,
+    "x": 490,
+    "y": 413
+   },
+   {
+    "k": "floor",
+    "shown": true,
+    "inside": true,
+    "x": 695,
+    "y": 510
+   },
+   {
+    "k": "rear_unit",
+    "shown": false,
+    "inside": true,
+    "x": 891,
+    "y": 438
+   },
+   {
+    "k": "drawbar",
+    "shown": true,
+    "inside": true,
+    "x": 435,
+    "y": 562
+   },
+   {
+    "k": "running_gear",
+    "shown": true,
+    "inside": true,
+    "x": 777,
+    "y": 546
+   }
+  ]
+ },
+ "prod": {
+  "TZP-22": {
+   "d0": {
+    "distance": 3,
+    "speed": 20,
+    "load": 6,
+    "unload": 3,
+    "density": 700,
+    "hours": 10,
+    "ids": [
+     "prod-distance_km",
+     "prod-speed_kmh",
+     "prod-load_min",
+     "prod-unload_min",
+     "prod-density_kg_m3",
+     "prod-hours"
+    ]
+   },
+   "r0": {
+    "got": {
+     "cyc": 27,
+     "tripsH": 2.2,
+     "tH": 34.2,
+     "m3H": 48.9,
+     "trips": 22,
+     "tDay": 339,
+     "m3Day": 484,
+     "load": 15.4,
+     "loadM3": 22
+    },
+    "exp": {
+     "cyc": 27,
+     "tripsH": 2.2222222222222223,
+     "tH": 34.22222222222222,
+     "m3H": 48.88888888888889,
+     "trips": 22,
+     "tDay": 338.8,
+     "m3Day": 484,
+     "load": 15.4,
+     "loadM3": 22
+    }
+   },
+   "r1": {
+    "got": {
+     "cyc": 65,
+     "tripsH": 0.9,
+     "tH": 15.2,
+     "m3H": 16,
+     "trips": 9,
+     "tDay": 149,
+     "m3Day": 156,
+     "load": 16.5,
+     "loadM3": 17.4
+    },
+    "exp": {
+     "cyc": 65,
+     "tripsH": 0.9230769230769231,
+     "tH": 15.230769230769232,
+     "m3H": 16.032388663967613,
+     "trips": 9,
+     "tDay": 148.5,
+     "m3Day": 156.31578947368422,
+     "load": 16.5,
+     "loadM3": 17.36842105263158
+    }
+   },
+   "r2": {
+    "got": {
+     "cyc": 3.5,
+     "tripsH": 17.1,
+     "tH": 282.9,
+     "m3H": 235.7,
+     "trips": 171,
+     "tDay": 2822,
+     "m3Day": 2351,
+     "load": 16.5,
+     "loadM3": 13.8
+    },
+    "exp": {
+     "cyc": 3.5,
+     "tripsH": 17.142857142857142,
+     "tH": 282.85714285714283,
+     "m3H": 235.7142857142857,
+     "trips": 171,
+     "tDay": 2821.5,
+     "m3Day": 2351.25,
+     "load": 16.5,
+     "loadM3": 13.75
+    }
+   }
+  },
+  "text": "Productivity Estimate\n\nEstimate what this trailer can haul with your own figures. Only the volume and the payload come from Kobzarenko; everything else is what you enter here.\n\nATLANT TZP-22 · 22 m³ · 16.5 t payload\nPublished volume and payload of the model you chose\n\nTRIPS PER HOUR\n2.2\nTONNES PER HOUR\n34.2 t\nM³ PER HOUR\n48.9 m³\nTONNES PER DAY\n339 t\nYour figures\nDistance to the field\n3 km\n\nOne way, from where you load to where you unload.\n\nAverage speed\n20 km/h\n\nLoaded and empty, field and road together.\n\nLoading time\n6 min\nUnloading time\n3 min\nMaterial density\n700 kg/m³\n\nTypical densities\n\nWheat · 770 kg/m³\nMaize grain · 720 kg/m³\nSugar beet · 680 kg/m³\nMaize silage · 400 kg/m³\nWorking day\n10 h\nReset to starting values\nEstimated result\nCycle time\n27 min (6 loading + 18 travel + 3 unloading)\nLoad per trip\n15.4 t · 22 m³\nWhat limits the load\nThe body is full at 15.4 t, below the 16.5 t payload.\nTrips per hour\n2.2\nPer hour\n34.2 t · 48.9 m³\nComplete trips per day\n22 in 10 h\nPer working day\n339 t · 484 m³\n\nEstimate only. It is calculated from the figures you enter above and the published volume and payload of the selected model; it is not a performance figure from Kobzarenko. Tonnes per trip never exceed the payload. Day figures count complete trips only.\n\nCycle = loading + 2 × distance ÷ speed + unloading. Trips per hour = 60 ÷ cycle. Tonnes per trip = volume × density, up to the payload.",
+  "TZP-27": {
+   "d0": {
+    "distance": 3,
+    "speed": 20,
+    "load": 6,
+    "unload": 3,
+    "density": 700,
+    "hours": 10,
+    "ids": [
+     "prod-distance_km",
+     "prod-speed_kmh",
+     "prod-load_min",
+     "prod-unload_min",
+     "prod-density_kg_m3",
+     "prod-hours"
+    ]
+   },
+   "r0": {
+    "got": {
+     "cyc": 27,
+     "tripsH": 2.2,
+     "tH": 41.8,
+     "m3H": 59.7,
+     "trips": 22,
+     "tDay": 414,
+     "m3Day": 591,
+     "load": 18.8,
+     "loadM3": 26.9
+    },
+    "exp": {
+     "cyc": 27,
+     "tripsH": 2.2222222222222223,
+     "tH": 41.77777777777778,
+     "m3H": 59.682539682539684,
+     "trips": 22,
+     "tDay": 413.6,
+     "m3Day": 590.8571428571429,
+     "load": 18.8,
+     "loadM3": 26.857142857142858
+    }
+   },
+   "r1": {
+    "got": {
+     "cyc": 65,
+     "tripsH": 0.9,
+     "tH": 17.4,
+     "m3H": 18.3,
+     "trips": 9,
+     "tDay": 169,
+     "m3Day": 178,
+     "load": 18.8,
+     "loadM3": 19.8
+    },
+    "exp": {
+     "cyc": 65,
+     "tripsH": 0.9230769230769231,
+     "tH": 17.353846153846156,
+     "m3H": 18.267206477732795,
+     "trips": 9,
+     "tDay": 169.20000000000002,
+     "m3Day": 178.10526315789474,
+     "load": 18.8,
+     "loadM3": 19.789473684210527
+    }
+   },
+   "r2": {
+    "got": {
+     "cyc": 3.5,
+     "tripsH": 17.1,
+     "tH": 322.3,
+     "m3H": 268.6,
+     "trips": 171,
+     "tDay": 3215,
+     "m3Day": 2679,
+     "load": 18.8,
+     "loadM3": 15.7
+    },
+    "exp": {
+     "cyc": 3.5,
+     "tripsH": 17.142857142857142,
+     "tH": 322.2857142857143,
+     "m3H": 268.57142857142856,
+     "trips": 171,
+     "tDay": 3214.8,
+     "m3Day": 2679,
+     "load": 18.8,
+     "loadM3": 15.666666666666666
+    }
+   }
+  },
+  "TZP-27-3": {
+   "d0": {
+    "distance": 3,
+    "speed": 20,
+    "load": 6,
+    "unload": 3,
+    "density": 700,
+    "hours": 10,
+    "ids": [
+     "prod-distance_km",
+     "prod-speed_kmh",
+     "prod-load_min",
+     "prod-unload_min",
+     "prod-density_kg_m3",
+     "prod-hours"
+    ]
+   },
+   "r0": {
+    "got": {
+     "cyc": 27,
+     "tripsH": 2.2,
+     "tH": 46.7,
+     "m3H": 66.7,
+     "trips": 22,
+     "tDay": 462,
+     "m3Day": 660,
+     "load": 21,
+     "loadM3": 30
+    },
+    "exp": {
+     "cyc": 27,
+     "tripsH": 2.2222222222222223,
+     "tH": 46.66666666666667,
+     "m3H": 66.66666666666667,
+     "trips": 22,
+     "tDay": 462,
+     "m3Day": 660,
+     "load": 21,
+     "loadM3": 30
+    }
+   },
+   "r1": {
+    "got": {
+     "cyc": 65,
+     "tripsH": 0.9,
+     "tH": 26.3,
+     "m3H": 27.7,
+     "trips": 9,
+     "tDay": 257,
+     "m3Day": 270,
+     "load": 28.5,
+     "loadM3": 30
+    },
+    "exp": {
+     "cyc": 65,
+     "tripsH": 0.9230769230769231,
+     "tH": 26.30769230769231,
+     "m3H": 27.692307692307693,
+     "trips": 9,
+     "tDay": 256.5,
+     "m3Day": 270,
+     "load": 28.5,
+     "loadM3": 30
+    }
+   },
+   "r2": {
+    "got": {
+     "cyc": 3.5,
+     "tripsH": 17.1,
+     "tH": 505.7,
+     "m3H": 421.4,
+     "trips": 171,
+     "tDay": 5045,
+     "m3Day": 4204,
+     "load": 29.5,
+     "loadM3": 24.6
+    },
+    "exp": {
+     "cyc": 3.5,
+     "tripsH": 17.142857142857142,
+     "tH": 505.7142857142857,
+     "m3H": 421.4285714285714,
+     "trips": 171,
+     "tDay": 5044.5,
+     "m3Day": 4203.75,
+     "load": 29.5,
+     "loadM3": 24.583333333333332
+    }
+   }
+  },
+  "TZP-35": {
+   "d0": {
+    "distance": 3,
+    "speed": 20,
+    "load": 6,
+    "unload": 3,
+    "density": 700,
+    "hours": 10,
+    "ids": [
+     "prod-distance_km",
+     "prod-speed_kmh",
+     "prod-load_min",
+     "prod-unload_min",
+     "prod-density_kg_m3",
+     "prod-hours"
+    ]
+   },
+   "r0": {
+    "got": {
+     "cyc": 27,
+     "tripsH": 2.2,
+     "tH": 40.9,
+     "m3H": 58.4,
+     "trips": 22,
+     "tDay": 405,
+     "m3Day": 578,
+     "load": 18.4,
+     "loadM3": 26.3
+    },
+    "exp": {
+     "cyc": 27,
+     "tripsH": 2.2222222222222223,
+     "tH": 40.888888888888886,
+     "m3H": 58.41269841269841,
+     "trips": 22,
+     "tDay": 404.79999999999995,
+     "m3Day": 578.2857142857142,
+     "load": 18.4,
+     "loadM3": 26.285714285714285
+    }
+   },
+   "r1": {
+    "got": {
+     "cyc": 65,
+     "tripsH": 0.9,
+     "tH": 17,
+     "m3H": 17.9,
+     "trips": 9,
+     "tDay": 166,
+     "m3Day": 174,
+     "load": 18.4,
+     "loadM3": 19.4
+    },
+    "exp": {
+     "cyc": 65,
+     "tripsH": 0.9230769230769231,
+     "tH": 16.984615384615385,
+     "m3H": 17.87854251012146,
+     "trips": 9,
+     "tDay": 165.6,
+     "m3Day": 174.31578947368422,
+     "load": 18.4,
+     "loadM3": 19.36842105263158
+    }
+   },
+   "r2": {
+    "got": {
+     "cyc": 3.5,
+     "tripsH": 17.1,
+     "tH": 315.4,
+     "m3H": 262.9,
+     "trips": 171,
+     "tDay": 3146,
+     "m3Day": 2622,
+     "load": 18.4,
+     "loadM3": 15.3
+    },
+    "exp": {
+     "cyc": 3.5,
+     "tripsH": 17.142857142857142,
+     "tH": 315.4285714285714,
+     "m3H": 262.85714285714283,
+     "trips": 171,
+     "tDay": 3146.3999999999996,
+     "m3Day": 2622,
+     "load": 18.4,
+     "loadM3": 15.333333333333334
+    }
+   }
+  },
+  "TZP-35-3": {
+   "d0": {
+    "distance": 3,
+    "speed": 20,
+    "load": 6,
+    "unload": 3,
+    "density": 700,
+    "hours": 10,
+    "ids": [
+     "prod-distance_km",
+     "prod-speed_kmh",
+     "prod-load_min",
+     "prod-unload_min",
+     "prod-density_kg_m3",
+     "prod-hours"
+    ]
+   },
+   "r0": {
+    "got": {
+     "cyc": 27,
+     "tripsH": 2.2,
+     "tH": 54.4,
+     "m3H": 77.8,
+     "trips": 22,
+     "tDay": 539,
+     "m3Day": 770,
+     "load": 24.5,
+     "loadM3": 35
+    },
+    "exp": {
+     "cyc": 27,
+     "tripsH": 2.2222222222222223,
+     "tH": 54.44444444444445,
+     "m3H": 77.77777777777779,
+     "trips": 22,
+     "tDay": 539,
+     "m3Day": 770,
+     "load": 24.5,
+     "loadM3": 35
+    }
+   },
+   "r1": {
+    "got": {
+     "cyc": 65,
+     "tripsH": 0.9,
+     "tH": 27,
+     "m3H": 28.4,
+     "trips": 9,
+     "tDay": 263,
+     "m3Day": 277,
+     "load": 29.2,
+     "loadM3": 30.7
+    },
+    "exp": {
+     "cyc": 65,
+     "tripsH": 0.9230769230769231,
+     "tH": 26.953846153846154,
+     "m3H": 28.37246963562753,
+     "trips": 9,
+     "tDay": 262.8,
+     "m3Day": 276.63157894736844,
+     "load": 29.2,
+     "loadM3": 30.736842105263158
+    }
+   },
+   "r2": {
+    "got": {
+     "cyc": 3.5,
+     "tripsH": 17.1,
+     "tH": 500.6,
+     "m3H": 417.1,
+     "trips": 171,
+     "tDay": 4993,
+     "m3Day": 4161,
+     "load": 29.2,
+     "loadM3": 24.3
+    },
+    "exp": {
+     "cyc": 3.5,
+     "tripsH": 17.142857142857142,
+     "tH": 500.57142857142856,
+     "m3H": 417.1428571428571,
+     "trips": 171,
+     "tDay": 4993.2,
+     "m3Day": 4161,
+     "load": 29.2,
+     "loadM3": 24.333333333333332
+    }
+   }
+  },
+  "TZP-39": {
+   "d0": {
+    "distance": 3,
+    "speed": 20,
+    "load": 6,
+    "unload": 3,
+    "density": 700,
+    "hours": 10,
+    "ids": [
+     "prod-distance_km",
+     "prod-speed_kmh",
+     "prod-load_min",
+     "prod-unload_min",
+     "prod-density_kg_m3",
+     "prod-hours"
+    ]
+   },
+   "r0": {
+    "got": {
+     "cyc": 27,
+     "tripsH": 2.2,
+     "tH": 62.2,
+     "m3H": 88.9,
+     "trips": 22,
+     "tDay": 616,
+     "m3Day": 880,
+     "load": 28,
+     "loadM3": 40
+    },
+    "exp": {
+     "cyc": 27,
+     "tripsH": 2.2222222222222223,
+     "tH": 62.22222222222223,
+     "m3H": 88.88888888888889,
+     "trips": 22,
+     "tDay": 616,
+     "m3Day": 880,
+     "load": 28,
+     "loadM3": 40
+    }
+   },
+   "r1": {
+    "got": {
+     "cyc": 65,
+     "tripsH": 0.9,
+     "tH": 27.7,
+     "m3H": 29.1,
+     "trips": 9,
+     "tDay": 270,
+     "m3Day": 284,
+     "load": 30,
+     "loadM3": 31.6
+    },
+    "exp": {
+     "cyc": 65,
+     "tripsH": 0.9230769230769231,
+     "tH": 27.692307692307693,
+     "m3H": 29.149797570850204,
+     "trips": 9,
+     "tDay": 270,
+     "m3Day": 284.2105263157895,
+     "load": 30,
+     "loadM3": 31.57894736842105
+    }
+   },
+   "r2": {
+    "got": {
+     "cyc": 3.5,
+     "tripsH": 17.1,
+     "tH": 514.3,
+     "m3H": 428.6,
+     "trips": 171,
+     "tDay": 5130,
+     "m3Day": 4275,
+     "load": 30,
+     "loadM3": 25
+    },
+    "exp": {
+     "cyc": 3.5,
+     "tripsH": 17.142857142857142,
+     "tH": 514.2857142857142,
+     "m3H": 428.57142857142856,
+     "trips": 171,
+     "tDay": 5130,
+     "m3Day": 4275,
+     "load": 30,
+     "loadM3": 25
+    }
+   }
+  },
+  "TZP-46": {
+   "d0": {
+    "distance": 3,
+    "speed": 20,
+    "load": 6,
+    "unload": 3,
+    "density": 700,
+    "hours": 10,
+    "ids": [
+     "prod-distance_km",
+     "prod-speed_kmh",
+     "prod-load_min",
+     "prod-unload_min",
+     "prod-density_kg_m3",
+     "prod-hours"
+    ]
+   },
+   "r0": {
+    "got": {
+     "cyc": 27,
+     "tripsH": 2.2,
+     "tH": 71.6,
+     "m3H": 102.2,
+     "trips": 22,
+     "tDay": 708,
+     "m3Day": 1012,
+     "load": 32.2,
+     "loadM3": 46
+    },
+    "exp": {
+     "cyc": 27,
+     "tripsH": 2.2222222222222223,
+     "tH": 71.55555555555557,
+     "m3H": 102.22222222222223,
+     "trips": 22,
+     "tDay": 708.4000000000001,
+     "m3Day": 1012,
+     "load": 32.2,
+     "loadM3": 46
+    }
+   },
+   "r1": {
+    "got": {
+     "cyc": 65,
+     "tripsH": 0.9,
+     "tH": 34.2,
+     "m3H": 36,
+     "trips": 9,
+     "tDay": 333,
+     "m3Day": 351,
+     "load": 37,
+     "loadM3": 38.9
+    },
+    "exp": {
+     "cyc": 65,
+     "tripsH": 0.9230769230769231,
+     "tH": 34.15384615384615,
+     "m3H": 35.95141700404859,
+     "trips": 9,
+     "tDay": 333,
+     "m3Day": 350.52631578947364,
+     "load": 37,
+     "loadM3": 38.94736842105263
+    }
+   },
+   "r2": {
+    "got": {
+     "cyc": 3.5,
+     "tripsH": 17.1,
+     "tH": 634.3,
+     "m3H": 528.6,
+     "trips": 171,
+     "tDay": 6327,
+     "m3Day": 5273,
+     "load": 37,
+     "loadM3": 30.8
+    },
+    "exp": {
+     "cyc": 3.5,
+     "tripsH": 17.142857142857142,
+     "tH": 634.2857142857142,
+     "m3H": 528.5714285714286,
+     "trips": 171,
+     "tDay": 6327,
+     "m3Day": 5272.5,
+     "load": 37,
+     "loadM3": 30.833333333333332
+    }
+   }
+  }
+ },
+ "console": [],
+ "pageerror": [],
+ "bad": []
+}

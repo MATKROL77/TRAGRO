@@ -1,0 +1,1 @@
+{ "module3d": ["/assets/scene-entry-"], "three": ["/assets/three-(?!addons|post)[^/]*\\.js"], "sky": ["/env/sky_"], "textures": ["/tex/(track|field|stubble|trees|metal|straw)_"] }

@@ -1,0 +1,109 @@
+{
+  "name": "50-carga-run",
+  "checks": 122,
+  "failed": 0,
+  "seconds": 199,
+  "fails": [],
+  "notes": [
+    {
+      "text": "Carga con modulo3d en 404 (pasada 1): estado del resto de la página mientras el 3D no carga",
+      "data": {
+        "price": "€56,700",
+        "steps": 5,
+        "order": true
+      }
+    },
+    {
+      "text": "Carga con modulo3d en 404 (pasada 1): tras tocar Retry el mensaje se oculta mientras reintenta",
+      "data": [
+        [
+          0,
+          null,
+          false,
+          null
+        ],
+        [
+          4.4,
+          "The 3D view could not be loaded. Check your connec",
+          true,
+          null
+        ]
+      ]
+    },
+    {
+      "text": "Carga con modulo3d en 404 (pasada 2): estado del resto de la página mientras el 3D no carga",
+      "data": {
+        "price": "€56,700",
+        "steps": 5,
+        "order": true
+      }
+    },
+    {
+      "text": "Carga con modulo3d en 404 (pasada 2): tras tocar Retry el mensaje se oculta mientras reintenta",
+      "data": [
+        [
+          0,
+          null,
+          false,
+          null
+        ],
+        [
+          4.4,
+          "The 3D view could not be loaded. Check your connec",
+          true,
+          null
+        ]
+      ]
+    },
+    {
+      "text": "Carga con three en 404 (pasada 1): estado del resto de la página mientras el 3D no carga",
+      "data": {
+        "price": "€56,700",
+        "steps": 5,
+        "order": true
+      }
+    },
+    {
+      "text": "Carga con three en 404 (pasada 1): tras tocar Retry el mensaje se oculta mientras reintenta",
+      "data": [
+        [
+          0,
+          null,
+          false,
+          null
+        ],
+        [
+          4.4,
+          "The 3D view could not be loaded. Check your connec",
+          true,
+          null
+        ]
+      ]
+    },
+    {
+      "text": "Carga con three en 404 (pasada 2): estado del resto de la página mientras el 3D no carga",
+      "data": {
+        "price": "€56,700",
+        "steps": 5,
+        "order": true
+      }
+    },
+    {
+      "text": "Carga con three en 404 (pasada 2): tras tocar Retry el mensaje se oculta mientras reintenta",
+      "data": [
+        [
+          0,
+          null,
+          false,
+          null
+        ],
+        [
+          4.4,
+          "The 3D view could not be loaded. Check your connec",
+          true,
+          null
+        ]
+      ]
+    }
+  ]
+}

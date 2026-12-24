@@ -1,0 +1,7060 @@
+{
+ "barra": {
+  "1280x800": {
+   "reposo": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 860,
+     "b": 800
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "See it in action",
+      "x": 74,
+      "y": 734,
+      "r": 223,
+      "b": 778,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "See it in action",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 236,
+      "y": 734,
+      "r": 345,
+      "b": 778,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 360,
+      "y": 734,
+      "r": 416,
+      "b": 778,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 418,
+      "y": 734,
+      "r": 486,
+      "b": 778,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 501,
+      "y": 734,
+      "r": 545,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 547,
+      "y": 734,
+      "r": 591,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 593,
+      "y": 734,
+      "r": 637,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 650,
+      "y": 734,
+      "r": 694,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 696,
+      "y": 734,
+      "r": 740,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 742,
+      "y": 734,
+      "r": 786,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 715,
+      "y": 668,
+      "r": 844,
+      "b": 716
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 358,
+      "b": 343
+     },
+     {
+      "sel": ".help-pill, #help-pill",
+      "x": 292,
+      "y": 684,
+      "r": 568,
+      "b": 718
+     }
+    ],
+    "vw": 1280,
+    "vh": 800,
+    "docOverflow": 0
+   },
+   "encendido": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 860,
+     "b": 800
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "See it in action",
+      "x": 74,
+      "y": 734,
+      "r": 223,
+      "b": 778,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "See it in action",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 236,
+      "y": 734,
+      "r": 345,
+      "b": 778,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 360,
+      "y": 734,
+      "r": 416,
+      "b": 778,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 418,
+      "y": 734,
+      "r": 486,
+      "b": 778,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 501,
+      "y": 734,
+      "r": 545,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 547,
+      "y": 734,
+      "r": 591,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 593,
+      "y": 734,
+      "r": 637,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 650,
+      "y": 734,
+      "r": 694,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 696,
+      "y": 734,
+      "r": 740,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 742,
+      "y": 734,
+      "r": 786,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 715,
+      "y": 668,
+      "r": 844,
+      "b": 716
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 358,
+      "b": 343
+     }
+    ],
+    "vw": 1280,
+    "vh": 800,
+    "docOverflow": 0
+   },
+   "marcha": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 860,
+     "b": 800
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "Stop",
+      "x": 108,
+      "y": 734,
+      "r": 189,
+      "b": 778,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Stop",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 202,
+      "y": 734,
+      "r": 310,
+      "b": 778,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 325,
+      "y": 734,
+      "r": 382,
+      "b": 778,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 384,
+      "y": 734,
+      "r": 452,
+      "b": 778,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 467,
+      "y": 734,
+      "r": 511,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 513,
+      "y": 734,
+      "r": 557,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 559,
+      "y": 734,
+      "r": 603,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 616,
+      "y": 734,
+      "r": 660,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 662,
+      "y": 734,
+      "r": 706,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 708,
+      "y": 734,
+      "r": 752,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 715,
+      "y": 668,
+      "r": 844,
+      "b": 716
+     },
+     {
+      "sel": "#action-hud",
+      "x": 372,
+      "y": 75,
+      "r": 846,
+      "b": 151
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 358,
+      "b": 343
+     }
+    ],
+    "vw": 1280,
+    "vh": 800,
+    "docOverflow": 0
+   },
+   "fin": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 860,
+     "b": 800
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "Stop",
+      "x": 108,
+      "y": 734,
+      "r": 189,
+      "b": 778,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Stop",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 202,
+      "y": 734,
+      "r": 310,
+      "b": 778,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 325,
+      "y": 734,
+      "r": 382,
+      "b": 778,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 384,
+      "y": 734,
+      "r": 452,
+      "b": 778,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 467,
+      "y": 734,
+      "r": 511,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 513,
+      "y": 734,
+      "r": 557,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 559,
+      "y": 734,
+      "r": 603,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 616,
+      "y": 734,
+      "r": 660,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 662,
+      "y": 734,
+      "r": 706,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 708,
+      "y": 734,
+      "r": 752,
+      "b": 778,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 715,
+      "y": 668,
+      "r": 844,
+      "b": 716
+     },
+     {
+      "sel": "#action-hud",
+      "x": 372,
+      "y": 75,
+      "r": 846,
+      "b": 151
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 358,
+      "b": 343
+     }
+    ],
+    "vw": 1280,
+    "vh": 800,
+    "docOverflow": 0
+   },
+   "#cam-pop": {
+    "rect": [
+     236,
+     388,
+     436,
+     722
+    ],
+    "stage": [
+     0,
+     61,
+     860,
+     800
+    ],
+    "items": [
+     {
+      "nm": "Overview",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Side",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Rear unit",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Axles",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Drawbar",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Top",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Inside",
+      "hit": true,
+      "cut": false
+     }
+    ],
+    "sh": 332,
+    "ch": 332
+   },
+   "#more-pop": {
+    "rect": [
+     422,
+     517,
+     694,
+     722
+    ],
+    "stage": [
+     0,
+     61,
+     860,
+     800
+    ],
+    "items": [
+     {
+      "nm": "Rotate automatically",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Auto",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Low",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Medium",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "High",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Credits",
+      "hit": true,
+      "cut": false
+     }
+    ],
+    "sh": 203,
+    "ch": 203
+   }
+  },
+  "1366x768": {
+   "reposo": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 946,
+     "b": 768
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "See it in action",
+      "x": 117,
+      "y": 702,
+      "r": 266,
+      "b": 746,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "See it in action",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 279,
+      "y": 702,
+      "r": 388,
+      "b": 746,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 403,
+      "y": 702,
+      "r": 459,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 461,
+      "y": 702,
+      "r": 529,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 544,
+      "y": 702,
+      "r": 588,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 590,
+      "y": 702,
+      "r": 634,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 636,
+      "y": 702,
+      "r": 680,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 693,
+      "y": 702,
+      "r": 737,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 739,
+      "y": 702,
+      "r": 783,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 785,
+      "y": 702,
+      "r": 829,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 801,
+      "y": 636,
+      "r": 930,
+      "b": 684
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 374,
+      "b": 343
+     },
+     {
+      "sel": ".help-pill, #help-pill",
+      "x": 335,
+      "y": 652,
+      "r": 611,
+      "b": 686
+     }
+    ],
+    "vw": 1366,
+    "vh": 768,
+    "docOverflow": 0
+   },
+   "encendido": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 946,
+     "b": 768
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "See it in action",
+      "x": 117,
+      "y": 702,
+      "r": 266,
+      "b": 746,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "See it in action",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 279,
+      "y": 702,
+      "r": 388,
+      "b": 746,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 403,
+      "y": 702,
+      "r": 459,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 461,
+      "y": 702,
+      "r": 529,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 544,
+      "y": 702,
+      "r": 588,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 590,
+      "y": 702,
+      "r": 634,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 636,
+      "y": 702,
+      "r": 680,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 693,
+      "y": 702,
+      "r": 737,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 739,
+      "y": 702,
+      "r": 783,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 785,
+      "y": 702,
+      "r": 829,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 801,
+      "y": 636,
+      "r": 930,
+      "b": 684
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 374,
+      "b": 343
+     }
+    ],
+    "vw": 1366,
+    "vh": 768,
+    "docOverflow": 0
+   },
+   "marcha": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 946,
+     "b": 768
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "Stop",
+      "x": 151,
+      "y": 702,
+      "r": 232,
+      "b": 746,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Stop",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 245,
+      "y": 702,
+      "r": 353,
+      "b": 746,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 368,
+      "y": 702,
+      "r": 425,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 427,
+      "y": 702,
+      "r": 495,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 510,
+      "y": 702,
+      "r": 554,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 556,
+      "y": 702,
+      "r": 600,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 602,
+      "y": 702,
+      "r": 646,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 659,
+      "y": 702,
+      "r": 703,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 705,
+      "y": 702,
+      "r": 749,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 751,
+      "y": 702,
+      "r": 795,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 801,
+      "y": 636,
+      "r": 930,
+      "b": 684
+     },
+     {
+      "sel": "#action-hud",
+      "x": 388,
+      "y": 75,
+      "r": 932,
+      "b": 151
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 374,
+      "b": 343
+     }
+    ],
+    "vw": 1366,
+    "vh": 768,
+    "docOverflow": 0
+   },
+   "fin": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 946,
+     "b": 768
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "Stop",
+      "x": 151,
+      "y": 702,
+      "r": 232,
+      "b": 746,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Stop",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 245,
+      "y": 702,
+      "r": 353,
+      "b": 746,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 368,
+      "y": 702,
+      "r": 425,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 427,
+      "y": 702,
+      "r": 495,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 510,
+      "y": 702,
+      "r": 554,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 556,
+      "y": 702,
+      "r": 600,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 602,
+      "y": 702,
+      "r": 646,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 659,
+      "y": 702,
+      "r": 703,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 705,
+      "y": 702,
+      "r": 749,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 751,
+      "y": 702,
+      "r": 795,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 801,
+      "y": 636,
+      "r": 930,
+      "b": 684
+     },
+     {
+      "sel": "#action-hud",
+      "x": 388,
+      "y": 75,
+      "r": 932,
+      "b": 151
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 374,
+      "b": 343
+     }
+    ],
+    "vw": 1366,
+    "vh": 768,
+    "docOverflow": 0
+   },
+   "#cam-pop": {
+    "rect": [
+     279,
+     356,
+     479,
+     690
+    ],
+    "stage": [
+     0,
+     61,
+     946,
+     768
+    ],
+    "items": [
+     {
+      "nm": "Overview",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Side",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Rear unit",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Axles",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Drawbar",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Top",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Inside",
+      "hit": true,
+      "cut": false
+     }
+    ],
+    "sh": 332,
+    "ch": 332
+   },
+   "#more-pop": {
+    "rect": [
+     465,
+     485,
+     737,
+     690
+    ],
+    "stage": [
+     0,
+     61,
+     946,
+     768
+    ],
+    "items": [
+     {
+      "nm": "Rotate automatically",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Auto",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Low",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Medium",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "High",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Credits",
+      "hit": true,
+      "cut": false
+     }
+    ],
+    "sh": 203,
+    "ch": 203
+   }
+  },
+  "1024x768": {
+   "reposo": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 676,
+     "b": 768
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "See it in action",
+      "x": 67,
+      "y": 702,
+      "r": 111,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "See it in action",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 124,
+      "y": 702,
+      "r": 168,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 183,
+      "y": 702,
+      "r": 240,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 242,
+      "y": 702,
+      "r": 309,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 324,
+      "y": 702,
+      "r": 368,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 370,
+      "y": 702,
+      "r": 414,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 416,
+      "y": 702,
+      "r": 460,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 473,
+      "y": 702,
+      "r": 517,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 519,
+      "y": 702,
+      "r": 563,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 565,
+      "y": 702,
+      "r": 609,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 531,
+      "y": 636,
+      "r": 660,
+      "b": 684
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 314,
+      "b": 270
+     },
+     {
+      "sel": ".help-pill, #help-pill",
+      "x": 200,
+      "y": 652,
+      "r": 476,
+      "b": 686
+     }
+    ],
+    "vw": 1024,
+    "vh": 768,
+    "docOverflow": 0
+   },
+   "encendido": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 676,
+     "b": 768
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "See it in action",
+      "x": 67,
+      "y": 702,
+      "r": 111,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "See it in action",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 124,
+      "y": 702,
+      "r": 168,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 183,
+      "y": 702,
+      "r": 240,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 242,
+      "y": 702,
+      "r": 309,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 324,
+      "y": 702,
+      "r": 368,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 370,
+      "y": 702,
+      "r": 414,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 416,
+      "y": 702,
+      "r": 460,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 473,
+      "y": 702,
+      "r": 517,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 519,
+      "y": 702,
+      "r": 563,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 565,
+      "y": 702,
+      "r": 609,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 531,
+      "y": 636,
+      "r": 660,
+      "b": 684
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 314,
+      "b": 270
+     }
+    ],
+    "vw": 1024,
+    "vh": 768,
+    "docOverflow": 0
+   },
+   "marcha": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 676,
+     "b": 768
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "Stop",
+      "x": 67,
+      "y": 702,
+      "r": 111,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Stop",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 124,
+      "y": 702,
+      "r": 168,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 183,
+      "y": 702,
+      "r": 240,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 242,
+      "y": 702,
+      "r": 309,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 324,
+      "y": 702,
+      "r": 368,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 370,
+      "y": 702,
+      "r": 414,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 416,
+      "y": 702,
+      "r": 460,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 473,
+      "y": 702,
+      "r": 517,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 519,
+      "y": 702,
+      "r": 563,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 565,
+      "y": 702,
+      "r": 609,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 531,
+      "y": 636,
+      "r": 660,
+      "b": 684
+     },
+     {
+      "sel": "#action-hud",
+      "x": 328,
+      "y": 75,
+      "r": 662,
+      "b": 166
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 314,
+      "b": 270
+     }
+    ],
+    "vw": 1024,
+    "vh": 768,
+    "docOverflow": 0
+   },
+   "fin": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 676,
+     "b": 768
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "Stop",
+      "x": 67,
+      "y": 702,
+      "r": 111,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Stop",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 124,
+      "y": 702,
+      "r": 168,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 183,
+      "y": 702,
+      "r": 240,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 242,
+      "y": 702,
+      "r": 309,
+      "b": 746,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 324,
+      "y": 702,
+      "r": 368,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 370,
+      "y": 702,
+      "r": 414,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 416,
+      "y": 702,
+      "r": 460,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 473,
+      "y": 702,
+      "r": 517,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 519,
+      "y": 702,
+      "r": 563,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 565,
+      "y": 702,
+      "r": 609,
+      "b": 746,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 531,
+      "y": 636,
+      "r": 660,
+      "b": 684
+     },
+     {
+      "sel": "#action-hud",
+      "x": 328,
+      "y": 75,
+      "r": 662,
+      "b": 166
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 314,
+      "b": 270
+     }
+    ],
+    "vw": 1024,
+    "vh": 768,
+    "docOverflow": 0
+   },
+   "#cam-pop": {
+    "rect": [
+     124,
+     356,
+     324,
+     690
+    ],
+    "stage": [
+     0,
+     61,
+     676,
+     768
+    ],
+    "items": [
+     {
+      "nm": "Overview",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Side",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Rear unit",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Axles",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Drawbar",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Top",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Inside",
+      "hit": true,
+      "cut": false
+     }
+    ],
+    "sh": 332,
+    "ch": 332
+   },
+   "#more-pop": {
+    "rect": [
+     245,
+     485,
+     517,
+     690
+    ],
+    "stage": [
+     0,
+     61,
+     676,
+     768
+    ],
+    "items": [
+     {
+      "nm": "Rotate automatically",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Auto",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Low",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Medium",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "High",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Credits",
+      "hit": true,
+      "cut": false
+     }
+    ],
+    "sh": 203,
+    "ch": 203
+   }
+  },
+  "1440x900": {
+   "reposo": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 1020,
+     "b": 900
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "See it in action",
+      "x": 40,
+      "y": 834,
+      "r": 189,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "See it in action",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 202,
+      "y": 834,
+      "r": 310,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 325,
+      "y": 834,
+      "r": 382,
+      "b": 878,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 384,
+      "y": 834,
+      "r": 452,
+      "b": 878,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 467,
+      "y": 834,
+      "r": 597,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 599,
+      "y": 834,
+      "r": 732,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 734,
+      "y": 834,
+      "r": 831,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 844,
+      "y": 834,
+      "r": 888,
+      "b": 878,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 890,
+      "y": 834,
+      "r": 934,
+      "b": 878,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 936,
+      "y": 834,
+      "r": 980,
+      "b": 878,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 875,
+      "y": 768,
+      "r": 1004,
+      "b": 816
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 374,
+      "b": 343
+     },
+     {
+      "sel": ".help-pill, #help-pill",
+      "x": 372,
+      "y": 784,
+      "r": 648,
+      "b": 818
+     }
+    ],
+    "vw": 1440,
+    "vh": 900,
+    "docOverflow": 0
+   },
+   "encendido": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 1020,
+     "b": 900
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "See it in action",
+      "x": 40,
+      "y": 834,
+      "r": 189,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "See it in action",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 202,
+      "y": 834,
+      "r": 310,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 325,
+      "y": 834,
+      "r": 382,
+      "b": 878,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 384,
+      "y": 834,
+      "r": 452,
+      "b": 878,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 467,
+      "y": 834,
+      "r": 597,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 599,
+      "y": 834,
+      "r": 732,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 734,
+      "y": 834,
+      "r": 831,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 844,
+      "y": 834,
+      "r": 888,
+      "b": 878,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 890,
+      "y": 834,
+      "r": 934,
+      "b": 878,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 936,
+      "y": 834,
+      "r": 980,
+      "b": 878,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 875,
+      "y": 768,
+      "r": 1004,
+      "b": 816
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 374,
+      "b": 343
+     }
+    ],
+    "vw": 1440,
+    "vh": 900,
+    "docOverflow": 0
+   },
+   "marcha": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 1020,
+     "b": 900
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "Stop",
+      "x": 74,
+      "y": 834,
+      "r": 155,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Stop",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 168,
+      "y": 834,
+      "r": 276,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 291,
+      "y": 834,
+      "r": 348,
+      "b": 878,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 350,
+      "y": 834,
+      "r": 418,
+      "b": 878,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 433,
+      "y": 834,
+      "r": 562,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 564,
+      "y": 834,
+      "r": 698,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 700,
+      "y": 834,
+      "r": 797,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 810,
+      "y": 834,
+      "r": 854,
+      "b": 878,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 856,
+      "y": 834,
+      "r": 900,
+      "b": 878,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 902,
+      "y": 834,
+      "r": 946,
+      "b": 878,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 875,
+      "y": 768,
+      "r": 1004,
+      "b": 816
+     },
+     {
+      "sel": "#action-hud",
+      "x": 388,
+      "y": 75,
+      "r": 1006,
+      "b": 151
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 374,
+      "b": 343
+     }
+    ],
+    "vw": 1440,
+    "vh": 900,
+    "docOverflow": 0
+   },
+   "fin": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 1020,
+     "b": 900
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "Stop",
+      "x": 74,
+      "y": 834,
+      "r": 155,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Stop",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 168,
+      "y": 834,
+      "r": 276,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 291,
+      "y": 834,
+      "r": 348,
+      "b": 878,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 350,
+      "y": 834,
+      "r": 418,
+      "b": 878,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 433,
+      "y": 834,
+      "r": 562,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 564,
+      "y": 834,
+      "r": 698,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 700,
+      "y": 834,
+      "r": 797,
+      "b": 878,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 810,
+      "y": 834,
+      "r": 854,
+      "b": 878,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 856,
+      "y": 834,
+      "r": 900,
+      "b": 878,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 902,
+      "y": 834,
+      "r": 946,
+      "b": 878,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 875,
+      "y": 768,
+      "r": 1004,
+      "b": 816
+     },
+     {
+      "sel": "#action-hud",
+      "x": 388,
+      "y": 75,
+      "r": 1006,
+      "b": 151
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 374,
+      "b": 343
+     }
+    ],
+    "vw": 1440,
+    "vh": 900,
+    "docOverflow": 0
+   },
+   "#cam-pop": {
+    "rect": [
+     202,
+     488,
+     402,
+     822
+    ],
+    "stage": [
+     0,
+     61,
+     1020,
+     900
+    ],
+    "items": [
+     {
+      "nm": "Overview",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Side",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Rear unit",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Axles",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Drawbar",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Top",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Inside",
+      "hit": true,
+      "cut": false
+     }
+    ],
+    "sh": 332,
+    "ch": 332
+   },
+   "#more-pop": {
+    "rect": [
+     616,
+     617,
+     888,
+     822
+    ],
+    "stage": [
+     0,
+     61,
+     1020,
+     900
+    ],
+    "items": [
+     {
+      "nm": "Rotate automatically",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Auto",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Low",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Medium",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "High",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Credits",
+      "hit": true,
+      "cut": false
+     }
+    ],
+    "sh": 203,
+    "ch": 203
+   }
+  },
+  "1920x1080": {
+   "reposo": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 1500,
+     "b": 1080
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "See it in action",
+      "x": 280,
+      "y": 1014,
+      "r": 429,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "See it in action",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 442,
+      "y": 1014,
+      "r": 550,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 565,
+      "y": 1014,
+      "r": 622,
+      "b": 1058,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 624,
+      "y": 1014,
+      "r": 692,
+      "b": 1058,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 707,
+      "y": 1014,
+      "r": 837,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 839,
+      "y": 1014,
+      "r": 972,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 974,
+      "y": 1014,
+      "r": 1071,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 1084,
+      "y": 1014,
+      "r": 1128,
+      "b": 1058,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 1130,
+      "y": 1014,
+      "r": 1174,
+      "b": 1058,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 1176,
+      "y": 1014,
+      "r": 1220,
+      "b": 1058,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 1355,
+      "y": 1016,
+      "r": 1484,
+      "b": 1064
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 374,
+      "b": 343
+     },
+     {
+      "sel": ".help-pill, #help-pill",
+      "x": 612,
+      "y": 964,
+      "r": 888,
+      "b": 998
+     }
+    ],
+    "vw": 1920,
+    "vh": 1080,
+    "docOverflow": 0
+   },
+   "encendido": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 1500,
+     "b": 1080
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "See it in action",
+      "x": 280,
+      "y": 1014,
+      "r": 429,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "See it in action",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 442,
+      "y": 1014,
+      "r": 550,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 565,
+      "y": 1014,
+      "r": 622,
+      "b": 1058,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 624,
+      "y": 1014,
+      "r": 692,
+      "b": 1058,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 707,
+      "y": 1014,
+      "r": 837,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 839,
+      "y": 1014,
+      "r": 972,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 974,
+      "y": 1014,
+      "r": 1071,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 1084,
+      "y": 1014,
+      "r": 1128,
+      "b": 1058,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 1130,
+      "y": 1014,
+      "r": 1174,
+      "b": 1058,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 1176,
+      "y": 1014,
+      "r": 1220,
+      "b": 1058,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 1355,
+      "y": 1016,
+      "r": 1484,
+      "b": 1064
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 374,
+      "b": 343
+     }
+    ],
+    "vw": 1920,
+    "vh": 1080,
+    "docOverflow": 0
+   },
+   "marcha": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 1500,
+     "b": 1080
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "Stop",
+      "x": 314,
+      "y": 1014,
+      "r": 395,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Stop",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 408,
+      "y": 1014,
+      "r": 516,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 531,
+      "y": 1014,
+      "r": 588,
+      "b": 1058,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 590,
+      "y": 1014,
+      "r": 658,
+      "b": 1058,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 673,
+      "y": 1014,
+      "r": 802,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 804,
+      "y": 1014,
+      "r": 938,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 940,
+      "y": 1014,
+      "r": 1037,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 1050,
+      "y": 1014,
+      "r": 1094,
+      "b": 1058,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 1096,
+      "y": 1014,
+      "r": 1140,
+      "b": 1058,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 1142,
+      "y": 1014,
+      "r": 1186,
+      "b": 1058,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 1355,
+      "y": 1016,
+      "r": 1484,
+      "b": 1064
+     },
+     {
+      "sel": "#action-hud",
+      "x": 388,
+      "y": 75,
+      "r": 1486,
+      "b": 151
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 374,
+      "b": 343
+     }
+    ],
+    "vw": 1920,
+    "vh": 1080,
+    "docOverflow": 0
+   },
+   "fin": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 1500,
+     "b": 1080
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "Stop",
+      "x": 314,
+      "y": 1014,
+      "r": 395,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Stop",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 408,
+      "y": 1014,
+      "r": 516,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 531,
+      "y": 1014,
+      "r": 588,
+      "b": 1058,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 590,
+      "y": 1014,
+      "r": 658,
+      "b": 1058,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 673,
+      "y": 1014,
+      "r": 802,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 804,
+      "y": 1014,
+      "r": 938,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 940,
+      "y": 1014,
+      "r": 1037,
+      "b": 1058,
+      "hit": true,
+      "topEl": "tb-text",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": false,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 1050,
+      "y": 1014,
+      "r": 1094,
+      "b": 1058,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 1096,
+      "y": 1014,
+      "r": 1140,
+      "b": 1058,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 1142,
+      "y": 1014,
+      "r": 1186,
+      "b": 1058,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 1355,
+      "y": 1016,
+      "r": 1484,
+      "b": 1064
+     },
+     {
+      "sel": "#action-hud",
+      "x": 388,
+      "y": 75,
+      "r": 1486,
+      "b": 151
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 374,
+      "b": 343
+     }
+    ],
+    "vw": 1920,
+    "vh": 1080,
+    "docOverflow": 0
+   },
+   "#cam-pop": {
+    "rect": [
+     442,
+     668,
+     642,
+     1002
+    ],
+    "stage": [
+     0,
+     61,
+     1500,
+     1080
+    ],
+    "items": [
+     {
+      "nm": "Overview",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Side",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Rear unit",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Axles",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Drawbar",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Top",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Inside",
+      "hit": true,
+      "cut": false
+     }
+    ],
+    "sh": 332,
+    "ch": 332
+   },
+   "#more-pop": {
+    "rect": [
+     856,
+     797,
+     1128,
+     1002
+    ],
+    "stage": [
+     0,
+     61,
+     1500,
+     1080
+    ],
+    "items": [
+     {
+      "nm": "Rotate automatically",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Auto",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Low",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Medium",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "High",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Credits",
+      "hit": true,
+      "cut": false
+     }
+    ],
+    "sh": 203,
+    "ch": 203
+   }
+  },
+  "1100x700": {
+   "reposo": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 726,
+     "b": 700
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "See it in action",
+      "x": 92,
+      "y": 634,
+      "r": 136,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "See it in action",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 149,
+      "y": 634,
+      "r": 193,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 208,
+      "y": 634,
+      "r": 265,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 267,
+      "y": 634,
+      "r": 334,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 349,
+      "y": 634,
+      "r": 393,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 395,
+      "y": 634,
+      "r": 439,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 441,
+      "y": 634,
+      "r": 485,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 498,
+      "y": 634,
+      "r": 542,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 544,
+      "y": 634,
+      "r": 588,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 590,
+      "y": 634,
+      "r": 634,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 581,
+      "y": 568,
+      "r": 710,
+      "b": 616
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 314,
+      "b": 270
+     },
+     {
+      "sel": ".help-pill, #help-pill",
+      "x": 225,
+      "y": 584,
+      "r": 501,
+      "b": 618
+     }
+    ],
+    "vw": 1100,
+    "vh": 700,
+    "docOverflow": 0
+   },
+   "encendido": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 726,
+     "b": 700
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "See it in action",
+      "x": 92,
+      "y": 634,
+      "r": 136,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "See it in action",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 149,
+      "y": 634,
+      "r": 193,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 208,
+      "y": 634,
+      "r": 265,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 267,
+      "y": 634,
+      "r": 334,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 349,
+      "y": 634,
+      "r": 393,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 395,
+      "y": 634,
+      "r": 439,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 441,
+      "y": 634,
+      "r": 485,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 498,
+      "y": 634,
+      "r": 542,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 544,
+      "y": 634,
+      "r": 588,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 590,
+      "y": 634,
+      "r": 634,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 581,
+      "y": 568,
+      "r": 710,
+      "b": 616
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 314,
+      "b": 270
+     }
+    ],
+    "vw": 1100,
+    "vh": 700,
+    "docOverflow": 0
+   },
+   "marcha": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 726,
+     "b": 700
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "Stop",
+      "x": 92,
+      "y": 634,
+      "r": 136,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Stop",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 149,
+      "y": 634,
+      "r": 193,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 208,
+      "y": 634,
+      "r": 265,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 267,
+      "y": 634,
+      "r": 334,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 349,
+      "y": 634,
+      "r": 393,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 395,
+      "y": 634,
+      "r": 439,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 441,
+      "y": 634,
+      "r": 485,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 498,
+      "y": 634,
+      "r": 542,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 544,
+      "y": 634,
+      "r": 588,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 590,
+      "y": 634,
+      "r": 634,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 581,
+      "y": 568,
+      "r": 710,
+      "b": 616
+     },
+     {
+      "sel": "#action-hud",
+      "x": 328,
+      "y": 75,
+      "r": 712,
+      "b": 151
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 314,
+      "b": 270
+     }
+    ],
+    "vw": 1100,
+    "vh": 700,
+    "docOverflow": 0
+   },
+   "fin": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 726,
+     "b": 700
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "Stop",
+      "x": 92,
+      "y": 634,
+      "r": 136,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Stop",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 149,
+      "y": 634,
+      "r": 193,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 208,
+      "y": 634,
+      "r": 265,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 267,
+      "y": 634,
+      "r": 334,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 349,
+      "y": 634,
+      "r": 393,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 395,
+      "y": 634,
+      "r": 439,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 441,
+      "y": 634,
+      "r": 485,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 498,
+      "y": 634,
+      "r": 542,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 544,
+      "y": 634,
+      "r": 588,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 590,
+      "y": 634,
+      "r": 634,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 581,
+      "y": 568,
+      "r": 710,
+      "b": 616
+     },
+     {
+      "sel": "#action-hud",
+      "x": 328,
+      "y": 75,
+      "r": 712,
+      "b": 151
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 314,
+      "b": 270
+     }
+    ],
+    "vw": 1100,
+    "vh": 700,
+    "docOverflow": 0
+   },
+   "#cam-pop": {
+    "rect": [
+     149,
+     288,
+     349,
+     622
+    ],
+    "stage": [
+     0,
+     61,
+     726,
+     700
+    ],
+    "items": [
+     {
+      "nm": "Overview",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Side",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Rear unit",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Axles",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Drawbar",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Top",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Inside",
+      "hit": true,
+      "cut": false
+     }
+    ],
+    "sh": 332,
+    "ch": 332
+   },
+   "#more-pop": {
+    "rect": [
+     270,
+     417,
+     542,
+     622
+    ],
+    "stage": [
+     0,
+     61,
+     726,
+     700
+    ],
+    "items": [
+     {
+      "nm": "Rotate automatically",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Auto",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Low",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Medium",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "High",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Credits",
+      "hit": true,
+      "cut": false
+     }
+    ],
+    "sh": 203,
+    "ch": 203
+   }
+  },
+  "900x700": {
+   "reposo": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 560,
+     "b": 700
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "See it in action",
+      "x": 20,
+      "y": 634,
+      "r": 64,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "See it in action",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 77,
+      "y": 634,
+      "r": 121,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 136,
+      "y": 634,
+      "r": 193,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 195,
+      "y": 634,
+      "r": 262,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 277,
+      "y": 634,
+      "r": 321,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 323,
+      "y": 634,
+      "r": 367,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 369,
+      "y": 634,
+      "r": 413,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 426,
+      "y": 634,
+      "r": 470,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 472,
+      "y": 634,
+      "r": 516,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 518,
+      "y": 634,
+      "r": 562,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 415,
+      "y": 568,
+      "r": 544,
+      "b": 616
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 314,
+      "b": 270
+     },
+     {
+      "sel": ".help-pill, #help-pill",
+      "x": 142,
+      "y": 584,
+      "r": 418,
+      "b": 618
+     }
+    ],
+    "vw": 900,
+    "vh": 700,
+    "docOverflow": 0
+   },
+   "encendido": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 560,
+     "b": 700
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "See it in action",
+      "x": 20,
+      "y": 634,
+      "r": 64,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "See it in action",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 77,
+      "y": 634,
+      "r": 121,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 136,
+      "y": 634,
+      "r": 193,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 195,
+      "y": 634,
+      "r": 262,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 277,
+      "y": 634,
+      "r": 321,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 323,
+      "y": 634,
+      "r": 367,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 369,
+      "y": 634,
+      "r": 413,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 426,
+      "y": 634,
+      "r": 470,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 472,
+      "y": 634,
+      "r": 516,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 518,
+      "y": 634,
+      "r": 562,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 415,
+      "y": 568,
+      "r": 544,
+      "b": 616
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 314,
+      "b": 270
+     }
+    ],
+    "vw": 900,
+    "vh": 700,
+    "docOverflow": 0
+   },
+   "marcha": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 560,
+     "b": 700
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "Stop",
+      "x": 20,
+      "y": 634,
+      "r": 64,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Stop",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 77,
+      "y": 634,
+      "r": 121,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 136,
+      "y": 634,
+      "r": 193,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 195,
+      "y": 634,
+      "r": 262,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 277,
+      "y": 634,
+      "r": 321,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 323,
+      "y": 634,
+      "r": 367,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 369,
+      "y": 634,
+      "r": 413,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 426,
+      "y": 634,
+      "r": 470,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 472,
+      "y": 634,
+      "r": 516,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 518,
+      "y": 634,
+      "r": 562,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 415,
+      "y": 568,
+      "r": 544,
+      "b": 616
+     },
+     {
+      "sel": "#action-hud",
+      "x": 328,
+      "y": 75,
+      "r": 546,
+      "b": 183
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 314,
+      "b": 270
+     }
+    ],
+    "vw": 900,
+    "vh": 700,
+    "docOverflow": 0
+   },
+   "fin": {
+    "stage": {
+     "x": 0,
+     "y": 61,
+     "r": 560,
+     "b": 700
+    },
+    "btns": [
+     {
+      "nm": "action-btn",
+      "text": "Stop",
+      "x": 20,
+      "y": 634,
+      "r": 64,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Stop",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "cam-btn",
+      "text": "Cameras",
+      "x": 77,
+      "y": 634,
+      "r": 121,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Cameras",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Field",
+      "text": "Field",
+      "x": 136,
+      "y": 634,
+      "r": 193,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Studio",
+      "text": "Studio",
+      "x": 195,
+      "y": 634,
+      "r": 262,
+      "b": 678,
+      "hit": true,
+      "topEl": "seg-btn",
+      "cut": false,
+      "lab": [],
+      "inPop": false
+     },
+     {
+      "nm": "Dimensions",
+      "text": "Dimensions",
+      "x": 277,
+      "y": 634,
+      "r": 321,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Dimensions",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "hotspots-btn",
+      "text": "Key features",
+      "x": 323,
+      "y": 634,
+      "r": 367,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Key features",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "Tractor",
+      "text": "Tractor",
+      "x": 369,
+      "y": 634,
+      "r": 413,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Tractor",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "more-btn",
+      "text": "More",
+      "x": 426,
+      "y": 634,
+      "r": 470,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "More",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "capture-btn",
+      "text": "Save image",
+      "x": 472,
+      "y": 634,
+      "r": 516,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Save image",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     },
+     {
+      "nm": "fullscreen-btn",
+      "text": "Full screen",
+      "x": 518,
+      "y": 634,
+      "r": 562,
+      "b": 678,
+      "hit": true,
+      "topEl": "[object SVGAnimatedString]",
+      "cut": false,
+      "lab": [
+       {
+        "t": "Full screen",
+        "cut": true,
+        "ell": "clip"
+       }
+      ],
+      "inPop": false
+     }
+    ],
+    "others": [
+     {
+      "sel": "#compare-fab",
+      "x": 415,
+      "y": 568,
+      "r": 544,
+      "b": 616
+     },
+     {
+      "sel": "#action-hud",
+      "x": 328,
+      "y": 75,
+      "r": 546,
+      "b": 183
+     },
+     {
+      "sel": ".pcard, #pricebox, .price-card",
+      "x": 14,
+      "y": 75,
+      "r": 314,
+      "b": 270
+     }
+    ],
+    "vw": 900,
+    "vh": 700,
+    "docOverflow": 0
+   },
+   "#cam-pop": {
+    "rect": [
+     77,
+     288,
+     277,
+     622
+    ],
+    "stage": [
+     0,
+     61,
+     560,
+     700
+    ],
+    "items": [
+     {
+      "nm": "Overview",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Side",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Rear unit",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Axles",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Drawbar",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Top",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Inside",
+      "hit": true,
+      "cut": false
+     }
+    ],
+    "sh": 332,
+    "ch": 332
+   },
+   "#more-pop": {
+    "rect": [
+     198,
+     417,
+     470,
+     622
+    ],
+    "stage": [
+     0,
+     61,
+     560,
+     700
+    ],
+    "items": [
+     {
+      "nm": "Rotate automatically",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Auto",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Low",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Medium",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "High",
+      "hit": true,
+      "cut": false
+     },
+     {
+      "nm": "Credits",
+      "hit": true,
+      "cut": false
+     }
+    ],
+    "sh": 203,
+    "ch": 203
+   }
+  }
+ },
+ "cotas": {
+  "TZP-22|560_60_r22_5|false|tailgate": [
+   "L 7.63 m",
+   "W 2.70 m",
+   "H 3.49 m",
+   "Body 5.65 m"
+  ],
+  "TZP-22|560_60_r22_5|true|reloading_auger": [
+   "L 7.63 m",
+   "W 2.70 m",
+   "H 3.87 m (est.)",
+   "Body 5.65 m",
+   "L 8.11 m (est.)",
+   "H 5.08 m (est.)"
+  ],
+  "TZP-22|850_40_r26_5|false|manure_spreader": [
+   "L 7.63 m",
+   "W 2.99 m (est.)",
+   "H 3.60 m (est.)",
+   "Body 5.65 m",
+   "L 8.23 m (est.)"
+  ],
+  "TZP-22|850_40_r26_5|true|manure_spreader_discs": [
+   "L 7.63 m",
+   "W 2.99 m (est.)",
+   "H 3.98 m (est.)",
+   "Body 5.65 m"
+  ],
+  "TZP-27|560_60_r22_5|false|beet_clamp": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.49 m",
+   "Body 7.10 m",
+   "L 13.92 m (est.)",
+   "H 3.71 m (est.)"
+  ],
+  "TZP-27|560_60_r22_5|true|beet_reloader": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.87 m (est.)",
+   "Body 7.10 m",
+   "L 14.94 m (est.)",
+   "H 4.86 m (est.)"
+  ],
+  "TZP-27|650_50_r22_5|false|tailgate": [
+   "L 9.10 m",
+   "W 2.79 m (est.)",
+   "H 3.47 m (est.)",
+   "Body 7.10 m"
+  ],
+  "TZP-27|650_50_r22_5|true|reloading_auger": [
+   "L 9.10 m",
+   "W 2.79 m (est.)",
+   "H 3.85 m (est.)",
+   "Body 7.10 m",
+   "L 9.58 m (est.)",
+   "H 5.07 m (est.)"
+  ],
+  "TZP-27|650_55_r26_5|false|manure_spreader": [
+   "L 9.10 m",
+   "W 2.79 m (est.)",
+   "H 3.63 m (est.)",
+   "Body 7.10 m",
+   "L 9.70 m (est.)"
+  ],
+  "TZP-27|650_55_r26_5|true|manure_spreader_discs": [
+   "L 9.10 m",
+   "W 2.79 m (est.)",
+   "H 4.01 m (est.)",
+   "Body 7.10 m",
+   "L 10.23 m (est.)"
+  ],
+  "TZP-27|710_50_r26_5|false|beet_clamp": [
+   "L 9.10 m",
+   "W 2.85 m (est.)",
+   "H 3.63 m (est.)",
+   "Body 7.10 m",
+   "L 13.65 m (est.)",
+   "H 3.71 m (est.)"
+  ],
+  "TZP-27|710_50_r26_5|true|beet_reloader": [
+   "L 9.10 m",
+   "W 2.85 m (est.)",
+   "H 4.01 m (est.)",
+   "Body 7.10 m",
+   "L 14.77 m (est.)",
+   "H 4.86 m (est.)"
+  ],
+  "TZP-27|850_40_r26_5|false|tailgate": [
+   "L 9.10 m",
+   "W 2.99 m (est.)",
+   "H 3.60 m (est.)",
+   "Body 7.10 m"
+  ],
+  "TZP-27|850_40_r26_5|true|reloading_auger": [
+   "L 9.10 m",
+   "W 2.99 m (est.)",
+   "H 3.98 m (est.)",
+   "Body 7.10 m",
+   "L 9.58 m (est.)",
+   "H 5.08 m (est.)"
+  ],
+  "TZP-27-3|560_60_r22_5|false|manure_spreader": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 7.10 m",
+   "L 9.70 m (est.)"
+  ],
+  "TZP-27-3|560_60_r22_5|true|manure_spreader_discs": [
+   "L 9.10 m",
+   "W 2.70 m",
+   "H 3.95 m (est.)",
+   "Body 7.10 m",
+   "L 10.23 m (est.)"
+  ],
+  "TZP-27-3|650_50_r22_5|false|beet_clamp": [
+   "L 9.10 m",
+   "W 2.79 m (est.)",
+   "H 3.55 m (est.)",
+   "Body 7.10 m",
+   "L 13.81 m (est.)",
+   "H 3.71 m (est.)"
+  ],
+  "TZP-27-3|650_50_r22_5|true|beet_reloader": [
+   "L 9.10 m",
+   "W 2.79 m (est.)",
+   "H 3.93 m (est.)",
+   "Body 7.10 m",
+   "L 14.87 m (est.)",
+   "H 4.86 m (est.)"
+  ],
+  "TZP-27-3|650_55_r26_5|false|tailgate": [
+   "L 9.10 m",
+   "W 2.79 m (est.)",
+   "H 3.71 m (est.)",
+   "Body 7.10 m"
+  ],
+  "TZP-27-3|650_55_r26_5|true|reloading_auger": [
+   "L 9.10 m",
+   "W 2.79 m (est.)",
+   "H 4.09 m (est.)",
+   "Body 7.10 m",
+   "L 9.58 m (est.)",
+   "H 5.08 m (est.)"
+  ],
+  "TZP-27-3|710_50_r26_5|false|manure_spreader": [
+   "L 9.10 m",
+   "W 2.85 m (est.)",
+   "H 3.71 m (est.)",
+   "Body 7.10 m",
+   "L 9.70 m (est.)"
+  ],
+  "TZP-27-3|710_50_r26_5|true|manure_spreader_discs": [
+   "L 9.10 m",
+   "W 2.85 m (est.)",
+   "H 4.09 m (est.)",
+   "Body 7.10 m",
+   "L 10.23 m (est.)"
+  ],
+  "TZP-35|560_60_r22_5|false|beet_clamp": [
+   "L 10.08 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 8.10 m",
+   "L 14.75 m (est.)",
+   "H 3.71 m (est.)"
+  ],
+  "TZP-35|560_60_r22_5|true|beet_reloader": [
+   "L 10.08 m",
+   "W 2.70 m",
+   "H 3.95 m (est.)",
+   "Body 8.10 m"
+  ],
+  "TZP-35|650_50_r22_5|false|tailgate": [
+   "L 10.08 m",
+   "W 2.79 m (est.)",
+   "H 3.55 m (est.)",
+   "Body 8.10 m"
+  ],
+  "TZP-35|650_50_r22_5|true|reloading_auger": [
+   "L 10.08 m",
+   "W 2.79 m (est.)",
+   "H 3.93 m (est.)",
+   "Body 8.10 m",
+   "L 10.56 m (est.)",
+   "H 5.08 m (est.)"
+  ],
+  "TZP-35|650_55_r26_5|false|manure_spreader": [
+   "L 10.08 m",
+   "W 2.79 m (est.)",
+   "H 3.71 m (est.)",
+   "Body 8.10 m",
+   "L 10.68 m (est.)"
+  ],
+  "TZP-35|650_55_r26_5|true|manure_spreader_discs": [
+   "L 10.08 m",
+   "W 2.79 m (est.)",
+   "H 4.09 m (est.)",
+   "Body 8.10 m",
+   "L 11.21 m (est.)"
+  ],
+  "TZP-35|710_50_r26_5|false|beet_clamp": [
+   "L 10.08 m",
+   "W 2.85 m (est.)",
+   "H 3.71 m (est.)",
+   "Body 8.10 m",
+   "L 14.47 m (est.)"
+  ],
+  "TZP-35|710_50_r26_5|true|beet_reloader": [
+   "L 10.08 m",
+   "W 2.85 m (est.)",
+   "H 4.09 m (est.)",
+   "Body 8.10 m"
+  ],
+  "TZP-35|850_40_r26_5|false|tailgate": [
+   "L 10.08 m",
+   "W 2.99 m (est.)",
+   "H 3.68 m (est.)",
+   "Body 8.10 m"
+  ],
+  "TZP-35|850_40_r26_5|true|reloading_auger": [
+   "L 10.08 m",
+   "W 2.99 m (est.)",
+   "H 4.06 m (est.)",
+   "Body 8.10 m",
+   "L 10.56 m (est.)",
+   "H 5.08 m (est.)"
+  ],
+  "TZP-35-3|560_60_r22_5|false|manure_spreader": [
+   "L 10.08 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 8.10 m",
+   "L 10.68 m (est.)"
+  ],
+  "TZP-35-3|560_60_r22_5|true|manure_spreader_discs": [
+   "L 10.08 m",
+   "W 2.70 m",
+   "H 3.95 m (est.)",
+   "Body 8.10 m",
+   "L 11.21 m (est.)"
+  ],
+  "TZP-35-3|650_50_r22_5|false|beet_clamp": [
+   "L 10.08 m",
+   "W 2.79 m (est.)",
+   "H 3.55 m (est.)",
+   "Body 8.10 m",
+   "L 14.79 m (est.)",
+   "H 3.71 m (est.)"
+  ],
+  "TZP-35-3|650_50_r22_5|true|beet_reloader": [
+   "L 10.08 m",
+   "W 2.79 m (est.)",
+   "H 3.93 m (est.)",
+   "Body 8.10 m"
+  ],
+  "TZP-35-3|650_55_r26_5|false|tailgate": [
+   "L 10.08 m",
+   "W 2.79 m (est.)",
+   "H 3.71 m (est.)",
+   "Body 8.10 m"
+  ],
+  "TZP-35-3|650_55_r26_5|true|reloading_auger": [
+   "L 10.08 m",
+   "W 2.79 m (est.)",
+   "H 4.09 m (est.)",
+   "Body 8.10 m",
+   "L 10.56 m (est.)",
+   "H 5.08 m (est.)"
+  ],
+  "TZP-35-3|710_50_r26_5|false|manure_spreader": [
+   "L 10.08 m",
+   "W 2.85 m (est.)",
+   "H 3.71 m (est.)",
+   "Body 8.10 m",
+   "L 10.68 m (est.)"
+  ],
+  "TZP-35-3|710_50_r26_5|true|manure_spreader_discs": [
+   "L 10.08 m",
+   "W 2.85 m (est.)",
+   "H 4.09 m (est.)",
+   "Body 8.10 m",
+   "L 11.21 m (est.)"
+  ],
+  "TZP-35-3|850_40_r26_5|false|beet_clamp": [
+   "L 10.08 m",
+   "W 2.99 m (est.)",
+   "H 3.68 m (est.)",
+   "Body 8.10 m",
+   "L 14.53 m (est.)",
+   "H 3.71 m (est.)"
+  ],
+  "TZP-35-3|850_40_r26_5|true|beet_reloader": [
+   "L 10.08 m",
+   "W 2.99 m (est.)",
+   "H 4.06 m (est.)",
+   "Body 8.10 m"
+  ],
+  "TZP-39|560_60_r22_5|false|tailgate": [
+   "L 11.60 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 9.60 m"
+  ],
+  "TZP-39|560_60_r22_5|true|reloading_auger": [
+   "L 11.60 m",
+   "W 2.70 m",
+   "H 3.95 m (est.)",
+   "Body 9.60 m",
+   "L 12.08 m (est.)",
+   "H 5.08 m (est.)"
+  ],
+  "TZP-39|650_50_r22_5|false|manure_spreader": [
+   "L 11.60 m",
+   "W 2.79 m (est.)",
+   "H 3.55 m (est.)",
+   "Body 9.60 m",
+   "L 12.20 m (est.)"
+  ],
+  "TZP-39|650_50_r22_5|true|manure_spreader_discs": [
+   "L 11.60 m",
+   "W 2.79 m (est.)",
+   "H 3.93 m (est.)",
+   "Body 9.60 m",
+   "L 12.73 m (est.)"
+  ],
+  "TZP-39|650_55_r26_5|false|beet_clamp": [
+   "L 11.60 m",
+   "W 2.79 m (est.)",
+   "H 3.71 m (est.)",
+   "Body 9.60 m",
+   "L 15.98 m (est.)"
+  ],
+  "TZP-39|650_55_r26_5|true|beet_reloader": [
+   "L 11.60 m",
+   "W 2.79 m (est.)",
+   "H 4.09 m (est.)",
+   "Body 9.60 m",
+   "L 17.17 m (est.)",
+   "H 4.86 m (est.)"
+  ],
+  "TZP-46|560_60_r22_5|false|tailgate": [
+   "L 12.87 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 10.80 m"
+  ],
+  "TZP-46|560_60_r22_5|true|reloading_auger": [
+   "L 12.87 m",
+   "W 2.70 m",
+   "H 3.95 m (est.)",
+   "Body 10.80 m",
+   "L 13.35 m (est.)",
+   "H 5.08 m (est.)"
+  ],
+  "TZP-46|650_50_r22_5|false|manure_spreader": [
+   "L 12.87 m",
+   "W 2.79 m (est.)",
+   "H 3.55 m (est.)",
+   "Body 10.80 m",
+   "L 13.47 m (est.)"
+  ],
+  "TZP-46|650_50_r22_5|true|manure_spreader_discs": [
+   "L 12.87 m",
+   "W 2.79 m (est.)",
+   "H 3.93 m (est.)",
+   "Body 10.80 m"
+  ],
+  "caso-beet-clamp-0": [
+   "L 11.60 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 9.60 m",
+   "L 16.27 m (est.)",
+   "H 3.71 m (est.)"
+  ],
+  "caso-beet-clamp-1": [
+   "L 11.60 m",
+   "W 2.70 m",
+   "H 3.57 m",
+   "Body 9.60 m",
+   "L 16.27 m (est.)",
+   "H 3.71 m (est.)"
+  ],
+  "summaryBeet": "11.60 × 2.70 × 3.57 m",
+  "techBeet": [
+   "Overall length × width × height (standard trailer) 11,600 × 2,695 × 3,570 mm Published",
+   "Body length × width × height 9,600 × 2,300 × 1,950 mm Published",
+   "Rear unit Beet conveyor (clamp builder) Published"
+  ]
+ }
+}
