@@ -1,0 +1,785 @@
+{
+  "name": "13-p040-modelos",
+  "checks": 280,
+  "failed": 32,
+  "seconds": 225,
+  "fails": [
+    {
+      "label": "[360x740 TZP-22 «front_wall» p1] la ficha (117 px) no tapa ningún punto — tapa: drawbar 16 px, running_gear 18 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 16,
+            "dotPx": 4,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 18,
+            "dotPx": 6,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-22 «floor» p1] la ficha (117 px) no tapa ningún punto — tapa: drawbar 16 px, running_gear 18 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 16,
+            "dotPx": 4,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 18,
+            "dotPx": 6,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-22 «rear_unit» p1] la ficha (101 px) no tapa ningún punto — tapa: running_gear 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "running_gear",
+            "px": 2,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-22 «drawbar» p1] la ficha (101 px) no tapa ningún punto — tapa: running_gear 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "running_gear",
+            "px": 2,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-27 «front_wall» p1] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 13 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 13,
+            "dotPx": 1,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-27 «floor» p1] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 13 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 13,
+            "dotPx": 1,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-27-3 «front_wall» p1] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 13 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 13,
+            "dotPx": 1,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-27-3 «floor» p1] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 13 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 13,
+            "dotPx": 1,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-35 «front_wall» p1] la ficha (117 px) no tapa ningún punto — tapa: drawbar 16 px, running_gear 11 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 16,
+            "dotPx": 4,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 11,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-35 «floor» p1] la ficha (117 px) no tapa ningún punto — tapa: drawbar 16 px, running_gear 11 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 16,
+            "dotPx": 4,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 11,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-35-3 «front_wall» p1] la ficha (117 px) no tapa ningún punto — tapa: drawbar 16 px, running_gear 11 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 16,
+            "dotPx": 4,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 11,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-35-3 «floor» p1] la ficha (117 px) no tapa ningún punto — tapa: drawbar 16 px, running_gear 11 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 16,
+            "dotPx": 4,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 11,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-39 «front_wall» p1] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 10 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 10,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-39 «floor» p1] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 10 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 10,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-46 «front_wall» p1] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 8 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 8,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-46 «floor» p1] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 8 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 8,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-22 «front_wall» p2] la ficha (117 px) no tapa ningún punto — tapa: drawbar 16 px, running_gear 18 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 16,
+            "dotPx": 4,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 18,
+            "dotPx": 6,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-22 «floor» p2] la ficha (117 px) no tapa ningún punto — tapa: drawbar 16 px, running_gear 18 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 16,
+            "dotPx": 4,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 18,
+            "dotPx": 6,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-22 «rear_unit» p2] la ficha (101 px) no tapa ningún punto — tapa: running_gear 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "running_gear",
+            "px": 2,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-22 «drawbar» p2] la ficha (101 px) no tapa ningún punto — tapa: running_gear 2 px",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "running_gear",
+            "px": 2,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-27 «front_wall» p2] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 13 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 13,
+            "dotPx": 1,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-27 «floor» p2] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 13 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 13,
+            "dotPx": 1,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-27-3 «front_wall» p2] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 13 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 13,
+            "dotPx": 1,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-27-3 «floor» p2] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 13 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 13,
+            "dotPx": 1,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-35 «front_wall» p2] la ficha (117 px) no tapa ningún punto — tapa: drawbar 16 px, running_gear 11 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 16,
+            "dotPx": 4,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 11,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-35 «floor» p2] la ficha (117 px) no tapa ningún punto — tapa: drawbar 16 px, running_gear 11 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 16,
+            "dotPx": 4,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 11,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-35-3 «front_wall» p2] la ficha (117 px) no tapa ningún punto — tapa: drawbar 16 px, running_gear 11 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 16,
+            "dotPx": 4,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 11,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-35-3 «floor» p2] la ficha (117 px) no tapa ningún punto — tapa: drawbar 16 px, running_gear 11 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 16,
+            "dotPx": 4,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 11,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-39 «front_wall» p2] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 10 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 10,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-39 «floor» p2] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 10 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 10,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-46 «front_wall» p2] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 8 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 8,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    },
+    {
+      "label": "[360x740 TZP-46 «floor» p2] la ficha (117 px) no tapa ningún punto — tapa: drawbar 15 px, running_gear 8 px",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15,
+            "dotPx": 3,
+            "dotH": 20
+          },
+          {
+            "k": "running_gear",
+            "px": 8,
+            "dotPx": 0,
+            "dotH": 20
+          }
+        ]
+      }
+    }
+  ],
+  "notes": []
+}
