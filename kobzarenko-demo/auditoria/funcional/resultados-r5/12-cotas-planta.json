@@ -1,0 +1,37 @@
+{
+  "name": "12-cotas-planta",
+  "checks": 24,
+  "failed": 4,
+  "seconds": 212,
+  "fails": [
+    {
+      "label": "[reloading_auger p1] en marcha (t=10 s) las cotas están corridas respecto del reposo",
+      "detail": {
+        "base": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+        "play": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]"
+      }
+    },
+    {
+      "label": "[reloading_auger p2] en marcha (t=10 s) las cotas están corridas respecto del reposo",
+      "detail": {
+        "base": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+        "play": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]"
+      }
+    },
+    {
+      "label": "[beet_reloader p1] en marcha (t=10 s) las cotas están corridas respecto del reposo",
+      "detail": {
+        "base": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+        "play": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]"
+      }
+    },
+    {
+      "label": "[beet_reloader p2] en marcha (t=10 s) las cotas están corridas respecto del reposo",
+      "detail": {
+        "base": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+        "play": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]"
+      }
+    }
+  ],
+  "notes": []
+}

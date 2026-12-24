@@ -1,0 +1,1921 @@
+{
+  "name": "10-cierre-p040",
+  "checks": 256,
+  "failed": 28,
+  "seconds": 120,
+  "fails": [
+    {
+      "label": "[P-040 360x740 tailgate «front_wall» p1] la ficha no tapa ningún punto a la vista — tapa: drawbar (15 px), running_gear (10 px)",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15
+          },
+          {
+            "k": "running_gear",
+            "px": 10
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              169,
+              114,
+              213,
+              158
+            ]
+          ],
+          [
+            "floor",
+            [
+              224,
+              152,
+              268,
+              196
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              313,
+              116,
+              357,
+              160
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              149,
+              169,
+              193,
+              213
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              273,
+              164,
+              317,
+              208
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 tailgate «floor» p1] la ficha no tapa ningún punto a la vista — tapa: drawbar (15 px), running_gear (10 px)",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15
+          },
+          {
+            "k": "running_gear",
+            "px": 10
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              169,
+              114,
+              213,
+              158
+            ]
+          ],
+          [
+            "floor",
+            [
+              224,
+              152,
+              268,
+              196
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              313,
+              116,
+              357,
+              160
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              149,
+              169,
+              193,
+              213
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              273,
+              164,
+              317,
+              208
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_clamp «front_wall» p1] la ficha no tapa ningún punto a la vista — tapa: floor (2 px), drawbar (18 px), running_gear (14 px)",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "floor",
+            "px": 2
+          },
+          {
+            "k": "drawbar",
+            "px": 18
+          },
+          {
+            "k": "running_gear",
+            "px": 14
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_clamp «floor» p1] la ficha no tapa ningún punto a la vista — tapa: floor (2 px), drawbar (18 px), running_gear (14 px)",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "floor",
+            "px": 2
+          },
+          {
+            "k": "drawbar",
+            "px": 18
+          },
+          {
+            "k": "running_gear",
+            "px": 14
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_clamp «rear_unit» p1] la ficha no tapa ningún punto a la vista — tapa: drawbar (2 px)",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_clamp «drawbar» p1] la ficha no tapa ningún punto a la vista — tapa: drawbar (2 px)",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_clamp «running_gear» p1] la ficha no tapa ningún punto a la vista — tapa: drawbar (2 px)",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_reloader «front_wall» p1] la ficha no tapa ningún punto a la vista — tapa: floor (10 px), drawbar (26 px), running_gear (20 px)",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "floor",
+            "px": 10
+          },
+          {
+            "k": "drawbar",
+            "px": 26
+          },
+          {
+            "k": "running_gear",
+            "px": 20
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_reloader «floor» p1] la ficha no tapa ningún punto a la vista — tapa: floor (10 px), drawbar (26 px), running_gear (20 px)",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "floor",
+            "px": 10
+          },
+          {
+            "k": "drawbar",
+            "px": 26
+          },
+          {
+            "k": "running_gear",
+            "px": 20
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_reloader «rear_unit» p1] la ficha no tapa ningún punto a la vista — tapa: drawbar (10 px), running_gear (4 px)",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_reloader «drawbar» p1] la ficha no tapa ningún punto a la vista — tapa: drawbar (10 px), running_gear (4 px)",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_reloader «running_gear» p1] la ficha no tapa ningún punto a la vista — tapa: drawbar (10 px), running_gear (4 px)",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 tailgate «front_wall» p2] la ficha no tapa ningún punto a la vista — tapa: drawbar (15 px), running_gear (10 px)",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15
+          },
+          {
+            "k": "running_gear",
+            "px": 10
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              169,
+              114,
+              213,
+              158
+            ]
+          ],
+          [
+            "floor",
+            [
+              224,
+              152,
+              268,
+              196
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              313,
+              116,
+              357,
+              160
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              149,
+              169,
+              193,
+              213
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              273,
+              164,
+              317,
+              208
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 tailgate «floor» p2] la ficha no tapa ningún punto a la vista — tapa: drawbar (15 px), running_gear (10 px)",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 15
+          },
+          {
+            "k": "running_gear",
+            "px": 10
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              169,
+              114,
+              213,
+              158
+            ]
+          ],
+          [
+            "floor",
+            [
+              224,
+              152,
+              268,
+              196
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              313,
+              116,
+              357,
+              160
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              149,
+              169,
+              193,
+              213
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              273,
+              164,
+              317,
+              208
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_clamp «front_wall» p2] la ficha no tapa ningún punto a la vista — tapa: floor (2 px), drawbar (18 px), running_gear (14 px)",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "floor",
+            "px": 2
+          },
+          {
+            "k": "drawbar",
+            "px": 18
+          },
+          {
+            "k": "running_gear",
+            "px": 14
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_clamp «floor» p2] la ficha no tapa ningún punto a la vista — tapa: floor (2 px), drawbar (18 px), running_gear (14 px)",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "floor",
+            "px": 2
+          },
+          {
+            "k": "drawbar",
+            "px": 18
+          },
+          {
+            "k": "running_gear",
+            "px": 14
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_clamp «rear_unit» p2] la ficha no tapa ningún punto a la vista — tapa: drawbar (2 px)",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_clamp «drawbar» p2] la ficha no tapa ningún punto a la vista — tapa: drawbar (2 px)",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_clamp «running_gear» p2] la ficha no tapa ningún punto a la vista — tapa: drawbar (2 px)",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 2
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              142,
+              125,
+              186,
+              169
+            ]
+          ],
+          [
+            "floor",
+            [
+              187,
+              156,
+              231,
+              200
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              270,
+              126,
+              314,
+              170
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              124,
+              172,
+              168,
+              216
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              235,
+              168,
+              279,
+              212
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_reloader «front_wall» p2] la ficha no tapa ningún punto a la vista — tapa: floor (10 px), drawbar (26 px), running_gear (20 px)",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "floor",
+            "px": 10
+          },
+          {
+            "k": "drawbar",
+            "px": 26
+          },
+          {
+            "k": "running_gear",
+            "px": 20
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_reloader «floor» p2] la ficha no tapa ningún punto a la vista — tapa: floor (10 px), drawbar (26 px), running_gear (20 px)",
+      "detail": {
+        "card": [
+          8,
+          198,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "floor",
+            "px": 10
+          },
+          {
+            "k": "drawbar",
+            "px": 26
+          },
+          {
+            "k": "running_gear",
+            "px": 20
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_reloader «rear_unit» p2] la ficha no tapa ningún punto a la vista — tapa: drawbar (10 px), running_gear (4 px)",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_reloader «drawbar» p2] la ficha no tapa ningún punto a la vista — tapa: drawbar (10 px), running_gear (4 px)",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 360x740 beet_reloader «running_gear» p2] la ficha no tapa ningún punto a la vista — tapa: drawbar (10 px), running_gear (4 px)",
+      "detail": {
+        "card": [
+          8,
+          214,
+          352,
+          315
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 10
+          },
+          {
+            "k": "running_gear",
+            "px": 4
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              137,
+              134,
+              181,
+              178
+            ]
+          ],
+          [
+            "floor",
+            [
+              178,
+              164,
+              222,
+              208
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              260,
+              133,
+              304,
+              177
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              118,
+              180,
+              162,
+              224
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              228,
+              174,
+              272,
+              218
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 390x844 beet_reloader «front_wall» p1] la ficha no tapa ningún punto a la vista — tapa: drawbar (8 px), running_gear (2 px)",
+      "detail": {
+        "card": [
+          8,
+          236,
+          382,
+          353
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 8
+          },
+          {
+            "k": "running_gear",
+            "px": 2
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              148,
+              152,
+              192,
+              196
+            ]
+          ],
+          [
+            "floor",
+            [
+              195,
+              185,
+              239,
+              229
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              283,
+              151,
+              327,
+              195
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              130,
+              200,
+              174,
+              244
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              245,
+              194,
+              289,
+              238
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 390x844 beet_reloader «floor» p1] la ficha no tapa ningún punto a la vista — tapa: drawbar (8 px), running_gear (2 px)",
+      "detail": {
+        "card": [
+          8,
+          236,
+          382,
+          353
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 8
+          },
+          {
+            "k": "running_gear",
+            "px": 2
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              148,
+              152,
+              192,
+              196
+            ]
+          ],
+          [
+            "floor",
+            [
+              195,
+              185,
+              239,
+              229
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              283,
+              151,
+              327,
+              195
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              130,
+              200,
+              174,
+              244
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              245,
+              194,
+              289,
+              238
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 390x844 beet_reloader «front_wall» p2] la ficha no tapa ningún punto a la vista — tapa: drawbar (8 px), running_gear (2 px)",
+      "detail": {
+        "card": [
+          8,
+          236,
+          382,
+          353
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 8
+          },
+          {
+            "k": "running_gear",
+            "px": 2
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              148,
+              152,
+              192,
+              196
+            ]
+          ],
+          [
+            "floor",
+            [
+              195,
+              185,
+              239,
+              229
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              283,
+              151,
+              327,
+              195
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              130,
+              200,
+              174,
+              244
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              245,
+              194,
+              289,
+              238
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "label": "[P-040 390x844 beet_reloader «floor» p2] la ficha no tapa ningún punto a la vista — tapa: drawbar (8 px), running_gear (2 px)",
+      "detail": {
+        "card": [
+          8,
+          236,
+          382,
+          353
+        ],
+        "tap": [
+          {
+            "k": "drawbar",
+            "px": 8
+          },
+          {
+            "k": "running_gear",
+            "px": 2
+          }
+        ],
+        "pts": [
+          [
+            "front_wall",
+            [
+              148,
+              152,
+              192,
+              196
+            ]
+          ],
+          [
+            "floor",
+            [
+              195,
+              185,
+              239,
+              229
+            ]
+          ],
+          [
+            "rear_unit",
+            [
+              283,
+              151,
+              327,
+              195
+            ]
+          ],
+          [
+            "drawbar",
+            [
+              130,
+              200,
+              174,
+              244
+            ]
+          ],
+          [
+            "running_gear",
+            [
+              245,
+              194,
+              289,
+              238
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "notes": []
+}

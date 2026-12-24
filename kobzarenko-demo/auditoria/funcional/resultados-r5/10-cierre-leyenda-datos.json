@@ -1,0 +1,3004 @@
+{
+ "leyenda": {
+  "568x320|tailgate|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    57,
+    278,
+    165.6
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: front wall and floor push the load · 40 m³",
+     "r": [
+      118,
+      60,
+      251.8,
+      100.4
+     ],
+     "lines": 3,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+     "r": [
+      118,
+      100.6,
+      241.8,
+      137.6
+     ],
+     "lines": 3,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      137.6,
+      169.6,
+      162.1
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      148.6,
+      268,
+      151.6
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "568x320|tailgate|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    57,
+    278,
+    164.4
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Unloaded without tipping · 40 m³",
+     "r": [
+      150,
+      60,
+      254.4,
+      87.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+     "r": [
+      150,
+      87.4,
+      258.7,
+      136.4
+     ],
+     "lines": 4,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      136.4,
+      201.6,
+      160.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      147.4,
+      268,
+      150.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "568x320|tailgate|en marcha|2": {
+   "vis": true,
+   "chip": [
+    108,
+    57,
+    278,
+    165.6
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: front wall and floor push the load · 40 m³",
+     "r": [
+      118,
+      60,
+      251.8,
+      100.4
+     ],
+     "lines": 3,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+     "r": [
+      118,
+      100.6,
+      241.8,
+      137.6
+     ],
+     "lines": 3,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      137.6,
+      169.6,
+      162.1
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      148.6,
+      268,
+      151.6
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "568x320|tailgate|terminada|2": {
+   "vis": true,
+   "chip": [
+    140,
+    57,
+    278,
+    164.4
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Unloaded without tipping · 40 m³",
+     "r": [
+      150,
+      60,
+      254.4,
+      87.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+     "r": [
+      150,
+      87.4,
+      258.7,
+      136.4
+     ],
+     "lines": 4,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      136.4,
+      201.6,
+      160.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      147.4,
+      268,
+      150.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "568x320|reloading_auger|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    57,
+    278,
+    140.4
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: wall and floor feed the auger · 40 m³",
+     "r": [
+      118,
+      60,
+      247.3,
+      87.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+     "r": [
+      118,
+      87.4,
+      253,
+      112.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      112.4,
+      169.6,
+      136.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      123.4,
+      268,
+      126.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "568x320|reloading_auger|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    57,
+    278,
+    152.4
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Truck loaded · 40 m³",
+     "r": [
+      150,
+      60,
+      250.1,
+      87.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+     "r": [
+      150,
+      87.4,
+      268,
+      124.4
+     ],
+     "lines": 3,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      124.4,
+      201.6,
+      148.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      135.4,
+      268,
+      138.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "568x320|reloading_auger|en marcha|2": {
+   "vis": true,
+   "chip": [
+    108,
+    57,
+    278,
+    140.4
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: wall and floor feed the auger · 40 m³",
+     "r": [
+      118,
+      60,
+      247.3,
+      87.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+     "r": [
+      118,
+      87.4,
+      253,
+      112.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      112.4,
+      169.6,
+      136.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      123.4,
+      268,
+      126.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "568x320|reloading_auger|terminada|2": {
+   "vis": true,
+   "chip": [
+    140,
+    57,
+    278,
+    152.4
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Truck loaded · 40 m³",
+     "r": [
+      150,
+      60,
+      250.1,
+      87.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+     "r": [
+      150,
+      87.4,
+      268,
+      124.4
+     ],
+     "lines": 3,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      124.4,
+      201.6,
+      148.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      135.4,
+      268,
+      138.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "568x320|beet_reloader|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    57,
+    278,
+    152.4
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: wall and floor feed the conveyor · 40 m³",
+     "r": [
+      118,
+      60,
+      266.4,
+      87.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high · Hydraulic drive",
+     "r": [
+      118,
+      87.4,
+      266.6,
+      124.4
+     ],
+     "lines": 3,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      124.4,
+      169.6,
+      148.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      135.4,
+      268,
+      138.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "568x320|beet_reloader|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    57,
+    278,
+    164.4
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Truck loaded · 40 m³",
+     "r": [
+      150,
+      60,
+      250.1,
+      87.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high · Hydraulic drive",
+     "r": [
+      150,
+      87.4,
+      265.6,
+      136.4
+     ],
+     "lines": 4,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      136.4,
+      201.6,
+      160.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      147.4,
+      268,
+      150.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "568x320|beet_reloader|en marcha|2": {
+   "vis": true,
+   "chip": [
+    108,
+    57,
+    278,
+    152.4
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: wall and floor feed the conveyor · 40 m³",
+     "r": [
+      118,
+      60,
+      266.4,
+      87.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high · Hydraulic drive",
+     "r": [
+      118,
+      87.4,
+      266.6,
+      124.4
+     ],
+     "lines": 3,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      124.4,
+      169.6,
+      148.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      135.4,
+      268,
+      138.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "568x320|beet_reloader|terminada|2": {
+   "vis": true,
+   "chip": [
+    140,
+    57,
+    278,
+    164.4
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Truck loaded · 40 m³",
+     "r": [
+      150,
+      60,
+      250.1,
+      87.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high · Hydraulic drive",
+     "r": [
+      150,
+      87.4,
+      265.6,
+      136.4
+     ],
+     "lines": 4,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      136.4,
+      201.6,
+      160.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      147.4,
+      268,
+      150.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "568x320|manure_spreader|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    57,
+    278,
+    140.4
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: spreading on the move · 40 m³",
+     "r": [
+      118,
+      60,
+      266.3,
+      87.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+     "r": [
+      118,
+      87.4,
+      263.5,
+      112.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      112.4,
+      169.6,
+      136.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      123.4,
+      268,
+      126.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "568x320|manure_spreader|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    57,
+    278,
+    152.4
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Spreading complete · 40 m³",
+     "r": [
+      150,
+      60,
+      266.8,
+      87.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+     "r": [
+      150,
+      87.4,
+      265.5,
+      124.4
+     ],
+     "lines": 3,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      124.4,
+      201.6,
+      148.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      135.4,
+      268,
+      138.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "568x320|manure_spreader|en marcha|2": {
+   "vis": true,
+   "chip": [
+    108,
+    57,
+    278,
+    140.4
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: spreading on the move · 40 m³",
+     "r": [
+      118,
+      60,
+      266.3,
+      87.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+     "r": [
+      118,
+      87.4,
+      263.5,
+      112.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      112.4,
+      169.6,
+      136.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      123.4,
+      268,
+      126.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "568x320|manure_spreader|terminada|2": {
+   "vis": true,
+   "chip": [
+    140,
+    57,
+    278,
+    152.4
+   ],
+   "stage": [
+    0,
+    47,
+    288,
+    320
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Spreading complete · 40 m³",
+     "r": [
+      150,
+      60,
+      266.8,
+      87.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+     "r": [
+      150,
+      87.4,
+      265.5,
+      124.4
+     ],
+     "lines": 3,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      124.4,
+      201.6,
+      148.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      222,
+      135.4,
+      268,
+      138.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "320x568|tailgate|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    67,
+    310,
+    138.9
+   ],
+   "stage": [
+    0,
+    57,
+    320,
+    289
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: front wall and floor push the load · 40 m³",
+     "r": [
+      118,
+      70,
+      278,
+      97.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+     "r": [
+      118,
+      97.4,
+      297.7,
+      122.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      122.4,
+      221,
+      135.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      254,
+      127.6,
+      300,
+      130.6
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "320x568|tailgate|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    67,
+    310,
+    162.4
+   ],
+   "stage": [
+    0,
+    57,
+    320,
+    289
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Unloaded without tipping · 40 m³",
+     "r": [
+      150,
+      70,
+      299.4,
+      97.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+     "r": [
+      150,
+      97.4,
+      273.8,
+      134.4
+     ],
+     "lines": 3,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      134.4,
+      201.6,
+      158.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      254,
+      145.4,
+      300,
+      148.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "320x568|reloading_auger|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    67,
+    310,
+    138.9
+   ],
+   "stage": [
+    0,
+    57,
+    320,
+    289
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: wall and floor feed the auger · 40 m³",
+     "r": [
+      118,
+      70,
+      297.6,
+      97.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+     "r": [
+      118,
+      97.4,
+      253,
+      122.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      122.4,
+      221,
+      135.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      254,
+      127.6,
+      300,
+      130.6
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "320x568|reloading_auger|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    67,
+    310,
+    137.2
+   ],
+   "stage": [
+    0,
+    57,
+    320,
+    289
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Truck loaded · 40 m³",
+     "r": [
+      150,
+      70,
+      269.5,
+      84
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+     "r": [
+      150,
+      84.2,
+      285,
+      109.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      109.2,
+      201.6,
+      133.7
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      254,
+      120.2,
+      300,
+      123.2
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "320x568|beet_reloader|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    67,
+    310,
+    150.9
+   ],
+   "stage": [
+    0,
+    57,
+    320,
+    289
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: wall and floor feed the conveyor · 40 m³",
+     "r": [
+      118,
+      70,
+      297.6,
+      97.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high · Hydraulic drive",
+     "r": [
+      118,
+      97.4,
+      299.8,
+      134.4
+     ],
+     "lines": 3,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      134.4,
+      221,
+      147.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      254,
+      139.6,
+      300,
+      142.6
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "320x568|beet_reloader|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    67,
+    310,
+    149.2
+   ],
+   "stage": [
+    0,
+    57,
+    320,
+    289
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Truck loaded · 40 m³",
+     "r": [
+      150,
+      70,
+      269.5,
+      84
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high · Hydraulic drive",
+     "r": [
+      150,
+      84.2,
+      298.6,
+      121.2
+     ],
+     "lines": 3,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      121.2,
+      201.6,
+      145.7
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      254,
+      132.2,
+      300,
+      135.2
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "320x568|manure_spreader|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    67,
+    310,
+    138.9
+   ],
+   "stage": [
+    0,
+    57,
+    320,
+    289
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: spreading on the move · 40 m³",
+     "r": [
+      118,
+      70,
+      266.3,
+      97.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+     "r": [
+      118,
+      97.4,
+      269.1,
+      122.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      122.4,
+      221,
+      135.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      254,
+      127.6,
+      300,
+      130.6
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "320x568|manure_spreader|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    67,
+    310,
+    150.4
+   ],
+   "stage": [
+    0,
+    57,
+    320,
+    289
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Spreading complete · 40 m³",
+     "r": [
+      150,
+      70,
+      291.7,
+      97.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+     "r": [
+      150,
+      97.4,
+      295.5,
+      122.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      122.4,
+      201.6,
+      146.9
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 1
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      254,
+      133.4,
+      300,
+      136.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "360x740|tailgate|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    67,
+    350,
+    138.9
+   ],
+   "stage": [
+    0,
+    57,
+    360,
+    323.4
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: front wall and floor push the load · 40 m³",
+     "r": [
+      118,
+      70,
+      332.1,
+      97.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+     "r": [
+      118,
+      97.4,
+      330.2,
+      122.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      122.4,
+      221,
+      135.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      294,
+      127.6,
+      340,
+      130.6
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "360x740|tailgate|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    67,
+    350,
+    138.9
+   ],
+   "stage": [
+    0,
+    57,
+    360,
+    323.4
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Unloaded without tipping · 40 m³",
+     "r": [
+      150,
+      70,
+      324.4,
+      97.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+     "r": [
+      150,
+      97.4,
+      329.7,
+      122.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      122.4,
+      253,
+      135.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      294,
+      127.6,
+      340,
+      130.6
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "360x740|reloading_auger|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    67,
+    350,
+    138.9
+   ],
+   "stage": [
+    0,
+    57,
+    360,
+    323.4
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: wall and floor feed the auger · 40 m³",
+     "r": [
+      118,
+      70,
+      334.5,
+      97.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+     "r": [
+      118,
+      97.4,
+      337.2,
+      122.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      122.4,
+      221,
+      135.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      294,
+      127.6,
+      340,
+      130.6
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "360x740|reloading_auger|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    67,
+    350,
+    125.7
+   ],
+   "stage": [
+    0,
+    57,
+    360,
+    323.4
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Truck loaded · 40 m³",
+     "r": [
+      150,
+      70,
+      269.5,
+      84
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+     "r": [
+      150,
+      84.2,
+      332.4,
+      109.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      109.2,
+      253,
+      122.2
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      294,
+      114.4,
+      340,
+      117.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "360x740|beet_reloader|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    67,
+    350,
+    138.9
+   ],
+   "stage": [
+    0,
+    57,
+    360,
+    323.4
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: wall and floor feed the conveyor · 40 m³",
+     "r": [
+      118,
+      70,
+      297.6,
+      97.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high · Hydraulic drive",
+     "r": [
+      118,
+      97.4,
+      334.9,
+      122.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      122.4,
+      221,
+      135.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      294,
+      127.6,
+      340,
+      130.6
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "360x740|beet_reloader|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    67,
+    350,
+    137.7
+   ],
+   "stage": [
+    0,
+    57,
+    360,
+    323.4
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Truck loaded · 40 m³",
+     "r": [
+      150,
+      70,
+      269.5,
+      84
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high · Hydraulic drive",
+     "r": [
+      150,
+      84.2,
+      331.8,
+      121.2
+     ],
+     "lines": 3,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      121.2,
+      253,
+      134.2
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      294,
+      126.4,
+      340,
+      129.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "360x740|manure_spreader|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    67,
+    350,
+    138.9
+   ],
+   "stage": [
+    0,
+    57,
+    360,
+    323.4
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: spreading on the move · 40 m³",
+     "r": [
+      118,
+      70,
+      326.3,
+      97.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+     "r": [
+      118,
+      97.4,
+      332.2,
+      122.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      122.4,
+      221,
+      135.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      294,
+      127.6,
+      340,
+      130.6
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "360x740|manure_spreader|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    67,
+    350,
+    125.7
+   ],
+   "stage": [
+    0,
+    57,
+    360,
+    323.4
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Spreading complete · 40 m³",
+     "r": [
+      150,
+      70,
+      311.1,
+      84
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+     "r": [
+      150,
+      84.2,
+      301.1,
+      109.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      109.2,
+      253,
+      122.2
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      294,
+      114.4,
+      340,
+      117.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "390x844|tailgate|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    67,
+    380,
+    138.9
+   ],
+   "stage": [
+    0,
+    57,
+    390,
+    360.8
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: front wall and floor push the load · 40 m³",
+     "r": [
+      118,
+      70,
+      366.5,
+      97.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+     "r": [
+      118,
+      97.4,
+      330.2,
+      122.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      122.4,
+      221,
+      135.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      324,
+      127.6,
+      370,
+      130.6
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "390x844|tailgate|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    67,
+    380,
+    125.7
+   ],
+   "stage": [
+    0,
+    57,
+    390,
+    360.8
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Unloaded without tipping · 40 m³",
+     "r": [
+      150,
+      70,
+      343.8,
+      84
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Hydraulically opened tailgate · Horizontal unloading in two stages",
+     "r": [
+      150,
+      84.2,
+      362.2,
+      109.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      109.2,
+      253,
+      122.2
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      324,
+      114.4,
+      370,
+      117.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "390x844|reloading_auger|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    67,
+    380,
+    138.9
+   ],
+   "stage": [
+    0,
+    57,
+    390,
+    360.8
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: wall and floor feed the auger · 40 m³",
+     "r": [
+      118,
+      70,
+      359.4,
+      97.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+     "r": [
+      118,
+      97.4,
+      352.5,
+      122.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      122.4,
+      221,
+      135.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      324,
+      127.6,
+      370,
+      130.6
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "390x844|reloading_auger|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    67,
+    380,
+    125.7
+   ],
+   "stage": [
+    0,
+    57,
+    390,
+    360.8
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Truck loaded · 40 m³",
+     "r": [
+      150,
+      70,
+      269.5,
+      84
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Ø 500 mm auger · 4.5 m unloading height · 6 t/min",
+     "r": [
+      150,
+      84.2,
+      369.2,
+      109.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      109.2,
+      253,
+      122.2
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      324,
+      114.4,
+      370,
+      117.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "390x844|beet_reloader|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    67,
+    380,
+    138.9
+   ],
+   "stage": [
+    0,
+    57,
+    390,
+    360.8
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: wall and floor feed the conveyor · 40 m³",
+     "r": [
+      118,
+      70,
+      360,
+      97.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high · Hydraulic drive",
+     "r": [
+      118,
+      97.4,
+      364.6,
+      122.4
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      122.4,
+      221,
+      135.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      324,
+      127.6,
+      370,
+      130.6
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "390x844|beet_reloader|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    67,
+    380,
+    125.7
+   ],
+   "stage": [
+    0,
+    57,
+    390,
+    360.8
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Truck loaded · 40 m³",
+     "r": [
+      150,
+      70,
+      269.5,
+      84
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Conveyor with a 1.5 m nose · Loads trucks up to 4.5 m high · Hydraulic drive",
+     "r": [
+      150,
+      84.2,
+      366.9,
+      109.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      109.2,
+      253,
+      122.2
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      324,
+      114.4,
+      370,
+      117.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  },
+  "390x844|manure_spreader|en marcha|1": {
+   "vis": true,
+   "chip": [
+    108,
+    67,
+    380,
+    125.7
+   ],
+   "stage": [
+    0,
+    57,
+    390,
+    360.8
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Stage 1: spreading on the move · 40 m³",
+     "r": [
+      118,
+      70,
+      345.7,
+      84
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+     "r": [
+      118,
+      84.2,
+      355.9,
+      109.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      118,
+      109.2,
+      221,
+      122.2
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      324,
+      114.4,
+      370,
+      117.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "playing"
+  },
+  "390x844|manure_spreader|terminada|1": {
+   "vis": true,
+   "chip": [
+    140,
+    67,
+    380,
+    125.7
+   ],
+   "stage": [
+    0,
+    57,
+    390,
+    360.8
+   ],
+   "parts": [
+    {
+     "s": ".ah-main",
+     "text": "Spreading complete · 40 m³",
+     "r": [
+      150,
+      70,
+      311.1,
+      84
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-facts",
+     "text": "Spreading width up to 18 m · Tractor PTO 540 rpm",
+     "r": [
+      150,
+      84.2,
+      364.2,
+      109.2
+     ],
+     "lines": 2,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-sub",
+     "text": "Illustrative sequence",
+     "r": [
+      150,
+      109.2,
+      253,
+      122.2
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    },
+    {
+     "s": ".ah-bar",
+     "text": "",
+     "r": [
+      324,
+      114.4,
+      370,
+      117.4
+     ],
+     "lines": 1,
+     "clipW": 0,
+     "clipH": 0
+    }
+   ],
+   "onBtn": false,
+   "chipClip": [
+    0,
+    0
+   ],
+   "state": "done"
+  }
+ }
+}

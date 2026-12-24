@@ -1,0 +1,38 @@
+{
+ "reloading_auger|1": {
+  "base": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "play": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "playT": 10.099635999999999,
+  "playS": "playing",
+  "done": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "after": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "afterS": "idle"
+ },
+ "reloading_auger|2": {
+  "base": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "play": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "playT": 10.232982,
+  "playS": "playing",
+  "done": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "after": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "afterS": "idle"
+ },
+ "beet_reloader|1": {
+  "base": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "play": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "playT": 9.999548,
+  "playS": "playing",
+  "done": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "after": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "afterS": "idle"
+ },
+ "beet_reloader|2": {
+  "base": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "play": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "playT": 10.449600000000002,
+  "playS": "playing",
+  "done": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "after": "[\"dims:rear:v\",\"Object3D:v\",\"Object3D:v\",\"Object3D:v\",\"dims:lines:v\"]",
+  "afterS": "idle"
+ }
+}

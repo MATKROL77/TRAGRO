@@ -1,0 +1,15 @@
+// Ronda 5 — 568×320: con Key features prendido y la secuencia en marcha, ¿la leyenda tapa algún punto?
+import { launch, open, set, shot, sleep, log, sheet } from './lib.mjs';
+import { DEF } from './common.mjs';
+const D = '05-ficha-leyenda'; const b = await launch();
+try { const { ctx, page, logs } = await open(b, { w: 568, h: 320, touch: true, dpr: 2 }); const f = [];
+  for (const [id, cfg] of [['22-auger', { model: 'TZP-22', ...DEF, rear_unit: 'reloading_auger' }], ['35-tailgate', { model: 'TZP-35', ...DEF }], ['27-reloader', { model: 'TZP-27', ...DEF, rear_unit: 'beet_reloader' }]]) {
+    await set(page, cfg, 2200); await page.evaluate(() => { window.__kz.step(0); window.__kz.camera('overview'); window.scrollTo(0, 0); }); await sleep(2200);
+    let how = 'ya'; if (!(await page.locator('.hotspot:visible').count())) { try { await page.locator('#more-btn').tap({ timeout: 8000 }); await sleep(700); await page.locator('#hotspots-switch').tap({ timeout: 8000 }); await sleep(900); await page.keyboard.press('Escape').catch(() => {}); await sleep(900); how = 'menu'; } catch (e) { how = 'FALLO ' + String(e).split('\n')[0].slice(0, 80); } }
+    const read = () => page.evaluate(() => { const rect = (e) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.right, r.bottom].map(Math.round); }; const hud = document.getElementById('action-hud'); const hr = hud && getComputedStyle(hud).display !== 'none' && getComputedStyle(hud).visibility !== 'hidden' && hud.getBoundingClientRect().width > 0 ? rect(hud) : null; const pts = [...document.querySelectorAll('.hotspot')].filter((e) => getComputedStyle(e).opacity !== '0' && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden').map((e) => { const k = e.getBoundingClientRect(); return { id: e.dataset.hotspot, x: Math.round(k.x + k.width / 2), y: Math.round(k.y + k.height / 2) }; }); const a = window.__kz.action; const v = (x) => (typeof x === 'function' ? x() : x); return { state: v(a.state), hud: hr, pts, bajo: hr ? pts.filter((p) => p.x >= hr[0] && p.x <= hr[2] && p.y >= hr[1] && p.y <= hr[3]).map((p) => p.id) : [] }; });
+    const r0 = await read(); f.push(await shot(page, `${D}/leypts-${id}__0-reposo.jpg`)); console.log('M', id, 'Key features:', how, '| en reposo puntos', r0.pts.length);
+    await page.locator('#action-btn').tap({ timeout: 30000 }); await sleep(700);
+    for (const t of [1.5, 5, 13, 21.3]) { await page.evaluate((t) => window.__kz.action.seek(t), t); await sleep(1600); const r = await read(); f.push(await shot(page, `${D}/leypts-${id}__t${String(t).replace('.', '_')}.jpg`)); log(`${D}/log.jsonl`, { sec: 'leypts', id, t, ...r }); console.log('M', id, t, r.state, 'leyenda', JSON.stringify(r.hud), 'puntos a la vista', r.pts.length, JSON.stringify(r.pts.map((p) => [p.id, p.x, p.y])), 'bajo la leyenda', JSON.stringify(r.bajo)); }
+    await page.keyboard.press('Escape').catch(() => {}); await sleep(1200); }
+  sheet(f, `${D}/_sheet-leyenda-puntos-568.jpg`, { tile: '5x', geom: '568x320+3+3' }); console.log('errores consola', logs.length); await ctx.close();
+} finally { await b.close(); console.log('FIN09'); }

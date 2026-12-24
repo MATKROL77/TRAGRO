@@ -1,0 +1,692 @@
+{
+ "ayuda": {
+  "568x320|solo|1": {
+   "tOn": 33,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     64,
+     57,
+     224,
+     97
+    ],
+    "stage": [
+     0,
+     47,
+     288,
+     320
+    ],
+    "onBtns": [],
+    "subject": [
+     13,
+     66,
+     213,
+     133
+    ],
+    "subHit": 4545,
+    "lines": 2,
+    "clip": 0,
+    "act": [
+     10,
+     57,
+     54,
+     101
+    ],
+    "fab": [
+     234,
+     57,
+     278,
+     101
+    ],
+    "scene": "ready"
+   },
+   "solo": 4846
+  },
+  "568x320|gesto|1": {
+   "tOn": 159,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     64,
+     57,
+     224,
+     97
+    ],
+    "stage": [
+     0,
+     47,
+     288,
+     320
+    ],
+    "onBtns": [],
+    "subject": [
+     13,
+     66,
+     213,
+     133
+    ],
+    "subHit": 4545,
+    "lines": 2,
+    "clip": 0,
+    "act": [
+     10,
+     57,
+     54,
+     101
+    ],
+    "fab": [
+     234,
+     57,
+     278,
+     101
+    ],
+    "scene": "ready"
+   },
+   "gesto": 198
+  },
+  "568x320|solo|2": {
+   "tOn": 1,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     64,
+     57,
+     224,
+     97
+    ],
+    "stage": [
+     0,
+     47,
+     288,
+     320
+    ],
+    "onBtns": [],
+    "subject": [
+     13,
+     66,
+     213,
+     133
+    ],
+    "subHit": 4545,
+    "lines": 2,
+    "clip": 0,
+    "act": [
+     10,
+     57,
+     54,
+     101
+    ],
+    "fab": [
+     234,
+     57,
+     278,
+     101
+    ],
+    "scene": "ready"
+   },
+   "solo": 5040
+  },
+  "568x320|gesto|2": {
+   "tOn": 360,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     64,
+     57,
+     224,
+     97
+    ],
+    "stage": [
+     0,
+     47,
+     288,
+     320
+    ],
+    "onBtns": [],
+    "subject": [
+     13,
+     66,
+     213,
+     133
+    ],
+    "subHit": 4545,
+    "lines": 2,
+    "clip": 0,
+    "act": [
+     10,
+     57,
+     54,
+     101
+    ],
+    "fab": [
+     234,
+     57,
+     278,
+     101
+    ],
+    "scene": "ready"
+   },
+   "gesto": 210
+  },
+  "667x375|solo|1": {
+   "tOn": 345,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     64,
+     57,
+     323,
+     83
+    ],
+    "stage": [
+     0,
+     47,
+     387,
+     375
+    ],
+    "onBtns": [],
+    "subject": [
+     18,
+     80,
+     307,
+     174
+    ],
+    "subHit": 668,
+    "lines": 1,
+    "clip": 0,
+    "act": [
+     10,
+     57,
+     54,
+     101
+    ],
+    "fab": [
+     333,
+     57,
+     377,
+     101
+    ],
+    "scene": "ready"
+   },
+   "solo": 4474
+  },
+  "667x375|gesto|1": {
+   "tOn": 2,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     64,
+     57,
+     323,
+     83
+    ],
+    "stage": [
+     0,
+     47,
+     387,
+     375
+    ],
+    "onBtns": [],
+    "subject": [
+     18,
+     80,
+     307,
+     174
+    ],
+    "subHit": 668,
+    "lines": 1,
+    "clip": 0,
+    "act": [
+     10,
+     57,
+     54,
+     101
+    ],
+    "fab": [
+     333,
+     57,
+     377,
+     101
+    ],
+    "scene": "ready"
+   },
+   "gesto": 302
+  },
+  "667x375|solo|2": {
+   "tOn": 8,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     64,
+     57,
+     323,
+     83
+    ],
+    "stage": [
+     0,
+     47,
+     387,
+     375
+    ],
+    "onBtns": [],
+    "subject": [
+     18,
+     80,
+     307,
+     174
+    ],
+    "subHit": 668,
+    "lines": 1,
+    "clip": 0,
+    "act": [
+     10,
+     57,
+     54,
+     101
+    ],
+    "fab": [
+     333,
+     57,
+     377,
+     101
+    ],
+    "scene": "ready"
+   },
+   "solo": 4837
+  },
+  "667x375|gesto|2": {
+   "tOn": 3,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     64,
+     57,
+     323,
+     83
+    ],
+    "stage": [
+     0,
+     47,
+     387,
+     375
+    ],
+    "onBtns": [],
+    "subject": [
+     18,
+     80,
+     307,
+     174
+    ],
+    "subHit": 668,
+    "lines": 1,
+    "clip": 0,
+    "act": [
+     10,
+     57,
+     54,
+     101
+    ],
+    "fab": [
+     333,
+     57,
+     377,
+     101
+    ],
+    "scene": "ready"
+   },
+   "gesto": 291
+  },
+  "844x390|solo|1": {
+   "tOn": 440,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     64,
+     57,
+     426,
+     83
+    ],
+    "stage": [
+     0,
+     47,
+     490,
+     390
+    ],
+    "onBtns": [],
+    "subject": [
+     24,
+     72,
+     404,
+     197
+    ],
+    "subHit": 3655,
+    "lines": 1,
+    "clip": 0,
+    "act": [
+     36,
+     330,
+     80,
+     374
+    ],
+    "fab": [
+     436,
+     57,
+     480,
+     101
+    ],
+    "scene": "ready"
+   },
+   "solo": 4455
+  },
+  "844x390|gesto|1": {
+   "tOn": 8,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     64,
+     57,
+     426,
+     83
+    ],
+    "stage": [
+     0,
+     47,
+     490,
+     390
+    ],
+    "onBtns": [],
+    "subject": [
+     24,
+     72,
+     404,
+     197
+    ],
+    "subHit": 3655,
+    "lines": 1,
+    "clip": 0,
+    "act": [
+     36,
+     330,
+     80,
+     374
+    ],
+    "fab": [
+     436,
+     57,
+     480,
+     101
+    ],
+    "scene": "ready"
+   },
+   "gesto": 385
+  },
+  "844x390|solo|2": {
+   "tOn": 393,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     64,
+     57,
+     426,
+     83
+    ],
+    "stage": [
+     0,
+     47,
+     490,
+     390
+    ],
+    "onBtns": [],
+    "subject": [
+     24,
+     72,
+     404,
+     197
+    ],
+    "subHit": 3655,
+    "lines": 1,
+    "clip": 0,
+    "act": [
+     36,
+     330,
+     80,
+     374
+    ],
+    "fab": [
+     436,
+     57,
+     480,
+     101
+    ],
+    "scene": "ready"
+   },
+   "solo": 4237
+  },
+  "844x390|gesto|2": {
+   "tOn": 7,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     64,
+     57,
+     426,
+     83
+    ],
+    "stage": [
+     0,
+     47,
+     490,
+     390
+    ],
+    "onBtns": [],
+    "subject": [
+     24,
+     72,
+     404,
+     197
+    ],
+    "subHit": 3655,
+    "lines": 1,
+    "clip": 0,
+    "act": [
+     36,
+     330,
+     80,
+     374
+    ],
+    "fab": [
+     436,
+     57,
+     480,
+     101
+    ],
+    "scene": "ready"
+   },
+   "gesto": 394
+  },
+  "390x844|solo|1": {
+   "tOn": 347,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     62,
+     255,
+     328,
+     289
+    ],
+    "stage": [
+     0,
+     57,
+     390,
+     361
+    ],
+    "onBtns": [],
+    "subject": [
+     22,
+     87,
+     368,
+     203
+    ],
+    "subHit": 0,
+    "lines": 1,
+    "clip": 0,
+    "act": [
+     10,
+     67,
+     159,
+     111
+    ],
+    "fab": [
+     264,
+     67,
+     380,
+     111
+    ],
+    "scene": "ready"
+   },
+   "solo": 4381
+  },
+  "1366x800|solo|1": {
+   "tOn": 33,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     335,
+     684,
+     611,
+     718
+    ],
+    "stage": [
+     0,
+     61,
+     946,
+     800
+    ],
+    "onBtns": [],
+    "subject": [
+     65,
+     307,
+     881,
+     582
+    ],
+    "subHit": 0,
+    "lines": 1,
+    "clip": 0,
+    "act": [
+     117,
+     734,
+     266,
+     778
+    ],
+    "fab": [
+     801,
+     668,
+     930,
+     716
+    ],
+    "scene": "ready"
+   },
+   "solo": 5040
+  },
+  "390x844|gesto|1": {
+   "tOn": 2,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     62,
+     255,
+     328,
+     289
+    ],
+    "stage": [
+     0,
+     57,
+     390,
+     361
+    ],
+    "onBtns": [],
+    "subject": [
+     22,
+     87,
+     368,
+     203
+    ],
+    "subHit": 0,
+    "lines": 1,
+    "clip": 0,
+    "act": [
+     10,
+     67,
+     159,
+     111
+    ],
+    "fab": [
+     264,
+     67,
+     380,
+     111
+    ],
+    "scene": "ready"
+   },
+   "gesto": 294
+  },
+  "1366x800|gesto|1": {
+   "tOn": 3,
+   "pill": {
+    "vis": true,
+    "text": "Drag to rotate · Scroll or pinch to zoom",
+    "r": [
+     335,
+     684,
+     611,
+     718
+    ],
+    "stage": [
+     0,
+     61,
+     946,
+     800
+    ],
+    "onBtns": [],
+    "subject": [
+     65,
+     307,
+     881,
+     582
+    ],
+    "subHit": 0,
+    "lines": 1,
+    "clip": 0,
+    "act": [
+     117,
+     734,
+     266,
+     778
+    ],
+    "fab": [
+     801,
+     668,
+     930,
+     716
+    ],
+    "scene": "ready"
+   },
+   "gesto": 272
+  }
+ }
+}

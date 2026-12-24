@@ -1,0 +1,4296 @@
+{
+ "p040": {
+  "360x740|tailgate|1": {
+   "stage": [
+    0,
+    57,
+    360,
+    323
+   ],
+   "subject": [
+    20,
+    72,
+    340,
+    180
+   ],
+   "res": {
+    "front_wall": {
+     "c": {
+      "title": "Sliding front wall",
+      "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear: unloading without tipping. Sliding wall in 5 mm steel sheet.",
+      "r": [
+       8,
+       198,
+       352,
+       315
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 15
+      },
+      {
+       "k": "running_gear",
+       "px": 10
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        169,
+        114,
+        213,
+        158
+       ]
+      ],
+      [
+       "floor",
+       [
+        224,
+        152,
+        268,
+        196
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        313,
+        116,
+        357,
+        160
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        149,
+        169,
+        193,
+        213
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        273,
+        164,
+        317,
+        208
+       ]
+      ]
+     ]
+    },
+    "floor": {
+     "c": {
+      "title": "Two-part moving floor",
+      "text": "Two-part moving floor Stage 1: a cylinder pushes the front floor section and the front wall to mid-body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+      "r": [
+       8,
+       198,
+       352,
+       315
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 15
+      },
+      {
+       "k": "running_gear",
+       "px": 10
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        169,
+        114,
+        213,
+        158
+       ]
+      ],
+      [
+       "floor",
+       [
+        224,
+        152,
+        268,
+        196
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        313,
+        116,
+        357,
+        160
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        149,
+        169,
+        193,
+        213
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        273,
+        164,
+        317,
+        208
+       ]
+      ]
+     ]
+    },
+    "rear_unit": {
+     "c": {
+      "title": "Interchangeable rear unit",
+      "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        169,
+        114,
+        213,
+        158
+       ]
+      ],
+      [
+       "floor",
+       [
+        224,
+        152,
+        268,
+        196
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        313,
+        116,
+        357,
+        160
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        149,
+        169,
+        193,
+        213
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        273,
+        164,
+        317,
+        208
+       ]
+      ]
+     ]
+    },
+    "drawbar": {
+     "c": {
+      "title": "Hydraulic drawbar",
+      "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        169,
+        114,
+        213,
+        158
+       ]
+      ],
+      [
+       "floor",
+       [
+        224,
+        152,
+        268,
+        196
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        313,
+        116,
+        357,
+        160
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        149,
+        169,
+        193,
+        213
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        273,
+        164,
+        317,
+        208
+       ]
+      ]
+     ]
+    },
+    "running_gear": {
+     "c": {
+      "title": "Running gear",
+      "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        169,
+        114,
+        213,
+        158
+       ]
+      ],
+      [
+       "floor",
+       [
+        224,
+        152,
+        268,
+        196
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        313,
+        116,
+        357,
+        160
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        149,
+        169,
+        193,
+        213
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        273,
+        164,
+        317,
+        208
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "360x740|beet_clamp|1": {
+   "stage": [
+    0,
+    57,
+    360,
+    323
+   ],
+   "subject": [
+    20,
+    78,
+    340,
+    174
+   ],
+   "res": {
+    "front_wall": {
+     "c": {
+      "title": "Sliding front wall",
+      "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear: unloading without tipping. Sliding wall in 5 mm steel sheet.",
+      "r": [
+       8,
+       198,
+       352,
+       315
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "floor",
+       "px": 2
+      },
+      {
+       "k": "drawbar",
+       "px": 18
+      },
+      {
+       "k": "running_gear",
+       "px": 14
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        142,
+        125,
+        186,
+        169
+       ]
+      ],
+      [
+       "floor",
+       [
+        187,
+        156,
+        231,
+        200
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        270,
+        126,
+        314,
+        170
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        124,
+        172,
+        168,
+        216
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        235,
+        168,
+        279,
+        212
+       ]
+      ]
+     ]
+    },
+    "floor": {
+     "c": {
+      "title": "Two-part moving floor",
+      "text": "Two-part moving floor Stage 1: a cylinder pushes the front floor section and the front wall to mid-body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+      "r": [
+       8,
+       198,
+       352,
+       315
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "floor",
+       "px": 2
+      },
+      {
+       "k": "drawbar",
+       "px": 18
+      },
+      {
+       "k": "running_gear",
+       "px": 14
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        142,
+        125,
+        186,
+        169
+       ]
+      ],
+      [
+       "floor",
+       [
+        187,
+        156,
+        231,
+        200
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        270,
+        126,
+        314,
+        170
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        124,
+        172,
+        168,
+        216
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        235,
+        168,
+        279,
+        212
+       ]
+      ]
+     ]
+    },
+    "rear_unit": {
+     "c": {
+      "title": "Interchangeable rear unit",
+      "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet conveyor (clamp builder).",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 2
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        142,
+        125,
+        186,
+        169
+       ]
+      ],
+      [
+       "floor",
+       [
+        187,
+        156,
+        231,
+        200
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        270,
+        126,
+        314,
+        170
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        124,
+        172,
+        168,
+        216
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        235,
+        168,
+        279,
+        212
+       ]
+      ]
+     ]
+    },
+    "drawbar": {
+     "c": {
+      "title": "Hydraulic drawbar",
+      "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 2
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        142,
+        125,
+        186,
+        169
+       ]
+      ],
+      [
+       "floor",
+       [
+        187,
+        156,
+        231,
+        200
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        270,
+        126,
+        314,
+        170
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        124,
+        172,
+        168,
+        216
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        235,
+        168,
+        279,
+        212
+       ]
+      ]
+     ]
+    },
+    "running_gear": {
+     "c": {
+      "title": "Running gear",
+      "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 2
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        142,
+        125,
+        186,
+        169
+       ]
+      ],
+      [
+       "floor",
+       [
+        187,
+        156,
+        231,
+        200
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        270,
+        126,
+        314,
+        170
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        124,
+        172,
+        168,
+        216
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        235,
+        168,
+        279,
+        212
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "360x740|beet_reloader|1": {
+   "stage": [
+    0,
+    57,
+    360,
+    323
+   ],
+   "subject": [
+    20,
+    71,
+    340,
+    181
+   ],
+   "res": {
+    "front_wall": {
+     "c": {
+      "title": "Sliding front wall",
+      "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear: unloading without tipping. Sliding wall in 5 mm steel sheet.",
+      "r": [
+       8,
+       198,
+       352,
+       315
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "floor",
+       "px": 10
+      },
+      {
+       "k": "drawbar",
+       "px": 26
+      },
+      {
+       "k": "running_gear",
+       "px": 20
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        137,
+        134,
+        181,
+        178
+       ]
+      ],
+      [
+       "floor",
+       [
+        178,
+        164,
+        222,
+        208
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        260,
+        133,
+        304,
+        177
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        118,
+        180,
+        162,
+        224
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        228,
+        174,
+        272,
+        218
+       ]
+      ]
+     ]
+    },
+    "floor": {
+     "c": {
+      "title": "Two-part moving floor",
+      "text": "Two-part moving floor Stage 1: a cylinder pushes the front floor section and the front wall to mid-body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+      "r": [
+       8,
+       198,
+       352,
+       315
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "floor",
+       "px": 10
+      },
+      {
+       "k": "drawbar",
+       "px": 26
+      },
+      {
+       "k": "running_gear",
+       "px": 20
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        137,
+        134,
+        181,
+        178
+       ]
+      ],
+      [
+       "floor",
+       [
+        178,
+        164,
+        222,
+        208
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        260,
+        133,
+        304,
+        177
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        118,
+        180,
+        162,
+        224
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        228,
+        174,
+        272,
+        218
+       ]
+      ]
+     ]
+    },
+    "rear_unit": {
+     "c": {
+      "title": "Interchangeable rear unit",
+      "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet reloader.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 10
+      },
+      {
+       "k": "running_gear",
+       "px": 4
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        137,
+        134,
+        181,
+        178
+       ]
+      ],
+      [
+       "floor",
+       [
+        178,
+        164,
+        222,
+        208
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        260,
+        133,
+        304,
+        177
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        118,
+        180,
+        162,
+        224
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        228,
+        174,
+        272,
+        218
+       ]
+      ]
+     ]
+    },
+    "drawbar": {
+     "c": {
+      "title": "Hydraulic drawbar",
+      "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 10
+      },
+      {
+       "k": "running_gear",
+       "px": 4
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        137,
+        134,
+        181,
+        178
+       ]
+      ],
+      [
+       "floor",
+       [
+        178,
+        164,
+        222,
+        208
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        260,
+        133,
+        304,
+        177
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        118,
+        180,
+        162,
+        224
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        228,
+        174,
+        272,
+        218
+       ]
+      ]
+     ]
+    },
+    "running_gear": {
+     "c": {
+      "title": "Running gear",
+      "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 10
+      },
+      {
+       "k": "running_gear",
+       "px": 4
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        137,
+        134,
+        181,
+        178
+       ]
+      ],
+      [
+       "floor",
+       [
+        178,
+        164,
+        222,
+        208
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        260,
+        133,
+        304,
+        177
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        118,
+        180,
+        162,
+        224
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        228,
+        174,
+        272,
+        218
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "360x740|tailgate|2": {
+   "stage": [
+    0,
+    57,
+    360,
+    323
+   ],
+   "subject": [
+    20,
+    72,
+    340,
+    180
+   ],
+   "res": {
+    "front_wall": {
+     "c": {
+      "title": "Sliding front wall",
+      "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear: unloading without tipping. Sliding wall in 5 mm steel sheet.",
+      "r": [
+       8,
+       198,
+       352,
+       315
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 15
+      },
+      {
+       "k": "running_gear",
+       "px": 10
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        169,
+        114,
+        213,
+        158
+       ]
+      ],
+      [
+       "floor",
+       [
+        224,
+        152,
+        268,
+        196
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        313,
+        116,
+        357,
+        160
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        149,
+        169,
+        193,
+        213
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        273,
+        164,
+        317,
+        208
+       ]
+      ]
+     ]
+    },
+    "floor": {
+     "c": {
+      "title": "Two-part moving floor",
+      "text": "Two-part moving floor Stage 1: a cylinder pushes the front floor section and the front wall to mid-body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+      "r": [
+       8,
+       198,
+       352,
+       315
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 15
+      },
+      {
+       "k": "running_gear",
+       "px": 10
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        169,
+        114,
+        213,
+        158
+       ]
+      ],
+      [
+       "floor",
+       [
+        224,
+        152,
+        268,
+        196
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        313,
+        116,
+        357,
+        160
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        149,
+        169,
+        193,
+        213
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        273,
+        164,
+        317,
+        208
+       ]
+      ]
+     ]
+    },
+    "rear_unit": {
+     "c": {
+      "title": "Interchangeable rear unit",
+      "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        169,
+        114,
+        213,
+        158
+       ]
+      ],
+      [
+       "floor",
+       [
+        224,
+        152,
+        268,
+        196
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        313,
+        116,
+        357,
+        160
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        149,
+        169,
+        193,
+        213
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        273,
+        164,
+        317,
+        208
+       ]
+      ]
+     ]
+    },
+    "drawbar": {
+     "c": {
+      "title": "Hydraulic drawbar",
+      "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        169,
+        114,
+        213,
+        158
+       ]
+      ],
+      [
+       "floor",
+       [
+        224,
+        152,
+        268,
+        196
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        313,
+        116,
+        357,
+        160
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        149,
+        169,
+        193,
+        213
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        273,
+        164,
+        317,
+        208
+       ]
+      ]
+     ]
+    },
+    "running_gear": {
+     "c": {
+      "title": "Running gear",
+      "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        169,
+        114,
+        213,
+        158
+       ]
+      ],
+      [
+       "floor",
+       [
+        224,
+        152,
+        268,
+        196
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        313,
+        116,
+        357,
+        160
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        149,
+        169,
+        193,
+        213
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        273,
+        164,
+        317,
+        208
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "360x740|beet_clamp|2": {
+   "stage": [
+    0,
+    57,
+    360,
+    323
+   ],
+   "subject": [
+    20,
+    78,
+    340,
+    174
+   ],
+   "res": {
+    "front_wall": {
+     "c": {
+      "title": "Sliding front wall",
+      "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear: unloading without tipping. Sliding wall in 5 mm steel sheet.",
+      "r": [
+       8,
+       198,
+       352,
+       315
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "floor",
+       "px": 2
+      },
+      {
+       "k": "drawbar",
+       "px": 18
+      },
+      {
+       "k": "running_gear",
+       "px": 14
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        142,
+        125,
+        186,
+        169
+       ]
+      ],
+      [
+       "floor",
+       [
+        187,
+        156,
+        231,
+        200
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        270,
+        126,
+        314,
+        170
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        124,
+        172,
+        168,
+        216
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        235,
+        168,
+        279,
+        212
+       ]
+      ]
+     ]
+    },
+    "floor": {
+     "c": {
+      "title": "Two-part moving floor",
+      "text": "Two-part moving floor Stage 1: a cylinder pushes the front floor section and the front wall to mid-body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+      "r": [
+       8,
+       198,
+       352,
+       315
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "floor",
+       "px": 2
+      },
+      {
+       "k": "drawbar",
+       "px": 18
+      },
+      {
+       "k": "running_gear",
+       "px": 14
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        142,
+        125,
+        186,
+        169
+       ]
+      ],
+      [
+       "floor",
+       [
+        187,
+        156,
+        231,
+        200
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        270,
+        126,
+        314,
+        170
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        124,
+        172,
+        168,
+        216
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        235,
+        168,
+        279,
+        212
+       ]
+      ]
+     ]
+    },
+    "rear_unit": {
+     "c": {
+      "title": "Interchangeable rear unit",
+      "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet conveyor (clamp builder).",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 2
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        142,
+        125,
+        186,
+        169
+       ]
+      ],
+      [
+       "floor",
+       [
+        187,
+        156,
+        231,
+        200
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        270,
+        126,
+        314,
+        170
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        124,
+        172,
+        168,
+        216
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        235,
+        168,
+        279,
+        212
+       ]
+      ]
+     ]
+    },
+    "drawbar": {
+     "c": {
+      "title": "Hydraulic drawbar",
+      "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 2
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        142,
+        125,
+        186,
+        169
+       ]
+      ],
+      [
+       "floor",
+       [
+        187,
+        156,
+        231,
+        200
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        270,
+        126,
+        314,
+        170
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        124,
+        172,
+        168,
+        216
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        235,
+        168,
+        279,
+        212
+       ]
+      ]
+     ]
+    },
+    "running_gear": {
+     "c": {
+      "title": "Running gear",
+      "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 2
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        142,
+        125,
+        186,
+        169
+       ]
+      ],
+      [
+       "floor",
+       [
+        187,
+        156,
+        231,
+        200
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        270,
+        126,
+        314,
+        170
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        124,
+        172,
+        168,
+        216
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        235,
+        168,
+        279,
+        212
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "360x740|beet_reloader|2": {
+   "stage": [
+    0,
+    57,
+    360,
+    323
+   ],
+   "subject": [
+    20,
+    71,
+    340,
+    181
+   ],
+   "res": {
+    "front_wall": {
+     "c": {
+      "title": "Sliding front wall",
+      "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear: unloading without tipping. Sliding wall in 5 mm steel sheet.",
+      "r": [
+       8,
+       198,
+       352,
+       315
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "floor",
+       "px": 10
+      },
+      {
+       "k": "drawbar",
+       "px": 26
+      },
+      {
+       "k": "running_gear",
+       "px": 20
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        137,
+        134,
+        181,
+        178
+       ]
+      ],
+      [
+       "floor",
+       [
+        178,
+        164,
+        222,
+        208
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        260,
+        133,
+        304,
+        177
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        118,
+        180,
+        162,
+        224
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        228,
+        174,
+        272,
+        218
+       ]
+      ]
+     ]
+    },
+    "floor": {
+     "c": {
+      "title": "Two-part moving floor",
+      "text": "Two-part moving floor Stage 1: a cylinder pushes the front floor section and the front wall to mid-body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+      "r": [
+       8,
+       198,
+       352,
+       315
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "floor",
+       "px": 10
+      },
+      {
+       "k": "drawbar",
+       "px": 26
+      },
+      {
+       "k": "running_gear",
+       "px": 20
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        137,
+        134,
+        181,
+        178
+       ]
+      ],
+      [
+       "floor",
+       [
+        178,
+        164,
+        222,
+        208
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        260,
+        133,
+        304,
+        177
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        118,
+        180,
+        162,
+        224
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        228,
+        174,
+        272,
+        218
+       ]
+      ]
+     ]
+    },
+    "rear_unit": {
+     "c": {
+      "title": "Interchangeable rear unit",
+      "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet reloader.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 10
+      },
+      {
+       "k": "running_gear",
+       "px": 4
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        137,
+        134,
+        181,
+        178
+       ]
+      ],
+      [
+       "floor",
+       [
+        178,
+        164,
+        222,
+        208
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        260,
+        133,
+        304,
+        177
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        118,
+        180,
+        162,
+        224
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        228,
+        174,
+        272,
+        218
+       ]
+      ]
+     ]
+    },
+    "drawbar": {
+     "c": {
+      "title": "Hydraulic drawbar",
+      "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 10
+      },
+      {
+       "k": "running_gear",
+       "px": 4
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        137,
+        134,
+        181,
+        178
+       ]
+      ],
+      [
+       "floor",
+       [
+        178,
+        164,
+        222,
+        208
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        260,
+        133,
+        304,
+        177
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        118,
+        180,
+        162,
+        224
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        228,
+        174,
+        272,
+        218
+       ]
+      ]
+     ]
+    },
+    "running_gear": {
+     "c": {
+      "title": "Running gear",
+      "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+      "r": [
+       8,
+       214,
+       352,
+       315
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 10
+      },
+      {
+       "k": "running_gear",
+       "px": 4
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        137,
+        134,
+        181,
+        178
+       ]
+      ],
+      [
+       "floor",
+       [
+        178,
+        164,
+        222,
+        208
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        260,
+        133,
+        304,
+        177
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        118,
+        180,
+        162,
+        224
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        228,
+        174,
+        272,
+        218
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "390x844|tailgate|1": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "subject": [
+    22,
+    87,
+    368,
+    203
+   ],
+   "res": {
+    "front_wall": {
+     "c": {
+      "title": "Sliding front wall",
+      "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear: unloading without tipping. Sliding wall in 5 mm steel sheet.",
+      "r": [
+       8,
+       236,
+       382,
+       353
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        184,
+        130,
+        228,
+        174
+       ]
+      ],
+      [
+       "floor",
+       [
+        244,
+        171,
+        288,
+        215
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        341,
+        132,
+        385,
+        176
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        161,
+        190,
+        205,
+        234
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        296,
+        184,
+        340,
+        228
+       ]
+      ]
+     ]
+    },
+    "floor": {
+     "c": {
+      "title": "Two-part moving floor",
+      "text": "Two-part moving floor Stage 1: a cylinder pushes the front floor section and the front wall to mid-body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+      "r": [
+       8,
+       236,
+       382,
+       353
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        184,
+        130,
+        228,
+        174
+       ]
+      ],
+      [
+       "floor",
+       [
+        244,
+        171,
+        288,
+        215
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        341,
+        132,
+        385,
+        176
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        161,
+        190,
+        205,
+        234
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        296,
+        184,
+        340,
+        228
+       ]
+      ]
+     ]
+    },
+    "rear_unit": {
+     "c": {
+      "title": "Interchangeable rear unit",
+      "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        184,
+        130,
+        228,
+        174
+       ]
+      ],
+      [
+       "floor",
+       [
+        244,
+        171,
+        288,
+        215
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        341,
+        132,
+        385,
+        176
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        161,
+        190,
+        205,
+        234
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        296,
+        184,
+        340,
+        228
+       ]
+      ]
+     ]
+    },
+    "drawbar": {
+     "c": {
+      "title": "Hydraulic drawbar",
+      "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        184,
+        130,
+        228,
+        174
+       ]
+      ],
+      [
+       "floor",
+       [
+        244,
+        171,
+        288,
+        215
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        341,
+        132,
+        385,
+        176
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        161,
+        190,
+        205,
+        234
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        296,
+        184,
+        340,
+        228
+       ]
+      ]
+     ]
+    },
+    "running_gear": {
+     "c": {
+      "title": "Running gear",
+      "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        184,
+        130,
+        228,
+        174
+       ]
+      ],
+      [
+       "floor",
+       [
+        244,
+        171,
+        288,
+        215
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        341,
+        132,
+        385,
+        176
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        161,
+        190,
+        205,
+        234
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        296,
+        184,
+        340,
+        228
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "390x844|beet_clamp|1": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "subject": [
+    22,
+    94,
+    368,
+    196
+   ],
+   "res": {
+    "front_wall": {
+     "c": {
+      "title": "Sliding front wall",
+      "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear: unloading without tipping. Sliding wall in 5 mm steel sheet.",
+      "r": [
+       8,
+       236,
+       382,
+       353
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        154,
+        142,
+        198,
+        186
+       ]
+      ],
+      [
+       "floor",
+       [
+        205,
+        177,
+        249,
+        221
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        293,
+        142,
+        337,
+        186
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        135,
+        192,
+        179,
+        236
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        253,
+        187,
+        297,
+        231
+       ]
+      ]
+     ]
+    },
+    "floor": {
+     "c": {
+      "title": "Two-part moving floor",
+      "text": "Two-part moving floor Stage 1: a cylinder pushes the front floor section and the front wall to mid-body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+      "r": [
+       8,
+       236,
+       382,
+       353
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        154,
+        142,
+        198,
+        186
+       ]
+      ],
+      [
+       "floor",
+       [
+        205,
+        177,
+        249,
+        221
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        293,
+        142,
+        337,
+        186
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        135,
+        192,
+        179,
+        236
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        253,
+        187,
+        297,
+        231
+       ]
+      ]
+     ]
+    },
+    "rear_unit": {
+     "c": {
+      "title": "Interchangeable rear unit",
+      "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet conveyor (clamp builder).",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        154,
+        142,
+        198,
+        186
+       ]
+      ],
+      [
+       "floor",
+       [
+        205,
+        177,
+        249,
+        221
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        293,
+        142,
+        337,
+        186
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        135,
+        192,
+        179,
+        236
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        253,
+        187,
+        297,
+        231
+       ]
+      ]
+     ]
+    },
+    "drawbar": {
+     "c": {
+      "title": "Hydraulic drawbar",
+      "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        154,
+        142,
+        198,
+        186
+       ]
+      ],
+      [
+       "floor",
+       [
+        205,
+        177,
+        249,
+        221
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        293,
+        142,
+        337,
+        186
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        135,
+        192,
+        179,
+        236
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        253,
+        187,
+        297,
+        231
+       ]
+      ]
+     ]
+    },
+    "running_gear": {
+     "c": {
+      "title": "Running gear",
+      "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        154,
+        142,
+        198,
+        186
+       ]
+      ],
+      [
+       "floor",
+       [
+        205,
+        177,
+        249,
+        221
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        293,
+        142,
+        337,
+        186
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        135,
+        192,
+        179,
+        236
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        253,
+        187,
+        297,
+        231
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "390x844|beet_reloader|1": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "subject": [
+    22,
+    86,
+    368,
+    204
+   ],
+   "res": {
+    "front_wall": {
+     "c": {
+      "title": "Sliding front wall",
+      "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear: unloading without tipping. Sliding wall in 5 mm steel sheet.",
+      "r": [
+       8,
+       236,
+       382,
+       353
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 8
+      },
+      {
+       "k": "running_gear",
+       "px": 2
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        148,
+        152,
+        192,
+        196
+       ]
+      ],
+      [
+       "floor",
+       [
+        195,
+        185,
+        239,
+        229
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        283,
+        151,
+        327,
+        195
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        130,
+        200,
+        174,
+        244
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        245,
+        194,
+        289,
+        238
+       ]
+      ]
+     ]
+    },
+    "floor": {
+     "c": {
+      "title": "Two-part moving floor",
+      "text": "Two-part moving floor Stage 1: a cylinder pushes the front floor section and the front wall to mid-body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+      "r": [
+       8,
+       236,
+       382,
+       353
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 8
+      },
+      {
+       "k": "running_gear",
+       "px": 2
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        148,
+        152,
+        192,
+        196
+       ]
+      ],
+      [
+       "floor",
+       [
+        195,
+        185,
+        239,
+        229
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        283,
+        151,
+        327,
+        195
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        130,
+        200,
+        174,
+        244
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        245,
+        194,
+        289,
+        238
+       ]
+      ]
+     ]
+    },
+    "rear_unit": {
+     "c": {
+      "title": "Interchangeable rear unit",
+      "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet reloader.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        148,
+        152,
+        192,
+        196
+       ]
+      ],
+      [
+       "floor",
+       [
+        195,
+        185,
+        239,
+        229
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        283,
+        151,
+        327,
+        195
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        130,
+        200,
+        174,
+        244
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        245,
+        194,
+        289,
+        238
+       ]
+      ]
+     ]
+    },
+    "drawbar": {
+     "c": {
+      "title": "Hydraulic drawbar",
+      "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        148,
+        152,
+        192,
+        196
+       ]
+      ],
+      [
+       "floor",
+       [
+        195,
+        185,
+        239,
+        229
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        283,
+        151,
+        327,
+        195
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        130,
+        200,
+        174,
+        244
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        245,
+        194,
+        289,
+        238
+       ]
+      ]
+     ]
+    },
+    "running_gear": {
+     "c": {
+      "title": "Running gear",
+      "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        148,
+        152,
+        192,
+        196
+       ]
+      ],
+      [
+       "floor",
+       [
+        195,
+        185,
+        239,
+        229
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        283,
+        151,
+        327,
+        195
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        130,
+        200,
+        174,
+        244
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        245,
+        194,
+        289,
+        238
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "390x844|tailgate|2": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "subject": [
+    22,
+    87,
+    368,
+    203
+   ],
+   "res": {
+    "front_wall": {
+     "c": {
+      "title": "Sliding front wall",
+      "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear: unloading without tipping. Sliding wall in 5 mm steel sheet.",
+      "r": [
+       8,
+       236,
+       382,
+       353
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        184,
+        130,
+        228,
+        174
+       ]
+      ],
+      [
+       "floor",
+       [
+        244,
+        171,
+        288,
+        215
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        341,
+        132,
+        385,
+        176
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        161,
+        190,
+        205,
+        234
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        296,
+        184,
+        340,
+        228
+       ]
+      ]
+     ]
+    },
+    "floor": {
+     "c": {
+      "title": "Two-part moving floor",
+      "text": "Two-part moving floor Stage 1: a cylinder pushes the front floor section and the front wall to mid-body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+      "r": [
+       8,
+       236,
+       382,
+       353
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        184,
+        130,
+        228,
+        174
+       ]
+      ],
+      [
+       "floor",
+       [
+        244,
+        171,
+        288,
+        215
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        341,
+        132,
+        385,
+        176
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        161,
+        190,
+        205,
+        234
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        296,
+        184,
+        340,
+        228
+       ]
+      ]
+     ]
+    },
+    "rear_unit": {
+     "c": {
+      "title": "Interchangeable rear unit",
+      "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Standard tailgate.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        184,
+        130,
+        228,
+        174
+       ]
+      ],
+      [
+       "floor",
+       [
+        244,
+        171,
+        288,
+        215
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        341,
+        132,
+        385,
+        176
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        161,
+        190,
+        205,
+        234
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        296,
+        184,
+        340,
+        228
+       ]
+      ]
+     ]
+    },
+    "drawbar": {
+     "c": {
+      "title": "Hydraulic drawbar",
+      "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        184,
+        130,
+        228,
+        174
+       ]
+      ],
+      [
+       "floor",
+       [
+        244,
+        171,
+        288,
+        215
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        341,
+        132,
+        385,
+        176
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        161,
+        190,
+        205,
+        234
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        296,
+        184,
+        340,
+        228
+       ]
+      ]
+     ]
+    },
+    "running_gear": {
+     "c": {
+      "title": "Running gear",
+      "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        184,
+        130,
+        228,
+        174
+       ]
+      ],
+      [
+       "floor",
+       [
+        244,
+        171,
+        288,
+        215
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        341,
+        132,
+        385,
+        176
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        161,
+        190,
+        205,
+        234
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        296,
+        184,
+        340,
+        228
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "390x844|beet_clamp|2": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "subject": [
+    22,
+    94,
+    368,
+    196
+   ],
+   "res": {
+    "front_wall": {
+     "c": {
+      "title": "Sliding front wall",
+      "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear: unloading without tipping. Sliding wall in 5 mm steel sheet.",
+      "r": [
+       8,
+       236,
+       382,
+       353
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        154,
+        142,
+        198,
+        186
+       ]
+      ],
+      [
+       "floor",
+       [
+        205,
+        177,
+        249,
+        221
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        293,
+        142,
+        337,
+        186
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        135,
+        192,
+        179,
+        236
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        253,
+        187,
+        297,
+        231
+       ]
+      ]
+     ]
+    },
+    "floor": {
+     "c": {
+      "title": "Two-part moving floor",
+      "text": "Two-part moving floor Stage 1: a cylinder pushes the front floor section and the front wall to mid-body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+      "r": [
+       8,
+       236,
+       382,
+       353
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        154,
+        142,
+        198,
+        186
+       ]
+      ],
+      [
+       "floor",
+       [
+        205,
+        177,
+        249,
+        221
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        293,
+        142,
+        337,
+        186
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        135,
+        192,
+        179,
+        236
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        253,
+        187,
+        297,
+        231
+       ]
+      ]
+     ]
+    },
+    "rear_unit": {
+     "c": {
+      "title": "Interchangeable rear unit",
+      "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet conveyor (clamp builder).",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        154,
+        142,
+        198,
+        186
+       ]
+      ],
+      [
+       "floor",
+       [
+        205,
+        177,
+        249,
+        221
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        293,
+        142,
+        337,
+        186
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        135,
+        192,
+        179,
+        236
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        253,
+        187,
+        297,
+        231
+       ]
+      ]
+     ]
+    },
+    "drawbar": {
+     "c": {
+      "title": "Hydraulic drawbar",
+      "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        154,
+        142,
+        198,
+        186
+       ]
+      ],
+      [
+       "floor",
+       [
+        205,
+        177,
+        249,
+        221
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        293,
+        142,
+        337,
+        186
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        135,
+        192,
+        179,
+        236
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        253,
+        187,
+        297,
+        231
+       ]
+      ]
+     ]
+    },
+    "running_gear": {
+     "c": {
+      "title": "Running gear",
+      "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        154,
+        142,
+        198,
+        186
+       ]
+      ],
+      [
+       "floor",
+       [
+        205,
+        177,
+        249,
+        221
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        293,
+        142,
+        337,
+        186
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        135,
+        192,
+        179,
+        236
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        253,
+        187,
+        297,
+        231
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "390x844|beet_reloader|2": {
+   "stage": [
+    0,
+    57,
+    390,
+    361
+   ],
+   "subject": [
+    22,
+    86,
+    368,
+    204
+   ],
+   "res": {
+    "front_wall": {
+     "c": {
+      "title": "Sliding front wall",
+      "text": "Sliding front wall The front wall travels the full length of the body and pushes the load out through the rear: unloading without tipping. Sliding wall in 5 mm steel sheet.",
+      "r": [
+       8,
+       236,
+       382,
+       353
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 8
+      },
+      {
+       "k": "running_gear",
+       "px": 2
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        148,
+        152,
+        192,
+        196
+       ]
+      ],
+      [
+       "floor",
+       [
+        195,
+        185,
+        239,
+        229
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        283,
+        151,
+        327,
+        195
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        130,
+        200,
+        174,
+        244
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        245,
+        194,
+        289,
+        238
+       ]
+      ]
+     ]
+    },
+    "floor": {
+     "c": {
+      "title": "Two-part moving floor",
+      "text": "Two-part moving floor Stage 1: a cylinder pushes the front floor section and the front wall to mid-body. Stage 2: a second cylinder pushes the wall alone to the rear end. Floor in 5 mm steel sheet, sides in 3 mm.",
+      "r": [
+       8,
+       236,
+       382,
+       353
+      ],
+      "sh": 115,
+      "ch": 115,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [
+      {
+       "k": "drawbar",
+       "px": 8
+      },
+      {
+       "k": "running_gear",
+       "px": 2
+      }
+     ],
+     "pts": [
+      [
+       "front_wall",
+       [
+        148,
+        152,
+        192,
+        196
+       ]
+      ],
+      [
+       "floor",
+       [
+        195,
+        185,
+        239,
+        229
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        283,
+        151,
+        327,
+        195
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        130,
+        200,
+        174,
+        244
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        245,
+        194,
+        289,
+        238
+       ]
+      ]
+     ]
+    },
+    "rear_unit": {
+     "c": {
+      "title": "Interchangeable rear unit",
+      "text": "Interchangeable rear unit The rear unit bolts on in place of the tailgate, so the same trailer does a different job each season. Fitted now: Beet reloader.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        148,
+        152,
+        192,
+        196
+       ]
+      ],
+      [
+       "floor",
+       [
+        195,
+        185,
+        239,
+        229
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        283,
+        151,
+        327,
+        195
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        130,
+        200,
+        174,
+        244
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        245,
+        194,
+        289,
+        238
+       ]
+      ]
+     ]
+    },
+    "drawbar": {
+     "c": {
+      "title": "Hydraulic drawbar",
+      "text": "Hydraulic drawbar Hydraulic drawbar with a mechanical drawbar support, both part of the standard specification. Recommended tractor: 250–300 hp.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        148,
+        152,
+        192,
+        196
+       ]
+      ],
+      [
+       "floor",
+       [
+        195,
+        185,
+        239,
+        229
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        283,
+        151,
+        327,
+        195
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        130,
+        200,
+        174,
+        244
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        245,
+        194,
+        289,
+        238
+       ]
+      ]
+     ]
+    },
+    "running_gear": {
+     "c": {
+      "title": "Running gear",
+      "text": "Running gear 3 axles on 560/60 R22.5 tyres, with WABCO 2-circuit air brakes as standard. Suspension: Leaf springs with reaction rods.",
+      "r": [
+       8,
+       251,
+       382,
+       353
+      ],
+      "sh": 100,
+      "ch": 100,
+      "inner": 0,
+      "oy": "auto"
+     },
+     "tap": [],
+     "pts": [
+      [
+       "front_wall",
+       [
+        148,
+        152,
+        192,
+        196
+       ]
+      ],
+      [
+       "floor",
+       [
+        195,
+        185,
+        239,
+        229
+       ]
+      ],
+      [
+       "rear_unit",
+       [
+        283,
+        151,
+        327,
+        195
+       ]
+      ],
+      [
+       "drawbar",
+       [
+        130,
+        200,
+        174,
+        244
+       ]
+      ],
+      [
+       "running_gear",
+       [
+        245,
+        194,
+        289,
+        238
+       ]
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

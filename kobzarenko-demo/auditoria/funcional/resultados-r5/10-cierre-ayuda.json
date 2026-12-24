@@ -1,0 +1,317 @@
+{
+  "name": "10-cierre-ayuda",
+  "checks": 136,
+  "failed": 16,
+  "seconds": 185,
+  "fails": [
+    {
+      "label": "[ayuda 568x320 solo p1] la ayuda no pisa el equipo",
+      "detail": {
+        "r": [
+          64,
+          57,
+          224,
+          97
+        ],
+        "subject": [
+          13,
+          66,
+          213,
+          133
+        ],
+        "subHit": 4545
+      }
+    },
+    {
+      "label": "[ayuda 568x320 gesto p1] la ayuda no pisa el equipo",
+      "detail": {
+        "r": [
+          64,
+          57,
+          224,
+          97
+        ],
+        "subject": [
+          13,
+          66,
+          213,
+          133
+        ],
+        "subHit": 4545
+      }
+    },
+    {
+      "label": "[ayuda 568x320 solo p2] la ayuda no pisa el equipo",
+      "detail": {
+        "r": [
+          64,
+          57,
+          224,
+          97
+        ],
+        "subject": [
+          13,
+          66,
+          213,
+          133
+        ],
+        "subHit": 4545
+      }
+    },
+    {
+      "label": "[ayuda 568x320 gesto p2] la ayuda no pisa el equipo",
+      "detail": {
+        "r": [
+          64,
+          57,
+          224,
+          97
+        ],
+        "subject": [
+          13,
+          66,
+          213,
+          133
+        ],
+        "subHit": 4545
+      }
+    },
+    {
+      "label": "[ayuda 667x375 solo p1] la ayuda no pisa el equipo",
+      "detail": {
+        "r": [
+          64,
+          57,
+          323,
+          83
+        ],
+        "subject": [
+          18,
+          80,
+          307,
+          174
+        ],
+        "subHit": 668
+      }
+    },
+    {
+      "label": "[ayuda 667x375 gesto p1] la ayuda no pisa el equipo",
+      "detail": {
+        "r": [
+          64,
+          57,
+          323,
+          83
+        ],
+        "subject": [
+          18,
+          80,
+          307,
+          174
+        ],
+        "subHit": 668
+      }
+    },
+    {
+      "label": "[ayuda 667x375 solo p2] la ayuda no pisa el equipo",
+      "detail": {
+        "r": [
+          64,
+          57,
+          323,
+          83
+        ],
+        "subject": [
+          18,
+          80,
+          307,
+          174
+        ],
+        "subHit": 668
+      }
+    },
+    {
+      "label": "[ayuda 667x375 gesto p2] la ayuda no pisa el equipo",
+      "detail": {
+        "r": [
+          64,
+          57,
+          323,
+          83
+        ],
+        "subject": [
+          18,
+          80,
+          307,
+          174
+        ],
+        "subHit": 668
+      }
+    },
+    {
+      "label": "[ayuda 844x390 solo p1] la ayuda no pisa el equipo",
+      "detail": {
+        "r": [
+          64,
+          57,
+          426,
+          83
+        ],
+        "subject": [
+          24,
+          72,
+          404,
+          197
+        ],
+        "subHit": 3655
+      }
+    },
+    {
+      "label": "[ayuda 844x390 solo p1] la ayuda queda entre el botón de la secuencia y Compare",
+      "detail": {
+        "r": [
+          64,
+          57,
+          426,
+          83
+        ],
+        "act": [
+          36,
+          330,
+          80,
+          374
+        ],
+        "fab": [
+          436,
+          57,
+          480,
+          101
+        ]
+      }
+    },
+    {
+      "label": "[ayuda 844x390 gesto p1] la ayuda no pisa el equipo",
+      "detail": {
+        "r": [
+          64,
+          57,
+          426,
+          83
+        ],
+        "subject": [
+          24,
+          72,
+          404,
+          197
+        ],
+        "subHit": 3655
+      }
+    },
+    {
+      "label": "[ayuda 844x390 gesto p1] la ayuda queda entre el botón de la secuencia y Compare",
+      "detail": {
+        "r": [
+          64,
+          57,
+          426,
+          83
+        ],
+        "act": [
+          36,
+          330,
+          80,
+          374
+        ],
+        "fab": [
+          436,
+          57,
+          480,
+          101
+        ]
+      }
+    },
+    {
+      "label": "[ayuda 844x390 solo p2] la ayuda no pisa el equipo",
+      "detail": {
+        "r": [
+          64,
+          57,
+          426,
+          83
+        ],
+        "subject": [
+          24,
+          72,
+          404,
+          197
+        ],
+        "subHit": 3655
+      }
+    },
+    {
+      "label": "[ayuda 844x390 solo p2] la ayuda queda entre el botón de la secuencia y Compare",
+      "detail": {
+        "r": [
+          64,
+          57,
+          426,
+          83
+        ],
+        "act": [
+          36,
+          330,
+          80,
+          374
+        ],
+        "fab": [
+          436,
+          57,
+          480,
+          101
+        ]
+      }
+    },
+    {
+      "label": "[ayuda 844x390 gesto p2] la ayuda no pisa el equipo",
+      "detail": {
+        "r": [
+          64,
+          57,
+          426,
+          83
+        ],
+        "subject": [
+          24,
+          72,
+          404,
+          197
+        ],
+        "subHit": 3655
+      }
+    },
+    {
+      "label": "[ayuda 844x390 gesto p2] la ayuda queda entre el botón de la secuencia y Compare",
+      "detail": {
+        "r": [
+          64,
+          57,
+          426,
+          83
+        ],
+        "act": [
+          36,
+          330,
+          80,
+          374
+        ],
+        "fab": [
+          436,
+          57,
+          480,
+          101
+        ]
+      }
+    }
+  ],
+  "notes": []
+}
