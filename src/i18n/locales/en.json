@@ -1088,7 +1088,8 @@
     "folding": "Folding…",
     "unfolding": "Unfolding…",
     "refining": "Refining image…",
-    "dims": "Transport dimensions"
+    "dims": "Transport dimensions",
+    "video": "Record video"
   },
   "hotspots": {
     "coulter": {
@@ -1389,5 +1390,21 @@
     "mixOneAugerLarge": "A single auger doesn't mix evenly above {max} m³: switch to 2 augers.",
     "mixTwoAugerLarge": "Above {max} m³ the mix is more even with 3 augers.",
     "cartDualAdvice": "At 32 t or more, dual tires spread the weight better and compact the field less."
+  },
+  "video": {
+    "recording": "Recording video…",
+    "step": "Step {n} of {total}",
+    "standard": "Standard configuration",
+    "yourConfig": "Your full configuration",
+    "custom": "Custom colour and text",
+    "cancel": "Cancel",
+    "ready": "Video ready",
+    "readyHint": "{file} was downloaded. You can send it to your customer now.",
+    "download": "Download again",
+    "share": "Share",
+    "close": "Close",
+    "unsupported": "This browser cannot record video. Try an up-to-date Chrome, Edge or Safari.",
+    "failed": "The video could not be recorded.",
+    "hint": "The camera visits each addition; don’t touch the viewer until it finishes."
   }
 }

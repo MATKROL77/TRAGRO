@@ -26,7 +26,7 @@ export function LabelVisibility() {
   useFrame(() => {
     const st = useStore.getState();
     const refined = refineState.active && refineState.samples > 1 && performance.now() - lastPointer.current > 1000;
-    const v = captureState.busy || captureState.lock || st.modal === 'summary' || refined;
+    const v = captureState.busy || captureState.lock || st.modal === 'summary' || st.recording || refined;
     if (v !== off.current) {
       off.current = v;
       document.body.classList.toggle('labels-off', v);
@@ -37,7 +37,7 @@ export function LabelVisibility() {
     const id = window.setInterval(() => {
       const st = useStore.getState();
       const refined = refineState.active && refineState.samples > 1 && performance.now() - lastPointer.current > 1000;
-      const v = captureState.busy || captureState.lock || st.modal === 'summary' || refined;
+      const v = captureState.busy || captureState.lock || st.modal === 'summary' || st.recording || refined;
       if (v !== off.current) {
         off.current = v;
         document.body.classList.toggle('labels-off', v);

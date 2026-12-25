@@ -1088,7 +1088,8 @@
     "folding": "Plegando…",
     "unfolding": "Desplegando…",
     "refining": "Refinando la imagen…",
-    "dims": "Cotas de transporte"
+    "dims": "Cotas de transporte",
+    "video": "Grabar video"
   },
   "hotspots": {
     "coulter": {
@@ -1389,5 +1390,21 @@
     "mixOneAugerLarge": "Un solo sinfín no mezcla parejo más de {max} m³: conviene pasar a 2 sinfines.",
     "mixTwoAugerLarge": "Con más de {max} m³ la mezcla es más pareja con 3 sinfines.",
     "cartDualAdvice": "Con 32 t o más, el rodado dual reparte mejor el peso y compacta menos el lote."
+  },
+  "video": {
+    "recording": "Grabando el video…",
+    "step": "Paso {n} de {total}",
+    "standard": "Configuración estándar",
+    "yourConfig": "Tu configuración completa",
+    "custom": "Color y texto personalizados",
+    "cancel": "Cancelar",
+    "ready": "Video listo",
+    "readyHint": "Se descargó {file}. Ya lo podés mandar al cliente.",
+    "download": "Descargar de nuevo",
+    "share": "Compartir",
+    "close": "Cerrar",
+    "unsupported": "Este navegador no puede grabar video. Probá con Chrome, Edge o Safari actualizados.",
+    "failed": "No se pudo grabar el video.",
+    "hint": "La cámara recorre cada agregado; no toques el visor hasta que termine."
   }
 }

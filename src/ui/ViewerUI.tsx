@@ -9,7 +9,8 @@ import { runtime, touchInteraction } from '../three/runtime';
 import { captureHiRes, captureState } from '../three/capture';
 import { refineState } from '../render-kit/refine';
 import { configNumber } from '../domain/url';
-import { IconCamera, IconClose, IconFold, IconFull, IconInfo, IconMore, IconPause, IconPlay, IconShot, IconUnit } from './icons';
+import { IconCamera, IconClose, IconFold, IconFull, IconInfo, IconMore, IconPause, IconPlay, IconShare, IconShot, IconUnit, IconVideo } from './icons';
+import { canShareVideo, cancelVideo, closeVideo, recordConfigVideo, shareVideo, useVideo } from '../three/video';
 import { usePerformance } from './hooks';
 import { getCrop } from '../domain/agronomy';
 import { catalogOf, getModel, rowsRange, slugOf } from '../domain/catalog';
@@ -142,11 +143,17 @@ export function ViewerToolbar() {
             <label className="pop-check"><input type="checkbox" checked={showHotspots} onChange={() => st().toggle('showHotspots')} /> {t('toolbar.hotspots')}</label>
             <label className="pop-check"><input type="checkbox" checked={showDims} onChange={() => st().toggle('showDims')} data-testid="dims-toggle" /> {t('toolbar.dims')}</label>
             <label className="pop-check"><input type="checkbox" checked={autoFocus} onChange={() => st().toggle('autoFocus')} /> {t('toolbar.autoFocus')}</label>
+            <button type="button" role="menuitem" className="pop-item" onClick={() => { setMoreOpen(false); void recordConfigVideo(); }}>
+              <IconVideo size={16} /> {t('toolbar.video')}
+            </button>
           </div>
         )}
       </div>
       <button type="button" className="tb-btn tb-icon hide-sm" aria-label={t('toolbar.screenshot')} title={t('toolbar.screenshot')} onClick={shot}>
         <IconShot size={17} />
+      </button>
+      <button type="button" className="tb-btn tb-icon hide-sm" aria-label={t('toolbar.video')} title={t('toolbar.video')} onClick={() => void recordConfigVideo()} data-testid="video-btn">
+        <IconVideo size={17} />
       </button>
       <button type="button" className="tb-btn tb-icon hide-sm" aria-label={fs ? t('toolbar.exitFullscreen') : t('toolbar.fullscreen')} title={fs ? t('toolbar.exitFullscreen') : t('toolbar.fullscreen')} onClick={fullscreen}>
         <IconFull size={17} />
@@ -567,3 +574,39 @@ export function NoWebGL() {
   );
 }
 
+/** Grabación del video de la configuración: progreso (con cancelar) y, al terminar, descargar o compartir. */
+export function VideoOverlay() {
+  const t = useT();
+  const v = useVideo();
+  if (v.phase === 'idle') return null;
+  if (v.phase === 'recording') {
+    const pct = v.total ? Math.round((v.step / (v.total + 1)) * 100) : 0;
+    return (
+      <div className="video-veil" role="dialog" aria-modal="true" aria-label={t('video.recording')}>
+        <div className="video-card">
+          <div className="video-head"><span className="video-dot" aria-hidden /> <strong>{t('video.recording')}</strong></div>
+          <div className="video-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}><span style={{ width: `${pct}%` }} /></div>
+          <p className="video-sub">{v.total ? t('video.step', { n: Math.max(1, v.step), total: v.total }) : t('video.standard')} · {t('video.hint')}</p>
+          <button type="button" className="btn btn-ghost btn-xs" onClick={cancelVideo}>{t('video.cancel')}</button>
+        </div>
+      </div>
+    );
+  }
+  const err = v.phase === 'error';
+  return (
+    <div className="video-veil" role="dialog" aria-modal="true" aria-label={err ? t('video.failed') : t('video.ready')}>
+      <div className="video-card">
+        <div className="video-head"><strong>{err ? (v.error === 'unsupported' ? t('video.unsupported') : t('video.failed')) : t('video.ready')}</strong></div>
+        {!err && <video className="video-preview" src={v.url} controls playsInline muted />}
+        {!err && <p className="video-sub">{t('video.readyHint', { file: v.filename })}</p>}
+        <div className="video-actions">
+          {!err && canShareVideo() && (
+            <button type="button" className="btn btn-accent btn-xs" onClick={() => void shareVideo(v.filename)}><IconShare size={15} /> {t('video.share')}</button>
+          )}
+          {!err && <a className="btn btn-ghost btn-xs" href={v.url} download={v.filename}>{t('video.download')}</a>}
+          <button type="button" className="btn btn-ghost btn-xs" onClick={closeVideo}>{t('video.close')}</button>
+        </div>
+      </div>
+    </div>
+  );
+}

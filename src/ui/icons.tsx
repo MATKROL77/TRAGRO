@@ -12,6 +12,7 @@ export const IconFold = ({ size }: P) => svg(<><path d="M3 17h18" /><path d="M6 
 export const IconUnit = ({ size }: P) => svg(<><circle cx="7" cy="16" r="4" /><circle cx="17" cy="17" r="3" /><path d="M7 12V5h6l2 6" /></>, size);
 export const IconFull = ({ size }: P) => svg(<><path d="M4 9V4h5" /><path d="M20 9V4h-5" /><path d="M4 15v5h5" /><path d="M20 15v5h-5" /></>, size);
 export const IconShot = ({ size }: P) => svg(<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 15l5-5 4 4 3-3 6 6" /></>, size);
+export const IconVideo = ({ size }: P) => svg(<><rect x="3" y="6" width="13" height="12" rx="2" /><path d="M16 10l5-3v10l-5-3z" /></>, size);
 export const IconShare = ({ size }: P) => svg(<><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="M8.2 11l7.6-4" /><path d="M8.2 13l7.6 4" /></>, size);
 export const IconClose = ({ size }: P) => svg(<><path d="M6 6l12 12" /><path d="M18 6L6 18" /></>, size);
 export const IconChevron = ({ size }: P) => svg(<path d="M9 6l6 6-6 6" />, size);

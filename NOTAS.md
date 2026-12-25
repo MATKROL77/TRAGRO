@@ -38,6 +38,17 @@
 - **SSAO (N8AO)**: activo en estudio y ruta; desactivado en campo porque producía bandas en el suelo con cámara rasante, y además ahorra GPU en la escena más cargada.
 - **Tractor**: genérico, gris claro con detalles grafito, sin marca ni formas que imiten un modelo real. Se oculta desde el menú del visor.
 - **Captura y renders del PDF**: se toman del propio visor (estudio o escena actual) con cámara y pose controladas.
+- **Video de la configuración** (25-dic, pedido de Matías, para mandarle al cliente o subir a redes): botón de video
+  en la barra del visor (en celular, en el menú "Más"). Graba el mismo 3D: arranca del modelo elegido con todo estándar
+  (y la cantidad de surcos de fábrica), y va agregando cada cosa configurada en el orden de los pasos del configurador
+  (estructura primero, personalización al final, así lo que queda tapado se ve antes). Para cada agregado la cámara va
+  primero a la zona de esa opción (desde el lado en que mejor se ve) y recién ahí se aplica el cambio; termina con la
+  máquina completa y el precio de referencia (sin precio si están ocultos). Texto en el video: marca y modelo arriba,
+  qué se agrega y "Paso n de N" abajo, en el idioma elegido. Lo que una regla deja puesto junto con otro agregado no se
+  muestra aparte. Sale en MP4 (H.264, el que acepta WhatsApp) donde el navegador lo permite y si no en WebM, de
+  ~1280 px del lado largo (durante la grabación se sube la resolución del 3D), y se descarga solo; en celulares con
+  hoja de compartir aparece "Compartir". Al terminar (o al cancelar) la configuración queda exactamente como estaba.
+  Código: `src/three/video.ts`; prueba: `e2e/video.spec.ts`.
 - **Logo subido**: se aplica como calcomanía y en el PDF, pero no viaja en el link compartido (sería un data URL enorme). Se avisa en la UI.
 
 ## Limitaciones conocidas

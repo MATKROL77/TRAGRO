@@ -42,6 +42,9 @@ export interface AppState {
   poseManual: boolean;
   /** botón de cotas: mostrar las medidas de transporte también fuera de Ruta */
   showDims: boolean;
+  /** grabando el video de la configuración (sin refinado ni interacción) */
+  recording: boolean;
+  setRecording: (v: boolean) => void;
   sowing: boolean;
   detail: boolean;
   exploded: boolean;
@@ -141,6 +144,8 @@ export const useStore = create<AppState>((set, get) => ({
   pose: 'work',
   poseManual: false,
   showDims: false,
+  recording: false,
+  setRecording: (recording) => set({ recording }),
   sowing: false,
   detail: false,
   exploded: false,

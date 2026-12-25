@@ -199,11 +199,39 @@ export function presetShot(p: CamPreset, aspect: number, scene: string, opts: Sh
 
 /** Caja a encuadrar al cambiar una opción: la zona y su contexto (nunca adentro de la máquina). */
 function zoneBox(zone: string): THREE.Box3 | null {
-  const a = anchorPos(ZONES[zone] ?? '');
+  const st = useStore.getState();
+  // las zonas de las máquinas nuevas se usan sólo en el video (fuera de él su "acercar al cambiar" queda como estaba)
+  const fz = st.recording ? FAMILY_ZONES[st.config.family]?.[zone] : undefined;
+  const a = anchorPos(fz ?? ZONES[zone] ?? '');
   if (!a) return null;
-  const size: [number, number, number] = zone === 'hoppers' || zone === 'fert' ? [2.6, 1.3, 1.6] : zone === 'transport' || zone === 'wheels' ? [2.4, 1.4, 2.2] : zone === 'monitor' ? [1.8, 1.2, 1.6] : [1.9, 1.2, 1.3];
+  const big = zone === 'boom' || zone === 'tub' || zone === 'hopper' || zone === 'tank' || zone === 'snouts';
+  const size: [number, number, number] = big ? [3.2, 1.8, 2.6] : zone === 'hoppers' || zone === 'fert' ? [2.6, 1.3, 1.6] : zone === 'transport' || zone === 'wheels' || zone === 'trailer' ? [2.4, 1.4, 2.2] : zone === 'monitor' ? [1.8, 1.2, 1.6] : [1.9, 1.2, 1.3];
   return new THREE.Box3(new THREE.Vector3(a.x - size[0], Math.max(0, a.y - size[1]), a.z - size[2]), new THREE.Vector3(a.x + size[0], a.y + size[1] * 0.8, a.z + size[2]));
 }
+
+/** Zonas de las máquinas nuevas (las claves `focus` de sus grupos) → ancla del modelo. */
+const FAMILY_ZONES: Record<string, Record<string, string>> = {
+  header: { snouts: 'hs-hdSnouts', chopper: 'hs-hdChopper', drive: 'hs-hdChopper', trailer: 'hitch' },
+  sprayer: { tank: 'hs-spTank', boom: 'hs-spBoom', cab: 'hs-spCab' },
+  cart: { hopper: 'hs-ctScale', wheels: 'hs-ctAxle', auger: 'hs-ctAuger' },
+  mixer: { tub: 'hs-mxAugers', discharge: 'hs-mxDischarge' },
+};
+
+/** Dirección de cámara preferida para cada zona en el video (z+ = adelante, hacia el enganche). */
+const ZONE_DIRS: Record<string, [number, number, number]> = {
+  closing: [0.55, 0.42, -0.85],
+  rowUnit: [0.7, 0.45, -0.6],
+  downforce: [0.75, 0.55, -0.45],
+  coulter: [0.6, 0.35, 0.85],
+  meter: [0.65, 0.6, -0.55],
+  monitor: [0.55, 0.5, 0.85],
+  hoppers: [0.6, 0.55, 0.75],
+  fert: [0.65, 0.55, -0.7],
+  wheels: [0.8, 0.35, 0.5],
+  transport: [0.75, 0.45, 0.6],
+  discharge: [-0.8, 0.4, 0.5],
+  auger: [0.4, 0.5, 0.8],
+};
 
 const ZONES: Record<string, string> = {
   transport: 'hs-transport',
@@ -235,6 +263,8 @@ function presetShotUnion(p: CamPreset): Shot {
 
 /** Lee qué parte del visor tapan la tarjeta de precio y la barra de herramientas. */
 export function uiPads(): Pads {
+  // grabando el video: el encuadre es el del video (sin la tarjeta ni la barra), con lugar abajo para el texto
+  if (useStore.getState().recording) return { t: 0.1, b: 0.16, l: 0.04, r: 0.04 };
   const viewer = document.querySelector('.viewer');
   if (!viewer) return NO_PADS;
   const v = viewer.getBoundingClientRect();
@@ -325,12 +355,15 @@ export function CameraRig() {
       const box = zoneBox(focusRequest.zone);
       if (!box) return;
       const back = returnTo.current?.shot ?? current();
-      // misma dirección de órbita que tenía el usuario, con una altura cómoda (25–35°)
-      const dir = back.pos.clone().sub(back.target).setY(0).normalize();
-      if (dir.lengthSq() < 0.5) dir.set(0.6, 0, 0.8);
-      dir.y = 0.55;
+      // misma dirección de órbita que tenía el usuario, con una altura cómoda (25–35°); en el video, el lado desde
+      // el que mejor se ve cada pieza (las ruedas tapadoras desde atrás, la cuchilla desde adelante…)
+      const pref = useStore.getState().recording ? ZONE_DIRS[focusRequest.zone] : undefined;
+      const dir = pref ? new THREE.Vector3(...pref) : back.pos.clone().sub(back.target).setY(0).normalize();
+      if (!pref && dir.lengthSq() < 0.5) dir.set(0.6, 0, 0.8);
+      if (!pref) dir.y = 0.55;
       go(fitShot(box, dir, aspect(), uiPads(), 1.15, 4.2), 1.2);
-      returnTo.current = { shot: back, at: performance.now() + 4200 };
+      // grabando el video, el recorrido decide adónde va la cámara después (sin volver solo a la vista anterior)
+      returnTo.current = useStore.getState().recording ? null : { shot: back, at: performance.now() + 4200 };
     });
     return () => cancelAnimationFrame(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps

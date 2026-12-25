@@ -20,6 +20,7 @@ import { SceneWarmup, type WarmupStats } from '../render-kit/warmup';
 import { Line } from '@react-three/drei';
 import { useGlb } from './glb/library';
 import { useLoadPhase } from './loadPhase';
+import { VideoCompositor } from './video';
 
 const FieldScene = lazy(() => import('./FieldScene'));
 const RoadScene = lazy(() => import('./RoadScene'));
@@ -166,7 +167,8 @@ function AdaptiveQuality() {
   const canJudge = () => {
     const now = performance.now();
     const ready = runtime.readyAt > 0 && now - runtime.readyAt > 3000;
-    return ready && !document.hidden && document.hasFocus() && frameTimes.current.length >= 20 && !captureState.busy;
+    // grabando el video la calidad no cambia (la resolución se sube a propósito para que el video salga nítido)
+    return ready && !document.hidden && document.hasFocus() && frameTimes.current.length >= 20 && !captureState.busy && !useStore.getState().recording;
   };
   return (
     <PerformanceMonitor
@@ -196,7 +198,8 @@ function Refine() {
   const override = useStore((s) => s.studioOverride);
   const quality = useStore((s) => s.quality);
   const sowing = useStore((s) => s.sowing);
-  const enabled = (scene === 'studio' || override) && !(sowing && scene !== 'studio');
+  const recording = useStore((s) => s.recording);
+  const enabled = (scene === 'studio' || override) && !(sowing && scene !== 'studio') && !recording;
   return (
     <ProgressiveRefine
       enabled={enabled}
@@ -244,6 +247,7 @@ export default function Viewer() {
       <PostFX />
       <Refine />
       <CaptureController />
+      <VideoCompositor />
       {DebugTools && (
         <Suspense fallback={null}>
           <DebugTools />

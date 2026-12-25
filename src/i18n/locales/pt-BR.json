@@ -1088,7 +1088,8 @@
     "folding": "Dobrando…",
     "unfolding": "Abrindo…",
     "refining": "Refinando a imagem…",
-    "dims": "Cotas de transporte"
+    "dims": "Cotas de transporte",
+    "video": "Gravar vídeo"
   },
   "hotspots": {
     "coulter": {
@@ -1389,5 +1390,21 @@
     "mixOneAugerLarge": "Uma rosca só não mistura bem acima de {max} m³: convém passar para 2 roscas.",
     "mixTwoAugerLarge": "Acima de {max} m³ a mistura fica mais uniforme com 3 roscas.",
     "cartDualAdvice": "Com 32 t ou mais, o rodado duplo distribui melhor o peso e compacta menos o talhão."
+  },
+  "video": {
+    "recording": "Gravando o vídeo…",
+    "step": "Passo {n} de {total}",
+    "standard": "Configuração padrão",
+    "yourConfig": "Sua configuração completa",
+    "custom": "Cor e texto personalizados",
+    "cancel": "Cancelar",
+    "ready": "Vídeo pronto",
+    "readyHint": "{file} foi baixado. Já pode enviar ao cliente.",
+    "download": "Baixar novamente",
+    "share": "Compartilhar",
+    "close": "Fechar",
+    "unsupported": "Este navegador não consegue gravar vídeo. Experimente o Chrome, Edge ou Safari atualizados.",
+    "failed": "Não foi possível gravar o vídeo.",
+    "hint": "A câmera percorre cada item adicionado; não toque no visualizador até terminar."
   }
 }
