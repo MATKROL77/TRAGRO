@@ -949,7 +949,7 @@ body.labels-off .hotspot, body.labels-off .dim-label, body.labels-off .part-labe
 .side-tabs button { min-height: 44px; }
 /* video de la configuración */
 .video-block { position: absolute; inset: 0; z-index: 40; display: grid; place-items: end center; padding: 16px; background: transparent; }
-.video-card { width: min(380px, 100%); background: rgba(247, 248, 250, 0.98); border-radius: 16px; box-shadow: 0 10px 30px rgba(27, 39, 71, 0.2); padding: 14px 16px; display: grid; gap: 10px; margin-bottom: 70px; }
+.video-card { width: min(380px, 100%); background: #f7f8fa; border-radius: 16px; box-shadow: 0 10px 30px rgba(27, 39, 71, 0.2); padding: 14px 16px; display: grid; gap: 10px; margin-bottom: 70px; }
 .video-rec { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); font-size: 14px; }
 .video-rec i { width: 10px; height: 10px; border-radius: 50%; background: var(--brand-red); animation: rec-blink 1s infinite; }
 @keyframes rec-blink { 50% { opacity: 0.3; } }
