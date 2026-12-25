@@ -134,3 +134,12 @@ rangos) es **de demo** y vive en `src/config/*.json` para que el fabricante lo r
 - **Medición sin GPU**: el benchmark agrega CPU por cuadro y tarea de JavaScript más larga (perfil de V8, sin contar
   llamadas WebGL); los fps y el cuadro máximo con SwiftShader se informan tal cual, sin darlos por buenos.
 - **Precios de las tarjetas de tipo**: se calculan en el acto (probé diferirlos y mostraban un instante el anterior).
+
+## Video automático (ver `NOTAS.md`, sección 8)
+
+- **Se graba el mismo visor, cuadro por cuadro** (WebCodecs H.264 + `mp4-muxer`), no la pantalla en vivo: en un equipo
+  lento tarda más pero no pierde cuadros. Sin WebCodecs se usa `MediaRecorder` en tiempo real.
+- **Las piezas agregadas salen de comparar los dos modelos** (antes y después), no de una lista a mano por opción.
+- **Los guardabarros son un nodo aparte** para poder sacarlos al mostrar la suspensión: 3 mallas más por modelo. La
+  geometría es idéntica vértice por vértice; se regeneraron solo las claves `geo.*` de la referencia.
+- **Al terminar o cancelar todo vuelve a como estaba**: configuración, cámara, escena y luces.

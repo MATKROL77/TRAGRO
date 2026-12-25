@@ -2,6 +2,8 @@
  * Puente entre la UI (DOM) y el visor (canvas WebGL): capturas, fundido cruzado
  * y render forzado. El visor registra sus funciones cuando se monta.
  */
+import type { RootState } from '@react-three/fiber';
+
 export interface SnapshotOptions {
   preset?: string;
   width: number;
@@ -23,6 +25,8 @@ export interface ViewerApi {
   /** Igual, pero refinado: promedio de muestras con jitter (sin aliasing, sombras suaves), con tope de tiempo. */
   snapshotRefined: (o: SnapshotOptions, maxMs: number, onProgress?: (p: number) => void) => Promise<string | null>;
   invalidate: () => void;
+  /** Estado del lienzo (render, cámara, escena): el video dibuja cuadro por cuadro con él. */
+  three: () => RootState;
   stats: () => { triangles: number; calls: number; geometries: number; textures: number; fps: number };
   /** Posición y objetivo actuales de la cámara (para pruebas). */
   camera: () => { position: [number, number, number]; target: [number, number, number] };

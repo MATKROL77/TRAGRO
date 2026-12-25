@@ -55,7 +55,7 @@ export interface UiState {
   cargandoEntorno: boolean;
 }
 
-export type ModalId = null | 'resumen' | 'cotizar' | 'comparar' | 'compartir' | 'atajos' | 'tecnico' | 'creditos';
+export type ModalId = null | 'resumen' | 'cotizar' | 'comparar' | 'compartir' | 'atajos' | 'tecnico' | 'creditos' | 'video';
 
 export interface AppNotice extends Notice {
   key: number;

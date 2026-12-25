@@ -91,22 +91,27 @@ export function buildCommonEquipment(ctx: BuildCtx, rear: RearInfo): void {
 
   // --- GPS con telemetría: caja en el larguero derecho y antena arriba del frente -------------
   if (sel.gps === true) {
-    const gx = L.landingX + 0.55;
+    // En la tolva ese tramo lo ocupan los tanques de aire: va más adelante.
+    const gx = L.landingX + (tolva ? 1.05 : 0.55);
     const gy = chassis.frameBottomY + 0.1;
     const gz = L.railZ + 0.11;
     asm.add('plastic', rbox(0.22, 0.13, 0.1, gx, gy, gz, 0.015));
     asm.add('galvanized', rbox(0.28, 0.02, 0.1, gx, gy + 0.075, gz, 0.004));
     asm.add('lensWhite', box(0.012, 0.012, 0.004, gx - 0.07, gy + 0.03, gz + 0.052));
-    const ty = frontTopY(ctx);
-    const tz = hw - 0.3;
-    const tx = L.frontX - 0.14;
+    // Donde la lona tapa el borde de arriba, la antena va en una ménsula por delante del frente.
+    const lona = tolva || L.tipo === 'batea';
+    const ty = frontTopY(ctx) - (lona ? 0.12 : 0);
+    const tz = tolva ? 0.45 : hw - 0.3; // al lado de la escalera
+    const tx = lona ? L.frontX + 0.09 : L.frontX - 0.14;
+    if (lona) asm.add('galvanized', rbox(0.17, 0.006, 0.12, L.frontX + 0.075, ty - 0.003, tz, 0.002), rbox(0.006, 0.09, 0.12, L.frontX + 0.006, ty - 0.045, tz, 0.002));
     // Antena tipo "hongo" con base de goma.
     asm.add('plastic', lathe([[0, 0], [0.06, 0], [0.062, 0.006], [0.05, 0.03], [0.03, 0.045], [0, 0.05]], 'y', tx, ty, tz, 20));
     asm.add('rubber', cyl(0.064, 0.006, 'y', tx, ty + 0.003, tz, 20));
     // Cable: baja por el frente, sigue por debajo del piso y entra a la caja.
     const uy = L.deckY - 0.06;
-    asm.add('rubber', pipe([[tx + 0.04, ty + 0.005, tz], [L.frontX + 0.012, ty - 0.03, tz], [L.frontX + 0.012, uy + 0.05, tz], [L.frontX - 0.06, uy, tz], [gx + 0.3, uy, gz], [gx + 0.11, gy + 0.03, gz - 0.03]], 0.005, 5));
+    asm.add('rubber', pipe([[lona ? tx - 0.05 : tx + 0.04, ty + 0.005, tz], [L.frontX + 0.012, ty - 0.03, tz], [L.frontX + 0.012, uy + 0.05, tz], [L.frontX - 0.06, uy, tz], [gx + 0.3, uy, gz], [gx + 0.11, gy + 0.03, gz - 0.03]], 0.005, 5));
     ctx.anchors.gps = [tx, ty + 0.03, tz];
+    ctx.anchors.gpsCaja = [gx, gy, gz];
   }
 
   // --- Portapallets: cajón galvanizado de lado a lado debajo del chasis -----------------------

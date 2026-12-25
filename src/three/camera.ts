@@ -18,7 +18,7 @@ const _up = new THREE.Vector3();
 const UP = new THREE.Vector3(0, 1, 0);
 
 /** Distancia mínima para que la caja entre completa mirando desde `dir`. */
-function fitDistance(dir: THREE.Vector3, target: THREE.Vector3, min: THREE.Vector3, max: THREE.Vector3, tanH: number, tanV: number): number {
+export function fitDistance(dir: THREE.Vector3, target: THREE.Vector3, min: THREE.Vector3, max: THREE.Vector3, tanH: number, tanV: number): number {
   const fwd = dir.clone().normalize();
   _right.crossVectors(UP, fwd).normalize();
   if (_right.lengthSq() < 1e-6) _right.set(1, 0, 0);
@@ -64,6 +64,8 @@ export interface Framing {
   shift?: number;
   /** Fracción de la altura tapada abajo por la barra del visor: el equipo se encuadra por encima. */
   bottomInset?: number;
+  /** Encuadre propio para las tomas de conjunto (video): recibe la caja y la dirección de la cámara. */
+  ajustar?: (box: THREE.Box3, dir: THREE.Vector3) => Pose;
 }
 
 /**
@@ -95,6 +97,7 @@ export function poseFor(id: string, model: TrailerModel, f: Framing): Pose {
   const max = new THREE.Vector3(frontX, Math.max(L.totalHeight, f.tractor ? 3.6 : 0), L.W / 2);
   const center = new THREE.Vector3((min.x + max.x) / 2, max.y * 0.46, 0);
   const fit = (dir: THREE.Vector3, target = center): Pose => {
+    if (f.ajustar) return f.ajustar(new THREE.Box3(min, max), dir);
     const d = fitDistance(dir, target, min, max, tanH, tanV);
     // Centro del área visible: por encima de la barra de abajo (y algo más abajo si arriba hay interfaz).
     const lift = d * Math.tan(THREE.MathUtils.degToRad(f.fov / 2)) * ((f.shift ?? 0) - inset);
@@ -115,6 +118,7 @@ export function poseFor(id: string, model: TrailerModel, f: Framing): Pose {
 
   // Cámaras de "Ver en acción" en el predio: encuadran lo que se mueve (y lo que cae).
   const fitBox = (dir: THREE.Vector3, bmin: THREE.Vector3, bmax: THREE.Vector3, target: THREE.Vector3): Pose => {
+    if (f.ajustar) return f.ajustar(new THREE.Box3(bmin, bmax), dir);
     const d = fitDistance(dir, target, bmin, bmax, tanH, tanV);
     const lift = d * Math.tan(THREE.MathUtils.degToRad(f.fov / 2)) * ((f.shift ?? 0) - inset);
     const t = target.clone();

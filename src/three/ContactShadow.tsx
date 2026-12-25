@@ -4,6 +4,9 @@ import { useThree } from '@react-three/fiber';
 import { HorizontalBlurShader } from 'three/examples/jsm/shaders/HorizontalBlurShader.js';
 import { VerticalBlurShader } from 'three/examples/jsm/shaders/VerticalBlurShader.js';
 
+/** Recalcula la sombra de contacto ya mismo (el video cambia el modelo sin pasar por el estado). */
+export const contactShadow: { bake: (() => void) | null } = { bake: null };
+
 interface Props {
   /** Tamaño del área en X y Z (metros). */
   size?: [number, number];
@@ -118,6 +121,17 @@ export function ContactShadow({ size = [30, 12], far = 1.1, resolution = 512, bl
     scene.background = background;
     g.visible = true;
   };
+
+  const bakeRef = useRef(bake);
+  bakeRef.current = bake;
+  useEffect(() => {
+    if (!active) return;
+    const run = () => bakeRef.current();
+    contactShadow.bake = run;
+    return () => {
+      if (contactShadow.bake === run) contactShadow.bake = null;
+    };
+  }, [active]);
 
   useEffect(() => {
     dirty.current = true;

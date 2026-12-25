@@ -245,6 +245,8 @@ export interface WheelSet {
   setAxleLift: (axle: number, dy: number) => void;
   /** Llanta de aluminio o de acero: solo cambia el material (no se regenera nada). */
   setAluminium: (alu: boolean) => void;
+  /** Auxilios a medio montar (video): tamaño 0..1 y corrimiento en metros. */
+  setSpares: (k: number, dx: number, dy: number, dz: number) => void;
   /** Ángulo girado por las ruedas al avanzar (rad). Las de ejes levantados no giran. */
   setRoll: (angle: number) => void;
   /** Nivel de detalle según la distancia de la cámara (solo cambia geometrías ya generadas). */
@@ -361,6 +363,7 @@ export function createWheelSet(poses: WheelPose[], dual: boolean, aluminium: boo
 
   const lift = new Map<number, number>();
   let roll = 0;
+  const spare = { k: 1, dx: 0, dy: 0, dz: 0 };
   // El ángulo de giro se suma al de cada rueda; las ruedas espejadas (del otro lado) giran al revés en su marco.
   const rolled = (p: WheelPose): WheelPose => {
     if (roll === 0 || (lift.get(p.axle) ?? 0) > 0.001 || p.euler) return p;
@@ -370,6 +373,10 @@ export function createWheelSet(poses: WheelPose[], dual: boolean, aluminium: boo
   const apply = () => {
     poses.forEach((p, i) => {
       const m = poseMatrix(rolled(p), lift.get(p.axle) ?? 0);
+      if (p.euler && spare.k !== 1) {
+        m.scale(_s2.setScalar(Math.max(1e-4, spare.k)));
+        m.setPosition(p.x + spare.dx, p.y + spare.dy, p.z + spare.dz);
+      }
       tire.setMatrixAt(i, m);
       rim.setMatrixAt(i, m);
     });
@@ -400,6 +407,10 @@ export function createWheelSet(poses: WheelPose[], dual: boolean, aluminium: boo
       rim.geometry = g.rim;
       hub.geometry = g.hub;
       nuts.visible = d === 'high';
+    },
+    setSpares: (k, dx, dy, dz) => {
+      Object.assign(spare, { k, dx, dy, dz });
+      apply();
     },
     setRoll: (angle) => {
       if (angle === roll) return;

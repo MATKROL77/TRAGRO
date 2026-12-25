@@ -80,6 +80,9 @@ export default function SummaryModal() {
           <Button icon="link" onClick={() => setUi({ modal: 'compartir' })} data-testid="sum-compartir">
             {t('resumen.compartir')}
           </Button>
+          <Button icon="video" onClick={() => setUi({ modal: 'video' })} data-testid="sum-video">
+            {t('video.boton')}
+          </Button>
           <Button icon="pdf" onClick={() => void downloadPdf()} disabled={busy} data-testid="sum-pdf">
             {busy ? t('resumen.pdfGenerando') : t('resumen.pdf')}
           </Button>

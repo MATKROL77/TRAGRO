@@ -241,6 +241,10 @@ export function ViewerToolbar() {
                 </button>
               </>
             ) : null}
+            <button type="button" role="menuitem" className={toolsInMenu ? '' : 'only-sm'} onClick={() => { closeMore(); setUi({ modal: 'video' }); }} data-testid="tb-video-menu">
+              <Icon name="video" size={16} />
+              {t('video.abrir')}
+            </button>
             <button type="button" role="menuitemcheckbox" aria-checked={ui.tractor} disabled={ruta} className={ui.tractor ? 'is-on' : ''} onClick={() => setUi({ tractor: !ui.tractor })} data-testid="tb-tractor">
               <Icon name="camion" size={16} />
               {t('visor.accion.tractor')}
@@ -264,6 +268,9 @@ export function ViewerToolbar() {
       </div>
       {toolsInMenu ? null : (
       <>
+      <button type="button" className="tb-btn tb-icon hide-sm" aria-label={t('video.abrir')} title={t('video.abrir')} onClick={() => setUi({ modal: 'video' })} data-testid="tb-video">
+        <Icon name="video" size={18} />
+      </button>
       <button type="button" className="tb-btn tb-icon hide-sm" aria-label={t('visor.captura')} title={t('visor.captura')} onClick={() => void downloadCapture()} data-testid="tb-captura">
         <Icon name="imagen" size={18} />
       </button>

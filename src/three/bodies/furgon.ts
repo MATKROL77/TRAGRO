@@ -309,6 +309,7 @@ function buildSiderSides(ctx: BuildCtx): void {
   const curtains: PleatCurtain[] = [];
   for (const s of [1, -1]) {
     const c = new PleatCurtain({ x0: x0 + 0.1, x1: x1 - 0.085, y0: fy - 0.11, y1: top - 0.07, z: s * (hw - 0.014), side: s as 1 | -1, strapSpacing: 0.62, ratchet: sel.tensado === 'trinquete' }, mats);
+    c.group.name = 'cortinaSider';
     asm.attach(c.group, 'sprung');
     curtains.push(c);
   }

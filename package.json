@@ -28,6 +28,7 @@
     "framer-motion": "^11.18.2",
     "jspdf": "^4.2.1",
     "lz-string": "^1.5.0",
+    "mp4-muxer": "^5.2.2",
     "postprocessing": "^6.39.6",
     "r3f-perf": "^7.2.3",
     "react": "^18.3.1",

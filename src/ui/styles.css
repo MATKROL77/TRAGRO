@@ -423,6 +423,28 @@ kbd { display: inline-grid; place-items: center; min-width: 1.6em; padding: 0.05
 /* ---------- Ajustes por idioma y ancho ---------- */
 :lang(ru) .steps-nav ol { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 4px; }
 :lang(ru) .step-tab, :lang(pt-BR) .step-tab { font-size: 11px; letter-spacing: -0.01em; }
+.popover > .only-sm { display: none; }
+/* Video de la configuración */
+.video { display: grid; gap: 1rem; }
+.video-formats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.video-format { display: flex; align-items: center; gap: 0.8rem; min-height: 84px; padding: 0.8rem 0.9rem; border-radius: 12px; border: 1px solid var(--borde-btn); background: var(--tarjeta); text-align: left; cursor: pointer; }
+.video-format:hover { background: var(--hover); }
+.video-format.is-on { border-color: var(--acento); box-shadow: inset 0 0 0 1px var(--acento); background: var(--elegido); }
+.video-format span { display: grid; gap: 2px; min-width: 0; }
+.video-format small { font-size: 0.8rem; color: var(--texto2); }
+.video-shape { flex: none; display: block; border: 2px solid var(--acento); border-radius: 5px; }
+.video-shape.is-horizontal { width: 44px; height: 26px; margin: 9px 0; }
+.video-shape.is-vertical { width: 26px; height: 44px; margin: 0 9px; }
+.video-count { font-weight: 600; }
+.video-stage { display: grid; place-items: center; }
+.video-stage[hidden], .video-stage > [hidden] { display: none; }
+.video-stage > canvas, .video-stage > video { display: block; max-width: 100%; width: auto; height: auto; border-radius: 12px; border: 1px solid var(--borde); background: var(--fondo); }
+.video-stage.is-horizontal > * { width: 100%; aspect-ratio: 16 / 9; }
+.video-stage.is-vertical > * { height: min(52vh, 560px); aspect-ratio: 9 / 16; }
+.video-progress .progress { margin: 0.5rem 0; }
+.video-done { display: flex; gap: 0.6rem; align-items: flex-start; }
+.video-done svg { flex: none; margin-top: 2px; color: var(--ok); }
+@media (max-width: 480px) { .video-formats { grid-template-columns: 1fr; } }
 @media (max-width: 1360px) {
   .steps-nav ol { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 4px; }
 }
@@ -448,6 +470,7 @@ kbd { display: inline-grid; place-items: center; min-width: 1.6em; padding: 0.05
   .app.embed { grid-template-rows: minmax(0, 1fr) auto; }
   .main { grid-template-columns: minmax(0, 1fr); grid-template-rows: 36svh minmax(0, 1fr); }
   .header { padding: 0 10px; gap: 8px; }
+  .popover > .only-sm { display: flex; }
   .demo-badge, .hide-sm, .brand-tag, .pill-vendedor { display: none; }
   .lu-lang { height: 40px; }
   .seg-mini button { min-height: 34px; }

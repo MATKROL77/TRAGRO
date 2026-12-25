@@ -28,6 +28,7 @@ const SummaryModal = lazy(() => import('./ui/modals/SummaryModal'));
 const LeadModal = lazy(() => import('./ui/modals/LeadModal'));
 const CompareModal = lazy(() => import('./ui/modals/CompareModal'));
 const ShareModal = lazy(() => import('./ui/modals/ShareModal'));
+const VideoModal = lazy(() => import('./ui/modals/VideoModal'));
 const Fallback = lazy(() => import('./ui/Fallback'));
 
 declare global {
@@ -236,6 +237,7 @@ export function App() {
           {modal === 'cotizar' ? <LeadModal /> : null}
           {modal === 'comparar' ? <CompareModal /> : null}
           {modal === 'compartir' ? <ShareModal /> : null}
+          {modal === 'video' ? <VideoModal /> : null}
         </Suspense>
       </div>
     </LazyMotion>

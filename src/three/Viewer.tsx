@@ -263,6 +263,7 @@ function Bridge({ overlay }: { overlay: React.RefObject<HTMLCanvasElement> }) {
       snapshotRefined,
       renderNow: () => get().advance(performance.now()),
       invalidate: () => get().invalidate(),
+      three: get,
       crossfade: (ms = 260) => {
         const el = overlay.current;
         const { gl, advance } = get();

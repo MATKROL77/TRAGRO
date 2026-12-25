@@ -36,6 +36,8 @@ export function buildRunningGear(asm: Assembly, L: Layout, frameBottomY: number,
 
   // Solo el eje elevable se mueve: los demás comparten un nodo fijo (cada material se dibuja una
   // vez para todos esos ejes, no una vez por eje: menos llamadas de dibujo).
+  // Guardabarros y barreros aparte: el video los saca un momento para mostrar los fuelles.
+  asm.node('guardabarros', 'sprung', [0, 0, 0]);
   if (L.axles.some((a) => !a.lifted)) asm.node('axlesFixed', 'root', [0, 0, 0]);
   L.axles.forEach((axle, i) => {
     const x = axle.x;
@@ -195,7 +197,7 @@ export function buildRunningGear(asm: Assembly, L: Layout, frameBottomY: number,
     }
 
     // --- Guardabarros y barreros (con la masa suspendida) ------------------------
-    asm.into('sprung');
+    asm.into('guardabarros');
     const rF = R + 0.088;
     const cy = R + 0.012;
     for (const s of [1, -1]) {
@@ -220,6 +222,7 @@ export function buildRunningGear(asm: Assembly, L: Layout, frameBottomY: number,
     }
   });
 
+  asm.into('sprung');
   void opts;
   return { wheelPoses, rearFlaps };
 }

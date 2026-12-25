@@ -178,3 +178,17 @@ Revisado el 23-dic-2026 contra el código y la URL pública (versión `aa9ad31`)
 | 60 fps en compu, 30 en celular | Sin certificar (ver sección 3): nunca hubo placa de video real ni celular físico. |
 
 Lo que sí coincide con el estándar: tarjeta de precio flotante, barra flotante del visor en una fila, comparador, pestañas Configurar / Datos técnicos, pasos numerados, barra inferior fija en celular, precio en vivo con desglose, reglas con autoajuste y motivo, link compartible, Resumen, "Ver en acción", escenas Estudio / Exterior / Ruta, pantalla de carga, calidad por niveles, textos desde JSON, modelos propios, HDRI y AgX, recursos CC0 con créditos.
+
+## 8. Video automático de la configuración (25-dic-2026)
+
+Pedido de Matías: además de la foto, un video que se arma y se descarga solo con lo que se configuró, para mandar al cliente (WhatsApp, lo principal) y para Instagram. Empieza por el modelo base con todo de serie, la cámara va a cada lugar y se ve cómo aparece, crece o se mueve cada cosa. El orden es el de la vida real: lo que después queda tapado se muestra antes.
+
+- **Dónde está**: botón de video en la barra del visor (en celular, en el menú "⋯") y en el Resumen. Horizontal 1920×1080 o vertical 1080×1920.
+- **Guion**: `src/config/video.json` (orden, tomas, tiempos y peso del archivo). Solo se muestran las opciones distintas de las de serie; lo que se saca dice "No lleva". Para una opción nueva alcanza con agregar su renglón: `tests/unit/video.test.ts` avisa si falta.
+- **No muestra** tractor, carga de muestra, ni altura, peso y color del contenedor: no son parte de lo que se compra.
+- **Sin precio y sin música**: el video se reenvía. Lleva marca y leyenda "Demostración · Imagen ilustrativa".
+- **Se arma en el equipo de quien vende**; no se sube nada a ningún servidor. La pantalla tiene que quedar abierta hasta que termine.
+- **Peso**: se apunta a 15 MB como máximo.
+- **Sin medir**: cuánto tarda en una compu o un celular reales (acá se probó sin placa de video) y la descarga en iPhone. Los navegadores sin codificador directo graban en tiempo real, y Firefox puede entregar WebM.
+- **GPS corregido al filmarlo**: en la tolva y la batea la antena quedaba escondida debajo de la lona, y en la tolva la caja se encimaba con el tanque de aire. Ahora la antena va en una ménsula del frente y la caja, más adelante. Precio y ficha no cambian.
+- **Pruebas**: `npm run e2e video` (`PARTE=1|2|3` para repartir).

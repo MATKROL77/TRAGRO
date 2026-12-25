@@ -21,6 +21,7 @@ El comprador arma su equipo (tolva cerealera, batea volcadora, plataforma con ba
 - Cada paso mueve la cámara a lo que se está editando. En celular, visor arriba, opciones abajo y una barra fija con el precio y "Siguiente".
 - Tres escenas: **Estudio**, **Exterior** (predio de acopio con rejilla de descarga, silos y galpón; "Ver en acción" con carga visible) y **Ruta** (el camión circula por una ruta de campo infinita con curvas; "Ver en acción" frena en la banquina y recién detenido abre; modo **Manejar** con teclado o joystick). Cámaras predefinidas, puntos de interés, modo inactivo.
 - Render de producto: materiales PBR (barniz con piel de naranja, galvanizado, aluminio anisotrópico, lona con sheen, suciedad en la parte baja), y al quedarse quieto la imagen se **refina** sola (antialiasing, sombras suaves, profundidad de campo); capturas, resumen y PDF salen refinados.
+- **Video automático** de lo configurado: del modelo base a cada cosa agregada, en su lugar. Horizontal (WhatsApp) o vertical (Instagram), se descarga solo en MP4. Guion en `src/config/video.json`.
 - Sin tirones: geometría en un Web Worker, shaders precompilados, escenas preparadas en segundo plano, calidad adaptativa en tres niveles según la GPU.
 - Resumen, comparador A/B, link compartible, PDF de cotización, consulta por WhatsApp o mail.
 - Modo vendedor (`?modo=vendedor`) y modo embebido (`/embed`).
@@ -64,7 +65,7 @@ npm run build && npm run preview
 npm run e2e
 ```
 
-Generan las capturas en `screenshots/` y los resultados en `tests/e2e/out/`. Se puede correr una sola suite: `npm run e2e flujo`, `npm run e2e ruta`, `npm run e2e capturas`, `npm run e2e espera` (imágenes de la pantalla de carga), `npm run e2e rendimiento` o `npm run e2e tiposNuevos` (los cuatro tipos nuevos: URLs, casos borde, ruta, celular de 390 px y fallback; deja capturas en `docs/capturas/tipos-nuevos/`).
+Generan las capturas en `screenshots/` y los resultados en `tests/e2e/out/`. Se puede correr una sola suite: `npm run e2e flujo`, `npm run e2e ruta`, `npm run e2e capturas`, `npm run e2e espera` (imágenes de la pantalla de carga), `npm run e2e rendimiento`, `npm run e2e video` o `npm run e2e tiposNuevos` (los cuatro tipos nuevos: URLs, casos borde, ruta, celular de 390 px y fallback; deja capturas en `docs/capturas/tipos-nuevos/`).
 
 Para comprobar que un cambio no altera los tipos originales: `CAPTURAR=<carpeta> node tests/e2e/antesdespues.cjs` antes del cambio y `REFERENCIA=<carpeta> npm run e2e antesdespues` después (compara píxel a píxel); además `tests/unit/regresion.test.ts` compara precio, ficha, validaciones y geometría de 169 configuraciones contra una referencia. Las imágenes de espera y del fallback se regeneran desde el render con `TIPOS=cisterna,termico npm run e2e espera` y `TIPOS=cisterna,termico node scripts/fallback.cjs` (sin `TIPOS`, todos).
 

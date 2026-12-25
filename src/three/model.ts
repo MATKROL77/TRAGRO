@@ -45,6 +45,8 @@ export interface TrailerModel {
   setAluminium: (alu: boolean) => void;
   /** Cargas de demostración visibles por grupo (false oculta); ver ui.demos. */
   setDemos: (d: Record<string, boolean>) => void;
+  /** Auxilios a medio montar (video): tamaño 0..1 y corrimiento en metros. */
+  setSpares: (k: number, dx: number, dy: number, dz: number) => void;
   /** Ruta: ángulo girado por las ruedas y movimiento de la carrocería (cabeceo, rolido, subir/bajar). */
   setWheelRoll: (angle: number) => void;
   /** Detalle de las ruedas según la distancia de la cámara. */
@@ -274,6 +276,7 @@ function buildTrailerImpl(cfg: Config, mats: MaterialSet): TrailerModel {
       Object.assign(demoState, d);
       applyDemos();
     },
+    setSpares: (k: number, dx: number, dy: number, dz: number) => wheels.setSpares(k, dx, dy, dz),
     setWheelRoll: (angle: number) => {
       wheels.setRoll(angle);
       // Piezas que giran con el avance (tambor de la hormigonera).

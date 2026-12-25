@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
-import { brand, groupDef, ral } from '@/core/catalog';
+import { brand } from '@/core/catalog';
 import { useStore } from '@/state/store';
 import { markLoad } from '@/state/loadProgress';
 import { markActive } from './activity';
 import type { AnimState } from './build';
 import { upgradeMaterials } from './ktx';
-import { composeFlapPrint, composeLivery, liveryTexture } from './livery';
+import { composeFlapPrint } from './livery';
+import { colorTargets, composeLook, setLook } from './look';
 import { materialLibrary } from './materialsLib';
 import { CARGO_COLOR } from './cargoFx';
 import { currentTractor } from './Tractor';
@@ -40,19 +41,6 @@ export function snapAnim(values: Partial<AnimState>): void {
 export const buildTimes: number[] = [];
 
 const SPEED: Record<string, number> = { accion: 0.3, lona: 0.45, elevado: 0.9, patas: 1.2, luces: 2.5 };
-
-function lonaHex(id: unknown): string {
-  const opt = groupDef('colorLona')?.opciones?.find((o) => o.id === id);
-  return opt?.hex ?? '#1b1c1e';
-}
-
-/** Color del contenedor de muestra del portacontenedor. */
-function containerHex(id: unknown): string {
-  return groupDef('colorContenedor')?.opciones?.find((o) => o.id === id)?.hex ?? '#1f4f8a';
-}
-
-/** Color del producto de la cisterna (se ve en la vista de corte). */
-const LIQUID: Record<string, string> = { combustible: '#c7962a', agua: '#3d7fb6', leche: '#f0eee6', aceite: '#d9b336', quimico: '#62b45c' };
 
 export function TrailerObject() {
   const invalidate = useThree((s) => s.invalidate);
@@ -227,7 +215,7 @@ export function TrailerObject() {
   const contenedor = config.sel.colorContenedor;
   const producto = config.sel.producto;
   useEffect(() => {
-    lib.setColorTargets({ chasis: ral(chasis).hex, caja: ral(caja).hex, lona: lonaHex(lona), contenedor: containerHex(contenedor), liquido: LIQUID[String(producto)] });
+    lib.setColorTargets(colorTargets(cfgRef.current));
     invalidate();
   }, [chasis, caja, lona, contenedor, producto, lib, invalidate]);
 
@@ -237,22 +225,17 @@ export function TrailerObject() {
   const sider = config.tipo === 'furgon' && config.sel.variante === 'sider';
   useEffect(() => {
     let cancelled = false;
-    const [cx, cy, w, h] = model.livery.side;
-    const front = model.livery.front;
-    const baseHex = sider ? lonaHex(lona) : contenedor !== undefined ? containerHex(contenedor) : ral(caja).hex;
     const aniso = Math.min(8, gl.capabilities.getMaxAnisotropy());
     void (async () => {
-      const side = await composeLivery({ logo, texto, w, h, baseHex });
-      const frontCanvas = logo.frente && front ? await composeLivery({ logo: { ...logo, x: 0, y: 0, escala: Math.min(1, logo.escala * 1.2) }, texto: null, w: front[2], h: front[3], baseHex }) : null;
-      if (cancelled) return;
+      const look = await composeLook(cfgRef.current, model.livery, aniso);
+      if (cancelled) {
+        look.side?.dispose();
+        look.front?.dispose();
+        return;
+      }
       const u = lib.livery;
       const old = [u.uLivMap.value, u.uLivFrontMap.value];
-      u.uLivMap.value = side ? liveryTexture(side, aniso) : null;
-      u.uLivOn.value = side ? 1 : 0;
-      u.uLivRect.value.set(cx, cy, w, h);
-      u.uLivFrontMap.value = frontCanvas ? liveryTexture(frontCanvas, aniso) : null;
-      u.uLivFrontOn.value = frontCanvas ? 1 : 0;
-      if (front) u.uLivFrontRect.value.set(front[0], front[1], front[2], front[3]);
+      setLook(u, look);
       old.forEach((t) => t?.dispose());
       invalidate();
     })();
