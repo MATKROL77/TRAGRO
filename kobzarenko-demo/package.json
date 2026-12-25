@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "jspdf": "4.2.1",
+    "mp4-muxer": "5.2.2",
     "three": "0.170.0"
   },
   "devDependencies": {

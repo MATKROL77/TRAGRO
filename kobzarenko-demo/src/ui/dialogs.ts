@@ -80,6 +80,7 @@ export interface SummaryActions {
   onQuote(o: HTMLElement): void;
   onShare(o: HTMLElement): void;
   onPdf(): void | Promise<void>;
+  onVideo(opener: HTMLElement): void;
   /** Tres vistas del armado (data URLs) o [] sin 3D. */
   views(): Promise<string[]>;
   number(): string;
@@ -105,8 +106,11 @@ export function openSummary(cfg: KzConfig, state: State, actions: SummaryActions
     });
     share.addEventListener('click', () => { summary!.close(); actions.onShare(opener); });
     pdf.addEventListener('click', () => void actions.onPdf());
+    const video = h('button', { type: 'button', class: 'btn btn-ghost', id: 'summary-video' }) as HTMLButtonElement;
+    video.innerHTML = `${icon('film', 18)}<span>${t(cfg, 'video.button')}</span>`;
+    video.addEventListener('click', () => { summary!.close(); actions.onVideo(opener); });
     quote.addEventListener('click', () => { summary!.close(); actions.onQuote(opener); });
-    summary.foot.append(copy, share, pdf, quote);
+    summary.foot.append(copy, share, pdf, video, quote);
   }
   const { sel, price } = state();
   const views = viewsBlock(cfg);

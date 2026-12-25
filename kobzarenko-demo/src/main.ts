@@ -76,7 +76,7 @@ function openShare(opener: HTMLElement) {
   void import('./ui/dialogs').then((d) => d.openShare(CONFIG, { url: shareUrl(), number: number(), model: modelLabel() }, opener, toast)).catch(lazyFail);
 }
 function openSummary(opener: HTMLElement) {
-  void import('./ui/dialogs').then((d) => d.openSummary(CONFIG, state, { onQuote: openQuote, onShare: openShare, onPdf: downloadPdf, views: configViews, number, date: () => longDate(CONFIG), url: shareUrl }, opener, toast)).catch(lazyFail);
+  void import('./ui/dialogs').then((d) => d.openSummary(CONFIG, state, { onQuote: openQuote, onShare: openShare, onPdf: downloadPdf, onVideo: openVideo, views: configViews, number, date: () => longDate(CONFIG), url: shareUrl }, opener, toast)).catch(lazyFail);
 }
 
 // Tres vistas del armado (3/4, lateral, trasera) para el resumen y el PDF. Se guardan mientras no cambie el armado ni la escena.
@@ -179,7 +179,7 @@ const steps = mountSteps($('panel'), CONFIG, {
   onQuote: openQuote,
   onAnnounce(text) { live.textContent = text; },
 });
-const summaryView = mountSummary(steps.summaryRoot, CONFIG, toast, { onPdf: () => void downloadPdf() });
+const summaryView = mountSummary(steps.summaryRoot, CONFIG, toast, { onPdf: () => void downloadPdf(), onVideo: (o) => openVideo(o) });
 /** En el último paso el resumen muestra las tres vistas: se piden al entrar y cuando cambia el armado estando ahí. */
 function syncSummaryViews() {
   if (steps.current !== steps.count - 1) return;
@@ -233,10 +233,16 @@ const toolbar = mountToolbar($('view-tools'), CONFIG, view, {
       .then((m) => m.brandedCapture(raw, logoSvg(), `${t(CONFIG, `models.${model}.label`)} · ${t(CONFIG, 'app.concept')}`))
       .then(save, () => save(raw));
   },
+  onVideo: openVideo,
   onCredits: openCredits,
   onFullscreen: toggleFullscreen,
   onHotspots: (on) => setHotspots(on),
 });
+/** Video de la configuración: el modelo de serie y cada agregado en su lugar (MP4 que se descarga solo). */
+function openVideo(opener: HTMLElement) {
+  hideHelp();
+  void import('./ui/video').then((v) => v.openVideo(CONFIG, { sel: () => sel, scene: () => scene, number, logoSvg, toast }, opener)).catch(lazyFail);
+}
 function openCredits(opener: HTMLElement) { void import('./ui/dialogs').then((d) => d.openCredits(CONFIG, opener)).catch(lazyFail); }
 function toggleFullscreen() {
   if (document.fullscreenElement) void document.exitFullscreen();
@@ -598,6 +604,8 @@ else if (linkFixed) notices.show(t(CONFIG, 'messages.link_adjusted', { model: mo
     get duration() { return action()?.duration ?? 0; },
   },
   number() { return number(); },
+  /** La escena, para probar el video cuadro a cuadro. */
+  get scene() { return scene; },
   views() { return configViews(); },
   rowNotes() { return Object.fromEntries([...rowNotes].map(([k, v]) => [k, v.message])); },
   get pricesHidden() { return pricesHidden(); },

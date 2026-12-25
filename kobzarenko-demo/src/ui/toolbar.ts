@@ -13,6 +13,8 @@ export interface ToolbarHandlers {
   onEnvironment(env: ViewState['environment']): void;
   onQuality(q: ViewState['quality']): void;
   onCapture(): void;
+  /** Video de la configuración. */
+  onVideo(opener: HTMLElement): void;
   onFullscreen(): void;
   onCredits(opener: HTMLElement): void;
   /** "See it in action": arranca, corta o repite la secuencia de carga. */
@@ -137,6 +139,11 @@ export function mountToolbar(root: HTMLElement, cfg: KzConfig, view: ViewState, 
   const qIco = h('span', { class: 'pop-ico' });
   qIco.innerHTML = icon('gauge', 18);
   morePop.append(h('div', { class: 'pop-row' }, qIco, h('span', { id: qLabelId, text: t(cfg, 'view.quality') })), qSeg);
+  // en pantallas chicas el botón de la barra no entra: va en el menú
+  const videoItem = h('button', { type: 'button', class: 'pop-item pop-video', id: 'video-item', 'aria-haspopup': 'dialog' }, h('span', { class: 'pop-ico' }), h('span', { text: t(cfg, 'video.button') })) as HTMLButtonElement;
+  videoItem.firstElementChild!.innerHTML = icon('film', 18);
+  videoItem.addEventListener('click', () => handlers.onVideo(moreBtn));
+  morePop.append(videoItem);
   const credits = h('button', { type: 'button', class: 'pop-item', id: 'credits-btn', 'aria-haspopup': 'dialog' }, h('span', { class: 'pop-ico' }), h('span', { text: t(cfg, 'view.credits') })) as HTMLButtonElement;
   credits.firstElementChild!.innerHTML = icon('info', 18);
   credits.addEventListener('click', () => handlers.onCredits(moreBtn));
@@ -145,6 +152,8 @@ export function mountToolbar(root: HTMLElement, cfg: KzConfig, view: ViewState, 
 
   const capture = btn('tb-icon', 'image', t(cfg, 'view.capture'), { id: 'capture-btn' });
   capture.addEventListener('click', () => handlers.onCapture());
+  const video = btn('tb-icon tb-video', 'film', t(cfg, 'video.button'), { id: 'video-btn', 'aria-haspopup': 'dialog' });
+  video.addEventListener('click', () => handlers.onVideo(video));
   const full = btn('tb-icon', 'fullscreen', t(cfg, 'view.fullscreen'), { id: 'fullscreen-btn', 'aria-pressed': 'false' });
   full.addEventListener('click', () => handlers.onFullscreen());
   if (!document.fullscreenEnabled) full.hidden = true;
@@ -155,7 +164,7 @@ export function mountToolbar(root: HTMLElement, cfg: KzConfig, view: ViewState, 
     h('span', { class: 'tb-sep', 'aria-hidden': 'true' }), seg,
     h('span', { class: 'tb-sep', 'aria-hidden': 'true' }), dims, hot, veh,
     h('span', { class: 'tb-sep', 'aria-hidden': 'true' }),
-    h('div', { class: 'tb-anchor' }, moreBtn, morePop), capture, full);
+    h('div', { class: 'tb-anchor' }, moreBtn, morePop), capture, video, full);
   root.replaceChildren(bar);
 
   return {

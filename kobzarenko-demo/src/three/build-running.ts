@@ -27,6 +27,7 @@ export function buildRunning(kit: Kit, cfg: KzConfig, p: Plan): void {
   const dark: MatKey = 'frame';
   const SL = G.spring_len, cam = 0.05, lt = G.leaf_t, yc = springTop - lt / 2, yEnd = yc + cam;
   const nseg = low ? 2 : 6;
+  kit.part('susp');
   if (p.hydraulic) {
     // Suspensión hidráulica: batería de acumuladores de nitrógeno (uno por eje) y bloque de nivelación, a la vista
     // detrás del bogie a cada lado, con los caños que van a los cilindros de cada eje.
@@ -47,6 +48,7 @@ export function buildRunning(kit: Kit, cfg: KzConfig, p: Plan): void {
       kit.hose('rubber', [[bx + 0.05, by - 0.27, z], [bx + 0.3, by - 0.2, z - s * 0.1], [p.axles[p.axles.length - 1].x - 0.1, p.chassis.bottom - 0.06, s * (sz + 0.02)]], 0.012, { cast: false });
     }
   }
+  kit.part('forced');
   if (p.forcedSteer) {
     // dirección forzada, zona de ejes: unidad de centrado a la vista (placa, bloque, dos acumuladores y manómetro)
     // y dos caños de acero por fuera del larguero izquierdo, de la lanza a los ejes direccionales
@@ -69,15 +71,18 @@ export function buildRunning(kit: Kit, cfg: KzConfig, p: Plan): void {
     kit.hose('rubber', [[F.ux - 0.06, F.uy0 + 0.06, uz + 0.05], [F.ux - 0.1, F.uy0 - 0.02, uz + 0.25], [F.ux - 0.14, F.pipeY - 0.1, F.pipeZ - 0.1], [F.ux - 0.18, F.pipeY + 0.044, F.pipeZ]], 0.011, { cast: false });
   }
   p.axles.forEach((a, ai) => {
+    kit.part();
     // viga del eje, de campana a campana, con sus asientos
     kit.box(dark, beam, beam, 2 * p.wheelZ - w * 0.5, a.x, r, 0, 0.016);
     for (const s of [-1, 1]) {
       const z = s * sz;
+      kit.part();
       // cámara de freno, soporte y árbol de leva hasta la campana
       kit.cyl(dark, 0.08, 0.08, 0.1, a.x - 0.2, r + 0.04, s * 0.3, 'x');
       kit.cyl('steel', 0.085, 0.085, 0.014, a.x - 0.2, r + 0.04, s * 0.3, 'x');
       kit.box(dark, 0.14, 0.05, 0.08, a.x - 0.11, r + 0.04, s * 0.3);
       kit.tube('steel', [a.x - 0.13, r + 0.04, s * 0.3], [a.x - 0.13, r + 0.04, s * (p.wheelZ - w * 0.4)], 0.016);
+      kit.part('susp');
       if (p.hydraulic) {
         // brazo oscilante con su soporte, cilindro hidráulico con horquillas y acumulador con caño
         const pivot: [number, number, number] = [a.x + 0.62, p.chassis.bottom - 0.14, z];
@@ -122,6 +127,7 @@ export function buildRunning(kit: Kit, cfg: KzConfig, p: Plan): void {
         kit.tube('steel', [a.x + SL / 2 - 0.04, yEnd - 0.14, s * (sz - 0.12)], [a.x + 0.06, r - 0.02, s * (sz - 0.12)], 0.022);
       }
     }
+    kit.part('steer');
     if (a.steer) {
       // eje direccional: barra de acoplamiento con rótulas y fuelles, brazos, pivotes y cilindro
       const d = a.x - 0.3, zz = p.wheelZ - w * 0.5 - 0.06;
@@ -133,6 +139,7 @@ export function buildRunning(kit: Kit, cfg: KzConfig, p: Plan): void {
         kit.cyl('rubber', 0.026, 0.034, 0.07, d, r - 0.02, s * (zz - 0.07), 'z', 8);
         kit.cyl('steel', 0.014, 0.014, 0.05, d, r + 0.03, s * zz, 'y', 6);
       }
+      kit.part('forced');
       if (p.forcedSteer) {
         // dirección forzada (supuesto): dos cilindros esclavos por delante del eje, del soporte central a los
         // brazos delanteros de las manguetas, con sus rótulas y las mangueras que bajan del larguero izquierdo
@@ -149,9 +156,11 @@ export function buildRunning(kit: Kit, cfg: KzConfig, p: Plan): void {
         kit.hose('rubber', [[fx + 0.2, F.pipeY, F.pipeZ], [fx + 0.14, F.pipeY - 0.18, F.pipeZ + 0.06], [fx + 0.03, fy + 0.2, -0.3], [fx, fy + 0.06, -0.18]], 0.011, { cast: false });
         kit.hose('rubber', [[fx, fy + 0.06, -0.18], [fx + 0.05, fy + 0.11, 0], [fx, fy + 0.06, 0.18]], 0.011, { cast: false });
       }
+      kit.part('steer');
       kit.cyl(dark, 0.05, 0.05, 0.5, d - 0.09, r + 0.03, -0.25, 'z');
       kit.cyl('chrome', 0.022, 0.022, 0.55, d - 0.09, r + 0.03, 0.25, 'z');
       kit.bar('steel', [d - 0.09, r + 0.03, 0.5], [d, r - 0.02, 0.56], 0.03);
     }
   });
+  kit.part();
 }

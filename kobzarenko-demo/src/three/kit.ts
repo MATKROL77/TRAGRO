@@ -45,11 +45,16 @@ export function metricBoxUV<T extends BufferGeometry>(g: T, w: number, h: number
 }
 
 export class Kit {
-  private parts = new Map<string, { mat: MatKey; cast: boolean; receive: boolean; geoms: BufferGeometry[] }>();
-  private instanced: { geom: BufferGeometry; mat: MatKey; matrices: Matrix4[]; cast: boolean; receive: boolean; name?: string; wheelR?: number }[] = [];
+  private parts = new Map<string, { tag: string; mat: MatKey; cast: boolean; receive: boolean; geoms: BufferGeometry[] }>();
+  private instanced: { tag: string; geom: BufferGeometry; mat: MatKey; matrices: Matrix4[]; cast: boolean; receive: boolean; name?: string; wheelR?: number }[] = [];
   private extra: Mesh[] = [];
+  private tag = '';
 
-  constructor(readonly lib: MaterialLib, readonly tier: TierSettings) {}
+  /** `split`: las piezas marcadas con `part` van en subgrupos propios (video de la configuración); si no, todo junto. */
+  constructor(readonly lib: MaterialLib, readonly tier: TierSettings, private readonly split = false) {}
+
+  /** Lo que se agregue desde acá pertenece a esa parte ('' = el resto). Sin `split` no cambia nada. */
+  part(tag = ''): void { if (this.split) this.tag = tag; }
 
   get segs(): number { return this.tier.segments; }
 
@@ -62,9 +67,9 @@ export class Kit {
   add(geom: BufferGeometry, mat: MatKey, m?: Matrix4, opts: PartOpts = {}): void {
     if (m) geom.applyMatrix4(m);
     const cast = opts.cast ?? true, receive = opts.receive ?? true;
-    const key = `${mat}|${cast}|${receive}`;
+    const key = `${this.tag}|${mat}|${cast}|${receive}`;
     let p = this.parts.get(key);
-    if (!p) { p = { mat, cast, receive, geoms: [] }; this.parts.set(key, p); }
+    if (!p) { p = { tag: this.tag, mat, cast, receive, geoms: [] }; this.parts.set(key, p); }
     p.geoms.push(geom);
   }
 
@@ -101,7 +106,7 @@ export class Kit {
 
   inst(geom: BufferGeometry, mat: MatKey, matrices: Matrix4[], opts: PartOpts & { name?: string; wheelR?: number } = {}): void {
     if (!matrices.length) { geom.dispose(); return; }
-    this.instanced.push({ geom, mat, matrices, cast: opts.cast ?? true, receive: opts.receive ?? true, name: opts.name, wheelR: opts.wheelR });
+    this.instanced.push({ tag: this.tag, geom, mat, matrices, cast: opts.cast ?? true, receive: opts.receive ?? true, name: opts.name, wheelR: opts.wheelR });
   }
 
   /** Barras repetidas entre pares de puntos (patas, riostras, barrotes). */
@@ -190,6 +195,12 @@ export class Kit {
   build(name: string): Group {
     const group = new Group();
     group.name = name;
+    const into = (tag: string): Group => {
+      if (!tag) return group;
+      let g = group.getObjectByName(`part:${tag}`) as Group | undefined;
+      if (!g) { g = new Group(); g.name = `part:${tag}`; group.add(g); }
+      return g;
+    };
     for (const p of this.parts.values()) {
       const anyNonIndexed = p.geoms.some((g) => !g.index);
       const geoms = anyNonIndexed ? p.geoms.map((g) => (g.index ? g.toNonIndexed() : g)) : p.geoms;
@@ -206,7 +217,7 @@ export class Kit {
       mesh.name = `${name}:${p.mat}`;
       // calcos y vidrios: fuera del pase de normales de la oclusión ambiental
       if (p.mat === 'decal' || p.mat === 'glass' || p.mat === 'lampGlass' || p.mat === 'mesh' || p.mat === 'grating') mesh.userData.noAO = true;
-      group.add(mesh);
+      into(p.tag).add(mesh);
     }
     for (const it of this.instanced) {
       const im = new InstancedMesh(it.geom, this.lib.m[it.mat], it.matrices.length);
@@ -219,7 +230,7 @@ export class Kit {
       im.name = it.name ?? `${name}:${it.mat}:inst`;
       // ruedas: guarda la pose de reposo y el radio de rodadura para `spinWheels`
       if (it.wheelR) im.userData.wheel = { r: it.wheelR, base: it.matrices.map((m) => m.clone()), angle: 0 };
-      group.add(im);
+      into(it.tag).add(im);
     }
     for (const m of this.extra) group.add(m);
     this.parts.clear();

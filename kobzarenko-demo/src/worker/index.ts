@@ -60,6 +60,8 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
+  // el video de la configuración se arma en el navegador y se muestra desde un blob
+  "media-src 'self' blob:",
   "connect-src 'self' data: blob:",
   "worker-src 'self' blob:",
   "manifest-src 'self'",

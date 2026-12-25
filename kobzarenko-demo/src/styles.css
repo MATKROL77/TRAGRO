@@ -1098,3 +1098,34 @@ html[data-boot] .boot-fail { display: none; }
 }
 /* sin 3D la barra del visor no está: el cartel baja y no queda bajo Compare */
 .placeholder.is-fallback:has(.load-photo:not([hidden])) { padding-bottom: 20px; }
+
+/* ---------- Video de la configuración ---------- */
+/* con lugar en la barra del visor, botón propio junto a "Save image"; sin lugar, ítem del menú "···" */
+.tb .tb-video { display: none; }
+@container (min-width: 760px) {
+  .tb .tb-video { display: inline-flex; }
+  .pop-item.pop-video { display: none; }
+}
+dialog.video-modal { width: min(640px, calc(100% - 24px)); }
+.video-shapes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.video-shape { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 10px 14px; border: var(--line); border-radius: 12px; cursor: pointer; }
+.video-shape:has(input:checked) { border-color: var(--c-primary); box-shadow: inset 0 0 0 1px var(--c-primary); }
+.video-shape:has(input:focus-visible) { outline: var(--focus); outline-offset: 2px; }
+.video-shape input { accent-color: var(--c-primary); width: 18px; height: 18px; flex: none; margin: 0; }
+.video-shape b, .video-shape small { display: block; }
+.video-shape small { color: var(--muted); font-size: 0.75rem; }
+.video-ratio { flex: none; border: 2px solid var(--c-primary); border-radius: 4px; background: var(--c-accent); }
+.video-ratio.is-tall { width: 23px; height: 40px; }
+.video-ratio.is-wide { width: 40px; height: 23px; }
+.video-steps { margin: 6px 0 0; padding-left: 22px; font-size: 0.875rem; line-height: 1.6; }
+.video-stage { display: block; max-width: 100%; max-height: min(58dvh, 560px); margin: 0 auto; border-radius: 10px; background: var(--c-scene-bg); }
+.video-bar { display: block; width: 100%; height: 8px; margin-top: 14px; appearance: none; border: 0; border-radius: 4px; overflow: hidden; background: rgb(38 40 28 / 0.12); }
+.video-bar::-webkit-progress-bar { background: transparent; }
+.video-bar::-webkit-progress-value { background: var(--c-accent); }
+.video-bar::-moz-progress-bar { background: var(--c-accent); }
+.video-note { margin: 10px 0 0; font-size: 0.875rem; text-align: center; overflow-wrap: anywhere; }
+.video-error { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: rgb(180 40 30 / 0.09); font-size: 0.875rem; }
+@media (max-width: 480px) {
+  .video-shapes { grid-template-columns: 1fr; }
+  .video-shape { min-height: 60px; }
+}

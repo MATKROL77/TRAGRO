@@ -902,6 +902,66 @@ async function server() {
   check((await fetch(BASE + '/api/nope')).status === 404, 'ruta /api desconocida: 404');
 }
 
+// ---------- Video de la configuración ----------
+async function video(browser) {
+  console.log('\nVideo de la configuración');
+  const open = async (viewport, extra) => {
+    const { ctx, page, errors } = await newPage(browser, viewport, 'low', { acceptDownloads: true, ...extra });
+    // sin placa de video cada cuadro tarda: 2 por segundo alcanzan para probar el recorrido entero
+    await page.addInitScript(() => { window.__kzVideoFps = 2; });
+    await page.goto(BASE); await ready(page);
+    return { ctx, page, errors };
+  };
+  const make = async (page, tall) => {
+    await page.locator(tall ? '#video-tall' : '#video-wide').check();
+    const [file] = await Promise.all([page.waitForEvent('download', { timeout: 240000 }), page.locator('#video-start').click()]);
+    const v = page.locator('#video-result');
+    await v.waitFor();
+    const meta = await v.evaluate((el) => new Promise((ok) => { const f = () => ok({ w: el.videoWidth, h: el.videoHeight, d: el.duration }); if (el.readyState >= 1) f(); else { el.onloadedmetadata = f; el.onerror = () => ok({ error: el.error?.message }); } }));
+    return { name: file.suggestedFilename(), bytes: readFileSync(await file.path()), meta };
+  };
+
+  const a = await open({ width: 1280, height: 800 });
+  await a.page.evaluate(() => window.__kz.set({ model: 'TZP-27', extensions: true, cover: 'guides' }));
+  await settle(a.page, 1500); await idle(a.page);
+  const state = () => a.page.evaluate(() => JSON.stringify([window.__kz.pose(), window.__kz.selection]));
+  const before = await state();
+  await a.page.locator('#video-btn').click();
+  const items = await a.page.locator('.video-steps li').allTextContents();
+  check(items.length === 3 && /TZP-27/.test(items[0]) && /extension/i.test(items[1]) && /awning/i.test(items[2]), `lista en orden de armado (${items.join(' | ')})`);
+  await a.page.locator('#video-start').click();
+  await a.page.locator('.video-stage').waitFor(); await settle(a.page, 1500);
+  await a.page.locator('#video-cancel').click();
+  await a.page.locator('#video-start').waitFor({ timeout: 20000 });
+  check(true, 'cancelar vuelve al inicio del diálogo');
+  const wide = await make(a.page, false);
+  check(/^kobzarenko-TZP-27-KZ-.+-horizontal\.mp4$/.test(wide.name), `descarga automática (${wide.name})`);
+  check(wide.bytes.subarray(4, 8).toString() === 'ftyp', 'el archivo es un MP4');
+  check(wide.meta.w === 1280 && wide.meta.h === 720 && wide.meta.d > 14 && wide.meta.d < 40, `horizontal, se reproduce en la página (${JSON.stringify(wide.meta)})`);
+  await a.page.keyboard.press('Escape'); await settle(a.page, 900);
+  check(await state() === before, 'al cerrar, la vista y la configuración quedan como estaban');
+  const f0 = await frames(a.page);
+  await step(a.page, 'rear_unit'); await settle(a.page, 1500);
+  check(await frames(a.page) > f0, 'el 3D sigue vivo después del video');
+  // cerrar a mitad de camino también libera la escena
+  await a.page.locator('#video-btn').click(); await a.page.locator('#video-start').click();
+  await settle(a.page, 1500); await a.page.keyboard.press('Escape'); await settle(a.page, 1500);
+  const f1 = await frames(a.page);
+  await step(a.page, 'model'); await settle(a.page, 1500);
+  check(await frames(a.page) > f1, 'cerrar a mitad de camino devuelve el 3D');
+  check(!a.errors.length, `sin errores de consola (${a.errors.join('; ')})`);
+  await a.ctx.close();
+
+  const m = await open({ width: 390, height: 844 }, { hasTouch: true, isMobile: true });
+  await m.page.locator('#more-btn').click(); await m.page.locator('#video-item').click();
+  check(await m.page.locator('#video-tall').isChecked(), 'en celular arranca en vertical');
+  check(await noOverflow(m.page), 'diálogo sin desborde en celular');
+  const tall = await make(m.page, true);
+  check(tall.meta.w === 720 && tall.meta.h === 1280 && /-vertical\.mp4$/.test(tall.name), `vertical (${tall.name}, ${JSON.stringify(tall.meta)})`);
+  check(!m.errors.length, `celular sin errores de consola (${m.errors.join('; ')})`);
+  await m.ctx.close();
+}
+
 await waitServer();
 try {
   await server();
@@ -913,6 +973,7 @@ try {
   if (want('laptop')) await laptop(browser);
   if (want('gallery')) await gallery(browser);
   if (want('mobile')) await mobile(browser);
+  if (want('video')) await video(browser);
   await browser.close();
   if (want('resilience')) await resilience();
 } catch (e) {

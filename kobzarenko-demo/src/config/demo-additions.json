@@ -668,20 +668,77 @@
       "phase_done": "Unloading complete",
       "load": "{volume} m³",
       "units": {
-        "tailgate": { "opening": "The tailgate opens", "stage1": "Stage 1: front wall and floor push the load", "stage2": "Stage 2: the front wall pushes the rest out", "returning": "Front wall and floor return", "done": "Unloaded without tipping" },
-        "reloading_auger": { "opening": "A truck pulls up alongside · the slide gate opens", "stage1": "Stage 1: wall and floor feed the auger", "stage2": "Stage 2: the auger loads the truck", "returning": "Front wall and floor return", "done": "Truck loaded" },
-        "manure_spreader": { "opening": "The slide gate opens · the beaters start", "stage1": "Stage 1: spreading on the move", "stage2": "Stage 2: the front wall feeds the beaters", "returning": "Front wall and floor return", "done": "Spreading complete" },
-        "manure_spreader_discs": { "opening": "The slide gate opens · the discs start", "stage1": "Stage 1: spreading on the move", "stage2": "Stage 2: the front wall feeds the discs", "returning": "Front wall and floor return", "done": "Spreading complete" },
-        "beet_clamp": { "opening": "The slide gate opens · the conveyor starts", "stage1": "Stage 1: wall and floor feed the conveyor", "stage2": "Stage 2: the conveyor builds the clamp", "returning": "Front wall and floor return", "done": "Clamp built" },
-        "beet_reloader": { "opening": "A truck pulls up behind · the slide gate opens", "stage1": "Stage 1: wall and floor feed the conveyor", "stage2": "Stage 2: the conveyor loads the truck", "returning": "Front wall and floor return", "done": "Truck loaded" }
+        "tailgate": {
+          "opening": "The tailgate opens",
+          "stage1": "Stage 1: front wall and floor push the load",
+          "stage2": "Stage 2: the front wall pushes the rest out",
+          "returning": "Front wall and floor return",
+          "done": "Unloaded without tipping"
+        },
+        "reloading_auger": {
+          "opening": "A truck pulls up alongside · the slide gate opens",
+          "stage1": "Stage 1: wall and floor feed the auger",
+          "stage2": "Stage 2: the auger loads the truck",
+          "returning": "Front wall and floor return",
+          "done": "Truck loaded"
+        },
+        "manure_spreader": {
+          "opening": "The slide gate opens · the beaters start",
+          "stage1": "Stage 1: spreading on the move",
+          "stage2": "Stage 2: the front wall feeds the beaters",
+          "returning": "Front wall and floor return",
+          "done": "Spreading complete"
+        },
+        "manure_spreader_discs": {
+          "opening": "The slide gate opens · the discs start",
+          "stage1": "Stage 1: spreading on the move",
+          "stage2": "Stage 2: the front wall feeds the discs",
+          "returning": "Front wall and floor return",
+          "done": "Spreading complete"
+        },
+        "beet_clamp": {
+          "opening": "The slide gate opens · the conveyor starts",
+          "stage1": "Stage 1: wall and floor feed the conveyor",
+          "stage2": "Stage 2: the conveyor builds the clamp",
+          "returning": "Front wall and floor return",
+          "done": "Clamp built"
+        },
+        "beet_reloader": {
+          "opening": "A truck pulls up behind · the slide gate opens",
+          "stage1": "Stage 1: wall and floor feed the conveyor",
+          "stage2": "Stage 2: the conveyor loads the truck",
+          "returning": "Front wall and floor return",
+          "done": "Truck loaded"
+        }
       },
       "facts": {
-        "tailgate": { "a": "Hydraulically opened tailgate", "b": "Horizontal unloading in two stages" },
-        "reloading_auger": { "a": "Ø 500 mm auger", "b": "4.5 m unloading height", "c": "6 t/min" },
-        "manure_spreader": { "a": "Spreading width up to 18 m", "b": "Tractor PTO 540 rpm" },
-        "manure_spreader_discs": { "a": "Grazioli spreading discs", "b": "Driven by the tractor PTO" },
-        "beet_clamp": { "a": "900 mm conveyor", "b": "Clamps up to 3 m high", "c": "Hydraulic drive" },
-        "beet_reloader": { "a": "Conveyor with a 1.5 m nose", "b": "Loads trucks up to 4.5 m high", "c": "Hydraulic drive" }
+        "tailgate": {
+          "a": "Hydraulically opened tailgate",
+          "b": "Horizontal unloading in two stages"
+        },
+        "reloading_auger": {
+          "a": "Ø 500 mm auger",
+          "b": "4.5 m unloading height",
+          "c": "6 t/min"
+        },
+        "manure_spreader": {
+          "a": "Spreading width up to 18 m",
+          "b": "Tractor PTO 540 rpm"
+        },
+        "manure_spreader_discs": {
+          "a": "Grazioli spreading discs",
+          "b": "Driven by the tractor PTO"
+        },
+        "beet_clamp": {
+          "a": "900 mm conveyor",
+          "b": "Clamps up to 3 m high",
+          "c": "Hydraulic drive"
+        },
+        "beet_reloader": {
+          "a": "Conveyor with a 1.5 m nose",
+          "b": "Loads trucks up to 4.5 m high",
+          "c": "Hydraulic drive"
+        }
       },
       "live_start": "Unloading sequence started: the trailer pushes out {volume} m³ in two stages.",
       "live_done": "Sequence finished: the body is empty.",
@@ -795,6 +852,40 @@
       "payload": "{value} t",
       "volume": "{value} m³",
       "tractor": "{min}–{max} hp"
+    },
+    "video": {
+      "button": "Save video",
+      "title": "Video of your configuration",
+      "close": "Close",
+      "intro": "It starts with the standard model and adds each of your choices, in the order they are fitted. Ready to send to a customer.",
+      "format": "Format",
+      "tall": "Vertical",
+      "tall_use": "WhatsApp, Instagram, phone",
+      "wide": "Horizontal",
+      "wide_use": "Computer, email, YouTube",
+      "order": "What the video shows",
+      "list_start": "{model}, standard",
+      "nothing_added": "You have not added any options yet: the video will show the standard model all around.",
+      "create": "Create video",
+      "making": "Creating your video. Keep this tab open.",
+      "left_sec": "Creating your video. About {n} s left. Keep this tab open.",
+      "left_min": "Creating your video. About {n} min left. Keep this tab open.",
+      "preview": "Video being created",
+      "progress": "Video progress",
+      "cancel": "Cancel",
+      "saved": "Saved to your downloads: {file} ({size} MB)",
+      "save": "Download again",
+      "share": "Share",
+      "another": "Create another",
+      "error": "The video could not be created. Please try again.",
+      "error_browser": "This browser cannot create videos. Open the configurator in an up-to-date Chrome, Edge or Safari.",
+      "error_3d": "The 3D view is not available, so the video cannot be created on this device.",
+      "start_kicker": "STANDARD MODEL",
+      "start_note": "This is where your configuration starts.",
+      "step_kicker": "ADDED {n} OF {total}",
+      "end_kicker": "YOUR CONFIGURATION",
+      "end_standard": "Standard equipment, no options added.",
+      "end_number": "Configuration no. {number}"
     }
   }
 }

@@ -28,11 +28,11 @@ export const HOSE_POST = { back: 0.7, y: 1.25, z: 0.2 };
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
-export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSettings): TrailerRig {
+export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: TierSettings, split = false): TrailerRig {
   const V = cfg.visual_details, T = V.trailer;
   const root = new Group();
   root.name = 'trailer';
-  const kit = new Kit(lib, tier), C = lib.decals.cells, low = tier.tier === 'low';
+  const kit = new Kit(lib, tier, split), C = lib.decals.cells, low = tier.tier === 'low';
   lib.decals.setModel(p.model.name.toUpperCase());
   const b = p.body, c = p.chassis, len = b.x1 - b.x0;
   const side = b.halfOut - b.halfIn, zs = (b.halfIn + b.halfOut) / 2;
@@ -105,6 +105,7 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
     else if (i === 6) kit.sign(hoseGeometry(pts, 0.011, low), C.yellow);
     else kit.hose('rubber', pts, i === 0 ? 0.016 : 0.012, { cast: false });
   }
+  kit.part('forced');
   if (p.forcedSteer) {
     // dirección forzada (supuesto): barra de la bola K50 del tractor al cilindro maestro, que manda a los ejes
     const fs = forcedSteerAt(cfg, p), ball = fs.ball, mx1 = fs.mx1, mz = fs.mz, myc = fs.my;
@@ -122,6 +123,7 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
     kit.box('frame', 0.34, 0.03, 0.14, ax + 0.1, ay + dbH(ax) / 2 + 0.005, -az);
     kit.hose('rubber', [[mx1 - 0.7, myc + 0.04, mz], [mx1 - 0.9, myc + 0.14, mz + 0.1], [ax + 0.3, ay + dbH(ax) / 2 + 0.05, -az], [ax + 0.1, ay + dbH(ax) / 2 + 0.03, -az + 0.04], [d.rootX + 0.1, c.bottom + 0.1, -az - 0.02]], 0.011, { cast: false });
   }
+  kit.part();
   // cadena de seguridad y catadióptricos blancos del frente de la lanza
   kit.hose('steel', [[tipX - 0.1, tipY - 0.08, -0.2], [tipX + 0.1, tipY - 0.26, -0.16], [d.eyeX - 0.02, d.eyeY - 0.12, -0.05]], 0.012, { cast: false });
 
@@ -225,6 +227,7 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   // Sin plataforma sube pegada al frente hasta el borde de la caja; con plataforma va por delante de ella, llega
   // al piso de rejilla por un vano de la baranda y los largueros siguen como pasamanos.
   const { platform, deckY, pdx, x: lx, y0: ly0, y1: ly1, z: lz, w: lw } = ladderAt(cfg, p);
+  kit.part(platform ? 'platform' : '');
   for (const s of [-1, 1]) kit.box('steel', 0.045, ly1 - ly0, 0.022, lx, (ly0 + ly1) / 2, lz + s * lw / 2, 0.006);
   const rungs: Matrix4[] = [];
   for (let y = ly0 + 0.08; y < (platform ? deckY - 0.12 : ly1 - 0.05); y += T.rung_pitch) rungs.push(mat4(lx, y, lz));
@@ -264,6 +267,7 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   }
 
   // ---------- Guardabarros: estante sobre las ruedas, arcos con pestaña, faldón y barreros ----------
+  kit.part('fenders');
   const fr0 = p.tyre.r + p.fender.gap, fr1 = fr0 + T.fender_t, fa = (T.fender_arc_deg * Math.PI) / 180;
   for (const s of [-1, 1]) {
     const z = s * p.wheelZ, fw = p.tyre.w + 0.04, zl = s * (p.wheelZ + fw / 2 + 0.01);
@@ -281,6 +285,7 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   }
 
   // ---------- Caja de herramientas (izquierda) y calzas en su soporte (derecha) ----------
+  kit.part();
   const tb = p.toolbox, tbx = (tb.xMin + tb.xMax) / 2, tby = (tb.yMin + tb.yMax) / 2;
   kit.box('frame', tb.xMax - tb.xMin, tb.yMax - tb.yMin, tb.zMax - tb.zMin, tbx, tby, (tb.zMin + tb.zMax) / 2, 0.025);
   kit.box('frame', tb.xMax - tb.xMin - 0.08, tb.yMax - tb.yMin - 0.08, 0.012, tbx, tby, tb.zMin - 0.004, 0.005);
@@ -302,16 +307,20 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   kit.box('frame', 0.1, lh, 2 * b.halfOut - 0.04, lbx, lby, 0, 0.014);
   for (const s of [-1, 1]) {
     kit.bar('frame', [lbx + 0.02, lby, s * T.rail_z], [c.x0 + 0.1, c.bottom + 0.05, s * T.rail_z], 0.05);
+    kit.part(onHood ? 'rear' : '');
     kit.box('rubber', 0.05, lh * 0.9, 0.38, lrx - 0.006, lry, s * zCl, 0.012);
     kit.decal(s < 0 ? C.cluster : lib.decals.mirrored('cluster'), 0.35, lh * 0.74, lrx - 0.033, lry, s * zCl, 'rear', 0, 'sign');
     kit.decal(C.triangle, lh * 0.98, lh * 0.98, lrx, lry, s * zTr, 'rear');
+    kit.part();
     kit.bar('frame', [b.x0 + 0.05, T.bumper_y, s * 0.6], [c.x0 + 0.25, c.bottom + 0.04, s * T.rail_z], 0.06);
     kit.decal(C.reflRed, 0.09, 0.09, b.x0 - 0.012, T.bumper_y, s * (b.halfOut - 0.2), 'rear', 0, 'sign');
   }
   const zPl = onHood ? 0 : -0.28;
+  kit.part(onHood ? 'rear' : '');
   kit.decal(C.plate, 0.5, 0.125, lrx, lry, zPl, 'rear', 0, 'sign');
   kit.box('rubber', 0.03, 0.02, 0.2, lrx - 0.01, lry + lh / 2 - 0.01, zPl);
   kit.decal(C.speed, lh * 0.98, lh * 0.98, lrx, onHood ? lry + 0.24 : lby, onHood ? 0 : 0.26, 'rear');
+  kit.part();
   kit.box('frame', 0.1, T.bumper_h, 2 * b.halfOut - 0.24, b.x0 + 0.04, T.bumper_y, 0, 0.025);
   for (const s of [-1, 1]) kit.decal(C.tapeRed, 0.7, 0.045, b.x0 - 0.012, T.bumper_y, s * 0.42, 'rear', 0, 'sign');
 
@@ -326,12 +335,14 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
       const x = lerp(a0, a1, i / na);
       for (let k = 0; k < 6; k++) { const z0 = lerp(-half, half, k / 6), z1 = lerp(-half, half, (k + 1) / 6); segs.push([[x, arcY(z0), z0], [x, arcY(z1), z1]]); }
     }
+    kit.part('arches');
     kit.struts('steel', segs, 0.03, true, { cast: false });
     for (const s of [-1, 1]) {
       kit.tube('steel', [a0 - 0.1, b.topY + 0.016, s * half], [a1 + 0.1, b.topY + 0.016, s * half], 0.016);
       // tensores de crique sobre el borde, uno por arco
       for (let i = 0; i <= na; i++) kit.box('steel', 0.07, 0.05, 0.03, lerp(a0, a1, i / na), b.topY - 0.09, s * (b.halfOut + 0.018), 0.008);
     }
+    kit.part();
     // lona: superficie sobre los arcos con pliegues entre arco y arco, faldón lateral y cinchas; anclada adelante
     // (se recoge hacia el frente en la secuencia)
     const sub = low ? 2 : 4, nx = na * sub, nz = low ? 10 : 14, pos: number[] = [], uvs: number[] = [], idx: number[] = [], Lt = a1 - a0;
@@ -369,7 +380,9 @@ export function buildTrailer(cfg: KzConfig, p: Plan, lib: MaterialLib, tier: Tie
   }
 
   buildRunning(kit, cfg, p);
+  kit.part('rear');
   const rear = buildRear(cfg, p, lib, tier, kit);
+  kit.part();
   const stat = kit.build('trailer:static');
   root.add(stat);
   if (tarp) root.add(tarp);

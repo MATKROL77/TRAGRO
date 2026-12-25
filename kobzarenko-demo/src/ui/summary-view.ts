@@ -10,13 +10,16 @@ import { copyText } from './modal';
 import { pricesHidden } from './prices';
 import { breakdown, keyData, summaryMeta, viewsBlock } from './summary-parts';
 
-export function mountSummary(root: HTMLElement, cfg: KzConfig, toast: (msg: string) => void, handlers: { onPdf(): void }) {
+export function mountSummary(root: HTMLElement, cfg: KzConfig, toast: (msg: string) => void, handlers: { onPdf(): void; onVideo(opener: HTMLElement): void }) {
   const meta = h('div', { class: 'sum-meta-slot' });
   const views = viewsBlock(cfg);
   const data = h('div', { class: 'sum-data-slot' });
   const price = h('div', { class: 'sum-price-slot' });
   const pdf = h('button', { type: 'button', class: 'btn btn-primary', id: 'step-pdf' }) as HTMLButtonElement;
   pdf.innerHTML = `${icon('download', 18)}<span>${t(cfg, 'summary.download_pdf')}</span>`;
+  const video = h('button', { type: 'button', class: 'btn btn-ghost', id: 'step-video', 'aria-haspopup': 'dialog' }) as HTMLButtonElement;
+  video.innerHTML = `${icon('film', 18)}<span>${t(cfg, 'video.button')}</span>`;
+  video.addEventListener('click', () => handlers.onVideo(video));
   const copy = h('button', { type: 'button', class: 'btn btn-ghost', id: 'step-copy', text: t(cfg, 'summary.copy') }) as HTMLButtonElement;
   root.replaceChildren(
     h('h2', { id: 'summary-heading', text: t(cfg, 'summary.heading') }),
@@ -25,7 +28,7 @@ export function mountSummary(root: HTMLElement, cfg: KzConfig, toast: (msg: stri
     price,
     h('p', { class: 'base-note', text: t(cfg, 'price.base_includes') }),
     h('p', { class: 'base-note', text: t(cfg, 'app.demo_note') }),
-    h('div', { class: 'sum-actions' }, pdf, copy));
+    h('div', { class: 'sum-actions' }, pdf, video, copy));
   let text = '';
   pdf.addEventListener('click', () => handlers.onPdf());
   copy.addEventListener('click', async () => {

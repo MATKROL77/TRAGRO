@@ -100,6 +100,21 @@ interface CameraTween { from: Vector3; to: Vector3; fromT: Vector3; toT: Vector3
 type Insets = { top: number; right: number; bottom: number; left: number };
 const sameInsets = (a: Insets, b: Insets) => (['top', 'right', 'bottom', 'left'] as const).every((k) => Math.abs(a[k] - b[k]) < 2);
 
+/** Escena prestada al video de la configuración (ver `KzScene.lend` y film.ts). */
+export interface SceneLoan {
+  readonly cfg: KzConfig; readonly sel: Selection; readonly view: ViewState; readonly lib: MaterialLib; readonly tier: TierSettings;
+  readonly scene: Scene; readonly camera: PerspectiveCamera; readonly canvas: HTMLCanvasElement;
+  lost(): boolean;
+  /** Plan vigente: encuadre de la luz y región de la sombra de apoyo. */
+  setPlan(p: Plan): void;
+  add(g: Group): void;
+  remove(g: Group): void;
+  /** Cámara siempre sobre el piso y sin cruzar el alambrado. */
+  guard(pos: Vector3, target: Vector3): void;
+  render(moving: boolean, bake: boolean): void;
+  end(): void;
+}
+
 export class KzScene {
   private renderer!: WebGLRenderer;
   private readonly scene = new Scene();
@@ -1278,7 +1293,75 @@ export class KzScene {
     return out;
   }
 
+  /** La escena está prestada al video de la configuración: el bucle, el tamaño y las reconstrucciones esperan. */
+  private lent = false;
+
+  /**
+   * Presta la escena para dibujar cuadro a cuadro a otro tamaño (video de la configuración). Con `end` vuelve todo
+   * a como estaba: tamaño, cámara, piezas y lo que se haya pedido mientras tanto. null si el 3D no está disponible.
+   */
+  async lend(width: number, height: number): Promise<SceneLoan | null> {
+    for (let i = 0; i < 200 && this.rebuilding; i++) await new Promise((r) => setTimeout(r, 50));
+    if (this.rebuilding || this.lent || !this.ready || this.contextLost || this.disposed || !this.plan) return null;
+    if (this.action.state !== 'idle') this.action.stop();
+    this.travelBack = null;
+    this.applyTravel(0);
+    if (this.camTween) { this.camera.position.copy(this.camTween.to); this.controls.target.copy(this.camTween.toT); this.controls.update(); this.camTween = null; }
+    cancelAnimationFrame(this.raf); this.raf = 0;
+    this.lent = this.busy = true;
+    const cam = this.camera, canvas = this.renderer.domElement, own: Slot[] = ['trailer', 'shaft', 'dims'];
+    const keep = { plan: this.plan, pos: cam.position.clone(), quat: cam.quaternion.clone(), fov: cam.fov, pr: this.renderer.getPixelRatio(), auto: this.controls.autoRotate, vis: own.map((q) => this.slots[q].group?.visible ?? false) };
+    this.controls.autoRotate = false;
+    canvas.style.objectFit = 'cover';
+    this.renderer.setPixelRatio(1);
+    this.renderer.setSize(width, height, false);
+    cam.fov = this.cfg.visual_details.camera.fov;
+    cam.aspect = width / height;
+    cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+    // el juego de cardanes no se apaga con `visible` (pasa al armado en reposo): se saca de la escena
+    for (const q of own) { const g = this.slots[q].group; if (g) this.scene.remove(g); }
+    return {
+      cfg: this.cfg, sel: this.sel, view: this.view, lib: this.lib, tier: this.settings, scene: this.scene, camera: cam, canvas,
+      lost: () => this.contextLost || this.disposed || this.renderer.domElement !== canvas,
+      setPlan: (p) => { this.plan = p; this.fitShadowCamera(); },
+      add: (g) => { g.traverse((o) => o.layers.enable(EQUIP_LAYER)); this.scene.add(g); },
+      remove: (g) => { this.scene.remove(g); disposeGroup(g); },
+      guard: (pos, target) => {
+        if (this.view.environment !== 'studio') { const pull = fencePull(this.layout, pos, target); if (pull < 1) pos.lerpVectors(target, pos, pull); }
+        pos.y = Math.max(pos.y, this.cfg.visual_details.camera.min_height);
+      },
+      render: (moving, bake) => {
+        if (moving) this.renderer.shadowMap.needsUpdate = true;
+        if (bake) this.bakeContact(performance.now());
+        this.backdrop.fade(1); this.env.fade(1);
+        this.renderer.render(this.scene, cam);
+      },
+      end: () => {
+        if (!this.lent) return;
+        this.lent = this.busy = false;
+        if (this.disposed) return;
+        canvas.style.objectFit = '';
+        this.plan = keep.plan;
+        own.forEach((q, i) => { const g = this.slots[q].group; if (g) { this.scene.add(g); g.visible = keep.vis[i]; } });
+        cam.position.copy(keep.pos); cam.quaternion.copy(keep.quat); cam.fov = keep.fov;
+        this.controls.autoRotate = keep.auto;
+        // el rótulo de las cubiertas es una textura compartida: vuelve al de la configuración
+        this.lib.setTyreLabel(this.cfg.shared.tyres[keep.plan.tyre.id]?.label ?? '');
+        if (!this.contextLost) this.renderer.setPixelRatio(keep.pr);
+        this.fitShadowCamera();
+        this.applyVisibility();
+        this.resize();
+        const q = this.queued;
+        this.queued = null;
+        if (q) this.update(q.sel, q.view);
+        this.requestRender();
+      },
+    };
+  }
+
   requestRender = (): void => {
+    if (this.lent) return;
     if (!this.contextLost && this.ready && !this.disposed && this.renderer.getContext().isContextLost()) { this.handleLoss('lost'); return; }
     if (this.raf || !this.ready || this.disposed || this.contextLost || document.hidden) return;
     this.raf = requestAnimationFrame(this.frame);
@@ -1582,6 +1665,7 @@ export class KzScene {
   // ---------- Eventos del sistema ----------
 
   private resize(): void {
+    if (this.lent) return;
     const w = this.stage.clientWidth, h = this.stage.clientHeight;
     if (!w || !h) return;
     this.renderer.setSize(w, h, false);
@@ -1600,6 +1684,7 @@ export class KzScene {
   }
 
   private readonly onVisibility = (): void => {
+    if (this.lent) return;
     if (document.hidden) {
       cancelAnimationFrame(this.raf); this.raf = 0; this.last = 0; this.monitor.reset();
       // pestaña oculta un rato: liberar la GPU (con 6 pestañas abiertas no se retienen 6 escenas en VRAM)
@@ -1649,7 +1734,7 @@ export class KzScene {
 
   /** Pestaña oculta > 25 s: póster del último frame y GPU liberada. */
   releaseGpu(): void {
-    if (this.disposed || this.contextLost || !this.ready) return;
+    if (this.disposed || this.contextLost || !this.ready || this.lent) return;
     try { this.poster = this.renderer.domElement.width ? this.capture() : null; } catch { this.poster = null; }
     this.released = true;
     this.gpuReleases++;
