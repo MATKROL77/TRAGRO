@@ -9,7 +9,8 @@ import { runtime, touchInteraction } from '../three/runtime';
 import { captureHiRes, captureState } from '../three/capture';
 import { refineState } from '../render-kit/refine';
 import { configNumber } from '../domain/url';
-import { IconCamera, IconClose, IconFold, IconFull, IconInfo, IconMore, IconPause, IconPlay, IconShot, IconUnit } from './icons';
+import { IconCamera, IconClose, IconFold, IconFull, IconInfo, IconMore, IconPause, IconPlay, IconShot, IconUnit, IconVideo } from './icons';
+import { cancelConfigVideo, startConfigVideo, useVideoJob } from './videoJob';
 import { usePerformance } from './hooks';
 import { getCrop } from '../domain/agronomy';
 import { catalogOf, getModel, rowsRange, slugOf } from '../domain/catalog';
@@ -142,9 +143,15 @@ export function ViewerToolbar() {
             <label className="pop-check"><input type="checkbox" checked={showHotspots} onChange={() => st().toggle('showHotspots')} /> {t('toolbar.hotspots')}</label>
             <label className="pop-check"><input type="checkbox" checked={showDims} onChange={() => st().toggle('showDims')} data-testid="dims-toggle" /> {t('toolbar.dims')}</label>
             <label className="pop-check"><input type="checkbox" checked={autoFocus} onChange={() => st().toggle('autoFocus')} /> {t('toolbar.autoFocus')}</label>
+            <button type="button" role="menuitem" className="pop-item" onClick={() => { setMoreOpen(false); void startConfigVideo(); }}>
+              <IconVideo size={16} /> {t('toolbar.video')}
+            </button>
           </div>
         )}
       </div>
+      <button type="button" className="tb-btn tb-icon hide-sm" aria-label={t('toolbar.video')} title={t('toolbar.video')} onClick={() => void startConfigVideo()}>
+        <IconVideo size={17} />
+      </button>
       <button type="button" className="tb-btn tb-icon hide-sm" aria-label={t('toolbar.screenshot')} title={t('toolbar.screenshot')} onClick={shot}>
         <IconShot size={17} />
       </button>
@@ -576,3 +583,27 @@ export function NoWebGL() {
   );
 }
 
+
+/** Mientras se graba el video: bloquea el visor y muestra el avance; después, un aviso corto. */
+export function VideoOverlay() {
+  const t = useT();
+  const job = useVideoJob((s) => s.job);
+  const message = useVideoJob((s) => s.message);
+  useEffect(() => {
+    if (!message) return;
+    const id = window.setTimeout(() => useVideoJob.setState({ message: null }), 6000);
+    return () => window.clearTimeout(id);
+  }, [message]);
+  if (!job && !message) return null;
+  if (!job) return <div className="video-msg" role="status">{message}</div>;
+  return (
+    <div className="video-block" role="dialog" aria-modal="true" aria-label={t('toolbar.video')}>
+      <div className="video-card" role="status">
+        <div className="video-rec"><i aria-hidden /> {job.label}</div>
+        <div className="video-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(job.p * 100)}><i style={{ width: `${Math.round(job.p * 100)}%` }} /></div>
+        <p className="video-hint">{t('video.hint')}</p>
+        <button type="button" className="btn btn-ghost btn-xs" onClick={cancelConfigVideo}>{t('video.cancel')}</button>
+      </div>
+    </div>
+  );
+}

@@ -1415,7 +1415,8 @@
     "folding": "Cargando en el carro…",
     "unfolding": "Bajando del carro…",
     "refining": "Refinando la imagen…",
-    "dims": "Cotas"
+    "dims": "Cotas",
+    "video": "Video de la configuración"
   },
   "hotspots": {
     "coulter": {
@@ -1765,5 +1766,19 @@
     "mixOneAugerLarge": "Un solo sinfín no mezcla parejo más de {max} m³: conviene pasar a 2 sinfines.",
     "mixTwoAugerLarge": "Con más de {max} m³ la mezcla es más pareja con 3 sinfines.",
     "cartDualAdvice": "Con 32 t o más, el rodado dual reparte mejor el peso y compacta menos el lote."
+  },
+  "video": {
+    "preparing": "Preparando el video…",
+    "recording": "Grabando el video de tu configuración…",
+    "done": "Listo: el video se descargó.",
+    "cancel": "Cancelar",
+    "hint": "No cambies de pestaña mientras se graba.",
+    "unsupported": "Este navegador no puede grabar video. Probá con Chrome, Edge o Safari actualizados.",
+    "error": "No se pudo grabar el video. Probá de nuevo.",
+    "coupledTo": "Para {combine}",
+    "standard": "Versión de serie",
+    "outroTitle": "Así queda tu Draper {model}",
+    "outroSub": "Lo que le sumaste:",
+    "outroStandard": "Configuración de serie, lista para cosechar."
   }
 }

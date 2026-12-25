@@ -64,7 +64,8 @@
     "toTransport": "Cargar en el carro",
     "folding": "Cargando en el carro…",
     "unfolding": "Bajando del carro…",
-    "dims": "Cotas"
+    "dims": "Cotas",
+    "video": "Video de la configuración"
   },
   "actions": {
     "quote": "Enviar pedido"
@@ -153,5 +154,19 @@
       "title": "Ruedas de apoyo",
       "body": "Con pulmones neumáticos regulables. Opcionales en 30, 35 y 37 pies; de serie en 40, 42 y 45 pies."
     }
+  },
+  "video": {
+    "preparing": "Preparando el video…",
+    "recording": "Grabando el video de tu configuración…",
+    "done": "Listo: el video se descargó.",
+    "cancel": "Cancelar",
+    "hint": "No cambies de pestaña mientras se graba.",
+    "unsupported": "Este navegador no puede grabar video. Probá con Chrome, Edge o Safari actualizados.",
+    "error": "No se pudo grabar el video. Probá de nuevo.",
+    "coupledTo": "Para {combine}",
+    "standard": "Versión de serie",
+    "outroTitle": "Así queda tu Draper {model}",
+    "outroSub": "Lo que le sumaste:",
+    "outroStandard": "Configuración de serie, lista para cosechar."
   }
 }

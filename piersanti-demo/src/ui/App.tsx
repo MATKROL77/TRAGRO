@@ -9,7 +9,7 @@ import { MobileBar, PriceHeader, RestoredToast } from './BottomBar';
 import { LoadMarks } from './LoadMarks';
 import { useMediaQuery } from './hooks';
 import { IconCompare } from './icons';
-import { DetailLegend, HotspotCard, LoadingScreen, NoWebGL, NoticeToast, SimPanel, ViewerToolbar, CaptureProgress } from './ViewerUI';
+import { DetailLegend, HotspotCard, LoadingScreen, NoWebGL, NoticeToast, SimPanel, ViewerToolbar, CaptureProgress, VideoOverlay } from './ViewerUI';
 import { restartDemo, useEmbedBridge, useFeriaMode, useShortcuts } from './feria';
 import { touchInteraction } from '../three/runtime';
 import { IconReset } from './icons';
@@ -113,6 +113,7 @@ export function App() {
           <NoticeToast />
           <RestoredToast />
           <FeriaOverlay />
+          <VideoOverlay />
           {!mobile && (
             <div className="price-float">
               <PriceHeader />

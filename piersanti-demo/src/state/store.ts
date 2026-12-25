@@ -52,6 +52,8 @@ export interface AppState {
   detail: boolean;
   exploded: boolean;
   camRequest: { preset: CamPreset; n: number; instant?: boolean } | null;
+  /** cámara a una posición/objetivo exactos (video de la configuración) */
+  shotRequest: { pos: [number, number, number]; target: [number, number, number]; dur: number; n: number } | null;
   focusRequest: { zone: string; n: number } | null;
   autoFocus: boolean;
   showTractor: boolean;
@@ -108,6 +110,7 @@ export interface AppState {
   setExploded: (b: boolean) => void;
   requestCam: (p: CamPreset, instant?: boolean) => void;
   focus: (zone: string) => void;
+  requestShot: (pos: [number, number, number], target: [number, number, number], dur?: number) => void;
   toggle: (k: 'autoFocus' | 'showTractor' | 'showHotspots' | 'hidePrices' | 'showDims') => void;
   setStubble: (s: 'wheat' | 'soy' | 'maize') => void;
   setQuality: (q: Quality) => void;
@@ -154,6 +157,7 @@ export const useStore = create<AppState>((set, get) => ({
   detail: false,
   exploded: false,
   camRequest: null,
+  shotRequest: null,
   focusRequest: null,
   autoFocus: true,
   showTractor: true,
@@ -312,6 +316,7 @@ export const useStore = create<AppState>((set, get) => ({
   },
   setExploded: (exploded) => set({ exploded }),
   requestCam: (preset, instant) => set({ camRequest: { preset, n: ++camN, instant }, couplingOpen: preset === 'coupling' }),
+  requestShot: (pos, target, dur = 1.6) => set({ shotRequest: { pos, target, dur, n: ++camN }, couplingOpen: false }),
   focus: (zone) => {
     set({ couplingOpen: zone === 'coupling' && get().autoFocus && get().scene === 'studio' });
     if (!get().autoFocus) return;

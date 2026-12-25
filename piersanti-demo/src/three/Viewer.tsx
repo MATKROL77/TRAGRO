@@ -9,6 +9,8 @@ import { StudioScene } from './StudioScene';
 import { PostFX } from './PostFX';
 import { runtime, touchInteraction } from './runtime';
 import { CaptureController, captureState } from './capture';
+import { VideoController } from '../video/VideoController';
+import { videoState } from '../video/videoState';
 import { LabelVisibility } from './LabelVisibility';
 import { Hotspots } from './Hotspots';
 import { TransportDims } from './TransportDims';
@@ -166,7 +168,7 @@ function AdaptiveQuality() {
   const canJudge = () => {
     const now = performance.now();
     const ready = runtime.readyAt > 0 && now - runtime.readyAt > 3000;
-    return ready && !document.hidden && document.hasFocus() && frameTimes.current.length >= 20 && !captureState.busy;
+    return ready && !document.hidden && document.hasFocus() && frameTimes.current.length >= 20 && !captureState.busy && !videoState.active;
   };
   return (
     <PerformanceMonitor
@@ -244,6 +246,7 @@ export default function Viewer() {
       <PostFX />
       <Refine />
       <CaptureController />
+      <VideoController />
       {DebugTools && (
         <Suspense fallback={null}>
           <DebugTools />

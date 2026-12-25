@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
+import { videoState } from '../video/videoState';
 import { useStore, type CamPreset } from '../state/store';
 import { isSeederModel, runtime, touchInteraction } from './runtime';
 import { prefersReducedMotion } from './motion';
@@ -11,7 +12,7 @@ import { ROW } from '../machines/seeder/rowUnit';
 export interface Shot { pos: THREE.Vector3; target: THREE.Vector3 }
 /** Márgenes de pantalla ocupados por la UI (fracciones del alto/ancho del visor). */
 export interface Pads { t: number; b: number; l: number; r: number }
-const NO_PADS: Pads = { t: 0, b: 0, l: 0, r: 0 };
+export const NO_PADS: Pads = { t: 0, b: 0, l: 0, r: 0 };
 const UP = new THREE.Vector3(0, 1, 0);
 let FOV = 38;
 
@@ -286,6 +287,7 @@ export function CameraRig() {
   const tween = useRef<{ from: Shot; to: Shot; t: number; dur: number } | null>(null);
   const returnTo = useRef<{ shot: Shot; at: number } | null>(null);
   const camRequest = useStore((s) => s.camRequest);
+  const shotRequest = useStore((s) => s.shotRequest);
   const focusRequest = useStore((s) => s.focusRequest);
   const scene = useStore((s) => s.scene);
   const feria = useStore((s) => s.feria);
@@ -340,6 +342,15 @@ export function CameraRig() {
     return () => cancelAnimationFrame(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [camRequest]);
+
+  // video de la configuración: cámara a un lugar exacto
+  useEffect(() => {
+    if (!shotRequest) return;
+    returnTo.current = null;
+    pending.current = null;
+    go({ pos: new THREE.Vector3(...shotRequest.pos), target: new THREE.Vector3(...shotRequest.target) }, shotRequest.dur, shotRequest.dur === 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shotRequest]);
 
   useEffect(() => {
     if (!focusRequest) return;
@@ -409,7 +420,7 @@ export function CameraRig() {
     // modo inactivo: rotación cinematográfica lenta a los 20 s
     const idle = now - runtime.lastInteraction > (feria ? 12000 : 20000);
     const st = useStore.getState();
-    const rotate = idle && !prefersReducedMotion() && !tween.current && !st.sowing;
+    const rotate = idle && !prefersReducedMotion() && !tween.current && !st.sowing && !videoState.active;
     c.autoRotate = rotate;
     c.autoRotateSpeed = 0.35;
     // amortiguación independiente de los cuadros por segundo: 0,08 por cuadro a 60 fps. Con pocos cuadros (celular
