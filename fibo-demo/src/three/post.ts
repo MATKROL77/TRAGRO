@@ -1,6 +1,6 @@
 // Oclusión ambiental (GTAO) para el tier high. Chunk diferido: solo se carga en ese tier.
 // Se dibuja on demand, igual que el resto de la escena.
-import { HalfFloatType, WebGLRenderTarget, type Camera, type Scene, type WebGLRenderer } from 'three';
+import { HalfFloatType, WebGLRenderTarget, type Camera, type Material, type Scene, type WebGLRenderer } from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
@@ -8,6 +8,10 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 
 export interface Post {
   render(): void;
+  /** Materiales propios del efecto (normales, GTAO, filtro, mezcla): se compilan antes de usarlo, fuera del frame. */
+  warm: Material[];
+  /** Destino intermedio donde el efecto dibuja la escena (los materiales tienen otra variante de programa ahí). */
+  target: WebGLRenderTarget;
   setSize(w: number, h: number): void;
   dispose(): void;
 }
@@ -35,6 +39,8 @@ export function createPost(renderer: WebGLRenderer, scene: Scene, camera: Camera
   composer.addPass(new OutputPass());
   return {
     render: () => composer.render(),
+    target: composer.renderTarget1,
+    warm: [ao.normalMaterial, ao.gtaoMaterial, ao.pdMaterial, ao.blendMaterial, ao.copyMaterial],
     setSize: (ww, hh) => { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(ww, hh); },
     dispose: () => { ao.dispose(); composer.dispose(); target.dispose(); },
   };

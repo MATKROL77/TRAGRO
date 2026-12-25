@@ -314,3 +314,11 @@ El precio del configurador es el precio: los textos visibles no hablan de cotiza
   - **F1200 / F1800 / F2200** (25-dic: la opción de 6 m se queda en los F; el silo va "donde tenga sentido", es una demo): el silo va al mismo lugar que en FS, del otro lado, detrás de la plataforma. Como en las plantas reales, el tornillo de cemento sube en pendiente desde la boca del silo (≈13°) hasta pasar sobre la tolva más cercana con ≥ 0,12 m libres (bajada al mezclador a 3,4 m) y baja a la tapa por la manga (`screwRiseOverHoppers`, `plan.screwMixerY`). El poste de apoyo del tornillo queda apenas afuera del silo, en piso libre.
   - No publicado: queda listo en la rama para que Matías lo vea (F y FS). Test: los 5 modelos F/FS × silo 30/57 × con y sin opcionales: silo fuera del carril con cordón y margen, sin choques, tornillo libre de tolvas, plataforma y escalera, poste en piso libre.
 - Prueba intermitente conocida: "8 pestañas abiertas" (e2e `gpuRecovery`) a veces da 7/8 con render por software (8 vistas 3D a la vez en una máquina sin GPU) y repetida da 8/8. Revisado pestaña por pestaña con el mismo servidor: las 8 quedan listas, con contexto vivo y sin panel de error. No es un defecto de la demo.
+
+## Calidad alta: carga y trabado (25-dic)
+
+Medido con perfil de CPU (render por software): la página se trababa porque los shaders se compilaban dentro del frame.
+- Al llegar el cielo HDR y las texturas KTX2 cambia el programa de todos los materiales: ahora se aplican juntos y se compila la escena entera antes de volver a dibujar (`settle`); mientras tanto el visor conserva el último cuadro.
+- Con oclusión ambiental (GTAO) la escena se dibuja en un destino intermedio y cada material necesita otra variante de programa (sin tonemapping): ahora se compila antes de activar el efecto, junto con los materiales propios del efecto. Hasta entonces se dibuja sin oclusión, como al orbitar.
+- Las texturas se suben a la placa antes del primer frame que las usa, de a una y cediendo el hilo.
+- Resultado en render por software, arrancando en alta: tiempo bloqueado 24 s → 13 s, todo cargado 23,5 s → 15,8 s; pasando de baja a alta, 24,5 s → 12–16 s. Con placa real y compilación paralela (KHR_parallel_shader_compile) la compilación ya no bloquea. El aspecto no cambia.

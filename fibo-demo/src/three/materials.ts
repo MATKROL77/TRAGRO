@@ -241,14 +241,16 @@ export class MaterialLib {
       m.needsUpdate = true;
     };
     const high = tier === 'high';
+    // Todas las texturas primero y después todos los cambios juntos, en la misma tarea: la escena recompila una sola vez
+    // (y lo hace antes de dibujar, ver FiboScene.settle), sin frames intermedios con materiales a medio cambiar.
     const [ac, an, ar, gc] = await Promise.all(['asphalt_color', 'asphalt_normal', 'asphalt_rough', 'gravel_color'].map(load));
+    const [gn, gvc] = high ? await Promise.all(['gravel_normal', 'galvanized_color'].map(load)) : [null, null];
     set('asphalt', { map: ac, normalMap: an, roughnessMap: ar }, 5, '#ffffff');
     set('lot', { map: ac.clone(), normalMap: an.clone(), roughnessMap: ar.clone() }, 5);
     // el asfalto KTX2 es oscuro: se aclara (lineal > 1) hasta el tono del pavimento de la foto
     (this.m.lot as MeshStandardMaterial).color.setRGB(1.0, 0.98, 0.94); // playón propio (ya no imita el pavimento de una foto)
     set('gravel', { map: gc }, 1.2, '#ffffff');
-    if (high) {
-      const [gn, gvc] = await Promise.all(['gravel_normal', 'galvanized_color'].map(load));
+    if (gn && gvc) {
       set('gravel', { normalMap: gn }, 1.2);
       set('galv', { map: gvc }, 2, '#ffffff');
     }

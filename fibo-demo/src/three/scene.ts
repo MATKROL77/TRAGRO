@@ -1,7 +1,7 @@
 // Controlador de la escena: renderer, cámara, render on demand, reconstrucción por subgrafos,
 // compileAsync antes de mostrar, calidad adaptativa y presets de cámara.
 import {
-  NeutralToneMapping, BoxGeometry, Color, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh,
+  NeutralToneMapping, type WebGLRenderTarget, BoxGeometry, Color, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Matrix4, Mesh,
   MeshStandardMaterial, PCFShadowMap, PCFSoftShadowMap, PerspectiveCamera, PMREMGenerator, Scene, Vector3, WebGLRenderer, type Object3D, type Texture,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -245,19 +245,44 @@ export class FiboScene {
     return { free: [i.left, i.top, w - i.right, h - i.bottom].map(Math.round), subject: [x0, y0, x1, y1].map(Math.round), preset: this.activePreset };
   }
 
+  private uploaded = new WeakSet<Texture>();
+  /** Sube a la placa las texturas de los materiales antes del primer frame que las usa, de a una y cediendo el hilo. */
+  private async uploadTextures(obj: Object3D): Promise<void> {
+    const list: Texture[] = [];
+    obj.traverseVisible((o) => {
+      const mats = (o as Mesh).material; if (!mats) return;
+      for (const m of Array.isArray(mats) ? mats : [mats]) for (const v of Object.values(m)) {
+        const t = v as Texture;
+        if (t && (t as { isTexture?: boolean }).isTexture && !this.uploaded.has(t) && t.image) { this.uploaded.add(t); list.push(t); }
+      }
+    });
+    let t0 = performance.now();
+    for (const t of list) {
+      if (this.disposed || this.contextLost) return;
+      this.renderer.initTexture(t);
+      if (performance.now() - t0 > 30) { await yieldTask(); t0 = performance.now(); }
+    }
+  }
+
   /** compileAsync cuando hay KHR_parallel_shader_compile; si no, compile() (evita el aviso en GPUs por software). */
-  private async compile(obj: Object3D, target: Scene = this.scene): Promise<void> {
-    if (this.renderer.extensions.has('KHR_parallel_shader_compile')) { await this.renderer.compileAsync(obj, this.camera, target); return; }
+  private async compile(obj: Object3D, target: Scene = this.scene, rt: WebGLRenderTarget | null = null): Promise<void> {
+    // rt: compila la variante de los materiales para dibujar en ese destino (sin tonemapping, espacio lineal), la que
+    // usa la oclusión ambiental; three la decide con el destino activo al momento de compilar.
+    const withRt = <T>(f: () => T): T => { if (!rt) return f(); const prev = this.renderer.getRenderTarget(); this.renderer.setRenderTarget(rt); try { return f(); } finally { this.renderer.setRenderTarget(prev); } };
+    await this.uploadTextures(obj);
+    if (this.renderer.extensions.has('KHR_parallel_shader_compile')) { await withRt(() => this.renderer.compileAsync(obj, this.camera, target)); return; }
     // Sin compilación paralela: malla por malla, cediendo el hilo cada ~30 ms (sin tareas largas).
     const list: Object3D[] = [];
     obj.traverseVisible((o) => { if ((o as Mesh).isMesh) list.push(o); });
     let t = performance.now();
     for (const m of list) {
       if (this.disposed || this.contextLost) return;
-      this.renderer.compile(m, this.camera, target);
-      // Fuerza aquí el link del programa (si no, ocurre en el primer frame y lo bloquea).
-      const props = this.renderer.properties.get((m as Mesh).material as object) as { currentProgram?: { getUniforms(): unknown } };
-      props.currentProgram?.getUniforms();
+      withRt(() => {
+        this.renderer.compile(m, this.camera, target);
+        // Fuerza aquí el link del programa (si no, ocurre en el primer frame y lo bloquea).
+        const props = this.renderer.properties.get((m as Mesh).material as object) as { currentProgram?: { getUniforms(): unknown } };
+        props.currentProgram?.getUniforms();
+      });
       if (performance.now() - t > 30) { await yieldTask(); t = performance.now(); }
     }
   }
@@ -270,6 +295,8 @@ export class FiboScene {
   }
 
   private createRenderer(): void {
+    this.shown = false; // canvas nuevo: sin cuadro previo que conservar
+    this.uploaded = new WeakSet(); // contexto nuevo: hay que volver a subir las texturas
     const old = this.renderer;
     const fail = (globalThis as { __fiboFailRecreate?: number }).__fiboFailRecreate;
     if (old && fail && fail > 0) { (globalThis as { __fiboFailRecreate?: number }).__fiboFailRecreate = fail - 1; throw new Error('recreación simulada que falla (e2e)'); }
@@ -685,9 +712,9 @@ export class FiboScene {
       if (this.disposed || gl !== this.renderer) return;
       this.sky = sk;
       this.applyAtmosphere();
-      this.requestRender();
+      return this.settle();
     }).catch((e: unknown) => console.warn('sky unavailable', e));
-    const tex = this.lib.upgrade((n) => loadKtx(gl, n), this.settings.tier).then(() => { if (!this.disposed) this.requestRender(); }).catch((e: unknown) => console.warn('textures unavailable', e));
+    const tex = this.lib.upgrade((n) => loadKtx(gl, n), this.settings.tier).then(() => { if (!this.disposed && gl === this.renderer) return this.settle(); }).catch((e: unknown) => console.warn('textures unavailable', e));
     // Modelos (camión y utilería): si no llegaron antes del primer frame, entran apenas llegan. Si falta el camión
     // se reintenta 2 veces más (cache vaciada); recién ahí los botones del vehículo quedan deshabilitados.
     const models = (async () => {
@@ -1067,17 +1094,52 @@ export class FiboScene {
     void import('./post').then(({ createPost }) => {
       this.postLoading = false;
       if (this.disposed || !this.settings.ambientOcclusion) return;
-      this.post = createPost(this.renderer, this.scene, this.camera, this.stage.clientWidth, this.stage.clientHeight);
-      this.requestRender();
+      const post = createPost(this.renderer, this.scene, this.camera, this.stage.clientWidth, this.stage.clientHeight);
+      // Sus programas se compilan antes de activarlo (mallas comunes e instanciadas con el material de normales del
+      // pase GTAO, y los materiales de pantalla completa); hasta entonces se dibuja sin oclusión, como al orbitar.
+      const g = new Group(), geom = new BoxGeometry(0.01, 0.01, 0.01);
+      for (const mat of post.warm) {
+        g.add(new Mesh(geom, mat));
+        const im = new InstancedMesh(geom, mat, 1); im.setMatrixAt(0, new Matrix4()); g.add(im);
+      }
+      g.position.set(0, -50, 0);
+      this.scene.add(g);
+      const gl = this.renderer;
+      // los materiales de la escena en su variante para el destino intermedio del efecto, y los del efecto
+      return this.compile(this.scene, this.scene, post.target).then(() => this.compile(g)).finally(() => {
+        this.scene.remove(g);
+        geom.dispose();
+        for (const c of g.children) if ((c as InstancedMesh).isInstancedMesh) (c as InstancedMesh).dispose();
+        if (this.disposed || !this.settings.ambientOcclusion || gl !== this.renderer) { post.dispose(); return; }
+        this.post = post;
+        this.requestRender();
+      });
     }).catch(() => { this.postLoading = false; });
   }
 
   /** withAO: el frame final (escena quieta) lleva oclusión ambiental; durante la interacción no. */
+  /** Mientras se compilan shaders nuevos (cielo, texturas) el visor sigue mostrando el último cuadro. */
+  private hold = 0;
+  private shown = false;
+  /**
+   * Compila la escena entera antes de volver a dibujar (cielo o texturas nuevas cambian los programas de todos los
+   * materiales): sin esto la compilación pasa dentro de un frame y traba la página varios segundos en calidad alta.
+   */
+  private async settle(): Promise<void> {
+    this.hold++;
+    try {
+      if (!this.contextLost) await this.compile(this.scene);
+      if (!this.contextLost && this.post) await this.compile(this.scene, this.scene, this.post.target);
+    } catch (e) { console.warn('compile', e); } finally { this.hold--; this.requestRender(); }
+  }
+
   private renderNow(withAO = true): void {
     if (this.contextLost) return;
+    if (this.hold > 0 && this.shown) return;
     try {
       if (this.post && withAO) this.post.render();
       else this.renderer.render(this.scene, this.camera);
+      this.shown = true;
       if (this.view?.show_dimensions) this.labels.render(this.scene, this.camera);
     } catch (e) {
       // una excepción de GL no deja el bucle muerto: si el contexto se perdió, se recupera
