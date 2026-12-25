@@ -1,7 +1,7 @@
 // Plan de la escena: posiciones y medidas derivadas del JSON y de la selección. Puro (sin three) y testeable.
 import type { Family, FiboConfig, InlinerConfig, Model, ModelGeometryFFS, ModelGeometryFP, Selection, SiloVariant } from '../config/types';
 import { familyOf, inlinerOf, modelOf } from '../core/rules';
-import { bypassBox, bypassZ, fillPipe, siloLadder } from './pipes';
+import { bypassBox, bypassZ, fillPipe, screwAxis, siloLadder } from './pipes';
 
 export interface Box2 { xMin: number; xMax: number; zMin: number; zMax: number }
 const box = (xMin: number, xMax: number, zMin: number, zMax: number): Box2 => ({ xMin, xMax, zMin, zMax });
@@ -73,6 +73,8 @@ export interface Plan {
   service: { deckY: number; xOut: number; xIn: number; zMin: number; zMax: number };
   conveyor: ConveyorPlan;
   silo: { x: number; z: number; variant: SiloVariant; key: string };
+  /** Altura del tornillo de cemento en la bajada al mezclador, si difiere de la de config (F con cinta de 6 m). */
+  screwMixerY?: number;
   kiosk: { x: number; z: number };
   tank: { x: number; z: number; sizeX: number; sizeZ: number; chute: boolean };
   /** Accesorios del tanque (bomba, neutralizador, tanque extra) con su caja en planta. */
@@ -101,6 +103,27 @@ export const SERVICE_DECK = { rise: 0.18, minWalk: 1.0, wrap: 0.55 };
  */
 /** Silo de FS con cinta de 6 m: del otro lado de la planta (x, z en m). Buscado contra choques y recorrido del tornillo. */
 export const FS_SILO_6M = { x: -2.4, z: -3.4 };
+
+/**
+ * F con cinta de 6 m (silo del otro lado): el tornillo de cemento sube en pendiente desde la boca del silo hasta pasar
+ * por encima de la tolva más cercana (≥ 0,12 m libres), y baja al mezclador por la manga, como en las plantas reales.
+ */
+export function screwRiseOverHoppers(cfg: FiboConfig, sel: Selection, plan: Plan): number {
+  const tol = collisionBoxes(cfg, sel, plan).filter((b) => /^(tolvas|plataforma|escalera|modulo)/.test(b.name));
+  for (let y = cfg.visual_details.screw.inlet_y; y < 4.5; y += 0.05) {
+    plan.screwMixerY = y;
+    const sc = screwAxis(cfg, plan), a = sc.seg.a, c = sc.seg.b, r = sc.seg.r + 0.12;
+    const hit = tol.some((q) => {
+      for (let t = 0.04; t <= 0.98; t += 0.02) {
+        const X = a[0] + (c[0] - a[0]) * t, Y = a[1] + (c[1] - a[1]) * t, Z = a[2] + (c[2] - a[2]) * t;
+        if (X > q.xMin - r && X < q.xMax + r && Z > q.zMin - r && Z < q.zMax + r && Y - r < q.yMax && Y + r > q.yMin) return true;
+      }
+      return false;
+    });
+    if (!hit) return Math.round(y * 100) / 100;
+  }
+  return 4.5;
+}
 
 export const TRUCK_RAIL_TOP = 0.045 + 0.95 + 0.4;
 export function drawnOutletY(cfg: FiboConfig, length: number, inletY: number, chosen: number): number {
@@ -199,10 +222,10 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
   // Silo
   const siloKey = String(sel.silo_size);
   const silo = { x: L.silo.x, z: L.silo.z, variant: P.cement_silo.variants[siloKey], key: siloKey };
-  // V-001 (decisión de Matías, 24-dic): con cinta de 6 m el carril queda tan cerca que el silo lo invadía. En FS el
-  // silo pasa al otro lado de la planta, detrás de la plataforma de servicio (supuesto de layout, ver NOTAS.md):
-  // ahí no pisa tolvas, mezclador, plataforma ni escalera, y el tornillo llega libre a la tapa del mezclador.
-  if (family === 'FS' && Number(sel.conveyor_length) <= 6) { silo.x = FS_SILO_6M.x; silo.z = FS_SILO_6M.z; }
+  // V-001 (decisión de Matías, 24 y 25-dic): con cinta de 6 m el carril queda tan cerca que el silo lo invadía. En F y FS
+  // el silo pasa al otro lado de la planta, detrás de la plataforma de servicio (supuesto de layout, ver NOTAS.md): ahí
+  // no pisa tolvas, mezclador, plataforma ni escalera. En F el tornillo sube en pendiente para pasar sobre la tolva.
+  if (family !== 'FP' && Number(sel.conveyor_length) <= 6) { silo.x = FS_SILO_6M.x; silo.z = FS_SILO_6M.z; }
 
   // Kiosco
   const kiosk = { x: endX + L.kiosk.dx_from_conveyor_end, z: L.kiosk.z };
@@ -255,6 +278,7 @@ export function computePlan(cfg: FiboConfig, sel: Selection): Plan {
 
   const plan: Plan = { family, model, ffs, fp, inliner, rimTop, plantBox, plantHalfWidth, mixerSection, stairs, service, conveyor, silo, kiosk, tank, waterParts, bigBag, generator, ibcs, lane, vehicle, content: plantBox, pad: plantBox, maxHeight: 0 };
   resolveOverlaps(cfg, sel, plan);
+  if (family === 'F' && Number(sel.conveyor_length) <= 6) plan.screwMixerY = screwRiseOverHoppers(cfg, sel, plan);
   envelope(cfg, sel, plan);
   return plan;
 }
@@ -410,9 +434,8 @@ export function collisionBoxes(cfg: FiboConfig, sel: Selection, plan: Plan): Box
   add('silo-cuerpo', sx - R, sx + R, coneTop, sv.roof_y + P.cement_silo.roof_railing_height.value, sz - R, sz + R);
   // Huella completa del silo (patas, escalera con jaula y caño de carga con su acople) contra el carril con
   // cordón + margen: solo se prueban entre sí (V-001), así el silo se aparta en X sin alterar el resto.
-  // V-016/V-017: con cinta de 6 m en F correr el silo lo deja sobre las tolvas y el gabinete, y del otro lado el tornillo
-  // cruza tolvas o plataforma: queda la posición anterior (V-001 abierto solo para F con 6 m, ver NOTAS.md).
-  if (!(plan.family === 'F' && Number(sel.conveyor_length) <= 6)) {
+  // Huella del silo contra el carril con cordón y margen (V-001; con cinta de 6 m el silo de F/FS va del otro lado).
+  {
     const L = siloLadder(cfg, plan), F = fillPipe(cfg, plan);
     const xs: number[] = [sx - R, sx + R], zs: number[] = [sz - R, sz + R];
     const rc = L.lr + L.cageOut + L.cageR + 0.05;

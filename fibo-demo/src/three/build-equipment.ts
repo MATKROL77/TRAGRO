@@ -208,7 +208,7 @@ export function buildSilo(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: T
     const sa = screwAxis(cfg, plan);
     const { ux, uz, reach } = sa, sr = sa.radius, pt = sa.at;
     const ts = Math.max(10, Math.round(tier.segments / 2));
-    const yaw = Math.atan2(-uz, ux), pitch = Math.atan2(SC.inlet_y - SC.outlet_y, reach);
+    const yaw = Math.atan2(-uz, ux), pitch = Math.atan2(sa.mixY - SC.outlet_y, reach);
     const along = (g: CylinderGeometry, q: Vec, mat: Parameters<Kit['box']>[0], cast = true) => kit.add(g, mat, mat4(q[0], q[1], q[2], 0, yaw, Math.PI / 2 + pitch), { cast });
     const after = (m: number) => pt(1 + m / reach); // m metros después de la bajada, hacia el motor
     // tubo, de la tapa ciega a la brida del motorreductor

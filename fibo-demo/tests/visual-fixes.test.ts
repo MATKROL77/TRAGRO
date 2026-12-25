@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CONFIG } from '../src/config';
 import { normalize } from '../src/core/rules';
 import { collisionBoxes, collisions, computePlan } from '../src/three/plan';
-import { screwAxis } from '../src/three/pipes';
+import { screwAxis, screwSupport } from '../src/three/pipes';
 import { dustFilterSpot } from '../src/three/scene-constants';
 
 const MODELS = CONFIG.models.map((m) => m.id);
@@ -21,7 +21,6 @@ describe('hallazgos visuales ronda 1', () => {
     for (const { label, sel, plan } of combos()) {
       const b = collisionBoxes(CONFIG, sel, plan);
       const huella = b.find((x) => x.name === 'silo-huella');
-      if (plan.family === 'F' && Number(sel.conveyor_length) <= 6) { expect(huella, label).toBeUndefined(); continue; }
       if (!huella) throw new Error(label);
       const carril = b.find((x) => x.name === 'carril')!;
       expect(huella.xMax, label).toBeLessThanOrEqual(carril.xMin - 0.44);
@@ -49,8 +48,8 @@ describe('F-001: mini mix que se cae por el largo', () => {
 });
 
 describe('V-016/V-017: F/FS con cinta de 6 m', () => {
-  it('FS: silo del otro lado de la planta, sin choques y con el tornillo libre de tolvas, plataforma y escalera', () => {
-    for (const model of ['FS1200', 'FS1800']) for (const silo of ['30', '57']) for (const extras of [false, true]) {
+  it('F y FS: silo del otro lado de la planta, sin choques, tornillo libre de tolvas, plataforma y escalera, poste en piso libre', () => {
+    for (const model of ['F1200', 'F1800', 'F2200', 'FS1200', 'FS1800']) for (const silo of ['30', '57']) for (const extras of [false, true]) {
       const sel = normalize(CONFIG, { model, silo_size: silo, conveyor_length: 6, discharge_height: 1.4, ...(extras ? { generator: true, big_bag_silo: true, additive_pumps: 4, recycled_water_pump: true, ph_neutraliser: true, extra_water_storage: true, telescopic_chute: true } : {}) }).selection;
       const plan = computePlan(CONFIG, sel);
       const label = `${model} ${silo}${extras ? ' + todo' : ''}`;
@@ -65,17 +64,11 @@ describe('V-016/V-017: F/FS con cinta de 6 m', () => {
           expect(inside, `${label}: tornillo sobre ${q.name}`).toBe(false);
         }
       }
-    }
-  });
-  it('F: el silo queda en la posición anterior a V-001 (no detrás de las tolvas sobre el gabinete)', () => {
-    for (const model of ['F1200', 'F1800', 'F2200']) for (const silo of ['30', '57']) {
-      const s6 = normalize(CONFIG, { model, silo_size: silo, conveyor_length: 6 }).selection;
-      const s8 = normalize(CONFIG, { model, silo_size: silo, conveyor_length: 8 }).selection;
-      const p6 = computePlan(CONFIG, s6), p8 = computePlan(CONFIG, s8);
-      void p8;
-      expect(p6.silo.z, `${model} ${silo}`).toBeLessThan(6);
-      // y no pasa detrás de las tolvas (la regresión lo llevaba a x 1,36 / z 6,6–7,4)
-      expect(p6.silo.x, `${model} ${silo}`).toBeGreaterThan(2.5);
+      const sp = screwSupport(CONFIG, plan);
+      const under = boxes.filter((q) => !/huella|^carril/.test(q.name) && sp.base[0] > q.xMin - 0.05 && sp.base[0] < q.xMax + 0.05 && sp.base[2] > q.zMin - 0.05 && sp.base[2] < q.zMax + 0.05).map((q) => q.name);
+      expect(under, `${label}: poste del tornillo`).toEqual([]);
+      const huella = boxes.find((x) => x.name === 'silo-huella')!, carril = boxes.find((x) => x.name === 'carril')!;
+      expect(huella.xMax, label).toBeLessThanOrEqual(carril.xMin - 0.44);
     }
   });
 });

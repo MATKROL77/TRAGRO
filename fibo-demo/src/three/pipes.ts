@@ -37,7 +37,7 @@ export const SCREW_DRIVE_END = 0.44;
 export const SCREW_TAIL = 0.3;
 
 /** Eje del tornillo de cemento: de la boca bajo el cono del silo a la bajada sobre la tapa del mezclador. */
-export function screwAxis(cfg: FiboConfig, plan: Plan): { ux: number; uz: number; reach: number; radius: number; at(t: number, back?: number): P3; seg: Seg } {
+export function screwAxis(cfg: FiboConfig, plan: Plan): { ux: number; uz: number; reach: number; radius: number; mixY: number; at(t: number, back?: number): P3; seg: Seg } {
   const SC = cfg.visual_details.screw;
   const { x, z } = plan.silo;
   const d = plan.model.geometry_3d.mixer_drum_diameter;
@@ -45,9 +45,10 @@ export function screwAxis(cfg: FiboConfig, plan: Plan): { ux: number; uz: number
   const ux = -x / dl, uz = -z / dl;
   const reach = dl - d * SC.inlet_offset_ratio;
   const radius = cfg.parts.cement_screw.diameter.value / 2;
-  const at = (t: number, back = 0): P3 => [x + ux * (reach * t - back), SC.outlet_y + (SC.inlet_y - SC.outlet_y) * t, z + uz * (reach * t - back)];
+  const mixY = plan.screwMixerY ?? SC.inlet_y; // F con cinta de 6 m: el tornillo sube más para pasar sobre la tolva
+  const at = (t: number, back = 0): P3 => [x + ux * (reach * t - back), SC.outlet_y + (mixY - SC.outlet_y) * t, z + uz * (reach * t - back)];
   // incluye el motorreductor del extremo de descarga y las bridas (radio × 1,5)
-  return { ux, uz, reach, radius, at, seg: { a: at(0, SCREW_TAIL + 0.08), b: at(1, -SCREW_DRIVE_END), r: radius * 1.5 } };
+  return { ux, uz, reach, radius, mixY, at, seg: { a: at(0, SCREW_TAIL + 0.08), b: at(1, -SCREW_DRIVE_END), r: radius * 1.5 } };
 }
 
 /**
@@ -198,7 +199,12 @@ export function screwSupport(cfg: FiboConfig, plan: Plan): { base: P3; top: P3; 
   const sc = screwAxis(cfg, plan);
   const half = Math.max(plan.mixerSection.w / 2, plan.ffs ? plan.ffs.plant_frame_width / 2 + 0.25 : 0);
   const xT = Math.max(half + 0.25, Math.min(plan.silo.x - plan.silo.variant.diameter / 2 - 0.15, half + 0.55));
-  const s = Math.min(sc.reach * 0.75, Math.max(sc.reach * 0.25, (plan.silo.x - xT) / Math.max(0.2, Math.abs(sc.ux))));
+  // Silo del lado del carril: el poste va al costado del bastidor del mezclador. Silo del otro lado (cinta de 6 m en
+  // F/FS): el poste va apenas afuera del silo, sobre el recorrido del tornillo (no entre sus patas).
+  const R = plan.silo.variant.diameter / 2;
+  const s = plan.silo.x < 0
+    ? Math.min(sc.reach * 0.75, Math.max(sc.reach * 0.25, R + 0.45))
+    : Math.min(sc.reach * 0.75, Math.max(sc.reach * 0.25, (plan.silo.x - xT) / Math.max(0.2, Math.abs(sc.ux))));
   const p = sc.at(s / sc.reach);
   const base: P3 = [p[0], 0, p[2]], top: P3 = [p[0], p[1] - sc.radius, p[2]];
   return { base, top, seg: { a: base, b: top, r: 0.035 } };
