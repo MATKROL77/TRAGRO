@@ -50,3 +50,9 @@ Decisiones, supuestos y desvíos. Fuentes y datos: `docs/piersanti/` (FICHA.md, 
 ## Estándar de referencia (desde 23-dic)
 - Orden de prioridad: lo que pida Matías en el momento → doc "Umbral – Base y estándares" → docs/fabrica/MANUAL.md.
 - Desvíos de este proyecto respecto del estándar: JS inicial por encima de 60 KB gzip (base del configurador de sembradoras); máscaras de acople por marca sin forma real (falta dato del cliente, SUPUESTOS 16c); 3 palpadores de altura por ancho (supuesto).
+
+## Video de la configuración (25-dic, pedido de Matías)
+- Botón "Video de la configuración" (barra en escritorio, menú ··· en todos los tamaños). Graba el mismo 3D en un lienzo cuadrado (1080 o 720 px) y descarga MP4 (o WebM si el navegador no graba MP4).
+- Guion: portada con el ancho y la cosechadora "versión de serie" → cada opción agregada, con la cámara en su lugar, fundido al aparecer y texto (nombre, dónde va, para qué sirve) → cierre con la lista de lo agregado. Sin precio (sirve para marketing).
+- Orden de armado del DF2100 (lo que queda tapado primero): ruedas de apoyo, mando de cuchillas, sensor de altura, sinfín transversal, punteras, molinete. Plan en src/machines/draper/video.ts.
+- Al terminar o cancelar, la configuración, la escena y la cámara vuelven a como estaban.
