@@ -233,6 +233,25 @@ async function vehicleLate(browser) {
   check(bad.length === 0, `camión: con utilería caída sigue apareciendo; si llega tarde, "cargando" y entra solo${bad.length ? ' — ' + bad.join(' | ') : ''}`);
 }
 
+/** Video de la configuración: se arma solo, en orden de armado real, vuelve a la configuración elegida y sin errores. */
+async function videoFlow(browser) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(`${BASE}/?model=FS1200&hopper_extended_sides=1&vibrators=2&bulk_bag_splitters=2&hopper_cover=automated&conveyor_length=14&discharge_height=4&custom_color=ral_5010`);
+  await ready(page);
+  const menu = await page.locator('#video-btn').count();
+  const before = await page.evaluate(() => window.__fibo.state());
+  const r = await page.evaluate(() => window.__fibo.video({ fast: true }));
+  const after = await page.evaluate(() => window.__fibo.state());
+  const ids = r?.steps ?? [];
+  const order = ids.indexOf('bulk_bag_splitters') < ids.indexOf('hopper_cover') && ids.indexOf('vibrators') < ids.indexOf('hopper_cover') && ids.indexOf('conveyor_length') < ids.indexOf('discharge_height') && ids[ids.length - 1] === 'custom_color';
+  check(menu === 1 && r && r.size > 20000 && order && r.restored && after.query === before.query && after.total === before.total && errors.length === 0,
+    `video de la configuración: ${r ? `${r.ext} ${Math.round(r.size / 1024)} KB, ${ids.length} pasos (${ids.join(' → ')}), vuelve a la configuración ${r.restored}` : 'sin resultado'}${errors.length ? ' — errores: ' + errors.slice(0, 2).join(' | ') : ''}`);
+  await ctx.close();
+}
+
 async function noPlaceholderVehicle(browser) {
   const bad = [];
   const cases = [];
@@ -822,7 +841,7 @@ try {
   // E2E_ONLY=noSideScroll,noPageJump,mobile: corre solo esas partes (publicaciones de solo CSS)
   const only = (process.env.E2E_ONLY ?? '').split(',').filter(Boolean);
   if (only.length) {
-    const parts = { vehicleLate, noPlaceholderVehicle, noSideScroll, noPageJump, mobile, compareFlow, desktop, resilience, gpuRecovery, lastConfig, actionSuite: (b) => actionSuite(b, { BASE, shots, check, watch, ready, settle }) };
+    const parts = { videoFlow, vehicleLate, noPlaceholderVehicle, noSideScroll, noPageJump, mobile, compareFlow, desktop, resilience, gpuRecovery, lastConfig, actionSuite: (b) => actionSuite(b, { BASE, shots, check, watch, ready, settle }) };
     for (const k of only) await parts[k](browser);
   } else {
   await noSideScroll(browser);
@@ -833,6 +852,7 @@ try {
   await gpuRecovery(browser);
   await noPlaceholderVehicle(browser);
   await vehicleLate(browser);
+  await videoFlow(browser);
   await desktop(browser);
   await captures(browser);
   await actionSuite(browser, { BASE, shots, check, watch, ready, settle });

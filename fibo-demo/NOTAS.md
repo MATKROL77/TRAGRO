@@ -322,3 +322,12 @@ Medido con perfil de CPU (render por software): la página se trababa porque los
 - Con oclusión ambiental (GTAO) la escena se dibuja en un destino intermedio y cada material necesita otra variante de programa (sin tonemapping): ahora se compila antes de activar el efecto, junto con los materiales propios del efecto. Hasta entonces se dibuja sin oclusión, como al orbitar.
 - Las texturas se suben a la placa antes del primer frame que las usa, de a una y cediendo el hilo.
 - Resultado en render por software, arrancando en alta: tiempo bloqueado 24 s → 13 s, todo cargado 23,5 s → 15,8 s; pasando de baja a alta, 24,5 s → 12–16 s. Con placa real y compilación paralela (KHR_parallel_shader_compile) la compilación ya no bloquea. El aspecto no cambia.
+
+## Video automático de la configuración (25-dic, pedido de Matías)
+
+- Menú "…" del visor → "Create video". Lo usa el vendedor: arma lo que quiere el cliente y se descarga solo un video (MP4 H.264 si el navegador lo graba, si no WebM), 1280×720.
+- Guion (`core/video-plan.ts`): parte del modelo base con todo estándar y agrega cada opción elegida en orden de armado real: tolvas (laterales extendidos, vibradores, separadores de bolsas y recién después las tapas), dosificación, mezclador, agua, invierno, cemento y silo, cinta (tipo → largo → altura → pivotante → mini mix → bypass), pago, energía y el color al final. Si una dependencia deja algo distinto, el último paso deja exactamente la configuración elegida.
+- La cámara va a cada lugar con los encuadres del configurador (para separadores y tapas, una toma nueva desde arriba de las tolvas). La cinta se alarga de a un largo publicado (10 → 12 → 14 m), la altura de salida sube con su animación, y lo que se agrega entra con la animación de entrada de las piezas.
+- Rótulo por paso (nombre y valor, de los textos del JSON) y cierre con la planta entera, el precio total y la leyenda de precio. Al terminar (o con Stop) el configurador vuelve exactamente a la configuración del vendedor.
+- Se graba el visor con MediaRecorder (`addFrameHook` en la escena: dibuja cuadro por cuadro mientras graba). Con render por software graba ~1,4 cuadros/s; con placa real, 30.
+- Regla nueva de Matías para el estándar Umbral: el video de la configuración va en todos los configuradores (este pedido es solo para fibo).

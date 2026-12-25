@@ -627,6 +627,15 @@
     },
     "footer": {
       "privacy": "Your details are used only to process this order. Your last configuration is stored only in this browser."
+    },
+    "video": {
+      "create": "Create video",
+      "base_model": "Base model, standard equipment",
+      "recording": "Creating video… {done} of {total}",
+      "stop": "Stop",
+      "done": "Video downloaded.",
+      "failed": "The video could not be created on this device.",
+      "unsupported": "This browser cannot record video. Try Chrome, Edge or Safari."
     }
   },
   "steps": [

@@ -5,7 +5,7 @@ import { CONFIG } from './config';
 import type { OptionValue, Selection } from './config/types';
 import { computePrice, type PriceResult } from './core/price';
 import { normalize } from './core/rules';
-import { setStrictText, t } from './core/text';
+import { money, setStrictText, t } from './core/text';
 import { h } from './ui/dom';
 import { mountActionHud } from './ui/action-hud';
 import { icon } from './ui/icons';
@@ -150,6 +150,7 @@ const toolbar = mountToolbar($('view-tools'), CONFIG, view, {
     a.remove();
   },
   onCredits(opener) { void import('./ui/dialogs').then((d) => d.openCredits(CONFIG, opener)).catch(lazyFail); },
+  onVideo() { void makeVideo(); },
   onFullscreen() {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void viewer.requestFullscreen?.().catch(() => undefined);
@@ -274,6 +275,53 @@ function restoreNote() {
   timer = window.setTimeout(close, 12000);
 }
 
+// ---------- Video de la configuración ----------
+let videoAbort: AbortController | null = null;
+let lastVideoBlob: Blob | null = null;
+/** Arma el video de la configuración actual y lo descarga. Durante la grabación el panel queda bloqueado. */
+async function makeVideo(opts: { fast?: boolean; download?: boolean } = {}): Promise<{ size: number; ext: string; steps: string[]; durationMs: number; restored: boolean } | null> {
+  if (!scene || videoAbort) return null;
+  const v = await import('./ui/video').catch(lazyFail);
+  if (!v) return null;
+  if (!v.videoSupported()) { toast(t(CONFIG, 'video.unsupported')); return null; }
+  if (action()?.state === 'playing') action()?.stop();
+  const saved = sel, savedStep = steps.current;
+  videoAbort = new AbortController();
+  const label = h('span', { text: t(CONFIG, 'video.recording', { done: 0, total: 0 }) });
+  const stop = h('button', { type: 'button', class: 'btn btn-ghost', id: 'video-stop', text: t(CONFIG, 'video.stop') });
+  stop.addEventListener('click', () => videoAbort?.abort());
+  const note = h('div', { class: 'video-note', id: 'video-note', role: 'status' }, h('span', { class: 'video-dot', 'aria-hidden': 'true' }), label, stop);
+  document.body.append(note);
+  document.body.dataset.recording = '1';
+  let res: Awaited<ReturnType<typeof v.recordVideo>> | null = null;
+  try {
+    res = await v.recordVideo({
+      cfg: CONFIG, scene, final: saved, fast: opts.fast, signal: videoAbort.signal,
+      apply: (s) => { sel = s; refresh(); },
+      total: (s) => money(CONFIG, computePrice(s, CONFIG).total),
+      progress: (done, total) => { label.textContent = t(CONFIG, 'video.recording', { done, total }); },
+    });
+    lastVideoBlob = res.blob;
+    if (opts.download !== false) {
+      const url = URL.createObjectURL(res.blob);
+      const a = h('a', { href: url, download: `fibo-collect-${String(saved.model)}-configuration.${res.ext}` });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      toast(t(CONFIG, 'video.done'));
+    }
+  } catch (e) {
+    if ((e as Error).name !== 'AbortError') { console.error(e); toast(t(CONFIG, 'video.failed')); }
+  } finally {
+    sel = saved;
+    refresh();
+    steps.go(savedStep);
+    note.remove();
+    delete document.body.dataset.recording;
+    videoAbort = null;
+  }
+  return res ? { size: res.blob.size, ext: res.ext, steps: res.steps, durationMs: Math.round(res.durationMs), restored: encodeSelection(CONFIG, sel) === encodeSelection(CONFIG, saved) } : null;
+}
+
 function setOption(id: string, value: OptionValue) {
   const r = normalize(CONFIG, { ...sel, [id]: value }, sel);
   sel = r.selection;
@@ -297,6 +345,10 @@ if (restored) restoreNote();
   /** view({...}) cambia el estado de la vista; view('plant') es un atajo de camera('plant'). */
   compareCount() { return compareStore.count(); },
   state() { return { query: encodeSelection(CONFIG, sel), total: price.total, step: steps.current }; },
+  video(o?: { fast?: boolean }) { return makeVideo({ fast: o?.fast, download: false }); },
+  /** Pruebas: el último video grabado, en base64 (para revisarlo cuadro por cuadro). */
+  lastVideo() { return lastVideoBlob ? new Promise<string>((r) => { const fr = new FileReader(); fr.onload = () => r(String(fr.result)); fr.readAsDataURL(lastVideoBlob!); }) : Promise.resolve(''); },
+  videoStop() { videoAbort?.abort(); },
   pivotAnimating() { return !!scene?.pivotAnimating; },
   view(v: Partial<ViewState> | string) { if (typeof v === 'string') { scene?.setCameraPreset(v); return; } Object.assign(view, v); refresh(); },
   paintProbe() { return scene?.paintProbe(); },

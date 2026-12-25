@@ -816,6 +816,15 @@ export class FiboScene {
         az = -150; el = 17;
         break;
       }
+      case 'hoppers': {
+        // desde arriba de las tolvas (video: separadores de bolsas y tapas, que solo se ven desde arriba)
+        const pb = p.plantBox, g = p.ffs;
+        const z0 = g ? Math.min(...g.hopper_unit_z_centers) - g.hopper_unit_length / 2 : pb.zMin;
+        const z1 = g ? Math.max(...g.hopper_unit_z_centers) + g.hopper_unit_length / 2 : pb.zMax;
+        bx = box(pb.xMin, pb.xMax, p.rimTop, z0, z1);
+        az = -150; el = 52;
+        break;
+      }
       case 'action': {
         // "See it in action": caja del vehículo y manga de descarga, desde el lado libre del carril y en altura
         const v = p.vehicle, c = p.conveyor;
@@ -1133,6 +1142,15 @@ export class FiboScene {
     } catch (e) { console.warn('compile', e); } finally { this.hold--; this.requestRender(); }
   }
 
+  /** Ganchos de grabación (video de la configuración): reciben el canvas justo después de cada cuadro dibujado. */
+  private frameHooks: ((canvas: HTMLCanvasElement) => void)[] = [];
+  /** Mientras haya un gancho, la escena dibuja cuadro por cuadro (no solo cuando algo cambia). */
+  addFrameHook(cb: (canvas: HTMLCanvasElement) => void): () => void {
+    this.frameHooks.push(cb);
+    this.requestRender();
+    return () => { this.frameHooks = this.frameHooks.filter((f) => f !== cb); };
+  }
+
   private renderNow(withAO = true): void {
     if (this.contextLost) return;
     if (this.hold > 0 && this.shown) return;
@@ -1140,6 +1158,7 @@ export class FiboScene {
       if (this.post && withAO) this.post.render();
       else this.renderer.render(this.scene, this.camera);
       this.shown = true;
+      for (const f of this.frameHooks) f(this.renderer.domElement);
       if (this.view?.show_dimensions) this.labels.render(this.scene, this.camera);
     } catch (e) {
       // una excepción de GL no deja el bucle muerto: si el contexto se perdió, se recupera
@@ -1216,11 +1235,12 @@ export class FiboScene {
       if (map) map.offset.x -= (this.cfg.parts.conveyor.belt_speed_ms.value * dt) / (this.cfg.visual_details.conveyor.pattern_period * 4);
     }
 
-    const moving = active || this.interacting || this.controls.autoRotate;
+    const moving = active || this.interacting || this.controls.autoRotate || this.frameHooks.length > 0;
     this.renderNow(!moving);
     this.frames++;
     if (!this.firstFrameDone) { this.firstFrameDone = true; this.events.onFirstFrame?.(); }
 
+    if (this.frameHooks.length) this.requestRender();
     if (active || this.interacting) {
       const verdict = this.monitor.sample(now, this.autoReduced && ORDER.indexOf(this.settings.tier) < ORDER.indexOf(this.initialTier));
       if (verdict && this.choice === 'auto') {

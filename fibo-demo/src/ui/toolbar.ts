@@ -15,6 +15,8 @@ export interface ToolbarHandlers {
   onCapture(): void;
   onFullscreen(): void;
   onCredits(opener: HTMLElement): void;
+  /** Video automático de la configuración (se descarga solo). */
+  onVideo(): void;
   /** "See it in action": arranca, corta o repite la secuencia de carga. */
   onAction(): void;
 }
@@ -117,6 +119,10 @@ export function mountToolbar(root: HTMLElement, cfg: FiboConfig, view: ViewState
   const qIco = h('span', { class: 'pop-ico' });
   qIco.innerHTML = icon('gauge', 18);
   morePop.append(h('div', { class: 'pop-row' }, qIco, h('span', { id: qLabelId, text: t(cfg, 'view.quality') })), qSeg);
+  const video = h('button', { type: 'button', class: 'pop-item', id: 'video-btn' }, h('span', { class: 'pop-ico' }), h('span', { text: t(cfg, 'video.create') })) as HTMLButtonElement;
+  video.firstElementChild!.innerHTML = icon('video', 18);
+  video.addEventListener('click', () => { morePop.hidden = true; moreBtn.setAttribute('aria-expanded', 'false'); handlers.onVideo(); });
+  morePop.append(video);
   const credits = h('button', { type: 'button', class: 'pop-item', id: 'credits-btn', 'aria-haspopup': 'dialog' }, h('span', { class: 'pop-ico' }), h('span', { text: t(cfg, 'view.credits') })) as HTMLButtonElement;
   credits.firstElementChild!.innerHTML = icon('info', 18);
   credits.addEventListener('click', () => handlers.onCredits(moreBtn));
