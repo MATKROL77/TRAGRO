@@ -93,3 +93,5 @@ Decisiones de la ronda 3 de auditoría: la secuencia se corta con Stop, Escape y
 - **Archivo** (`src/ui/video.ts`): WebCodecs + `mp4-muxer`, H.264 (VP9 de respaldo), 1080p (720p en calidad baja), sin audio. Todo pasa en el navegador: no se sube nada. Si el navegador no tiene WebCodecs avisa y no rompe nada.
 - **Límites:** la pestaña tiene que quedar abierta mientras se arma; lo que tarda depende de la placa de video. El orden es criterio propio, no un procedimiento publicado por Kobzarenko.
 - **Pruebas:** `tests/film.test.ts` y parte `video` de punta a punta (`E2E_ONLY=video`), que usa `window.__kzVideoFps = 2` para no tardar minutos sin placa.
+
+Publicado (25/12/2026): commit `de8bc8e`, versión `?v=1a5a900af5` (video de la configuración). Verificado: 188 pruebas unitarias, todas las partes de punta a punta en verde (escritorio 102, notebook 29, galería+celular+resistencia 37, video 20) y presupuestos OK (JS inicial 42,7 KB, CSS 14,3 KB). No se probó en un celular real.
