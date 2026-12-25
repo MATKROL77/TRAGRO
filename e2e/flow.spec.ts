@@ -39,7 +39,7 @@ test.describe('flujo completo', () => {
 
     // Idioma y unidades
     await page.getByLabel('Idioma').selectOption('en');
-    await expect(page.getByRole('button', { name: 'Request a quote' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Order', exact: true })).toBeVisible();
     await page.getByRole('radio', { name: 'Imperial' }).click();
     await page.getByRole('tab', { name: 'Performance' }).click();
     await expect(page.locator('.kpi-grid')).toContainText('ft');

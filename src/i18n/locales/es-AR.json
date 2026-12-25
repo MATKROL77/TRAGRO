@@ -917,9 +917,9 @@
     "fewerColors": "Ver menos colores"
   },
   "price": {
-    "label": "Precio orientativo",
-    "legendExport": "Precio orientativo FOB, sin impuestos. Sujeto a confirmación del fabricante.",
-    "legendLocal": "Precio orientativo en USD, puesto en fábrica, sin IVA. Sujeto a confirmación del fabricante.",
+    "label": "Precio de referencia",
+    "legendExport": "Precio de referencia FOB, sin impuestos. Sujeto a confirmación del fabricante.",
+    "legendLocal": "Precio de referencia en USD, puesto en fábrica, sin IVA. Sujeto a confirmación del fabricante.",
     "destination": "Destino",
     "local": "Comprar en Argentina",
     "export": "Exportación",
@@ -942,7 +942,7 @@
   },
   "perf": {
     "title": "Rendimiento",
-    "legend": "Cálculos orientativos.",
+    "legend": "Cálculos de referencia.",
     "width": "Ancho de labor",
     "speed": "Velocidad",
     "efficiency": "Eficiencia de campo",
@@ -1300,7 +1300,7 @@
     "whichFields": "Por WhatsApp alcanza con tu nombre. Para respuesta por email, dejanos tu email."
   },
   "pdf": {
-    "title": "Cotización orientativa",
+    "title": "Cotización de referencia",
     "subtitle": "Sembradora de siembra directa de precisión",
     "number": "Configuración n.º",
     "date": "Fecha",
@@ -1308,7 +1308,7 @@
     "configuration": "Configuración",
     "performance": "Rendimiento estimado",
     "transport": "Transporte",
-    "price": "Precio orientativo",
+    "price": "Precio de referencia",
     "item": "Ítem",
     "selection": "Elección",
     "amount": "Importe",

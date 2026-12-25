@@ -4,7 +4,7 @@
     "loading": "Getting your planter ready…",
     "demoBadge": "Demo values",
     "noWebglTitle": "Your browser can't display 3D",
-    "noWebglBody": "You can still configure the machine, see the price, calculate field performance and request a quote. To see the 3D view, try an up-to-date Chrome, Edge, Safari or Firefox.",
+    "noWebglBody": "You can still configure the machine, see the price, calculate field performance and send your order. To see the 3D view, try an up-to-date Chrome, Edge, Safari or Firefox.",
     "contextLost": "The 3D viewer restarted to free up memory.",
     "error": "Something went wrong in the viewer. Reload the page to continue.",
     "skipToPanel": "Skip to configuration panel"
@@ -917,9 +917,9 @@
     "fewerColors": "Show fewer colours"
   },
   "price": {
-    "label": "Indicative price",
-    "legendExport": "Indicative FOB price, excluding taxes. Subject to manufacturer confirmation.",
-    "legendLocal": "Indicative ex-works price in USD, excluding VAT. Subject to manufacturer confirmation.",
+    "label": "Reference price",
+    "legendExport": "Reference FOB price, excluding taxes. Subject to manufacturer confirmation.",
+    "legendLocal": "Reference ex-works price in USD, excluding VAT. Subject to manufacturer confirmation.",
     "destination": "Destination",
     "local": "Buy in Argentina",
     "export": "Export",
@@ -942,7 +942,7 @@
   },
   "perf": {
     "title": "Performance",
-    "legend": "Indicative calculations.",
+    "legend": "Reference calculations.",
     "width": "Working width",
     "speed": "Speed",
     "efficiency": "Field efficiency",
@@ -1214,7 +1214,7 @@
   },
   "actions": {
     "summary": "Summary",
-    "quote": "Request a quote",
+    "quote": "Order",
     "compare": "Compare A/B",
     "share": "Share",
     "copyLink": "Copy link",
@@ -1276,7 +1276,7 @@
     "hintSame": "Option A matches your current setup. Change something (model, rows or options) and tap “Save as B”."
   },
   "quote": {
-    "title": "Request a quote",
+    "title": "Order",
     "intro": "We'll reply with a formal quote and delivery terms to your country.",
     "name": "Full name",
     "company": "Company or farm (optional)",
@@ -1300,7 +1300,7 @@
     "whichFields": "For WhatsApp your name is enough. For a reply by email, leave your email."
   },
   "pdf": {
-    "title": "Indicative quotation",
+    "title": "Reference quotation",
     "subtitle": "No-till precision planter",
     "number": "Configuration no.",
     "date": "Date",
@@ -1308,7 +1308,7 @@
     "configuration": "Configuration",
     "performance": "Estimated performance",
     "transport": "Transport",
-    "price": "Indicative price",
+    "price": "Reference price",
     "item": "Item",
     "selection": "Selection",
     "amount": "Amount",
