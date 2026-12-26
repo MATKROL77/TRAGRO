@@ -59,6 +59,7 @@ export async function actionSuite(browser, { BASE, shots, check, watch, ready, s
     check(dur >= 10 && dur <= 14 && took < dur + 6, `ciclo completo: ${dur.toFixed(2)} s de secuencia (en ${took.toFixed(1)} s de reloj)`);
     check((await btn.getAttribute('aria-label')) === 'Play again' && /loaded with 0\.8 m³/.test(await page.locator('#action-live').textContent()), 'al terminar: botón "Play again" y aviso de fin');
     await settle(page, 4000);
+    await page.waitForFunction(() => !window.__fiboScene?.refining, null, { timeout: 60000 }).catch(() => {});
     const f1 = await frames(page);
     await settle(page, 1500);
     check(await frames(page) === f1, 'terminada la secuencia la escena vuelve a 0 frames en reposo');

@@ -973,6 +973,8 @@ export class FiboScene {
   get pivotAnimating(): boolean { return !!this.pivotAnim; }
   /** Hay una reconstrucción en curso o en cola (cambio de modelo/opciones que todavía no llegó a la escena). */
   get rebuilding(): boolean { return this.busy || !!this.queued; }
+  /** La imagen refinada todavía junta muestras (pruebas: esperar a que la escena quede quieta). */
+  get refining(): boolean { return !!this.post?.refining(); }
   get actionRunning(): boolean { return this.action.playing; }
   /** Para el e2e: mallas del grupo del vehículo (glb = cuántas vienen del GLB real). */
   vehicleMeshes(): { glb: number; names: string[] } | null {
@@ -1162,9 +1164,11 @@ export class FiboScene {
       c = this.fade = document.createElement('canvas');
       c.className = 'stage-fade';
       c.setAttribute('aria-hidden', 'true');
-      Object.assign(c.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', pointerEvents: 'none', opacity: '0', transition: 'opacity 260ms ease-out' });
-      this.stage.append(c);
+      Object.assign(c.style, { position: 'absolute', pointerEvents: 'none', opacity: '0', transition: 'opacity 260ms ease-out' });
+      // fuera de #stage (ahí solo vive el canvas del 3D), encima y del mismo tamaño
+      (this.stage.parentElement ?? this.stage).insertBefore(c, this.stage.nextSibling);
     }
+    Object.assign(c.style, { left: `${this.stage.offsetLeft}px`, top: `${this.stage.offsetTop}px`, width: `${this.stage.clientWidth}px`, height: `${this.stage.clientHeight}px` });
     if (c.width !== src.width || c.height !== src.height) { c.width = src.width; c.height = src.height; }
     const ctx = c.getContext('2d');
     if (!ctx) return;
