@@ -331,3 +331,10 @@ Medido con perfil de CPU (render por software): la página se trababa porque los
 - Rótulo por paso (nombre y valor, de los textos del JSON) y cierre con la planta entera, el precio total y la leyenda de precio. Al terminar (o con Stop) el configurador vuelve exactamente a la configuración del vendedor.
 - Se graba el visor con MediaRecorder (`addFrameHook` en la escena: dibuja cuadro por cuadro mientras graba). Con render por software graba ~1,4 cuadros/s; con placa real, 30.
 - Regla nueva de Matías para el estándar Umbral: el video de la configuración va en todos los configuradores (este pedido es solo para fibo).
+
+## Mejora visual con Piersanti de referencia (26-dic, "mejorarla un poco, sin reconstruir")
+
+- Imagen refinada en reposo (calidad alta): con la cámara quieta se acumulan 16 muestras con desplazamiento de subpíxel (Halton 2,3) y se promedian; bordes, alambres del cerco y sombras quedan limpios. El desplazamiento se suma al encuadre de la cámara (punto principal corrido por la tarjeta de precio), por eso no se usó `TAARenderPass` de three, que lo pisa. Cualquier cambio o movimiento reinicia la acumulación; al terminar la escena deja de dibujar. "Save image" sale con las 16 muestras.
+- Fundido cruzado al cambiar una opción (~260 ms): el cuadro anterior queda en una capa sobre el visor y se desvanece. Sin fundido con "reducir movimiento" ni mientras se graba el video.
+- Studio como foto de producto: piso claro sin juntas del tono del fondo (disco de 90 m que la niebla funde con el horizonte) en lugar de la losa de hormigón; las sombras suaves de la planta y el vehículo se leen sobre el tono claro. Luces sin cambios (los colores de la pintura no se mueven).
+- No hecho a propósito (pedido: no reconstruir): modelos de árboles y edificios del entorno, sombra de contacto falsa (pedida sacar antes) y AgX (descartado por color, ver arriba).
