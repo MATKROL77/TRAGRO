@@ -1081,11 +1081,16 @@ export class FiboScene {
 
   /** Captura PNG del frame actual (render síncrono + toDataURL en la misma tarea). */
   capture(): string {
-    this.renderNow(true);
+    // la imagen guardada sale con todas las muestras de la imagen refinada
+    if (this.post) { this.post.reset(); let n = 0; do { this.renderNow(true); } while (this.post.refining() && ++n < 64); }
+    else this.renderNow(true);
     return this.renderer.domElement.toDataURL('image/png');
   }
 
+  /** El próximo cuadro continúa la acumulación de la imagen refinada (si algo más pide dibujar, empieza de nuevo). */
+  private refineNext = false;
   requestRender = (): void => {
+    this.refineNext = false;
     if (!this.contextLost && this.ready && !this.disposed && this.renderer.getContext().isContextLost()) { this.handleLoss('lost'); return; }
     if (this.raf || !this.ready || this.disposed || this.contextLost || document.hidden) return;
     this.raf = requestAnimationFrame(this.frame);
@@ -1169,6 +1174,8 @@ export class FiboScene {
 
   private readonly frame = (now: number): void => {
     this.raf = 0;
+    const refineCont = this.refineNext;
+    this.refineNext = false;
     const dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 0.016;
     this.last = now;
     let active = false;
@@ -1236,6 +1243,7 @@ export class FiboScene {
     }
 
     const moving = active || this.interacting || this.controls.autoRotate || this.frameHooks.length > 0;
+    if (moving || !refineCont) this.post?.reset();
     this.renderNow(!moving);
     this.frames++;
     if (!this.firstFrameDone) { this.firstFrameDone = true; this.events.onFirstFrame?.(); }
@@ -1255,6 +1263,8 @@ export class FiboScene {
     }
     // Al terminar el movimiento queda pendiente un frame final con AO.
     if (moving && this.post) this.requestRender();
+    // Quieta: la imagen se refina un cuadro más (hasta juntar todas las muestras).
+    else if (this.post?.refining() && this.hold === 0) { this.requestRender(); this.refineNext = true; }
   };
 
   // ---------- Calidad ----------
