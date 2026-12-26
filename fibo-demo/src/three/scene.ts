@@ -1292,7 +1292,8 @@ export class FiboScene {
     // Al terminar el movimiento queda pendiente un frame final con AO.
     if (moving && this.post) this.requestRender();
     // Quieta: la imagen se refina un cuadro más (hasta juntar todas las muestras).
-    else if (this.post?.refining() && this.hold === 0) { this.requestRender(); this.refineNext = true; }
+    // (no mientras se reconstruye: le sacaría tiempo a la reconstrucción; al terminar, el cuadro final retoma)
+    else if (this.post?.refining() && this.hold === 0 && !this.busy && !this.queued) { this.requestRender(); this.refineNext = true; }
   };
 
   // ---------- Calidad ----------
