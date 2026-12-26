@@ -1,41 +1,35 @@
 // Sitio: suelo, losa, carril con demarcación, sombras de contacto y cotas (el vehículo es el GLB real: build-truck.ts).
-import { BoxGeometry, BufferGeometry, Group, Mesh } from 'three';
+import { BoxGeometry, CircleGeometry, Group, Mesh, MeshStandardMaterial } from 'three';
 import { CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import type { FiboConfig, Selection } from '../config/types';
 import { len, t } from '../core/text';
 import { plantDimensions } from '../core/summary';
-import { Kit, mat4, segmentMatrix, type Vec } from './kit';
+import { segmentMatrix, type Vec } from './kit';
 import type { MaterialLib } from './materials';
 import type { Plan } from './plan';
 import type { TierSettings } from './quality';
 
 /** UV planares en metros (vista superior) para texturas de suelo. */
-function planarUV(g: BufferGeometry, scale: number, ox = 0, oz = 0): BufferGeometry {
-  const p = g.attributes.position, uv = g.attributes.uv;
-  for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + ox) / scale, (p.getZ(i) + oz) / scale);
+
+/**
+ * Piso de Studio: un disco grande sin juntas del mismo tono que el fondo (como una foto de producto en estudio, ver
+ * la demo de Piersanti); la niebla del fondo lo funde con el horizonte y las sombras suaves de la planta y el vehículo
+ * se leen sobre el tono claro. Cubre planta y vehículo con margen (V-009).
+ */
+export function buildPad(_cfg: FiboConfig, plan: Plan, _lib: MaterialLib, tier: TierSettings): Group {
+  const g = new Group();
+  g.name = 'pad';
+  const cx = (plan.pad.xMin + plan.pad.xMax) / 2, cz = (plan.pad.zMin + plan.pad.zMax) / 2;
+  const floor = new Mesh(new CircleGeometry(90, 64).rotateX(-Math.PI / 2), new MeshStandardMaterial({ color: STUDIO_FLOOR, roughness: 0.92, metalness: 0 }));
+  floor.position.set(cx, -0.002, cz);
+  floor.receiveShadow = tier.shadows;
+  floor.renderOrder = -8;
+  g.add(floor);
   return g;
 }
 
-export function buildPad(cfg: FiboConfig, plan: Plan, lib: MaterialLib, tier: TierSettings): Group {
-  const kit = new Kit(lib, tier);
-  const th = cfg.parts.site.pad_thickness.value;
-  // V-009: en Studio la losa también cubre al vehículo de referencia (con 1,5 m de margen) para que apoye
-  const veh = cfg.parts.site.reference_vehicle, vm = 1.5;
-  const p = {
-    xMin: Math.min(plan.pad.xMin, plan.vehicle.x - veh.w / 2 - vm), xMax: Math.max(plan.pad.xMax, plan.vehicle.x + veh.w / 2 + vm),
-    zMin: Math.min(plan.pad.zMin, plan.vehicle.z - veh.l / 2 - vm), zMax: Math.max(plan.pad.zMax, plan.vehicle.z + veh.l / 2 + vm),
-  };
-  const w = p.xMax - p.xMin, d = p.zMax - p.zMin;
-  const g = new BoxGeometry(w, th, d);
-  g.translate((p.xMin + p.xMax) / 2, -th / 2, (p.zMin + p.zMax) / 2);
-  kit.add(planarUV(g, 5), 'concrete', undefined, { cast: false, receive: true });
-  // juntas de dilatación
-  const joints = [];
-  for (let x = Math.ceil(p.xMin / 4) * 4; x < p.xMax; x += 4) joints.push(mat4(x, 0.001, (p.zMin + p.zMax) / 2, 0, 0, 0, 1, 1, d));
-  for (let z = Math.ceil(p.zMin / 4) * 4; z < p.zMax; z += 4) joints.push(mat4((p.xMin + p.xMax) / 2, 0.001, z, 0, Math.PI / 2, 0, 1, 1, w));
-  kit.inst(new BoxGeometry(0.012, 0.002, 1), 'darkMetal', joints, { cast: false, receive: false });
-  return kit.build('pad');
-}
+/** Tono del piso de Studio (apenas más oscuro que el fondo #eceeed: con la luz de estudio queda casi igual). */
+const STUDIO_FLOOR = '#dfe2e1';
 
 /** Sombras de contacto falsas (todas en low; solo la planta en tiers con sombras reales). */
 export function buildContactShadows(_plan: Plan, _lib: MaterialLib, _tier: TierSettings): Group {

@@ -597,6 +597,7 @@ export class FiboScene {
         if (!this.contextLost) await this.compile(staging, this.scene);
         if (this.disposed) return;
         const now = performance.now();
+        if (animate) this.freezeFrame();
         for (const [slot, g, key] of fresh) {
           const old = this.slots[slot].group;
           if (old) { this.scene.remove(old); disposeGroup(old); }
@@ -1145,6 +1146,33 @@ export class FiboScene {
       if (!this.contextLost) await this.compile(this.scene);
       if (!this.contextLost && this.post) await this.compile(this.scene, this.scene, this.post.target);
     } catch (e) { console.warn('compile', e); } finally { this.hold--; this.requestRender(); }
+  }
+
+  /**
+   * Fundido cruzado al cambiar una opción: congela el cuadro actual en una capa sobre el visor, se cambian las piezas
+   * debajo y la capa se desvanece (~260 ms), en lugar del salto de un cuadro al otro.
+   */
+  private fade: HTMLCanvasElement | null = null;
+  private freezeFrame(): void {
+    if (this.reduced.matches || this.frameHooks.length || this.hold > 0 || !this.shown || this.contextLost) return;
+    const src = this.renderer.domElement;
+    this.renderNow(false); // el cuadro de antes del cambio, recién dibujado (el búfer no se conserva entre tareas)
+    let c = this.fade;
+    if (!c) {
+      c = this.fade = document.createElement('canvas');
+      c.className = 'stage-fade';
+      c.setAttribute('aria-hidden', 'true');
+      Object.assign(c.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', pointerEvents: 'none', opacity: '0', transition: 'opacity 260ms ease-out' });
+      this.stage.append(c);
+    }
+    if (c.width !== src.width || c.height !== src.height) { c.width = src.width; c.height = src.height; }
+    const ctx = c.getContext('2d');
+    if (!ctx) return;
+    ctx.drawImage(src, 0, 0);
+    c.style.transition = 'none';
+    c.style.opacity = '1';
+    // dos cuadros después (las piezas nuevas ya dibujadas), la capa se desvanece
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (!c) return; c.style.transition = 'opacity 260ms ease-out'; c.style.opacity = '0'; }));
   }
 
   /** Ganchos de grabación (video de la configuración): reciben el canvas justo después de cada cuadro dibujado. */
